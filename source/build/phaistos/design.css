@@ -31,12 +31,12 @@
   --px-key-pop:inset 0 1px 0 #ffffff,inset 0 -1.5px 0 rgba(176,136,44,.12),0 2.5px 0 rgba(160,120,32,.26),0 7px 13px rgba(80,60,15,.10),0 15px 26px rgba(80,60,15,.07);
   --px-key-hi:inset 0 1px 0 #ffffff,inset 0 -1.5px 0 rgba(176,136,44,.12),0 4px 0 rgba(160,120,32,.24),0 10px 17px rgba(80,60,15,.14),0 20px 36px rgba(80,60,15,.10);
   --px-key-down:inset 0 2px 6px rgba(120,90,20,.22),0 1px 0 rgba(160,120,32,.2);
-  --px-gold:linear-gradient(180deg,#f8e29c 0%,#edcb6c 46%,#dbb04a 100%);
-  --px-gold-edge:#bb8f2f;
-  --px-gold-ink:#2e2408;
-  --px-gold-pop:inset 0 1px 0 rgba(255,252,236,.95),inset 0 -2px 0 rgba(150,108,22,.20),0 2.5px 0 #ad8226,0 8px 14px rgba(110,80,15,.22),0 17px 28px rgba(110,80,15,.13);
-  --px-gold-hi:inset 0 1px 0 rgba(255,252,236,.95),inset 0 -2px 0 rgba(150,108,22,.20),0 4px 0 #ad8226,0 11px 18px rgba(110,80,15,.24),0 22px 34px rgba(110,80,15,.14);
-  --px-gold-down:inset 0 2px 5px rgba(120,84,10,.32),0 1px 0 #ad8226;
+  --px-gold:linear-gradient(180deg,#fdf7e6 0%,#f5e8c4 50%,#ebd7a4 100%);
+  --px-gold-edge:#d8c08a;
+  --px-gold-ink:#3b3019;
+  --px-gold-pop:inset 0 1px 0 #fffdf6,inset 0 -1.5px 0 rgba(176,140,60,.16),0 2.5px 0 #d3b878,0 7px 13px rgba(110,86,30,.12),0 15px 26px rgba(110,86,30,.08);
+  --px-gold-hi:inset 0 1px 0 #fffdf6,inset 0 -1.5px 0 rgba(176,140,60,.16),0 4px 0 #d3b878,0 10px 17px rgba(110,86,30,.15),0 20px 36px rgba(110,86,30,.10);
+  --px-gold-down:inset 0 2px 5px rgba(140,110,40,.22),0 1px 0 #d3b878;
   --px-pill:linear-gradient(180deg,#fdf7dd,#f9eec6);
   --px-pill-edge:rgba(201,160,62,.32);
   --px-shadow:rgba(184,140,48,.13);
@@ -44,8 +44,7 @@
 }
 
 /* ---------- the ground: near white, Primrose light at two corners (as Ingenium's lilac light), never a yellow flood ---------- */
-html body{background:radial-gradient(1200px 700px at 82% -8%,rgba(250,230,150,.30),rgba(250,230,150,0) 60%),
-  radial-gradient(900px 600px at -6% 108%,rgba(250,230,150,.22),rgba(250,230,150,0) 55%),#fcfbf6 !important;background-attachment:fixed !important}
+html body{background:#fdfdfc !important;background-image:none !important}
 
 /* ---------- the top bar: Ingenium's own, white; the gold logo small, the name in the family's serif ---------- */
 .ph-brand{display:inline-flex;align-items:center;gap:9px}
@@ -157,7 +156,7 @@ html body #page-home #hx .hx-cols{display:block !important}
 .phx-tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:5px;padding:22px 20px 20px;border-radius:16px;border:0;cursor:pointer;color:var(--ink-1);
   background:var(--px-card);box-shadow:inset 0 0 0 1px var(--px-card-ring),var(--px-card-lift);overflow:hidden;min-height:188px;font-family:var(--px-sans);
   transition:transform .22s var(--px-spring),box-shadow .22s ease}
-.phx-tile::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#f3dc95,#d4a846 50%,#f3dc95)}
+.phx-tile::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#f6ead0,#dcc48c 50%,#f6ead0)}
 .phx-tile:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px var(--px-card-ring),var(--px-card-hi)}
 .phx-tile:active{transform:translateY(1px);transition-duration:.06s}
 .phx-tile:focus-visible{outline:2px solid #c99a33;outline-offset:4px}
@@ -251,6 +250,7 @@ html body[data-theme="night"]{--px-brow:#d8b46a;--px-acc:#e2c06a;--px-desk:radia
   --px-key-pop:inset 0 1px 0 rgba(255,255,255,.07),inset 0 -1.5px 0 rgba(0,0,0,.3),0 2px 0 rgba(0,0,0,.55),0 8px 15px rgba(0,0,0,.45),0 17px 30px rgba(0,0,0,.35);
   --px-key-hi:inset 0 1px 0 rgba(255,255,255,.08),0 4px 0 rgba(0,0,0,.5),0 11px 20px rgba(0,0,0,.5),0 24px 40px rgba(0,0,0,.42);
   --px-key-down:inset 0 2px 6px rgba(0,0,0,.6);
+  --px-gold:linear-gradient(180deg,#f8e29c 0%,#edcb6c 46%,#dbb04a 100%);--px-gold-edge:#bb8f2f;--px-gold-ink:#2e2408;
   --px-gold-pop:inset 0 1px 0 rgba(255,252,236,.9),inset 0 -2px 0 rgba(150,108,22,.25),0 2.5px 0 #8a6516,0 8px 14px rgba(0,0,0,.5),0 17px 28px rgba(0,0,0,.4);
   --px-gold-hi:inset 0 1px 0 rgba(255,252,236,.9),inset 0 -2px 0 rgba(150,108,22,.25),0 4px 0 #8a6516,0 11px 18px rgba(0,0,0,.55),0 22px 34px rgba(0,0,0,.42);
   --px-gold-down:inset 0 2px 5px rgba(90,60,5,.45),0 1px 0 #8a6516;
@@ -260,7 +260,7 @@ html body[data-theme="night"]{--px-brow:#d8b46a;--px-acc:#e2c06a;--px-desk:radia
 html body[data-theme="night"] .phx-keep-mark{color:#e2c06a}
 html body[data-theme="night"] .topbar{background:rgba(10,10,10,.94) !important;box-shadow:0 1px 0 rgba(216,180,106,.16) !important;border-bottom:0 !important}
 html body[data-theme="night"] .btn:not(.primary):not(.ghost):not(.danger):not(.bad),html body[data-theme="night"] .phx-key:not(.gold){color:#f3efe6 !important}
-html body[data-theme="night"] .phx-tile::before{background:linear-gradient(90deg,#5c4714,#d8b46a 50%,#5c4714)}
+html body[data-theme="night"] .phx-tile::before{background:linear-gradient(90deg,#5c4714,#d8b46a 50%,#5c4714) !important}
 html body[data-theme="night"] .phx-gold-img,html body[data-theme="night"] .phx-gold-pic{filter:drop-shadow(0 calc(var(--g) * .035) calc(var(--g) * .05) rgba(0,0,0,.6))}
 html body[data-theme="night"] #page-models .ok{background:#111 !important;color:#c9c4b8 !important}
 html body[data-theme="night"] #page-settings .st-slide.st-ready>[aria-checked="true"]:not(#st-z),html body[data-theme="night"] #page-memoria .st-slide.st-ready>[aria-checked="true"]:not(#st-z),

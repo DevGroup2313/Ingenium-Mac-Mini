@@ -40,7 +40,7 @@ INK, INK2, INK3, SHADE = "#252525", "#555452", "#868480", "60,50,30"
 # (28 November, later: "Why would you just give me a harsh yellow background and white keys???": the yellow is no longer the ground. The
 # ground is near white with Primrose light at two corners, as Ingenium's is lit with lilac; Primrose is the heads' desk, the page you are on
 # and the keys' underside; the main key is gold; the dark tones are neutral, never brown)
-P = dict(bg="#fcfbf6", side="#ffffff", top="#ffffff", card="#ffffff", key="#fbf3cf", edge="#d9c27a", gold="#c99a2e", deep="#9b7516")
+P = dict(bg="#fdfdfc", side="#ffffff", top="#ffffff", card="#ffffff", key="#fbf3cf", edge="#d9c27a", gold="#c99a2e", deep="#9b7516")
 
 
 def rgb(h):

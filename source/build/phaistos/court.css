@@ -9,7 +9,7 @@
    and its recovery words, locking, signing out, the profiles, the guest, the record of sign-ins and the second person. */
 /* (redrawn the same day in Phaistos's materials: "gold to match the logo colour with some light pastel yellow colour accents and white
    acrylic design weaved into it": a warm white lit with pastel yellow, each person a white acrylic medallion in a polished gold bezel) */
-#sioStage{background:radial-gradient(1200px 700px at 82% -8%,rgba(250,230,150,.30),rgba(250,230,150,0) 60%),radial-gradient(900px 600px at -6% 108%,rgba(250,230,150,.22),rgba(250,230,150,0) 55%),#fcfbf6 !important;color:#2a251c;
+#sioStage{background:#fdfdfc !important;color:#2a251c;
   --sio-ink:#2a251c;--sio-ink2:#5f574a;--sio-ink3:#8f8575;--sio-acc:#8a6214;--sio-plate:#ffffff;--sio-line:rgba(160,122,36,.18);--sio-rec:rgba(255,243,196,.45)}
 #sioStage.night{background:radial-gradient(900px 520px at 50% 18%,rgba(216,174,72,.16),rgba(216,174,72,0) 70%),radial-gradient(1200px 700px at 50% 120%,rgba(216,174,72,.08),rgba(216,174,72,0) 62%),linear-gradient(180deg,#0a0a0a 0%,#000000 100%) !important;color:#f6efd9;
   --sio-ink:#f6efd9;--sio-ink2:#d8cfb6;--sio-ink3:#a89e86;--sio-acc:#f2d27a;--sio-plate:#24211a;--sio-line:rgba(242,210,122,.2);--sio-rec:rgba(242,210,122,.07)}

@@ -205,7 +205,7 @@
     var tb = D.querySelector("#page-blend .bx-head"); if (tb) { art(tb, "blend", 236); eyebrow(D.querySelector("#page-blend .bx-words"), "Minds"); }
     [].forEach.call(D.querySelectorAll("#page-blend .bx-steps li *"), function (e) { if (e.children.length) return; var n = ROMAN[(e.textContent || "").trim()]; if (n) e.textContent = n; });
     plaque("guide", "guide", "Help"); plaque("settings", "settings", "Help");
-    hello("chat", "chat"); hello("code", "code");
+    /* (the chat box keeps its own small star: no gold drawing in it, at her word) */
   }
   function welcome() {
     var c = D.querySelector("#introDoor .intro-card"); if (!c) return;
