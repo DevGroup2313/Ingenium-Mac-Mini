@@ -28,13 +28,19 @@ import base64, hashlib, io, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import no_purple as NP  # noqa: E402
-VERSION = "2"
+VERSION = "3"
 LEDE = "Your quiet place on this device to talk, write code and choose the minds that help you."
-INK, INK2, INK3, SHADE = "#2a251c", "#5f574a", "#8f8575", "110,80,16"
+# (the lettering a neutral charcoal: a brown-black turned olive by night on the large dark surfaces it also coloured)
+INK, INK2, INK3, SHADE = "#252525", "#555452", "#868480", "60,50,30"
 # her words (28 November): "gold to match the logo colour with some light pastel yellow colour accents and white acrylic design weaved into it":
 # a warm white ground, white acrylic surfaces, pastel yellow accents, and the logo's own polished gold (logos3.py's GOLD_FLAT)
 # (the pastel is champagne, cut from the logo's own gold hue, so every yellow agrees with the gold; by night, black lacquer)
-P = dict(bg="#fbf8f0", side="#ffffff", top="#ffffff", card="#ffffff", key="#fbefd0", edge="#d8ae48", gold="#b8892a", deep="#8a6214")
+# (28 November, her words: "make give me a preview of Phaistos in the same colour as Carpe Diem's sticky notes' Primrose pastel yellow colour, it is
+# the closest to what I want the colour to be": Primrose is #fbf3cf to #f2e6a8; the ground white; by night black and gold)
+# (28 November, later: "Why would you just give me a harsh yellow background and white keys???": the yellow is no longer the ground. The
+# ground is near white with Primrose light at two corners, as Ingenium's is lit with lilac; Primrose is the heads' desk, the page you are on
+# and the keys' underside; the main key is gold; the dark tones are neutral, never brown)
+P = dict(bg="#fcfbf6", side="#ffffff", top="#ffffff", card="#ffffff", key="#fbf3cf", edge="#d9c27a", gold="#c99a2e", deep="#9b7516")
 
 
 def rgb(h):
@@ -47,9 +53,10 @@ def mix(a, b, t):
 
 def variables(p):
     W, bg, card, key, edge, gold, deep = "#ffffff", p["bg"], p["card"], p["key"], p["edge"], p["gold"], p["deep"]
-    d = {"serif": "-apple-system,BlinkMacSystemFont,\"Segoe UI\",Inter,\"Helvetica Neue\",Arial,sans-serif", "accent": deep, "accent-deep": "#6f4e0e", "accent-bright": gold,
-         "accent-soft": "rgba(242,210,122,0.32)", "accent-softer": "rgba(242,210,122,0.16)", "accent-line-rgb": rgbs(edge),
-         "fill-hi": "#fff6d6", "fill-mid": "#f2d27a", "fill-lo": edge,
+    # (the family's own serif for titles and sections, as Ingenium's: the old sans in its place made every title plain)
+    d = {"accent": deep, "accent-deep": "#7d5e10", "accent-bright": gold,
+         "accent-soft": "rgba(240,214,128,0.32)", "accent-softer": "rgba(240,214,128,0.18)", "accent-line-rgb": rgbs(edge),
+         "fill-hi": "#f8e29c", "fill-mid": "#edcb6c", "fill-lo": "#dbb04a",
          "bg": bg, "bg-2": "#f6f1e3", "card": card, "card-hi": W, "card-lo": "#fbf8ef", "cl-solid": "#fffdf8",
          "ink-1": INK, "ink-2": INK2, "ink-3": INK3, "ink-body": INK, "hairline": "rgba(150,112,30,0.14)", "hairline-soft": "rgba(150,112,30,0.08)",
          "glass": "rgba(255,255,255,0.74)", "glass-strong": "rgba(255,255,255,0.92)", "glass-border": "rgba(150,112,30,0.12)",
@@ -75,8 +82,8 @@ def fixed(p):
     """the purples the page uses most, moved first: its jewel purple to the logo's deep gold, its purple-tinted shades to warm ones,
     its pale lilacs to white and pastel yellow"""
     W, key, edge, bg, card, gold, deep = "#ffffff", p["key"], p["edge"], p["bg"], p["card"], p["gold"], p["deep"]
-    return [("#6a3fb5", deep), ("#6A3FB5", deep), ("106,63,181", rgbs(edge)), ("106, 63, 181", rgbs(edge)), ("#4e2c8a", "#6f4e0e"), ("#8a63d2", gold),
-            ("#7348be", gold), ("#5d37a1", deep), ("#4b2a86", "#6f4e0e"), ("#3a2070", "#4a3510"), ("#9a7ddc", "#e2bd62"),
+    return [("#6a3fb5", deep), ("#6A3FB5", deep), ("106,63,181", rgbs(edge)), ("106, 63, 181", rgbs(edge)), ("#4e2c8a", INK), ("#8a63d2", gold),
+            ("#7348be", gold), ("#5d37a1", deep), ("#4b2a86", INK), ("#3a2070", INK), ("#9a7ddc", "#e2bd62"),
             ("#7a56c8", gold), ("179,155,234", rgbs("#f2d27a")), ("#b39bea", "#f2d27a"), ("42,20,80", SHADE), ("40,22,68", SHADE), ("34,26,46", SHADE),
             ("60,30,110", SHADE), ("59,32,102", SHADE), ("71,43,127", SHADE), ("#221a2e", INK), ("#2b2438", INK), ("#4a4358", INK2), ("#6c6579", INK3),
             ("#f5f3f7", bg), ("#efeaf4", "#f6f1e3"), ("#faf8fc", card), ("#eee8f4", "#fbf8ef"), ("#f4f0fa", card), ("#f9f7fc", "#fffdf8"),
@@ -84,14 +91,14 @@ def fixed(p):
 
 
 def by_lightness(p, L):
-    """a purple of this lightness, in Phaistos's palette: white, then pastel yellow, then the logo's gold, then its deep gold, then the ink"""
+    """a purple of this lightness, in Phaistos's palette: white, then pastel yellow, then the logo's gold; a dark one a neutral grey
+    (a dark gold reads as brown, and brown is not wanted)"""
     W = "#ffffff"
     if L >= 0.92: return mix("#fffdf8", W, min(1, (L - 0.92) / 0.08))
     if L >= 0.80: return mix(p["key"], "#fffdf8", (L - 0.80) / 0.12)
-    if L >= 0.62: return mix("#e2bd62", p["key"], (L - 0.62) / 0.18)
-    if L >= 0.42: return mix(p["deep"], "#e2bd62", (L - 0.42) / 0.20)
-    if L >= 0.25: return mix("#4a3510", p["deep"], (L - 0.25) / 0.17)
-    return mix("#16130d", INK, L / 0.25)
+    if L >= 0.62: return mix("#e6c66a", p["key"], (L - 0.62) / 0.18)
+    if L >= 0.45: return mix(p["gold"], "#e6c66a", (L - 0.45) / 0.17)
+    return mix("#141414", "#4a4a48", L / 0.45)
 
 
 def once(s, old, new, what):
@@ -119,6 +126,21 @@ def pictures_of(key):
             sys.exit("make_phaistos.py: icons/%s/%s is missing: run  node make_icons.js %s" % (key, f, key))
     icon = Image.open(os.path.join(d, "icon_1024.png")).convert("RGBA")
     logo = Image.open(os.path.join(d, "logo_1024.png")).convert("RGBA")
+    rd = os.path.join(HERE, "renders", key)
+    if os.path.exists(os.path.join(rd, "logo_1024.png")):
+        # the logo in real gold (gold_render.py), the same everywhere; the iPhone and iPad tile is Primrose with the gold logo on it
+        logo = Image.open(os.path.join(rd, "logo_1024.png")).convert("RGBA")
+        from PIL import ImageDraw
+        tile = Image.new("RGBA", (1024, 1024), (0, 0, 0, 0))
+        grad = Image.new("RGBA", (1024, 1024))
+        top, bot = (251, 243, 207), (242, 230, 168)
+        for y in range(1024):
+            t = y / 1023; c = tuple(round(top[i] + (bot[i] - top[i]) * t) for i in range(3)) + (255,)
+            ImageDraw.Draw(grad).line([(0, y), (1023, y)], fill=c)
+        maskt = Image.new("L", (1024, 1024), 0); ImageDraw.Draw(maskt).rounded_rectangle((0, 0, 1023, 1023), 228, fill=255)
+        tile.paste(grad, (0, 0), maskt)
+        small = logo.resize((820, 820), Image.LANCZOS); tile.alpha_composite(small, (102, 96))
+        icon = tile
 
     def url(im, n, kind="PNG"):
         b = io.BytesIO()
@@ -229,9 +251,24 @@ def build(gift, out, key="tripod", log=print):
     phl = open(os.path.join(HERE, "phl.js"), encoding="utf-8").read()
     run = open(os.path.join(HERE, "runtime.js"), encoding="utf-8").read()
     emb = json.load(open(os.path.join(HERE, "emblems.json"), encoding="utf-8"))
+    rd = os.path.join(HERE, "renders", key)
+    def uri(f, mime):
+        raw = open(os.path.join(rd, f), "rb").read()
+        clean = NP.recolour_picture(raw, mime)          # the renders too are read for a stray tinted pixel at an edge
+        if clean is not None:
+            raw, mime = clean
+        return "data:%s;base64,%s" % (mime, base64.b64encode(raw).decode("ascii"))
+    # (the gold painted as Vocatio's compass is painted, medal_render.py: each page's drawing a medallion, pearl by day and black enamel by night)
+    EMB = ("chat", "code", "models", "blend", "guide", "settings")
+    gold = {"frames": uri("logo_frames.webp", "image/webp"), "n": 32, "sweep": 24,
+            "emblems": {k: uri("emblem_%s.png" % k, "image/png") for k in EMB},
+            "emblems_n": {k: uri("emblem_%s_n.png" % k, "image/png") for k in EMB if os.path.exists(os.path.join(rd, "emblem_%s_n.png" % k))}}
     design = open(os.path.join(HERE, "design.css"), encoding="utf-8").read()
+    # the sheets go in without their notes: what she said while it was made stays in the builder, never in the app she gives
+    nocom = lambda c: re.sub(r"/\*(?!PHX_)[\s\S]*?\*/", "", c)
+    design, look, court = nocom(design), nocom(look), nocom(court)
     run = (run.replace("/*PHX_LOGO*/null", json.dumps(L)).replace('/*PHX_WORD*/""', json.dumps(word)).replace('/*PHX_LEDE*/""', json.dumps(LEDE))
-           .replace("/*PHX_EMB*/null", json.dumps(emb, separators=(",", ":"))))
+           .replace("/*PHX_EMB*/null", json.dumps(emb, separators=(",", ":"))).replace("/*PHX_GOLD*/null", json.dumps(gold, separators=(",", ":"))))
     # its name, its icons, its colour in the window's frame
     s = once(s, "document.write('<link rel=\"icon\" type=\"image/png\" sizes=\"64x64\" href=\"'+I[0]+'\"><link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"'+I[1]+'\">');",
              "", "Ingenium's own icons")
@@ -257,6 +294,10 @@ def build(gift, out, key="tripod", log=print):
     i = s.rfind("</body>")
     s = (s[:i] + '<style id="phaistos-design">' + design + '</style>\n<script id="phaistos-phl">' + phl.replace("</", "<\\/") + "</script>\n<script id=\"phaistos-run\">"
          + run.replace("</script", "<\\/script") + "</script>\n" + s[i:])
+    bare = re.sub(B64, "", s).lower()
+    for w in ("lakay", "clavis"):
+        if re.search(r"(?<![a-z0-9+/])%s" % w, bare):
+            sys.exit("make_phaistos.py: %s is named in the app; Phaistos carries nothing of hers" % w)
     left = NP.check(s)
     if left:
         for what, at in left[:40]:

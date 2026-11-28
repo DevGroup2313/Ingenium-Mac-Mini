@@ -6,13 +6,13 @@
 (function (W) {
   "use strict";
   var D = W.document;
-  var LOGO = /*PHX_LOGO*/null, WORD = /*PHX_WORD*/"", LEDE = /*PHX_LEDE*/"", EMB = /*PHX_EMB*/null;
+  var LOGO = /*PHX_LOGO*/null, WORD = /*PHX_WORD*/"", LEDE = /*PHX_LEDE*/"", EMB = /*PHX_EMB*/null, GOLD = /*PHX_GOLD*/null;
   var KEEP = { home: 1, chat: 1, code: 1, models: 1, blend: 1, guide: 1, settings: 1 };
   /* Home's four doors, each with its own gold emblem (emblems.py) */
-  var TILES = [["chat", "Chat", "Talk with a mind on this device, in your own words."],
-    ["code", "Code", "Make and change small apps, with a mind beside you."],
-    ["models", "Mentes", "Choose the minds that answer, and keep them on this device."],
-    ["blend", "Concordia", "Ask several minds at once, and see where they agree."]];
+  var TILES = [["chat", "Chat", "Talk with a mind on this device, in your own words.", "Start a conversation"],
+    ["code", "Code", "Make and change small apps, with a mind beside you.", "Open Code"],
+    ["models", "Mentes", "Choose the minds that answer, and keep them on this device.", "Choose a mind"],
+    ["blend", "Concordia", "Ask several minds at once, and see where they agree.", "Start a blend"]];
   var ROMAN = { "I": "1", "II": "2", "III": "3", "IV": "4" };
   var HIDE_CH = { "Home": 1, "Vesta": 1, "Your devices": 1, "Making things": 1, "Ingenia": 1, "Scholarship": 1, "The side buttons": 1 };
   /* its own words where the page it is made from speaks of a desk, an orb or the name it came with */
@@ -21,9 +21,10 @@
     [/Everything is sealed until its profile signs in again\./g, "Everything stays locked until its person signs in again."],
     [/Each profile opens as its owner chose\./g, "Each person's space opens as its owner chose."],
     [/\bstep I\b/g, "step 1"], [/\bstep II\b/g, "step 2"], [/\bstep III\b/g, "step 3"], [/\bstep IV\b/g, "step 4"],
-    [/\bIngenium\b/g, "Phaistos"], [/\bINGENIUM\b/g, "PHAISTOS"]];
+    [/\bIngenium\b/g, "Phaistos"], [/\bINGENIUM\b/g, "PHAISTOS"],
+    [/[\u{1F331}\u{1F33F}\u{1F332}\u{1F333}\u{1F340}\u{1F343}\u{1F49A}\u{1F7E2}\u{1F96C}]/gu, "\u2726"], [/\u2705/g, "\u2713"]];   /* no green, even in a small picture */
   function say(v) { for (var i = 0; i < SAY.length; i++) v = v.replace(SAY[i][0], SAY[i][1]); return v; }
-  var TEST = /Ingenium|INGENIUM|Press your orb|your desk|sealed until its profile|Each profile opens|\bstep (?:I|II|III|IV)\b/;
+  var TEST = /Ingenium|INGENIUM|Press your orb|your desk|sealed until its profile|Each profile opens|\bstep (?:I|II|III|IV)\b|[\u{1F331}\u{1F33F}\u{1F332}\u{1F333}\u{1F340}\u{1F343}\u{1F49A}\u{1F7E2}\u{1F96C}\u2705]/u;
   function skip(n) {
     for (var p = n.parentNode; p && p.nodeType === 1; p = p.parentNode) {
       var t = p.tagName; if (t === "SCRIPT" || t === "STYLE" || t === "TEXTAREA" || t === "svg" || t === "CODE" || t === "PRE") return true;
@@ -41,14 +42,63 @@
     [].forEach.call(els, function (e) { ["title", "aria-label", "placeholder"].forEach(function (a) { var v = e.getAttribute(a); if (v && TEST.test(v)) e.setAttribute(a, say(v)); }); });
   }
   function logo(host, size, cls) { var e = W.PHL.make(LOGO, { host: host, size: size || 0, cls: cls || "" }); e.classList.add("ph-lamp"); return e; }
+  /* ---------- the logo in real gold (gold_render.py), and the pages' emblems: living keys, as Ingenium's seals are ----------
+     Her words: "I want to keep its signature look intact and have it be animated and clickable like Ingenium's logo button. I want
+     Phaistos' logo buttons to be interactive and amusing in the same way that Ingenium's logo buttons are thoughout the app".
+     Under the pointer it lifts and leans toward it, and the light runs across it; pressed, it sinks; let go, it does one of its
+     small turns (a hop, a twirl, a wobble, a bow, a spin); at rest the light passes over it now and then. Never a glow at rest. */
+  var FX = ["hop", "twirl", "wobble", "bow", "spin"], lastFx = "";
+  function still() { try { return W.matchMedia("(prefers-reduced-motion: reduce)").matches || D.body.getAttribute("data-motion") === "minimal"; } catch (e) { return false; } }
+  function shine(el) { if (!el.__sweep || still()) return; el.classList.remove("phx-shine"); void el.offsetWidth; el.classList.add("phx-shine"); clearTimeout(el.__st); el.__st = setTimeout(function () { el.classList.remove("phx-shine"); }, 1250); }
+  function flourish(el) {
+    if (still()) return;
+    var k; do { k = FX[Math.floor(Math.random() * FX.length)]; } while (k === lastFx && FX.length > 1); lastFx = k;
+    FX.forEach(function (f) { el.classList.remove("phx-fx-" + f); }); void el.offsetWidth; el.classList.add("phx-fx-" + k);
+    clearTimeout(el.__ft); el.__ft = setTimeout(function () { el.classList.remove("phx-fx-" + k); }, 1000);
+    try { if (W.IngSound && typeof W.IngSound.play === "function") W.IngSound.play("keys"); } catch (e) {}
+    shine(el);
+  }
+  function wireGold(el) {
+    el.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { el.classList.add("phx-hov"); shine(el); } });
+    el.addEventListener("pointermove", function (e) {
+      if (e.pointerType !== "mouse" || still()) return; var r = el.getBoundingClientRect(); if (!r.width) return;
+      el.style.setProperty("--ry", (((e.clientX - r.left) / r.width - .5) * 26).toFixed(1) + "deg");
+      el.style.setProperty("--rx", (-((e.clientY - r.top) / r.height - .5) * 22).toFixed(1) + "deg");
+    });
+    el.addEventListener("pointerleave", function () { el.classList.remove("phx-hov", "phx-down"); el.style.setProperty("--rx", "0deg"); el.style.setProperty("--ry", "0deg"); });
+    el.addEventListener("pointerdown", function () { el.classList.add("phx-down"); });
+    el.addEventListener("pointerup", function () { el.classList.remove("phx-down"); flourish(el); });
+    el.addEventListener("pointercancel", function () { el.classList.remove("phx-down", "phx-hov"); });
+    el.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") flourish(el); });
+  }
+  function goldLogo(size, label, tag) {
+    /* never a <button>: a page's own rules paint every button (by night, a dark square round the logo); it is a plain element that acts as a key */
+    var el = D.createElement("span");
+    if (tag === "span") el.setAttribute("role", "img"); else { el.setAttribute("role", "button"); el.setAttribute("tabindex", "0"); }
+    el.className = "phx-gold phx-gold-logo"; el.setAttribute("aria-label", label || "Phaistos"); el.style.setProperty("--g", size + "px");
+    el.innerHTML = '<span class="phx-gold-tilt"><span class="phx-gold-img"></span></span>';
+    var im = el.querySelector(".phx-gold-img"); im.style.backgroundImage = "url(" + GOLD.frames + ")";
+    el.__sweep = true; wireGold(el); return el;
+  }
+  function emblem(k, size) {
+    var el = D.createElement("span"); el.className = "phx-gold phx-emb"; el.setAttribute("aria-hidden", "true"); el.style.setProperty("--g", size + "px"); el.setAttribute("data-k", k);
+    el.innerHTML = '<span class="phx-gold-tilt"><img class="phx-gold-pic phx-d" alt="" draggable="false"><img class="phx-gold-pic phx-n" alt="" draggable="false"><i class="phx-glint" aria-hidden="true"></i></span>';
+    var im = el.querySelectorAll("img"); im[0].src = GOLD.emblems[k]; im[1].src = (GOLD.emblems_n && GOLD.emblems_n[k]) || GOLD.emblems[k];
+    el.style.setProperty("--md-d", (Math.random() * 6).toFixed(1) + "s"); wireGold(el); return el;
+  }
+  /* at rest, now and then, the light passes over the logo where it can be seen */
+  setInterval(function () {
+    if (still() || D.hidden) return;
+    [].forEach.call(D.querySelectorAll(".phx-gold-logo"), function (el) { if (el.offsetParent && !el.classList.contains("phx-hov") && Math.random() < .55) shine(el); });
+  }, 7000);
   function brand() {
     var b = D.querySelector(".topbar .brand");
     if (b && !b.querySelector(".ph-brand")) {
-      var s = D.createElement("span"); s.className = "ph-brand"; s.appendChild(logo(b, 0)); s.insertAdjacentHTML("beforeend", WORD); b.appendChild(s);
+      var s = D.createElement("span"); s.className = "ph-brand"; s.appendChild(goldLogo(28, "Phaistos", "span")); s.insertAdjacentHTML("beforeend", '<span class="phx-brandname">Phaistos</span>'); b.appendChild(s);
       b.title = "Phaistos"; b.setAttribute("aria-label", "Phaistos: open the welcome");
     }
     var seal = D.getElementById("introSeal");
-    if (seal && !seal.querySelector(".ph-lamp")) { [].forEach.call(seal.children, function (c) { c.style.display = "none"; }); var l = logo(seal, 0); l.style.width = l.style.height = "100%"; seal.appendChild(l); }
+    if (seal && !seal.querySelector(".phx-gold")) { [].forEach.call(seal.children, function (c) { c.style.display = "none"; }); var sw = Math.round(seal.getBoundingClientRect().width) || 96; seal.appendChild(goldLogo(sw, "Phaistos", "span")); }
   }
   /* ---------- the courtyard's head: the logo, the wordmark, the day and the words, kept in step with the sign-in's own ---------- */
   var DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
@@ -60,9 +110,8 @@
     var mk = head.querySelector(".phx-mark");
     if (!mk) {
       mk = D.createElement("div"); mk.className = "phx-mark";
-      var key = logo(null, 96); key.setAttribute("role", "button"); key.setAttribute("tabindex", "0"); key.setAttribute("aria-label", "Phaistos. Press it for fun.");
-      key.addEventListener("click", function () { try { var s = st.querySelector(".r175-seal"); if (s) s.click(); } catch (e) {} });
-      mk.appendChild(key); mk.insertAdjacentHTML("beforeend", WORD.replace('class="ph-word"', 'class="phx-word"'));
+      var key = goldLogo(96, "Phaistos. Press it for fun.");
+      mk.appendChild(key); mk.insertAdjacentHTML("beforeend", '<span class="phx-word">Phaistos</span>');   /* the name in the family's serif, as in the top bar */
       var dy = D.createElement("div"); dy.className = "phx-day"; var h = D.createElement("h1"); h.className = "phx-hello"; var p = D.createElement("p"); p.className = "phx-sub";
       head.insertBefore(mk, head.firstChild); head.appendChild(dy); head.appendChild(h); head.appendChild(p);
     }
@@ -74,13 +123,12 @@
     try { var hb = Math.round(head.getBoundingClientRect().bottom); if (hb > 0 && st.__hb !== hb) { st.__hb = hb; st.style.setProperty("--phx-hb", hb + "px"); } } catch (e) {}
   }
   /* ---------- Phaistos's own pages: Home, and a plaque with its emblem at the head of each ---------- */
-  function emblem(k, size) { var e = W.PHL.make(EMB[k], { size: size || 0 }); e.classList.add("phx-emb"); return e; }
   function setText(root, sel, t) { var e = root.querySelector(sel); if (e && e.textContent !== t) e.textContent = t; }
   function go(page) { var b = D.querySelector('.dock .nav-btn[data-page="' + page + '"]'); if (b) b.click(); }
   function greet() { var h = new Date().getHours(); return h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening"; }
   function art(host, k, size) {
     if (!host || host.querySelector(":scope > .phx-pl-art")) return;
-    var a = D.createElement("div"); a.className = "phx-pl-art"; a.appendChild(emblem(k, size || 186)); host.appendChild(a);
+    var a = D.createElement("div"); a.className = "phx-pl-art"; a.appendChild(emblem(k, size || 132)); host.appendChild(a);
   }
   function eyebrow(words, t) { if (!words || words.querySelector(":scope > .phx-eyebrow")) return; var e = D.createElement("div"); e.className = "phx-eyebrow"; e.textContent = t; words.insertBefore(e, words.firstChild); }
   function home() {
@@ -88,20 +136,26 @@
     var box = pg.querySelector(".phx-home");
     if (!box) {
       box = D.createElement("section"); box.className = "phx-home";
-      box.innerHTML = '<div class="phx-plaque"><div class="phx-pl-words"><div class="phx-eyebrow"></div><h1 class="phx-title"></h1><p class="phx-lede"></p>' +
-        '<div class="phx-keys"></div><p class="phx-small"></p></div></div><div class="phx-tiles" role="list"></div>';
-      var a = D.createElement("div"); a.className = "phx-pl-art"; var lg = logo(null, 186); lg.setAttribute("role", "img"); lg.setAttribute("aria-label", "Phaistos"); a.appendChild(lg);
-      box.querySelector(".phx-plaque").appendChild(a);
+      /* Ingenium's own head (as its Ingenia head is made): the words and keys at the left, the gold logo standing free at the right */
+      box.innerHTML = '<div class="phx-plaque phx-hero"><div class="phx-pl-words"><div class="phx-eyebrow"></div><h1 class="phx-title"></h1><p class="phx-lede"></p>' +
+        '<div class="phx-keys"></div><div class="phx-paper" hidden><span>Next</span><p class="phx-small"></p></div><p class="phx-hint">Press the golden \u03a6 for a little surprise.</p></div>' +
+        '<div class="phx-pl-art"></div></div><div class="phx-tiles" role="list"></div>';
+      box.querySelector(".phx-pl-art").appendChild(goldLogo(200, "Phaistos. Press it for fun."));
       var tiles = box.querySelector(".phx-tiles");
+      /* each room a card: its medallion, its name in the serif, what it is for, and its key (the whole card opens it too) */
       TILES.forEach(function (t) {
-        var b = D.createElement("button"); b.type = "button"; b.className = "phx-tile"; b.setAttribute("role", "listitem");
-        b.appendChild(emblem(t[0], 92));
-        b.insertAdjacentHTML("beforeend", '<span class="phx-tile-name"></span><span class="phx-tile-says"></span><span class="phx-tile-go" aria-hidden="true">\u203a</span>');
+        var b = D.createElement("article"); b.className = "phx-tile"; b.setAttribute("role", "listitem");
+        b.appendChild(emblem(t[0], 84));
+        b.insertAdjacentHTML("beforeend", '<span class="phx-tile-name"></span><span class="phx-tile-says"></span><span class="phx-tile-keys"><button type="button" class="btn phx-key phx-tile-key"></button></span>');
         b.querySelector(".phx-tile-name").textContent = t[1]; b.querySelector(".phx-tile-says").textContent = t[2];
-        b.setAttribute("aria-label", t[1] + ": " + t[2]);
-        b.addEventListener("click", function () { go(t[0]); });
+        var kb = b.querySelector(".phx-tile-key"); kb.textContent = t[3]; kb.setAttribute("aria-label", t[3] + ": " + t[1]);
+        b.addEventListener("click", function (e) { if (e.target.closest(".phx-gold")) return; go(t[0]); });
         tiles.appendChild(b);
       });
+      /* what Phaistos keeps, said once, plainly (as Carpe Diem says it is offline by design) */
+      var keep = D.createElement("div"); keep.className = "phx-keep";
+      keep.innerHTML = '<span class="phx-keep-mark" aria-hidden="true">\u2726</span><div><b>On this device</b><p>Your conversations, the minds you keep and your settings stay on this device.</p></div>';
+      box.appendChild(keep);
       hx.parentNode.insertBefore(box, hx);
     }
     setText(box, ".phx-eyebrow", today());
@@ -115,19 +169,20 @@
     if (keys.__sig !== sig) {
       keys.__sig = sig; keys.innerHTML = "";
       src.forEach(function (b, i) {
-        var k = D.createElement("button"); k.type = "button"; k.className = "phx-key" + (i === 0 ? " gold" : ""); k.textContent = say(b.textContent.trim());
+        var k = D.createElement("button"); k.type = "button"; k.className = "phx-key btn" + (i === 0 ? " gold primary" : ""); k.textContent = say(b.textContent.trim());
         k.addEventListener("click", function () { b.click(); }); keys.appendChild(k);
       });
     }
-    var np = nx ? nx.querySelector("p") : null; setText(box, ".phx-small", np ? say(np.textContent.trim()) : "");
+    var np = nx ? nx.querySelector("p") : null, note = np ? say(np.textContent.trim()) : "";
+    setText(box, ".phx-small", note); var pp = box.querySelector(".phx-paper"); if (pp && pp.hidden !== !note) pp.hidden = !note;
   }
   function plaque(page, k, brow) {
     var sec = D.getElementById("page-" + page); if (!sec) return;
     var h = sec.querySelector(":scope > .page-title"), l = sec.querySelector(":scope > .lede"), pq = sec.querySelector(":scope > .phx-plaque");
     if (!pq) {
-      pq = D.createElement("div"); pq.className = "phx-plaque";
+      pq = D.createElement("div"); pq.className = "phx-plaque phx-compact";
       pq.innerHTML = '<div class="phx-pl-words"><div class="phx-eyebrow"></div><h1 class="phx-title"></h1><p class="phx-lede"></p></div>';
-      art(pq, k, 170); sec.insertBefore(pq, h || sec.firstChild);
+      art(pq, k, 150); sec.insertBefore(pq, h || sec.firstChild);
     }
     setText(pq, ".phx-eyebrow", brow); setText(pq, ".phx-title", h ? h.textContent.trim() : ""); setText(pq, ".phx-lede", l ? say(l.textContent.trim()) : "");
   }
@@ -141,13 +196,13 @@
       var nx = e.nextElementSibling; if (!nx || !/^Good (morning|afternoon|evening)/.test((nx.textContent || "").trim())) return;
       if (e.style.display !== "none") e.style.display = "none";
       if (!e.previousElementSibling || !e.previousElementSibling.classList.contains("phx-hello-art")) {
-        var a = D.createElement("div"); a.className = "phx-hello-art"; a.appendChild(emblem(k, 108)); e.parentNode.insertBefore(a, e);
+        var a = D.createElement("div"); a.className = "phx-hello-art"; a.appendChild(emblem(k, 84)); e.parentNode.insertBefore(a, e);
       }
     });
   }
   function heads() {
-    var tm = D.querySelector("#page-models .tr-head"); if (tm) { art(tm, "models"); eyebrow(D.querySelector("#page-models .tr-words"), "Minds"); }
-    var tb = D.querySelector("#page-blend .bx-head"); if (tb) { art(tb, "blend"); eyebrow(D.querySelector("#page-blend .bx-words"), "Minds"); }
+    var tm = D.querySelector("#page-models .tr-head"); if (tm) { art(tm, "models", 236); eyebrow(D.querySelector("#page-models .tr-words"), "Minds"); }
+    var tb = D.querySelector("#page-blend .bx-head"); if (tb) { art(tb, "blend", 236); eyebrow(D.querySelector("#page-blend .bx-words"), "Minds"); }
     [].forEach.call(D.querySelectorAll("#page-blend .bx-steps li *"), function (e) { if (e.children.length) return; var n = ROMAN[(e.textContent || "").trim()]; if (n) e.textContent = n; });
     plaque("guide", "guide", "Help"); plaque("settings", "settings", "Help");
     hello("chat", "chat"); hello("code", "code");
@@ -187,7 +242,7 @@
     var acc = getComputedStyle(D.documentElement).getPropertyValue("--accent").trim(); if (!acc) return;
     var d = D.createElement("i"); d.style.color = acc; D.body.appendChild(d); var A = getComputedStyle(d).color; d.remove();
     [].forEach.call(D.querySelectorAll("button,[role=button],a.btn,.chip,.rm-tab,.rm-step"), function (e) {
-      if (!e.offsetParent || e.classList.contains("ph-keyfix") || e.closest(".sio-orb,.phl,#sioStage")) return;
+      if (!e.offsetParent || e.classList.contains("ph-keyfix") || e.classList.contains("rm-tab") || e.closest(".sio-orb,.phl,#sioStage")) return;
       var cs = getComputedStyle(e);
       if (cs.backgroundColor === A || (cs.backgroundImage || "").indexOf(A) >= 0 || cs.color === "rgb(255, 255, 255)") e.classList.add("ph-keyfix");
     });
@@ -207,7 +262,7 @@
     try { brand(); } catch (e) {} try { court(); } catch (e) {} try { welcome(); } catch (e) {} try { groups(); } catch (e) {}
     try { home(); } catch (e) {} try { heads(); } catch (e) {}
     try { if (q) q.forEach(rename); else rename(D.body); } catch (e) {}
-    try { guide(); } catch (e) {} try { keys(); } catch (e) {} try { bar(); } catch (e) {} try { type(); } catch (e) {}
+    try { guide(); } catch (e) {} try { keys(); } catch (e) {} try { bar(); } catch (e) {}   /* (its titles keep their serif now: the old turning of serif titles into sans is gone) */
     if (D.title !== "Phaistos") D.title = "Phaistos";
   }
   var Q = [], due = 0;

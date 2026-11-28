@@ -34,8 +34,11 @@ def is_purple(r, g, b):
 
 
 def warm_grey(r, g, b):
+    """a greyish lilac, as a neutral grey of the same lightness: dark ones with no hue at all (a dark yellowish grey reads as olive
+    green), light ones with only the faintest warmth"""
     h, l, s = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
-    x = colorsys.hls_to_rgb(48 / 360, l, min(s, 0.16) * 0.7)
+    warmth = min(s, 0.12) * 0.45 * max(0.0, min(1.0, (l - 0.55) / 0.35))
+    x = colorsys.hls_to_rgb(32 / 360, l, warmth)
     return tuple(round(v * 255) for v in x)
 
 

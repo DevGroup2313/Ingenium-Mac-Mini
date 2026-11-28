@@ -29,7 +29,7 @@
     var c = Math.max(r, g, b) - Math.min(r, g, b); if (c < 6) return null;
     var x = hls(r, g, b); if (x[0] < 230 || x[0] > 332) return null;
     if (c >= 48 && x[2] > 0.25 && STOPS.length === 101) { var h = STOPS[Math.max(0, Math.min(100, Math.round(x[1] * 100)))]; return [parseInt(h.substr(1, 2), 16), parseInt(h.substr(3, 2), 16), parseInt(h.substr(5, 2), 16)]; }
-    return fromHls(48, x[1], Math.min(x[2], 0.16) * 0.7);
+    return fromHls(32, x[1], Math.min(x[2], 0.12) * 0.45 * Math.max(0, Math.min(1, (x[1] - 0.55) / 0.35)));   /* dark: no hue at all */
   }
   function parse(v) {
     var t = v.trim().toLowerCase(), m;
