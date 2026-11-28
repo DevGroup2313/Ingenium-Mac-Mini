@@ -1,0 +1,240 @@
+/* ============ PHAISTOS · ITS OWN DESIGN: polished gold, pastel yellow, white acrylic (28 November 2026) ============
+   Her words: "I was very clear about not wanting Phaistos to be a replica of Ingenium with no unique designs. Phaistos does not have a
+   purple galaxy and constellation theme design display so the orbiting spheres do not go here"; "gold to match the logo colour with some
+   light pastel yellow colour accents and white acrylic design weaved into it ... Please do it right."
+   So: the ground is a warm white lit with a soft pastel yellow; every surface is white acrylic (frosted, with a bright top edge and a
+   fine gold inlay); the keys are the logo's polished gold, raised on their own edge, rising under the pointer and pressing down, never
+   brightening; each page has a plaque of its own with its gold emblem (emblems.py), and Home is Phaistos's own (runtime.js), with no
+   orbit, no stars, no Roman date and none of Ingenium's rooms. This sheet stands after all of the page's own, so it has the last word. */
+:root{
+  --px-ink:#2a251c;--px-ink-2:#5f574a;--px-ink-3:#8f8575;
+  --px-gold-hi:#fff6d6;--px-gold-1:#f2d27a;--px-gold-2:#d8ae48;--px-gold-3:#b8892a;--px-gold-4:#8a6214;--px-gold-5:#6f4e0e;
+  --px-pastel:#fbefd0;--px-pastel-2:#f6e1ac;--px-pastel-3:#fdf8ea;--px-light:251,239,208;
+  --px-ground:#fbf9f2;
+  --px-acrylic:linear-gradient(180deg,rgba(255,255,255,.9) 0%,rgba(255,255,255,.72) 100%);
+  --px-acrylic-solid:linear-gradient(180deg,#ffffff 0%,#fefcf6 100%);
+  --px-raise:inset 0 1px 0 rgba(255,255,255,.98),inset 0 0 0 1px rgba(255,255,255,.5),0 0 0 1px rgba(160,122,36,.13),0 1px 2px rgba(110,80,16,.06),0 16px 34px -18px rgba(110,80,16,.32);
+  --px-raise-hi:inset 0 1px 0 rgba(255,255,255,.98),inset 0 0 0 1px rgba(255,255,255,.5),0 0 0 1px rgba(160,122,36,.18),0 2px 4px rgba(110,80,16,.07),0 24px 44px -18px rgba(110,80,16,.38);
+  --px-gold-face:linear-gradient(180deg,#fefaec 0%,#fbefcd 55%,#f6e3b0 100%);
+  --px-gold-key:inset 0 1px 0 #ffffff,0 0 0 1px #e2c784,0 2px 0 #dcbf74,0 6px 14px -6px rgba(110,80,16,.22);
+  --px-gold-key-hi:inset 0 1px 0 #ffffff,0 0 0 1px #e2c784,0 4px 0 #dcbf74,0 12px 20px -8px rgba(110,80,16,.24);
+  --px-gold-key-down:inset 0 1px 0 #ffffff,0 0 0 1px #e2c784,0 1px 0 #dcbf74,0 2px 4px -1px rgba(110,80,16,.2);
+  --px-plain-key:inset 0 1px 0 #fff,0 0 0 1px rgba(160,122,36,.22),0 2px 0 #e8d7a6,0 8px 14px -8px rgba(110,80,16,.3);
+  --px-plain-key-hi:inset 0 1px 0 #fff,0 0 0 1px rgba(160,122,36,.3),0 4px 0 #e8d7a6,0 14px 20px -10px rgba(110,80,16,.32);
+  --px-plain-key-down:inset 0 1px 0 #fff,0 0 0 1px rgba(160,122,36,.3),0 1px 0 #e8d7a6,0 2px 4px -1px rgba(110,80,16,.25);
+  --px-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,"Helvetica Neue",Arial,sans-serif;
+  --px-spring:cubic-bezier(.34,1.35,.64,1);
+}
+/* by night: black lacquer, smoked acrylic, and the same polished gold; ivory lettering; the champagne light kept, low */
+html body[data-theme="night"]{
+  --px-ink:#f4ecd6;--px-ink-2:#d3c8ad;--px-ink-3:#9f947c;--px-ground:#110f0b;
+  --px-pastel:#3b3322;--px-pastel-2:#4b4128;--px-pastel-3:#1d1a13;--px-light:216,174,72;
+  --px-acrylic:linear-gradient(180deg,rgba(50,44,32,.84) 0%,rgba(32,28,21,.78) 100%);
+  --px-acrylic-solid:linear-gradient(180deg,#2d281d 0%,#231f17 100%);
+  --px-raise:inset 0 1px 0 rgba(255,232,170,.12),inset 0 0 0 1px rgba(255,232,170,.03),0 0 0 1px rgba(216,174,72,.2),0 18px 36px -18px rgba(0,0,0,.8);
+  --px-raise-hi:inset 0 1px 0 rgba(255,232,170,.16),0 0 0 1px rgba(216,174,72,.3),0 26px 46px -18px rgba(0,0,0,.85);
+  --px-plain-key:inset 0 1px 0 rgba(255,236,180,.12),0 0 0 1px rgba(242,210,122,.22),0 2px 0 #0d0b07,0 8px 14px -8px rgba(0,0,0,.6);
+  --px-plain-key-hi:inset 0 1px 0 rgba(255,236,180,.14),0 0 0 1px rgba(242,210,122,.3),0 4px 0 #0d0b07,0 14px 20px -10px rgba(0,0,0,.6);
+  --px-plain-key-down:inset 0 1px 0 rgba(255,236,180,.1),0 0 0 1px rgba(242,210,122,.3),0 1px 0 #0d0b07,0 2px 4px -1px rgba(0,0,0,.5);
+}
+
+/* ---------- the ground: a warm white, lit from the upper left with a soft pastel yellow ---------- */
+html body{background:
+  radial-gradient(1100px 560px at 6% -14%,rgba(251,239,208,.9),rgba(251,239,208,0) 62%),
+  radial-gradient(900px 520px at 102% -10%,rgba(216,174,72,.13),rgba(216,174,72,0) 58%),
+  radial-gradient(1400px 720px at 50% 118%,rgba(251,239,208,.7),rgba(251,239,208,0) 60%),
+  linear-gradient(180deg,#fefdfa 0%,#faf6ec 100%) !important;background-attachment:fixed !important;color:var(--px-ink)}
+html body[data-theme="night"]{background:
+  radial-gradient(1100px 600px at 6% -16%,rgba(216,174,72,.13),rgba(216,174,72,0) 62%),
+  radial-gradient(900px 520px at 104% -12%,rgba(242,210,122,.06),rgba(242,210,122,0) 58%),
+  radial-gradient(1400px 760px at 50% 122%,rgba(216,174,72,.08),rgba(216,174,72,0) 60%),
+  linear-gradient(180deg,#1a1712 0%,#0f0d0a 100%) !important}
+
+/* ---------- the top bar: white acrylic, the logo and name at its left ---------- */
+html body .topbar{background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(255,255,255,.62)) !important;-webkit-backdrop-filter:blur(20px) saturate(1.3);backdrop-filter:blur(20px) saturate(1.3);
+  border-bottom:0 !important;box-shadow:inset 0 -1px 0 rgba(160,122,36,.14),0 10px 26px -22px rgba(110,80,16,.45) !important}
+html body[data-theme="night"] .topbar{background:linear-gradient(180deg,rgba(34,31,23,.86),rgba(26,24,18,.72)) !important;box-shadow:inset 0 -1px 0 rgba(242,210,122,.14),0 10px 26px -22px rgba(0,0,0,.8) !important}
+html body .topbar .ph-brand{gap:11px}
+html body .topbar .ph-brand .phl{width:50px;height:50px;margin:-9px -2px -9px -6px}
+html body .topbar .ph-word{height:20px;fill:var(--px-ink)}
+html body .topbar button:not(.brand):not(.ph-keyfix){background:var(--px-acrylic-solid) !important;color:var(--px-ink-2) !important;border:0 !important;border-radius:999px !important;
+  box-shadow:var(--px-plain-key) !important;transition:transform .22s var(--px-spring),box-shadow .22s ease !important;font-family:var(--px-sans) !important}
+html body .topbar button:not(.brand):not(.ph-keyfix):hover{transform:translateY(-1px);box-shadow:var(--px-plain-key-hi) !important}
+html body .topbar button:not(.brand):not(.ph-keyfix):active{transform:translateY(1px);box-shadow:var(--px-plain-key-down) !important;transition-duration:.08s !important}
+html body #statusDot{background:radial-gradient(circle at 35% 30%,#fff3c4,#d8ae48 60%,#8a6214) !important;box-shadow:0 0 0 1px rgba(138,98,20,.35) !important}
+
+/* ---------- the side: the pastel panel she liked in the first Phaistos ("I actually really liked the previous side navigation bar ... and its
+   pastel colour for the selected pages, I just wanted the colour to be slightly tuned not made gold!"): the same panel and the same pastel
+   key for the page you are on, its colours moved a little toward the logo's gold hue (from 51 to 45 degrees) ---------- */
+html body .dock{background:#faf3dc !important;background-image:none !important;border-radius:22px !important;border:0 !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.7) !important}
+html body .dock .grp-label{color:var(--px-ink-3) !important;font-weight:700 !important;letter-spacing:.16em !important}
+html body .dock .nav-btn{font-size:15.5px !important;padding:10px 14px !important;border-radius:14px !important;margin:3px 0 !important;font-weight:500;color:var(--px-ink) !important;
+  background:transparent !important;box-shadow:none !important;transition:transform .2s var(--px-spring),background .2s ease !important}
+html body .dock .nav-btn:not(.active):hover{background:rgba(255,255,255,.55) !important}
+html body .dock .nav-btn.active{background:#fcf1d2 !important;color:#2a251c !important;font-weight:600 !important;box-shadow:0 2px 0 #e2c784,0 5px 12px rgba(110,80,16,.10) !important}
+html body .dock .nav-btn.active::before,html body .dock .nav-btn.active::after{display:none !important}
+html body[data-theme="night"] .dock{background:#1f1b14 !important;box-shadow:inset 0 1px 0 rgba(255,232,170,.06) !important}
+html body[data-theme="night"] .dock .nav-btn:not(.active):hover{background:rgba(251,239,208,.06) !important}
+html body[data-theme="night"] .dock .nav-btn.active{background:#3a3222 !important;color:#fbefd0 !important;box-shadow:0 2px 0 #6b5220,0 5px 12px rgba(0,0,0,.35) !important}
+
+/* ---------- keys ---------- */
+html body .btn.primary,html body .btn.pri,html body button.primary,html body .ph-keyfix{background:var(--px-gold-face) !important;background-image:var(--px-gold-face) !important;color:#2a251c !important;
+  border:0 !important;box-shadow:var(--px-gold-key) !important;text-shadow:none !important;font-weight:600 !important;
+  transition:transform .22s var(--px-spring),box-shadow .22s ease !important}
+html body .btn.primary:hover,html body .btn.pri:hover,html body button.primary:hover,html body .ph-keyfix:hover{transform:translateY(-2px);box-shadow:var(--px-gold-key-hi) !important}
+html body .btn.primary:active,html body .btn.pri:active,html body button.primary:active,html body .ph-keyfix:active{transform:translateY(2px);box-shadow:var(--px-gold-key-down) !important;transition-duration:.08s !important}
+html body .btn:not(.primary):not(.pri):not(.ph-keyfix){background:var(--px-acrylic-solid) !important;color:var(--px-ink) !important;border:0 !important;box-shadow:var(--px-plain-key) !important;
+  transition:transform .22s var(--px-spring),box-shadow .22s ease !important}
+html body .btn:not(.primary):not(.pri):not(.ph-keyfix):hover{transform:translateY(-2px);box-shadow:var(--px-plain-key-hi) !important}
+html body .btn:not(.primary):not(.pri):not(.ph-keyfix):active{transform:translateY(1px);box-shadow:var(--px-plain-key-down) !important;transition-duration:.08s !important}
+/* the tabs and chips: acrylic; the one chosen a pastel yellow face in a gold edge */
+html body .rm-tab,html body .chip{background:var(--px-acrylic-solid) !important;color:var(--px-ink-2) !important;border:0 !important;box-shadow:var(--px-plain-key) !important;
+  transition:transform .22s var(--px-spring),box-shadow .22s ease !important}
+html body .rm-tab:hover,html body .chip:hover{transform:translateY(-1px);box-shadow:var(--px-plain-key-hi) !important}
+html body .rm-tab.on,html body .rm-tab.active,html body .rm-tab[aria-selected="true"],html body .chip.on,html body .chip.active{
+  background:linear-gradient(180deg,#fffcf3 0%,#f8e8bd 100%) !important;color:#5a4208 !important;box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(201,154,51,.55),0 2px 0 #e2c470,0 8px 14px -8px rgba(110,80,16,.32) !important}
+html body[data-theme="night"] .rm-tab.on,html body[data-theme="night"] .rm-tab.active,html body[data-theme="night"] .chip.on{background:linear-gradient(180deg,#4a3f22,#3a321d) !important;color:#fff1c2 !important}
+html body .seg-btn.on,html body .seg-btn.active,html body .seg-btn[aria-pressed="true"]{background:#fcf1d2 !important;color:#2a251c !important;box-shadow:0 1px 0 #e2c784,0 0 0 1px rgba(226,199,132,.7) !important}
+
+/* ---------- surfaces: white acrylic ---------- */
+html body .card{background:var(--px-acrylic) !important;-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);border:0 !important;border-radius:24px !important;box-shadow:var(--px-raise) !important}
+html body input[type="text"],html body input[type="search"],html body input[type="password"],html body input[type="email"],html body input[type="number"],html body input:not([type]),html body textarea,html body select{
+  background:rgba(255,255,255,.86) !important;color:var(--px-ink) !important;border:0 !important;border-radius:14px !important;
+  box-shadow:inset 0 1px 2px rgba(110,80,16,.10),inset 0 0 0 1px rgba(160,122,36,.2) !important}
+html body input:focus,html body textarea:focus,html body select:focus{outline:none !important;box-shadow:inset 0 1px 2px rgba(110,80,16,.10),inset 0 0 0 1px #d8ae48,0 0 0 4px rgba(242,210,122,.35) !important}
+html body[data-theme="night"] input,html body[data-theme="night"] textarea,html body[data-theme="night"] select{background:rgba(0,0,0,.3) !important}
+html body :focus-visible{outline-color:#c99a33}
+html body ::selection{background:rgba(242,210,122,.45)}
+
+/* ---------- words ---------- */
+html body .page-title{font:650 34px/1.12 var(--px-sans) !important;letter-spacing:-.022em !important;color:var(--px-ink) !important}
+html body .lede{color:var(--px-ink-2) !important;font-family:var(--px-sans) !important}
+html body h2.sec{font-family:var(--px-sans) !important;font-weight:650 !important;letter-spacing:-.01em !important;color:var(--px-ink) !important}
+html body a,html body .link{color:var(--px-gold-4)}
+html body[data-theme="night"] a,html body[data-theme="night"] .link{color:var(--px-gold-1)}
+
+/* ---------- Phaistos's plaque: the head of each of its pages ---------- */
+.phx-plaque{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:30px;padding:36px 42px;margin:0 0 22px;border-radius:32px;
+  background:var(--px-acrylic);-webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25);box-shadow:var(--px-raise);overflow:hidden;isolation:isolate}
+.phx-plaque::before{content:"";position:absolute;inset:11px;border-radius:23px;box-shadow:inset 0 0 0 1px rgba(216,174,72,.3);pointer-events:none;z-index:0}
+.phx-plaque::after{content:"";position:absolute;right:-90px;top:50%;width:480px;height:480px;transform:translateY(-50%);border-radius:50%;
+  background:radial-gradient(closest-side,rgba(251,239,208,.98),rgba(251,239,208,.4) 55%,rgba(251,239,208,0));pointer-events:none;z-index:-1}
+html body[data-theme="night"] .phx-plaque::after,html body[data-theme="night"] #page-models .tr-head::after,html body[data-theme="night"] #page-blend .bx-head::after{
+  background:radial-gradient(closest-side,rgba(216,174,72,.2),rgba(216,174,72,.06) 55%,rgba(216,174,72,0))}
+html body[data-theme="night"] .phx-plaque::before,html body[data-theme="night"] #page-models .tr-head::before,html body[data-theme="night"] #page-blend .bx-head::before{box-shadow:inset 0 0 0 1px rgba(216,174,72,.34)}
+.phx-pl-words{position:relative;z-index:1;min-width:0}
+.phx-eyebrow{font:700 11.5px/1 var(--px-sans);letter-spacing:.24em;text-transform:uppercase;color:var(--px-gold-3);margin:0 0 14px}
+.phx-title{font:650 42px/1.06 var(--px-sans);letter-spacing:-.025em;color:var(--px-ink);margin:0}
+.phx-lede{font:400 16px/1.62 var(--px-sans);color:var(--px-ink-2);max-width:58ch;margin:14px 0 0}
+.phx-small{font:400 13px/1.5 var(--px-sans);color:var(--px-ink-3);margin:12px 0 0}
+.phx-keys{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.phx-pl-art{position:relative;z-index:1;width:236px;height:220px;display:grid;place-items:center}
+.phx-pl-art::before{content:"";position:absolute;left:50%;bottom:18px;width:176px;height:40px;transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(closest-side,#ffffff,#fffaea 70%,#fff3c4);box-shadow:inset 0 -2px 3px rgba(160,122,36,.18),0 0 0 1px rgba(216,174,72,.4),0 12px 22px -10px rgba(110,80,16,.4)}
+html body[data-theme="night"] .phx-pl-art::before{background:radial-gradient(closest-side,#3d3524,#221e15 80%);box-shadow:inset 0 1px 0 rgba(255,232,170,.14),0 0 0 1px rgba(216,174,72,.45),0 14px 24px -10px rgba(0,0,0,.85)}
+.phx-pl-art .phl{width:186px;height:186px;margin-bottom:26px;cursor:pointer}
+.phx-key{display:inline-flex;align-items:center;gap:9px;padding:11px 20px;border-radius:14px;border:0;cursor:pointer;font:600 14.5px/1.2 var(--px-sans);
+  background:var(--px-acrylic-solid);color:var(--px-ink);box-shadow:var(--px-plain-key);transition:transform .22s var(--px-spring),box-shadow .22s ease}
+.phx-key:hover{transform:translateY(-2px);box-shadow:var(--px-plain-key-hi)}
+.phx-key:active{transform:translateY(1px);box-shadow:var(--px-plain-key-down);transition-duration:.08s}
+.phx-key.gold{background:var(--px-gold-face);color:#2a251c;box-shadow:var(--px-gold-key)}
+.phx-key.gold:hover{box-shadow:var(--px-gold-key-hi)}
+.phx-key.gold:active{box-shadow:var(--px-gold-key-down)}
+
+/* ---------- Home: Phaistos's own ---------- */
+html body #page-home #hx>.hx-head,html body #page-home #hx .hx-side,html body #page-home #hx .hx-work,html body #page-home #hx .hx-appsec{display:none !important}
+html body #page-home #hx .hx-cols{display:block !important}
+.phx-home{margin:0 0 6px}
+.phx-home .phx-title{font-size:48px}
+.phx-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:0 0 26px}
+.phx-tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:6px;padding:20px 22px 22px;border-radius:26px;border:0;cursor:pointer;color:var(--px-ink);
+  background:var(--px-acrylic);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);box-shadow:var(--px-raise);
+  transition:transform .26s var(--px-spring),box-shadow .26s ease;font-family:var(--px-sans);min-height:200px}
+.phx-tile::before{content:"";position:absolute;left:26px;right:26px;top:0;height:2px;border-radius:0 0 2px 2px;background:linear-gradient(90deg,rgba(216,174,72,0),#e2bd5c,rgba(216,174,72,0))}
+.phx-tile:hover{transform:translateY(-4px);box-shadow:var(--px-raise-hi)}
+.phx-tile:active{transform:translateY(2px);transition-duration:.08s}
+.phx-tile:focus-visible{outline:2.5px solid #c99a33;outline-offset:4px}
+.phx-tile .phl{width:92px;height:92px;margin:-4px 0 8px -10px}
+.phx-tile-name{font:650 20px/1.2 var(--px-sans);letter-spacing:-.012em}
+.phx-tile-says{font:400 13.5px/1.5 var(--px-sans);color:var(--px-ink-2)}
+.phx-tile-go{position:absolute;right:18px;top:20px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--px-gold-face);box-shadow:var(--px-gold-key);color:#3d2c06;font:700 16px/1 var(--px-sans)}
+html body #page-home .hx-main .card,html body #page-home .hx-cols .card{background:var(--px-acrylic) !important}
+
+/* ---------- Mentes: no turret; its plaque and its lamp ---------- */
+html body #page-models .tr-scene,html body #page-models .tr-how,html body #page-models .tr-eyebrow{display:none !important}
+html body #page-models .tr-head{position:relative;display:grid !important;grid-template-columns:minmax(0,1fr) auto !important;align-items:center;gap:30px;padding:36px 42px !important;border-radius:32px !important;
+  background:var(--px-acrylic) !important;-webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25);box-shadow:var(--px-raise) !important;overflow:hidden;isolation:isolate;min-height:0 !important;height:auto !important}
+html body #page-models .tr-head::before{content:"";position:absolute;inset:11px;border-radius:23px;box-shadow:inset 0 0 0 1px rgba(216,174,72,.3);pointer-events:none;z-index:0}
+html body #page-models .tr-head::after{content:"";position:absolute;right:-90px;top:50%;width:480px;height:480px;transform:translateY(-50%);border-radius:50%;
+  background:radial-gradient(closest-side,rgba(251,239,208,.98),rgba(251,239,208,.4) 55%,rgba(251,239,208,0));pointer-events:none;z-index:-1}
+html body #page-models .tr-head{grid-template-rows:auto !important}
+html body #page-models .tr-words{position:relative !important;left:auto !important;top:auto !important;transform:none !important;z-index:1;max-width:none !important;grid-column:1;grid-row:1}
+html body #page-models .tr-head>.phx-pl-art{grid-column:2;grid-row:1}
+html body #page-models .tr-words .page-title{font-size:42px !important}
+html body #page-models #trNow{background:rgba(255,255,255,.7) !important;border-radius:18px !important;box-shadow:inset 0 0 0 1px rgba(216,174,72,.3),inset 0 1px 0 #fff !important;border:0 !important}
+html body #page-models #trNow small{color:var(--px-gold-3) !important;letter-spacing:.18em}
+html body #page-models #trNow .tr-bar{background:rgba(216,174,72,.18) !important}
+
+/* ---------- Concordia: no wheel; its plaque and its linked rings ---------- */
+html body #page-blend .bx-move,html body #page-blend .bx-eyebrow{display:none !important}
+html body #page-blend .bx-head{position:relative;display:grid !important;grid-template-columns:minmax(0,1fr) auto !important;align-items:center;gap:30px;padding:36px 42px !important;border-radius:32px !important;
+  background:var(--px-acrylic) !important;-webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25);box-shadow:var(--px-raise) !important;overflow:hidden;isolation:isolate;min-height:0 !important;height:auto !important}
+html body #page-blend .bx-head::before{content:"";position:absolute;inset:11px;border-radius:23px;box-shadow:inset 0 0 0 1px rgba(216,174,72,.3);pointer-events:none;z-index:0}
+html body #page-blend .bx-head::after{content:"";position:absolute;right:-90px;top:50%;width:480px;height:480px;transform:translateY(-50%);border-radius:50%;
+  background:radial-gradient(closest-side,rgba(251,239,208,.98),rgba(251,239,208,.4) 55%,rgba(251,239,208,0));pointer-events:none;z-index:-1}
+html body #page-blend .bx-head{grid-template-rows:auto auto !important}
+html body #page-blend .bx-words{position:relative !important;left:auto !important;top:auto !important;right:auto !important;bottom:auto !important;transform:none !important;
+  width:auto !important;max-width:none !important;z-index:1;grid-column:1;grid-row:1}
+html body #page-blend .bx-head>.phx-pl-art{grid-column:2;grid-row:1}
+html body #page-blend .bx-legend{display:none !important}
+html body #page-blend .bx-words .page-title{font-size:42px !important}
+html body #page-blend .bx-count{grid-column:1 / -1;grid-row:2;position:relative !important;left:auto !important;top:auto !important;transform:none !important;z-index:1;font:400 13px/1.4 var(--px-sans) !important;color:var(--px-ink-3) !important;font-style:normal !important}
+html body #page-blend .bx-steps li{background:var(--px-acrylic-solid) !important;border-radius:18px !important;box-shadow:var(--px-plain-key) !important;border:0 !important}
+html body #page-blend .bx-steps li.on,html body #page-blend .bx-steps li[aria-current],html body #page-blend .bx-steps li.active{background:linear-gradient(180deg,#fffcf3,#f8e8bd) !important;box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(201,154,51,.55),0 2px 0 #e2c470 !important}
+
+/* ---------- Chat and Code: the empty page greets with its emblem ---------- */
+html body .cc-hello .phl,html body .phx-hello-art .phl{width:108px;height:108px}
+html body .phx-hello-art{display:flex;justify-content:center;margin:0 0 6px}
+html body .chat-card,html body #page-code .card{background:var(--px-acrylic) !important}
+html body .composer{background:rgba(255,255,255,.88) !important;border-radius:22px !important;border:0 !important;box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(160,122,36,.18),0 10px 26px -16px rgba(110,80,16,.35) !important}
+html body[data-theme="night"] .composer{background:rgba(30,27,20,.9) !important}
+html body .chat-top-key{background:var(--px-acrylic-solid) !important;border:0 !important;box-shadow:var(--px-plain-key) !important;color:var(--px-ink-2) !important}
+
+/* ---------- the Guide and Settings: their plaques ---------- */
+html body #page-guide>.page-title,html body #page-guide>.lede,html body #page-settings>.page-title,html body #page-settings>.lede{display:none !important}
+html body #page-settings #dmcCard{display:none !important}
+html body .st-tile{background:var(--px-acrylic) !important}
+
+/* ---------- a phone ---------- */
+@media (max-width:860px){
+  .phx-plaque,html body #page-models .tr-head,html body #page-blend .bx-head{grid-template-columns:1fr !important;padding:26px 24px !important;gap:8px}
+  .phx-pl-art{width:100%;height:170px;order:-1}
+  .phx-pl-art .phl{width:140px;height:140px}
+  .phx-title,.phx-home .phx-title{font-size:32px}
+  .phx-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .phx-tile{min-height:170px;padding:16px}
+  .phx-tile .phl{width:70px;height:70px}
+}
+@media (prefers-reduced-motion:reduce){.phx-tile,.phx-key{transition:none !important}}
+
+/* ---------- by night: every surface dressed to match ---------- */
+html body[data-theme="night"] .topbar .ph-word,html body[data-theme="night"] .ph-word{fill:#f4ecd6}
+html body[data-theme="night"] .dock .grp-label{color:#c99a33 !important}
+html body[data-theme="night"] .dock .nav-btn svg{color:#d8ae48 !important}
+html body[data-theme="night"] .btn:not(.primary):not(.pri):not(.ph-keyfix),html body[data-theme="night"] .rm-tab,html body[data-theme="night"] .chip,
+html body[data-theme="night"] .phx-key:not(.gold),html body[data-theme="night"] .topbar button:not(.brand):not(.ph-keyfix),html body[data-theme="night"] .chat-top-key{color:var(--px-ink) !important}
+html body[data-theme="night"] .rm-tab.on,html body[data-theme="night"] .rm-tab.active,html body[data-theme="night"] .rm-tab[aria-selected="true"],html body[data-theme="night"] .chip.on,html body[data-theme="night"] .chip.active{
+  background:linear-gradient(180deg,#4d4229 0%,#3b3220 100%) !important;color:#fbefd0 !important;box-shadow:inset 0 1px 0 rgba(255,232,170,.18),0 0 0 1px rgba(216,174,72,.55),0 2px 0 #0b0906 !important}
+html body[data-theme="night"] .phx-eyebrow,html body[data-theme="night"] #page-models #trNow small{color:#d8ae48 !important}
+html body[data-theme="night"] #page-models #trNow{background:rgba(0,0,0,.22) !important;box-shadow:inset 0 0 0 1px rgba(216,174,72,.3) !important}
+html body[data-theme="night"] .phx-tile::before{background:linear-gradient(90deg,rgba(216,174,72,0),#d8ae48,rgba(216,174,72,0))}
+html body[data-theme="night"] #page-blend .bx-steps li.on,html body[data-theme="night"] #page-blend .bx-steps li[aria-current],html body[data-theme="night"] #page-blend .bx-steps li.active{
+  background:linear-gradient(180deg,#4d4229,#3b3220) !important;box-shadow:inset 0 1px 0 rgba(255,232,170,.18),0 0 0 1px rgba(216,174,72,.55) !important}
+html body[data-theme="night"] .dock{background:var(--px-acrylic) !important}
+
+/* by night the keys are a smoked champagne on a bronze edge */
+html body[data-theme="night"]{--px-gold-face:linear-gradient(180deg,#463c27 0%,#3a3220 100%);--px-gold-key:inset 0 1px 0 rgba(255,232,170,.16),0 0 0 1px #6b5220,0 2px 0 #0b0906,0 6px 14px -6px rgba(0,0,0,.6);
+  --px-gold-key-hi:inset 0 1px 0 rgba(255,232,170,.18),0 0 0 1px #8a6a2a,0 4px 0 #0b0906,0 12px 20px -8px rgba(0,0,0,.6);--px-gold-key-down:inset 0 1px 0 rgba(255,232,170,.1),0 0 0 1px #6b5220,0 1px 0 #0b0906}
+html body[data-theme="night"] .btn.primary,html body[data-theme="night"] .ph-keyfix,html body[data-theme="night"] .phx-key.gold,html body[data-theme="night"] .seg-btn.on{color:#fbefd0 !important}
+html body[data-theme="night"] .seg-btn.on{background:#3a3222 !important;box-shadow:0 1px 0 #6b5220,0 0 0 1px #6b5220 !important}
+html body[data-theme="night"] .phx-tile-go{color:#fbefd0}
