@@ -238,3 +238,38 @@ html body[data-theme="night"]{--px-gold-face:linear-gradient(180deg,#463c27 0%,#
 html body[data-theme="night"] .btn.primary,html body[data-theme="night"] .ph-keyfix,html body[data-theme="night"] .phx-key.gold,html body[data-theme="night"] .seg-btn.on{color:#fbefd0 !important}
 html body[data-theme="night"] .seg-btn.on{background:#3a3222 !important;box-shadow:0 1px 0 #6b5220,0 0 0 1px #6b5220 !important}
 html body[data-theme="night"] .phx-tile-go{color:#fbefd0}
+
+/* ---------- (28 November, her words: "I just want the Black and gold contrast without the extra deep tan shade all over the apps display")
+   by night: true black and neutral charcoal, with gold the only warm colour; by day: a clean white with no tan cast ---------- */
+html body[data-theme="night"]{
+  --px-ink:#f5f2ea;--px-ink-2:#c9c6be;--px-ink-3:#8e8b84;--px-ground:#000000;
+  --px-pastel:#1c1c1c;--px-pastel-2:#262626;--px-pastel-3:#111111;
+  --px-acrylic:linear-gradient(180deg,rgba(24,24,24,.9) 0%,rgba(14,14,14,.86) 100%);
+  --px-acrylic-solid:linear-gradient(180deg,#1b1b1b 0%,#121212 100%);
+  --px-raise:inset 0 1px 0 rgba(255,255,255,.06),0 0 0 1px rgba(216,174,72,.22),0 18px 36px -18px rgba(0,0,0,.9);
+  --px-raise-hi:inset 0 1px 0 rgba(255,255,255,.08),0 0 0 1px rgba(216,174,72,.34),0 26px 46px -18px rgba(0,0,0,.95);
+  --px-plain-key:inset 0 1px 0 rgba(255,255,255,.07),0 0 0 1px rgba(216,174,72,.28),0 2px 0 #000,0 8px 14px -8px rgba(0,0,0,.8);
+  --px-plain-key-hi:inset 0 1px 0 rgba(255,255,255,.09),0 0 0 1px rgba(216,174,72,.4),0 4px 0 #000,0 14px 20px -10px rgba(0,0,0,.8);
+  --px-plain-key-down:inset 0 1px 0 rgba(255,255,255,.05),0 0 0 1px rgba(216,174,72,.4),0 1px 0 #000;
+  --px-gold-face:linear-gradient(180deg,#1e1e1e 0%,#151515 100%);
+  --px-gold-key:inset 0 1px 0 rgba(255,255,255,.07),0 0 0 1px #b8892a,0 2px 0 #000,0 6px 14px -6px rgba(0,0,0,.8);
+  --px-gold-key-hi:inset 0 1px 0 rgba(255,255,255,.09),0 0 0 1px #d8ae48,0 4px 0 #000,0 12px 20px -8px rgba(0,0,0,.8);
+  --px-gold-key-down:inset 0 1px 0 rgba(255,255,255,.05),0 0 0 1px #b8892a,0 1px 0 #000;
+  --bg:#000000;--bg-2:#0a0a0a;--card:#141414;--card-hi:#1a1a1a;--card-lo:#0d0d0d;--cl-solid:#161616;--glass:rgba(18,18,18,.86);--glass-strong:rgba(18,18,18,.96);
+  --face-a:#1a1a1a;--face-b:#111111;--ink-1:#f5f2ea;--ink-2:#c9c6be;--ink-3:#8e8b84;--ink-body:#efece4;--ph-top:rgba(10,10,10,.86);--ph-side:#0e0e0e}
+html body[data-theme="night"]{background:radial-gradient(1100px 600px at 6% -16%,rgba(216,174,72,.07),rgba(216,174,72,0) 62%),linear-gradient(180deg,#0a0a0a 0%,#000000 100%) !important}
+html body[data-theme="night"] .topbar{background:linear-gradient(180deg,rgba(12,12,12,.92),rgba(6,6,6,.84)) !important;box-shadow:inset 0 -1px 0 rgba(216,174,72,.22) !important}
+html body[data-theme="night"] .dock{background:#0e0e0e !important;box-shadow:inset 0 0 0 1px rgba(216,174,72,.16) !important}
+html body[data-theme="night"] .dock .nav-btn.active{background:#1c1c1c !important;color:#f2d27a !important;box-shadow:0 0 0 1px rgba(216,174,72,.55),0 2px 0 #b8892a !important}
+html body[data-theme="night"] .dock .nav-btn:not(.active):hover{background:rgba(255,255,255,.05) !important}
+html body[data-theme="night"] .phx-plaque::after,html body[data-theme="night"] #page-models .tr-head::after,html body[data-theme="night"] #page-blend .bx-head::after{background:radial-gradient(closest-side,rgba(216,174,72,.12),rgba(216,174,72,0))}
+html body[data-theme="night"] .phx-pl-art::before{background:radial-gradient(closest-side,#202020,#0c0c0c 80%);box-shadow:0 0 0 1px rgba(216,174,72,.5),0 14px 24px -10px #000}
+html body[data-theme="night"] .rm-tab.on,html body[data-theme="night"] .rm-tab.active,html body[data-theme="night"] .rm-tab[aria-selected="true"],html body[data-theme="night"] .chip.on,html body[data-theme="night"] .chip.active,
+html body[data-theme="night"] #page-blend .bx-steps li.on,html body[data-theme="night"] #page-blend .bx-steps li[aria-current],html body[data-theme="night"] #page-blend .bx-steps li.active,html body[data-theme="night"] .seg-btn.on{
+  background:#1c1c1c !important;color:#f2d27a !important;box-shadow:0 0 0 1px rgba(216,174,72,.6),0 2px 0 #b8892a !important}
+html body[data-theme="night"] .btn.primary,html body[data-theme="night"] .ph-keyfix,html body[data-theme="night"] .phx-key.gold{color:#f2d27a !important}
+html body[data-theme="night"] .composer{background:rgba(14,14,14,.94) !important}
+html body[data-theme="night"] input,html body[data-theme="night"] textarea,html body[data-theme="night"] select{background:#0c0c0c !important}
+html body[data-theme="night"] #page-models #trNow{background:#0c0c0c !important}
+/* by day: white, the pastel light kept only where it falls */
+html body:not([data-theme="night"]){background:radial-gradient(1100px 560px at 6% -14%,rgba(251,239,208,.55),rgba(251,239,208,0) 60%),linear-gradient(180deg,#ffffff 0%,#fbfaf7 100%) !important}

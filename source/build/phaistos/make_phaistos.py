@@ -60,14 +60,14 @@ def variables(p):
          "gold-ink": deep, "gold-line": edge, "gold-ring": "rgba(216,174,72,.45)", "gold-soft": "rgba(242,210,122,.25)",
          "ph-key": key, "ph-keyhi": "#fff8dc", "ph-keylo": "#fde9a6", "ph-edge": "#c99a33", "ph-keyink": "#3d2c06", "ph-word": INK, "ph-acc": deep,
          "ph-top": "rgba(255,255,255,.78)", "ph-side": "rgba(255,255,255,.62)"}
-    nbg = "#13110d"
+    nbg = "#000000"
     n = {"accent": "#f2d27a", "accent-deep": edge, "accent-bright": "#fff1bd", "accent-soft": "rgba(242,210,122,0.18)", "accent-softer": "rgba(242,210,122,0.09)",
-         "accent-line-rgb": "242,210,122", "fill-hi": "#fff1bd", "fill-mid": "#f2d27a", "fill-lo": edge, "bg": nbg, "bg-2": "#1d1a13", "card": "#221f17",
-         "card-hi": "#2a261c", "card-lo": "#1a1812", "cl-solid": "#24211a", "ink-1": "#f6efd9", "ink-2": "#d8cfb6", "ink-3": "#a89e86", "ink-body": "#efe7cf",
-         "hairline": "rgba(242,210,122,0.14)", "hairline-soft": "rgba(242,210,122,0.08)", "glass": "rgba(36,32,24,0.74)", "glass-strong": "rgba(36,32,24,0.94)",
-         "glass-border": "rgba(242,210,122,0.14)", "input-bg": "rgba(0,0,0,0.3)", "input-bg-hi": "rgba(0,0,0,0.4)", "face-a": "#2a261c", "face-b": "#211e16",
-         "cast-rgb": "0,0,0", "ph-key": "#3a321d", "ph-keyhi": "#4a3f22", "ph-keylo": "#3a321d", "ph-edge": "#8a6214", "ph-keyink": "#fff1c2",
-         "ph-word": "#f6efd9", "ph-acc": "#f2d27a", "ph-top": "rgba(28,25,18,.8)", "ph-side": "rgba(32,29,21,.68)"}
+         "accent-line-rgb": "242,210,122", "fill-hi": "#fff1bd", "fill-mid": "#f2d27a", "fill-lo": edge, "bg": nbg, "bg-2": "#0a0a0a", "card": "#141414",
+         "card-hi": "#1a1a1a", "card-lo": "#0d0d0d", "cl-solid": "#161616", "ink-1": "#f6efd9", "ink-2": "#d8cfb6", "ink-3": "#a89e86", "ink-body": "#efe7cf",
+         "hairline": "rgba(242,210,122,0.14)", "hairline-soft": "rgba(242,210,122,0.08)", "glass": "rgba(18,18,18,0.86)", "glass-strong": "rgba(18,18,18,0.96)",
+         "glass-border": "rgba(242,210,122,0.14)", "input-bg": "rgba(0,0,0,0.3)", "input-bg-hi": "rgba(0,0,0,0.4)", "face-a": "#1a1a1a", "face-b": "#111111",
+         "cast-rgb": "0,0,0", "ph-key": "#1c1c1c", "ph-keyhi": "#222222", "ph-keylo": "#1c1c1c", "ph-edge": "#8a6214", "ph-keyink": "#fff1c2",
+         "ph-word": "#f6efd9", "ph-acc": "#f2d27a", "ph-top": "rgba(10,10,10,.86)", "ph-side": "#0e0e0e"}
     return d, n
 
 
