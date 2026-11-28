@@ -21,8 +21,7 @@ import base64, colorsys, hashlib, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 VERSION = "1"
-LEDE = ("Your quiet place on this device to talk, write code and choose the minds that help you. Your conversations stay here. It goes online "
-        "only when you ask for something that needs it: a cloud model, a search, a download or Dictate.")
+LEDE = "Your quiet place on this device to talk, write code and choose the minds that help you."
 INK, INK2, INK3, SHADE = "#2e2e29", "#55554d", "#76766b", "48,48,40"
 P = dict(bg="#fbf7e2", side="#f9f5dc", top="#fdfcf7", card="#ffffff", key="#f5ecbf", edge="#ded091")  # "Soft Yellow", hue 50 to 52
 

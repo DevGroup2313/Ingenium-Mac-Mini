@@ -63,6 +63,8 @@
     set(".phx-day", today());
     set(".phx-hello", say((head.querySelector(".sio-hello") || {}).textContent || ""));
     set(".phx-sub", say((head.querySelector(".sio-sub") || {}).textContent || ""));
+    /* the portraits stand under the words, wherever the words end */
+    try { var hb = Math.round(head.getBoundingClientRect().bottom); if (hb > 0 && st.__hb !== hb) { st.__hb = hb; st.style.setProperty("--phx-hb", hb + "px"); } } catch (e) {}
   }
   function welcome() {
     var c = D.querySelector("#introDoor .intro-card"); if (!c) return;
@@ -129,7 +131,8 @@
       }).observe(D.body, { childList: true, subtree: true, characterData: true });
     } catch (e) {}
     /* the sign-in's own words change without new nodes now and then (a greeting at a new hour): the head is read again each second */
-    setInterval(function () { try { court(); } catch (e) {} }, 1000);
+    setInterval(function () { try { court(); } catch (e) {} }, 500);
+    W.addEventListener("resize", function () { try { court(); } catch (e) {} });
   }
   if (D.body) start(); else D.addEventListener("DOMContentLoaded", start);
   W.__phaistos = { all: function () { all(null); }, say: say };
