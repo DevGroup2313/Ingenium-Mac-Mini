@@ -23,7 +23,10 @@ body.sio-on #sioStage{display:block}
 #sioStage.plate .sio-head{opacity:0}
 #sioStage .sio-date{font:600 11px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--sio-acc)}
 #sioStage .sio-hello{font:500 42px/1.08 var(--sio-serif);color:var(--sio-ink);margin:10px 0 0;letter-spacing:-.005em;text-wrap:balance}
-#sioStage .sio-sub{font:400 15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--sio-ink2);margin:8px auto 0;max-width:56ch}
+/* 8.16, her words: "adjust and fix the font text size of the paragraph on the introduction door of the app, right now it looks slightly too
+   big and also like it is a different font and format from the one of the "Good morning," text above the paragraph": so the paragraph is
+   set in the greeting's own serif and weight, upright, a little smaller than before to the eye (the serif's small letters are shorter) */
+#sioStage .sio-sub{font:500 18px/1.45 var(--sio-serif);letter-spacing:.005em;color:var(--sio-ink2);margin:10px auto 0;max-width:52ch}
 #sioStage .sio-box{position:absolute;left:50%;top:var(--cy,50%);width:1240px;height:640px;transform:translate(-50%,-50%) scale(var(--k,1));transform-origin:50% 50%}
 #sioStage.nar .sio-box{width:560px;height:600px}
 #sioStage .sio-ring{position:absolute;left:50%;top:50%;border-radius:50%;transform:translate(-50%,-50%);box-shadow:inset 0 0 0 1px rgba(106,63,181,.16)}
@@ -116,7 +119,7 @@ body[data-motion="full"] #sioStage .sio-orbit{--sio-t:72s}
 body[data-motion="minimal"] #sioStage .sio-spin,body[data-motion="minimal"] #sioStage .sio-counter{animation:none}
 @media (prefers-reduced-motion:reduce){#sioStage .sio-spin,#sioStage .sio-counter{animation:none}}
 #sioStage.welcome .sio-sealed{display:none}
-#sioStage.welcome .sio-sub{max-width:62ch;text-wrap:pretty}
+#sioStage.welcome .sio-sub{max-width:58ch;text-wrap:pretty}
 body.sio-on #introDoor.sio{z-index:402;background:transparent !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;pointer-events:none;
   align-items:flex-end;padding:0 16px max(26px,env(safe-area-inset-bottom,0px)) !important}
 body.sio-on #introDoor.sio .intro-card{pointer-events:auto;position:relative !important;left:auto !important;top:auto !important;margin:0 !important;height:auto !important;

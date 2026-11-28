@@ -765,8 +765,14 @@ var Diamond=(function(){
     var fq=Math.sqrt(55/full),q0=Math.min(1.25,dpr())/dpr(),c=full*q0*q0;
     if(SOFT){goStill("slow");return;}
     if(c>900&&!REPROBED){REPROBED=true;GPU.n=0;GPU.ms=0;return;}   /* 7.75: once more, a moment later, before the stone is shown still */
-    if(full<=55){q=1;GPU.st="full";SLOW0=Math.max(1,Math.min(1.6,full/33));SLOW=Math.max(SLOW,SLOW0);}else if(c<=220){q=Math.max(0.6*q0,Math.min(1,fq));GPU.st="lite";SLOW=Math.max(SLOW,1.25);}
-    else if(c<=900){q=Math.max(0.5*q0,Math.min(1,fq));GPU.st="low";SLOW=2;}else{goStill("slow");return;}size();}
+    /* 8.16, her words (28 November 2026): "The diamond holder on Ingenium's Adamas page looks blurry and unrefined and I have made this
+       request many times before I want this finally fixed". The cause: on a chip slower than the budget the stone and its holder were drawn
+       at as little as a third of a Retina screen's points and stretched back up by the browser: a soft, smeared picture. Now the picture is
+       never drawn below four fifths of the screen's own sharpness (QMIN); a slower chip draws fewer frames a second (SLOW) instead of a
+       blurrier one, and only a chip too slow even for that shows the still stone, as before */
+    var QMIN=Math.min(1,1.6/dpr());
+    if(full<=110){q=1;GPU.st="full";SLOW0=Math.max(1,Math.min(2.4,full/33));SLOW=Math.max(SLOW,SLOW0);}else if(c<=220){q=Math.max(QMIN,Math.min(1,fq*1.35));GPU.st="lite";SLOW=Math.max(SLOW,1.8);}
+    else if(c<=900){q=Math.max(QMIN,Math.min(1,fq*1.2));GPU.st="low";SLOW=Math.max(SLOW,2.8);}else{goStill("slow");return;}size();}
   function goStill(why){GPU.st="still";GPU.why=why;ok=false;if(raf===-1){clearTimeout(TMO);TMO=0;}else if(raf)cancelAnimationFrame(raf);raf=0;trying(false);
     try{cv.style.visibility="hidden";}catch(e){}try{if(BG.cv&&BG.cv.parentNode)BG.cv.parentNode.removeChild(BG.cv);}catch(e){}BG.ok=false;
     if(host)host.setAttribute("data-still",why);stillDraw();}

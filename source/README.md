@@ -395,6 +395,17 @@ storage and do not show the card.
     python3 rig/t_682_drives.py <ingenium_app.py, patched>            # the app's own functions: 19 checks
     node rig/t_682_drives_page.js <run_app.py api port> <drive folder> # the card, bridged to the app: 16 checks
 
+Ingenium 8.16 (28 November 2026): Adamas's diamond and its holder sharp again; the welcome door's paragraph in the greeting's serif.
+
+- Adamas (`r292.js`). Her words: "The diamond holder on Ingenium's Adamas page looks blurry and unrefined and I have made this request many
+  times before I want this finally fixed". The stone and its holder are drawn by the graphics chip; on a chip slower than the drawing's
+  budget they were drawn at as little as a third of a Retina screen's points and stretched back up by the browser. They are now never drawn
+  below four fifths of the screen's own sharpness; a slower chip draws fewer frames a second instead, and only a chip too slow even for
+  that shows the still stone, as before.
+- The welcome door (`r410.js`). Her words: "adjust and fix the font text size of the paragraph on the introduction door of the app, right
+  now it looks slightly too big and also like it is a different font and format from the one of the "Good morning," text above the
+  paragraph". The paragraph is set in the greeting's own serif (Home Cormorant) and weight, upright, a little smaller to the eye.
+
 Ingenium 8.15 (28 November 2026): the welcome's orbs on their orbit; Stop writing in the Engine panel; the folders ask first; Fabrica's
 panels at their full length. (Numbered 8.15: another session was making an 8.14 at the same time.)
 
