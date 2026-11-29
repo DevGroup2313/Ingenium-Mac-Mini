@@ -71,21 +71,97 @@
     el.addEventListener("pointercancel", function () { el.classList.remove("phx-down", "phx-hov"); });
     el.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") flourish(el); });
   }
+  /* ---------- her three choices (29 November 2026), kept on this device: Colour (Light blue, Blush), Metal (Gold, Silver: "I want the silver
+     look built-in as a second option"), Logo (the Carved Phi, and the Golden Tripod: "I want the fire tripod logo added in as a backup option
+     and I want the fire inside of the tripod to be made real and 3D and to be animated and look like a real fire") ---------- */
+  function opt(name, ok, def) { var v = D.documentElement.getAttribute("data-phx-" + name); return ok.indexOf(v) >= 0 ? v : def; }
+  function metalSuf() { return opt("metal", ["gold", "silver"], "gold") === "silver" ? "_s" : ""; }
+  function faceSuf() { return D.body && D.body.getAttribute("data-theme") === "night" ? "_n" : (opt("pal", ["sky", "blush"], "sky") === "blush" ? "_b" : ""); }
+  function artUrl(kind, k) { var set = GOLD[kind] || {}, m = metalSuf(), f = faceSuf(); return (set[m + f] || set[f] || set[""] || {})[k]; }
+  function logoKey() { return opt("logo", ["phi", "tripod"], "phi"); }
+  function logoUrl() { var L = GOLD.frames[logoKey()] || GOLD.frames.phi; return L[metalSuf()] || L[""]; }
   function goldLogo(size, label, tag) {
     /* never a <button>: a page's own rules paint every button (by night, a dark square round the logo); it is a plain element that acts as a key */
     var el = D.createElement("span");
     if (tag === "span") el.setAttribute("role", "img"); else { el.setAttribute("role", "button"); el.setAttribute("tabindex", "0"); }
     el.className = "phx-gold phx-gold-logo"; el.setAttribute("aria-label", label || "Phaistos"); el.style.setProperty("--g", size + "px");
     el.innerHTML = '<span class="phx-gold-tilt"><span class="phx-gold-img"></span></span>';
-    var im = el.querySelector(".phx-gold-img"); im.style.backgroundImage = "url(" + GOLD.frames + ")";
-    el.__sweep = true; wireGold(el); return el;
+    el.__sweep = true; wireGold(el); dressLogo(el); return el;
+  }
+  function dressLogo(el) {
+    var im = el.querySelector(".phx-gold-img"), u = "url(" + logoUrl() + ")"; if (im && im.style.backgroundImage !== u) im.style.backgroundImage = u;
+    var tilt = el.querySelector(".phx-gold-tilt"), f = tilt && tilt.querySelector(".phx-fire"), want = logoKey() === "tripod";
+    if (want && !f && tilt) { f = Fire.make(); tilt.insertBefore(f, tilt.firstChild); }
+    if (!want && f) { Fire.drop(f); }
   }
   function emblem(k, size) {
     var el = D.createElement("span"); el.className = "phx-gold phx-emb"; el.setAttribute("aria-hidden", "true"); el.style.setProperty("--g", size + "px"); el.setAttribute("data-k", k);
-    el.innerHTML = '<span class="phx-gold-tilt"><img class="phx-gold-pic phx-d" alt="" draggable="false"><img class="phx-gold-pic phx-n" alt="" draggable="false"><i class="phx-glint" aria-hidden="true"></i></span>';
-    var im = el.querySelectorAll("img"); im[0].src = GOLD.emblems[k]; im[1].src = (GOLD.emblems_n && GOLD.emblems_n[k]) || GOLD.emblems[k];
-    el.style.setProperty("--md-d", (Math.random() * 6).toFixed(1) + "s"); wireGold(el); return el;
+    el.innerHTML = '<span class="phx-gold-tilt"><img class="phx-gold-pic" alt="" draggable="false" data-phx-art="emblems" data-phx-k="' + k + '"><i class="phx-glint" aria-hidden="true"></i></span>';
+    el.style.setProperty("--md-d", (Math.random() * 6).toFixed(1) + "s"); wireGold(el); dressArt(el); return el;
   }
+  function dressArt(root) { [].forEach.call((root || D).querySelectorAll("img[data-phx-art]"), function (im) { var u = artUrl(im.getAttribute("data-phx-art"), im.getAttribute("data-phx-k")); if (u && im.getAttribute("src") !== u) im.src = u; }); }
+  function dressAll() { dressArt(D); [].forEach.call(D.querySelectorAll(".phx-gold-logo"), dressLogo); }
+  /* ---------- the tripod's fire: a real flame, drawn by the graphics chip as it burns (rising turbulence, a licking tip, a white-hot heart);
+     it stands behind the bowl's rim, so the bowl holds it; deep orange at its edge, never red, so it never turns violet where it meets a pale
+     blue; still under Minimal motion; where the chip cannot draw it, the drawn flame of the logo flickers in its place ---------- */
+  var Fire = (function () {
+    var VS = "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}";
+    var FS = "precision mediump float;uniform vec2 R;uniform float T;" +
+      "float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}" +
+      "float n(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),u.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),u.x),u.y);}" +
+      "float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p*=2.03;a*=.5;}return v;}" +
+      "float tongue(vec2 p,float t,float s){float d=fbm(vec2(p.x*2.2+s,p.y*2.6-t));float d2=fbm(vec2(p.x*4.1+3.1+s,p.y*4.6-t*1.8));" +
+      "float w=mix(.7,.05,pow(clamp(p.y,0.,1.),.8));float x=p.x+(d-.5)*.62*p.y+(d2-.5)*.16;" +
+      "float body=1.-smoothstep(w*.45,w,abs(x));float top=1.-smoothstep(.48+d*.46,1.,p.y);return body*top*(.7+.6*d2);}" +
+      "void main(){vec2 uv=gl_FragCoord.xy/R;vec2 p=vec2((uv.x-.5)*2.,uv.y);float t=T*1.55;" +
+      "float base=smoothstep(0.,.06,p.y);" +
+      /* the flame: a main tongue and a second, smaller one that leans and dances beside it */
+      "float f=tongue(p,t,0.)*base;float f2=tongue(vec2((p.x-.16*sin(T*1.3))*1.35,p.y*1.25),t*1.2,7.)*base*.8;f=max(f,f2);" +
+      /* its white-hot heart, low in the flame */
+      "float core=(1.-smoothstep(.05,.42,abs(p.x+(fbm(vec2(p.y*3.,t))-.5)*.2)))*(1.-smoothstep(.1,.6,p.y))*base;" +
+      /* sparks rising from it, now and then */
+      "float sp=0.;for(int i=0;i<4;i++){float fi=float(i);float k=fract(T*.35+h(vec2(fi,3.7)));vec2 c=vec2((h(vec2(fi,1.1))-.5)*.5+.08*sin(T*2.+fi*2.),.35+k*.7);" +
+      "sp+=(1.-k)*smoothstep(.035,0.,length((p-c)*vec2(1.,.7)));}" +
+      /* the colour: deep orange at the edge, gold inside, near white at the heart (no red: no violet where it meets a pale blue) */
+      "vec3 c=mix(vec3(1.,.55,.14),vec3(1.,.8,.32),smoothstep(.1,.5,f));c=mix(c,vec3(1.,.97,.86),clamp(core*1.3,0.,1.));" +
+      "float fa=clamp(f*1.75+core*.4,0.,1.);" +
+      /* the light it gives: a soft warm glow round it */
+      "float g=exp(-length(vec2(p.x*1.5,(p.y-.32)*1.15))*3.4)*.2;vec3 gc=vec3(1.,.72,.32);" +
+      "float sa=clamp(sp,0.,1.);vec3 sc=vec3(1.,.86,.5);" +
+      "vec3 rgb=c*fa+gc*g*(1.-fa);float a=fa+g*(1.-fa);rgb=rgb*(1.-sa)+sc*sa;a=max(a,sa);" +
+      "gl_FragColor=vec4(rgb,a);}";
+    var live = [], raf = 0, t0 = Date.now();
+    function still() { try { return W.matchMedia("(prefers-reduced-motion: reduce)").matches || D.body.getAttribute("data-motion") === "minimal"; } catch (e) { return false; } }
+    function gl(cv) {
+      var g = null; try { g = cv.getContext("webgl", { premultipliedAlpha: true, alpha: true, antialias: true }) || cv.getContext("experimental-webgl"); } catch (e) {} if (!g) return null;
+      function sh(type, src) { var s = g.createShader(type); g.shaderSource(s, src); g.compileShader(s); return g.getShaderParameter(s, g.COMPILE_STATUS) ? s : null; }
+      var v = sh(g.VERTEX_SHADER, VS), f = sh(g.FRAGMENT_SHADER, FS); if (!v || !f) return null;
+      var pr = g.createProgram(); g.attachShader(pr, v); g.attachShader(pr, f); g.linkProgram(pr); if (!g.getProgramParameter(pr, g.LINK_STATUS)) return null;
+      g.useProgram(pr); var b = g.createBuffer(); g.bindBuffer(g.ARRAY_BUFFER, b); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), g.STATIC_DRAW);
+      var loc = g.getAttribLocation(pr, "a"); g.enableVertexAttribArray(loc); g.vertexAttribPointer(loc, 2, g.FLOAT, false, 0, 0);
+      return { g: g, R: g.getUniformLocation(pr, "R"), T: g.getUniformLocation(pr, "T") };
+    }
+    function draw(x, t) {
+      var cv = x.cv, r = cv.getBoundingClientRect(), dpr = Math.min(2, W.devicePixelRatio || 1), w = Math.max(8, Math.round(r.width * dpr)), h = Math.max(8, Math.round(r.height * dpr));
+      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+      var g = x.ctx.g; g.viewport(0, 0, w, h); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT); g.uniform2f(x.ctx.R, w, h); g.uniform1f(x.ctx.T, t); g.drawArrays(g.TRIANGLE_STRIP, 0, 4);
+    }
+    var last = 0;
+    function loop() {
+      raf = 0; var now = Date.now(); if (D.hidden) { raf = requestAnimationFrame(loop); return; }
+      if (now - last >= 33) { last = now; var t = still() ? 1.3 : (now - t0) / 1000;
+        live = live.filter(function (x) { return x.cv.isConnected; }); live.forEach(function (x) { if (x.ctx && x.cv.offsetParent) try { draw(x, t); } catch (e) {} }); }
+      if (live.length && !still()) raf = requestAnimationFrame(loop); else if (live.length) setTimeout(function () { if (!raf) raf = requestAnimationFrame(loop); }, 1000);
+    }
+    function make() {
+      var wrap = D.createElement("span"); wrap.className = "phx-fire"; var cv = D.createElement("canvas"); wrap.appendChild(cv);
+      var ctx = gl(cv);
+      if (!ctx) { wrap.innerHTML = GOLD.flame || ""; wrap.classList.add("phx-fire-drawn"); return wrap; }
+      live.push({ cv: cv, ctx: ctx }); if (!raf) raf = requestAnimationFrame(loop); return wrap;
+    }
+    function drop(wrap) { var cv = wrap.querySelector("canvas"); live = live.filter(function (x) { return x.cv !== cv; }); try { var c = cv && cv.getContext("webgl"); var e = c && c.getExtension("WEBGL_lose_context"); if (e) e.loseContext(); } catch (e) {} wrap.remove(); }
+    return { make: make, drop: drop };
+  })();
   /* at rest, now and then, the light passes over the logo where it can be seen */
   setInterval(function () {
     if (still() || D.hidden) return;
@@ -259,20 +335,28 @@
     });
   }
   /* ---------- its colours (29 November 2026): the palette chosen (lemon until she chooses), and the Display chooser ---------- */
-  var PALS = [["lemon", "Lemon", "linear-gradient(135deg,#fff6c4 50%,#3c6aa0 50%)"], ["sky", "Light blue", "linear-gradient(135deg,#dfeefb 50%,#8dbbe4 50%)"],
-    ["blush", "Blush", "linear-gradient(135deg,#fde7ea 50%,#e9a6b6 50%)"], ["peach", "Peach", "linear-gradient(135deg,#ffe8da 50%,#f3b48e 50%)"],
-    ["rooms", "Pastel rooms", "conic-gradient(#dfeefb 0 25%,#fff4a6 0 50%,#ffe8da 0 75%,#fde6ee 0)"]];
-  function pal(v) { try { if (v) localStorage.setItem("phx-pal", v); v = v || localStorage.getItem("phx-pal") || "lemon"; } catch (e) { v = v || "lemon"; }
-    if (D.documentElement.getAttribute("data-phx-pal") !== v) D.documentElement.setAttribute("data-phx-pal", v);
-    [].forEach.call(D.querySelectorAll(".phx-pal button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-v") === v ? "true" : "false"); }); }
-  W.__phaistosPalette = pal;
+  /* (29 November: her choice, "I choose the light blue colour but I want the blush colour as backup": Light blue, and Blush beside it) */
+  var PALS = [["sky", "Light blue", "linear-gradient(135deg,#dfeefb 50%,#8dbbe4 50%)"], ["blush", "Blush", "linear-gradient(135deg,#fde7ea 50%,#e9a6b6 50%)"]];
+  var CHOICE = { pal: { def: "sky", list: PALS, label: "Colour" },
+    metal: { def: "gold", label: "Metal", list: [["gold", "Gold", "radial-gradient(circle at 35% 30%,#fff7e0,#e9cf8e 45%,#b8954a)"], ["silver", "Silver", "radial-gradient(circle at 35% 30%,#ffffff,#e2ddd4 45%,#a9a296)"]] },
+    logo: { def: "phi", label: "Logo", list: [["phi", "The Carved Phi", "#ffffff"], ["tripod", "The Golden Tripod", "#ffffff"]] } };
+  function choose(name, v) { var c = CHOICE[name], ok = c.list.map(function (x) { return x[0]; });
+    try { if (v) localStorage.setItem("phx-" + name, v); v = v || localStorage.getItem("phx-" + name) || c.def; } catch (e) { v = v || c.def; }
+    if (ok.indexOf(v) < 0) v = c.def;
+    if (D.documentElement.getAttribute("data-phx-" + name) !== v) D.documentElement.setAttribute("data-phx-" + name, v);
+    [].forEach.call(D.querySelectorAll('.phx-pal[data-c="' + name + '"] button'), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-v") === v ? "true" : "false"); });
+    try { dressAll(); } catch (e) {} }
+  function pal(v) { choose("pal", v); }
+  W.__phaistosPalette = pal; W.__phaistosChoose = choose;
   function chooser() {
-    var t = D.getElementById("dpTheme"); if (!t || D.getElementById("phxPal")) return; var row = t.closest(".dp-row"); if (!row) return;
-    var r = D.createElement("div"); r.className = "dp-row"; r.innerHTML = '<div class="dp-label">Colour</div><div class="phx-pal" id="phxPal" role="group" aria-label="Phaistos\'s colour"></div>';
-    var g = r.querySelector(".phx-pal");
-    PALS.forEach(function (p) { var b = D.createElement("button"); b.type = "button"; b.setAttribute("data-v", p[0]); b.title = p[1]; b.setAttribute("aria-label", p[1]); b.style.background = p[2];
-      b.addEventListener("click", function () { pal(p[0]); }); g.appendChild(b); });
-    row.parentNode.insertBefore(r, row.nextSibling); pal();
+    var t = D.getElementById("dpTheme"); if (!t || D.getElementById("phxPal")) return; var row = t.closest(".dp-row"); if (!row) return; var at = row;
+    ["pal", "metal", "logo"].forEach(function (name) { var c = CHOICE[name];
+      var r = D.createElement("div"); r.className = "dp-row"; r.innerHTML = '<div class="dp-label"></div><div class="phx-pal" role="group"></div>';
+      r.querySelector(".dp-label").textContent = c.label; var g = r.querySelector(".phx-pal"); g.setAttribute("data-c", name); g.setAttribute("aria-label", "Phaistos's " + c.label.toLowerCase()); if (name === "pal") g.id = "phxPal";
+      c.list.forEach(function (p) { var b = D.createElement("button"); b.type = "button"; b.setAttribute("data-v", p[0]); b.title = p[1]; b.setAttribute("aria-label", p[1]);
+        if (name === "logo") { b.className = "phx-logo-pick"; b.style.backgroundImage = "url(" + ((GOLD.frames[p[0]] || GOLD.frames.phi)[""]) + ")"; } else b.style.background = p[2];
+        b.addEventListener("click", function () { choose(name, p[0]); }); g.appendChild(b); });
+      at.parentNode.insertBefore(r, at.nextSibling); at = r; choose(name); });
   }
   /* by day no dark mustard: a key or a word painted from Ingenium's violet (a dark gold now) takes the palette */
   function rgbs(str) { var out = [], re = /rgba?\(([^)]+)\)/g, m; while ((m = re.exec(str || ""))) { var p = m[1].split(/[\s,\/]+/).filter(Boolean).map(parseFloat); if (p.length >= 3 && (p.length < 4 || p[3] > .3)) out.push(p); } return out; }
@@ -302,12 +386,12 @@
   var HOUSE = { "lu-velox": "V", "lu-scriba": "S", "lu-magister": "M", "lu-faber": "F", "lu-oracle": "O" };
   function carts() {
     if (!GOLD.houses) return;
+    if (!carts.__seen) { carts.__seen = 1; try { new MutationObserver(function () { dressAll(); }).observe(D.body, { attributes: true, attributeFilter: ["data-theme"] }); } catch (e) {} }
     [].forEach.call(D.querySelectorAll("#page-models .tm-stage,#page-models .tm-key"), function (k) {
       if (k.querySelector(".phx-cart")) return; var t = k.closest(".lu-tile"), ch = null;
       if (t) for (var c in HOUSE) if (t.classList.contains(c)) ch = HOUSE[c];
-      var d = D.createElement("img"), n = D.createElement("img"); d.alt = n.alt = ""; d.className = "phx-cart phx-d"; n.className = "phx-cart phx-n"; d.draggable = n.draggable = false;
-      d.src = ch ? GOLD.houses[ch] : GOLD.emblems.models; n.src = ch ? GOLD.houses_n[ch] : (GOLD.emblems_n.models || GOLD.emblems.models);
-      k.appendChild(d); k.appendChild(n);
+      var d = D.createElement("img"); d.alt = ""; d.className = "phx-cart"; d.draggable = false;
+      d.setAttribute("data-phx-art", ch ? "houses" : "emblems"); d.setAttribute("data-phx-k", ch || "models"); k.appendChild(d); dressArt(k);
     });
   }
   function all(q) {

@@ -258,14 +258,25 @@ def build(gift, out, key="tripod", log=print):
         if clean is not None:
             raw, mime = clean
         return "data:%s;base64,%s" % (mime, base64.b64encode(raw).decode("ascii"))
-    # (the gold painted as Vocatio's compass is painted, medal_render.py: each page's drawing a medallion, pearl by day and black enamel by night)
+    # the gold painted as Vocatio's compass is painted (medal_render.py): the logos (the Carved Phi; the Golden Tripod, her backup, whose drawn flame
+    # gives way to a live fire in the app), each page's medallion and Mentes's houses; in two metals (champagne gold; the silver look, her second
+    # choice: suffix _s) and with a face for each palette (pale-blue porcelain; rose pearl for Blush: _b; black enamel by night: _n)
+    def setof(fmt, keys):
+        out = {}
+        for m in ("", "_s"):
+            for f in ("", "_b", "_n"):
+                d = {k: uri(fmt % (k, m + f), "image/webp") for k in keys if os.path.exists(os.path.join(rd, fmt % (k, m + f)))}
+                if d:
+                    out[m + f] = d
+        return out
     EMB = ("chat", "code", "models", "blend", "guide", "settings")
-    gold = {"frames": uri("logo_frames.webp", "image/webp"), "n": 32, "sweep": 24,
-            "emblems": {k: uri("emblem_%s.png" % k, "image/png") for k in EMB},
-            "emblems_n": {k: uri("emblem_%s_n.png" % k, "image/png") for k in EMB if os.path.exists(os.path.join(rd, "emblem_%s_n.png" % k))},
-            # (29 November: Mentes's five houses, the turret's cartridges made again as medallions with their initial in gold)
-            "houses": {c: uri("house_%s.png" % c, "image/png") for c in "VSMFO" if os.path.exists(os.path.join(rd, "house_%s.png" % c))},
-            "houses_n": {c: uri("house_%s_n.png" % c, "image/png") for c in "VSMFO" if os.path.exists(os.path.join(rd, "house_%s_n.png" % c))}}
+    frames = {}
+    for nm, fn in (("phi", "logo_frames%s.webp"), ("tripod", "tripod_frames%s.webp")):
+        d = {m: uri(fn % m, "image/webp") for m in ("", "_s") if os.path.exists(os.path.join(rd, fn % m))}
+        if d:
+            frames[nm] = d
+    gold = {"frames": frames, "n": 32, "sweep": 24, "emblems": setof("emblem_%s%s.webp", EMB), "houses": setof("house_%s%s.webp", "VSMFO"),
+            "flame": logos["tripod"]["layers"][2]["svg"] if "tripod" in logos else ""}
     design = open(os.path.join(HERE, "design.css"), encoding="utf-8").read()
     # the sheets go in without their notes: what she said while it was made stays in the builder, never in the app she gives
     nocom = lambda c: re.sub(r"/\*(?!PHX_)[\s\S]*?\*/", "", c)
@@ -290,7 +301,7 @@ def build(gift, out, key="tripod", log=print):
     # before anything of the page runs: what it is, and that it asks for the second person's tablet
     stops = json.dumps([by_lightness(P, i / 100) for i in range(101)])
     guard = open(os.path.join(HERE, "guard.js"), encoding="utf-8").read().replace("/*PHX_STOPS*/[]", stops)
-    s = in_head(s, '<meta charset="utf-8">', '<meta charset="utf-8">\n<script id="phaistos-boot">window.ING_APP="phaistos";window.ING_ORBIT_ADD=true;try{document.documentElement.setAttribute("data-phx-pal",localStorage.getItem("phx-pal")||"lemon");}catch(e){document.documentElement.setAttribute("data-phx-pal","lemon");}\n'
+    s = in_head(s, '<meta charset="utf-8">', '<meta charset="utf-8">\n<script id="phaistos-boot">window.ING_APP="phaistos";window.ING_ORBIT_ADD=true;(function(h){var g=function(k){try{return localStorage.getItem(k);}catch(e){return null;}};h.setAttribute("data-phx-pal",g("phx-pal")==="blush"?"blush":"sky");h.setAttribute("data-phx-metal",g("phx-metal")==="silver"?"silver":"gold");h.setAttribute("data-phx-logo",g("phx-logo")==="tripod"?"tripod":"phi");})(document.documentElement);\n'
                 + guard.replace("</script", "<\\/script") + '</script>', "the page's first line")
     i = s.find("</head>")
     s = s[:i] + '<style id="phaistos-look">' + css + "\n" + look + "\n" + court + "</style>\n" + s[i:]
