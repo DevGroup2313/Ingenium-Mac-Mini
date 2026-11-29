@@ -1984,6 +1984,11 @@ def _modtext(m):
         if t.count('/*ING_STAGE_KIT*/""') != 1:
             sys.exit("modules/r358.js: its place for the stage kit is not there once")
         t = t.replace('/*ING_STAGE_KIT*/""', _stage_kit_js(), 1)
+    if os.path.basename(m) == "r423.js":  # R423 (8.18): her own recording, Cambridge winter nights, checked against nature/nature.json
+        if t.count('/*ING_CAMBRIDGE*/""') != 1:
+            sys.exit("modules/r423.js: its place for the recording is not there once")
+        if os.environ.get("ING_LEAN") != "1":  # the lean copy The Forge carries goes without it
+            t = t.replace('/*ING_CAMBRIDGE*/""', _nature_rec_js("cambridge"), 1)
     if os.path.basename(m) == "r357.js":  # R357 (7.68): the public halves of her reading keys this build carries
         if t.count("/*ING_READING_KEYS*/[]") != 1:
             sys.exit("modules/r357.js: its place for the reading keys is not there once")
@@ -2001,6 +2006,14 @@ def _stage_kit_js():
     if "</script" in _st.lower():
         sys.exit("stagekit/" + _sj["file"] + ": it holds \"</script\", which would end the page's script early")
     return json.dumps(_st).replace("</", "<\\/").replace("<!--", "<\\u0021--")
+# ---- R423 (Ingenium 8.18, 29 November 2026): a nature sound she recorded herself (nature/<file>.mp3), checked against nature/nature.json
+#      (its size and SHA-256) and carried as one base64 string in its module; the master edition alone (editions.py) ----
+def _nature_rec_js(k):
+    _nj = json.load(open(os.path.join(HERE, "nature", "nature.json"), encoding="utf-8"))[k]
+    _nb = open(os.path.join(HERE, "nature", _nj["file"]), "rb").read()
+    if len(_nb) != _nj["bytes"] or _hl.sha256(_nb).hexdigest() != _nj["sha256"]:
+        sys.exit("nature/" + _nj["file"] + ": its size or fingerprint does not match nature.json")
+    return '"' + _b64.b64encode(_nb).decode("ascii") + '"'
 # ---- R357 (Ingenium 7.68, 22 November 2026): the public halves of her reading keys (security/reading_keys.json, as Settings, Security
 #      saves them: "Save its public half"; or ING_READING_KEYS=<file>). As with her owner keys, a file that holds a private part, or a
 #      key whose number is not its own fingerprint, stops the build: only public halves ever go into a page. No file: none carried ----

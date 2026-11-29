@@ -1,0 +1,12 @@
+{
+ "cambridge": {
+  "file": "cambridge_winter_nights.mp3",
+  "bytes": 907412,
+  "sha256": "1a478b47138f008228bb722007117c0eec6c3f3b36770c77a23b25d74f431155",
+  "seconds": 56.65,
+  "channels": 1,
+  "kbps": 128,
+  "title": "Cambridge winter nights",
+  "module": "r423.js"
+ }
+}

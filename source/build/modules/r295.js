@@ -121,7 +121,10 @@ var Nature=(function(){var ac=null,mst=null,tb=null,mode="off",src={},buf={},vol
       var cl=[ob.getChannelData(0),ob.getChannelData(1)],g=Math.pow(10,(LEVEL-loud(cl,ob.sampleRate))/20),pk=0;cl.forEach(function(x){for(k=0;k<m;k++)pk=Math.max(pk,Math.abs(x[k]));});if(pk*g>0.92)g=0.92/pk;cl.forEach(function(x){for(k=0;k<m;k++)x[k]*=g;});cb(ob);};
     var pr=c.startRendering();if(pr&&pr.then)pr.then(done);else c.oncomplete=function(e){done(e.renderedBuffer);};}
   var MAKE={rain:function(){return rain(14);},waterfall:function(){return waterfall(16);},waves:function(){return waves(24);},birds:function(){return birds(22);},night:function(){return night(16);},wind:function(){return wind(18);}};
-  function get(kind,cb){if(buf[kind])return cb(buf[kind]);if(kind==="stream")return stream(function(b){buf.stream=b;cb(b);});setTimeout(function(){try{buf[kind]=MAKE[kind]();cb(buf[kind]);}catch(e){W.__natureErr=String(e);}},30);}
+  function get(kind,cb){if(buf[kind])return cb(buf[kind]);if(kind==="stream")return stream(function(b){buf.stream=b;cb(b);});setTimeout(function(){try{var fn=MAKE[kind];
+    /* 8.18: a place made from a recording waits for its sound to be decoded (fn.__async, r423): it hands the buffer back when ready */
+    if(fn&&fn.__async){fn(function(b){if(b){buf[kind]=b;cb(b);}});return;}
+    buf[kind]=fn();cb(buf[kind]);}catch(e){W.__natureErr=String(e);}},30);}
   function fade(k){var x=src[k];if(!x||!ac)return;delete src[k];x.g.gain.setTargetAtTime(0.0001,ac.currentTime,0.6);setTimeout(function(){try{x.s.stop();}catch(e){}},3200);}
   function play(kind){var c=ctx();if(!c)return;mode=kind;Object.keys(src).forEach(function(k){if(k!==kind)fade(k);});mst.gain.cancelScheduledValues(c.currentTime);mst.gain.setTargetAtTime(vol,c.currentTime,0.6);
     get(kind,function(b){if(mode!==kind||src[kind])return;var s=c.createBufferSource();s.buffer=b;s.loop=true;var g=c.createGain();g.gain.value=0.0001;s.connect(g);g.connect(mst);s.start();g.gain.setTargetAtTime(1,c.currentTime,1.0);src[kind]={s:s,g:g};said(kind);});}

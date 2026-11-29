@@ -395,6 +395,26 @@ storage and do not show the card.
     python3 rig/t_682_drives.py <ingenium_app.py, patched>            # the app's own functions: 19 checks
     node rig/t_682_drives_page.js <run_app.py api port> <drive folder> # the card, bridged to the app: 16 checks
 
+Ingenium 8.18 (29 November 2026): Cambridge winter nights, her own recording, among the nature sounds.
+
+- Her words: "I want you to add the following nature sound that I recorded myself and I want you to clean the audio and refine it so that
+  it sounds even better, there is a sniffle in the middle of the audio that I want you to remove ... call the new sound "Cambridge winter
+  nights" or something to that tune since it was recorded in Cambridge, England, it is the sound of the strong afternoon winter wind
+  against the last of the autumn leaves and the rest of nature on a dark gloomy November afternoon"; of the samples: "I like the
+  Cambridge winter nights recording, please commit and push it everywhere".
+- The recording (`build/nature/`, cleaned by `nature/clean_recording.py`; the original is never committed): the sniffle at 23.9 to 24.3
+  seconds replaced by wind from the same recording, its tone matched by third-octave bands; the tap that started the recording trimmed;
+  seven sharp clicks (something touching the phone, each under 3 ms and 30 dB or more over the leaves' rustle) softened, the leaves'
+  own ticks kept; the microphone's rumble below about 45 Hz eased. An MP3 of 128 kbps in one channel with no tags (0.9 MB), checked
+  against `nature/nature.json` by `build_page.py`, in the master edition alone (`editions.py`: the other editions carry nothing of hers).
+- New `r423.js`: the recording decoded once, its last three seconds folded into its first at equal power, widened gently into two
+  channels (a side with no bass in it, so the two sum back to the recording), and set to the same calm loudness as every place. It
+  stands in Winter, after Night woods. `r295.js`: a place made from a recording is waited for (make.__async); every other place is made
+  as before.
+- Tests: rig/t_818_cambridge.js (listed after Night woods; two channels, a 53-second loop with no seam, as calm as the other wind
+  sounds, never clipping; plays from Display's Winter group; Snowy pines made as before; another edition carries none of it).
+  `previews/cambridge/render_cambridge.js` makes the sample she heard, exactly as the page makes it.
+
 Ingenium 8.17 (29 November 2026): nothing lost. Recently deleted, Undo, and Vocatio's removed goals brought back in place.
 
 - Recently deleted and Undo (`r422.js`). Her words: "There is no way to bring back a 'Dropped' goal on the Vocatio page inside of Ingenium,
