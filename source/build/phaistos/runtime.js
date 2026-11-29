@@ -259,8 +259,8 @@
     });
   }
   /* ---------- its colours (29 November 2026): the palette chosen (lemon until she chooses), and the Display chooser ---------- */
-  var PALS = [["lemon", "Lemon", "linear-gradient(135deg,#fff6c4 50%,#3c6aa0 50%)"], ["sky", "Light blue", "linear-gradient(135deg,#dfeefb 50%,#fff4a6 50%)"],
-    ["blush", "Blush", "linear-gradient(135deg,#fde6ee 50%,#fff4a6 50%)"], ["peach", "Peach", "linear-gradient(135deg,#ffe8da 50%,#fff4a6 50%)"],
+  var PALS = [["lemon", "Lemon", "linear-gradient(135deg,#fff6c4 50%,#3c6aa0 50%)"], ["sky", "Light blue", "linear-gradient(135deg,#dfeefb 50%,#8dbbe4 50%)"],
+    ["blush", "Blush", "linear-gradient(135deg,#fde7ea 50%,#e9a6b6 50%)"], ["peach", "Peach", "linear-gradient(135deg,#ffe8da 50%,#f3b48e 50%)"],
     ["rooms", "Pastel rooms", "conic-gradient(#dfeefb 0 25%,#fff4a6 0 50%,#ffe8da 0 75%,#fde6ee 0)"]];
   function pal(v) { try { if (v) localStorage.setItem("phx-pal", v); v = v || localStorage.getItem("phx-pal") || "lemon"; } catch (e) { v = v || "lemon"; }
     if (D.documentElement.getAttribute("data-phx-pal") !== v) D.documentElement.setAttribute("data-phx-pal", v);

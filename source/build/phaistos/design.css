@@ -351,3 +351,38 @@ html body[data-theme="night"] .phx-cart.phx-d{display:none}html body[data-theme=
 .phx-pal button[aria-pressed="true"]{box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--px-acc)}
 /* by night the palettes stand aside: black and gold, as approved */
 html body[data-theme="night"]{--px-room-a:#1a1a1a;--px-room-b:#1a1a1a;--px-room-c:#1a1a1a;--px-room-d:#1a1a1a}
+
+/* ---------- each palette in its own shades (29 November 2026, her words: "I like the light blue colour and the blush colours but I don't
+   want any lemon yellow colours on them since they clash against their colour palettes. I want to see their own colour palettes that
+   match their shades"): the main key, the rooms, the houses, the fillets and the selection, all in the palette's own family ---------- */
+:root[data-phx-pal="sky"]{
+  --px-gold:linear-gradient(180deg,#f7fbff 0%,#ddeefb 52%,#c6e0f6 100%);--px-gold-edge:#9cc3e6;--px-gold-ink:#1d4468;
+  --px-gold-pop:inset 0 1px 0 #ffffff,inset 0 -1.5px 0 rgba(60,120,180,.16),0 2.5px 0 #a9cbea,0 7px 13px rgba(30,70,110,.12),0 15px 26px rgba(30,70,110,.08);
+  --px-gold-hi:inset 0 1px 0 #ffffff,inset 0 -1.5px 0 rgba(60,120,180,.16),0 4px 0 #a9cbea,0 10px 17px rgba(30,70,110,.15),0 20px 36px rgba(30,70,110,.10);
+  --px-gold-down:inset 0 2px 5px rgba(40,90,140,.22),0 1px 0 #a9cbea;
+  --px-fillet:rgba(120,165,210,.45);--px-fillet2:rgba(120,165,210,.2);
+  --px-room-a:#e3f0fc;--px-room-b:#d7eaf9;--px-room-c:#eaf3fb;--px-room-d:#dceaf6;
+  --px-room-a2:#8dbbe4;--px-room-b2:#6fa6d8;--px-room-c2:#a8c9e8;--px-room-d2:#7fa9cf}
+:root[data-phx-pal="blush"]{
+  --px-gold:linear-gradient(180deg,#fff8f9 0%,#fbe3e8 52%,#f6cdd6 100%);--px-gold-edge:#e9afbd;--px-gold-ink:#6b2638;
+  --px-gold-pop:inset 0 1px 0 #ffffff,inset 0 -1.5px 0 rgba(190,90,115,.15),0 2.5px 0 #eab6c3,0 7px 13px rgba(120,40,60,.11),0 15px 26px rgba(120,40,60,.07);
+  --px-gold-hi:inset 0 1px 0 #ffffff,inset 0 -1.5px 0 rgba(190,90,115,.15),0 4px 0 #eab6c3,0 10px 17px rgba(120,40,60,.14),0 20px 36px rgba(120,40,60,.09);
+  --px-gold-down:inset 0 2px 5px rgba(150,60,85,.2),0 1px 0 #eab6c3;
+  --px-fillet:rgba(220,150,165,.5);--px-fillet2:rgba(220,150,165,.22);
+  --px-room-a:#fde9ec;--px-room-b:#fbe0e6;--px-room-c:#fdece9;--px-room-d:#fae3e8;
+  --px-room-a2:#eaa4b4;--px-room-b2:#de8ea2;--px-room-c2:#f0b2ad;--px-room-d2:#d9899c}
+:root[data-phx-pal="peach"]{
+  --px-gold:linear-gradient(180deg,#fffaf6 0%,#ffe6d6 52%,#fdd2b8 100%);--px-gold-edge:#f0b592;--px-gold-ink:#6a3418;
+  --px-gold-pop:inset 0 1px 0 #ffffff,inset 0 -1.5px 0 rgba(200,110,60,.15),0 2.5px 0 #f1bb9a,0 7px 13px rgba(120,60,20,.11),0 15px 26px rgba(120,60,20,.07);
+  --px-gold-hi:inset 0 1px 0 #ffffff,inset 0 -1.5px 0 rgba(200,110,60,.15),0 4px 0 #f1bb9a,0 10px 17px rgba(120,60,20,.14),0 20px 36px rgba(120,60,20,.09);
+  --px-gold-down:inset 0 2px 5px rgba(160,80,30,.2),0 1px 0 #f1bb9a;
+  --px-fillet:rgba(230,160,120,.5);--px-fillet2:rgba(230,160,120,.22);
+  --px-room-a:#ffeee3;--px-room-b:#ffe5d4;--px-room-c:#fff0e6;--px-room-d:#fde6dc;
+  --px-room-a2:#f3b48e;--px-room-b2:#eb9c70;--px-room-c2:#f6c4a4;--px-room-d2:#e5967a}
+html[data-phx-pal="sky"] body:not([data-theme="night"]) .lu-oracle{--lu-c:#5f93c4}
+html[data-phx-pal="blush"] body:not([data-theme="night"]) .lu-oracle{--lu-c:#c97b8f}
+html[data-phx-pal="peach"] body:not([data-theme="night"]) .lu-oracle{--lu-c:#d8865e}
+html[data-phx-pal="sky"] body:not([data-theme="night"]) ::selection{background:#d7eaf9}
+html[data-phx-pal="blush"] body:not([data-theme="night"]) ::selection{background:#fbe0e6}
+html[data-phx-pal="peach"] body:not([data-theme="night"]) ::selection{background:#ffe5d4}
+html body:not([data-theme="night"]) .phx-keep-mark{color:var(--px-acc)}
