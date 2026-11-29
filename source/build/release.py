@@ -147,7 +147,9 @@ DESKTOP = [("app_lite_62", "_window_page", ("mini", "intel", "win")), ("app_refr
            ("app_zoom_775", "_display_zoom", ("mini", "intel", "win")),  # 7.75: the Mac window zooms its page, to fill a large screen (modules/r368.js)
            ("app_backup_793", "_backup_files_793", ("mini", "intel", "win")),  # 7.93: scheduled backups into a folder she chooses (modules/r395.js)
            ("app_awake_795", "_awake_set_795", ("mini", "intel", "win")),  # 7.95: the computer and its screen awake while Ingenium works or lends; out of App Nap
-           ("app_quit_models_797", "_model_find_797", ("mini", "intel", "win"))]  # 7.97: the app always quits; a model's file found again
+           ("app_quit_models_797", "_model_find_797", ("mini", "intel", "win")),  # 7.97: the app always quits; a model's file found again
+           ("app_links_819", "_links_819", ("mini", "intel", "win")),  # 8.19: every link leaves the app again (the Mac dropped them)
+           ("app_port_819", "_port_819", ("mini", "intel", "win"))]  # 8.19: the app's address known by the name of the app that answers there
 
 
 def desktop():
@@ -198,12 +200,32 @@ DEMO_PAGE = os.path.join(H, "ingenium_demo.html")  # 6.77: the demo edition of t
 ED_PAGES = {"demo": DEMO_PAGE, "full": os.path.join(H, "ingenium_full.html"), "gift": os.path.join(H, "ingenium_gift.html")}
 
 
+def whats_new_check(v):
+    """8.19: the Guide's What is new (modules/r222.js, NEW) must speak of the version being made, and of no later one, or nothing is
+    made. Her words (29 November 2026): "The "What's new" pill on Ingenium's Guide has not been updated since Build 8.07 ... ensure
+    that this never happens again since this is really important." It had stopped at 8.10, with 8.07 written first."""
+    t = open(os.path.join(H, "modules", "r222.js"), encoding="utf-8").read()
+    i = t.find("var NEW=[")
+    j = t.find("]];", i)
+    if i < 0 or j < 0:
+        sys.exit("modules/r222.js: What is new (var NEW=[...]) was not found")
+    vs = re.findall(r'\["([0-9]+(?:\.[0-9]+)+)",', t[i:j + 2])
+    key = lambda x: tuple(int(n) for n in x.split("."))
+    if v not in vs:
+        sys.exit("What is new (modules/r222.js) has no line for %s: write what this version changes there first" % v)
+    later = sorted({x for x in vs if key(x) > key(v)}, key=key)
+    if later:
+        sys.exit("What is new (modules/r222.js) speaks of %s, later than this version (%s)" % (", ".join(later), v))
+    print("What is new: %d lines for %s, %d lines in all" % (vs.count(v), v, len(vs)))
+
+
 def build(out, edition="master", demo=None, others=None):
     """The release page of one edition (editions.py: master, full, gift, demo) into out: built, stamped with the version,
     and given the kit store read from the repositories' last commits. Returns the page.
     6.77: demo names the demo edition built just before (the same commits, the same day): the master page is given its recipe
     (demo_recipe.py), so The Offline Project it makes holds Ingenium's demo edition, never the master edition itself."""
     vj = json.load(open(os.path.join(H, "version.json")))
+    whats_new_check(vj["v"])  # 8.19: never a version without its lines in What is new
     desktop()
     subprocess.run([sys.executable, os.path.join(H, "build_page.py"), out], check=True,
                    env=dict(os.environ, ING_RELEASE="1", ING_EDITION=edition))  # 6.1: modules held.json names stay out of a release

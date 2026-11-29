@@ -51,7 +51,7 @@ function prep(which,opts){opts=opts||{};var html=decode("ing-app-"+which);if(!ht
      could otherwise run as Ingenium: here no way of turning text into markup can bring in a script, an event attribute,
      a frame or a javascript: address, HTML from the clipboard keeps its formatting only, and a link to another site opens
      in a new window. Without it the app does not open. */
-  var guard="";try{if(window.IngSafe&&IngSafe.src)guard='<script id="ing-safe">'+IngSafe.src+';(function(){var S=ingSafeMake(window);window.IngSafe=S;S.install({sinks:1,clipboard:1,links:1});})();<\/script>';}catch(e){}
+  var guard="";try{if(window.IngSafe&&IngSafe.src)guard='<script id="ing-safe">window.__ingOutViaParent=1;'+IngSafe.src+';(function(){var S=ingSafeMake(window);window.IngSafe=S;S.install({sinks:1,clipboard:1,links:1});})();<\/script>';}catch(e){}
   if(!guard){try{console.warn("Ingenium: the sanitiser is missing, so "+which+" was not opened");}catch(e){}return null;}
   /* 6.11.1: Ingenium's own dialog in place of the browser's grey alert, confirm and prompt (modules/r216.js, IngDialogShim) */
   var dlg=window.IngDialogShim?'<script id="ing-dialogs">'+String(window.IngDialogShim).replace(/<\/script/gi,"<\\/script")+'<\/script>':"";
@@ -108,6 +108,10 @@ window.addEventListener("message",function(ev){var d=ev&&ev.data;if(!d||typeof d
   try{if(window.IngDesk&&IngDesk.onMessage(d,ev))return;}catch(e){}
   if(d.kind==="carpe-save"&&d.name){try{var u8=d.bytes instanceof Uint8Array?d.bytes:new Uint8Array(d.bytes||[]);saveFileNative(String(d.name),String(d.mime||"application/octet-stream"),u8);}catch(e){ingToast("The file could not be saved: "+(e&&e.message||e));}return;}
   if(d.kind==="carpe-print"){try{ev.source.postMessage({kind:"carpe-print-reply",ok:false},"*");}catch(e){}return;}
+  /* 8.19: a link to another site pressed inside a carried app (its frame's own guard, safe_html.js, hands it here): it leaves through
+     the computer app, as the page's own links do; one at a time, never more than one in 0.6 seconds, and only an http(s) address */
+  if(d.kind==="ing-open-out"){var ou=String(d.url||"");if(/^https?:\/\//i.test(ou)&&ou.length<8192&&!/[\s"'<>]/.test(ou)){var now=Date.now();
+      if(now-(window.__ingOutLast||0)>600){window.__ingOutLast=now;try{if(!(typeof window.__ingOutTo==="function"&&window.__ingOutTo(ou)))window.open(ou,"_blank","noopener,noreferrer");}catch(e){}}}return;}
   if(d.kind==="carpe-open"){if(d.which==="tabula"||d.which==="abacus")go(d.which);else ingToast((d.which==="slides"?"Imago (slides)":"That app")+" is part of Carpe Diem, not of Ingenium.");return;}
   if(d.kind==="carpe-close"){go("home");return;}
   if(d.kind==="carpe-new-window"){var which=d.which==="abacus"?"abacus":"tabula";try{var w=window.open("","_blank");if(w){w.document.open();w.document.write(prep(which));w.document.close();}}catch(e){}return;}});

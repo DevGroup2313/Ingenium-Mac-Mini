@@ -281,6 +281,22 @@ function help(){var P=W.IngHelp&&IngHelp.pages;if(!P||typeof P!=="object")return
 
 /* ================= 5. the Guide: what is new, Folders, the Career Studio, the models ================= */
 var NEW=[
+  ["8.19", "Links open again: every link to another site, the sites on Mentes's Find models and their Sign in keys among them, opens in your computer's browser. On a Mac no link had opened: each was handed on in a way the Mac's window drops without a word."],
+  ["8.19", "A link pressed inside one of the apps Ingenium carries opens in your browser too, one at a time.", "desk"],
+  ["8.19", "On a computer, Ingenium no longer takes another of your apps for itself as it starts: it reads the name of the app that answers at its address, and if another app holds that address it says which one to quit, instead of closing without a word or opening without your work."],
+  ["8.19", "What is new lists every version again, newest first, and is brought up to date with each version: a version of Ingenium is not made without its lines here."],
+  ["8.18", "Nature sounds, Winter: Cambridge winter nights, your own recording, a strong winter wind in the last autumn leaves on a dark November afternoon; the sniffle taken out, the starting tap trimmed, its loop without a seam, as calm as every other place.", "master"],
+  ["8.17", "Recently deleted: whatever you remove is kept thirty days and can be brought back in its place. Undo, or Ctrl+Z, brings back the last thing removed."],
+  ["8.17", "Vocatio: a removed goal or step comes back exactly where it was.", "career"],
+  ["8.16", "Adamas: the diamond and its holder are drawn sharp again; a slower chip draws fewer frames rather than a blurred picture."],
+  ["8.16", "The welcome door's paragraph is written in the greeting's serif, a little smaller."],
+  ["8.15", "The welcome's orbs ride their orbit round the seal, as Home's do."],
+  ["8.15", "Engine: Stop writing stands beside Load and Unload, to end a reply at once."],
+  ["8.15", "Folders: Ingenium asks before a model writes into a folder, and you pick which folders it reads."],
+  ["8.15", "Fabrica: its seal at the head is a key that answers you, its name is written whole, and its three panels open at their full length.", "fabrica"],
+  ["8.13", "The welcome orbit has a second orb: every other profile on this device, or Someone else, to add one."],
+  ["8.12", "The welcome stands on the Sign-in Orbit: the welcome card the plate at its foot, your own orb to enter, the seal a key at its heart."],
+  ["8.11", "Fabrica's Ship, and Download as an app, offer every edition of Ingenium (Full, Gift and Demo), each made from this one; the Windows Demo has an installer of its own.", "fabrica"],
   ["8.07", "Custodia: Ingenium's seal is struck into the dial, your choice of four: its own disc gives way to the dial's face, so its ring, star and heart rise out of the dial itself. Nothing floats any more: no shadow beneath it and no coin edge; the fine engraved ring stays round it, and the whole seal is still the key."],
   ["8.07", "Memoria: the Ingenium Cloud room is raised as the From your chats room is: the room a slab, its state in raised counters, the three steps as raised cards that lean toward the pointer, your devices as raised rows, a choice waiting in a raised card, and the times in a well."],
   ["8.07", "Memoria, Ingenium Cloud: its drawing keeps its place and its look, refined: its three spheres are made as Home's are, each with its own mark (a cloud, a laptop, a phone), no rim line, a soft shadow and a slow sway, round and lifting under the pointer; while your Cloud is on, small shooting stars run between them, one at a time, back and forth; what a pressed sphere says shows in the line under the drawing, so nothing covers the spheres; before the Cloud is set up, a sphere opens the step it belongs to."],
@@ -764,7 +780,10 @@ var NEW=[
 /* 7.46: in another person's profile (the full edition, R331) no line names her apps, as the full edition's page carries none
    (build/editions.py); which line names one is known to modules/r336.js alone, which only her master copy carries */
 function hersLine(t){try{return !!(W.IngNotHers&&typeof W.IngNotHers.hers==="function"&&W.IngNotHers.hers(t));}catch(e){return false;}}
-function newNow(){return NEW.filter(function(x){return (x[2]!=="lector"||has("page-lector"))&&(x[2]!=="career"||has("page-career"))&&(x[2]!=="nocareer"||!has("page-career"))&&(x[2]!=="fabrica"||has("page-fabrica"))&&(x[2]!=="nofabrica"||!has("page-fabrica"))&&(x[2]!=="master"||!!W.IngWorkshop)&&(x[2]!=="trouble"||!!W.IngChecks)&&(!W.__ingGuest||!hersLine(x[1]))&&(x[2]!=="desk"||!!W.IngDesk);});}
+/* 8.19: newest first by its number, part by part (6.9.2 before 6.10), whatever order the lines were written in; lines of one version keep their order */
+function verCmp(a,b){var x=String(a).split("."),y=String(b).split("."),n=Math.max(x.length,y.length);for(var i=0;i<n;i++){var p=+(x[i]||0),q=+(y[i]||0);if(p!==q)return p-q;}return 0;}
+function newNow(){var L=newAll().map(function(x,i){return [x,i];});L.sort(function(a,b){return verCmp(b[0][0],a[0][0])||a[1]-b[1];});return L.map(function(q){return q[0];});}
+function newAll(){return NEW.filter(function(x){return (x[2]!=="lector"||has("page-lector"))&&(x[2]!=="career"||has("page-career"))&&(x[2]!=="nocareer"||!has("page-career"))&&(x[2]!=="fabrica"||has("page-fabrica"))&&(x[2]!=="nofabrica"||!has("page-fabrica"))&&(x[2]!=="master"||!!W.IngWorkshop)&&(x[2]!=="trouble"||!!W.IngChecks)&&(!W.__ingGuest||!hersLine(x[1]))&&(x[2]!=="desk"||!!W.IngDesk);});}
 function card(id,title,lede){var c=mk("div","card blx-guide");c.id=id;c.appendChild(mk("h3",null,title));if(lede){var p=mk("p","small muted",lede);p.style.marginTop="0";c.appendChild(p);}return c;}
 function dl(rows){var d=mk("dl");rows.forEach(function(r){d.appendChild(mk("dt",null,r[0]));d.appendChild(mk("dd",null,r[1]));});return d;}
 function guide(){var page=$("page-guide");if(!page)return;var added=false;

@@ -11,7 +11,7 @@
      install(o)  o.sinks: defuse stands in front of every way the window's own code turns text into markup;
                  o.clipboard: HTML read from the clipboard or a drop is cut down by html();
                  o.links: a javascript: link or window is refused, and a link to another site opens in a new window
-                 (noopener, noreferrer) instead of taking this one away.
+                 (noopener, noreferrer) instead of taking this one away; in a computer app it goes to the app (8.19).
    The same source runs in Ingenium's own page (build_page.py writes it in place of the 3.12 page's unused sanitizeHtml)
    and, as text, at the head of each carried app's frame (modules/r118.js puts it first in the frame). */
 function ingSafeMake(win){"use strict";
@@ -123,9 +123,31 @@ function install(o){o=o||{};var did=win.__ingSafeOn||(win.__ingSafeOn={});
     win.addEventListener("drop",function(e){intake(e,e.dataTransfer,true);},false);}
   if(o.links&&!did.links){did.links=1;
     var WO=win.open,pend=null;
-    win.open=function(u){var x=scheme(u);if(x.sc==="javascript"||x.sc==="vbscript"||x.sc==="livescript"||(x.sc==="data"&&!/^data:image\//.test(x.s)))return null;
+    /* 8.19 (29 November 2026): a link to another site leaves through the app the page runs in. Her words: "I have tried to open
+       HuggingFace, Ollama and every other provider listed on the "Find models" page ... and nothing happened ... Nothing also happens
+       when I click on the "Sign in" buttons or any links inside of Ingenium." Why: the Mac app's web view (WebKit, through pywebview)
+       opens a new window only for a link pressed by hand, and drops one a script opens without a word; this guard took every press
+       and opened the link by script, so on a Mac no link went anywhere. Now the address goes to the app itself: first to a browser of
+       the page's own (window.__ingOpenOut, which answers true when it takes it), then to the computer app (pywebview's open_url: the
+       computer's browser); a carried app's frame hands it to the page around it (window.__ingOutViaParent, set by the page that made
+       the frame); anywhere else (a browser, the tablet and phone apps, whose own shells hand a new window to the device's browser) a
+       new window as before. */
+    function outFail(href){try{WO.call(win,href,"_blank","noopener,noreferrer");}catch(x){}}
+    function viaApp(href){
+      try{var own=win.__ingOpenOut;if(typeof own==="function"&&own(href)===true)return true;}catch(e){}
+      try{var a=win.pywebview&&win.pywebview.api;if(a&&typeof a.open_url==="function"){var r=a.open_url(href);
+          if(r&&typeof r.then==="function")r.then(function(v){if(v&&v.ok===false)outFail(href);},function(){outFail(href);});return true;}}catch(e){}
+      try{if(win.__ingOutViaParent&&win.parent&&win.parent!==win){win.parent.postMessage({kind:"ing-open-out",url:href},"*");return true;}}catch(e){}
+      return false;}
+    function other(u,name){try{if(u==null||str(u)==="")return "";var nm=str(name).toLowerCase();if(nm&&nm!=="_blank")return "";
+        var x=new win.URL(String(u),doc.baseURI);if(x.protocol!=="http:"&&x.protocol!=="https:")return "";
+        var selfHttp=win.location.protocol==="http:"||win.location.protocol==="https:";return selfHttp&&x.origin===win.origin?"":x.href;}catch(e){return "";}}
+    win.open=function(u,name){var x=scheme(u);if(x.sc==="javascript"||x.sc==="vbscript"||x.sc==="livescript"||(x.sc==="data"&&!/^data:image\//.test(x.s)))return null;
       if(pend&&u!=null){try{if(new win.URL(String(u),doc.baseURI).href===pend)pend=null;}catch(e){}}
+      /* 8.19: a page of another site asked for by any part of the page leaves through the app too (a new window here returns none) */
+      var out=other(u,name);if(out&&viaApp(out))return null;
       return WO.apply(win,arguments);};
+    win.__ingOutTo=function(href){var out=other(href,"_blank");return !!(out&&viaApp(out));};
     win.addEventListener("click",function(e){try{if(e.button>1)return;var t=e.target;if(t&&t.nodeType!==1)t=t.parentElement;var a=t&&t.closest?t.closest("a,area"):null;if(!a)return;
         var raw=a.getAttribute("href");if(raw==null)raw=a.getAttribute("xlink:href");if(raw==null)return;
         var x=scheme(raw);if(x.sc==="javascript"||x.sc==="vbscript"||x.sc==="livescript"||x.sc==="data"){if(!editableOf(a))e.preventDefault();return;}
@@ -135,7 +157,7 @@ function install(o){o=o||{};var did=win.__ingSafeOn||(win.__ingSafeOn={});
         var tg=str(a.getAttribute("target")).toLowerCase();if(tg&&!/^_(self|top|parent|blank)$/.test(tg))return;
         e.preventDefault();var href=u.href;pend=href;
         /* after every other handler has had the click: if one of them opened the link itself, it is not opened twice */
-        win.setTimeout(function(){if(pend!==href)return;pend=null;try{WO.call(win,href,"_blank","noopener,noreferrer");}catch(x2){}},0);}catch(x){}},true);}
+        win.setTimeout(function(){if(pend!==href)return;pend=null;if(viaApp(href))return;try{WO.call(win,href,"_blank","noopener,noreferrer");}catch(x2){}},0);}catch(x){}},true);}
   return api;}
 var api={html:html,text:text,box:box,nodes:nodes,defuse:defuse,risky:risky,okHref:okHref,okSrc:okSrc,cleanStyle:cleanStyle,install:install};
 return api;}
