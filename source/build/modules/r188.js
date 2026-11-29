@@ -2278,6 +2278,11 @@ function paintGoals(par){var S=CS(),sel=S.ui.gsel||(S.goals[0]?S.goals[0].id:"ro
   if(S.goals.length)L.body.appendChild(h("div","c-label c-pad",esc("Your goals")));
   S.goals.forEach(function(g){var done=g.steps.filter(function(x){return x.done;}).length;L.body.appendChild(item(g.text,[g.kind==="career"?"Career":"Academic",g.by?"by "+dayStr(g.by):"",g.steps.length?done+" of "+g.steps.length+" steps done":"No steps yet"].filter(Boolean).join(" · "),sel===g.id,function(){S.ui.gsel=g.id;show("work");save();render();}));});
   if(!S.goals.length)L.body.appendChild(h("p","c-note c-pad",esc("No goals yet. Add one, or make one from a kind of role that suits you.")));
+  /* 8.17: a goal removed (or dropped) can be brought back, here in place (modules/r422.js keeps it thirty days) */
+  try{if(window.IngBin){var gg=window.IngBin.list(function(e){var p=e.path||[];return !!e.item&&p.length>0&&p[p.length-1].k==="goals"&&p[0].k==="career";});
+    if(gg.length){var fd=h("details","r422-gone c-pad");fd.appendChild(h("summary",null,esc("Removed goals ("+gg.length+"): bring one back")));
+      gg.slice().reverse().forEach(function(e){var row=h("div","r422-grow");row.appendChild(h("span",null,esc(e.title)));row.appendChild(cbtn("sm","Bring it back",function(){window.IngBin.restore(e.id);render();}));fd.appendChild(row);});
+      L.body.appendChild(fd);}}}catch(_e){}
   L.foot.appendChild(h("span","c-note",esc(S.goals.length?S.goals.length+" goal"+(S.goals.length===1?"":"s"):"Your goals, with steps and dates")));
   if(RUN.busy){two(L,livePanel(),par);return;}
   var R=sel==="roles"?rolesPanel():sel==="paths"?pathsPanel():sel==="new"?goalNew():goalPanel(S.goals.filter(function(g){return g.id===sel;})[0]);
@@ -2295,6 +2300,11 @@ function goalPanel(g){var S=CS(),done=g.steps.filter(function(x){return x.done;}
     var tx=h("div","tx");tx.appendChild(h("b",null,esc(st.text)));var sub=[whenWords(st.by),st.why].filter(Boolean).join(". ");if(sub)tx.appendChild(h("small",null,esc(sub)));row.appendChild(tx);
     row.appendChild(cbtn("sm quiet","Remove",function(){g.steps=g.steps.filter(function(y){return y.id!==st.id;});save();render();}));list.appendChild(row);});
   if(!g.steps.length)list.appendChild(h("p","c-note c-pad",esc("No steps yet. Add the first one below, small enough to begin, or ask for steps to keep or drop.")));R.body.appendChild(list);
+  /* 8.17: its steps removed, and the suggestions dropped, can be brought back */
+  try{if(window.IngBin){var gs=window.IngBin.list(function(e){var p=e.path||[];return !!e.item&&p.length>1&&(p[p.length-1].k==="steps"||p[p.length-1].k==="suggested")&&p[p.length-2].id===g.id;});
+    if(gs.length){var fs=h("details","r422-gone c-pad");fs.appendChild(h("summary",null,esc("Removed or dropped steps ("+gs.length+"): bring one back")));
+      gs.slice().reverse().forEach(function(e){var row=h("div","r422-grow");row.appendChild(h("span",null,esc(e.title)));row.appendChild(cbtn("sm","Bring it back",function(){window.IngBin.restore(e.id);render();}));fs.appendChild(row);});
+      R.body.appendChild(fs);}}}catch(_e){}
   if(g.suggested&&g.suggested.length){R.body.appendChild(h("div","c-label c-pad",esc("Suggested steps, for you to keep or drop")));g.suggested.forEach(function(st){var row=h("div","c-steprow c-sugg");
     var tx=h("div","tx");tx.appendChild(h("b",null,esc(st.text)));var sub=[whenWords(st.by),st.why].filter(Boolean).join(". ");if(sub)tx.appendChild(h("small",null,esc(sub)));row.appendChild(h("span","c-sw-pad"));row.appendChild(tx);
     var k=h("div","c-keys");k.appendChild(cbtn("sm pri","Keep",function(){g.steps.push({id:uid("st"),text:st.text,by:st.by,why:st.why,done:false});g.suggested=g.suggested.filter(function(y){return y.id!==st.id;});save();render();}));

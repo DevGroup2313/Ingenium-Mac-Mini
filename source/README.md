@@ -395,6 +395,19 @@ storage and do not show the card.
     python3 rig/t_682_drives.py <ingenium_app.py, patched>            # the app's own functions: 19 checks
     node rig/t_682_drives_page.js <run_app.py api port> <drive folder> # the card, bridged to the app: 16 checks
 
+Ingenium 8.17 (29 November 2026): nothing lost. Recently deleted, Undo, and Vocatio's removed goals brought back in place.
+
+- Recently deleted and Undo (`r422.js`). Her words: "There is no way to bring back a 'Dropped' goal on the Vocatio page inside of Ingenium,
+  please fix it so that I can bring back anything that I have deleted inside of the Vocatio page and also the app. I really don't want to be
+  trapped inside the app without a way back or unable to revert a change or bring back a recently deleted item." Every save of the desk is
+  compared with the one before, once the page is quiet; whatever you removed (anything with a name of its own: a goal, a step, a
+  conversation, a note, a person, an entry) is kept thirty days in Recently deleted, inside your profile's own desk, so it is sealed with it
+  when the lock is on. A notice names what went and offers Undo; Ctrl+Z (Command+Z on a Mac), outside a place where you write, brings back
+  the last thing removed; Recently deleted, in Settings beside Recover an earlier moment, lists everything to bring back or delete for good.
+  A list remade whole (new suggestions in place of old ones) and the app tidying itself are not taken for removals.
+- Vocatio (`r188.js`): under Cursus's goals, "Removed goals" brings one back in place; in a goal, "Removed or dropped steps" does the same.
+- The test: `rig/t_817_recently_deleted.js`.
+
 Ingenium 8.16 (28 November 2026): Adamas's diamond and its holder sharp again; the welcome door's paragraph in the greeting's serif.
 
 - Adamas (`r292.js`). Her words: "The diamond holder on Ingenium's Adamas page looks blurry and unrefined and I have made this request many
