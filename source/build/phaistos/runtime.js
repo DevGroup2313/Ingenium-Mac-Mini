@@ -144,7 +144,7 @@
       var tiles = box.querySelector(".phx-tiles");
       /* each room a card: its medallion, its name in the serif, what it is for, and its key (the whole card opens it too) */
       TILES.forEach(function (t) {
-        var b = D.createElement("article"); b.className = "phx-tile"; b.setAttribute("role", "listitem");
+        var b = D.createElement("article"); b.className = "phx-tile"; b.setAttribute("role", "listitem"); b.setAttribute("data-room", t[0]);
         b.appendChild(emblem(t[0], 84));
         b.insertAdjacentHTML("beforeend", '<span class="phx-tile-name"></span><span class="phx-tile-says"></span><span class="phx-tile-keys"><button type="button" class="btn phx-key phx-tile-key"></button></span>');
         b.querySelector(".phx-tile-name").textContent = t[1]; b.querySelector(".phx-tile-says").textContent = t[2];
@@ -258,11 +258,64 @@
       if (/Cormorant|Setup Serif|Iowan|Palatino|Georgia/i.test(getComputedStyle(e).fontFamily)) { e.style.fontFamily = '-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,"Helvetica Neue",Arial,sans-serif'; e.style.fontWeight = "600"; e.style.letterSpacing = "-.01em"; }
     });
   }
+  /* ---------- its colours (29 November 2026): the palette chosen (lemon until she chooses), and the Display chooser ---------- */
+  var PALS = [["lemon", "Lemon", "linear-gradient(135deg,#fff6c4 50%,#3c6aa0 50%)"], ["sky", "Light blue", "linear-gradient(135deg,#dfeefb 50%,#fff4a6 50%)"],
+    ["blush", "Blush", "linear-gradient(135deg,#fde6ee 50%,#fff4a6 50%)"], ["peach", "Peach", "linear-gradient(135deg,#ffe8da 50%,#fff4a6 50%)"],
+    ["rooms", "Pastel rooms", "conic-gradient(#dfeefb 0 25%,#fff4a6 0 50%,#ffe8da 0 75%,#fde6ee 0)"]];
+  function pal(v) { try { if (v) localStorage.setItem("phx-pal", v); v = v || localStorage.getItem("phx-pal") || "lemon"; } catch (e) { v = v || "lemon"; }
+    if (D.documentElement.getAttribute("data-phx-pal") !== v) D.documentElement.setAttribute("data-phx-pal", v);
+    [].forEach.call(D.querySelectorAll(".phx-pal button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-v") === v ? "true" : "false"); }); }
+  W.__phaistosPalette = pal;
+  function chooser() {
+    var t = D.getElementById("dpTheme"); if (!t || D.getElementById("phxPal")) return; var row = t.closest(".dp-row"); if (!row) return;
+    var r = D.createElement("div"); r.className = "dp-row"; r.innerHTML = '<div class="dp-label">Colour</div><div class="phx-pal" id="phxPal" role="group" aria-label="Phaistos\'s colour"></div>';
+    var g = r.querySelector(".phx-pal");
+    PALS.forEach(function (p) { var b = D.createElement("button"); b.type = "button"; b.setAttribute("data-v", p[0]); b.title = p[1]; b.setAttribute("aria-label", p[1]); b.style.background = p[2];
+      b.addEventListener("click", function () { pal(p[0]); }); g.appendChild(b); });
+    row.parentNode.insertBefore(r, row.nextSibling); pal();
+  }
+  /* by day no dark mustard: a key or a word painted from Ingenium's violet (a dark gold now) takes the palette */
+  function rgbs(str) { var out = [], re = /rgba?\(([^)]+)\)/g, m; while ((m = re.exec(str || ""))) { var p = m[1].split(/[\s,\/]+/).filter(Boolean).map(parseFloat); if (p.length >= 3 && (p.length < 4 || p[3] > .3)) out.push(p); } return out; }
+  function hl(c) { var r = c[0] / 255, g = c[1] / 255, b = c[2] / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn, h = 0, s = 0;
+    if (d > 1e-6) { s = l > .5 ? d / (2 - mx - mn) : d / (mx + mn); h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; if (h < 0) h += 360; } return [h, l, s]; }
+  function mustard(c) { var x = hl(c); return x[0] >= 28 && x[0] <= 62 && x[2] >= .28 && x[1] <= .62 && x[1] >= .1; }
+  var GSEEN = new WeakSet(), GT = 0;
+  function guard(root) {
+    if (D.body.getAttribute("data-theme") === "night") return;
+    root = root || D.querySelector(".page.active") || D.body; if (!root || root.nodeType !== 1) return;
+    var w = D.createTreeWalker(root, NodeFilter.SHOW_ELEMENT, null), e = root, n = 0;
+    do {
+      if (GSEEN.has(e)) continue; var tg = e.tagName; if (tg === "SCRIPT" || tg === "STYLE" || tg === "IMG" || tg === "CANVAS" || tg === "svg" || tg === "path" || tg === "INPUT" || tg === "TEXTAREA") continue;
+      if (e.closest && e.closest(".phx-gold,.phx-plaque .phx-pl-art,#sioStage")) continue;
+      if (!e.offsetParent && e !== D.body) continue; GSEEN.add(e); if (++n > 4000) break;
+      var cs = getComputedStyle(e), c = rgbs(cs.color)[0];
+      if (c && mustard(c) && e.childNodes.length && [].some.call(e.childNodes, function (x) { return x.nodeType === 3 && x.nodeValue.trim(); })) e.classList.add("phx-acc-t");
+      var bg = rgbs(cs.backgroundImage).concat(rgbs(cs.backgroundColor));
+      if (bg.some(mustard)) {
+        var key = tg === "BUTTON" || (tg === "A" && /btn|k\b|key/.test(e.className)) || e.getAttribute("role") === "button";
+        e.classList.add(key ? "ph-keyfix" : "phx-acc-bg");
+      }
+      var bd = rgbs(cs.borderTopColor)[0]; if (bd && mustard(bd) && parseFloat(cs.borderTopWidth) > 0) e.classList.add("phx-acc-bd");
+    } while ((e = w.nextNode()));
+  }
+  /* Mentes: the turret's cartridges, made again as Phaistos's own house medallions (their initial raised in gold on pearl; black enamel by night) */
+  var HOUSE = { "lu-velox": "V", "lu-scriba": "S", "lu-magister": "M", "lu-faber": "F", "lu-oracle": "O" };
+  function carts() {
+    if (!GOLD.houses) return;
+    [].forEach.call(D.querySelectorAll("#page-models .tm-stage,#page-models .tm-key"), function (k) {
+      if (k.querySelector(".phx-cart")) return; var t = k.closest(".lu-tile"), ch = null;
+      if (t) for (var c in HOUSE) if (t.classList.contains(c)) ch = HOUSE[c];
+      var d = D.createElement("img"), n = D.createElement("img"); d.alt = n.alt = ""; d.className = "phx-cart phx-d"; n.className = "phx-cart phx-n"; d.draggable = n.draggable = false;
+      d.src = ch ? GOLD.houses[ch] : GOLD.emblems.models; n.src = ch ? GOLD.houses_n[ch] : (GOLD.emblems_n.models || GOLD.emblems.models);
+      k.appendChild(d); k.appendChild(n);
+    });
+  }
   function all(q) {
     try { brand(); } catch (e) {} try { court(); } catch (e) {} try { welcome(); } catch (e) {} try { groups(); } catch (e) {}
     try { home(); } catch (e) {} try { heads(); } catch (e) {}
     try { if (q) q.forEach(rename); else rename(D.body); } catch (e) {}
-    try { guide(); } catch (e) {} try { keys(); } catch (e) {} try { bar(); } catch (e) {}   /* (its titles keep their serif now: the old turning of serif titles into sans is gone) */
+    try { guide(); } catch (e) {} try { keys(); } catch (e) {} try { bar(); } catch (e) {} try { chooser(); } catch (e) {} try { carts(); } catch (e) {}
+    try { var now = Date.now(); if (q && q.length) q.forEach(function (x) { if (x && x.nodeType === 1) guard(x); }); if (!q || now - GT > 2500) { GT = now; guard(null); } } catch (e) {}   /* (its titles keep their serif now: the old turning of serif titles into sans is gone) */
     if (D.title !== "Phaistos") D.title = "Phaistos";
   }
   var Q = [], due = 0;

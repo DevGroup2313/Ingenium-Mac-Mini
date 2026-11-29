@@ -262,7 +262,10 @@ def build(gift, out, key="tripod", log=print):
     EMB = ("chat", "code", "models", "blend", "guide", "settings")
     gold = {"frames": uri("logo_frames.webp", "image/webp"), "n": 32, "sweep": 24,
             "emblems": {k: uri("emblem_%s.png" % k, "image/png") for k in EMB},
-            "emblems_n": {k: uri("emblem_%s_n.png" % k, "image/png") for k in EMB if os.path.exists(os.path.join(rd, "emblem_%s_n.png" % k))}}
+            "emblems_n": {k: uri("emblem_%s_n.png" % k, "image/png") for k in EMB if os.path.exists(os.path.join(rd, "emblem_%s_n.png" % k))},
+            # (29 November: Mentes's five houses, the turret's cartridges made again as medallions with their initial in gold)
+            "houses": {c: uri("house_%s.png" % c, "image/png") for c in "VSMFO" if os.path.exists(os.path.join(rd, "house_%s.png" % c))},
+            "houses_n": {c: uri("house_%s_n.png" % c, "image/png") for c in "VSMFO" if os.path.exists(os.path.join(rd, "house_%s_n.png" % c))}}
     design = open(os.path.join(HERE, "design.css"), encoding="utf-8").read()
     # the sheets go in without their notes: what she said while it was made stays in the builder, never in the app she gives
     nocom = lambda c: re.sub(r"/\*(?!PHX_)[\s\S]*?\*/", "", c)
@@ -287,7 +290,7 @@ def build(gift, out, key="tripod", log=print):
     # before anything of the page runs: what it is, and that it asks for the second person's tablet
     stops = json.dumps([by_lightness(P, i / 100) for i in range(101)])
     guard = open(os.path.join(HERE, "guard.js"), encoding="utf-8").read().replace("/*PHX_STOPS*/[]", stops)
-    s = in_head(s, '<meta charset="utf-8">', '<meta charset="utf-8">\n<script id="phaistos-boot">window.ING_APP="phaistos";window.ING_ORBIT_ADD=true;\n'
+    s = in_head(s, '<meta charset="utf-8">', '<meta charset="utf-8">\n<script id="phaistos-boot">window.ING_APP="phaistos";window.ING_ORBIT_ADD=true;try{document.documentElement.setAttribute("data-phx-pal",localStorage.getItem("phx-pal")||"lemon");}catch(e){document.documentElement.setAttribute("data-phx-pal","lemon");}\n'
                 + guard.replace("</script", "<\\/script") + '</script>', "the page's first line")
     i = s.find("</head>")
     s = s[:i] + '<style id="phaistos-look">' + css + "\n" + look + "\n" + court + "</style>\n" + s[i:]

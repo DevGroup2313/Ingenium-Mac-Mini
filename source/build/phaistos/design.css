@@ -14,8 +14,6 @@
 :root{
   --px-serif:"Home Cormorant","Cormorant Garamond",Cormorant,"Iowan Old Style",Georgia,serif;
   --px-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  --px-brow:#b0892f;
-  --px-acc:#9a7412;
   --px-fillet:rgba(196,154,58,.34);
   --px-fillet2:rgba(196,154,58,.16);
   --px-desk:linear-gradient(180deg,#fcf6dd 0%,#fbf3cf 38%,#fbf3cf 100%);   /* Carpe Diem's Primrose sticky note, #fbf3cf, clean */
@@ -270,3 +268,86 @@ html body[data-theme="night"] .seg-btn.on,html body[data-theme="night"] .seg-btn
 html body[data-theme="night"] a,html body[data-theme="night"] .link{color:#e2c06a}
 html body[data-theme="night"]{--bg:#000000;--bg-2:#0a0a0a;--card:#121212;--card-hi:#181818;--card-lo:#0e0e0e;--cl-solid:#121212;--glass:rgba(14,14,14,.9);--glass-strong:rgba(14,14,14,.97);
   --face-a:#161616;--face-b:#0f0f0f;--ink-1:#f3efe6;--ink-2:#c9c4b8;--ink-3:#8d887d;--ink-body:#eeeae1}
+
+/* ============ PHAISTOS · ITS COLOURS (29 November 2026): pastel palettes, lemon keys, no mustard anywhere by day ============
+   Her words: "I want you to weave more colours and life into the Phaistos app display so that it does not look plain and mostly white";
+   "I want a more lemon-like yellow colour added to Phaistos to brighten up the app and its buttons"; "Phaistus has this weird dark
+   mustard look and tint ... I want it GONE"; "no more harsh gold buttons, outside of the 3D gold designs, I want the gold in the app's
+   displays to be more refined and subdued"; "I want to see it in light blue and other pastel colours". So each palette names its ground,
+   its desks, its accent (the words of the page you are on, the links, the eyebrows), and the four rooms' own pastels; the main key is
+   lemon in every palette; the gold is kept to fine fillets and the 3D drawings. By night nothing here applies: black and gold, as approved. */
+html:root[data-phx-pal]{--accent:var(--px-acc);--accent-deep:var(--px-acc);--accent-bright:var(--px-acc);--accent-soft:var(--px-acc-soft);--accent-softer:var(--px-acc-softer)}
+:root{
+  --px-gold:linear-gradient(180deg,#fffce0 0%,#fff4a6 55%,#fbe97c 100%);   /* lemon, the main key in every palette */
+  --px-gold-edge:#e6cf5a;--px-gold-ink:#33300f;
+  --px-gold-pop:inset 0 1px 0 #fffef2,inset 0 -1.5px 0 rgba(190,160,30,.18),0 2.5px 0 #e0c74e,0 7px 13px rgba(120,100,20,.13),0 15px 26px rgba(120,100,20,.08);
+  --px-gold-hi:inset 0 1px 0 #fffef2,inset 0 -1.5px 0 rgba(190,160,30,.18),0 4px 0 #e0c74e,0 10px 17px rgba(120,100,20,.16),0 20px 36px rgba(120,100,20,.10);
+  --px-gold-down:inset 0 2px 5px rgba(150,125,20,.24),0 1px 0 #e0c74e;
+  --px-fillet:rgba(205,175,95,.42);--px-fillet2:rgba(205,175,95,.2);   /* the gold kept fine and quiet */
+  --px-room-a:#dcecfa;--px-room-b:#fff4b8;--px-room-c:#ffe5d6;--px-room-d:#fde4e8;   /* Chat sky, Code lemon, Mentes peach, Concordia blush */
+  --px-room-a2:#7fb2de;--px-room-b2:#e8d25a;--px-room-c2:#f2a57f;--px-room-d2:#e996b1}
+/* Lemon and cornflower (the palette in use until she chooses) */
+:root,:root[data-phx-pal="lemon"]{--px-ground:#fffffb;--px-ground-wash:linear-gradient(180deg,rgba(255,246,186,.45),rgba(255,246,186,0) 340px);
+  --px-desk:linear-gradient(180deg,#fffbe2 0%,#fff6c4 100%);--px-ring:rgba(214,190,80,.28);--px-acc:#3c6aa0;--px-brow:#3c6aa0;
+  --px-acc-soft:rgba(60,106,160,.14);--px-acc-softer:rgba(60,106,160,.07);
+  --px-key:linear-gradient(180deg,#ffffff 0%,#fffef4 50%,#fff6c4 100%);--px-key-edge:rgba(200,175,70,.38)}
+/* Light blue */
+:root[data-phx-pal="sky"]{--px-ground:#f7fbfe;--px-ground-wash:linear-gradient(180deg,rgba(214,234,250,.6),rgba(214,234,250,0) 360px);
+  --px-desk:linear-gradient(180deg,#eef6fd 0%,#dfeefb 100%);--px-ring:rgba(110,160,210,.26);--px-acc:#2f6a9c;--px-brow:#2f6a9c;
+  --px-acc-soft:rgba(47,106,156,.14);--px-acc-softer:rgba(47,106,156,.07);
+  --px-key:linear-gradient(180deg,#ffffff 0%,#f8fbfe 50%,#dfeefb 100%);--px-key-edge:rgba(110,160,210,.4)}
+/* Blush */
+:root[data-phx-pal="blush"]{--px-ground:#fffbfb;--px-ground-wash:linear-gradient(180deg,rgba(255,233,236,.55),rgba(253,226,236,0) 340px);
+  --px-desk:linear-gradient(180deg,#fff4f5 0%,#fde7ea 100%);--px-ring:rgba(225,150,175,.3);--px-acc:#b5485f;--px-brow:#b5485f;
+  --px-acc-soft:rgba(181,72,95,.13);--px-acc-softer:rgba(181,72,95,.06);
+  --px-key:linear-gradient(180deg,#ffffff 0%,#fffafa 50%,#fde7ea 100%);--px-key-edge:rgba(225,150,175,.42)}
+/* Peach */
+:root[data-phx-pal="peach"]{--px-ground:#fffbf8;--px-ground-wash:linear-gradient(180deg,rgba(255,228,210,.55),rgba(255,228,210,0) 340px);
+  --px-desk:linear-gradient(180deg,#fff5ee 0%,#ffe8da 100%);--px-ring:rgba(235,165,125,.3);--px-acc:#bd5b37;--px-brow:#bd5b37;
+  --px-acc-soft:rgba(189,91,55,.13);--px-acc-softer:rgba(189,91,55,.06);
+  --px-key:linear-gradient(180deg,#ffffff 0%,#fffbf8 50%,#ffe8da 100%);--px-key-edge:rgba(235,165,125,.42)}
+/* Pastel rooms: each page in its own pastel */
+:root[data-phx-pal="rooms"]{--px-ground:#fefefd;--px-ground-wash:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,0));
+  --px-desk:linear-gradient(180deg,#fffbe2 0%,#fff6c4 100%);--px-ring:rgba(200,180,120,.26);--px-acc:#3c6aa0;--px-brow:#3c6aa0;
+  --px-acc-soft:rgba(60,106,160,.14);--px-acc-softer:rgba(60,106,160,.07);
+  --px-key:linear-gradient(180deg,#ffffff 0%,#fffef8 50%,#fbfaf6 100%);--px-key-edge:rgba(170,170,160,.4)}
+html[data-phx-pal="rooms"] body #page-chat,html[data-phx-pal="rooms"] body #page-guide{--px-desk:linear-gradient(180deg,#eef6fd,#dfeefb);--px-ring:rgba(110,160,210,.26)}
+html[data-phx-pal="rooms"] body #page-models{--px-desk:linear-gradient(180deg,#fff5ee,#ffe8da);--px-ring:rgba(235,165,125,.3);--px-acc:#bd5b37;--px-brow:#bd5b37;--px-acc-soft:rgba(189,91,55,.13);--px-key:linear-gradient(180deg,#ffffff 0%,#fffbf8 50%,#ffe8da 100%);--px-key-edge:rgba(235,165,125,.42)}
+html[data-phx-pal="rooms"] body #page-blend{--px-desk:linear-gradient(180deg,#fff4f5,#fde7ea);--px-ring:rgba(225,150,175,.3);--px-key:linear-gradient(180deg,#ffffff 0%,#fffafa 50%,#fde7ea 100%);--px-key-edge:rgba(225,150,175,.42);--px-acc:#b5485f;--px-brow:#b5485f;--px-acc-soft:rgba(181,72,95,.13)}
+html[data-phx-pal="rooms"] body #page-settings{--px-desk:linear-gradient(180deg,#f3f9f8,#e4f1f6);--px-ring:rgba(120,170,190,.26)}
+
+/* the ground takes the palette's light at its top: colour and life, never a tint over the whole page */
+html body:not([data-theme="night"]){background:var(--px-ground-wash),var(--px-ground) !important;background-attachment:scroll !important}
+html body:not([data-theme="night"]) .phx-eyebrow,html body:not([data-theme="night"]) .phx-keep b{color:var(--px-brow) !important}
+html body:not([data-theme="night"]) a,html body:not([data-theme="night"]) .link{color:var(--px-acc)}
+/* the houses of Mentes and Home's rooms, each in its own pastel (by day) */
+html body:not([data-theme="night"]) .lu-velox{--lu-c:var(--px-room-a2)}html body:not([data-theme="night"]) .lu-scriba{--lu-c:var(--px-room-b2)}
+html body:not([data-theme="night"]) .lu-magister{--lu-c:var(--px-room-c2)}html body:not([data-theme="night"]) .lu-faber{--lu-c:var(--px-room-d2)}
+html body:not([data-theme="night"]) .lu-oracle{--lu-c:#d9bf72}
+.phx-tile{--room:var(--px-room-b);--room2:var(--px-room-b2)}
+.phx-tile[data-room="chat"]{--room:var(--px-room-a);--room2:var(--px-room-a2)}.phx-tile[data-room="code"]{--room:var(--px-room-b);--room2:var(--px-room-b2)}
+.phx-tile[data-room="models"]{--room:var(--px-room-c);--room2:var(--px-room-c2)}.phx-tile[data-room="blend"]{--room:var(--px-room-d);--room2:var(--px-room-d2)}
+html body:not([data-theme="night"]) .phx-tile{background:linear-gradient(180deg,var(--room) 0%,#ffffff 62%) !important}
+html body:not([data-theme="night"]) .phx-tile::before{background:var(--room2) !important;opacity:.9}
+/* no dark mustard by day: Ingenium's violet keys and words, wherever they stand, take Phaistos's palette (the guard in runtime.js marks them) */
+html body:not([data-theme="night"]) .phx-acc-t{color:var(--px-acc) !important}
+html body:not([data-theme="night"]) .phx-acc-bg{background:var(--px-acc-soft) !important;color:var(--ink-1) !important;border-color:var(--px-acc-soft) !important}
+html body:not([data-theme="night"]) .phx-acc-bd{border-color:var(--px-ring) !important}
+html body:not([data-theme="night"]) #fmCard .fm-k.pri{background:var(--px-gold) !important;color:var(--px-gold-ink) !important;border:1px solid var(--px-gold-edge) !important;box-shadow:var(--px-gold-pop) !important;text-shadow:none !important}
+html body:not([data-theme="night"]) #fmCard .fm-k.pri:hover{box-shadow:var(--px-gold-hi) !important;transform:translateY(-2px)}
+/* Mentes: the turret's cartridges become Phaistos's own house medallions; its last line goes */
+html body #page-models .mc-unfold{display:none !important}
+html body #page-models .tm-key,html body #page-models .tm-stage{position:relative}
+html body #page-models .tm-key canvas,html body #page-models .tm-stage canvas{visibility:hidden !important}
+html body #page-models .tm-stage{background:none !important}
+.phx-cart{position:absolute;left:50%;top:50%;width:92%;height:92%;transform:translate(-50%,-50%);pointer-events:none;user-select:none;-webkit-user-drag:none}
+.phx-cart.phx-n{display:none}
+html body[data-theme="night"] .phx-cart.phx-d{display:none}html body[data-theme="night"] .phx-cart.phx-n{display:block}
+/* the palette chooser in Display */
+.phx-pal{display:flex;gap:7px;flex-wrap:wrap}
+.phx-pal button{width:26px;height:26px;border-radius:50%;border:1px solid rgba(0,0,0,.12);cursor:pointer;padding:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 2px 0 rgba(0,0,0,.12);
+  transition:transform .2s var(--px-spring)}
+.phx-pal button:hover{transform:translateY(-2px)}
+.phx-pal button[aria-pressed="true"]{box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--px-acc)}
+/* by night the palettes stand aside: black and gold, as approved */
+html body[data-theme="night"]{--px-room-a:#1a1a1a;--px-room-b:#1a1a1a;--px-room-c:#1a1a1a;--px-room-d:#1a1a1a}

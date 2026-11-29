@@ -164,9 +164,32 @@ def img(a, size):
     return im.resize((size, size), Image.LANCZOS)
 
 
+def letter(ch, N=1024, font=None):
+    """a house's initial as a relief: Cormorant's capital, its edges rounded, for a medallion (as Vocatio's numerals are raised)"""
+    from PIL import ImageDraw, ImageFont, ImageFilter
+    font = font or os.path.join(HERE, "cormorant600.ttf")
+    m = Image.new("L", (N, N), 0); d = ImageDraw.Draw(m); f = ImageFont.truetype(font, int(N * .78))
+    bb = d.textbbox((0, 0), ch, font=f); w, h = bb[2] - bb[0], bb[3] - bb[1]
+    d.text(((N - w) / 2 - bb[0], (N - h) / 2 - bb[1]), ch, font=f, fill=255)
+    cover = np.asarray(m, float) / 255
+    H = np.asarray(m.filter(ImageFilter.GaussianBlur(N / 90)), float) / 255
+    H = np.clip((H - .15) / .85, 0, 1) ** .7 * (cover > .02)
+    return H, cover
+
+
+def houses(out, size=192):
+    """the five houses of Mentes (Velox, Scriba, Magister, Faber, Oracle), each a medallion with its initial raised in gold"""
+    for ch in "VSMFO":
+        H, cover = letter(ch)
+        for nt in (0, 1):
+            img(medal(H, cover, nt, art=.5), size).save(os.path.join(out, "house_%s%s.png" % (ch, "_n" if nt else "")), "PNG", optimize=True)
+
+
 if __name__ == "__main__":
     out, cache = sys.argv[1], sys.argv[2]; key = sys.argv[3] if len(sys.argv) > 3 else "phi"
     os.makedirs(out, exist_ok=True)
+    if "--houses" in sys.argv:
+        houses(out); print("houses"); sys.exit(0)
     masks = pickle.load(open(cache, "rb"))
     only = sys.argv[4].split(",") if len(sys.argv) > 4 else None
     # the medallions, by day and by night
