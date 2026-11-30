@@ -100,8 +100,6 @@ def main():
     if os.path.isdir(tools):
         shutil.rmtree(tools)
     shutil.copytree(os.path.join(TAB, "tools"), tools)
-    if os.path.isdir(os.path.join(SRC, "tools", "selftest")):
-        shutil.copytree(os.path.join(SRC, "tools", "selftest"), os.path.join(tools, "selftest"), dirs_exist_ok=True)
     for f in ("mobile_models.json", "LICENCE.txt", "THIRD_PARTY_NOTICES.txt", "app.json"):
         if os.path.exists(os.path.join(TAB, f)):
             shutil.copy2(os.path.join(TAB, f), os.path.join(OUT, f))
@@ -112,7 +110,12 @@ def main():
     # the workflow
     wd = os.path.join(OUT, ".github", "workflows")
     os.makedirs(wd, exist_ok=True)
-    w = rename(open(os.path.join(SRC, ".github", "workflows", "build-ios.yml"), encoding="utf-8").read())
+    w = rename(open(os.path.join(SRC, ".github", "workflows", "build-ios.yml"), encoding="utf-8").read()).replace("Ingenium-iPhone-iPad-unsigned.ipa", "Phaistos-iPhone-iPad-unsigned.ipa")
+    # the app's check of its own signed copy (7.64, SelfCore against Ingenium's own cases) is left out: Phaistos carries no owner keys, so its
+    # copy is never signed, and those cases are Ingenium's (its first build on GitHub failed there, 30 November 2026)
+    w, n0 = re.subn(r"      # 7\.64: the app's own check of its copy.*?(?=      - name: Get llama\.cpp)", "", w, flags=re.S)
+    if n0 != 1:
+        sys.exit("make_ios.py: the workflow's self-check step was not found once")
     w, n = re.subn(r"INGENIUM_BUILD=[0-9]+(?:\.[0-9]+)*\.\$\(date", "INGENIUM_BUILD=%s.$(date" % VERSION, w)
     if n < 1:
         sys.exit("make_ios.py: the workflow's build number was not found")
