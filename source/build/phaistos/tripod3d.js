@@ -35,27 +35,13 @@
     var fs = S(0.55, 0.72, x) * (1 - S(0.25, 0.5, Math.abs(y + 0.1))); r += fs * 0.6; g += fs * 0.6; b += fs * 0.64;
     return [Math.max(r, 0), Math.max(g, 0), Math.max(b, 0)];
   }
-  /* 3.9: the night's own room for the gold (her words, 30 November 2026: "The Hearth 3D design on the Home page still looks really fake like
-     its just pasted on the landscape background on Night mode"): a dark sky clearer at its horizon, the land's moonlit band, a small cool moon
-     above on the left with its halo, and the ground at its foot warmed by the fire; the gold mirrors the night it stands in, not a room */
-  function nightRoom(x, y, z) {   /* x right, y DOWN, z towards the eye */
-    var up = -y, hz = Math.exp(-Math.abs(up) * 6.5), r, g, b;
-    r = 0.010 + 0.05 * hz; g = 0.020 + 0.075 * hz; b = 0.045 + 0.13 * hz;
-    if (up < 0) {
-      var warm = Math.pow(Math.min(1, -up), 1.7), land = Math.exp(up * 9.0);
-      r = 0.008 + 0.15 * warm + 0.028 * land; g = 0.009 + 0.078 * warm + 0.045 * land; b = 0.012 + 0.03 * warm + 0.085 * land;
-    }
-    var m = [-0.6, -0.56, 0.57], ml = Math.sqrt(m[0] * m[0] + m[1] * m[1] + m[2] * m[2]), d = (x * m[0] + y * m[1] + z * m[2]) / ml;
-    var disc = S(0.9986, 0.9994, d) * 7.0, halo = Math.pow(Math.max(0, d), 48) * 0.22;
-    return [r + (disc + halo) * 0.92, g + (disc + halo) * 0.96, b + (disc + halo) * 1.0];
-  }
-  function gradEnv(night) {
-    var Wd = 1024, Hd = 512, d = new Float32Array(Wd * Hd * 4), px, py;
+  function gradEnv() {
+    var Wd = 512, Hd = 256, d = new Float32Array(Wd * Hd * 4), px, py;
     for (py = 0; py < Hd; py++) for (px = 0; px < Wd; px++) {
       /* three.js's equirectangular direction for this texel (y up), then the painter's (y down) */
       var u = (px + 0.5) / Wd, v = (py + 0.5) / Hd, phi = (u - 0.5) * 2 * Math.PI, th = (0.5 - v) * Math.PI;
       var dx = Math.cos(th) * Math.sin(phi), dy = Math.sin(th), dz = Math.cos(th) * Math.cos(phi);
-      var c = night ? nightRoom(dx, -dy, dz) : room(dx, -dy, dz), i = (py * Wd + px) * 4;
+      var c = room(dx, -dy, dz), i = (py * Wd + px) * 4;
       d[i] = c[0]; d[i + 1] = c[1]; d[i + 2] = c[2]; d[i + 3] = 1;
     }
     var tex = new THREE.DataTexture(d, Wd, Hd, THREE.RGBAFormat, THREE.FloatType);
@@ -65,7 +51,7 @@
 
   var GOLDC = [0.72, 0.625, 0.43];   /* measured to match the owl's and the Carved Phi's gold (hue 39, saturation 0.28, body #927c55) */
   function goldMat(env) {
-    return new THREE.MeshStandardMaterial({ color: new THREE.Color(GOLDC[0], GOLDC[1], GOLDC[2]), metalness: 1.0, roughness: 0.1,
+    return new THREE.MeshStandardMaterial({ color: new THREE.Color(GOLDC[0], GOLDC[1], GOLDC[2]), metalness: 1.0, roughness: 0.13,
       envMap: env, envMapIntensity: 1.0 });
   }
 
@@ -181,24 +167,10 @@
     renderer.physicallyCorrectLights = true; renderer.setClearColor(0x000000, 0);
     var scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(opts.fov || 24, 1, 0.1, 60);
     var pmrem = new THREE.PMREMGenerator(renderer), envs = {}, night = !!opts.night;
-    function env(n) { var k = n ? "n" : "d"; if (!envs[k]) envs[k] = pmrem.fromEquirectangular(gradEnv(!!n)).texture; return envs[k]; }
+    function env() { if (!envs.r) envs.r = pmrem.fromEquirectangular(gradEnv()).texture; return envs.r; }
     var mat = goldMat(env(night)), deep = goldMat(env(night)); deep.color = new THREE.Color(GOLDC[0] * 0.66, GOLDC[1] * 0.64, GOLDC[2] * 0.6); deep.roughness = 0.3;
-    var ham = goldMat(env(night)); ham.normalMap = hammered(); ham.normalScale = new THREE.Vector2(0.09, 0.09); ham.roughness = 0.12;
+    var ham = goldMat(env(night)); ham.normalMap = hammered(); ham.normalScale = new THREE.Vector2(0.1, 0.1); ham.roughness = 0.16;
     var T = build(mat, deep, ham); scene.add(T);
-    /* 3.9: a key light from the window's side casts real shadows (the rings on the rim, the rim on the bowl, the legs on each other), and a
-       light from behind traces its edges, so it stands in depth, by day and by night (her words: "more depth and definition so that it
-       actually looks real and 3D on both Day and Night mode") */
-    renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    T.traverse(function (o) { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-    var key = new THREE.DirectionalLight(night ? 0xcfdcff : 0xfff4e2, night ? 0.55 : 1.35); key.position.set(-2.6, 4.2, 3.4); key.castShadow = true;
-    key.shadow.mapSize.set(1024, 1024); key.shadow.camera.left = -1.8; key.shadow.camera.right = 1.8; key.shadow.camera.top = 1.8; key.shadow.camera.bottom = -1.8;
-    key.shadow.camera.near = 1; key.shadow.camera.far = 12; key.shadow.bias = -0.0006; key.shadow.radius = 3; scene.add(key);
-    var rim = new THREE.DirectionalLight(night ? 0x9cc3e6 : 0xffffff, night ? 0.8 : 0.8); rim.position.set(2.4, 2.2, -4.2); scene.add(rim);
-    /* 3.9: by night it stands on the ground: dark stony earth lit by its own fire, the moon casting the legs' shadows across it, its edge
-       fading into the dark of the land behind (the land itself is sky.js's, drawn behind the canvas) */
-    var ground = new THREE.Mesh(new THREE.CircleGeometry(3.3, 96), new THREE.MeshStandardMaterial({ color: 0x5a4c3e, roughness: 0.94, metalness: 0.0,
-      map: earth(), alphaMap: D2fade(), transparent: true, depthWrite: false, envMapIntensity: 0.3 }));
-    ground.rotation.x = -Math.PI / 2; ground.position.y = -1.372; ground.receiveShadow = true; ground.renderOrder = -1; ground.visible = night; scene.add(ground);
     /* its shadow on the floor (3.9: small enough to fade away inside the drawing, so its edge is never cut off in a straight line where
        the drawing ends) */
     var sc = D2(); var shadow = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 1.9), new THREE.MeshBasicMaterial({ map: sc, transparent: true, depthWrite: false, opacity: 0.6 }));
@@ -207,10 +179,8 @@
     var fire = new THREE.Group(); fire.position.set(0, 0.3, 0); scene.add(fire);
     var flames = [], i;
     for (i = 0; i < 3; i++) { var f = new THREE.Mesh(new THREE.PlaneGeometry(1.2 - i * 0.18, 1.8 - i * 0.3), flameMat(i * 2.9 + 0.7)); f.position.set((i - 1) * 0.07, 0.78 - i * 0.07, -0.02 * i); fire.add(f); flames.push(f); }
-    /* 3.9: no glow disc round the fire (her words: "remove the weird circle effect that is around the fire on the tripod on Night mode"); its
-       light is in the gold itself */
-    var glow = { material: {} }; if (false) { var glowTex = D2(true); glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xff9a40, transparent: true, blending: night ? THREE.AdditiveBlending : THREE.NormalBlending, depthWrite: false, opacity: night ? 0.5 : 0.22 }));
-    glow.scale.set(1.9, 1.6, 1); glow.position.y = 0.38; fire.add(glow); }
+    var glowTex = D2(true); var glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xff9a40, transparent: true, blending: night ? THREE.AdditiveBlending : THREE.NormalBlending, depthWrite: false, opacity: night ? 0.5 : 0.22 }));
+    glow.scale.set(1.9, 1.6, 1); glow.position.y = 0.38; fire.add(glow);
     /* sparks */
     var NE = 46, pos = new Float32Array(NE * 3), ph = new Float32Array(NE), spd = new Float32Array(NE);
     for (i = 0; i < NE; i++) { var a2 = Math.random() * 6.283, rr = Math.random() * 0.22; pos[i * 3] = Math.cos(a2) * rr; pos[i * 3 + 1] = 0.25 + Math.random() * 0.2; pos[i * 3 + 2] = Math.sin(a2) * rr; ph[i] = Math.random(); spd[i] = 0.35 + Math.random() * 0.5; }
@@ -231,13 +201,11 @@
       flames.forEach(function (f) { f.material.uniforms.t.value = t; f.material.uniforms.flare.value = flare; f.lookAt(camera.position.x, f.getWorldPosition(new THREE.Vector3()).y, camera.position.z); });
       
       em.uniforms.t.value = t; em.uniforms.px.value = renderer.getPixelRatio() * (canvas.clientHeight || 400) / 140;
-      var fk = 0.82 + 0.18 * nz(t) + flare * 0.9; fl.intensity = (night ? 3.9 : 1.7) * fk; fl2.intensity = (night ? 1.5 : 0.55) * fk;
+      var fk = 0.82 + 0.18 * nz(t) + flare * 0.9; fl.intensity = 1.7 * fk; fl2.intensity = 0.55 * fk; glow.material.opacity = (night ? 0.42 : 0.16) + (night ? 0.16 : 0.06) * nz(t * 1.3) + flare * 0.2;
       renderer.render(scene, camera);
     }
     return { render: render, resize: resize, scene: scene, camera: camera, renderer: renderer,
-      setNight: function (b) { night = !!b; [mat, deep, ham].forEach(function (m) { m.envMap = env(night); m.needsUpdate = true; });
-        key.color.set(night ? 0xcfdcff : 0xfff4e2); key.intensity = night ? 0.55 : 1.35; rim.color.set(night ? 0x9cc3e6 : 0xffffff); rim.intensity = 0.8;
-        ground.visible = night; ground.material.envMap = env(night); ground.material.needsUpdate = true; shadow.material.opacity = night ? 0.42 : 0.6; },
+      setNight: function (b) { night = !!b; glow.material.blending = night ? THREE.AdditiveBlending : THREE.NormalBlending; glow.material.needsUpdate = true; },
       look: function (y, p) { yaw = y; pitch = p; place(); }, flare: function (t) { flareT = t; } };
   }
 
@@ -250,24 +218,6 @@
     for (j = 0; j < n; j++) for (i = 0; i < n; i++) { var dx = h[j * n + (i + 1) % n] - h[j * n + (i + n - 1) % n], dy = h[((j + 1) % n) * n + i] - h[((j + n - 1) % n) * n + i];
       var v = Math.sqrt(dx * dx + dy * dy + 1); var o = (j * n + i) * 4; im.data[o] = (0.5 - dx / v * 0.5) * 255; im.data[o + 1] = (0.5 - dy / v * 0.5) * 255; im.data[o + 2] = (0.5 + 0.5 / v) * 255; im.data[o + 3] = 255; }
     x.putImageData(im, 0, 0); var t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 1.5); return t;
-  }
-  /* the night's ground: dark stony earth, a little uneven, as the palace's terrace is where the paving has gone */
-  function earth() {
-    var n = 256, c = document.createElement("canvas"); c.width = c.height = n; var x = c.getContext("2d"), im = x.createImageData(n, n), i, j;
-    var r0 = [], k;
-    for (k = 0; k < 64 * 64; k++) r0.push(Math.random());
-    function v(a, b) { var ia = Math.floor(a) & 63, ib = Math.floor(b) & 63, fa = a - Math.floor(a), fb = b - Math.floor(b), ja = (ia + 1) & 63, jb = (ib + 1) & 63;
-      fa = fa * fa * (3 - 2 * fa); fb = fb * fb * (3 - 2 * fb);
-      return (r0[ib * 64 + ia] * (1 - fa) + r0[ib * 64 + ja] * fa) * (1 - fb) + (r0[jb * 64 + ia] * (1 - fa) + r0[jb * 64 + ja] * fa) * fb; }
-    for (j = 0; j < n; j++) for (i = 0; i < n; i++) {
-      var q = 0.5 * v(i / 32, j / 32) + 0.3 * v(i / 12, j / 12) + 0.2 * v(i / 4, j / 4), st = v(i / 9 + 7, j / 9 + 3) > 0.62 ? 1.12 : 1.0, o = (j * n + i) * 4, val = (0.55 + 0.6 * q) * st;
-      im.data[o] = Math.min(255, 150 * val); im.data[o + 1] = Math.min(255, 136 * val); im.data[o + 2] = Math.min(255, 120 * val); im.data[o + 3] = 255; }
-    x.putImageData(im, 0, 0); var t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 3); return t;
-  }
-  function D2fade() {
-    var c = document.createElement("canvas"); c.width = c.height = 256; var x = c.getContext("2d"), g = x.createRadialGradient(128, 128, 0, 128, 128, 128);
-    g.addColorStop(0, "#ffffff"); g.addColorStop(0.42, "rgba(255,255,255,.92)"); g.addColorStop(0.72, "rgba(255,255,255,.4)"); g.addColorStop(1, "rgba(255,255,255,0)");
-    x.fillStyle = "#000"; x.fillRect(0, 0, 256, 256); x.fillStyle = g; x.fillRect(0, 0, 256, 256); return new THREE.CanvasTexture(c);
   }
   function D2(glow) {
     var c = document.createElement("canvas"); c.width = c.height = 128; var x = c.getContext("2d");
