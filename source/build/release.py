@@ -272,8 +272,10 @@ def build(out, edition="master", demo=None, others=None):
         guides = {g: open(os.path.join(kd, "guides", g), encoding="utf-8").read() for g in sorted(os.listdir(os.path.join(kd, "guides"))) if g.endswith(".md")}
     if os.path.exists(os.path.join(kd, "tested.json")) and not os.path.exists(tj):
         tested = json.load(open(os.path.join(kd, "tested.json"), encoding="utf-8"))
-    made = datetime.date.today()
-    bundle = {"v": 1, "made": "%d %s %d" % (made.day, made.strftime("%B"), made.year), "commits": commits,
+    # 8.19: the kit store is dated by the release (version.json), never by the clock. The editions are built one after another; when
+    # midnight fell between them, the date at the head of the store differed, the compressed stores shared no bytes, and the master page
+    # carried each edition's store whole in its recipe (112 MB, more than GitHub keeps in one file). The same commits now give the same store.
+    bundle = {"v": 1, "made": vj["date"], "commits": commits,
               "kits": kitdef, "guides": guides, "tested": tested, "files": files}
     raw = json.dumps(bundle, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     b64 = base64.b64encode(gzip.compress(raw, compresslevel=9, mtime=0)).decode("ascii")
