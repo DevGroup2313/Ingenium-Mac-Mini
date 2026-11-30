@@ -28,7 +28,7 @@ import base64, hashlib, io, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import no_purple as NP  # noqa: E402
-VERSION = "3"
+VERSION = "3.7"  # 3.7: the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
 LEDE = "Your quiet place on this device to talk, write code and choose the minds that help you."
 # (the lettering a neutral charcoal: a brown-black turned olive by night on the large dark surfaces it also coloured)
 INK, INK2, INK3, SHADE = "#252525", "#555452", "#868480", "60,50,30"
@@ -40,7 +40,9 @@ INK, INK2, INK3, SHADE = "#252525", "#555452", "#868480", "60,50,30"
 # (28 November, later: "Why would you just give me a harsh yellow background and white keys???": the yellow is no longer the ground. The
 # ground is near white with Primrose light at two corners, as Ingenium's is lit with lilac; Primrose is the heads' desk, the page you are on
 # and the keys' underside; the main key is gold; the dark tones are neutral, never brown)
-P = dict(bg="#fdfdfc", side="#ffffff", top="#ffffff", card="#ffffff", key="#fbf3cf", edge="#d9c27a", gold="#c99a2e", deep="#9b7516")
+# 3.7: the gold is the 3D drawings' gold, measured on the Carved Phi (its body #927c55, its lit face #ba9e69, its glint #eeda96): her words,
+# "the gold colour of the buttons inside of Phaistos is far too bright and intense and does not match the gold shade of the 3D gold designs"
+P = dict(bg="#fdfdfc", side="#ffffff", top="#ffffff", card="#ffffff", key="#fbf3cf", edge="#cdb98a", gold="#ba9e69", deep="#8a7344")
 
 
 def rgb(h):
@@ -54,18 +56,18 @@ def mix(a, b, t):
 def variables(p):
     W, bg, card, key, edge, gold, deep = "#ffffff", p["bg"], p["card"], p["key"], p["edge"], p["gold"], p["deep"]
     # (the family's own serif for titles and sections, as Ingenium's: the old sans in its place made every title plain)
-    d = {"accent": deep, "accent-deep": "#7d5e10", "accent-bright": gold,
-         "accent-soft": "rgba(240,214,128,0.32)", "accent-softer": "rgba(240,214,128,0.18)", "accent-line-rgb": rgbs(edge),
-         "fill-hi": "#f8e29c", "fill-mid": "#edcb6c", "fill-lo": "#dbb04a",
+    d = {"accent": deep, "accent-deep": "#6e5a36", "accent-bright": gold,
+         "accent-soft": "rgba(217,196,140,0.32)", "accent-softer": "rgba(217,196,140,0.18)", "accent-line-rgb": rgbs(edge),
+         "fill-hi": "#f1e4bb", "fill-mid": "#dcc690", "fill-lo": "#bfa56e",
          "bg": bg, "bg-2": "#f6f1e3", "card": card, "card-hi": W, "card-lo": "#fbf8ef", "cl-solid": "#fffdf8",
          "ink-1": INK, "ink-2": INK2, "ink-3": INK3, "ink-body": INK, "hairline": "rgba(150,112,30,0.14)", "hairline-soft": "rgba(150,112,30,0.08)",
          "glass": "rgba(255,255,255,0.74)", "glass-strong": "rgba(255,255,255,0.92)", "glass-border": "rgba(150,112,30,0.12)",
          "input-bg": "rgba(255,255,255,0.8)", "input-bg-hi": W, "face-a": W, "face-b": "#fdfaf1",
          "rim-a": "rgba(255,255,255,.95)", "rim-m": "rgba(150,112,30,.10)", "rim-b": "rgba(150,112,30,.18)", "glint": "rgba(255,255,255,.95)",
          "glint-lo": "rgba(150,112,30,.05)", "well-a": "rgba(150,112,30,.08)", "well-b": "rgba(255,255,255,.8)", "cast-rgb": SHADE, "fam-rgb": SHADE,
-         "jewel-a": "#fff6d6", "jewel-m": "#f2d27a", "jewel-b": gold, "jewel-rim-a": "rgba(255,255,255,.9)", "jewel-rim-b": "rgba(110,80,16,.35)",
-         "gold-ink": deep, "gold-line": edge, "gold-ring": "rgba(216,174,72,.45)", "gold-soft": "rgba(242,210,122,.25)",
-         "ph-key": key, "ph-keyhi": "#fff8dc", "ph-keylo": "#fde9a6", "ph-edge": "#c99a33", "ph-keyink": "#3d2c06", "ph-word": INK, "ph-acc": deep,
+         "jewel-a": "#fbf3dc", "jewel-m": "#dcc68f", "jewel-b": gold, "jewel-rim-a": "rgba(255,255,255,.9)", "jewel-rim-b": "rgba(110,80,16,.35)",
+         "gold-ink": deep, "gold-line": edge, "gold-ring": "rgba(186,158,105,.45)", "gold-soft": "rgba(217,196,140,.25)",
+         "ph-key": key, "ph-keyhi": "#fff8dc", "ph-keylo": "#fde9a6", "ph-edge": "#a58b5c", "ph-keyink": "#3d2c06", "ph-word": INK, "ph-acc": deep,
          "ph-top": "rgba(255,255,255,.78)", "ph-side": "rgba(255,255,255,.62)"}
     nbg = "#000000"
     n = {"accent": "#f2d27a", "accent-deep": edge, "accent-bright": "#fff1bd", "accent-soft": "rgba(242,210,122,0.18)", "accent-softer": "rgba(242,210,122,0.09)",
@@ -96,8 +98,8 @@ def by_lightness(p, L):
     W = "#ffffff"
     if L >= 0.92: return mix("#fffdf8", W, min(1, (L - 0.92) / 0.08))
     if L >= 0.80: return mix(p["key"], "#fffdf8", (L - 0.80) / 0.12)
-    if L >= 0.62: return mix("#e6c66a", p["key"], (L - 0.62) / 0.18)
-    if L >= 0.45: return mix(p["gold"], "#e6c66a", (L - 0.45) / 0.17)
+    if L >= 0.62: return mix("#d9c48c", p["key"], (L - 0.62) / 0.18)   # 3.7: the 3D gold, never the bright yellow gold
+    if L >= 0.45: return mix(p["gold"], "#d9c48c", (L - 0.45) / 0.17)
     return mix("#141414", "#4a4a48", L / 0.45)
 
 
@@ -191,7 +193,11 @@ def own_pictures(s, pic, log):
 # words that speak of purple, and names of purple things, where Phaistos shows them
 WORDS = [("Not sure what to do? Press the large purple key.", "Not sure what to do? Press the large yellow key."),
          ('OWN=["Trained in Mentes","Amethyst",', 'OWN=["Trained in Mentes","Onyx",'),
-         ('["DeepSeek","Indigo",', '["DeepSeek","Slate",')]
+         ('["DeepSeek","Indigo",', '["DeepSeek","Slate",'),
+         # 3.7: the name on the loading page, and wherever the page it is made from still wrote its own name in its markup
+         ('<h1 class="ib-name">Ingenium</h1>', '<h1 class="ib-name">Phaistos</h1>'),
+         ('<div class="intro-word">Ingenium</div>', '<div class="intro-word">Phaistos</div>'),
+         ('<span id="footName">Ingenium</span>', '<span id="footName">Phaistos</span>')]
 # colours chosen one by one, where moving by lightness alone would lose a difference that matters
 CHOSEN = [('color:"#708"', 'color:"#1e3a8a"'),                     # the code's keywords: navy (CodeMirror's own were purple)
           ('color:"#219"', 'color:"#8a6100"'),                     # its atoms, true and false, links: dark gold
@@ -211,6 +217,38 @@ def replace_each(s, pairs, what, log):
             s = s.replace(a, b)
         log("  %s: %-60s %d" % (what, a[:60], n))
     return s
+
+
+def whats_new(s, log):
+    """3.7: Phaistos's own What is new (whats_new.json) in place of the list the Gift edition carries (which spoke of another app's
+    versions and had stopped long before); nothing is made when this version has no line, or a line names a later version. Her words
+    (29 November 2026): "I can't check the Guide and the "What's new" panel because it hasn't been updated in the past 10 builds"."""
+    L = json.load(open(os.path.join(HERE, "whats_new.json"), encoding="utf-8"))["lines"]
+    key = lambda v: tuple(int(n) for n in str(v).split("."))
+    vs = [x[0] for x in L]
+    if VERSION not in vs:
+        sys.exit("make_phaistos.py: whats_new.json has no line for Phaistos %s: write what this version changes there first" % VERSION)
+    later = sorted({v for v in vs if key(v) > key(VERSION)}, key=key)
+    if later:
+        sys.exit("make_phaistos.py: whats_new.json speaks of %s, later than Phaistos %s" % (", ".join(later), VERSION))
+    if any(re.search(r"ingenium", x[1], re.I) for x in L):
+        sys.exit("make_phaistos.py: a line of whats_new.json names Ingenium")
+    body = json.dumps([[x[0], x[1]] for x in L], ensure_ascii=False)
+    n = 0
+    out, k = [], 0
+    while True:
+        i = s.find("var NEW=[", k)
+        if i < 0:
+            break
+        j = s.find("]];", i)
+        if j < 0:
+            sys.exit("make_phaistos.py: the end of What is new was not found")
+        out.append(s[k:i]); out.append("var NEW=" + body[:-1] + "];"); k = j + 3; n += 1
+    out.append(s[k:])
+    if not n:
+        sys.exit("make_phaistos.py: What is new (var NEW=[...]) was not found in the page")
+    log("  What is new: Phaistos's own, %d lines (%d for %s), in %d place(s)" % (len(L), vs.count(VERSION), VERSION, n))
+    return "".join(out)
 
 
 def build(gift, out, key="tripod", log=print):
@@ -235,6 +273,13 @@ def build(gift, out, key="tripod", log=print):
     s = s.replace("function ingSyncIcons(){try{", 'function ingSyncIcons(){if(window.ING_APP==="phaistos")return;try{')
     log("  the icons kept as set (the page's redrawing stands aside)        %d" % n)
     s = replace_each(s, WORDS, "words", log)
+    s = whats_new(s, log)
+    # 3.7: About shows Phaistos's own version (it showed the number of the edition Phaistos is made from, so Phaistos read as a version
+    # of another app); the build number beside it is Phaistos's own too (refresh_apps.py stamps 3.7.<day>.<run>)
+    vl = 'function ingVersionLine(){var n=ingBuildNo();return "Version "+ING_VERSION+'
+    if not s.count(vl):
+        sys.exit("make_phaistos.py: the version line was not found")
+    s = s.replace(vl, 'function ingVersionLine(){var n=ingBuildNo();return "Version "+(window.PHX_VERSION||ING_VERSION)+')
     s = replace_each(s, CHOSEN, "colours", log)
     for a, b in fixed(P):
         s = s.replace(a, b)
@@ -301,7 +346,7 @@ def build(gift, out, key="tripod", log=print):
     # before anything of the page runs: what it is, and that it asks for the second person's tablet
     stops = json.dumps([by_lightness(P, i / 100) for i in range(101)])
     guard = open(os.path.join(HERE, "guard.js"), encoding="utf-8").read().replace("/*PHX_STOPS*/[]", stops)
-    s = in_head(s, '<meta charset="utf-8">', '<meta charset="utf-8">\n<script id="phaistos-boot">window.ING_APP="phaistos";window.ING_ORBIT_ADD=true;(function(h){var g=function(k){try{return localStorage.getItem(k);}catch(e){return null;}};h.setAttribute("data-phx-pal",g("phx-pal")==="blush"?"blush":"sky");h.setAttribute("data-phx-metal",g("phx-metal")==="silver"?"silver":"gold");h.setAttribute("data-phx-logo",g("phx-logo")==="tripod"?"tripod":"phi");})(document.documentElement);\n'
+    s = in_head(s, '<meta charset="utf-8">', '<meta charset="utf-8">\n<script id="phaistos-boot">window.ING_APP="phaistos";window.PHX_VERSION=' + json.dumps(VERSION) + ';window.ING_ORBIT_ADD=true;(function(h){var g=function(k){try{return localStorage.getItem(k);}catch(e){return null;}};h.setAttribute("data-phx-pal",g("phx-pal")==="blush"?"blush":"sky");h.setAttribute("data-phx-metal",g("phx-metal")==="silver"?"silver":"gold");h.setAttribute("data-phx-logo",g("phx-logo")==="tripod"?"tripod":"phi");})(document.documentElement);\n'
                 + guard.replace("</script", "<\\/script") + '</script>', "the page's first line")
     i = s.find("</head>")
     s = s[:i] + '<style id="phaistos-look">' + css + "\n" + look + "\n" + court + "</style>\n" + s[i:]

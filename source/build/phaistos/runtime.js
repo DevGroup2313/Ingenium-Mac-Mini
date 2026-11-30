@@ -58,18 +58,28 @@
     try { if (W.IngSound && typeof W.IngSound.play === "function") W.IngSound.play("keys"); } catch (e) {}
     shine(el);
   }
+  /* 3.7: pressed, the tripod's fire flares: it rises and brightens for a moment, its light spreads over the bowl and the card, a few sparks go
+     up, and it settles; the tripod itself only seats a little in its place, as something heavy and standing does */
+  function flare(el) {
+    el.classList.remove("phx-flare"); void el.offsetWidth; el.classList.add("phx-flare");
+    clearTimeout(el.__fl); el.__fl = setTimeout(function () { el.classList.remove("phx-flare"); }, 1600);
+    try { Fire.flare(); } catch (e) {}
+    try { if (W.IngSound && typeof W.IngSound.play === "function") W.IngSound.play("keys"); } catch (e) {}
+    shine(el);
+  }
   function wireGold(el) {
     el.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { el.classList.add("phx-hov"); shine(el); } });
     el.addEventListener("pointermove", function (e) {
       if (e.pointerType !== "mouse" || still()) return; var r = el.getBoundingClientRect(); if (!r.width) return;
-      el.style.setProperty("--ry", (((e.clientX - r.left) / r.width - .5) * 26).toFixed(1) + "deg");
-      el.style.setProperty("--rx", (-((e.clientY - r.top) / r.height - .5) * 22).toFixed(1) + "deg");
+      var k = el.__calm ? .3 : 1;   /* 3.7: a burning tripod only leans a little toward the pointer */
+      el.style.setProperty("--ry", (((e.clientX - r.left) / r.width - .5) * 26 * k).toFixed(1) + "deg");
+      el.style.setProperty("--rx", (-((e.clientY - r.top) / r.height - .5) * 22 * k).toFixed(1) + "deg");
     });
     el.addEventListener("pointerleave", function () { el.classList.remove("phx-hov", "phx-down"); el.style.setProperty("--rx", "0deg"); el.style.setProperty("--ry", "0deg"); });
     el.addEventListener("pointerdown", function () { el.classList.add("phx-down"); });
-    el.addEventListener("pointerup", function () { el.classList.remove("phx-down"); flourish(el); });
+    el.addEventListener("pointerup", function () { el.classList.remove("phx-down"); (el.__calm ? flare : flourish)(el); });
     el.addEventListener("pointercancel", function () { el.classList.remove("phx-down", "phx-hov"); });
-    el.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") flourish(el); });
+    el.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") (el.__calm ? flare : flourish)(el); });
   }
   /* ---------- her three choices (29 November 2026), kept on this device: Colour (Light blue, Blush), Metal (Gold, Silver: "I want the silver
      look built-in as a second option"), Logo (the Carved Phi, and the Golden Tripod: "I want the fire tripod logo added in as a backup option
@@ -79,18 +89,21 @@
   function faceSuf() { return D.body && D.body.getAttribute("data-theme") === "night" ? "_n" : (opt("pal", ["sky", "blush"], "sky") === "blush" ? "_b" : ""); }
   function artUrl(kind, k) { var set = GOLD[kind] || {}, m = metalSuf(), f = faceSuf(); return (set[m + f] || set[f] || set[""] || {})[k]; }
   function logoKey() { return opt("logo", ["phi", "tripod"], "phi"); }
-  function logoUrl() { var L = GOLD.frames[logoKey()] || GOLD.frames.phi; return L[metalSuf()] || L[""]; }
-  function goldLogo(size, label, tag) {
+  function logoUrl(k) { var L = GOLD.frames[k || logoKey()] || GOLD.frames.phi; return L[metalSuf()] || L[""]; }
+  function goldLogo(size, label, tag, fixed, calm) {
     /* never a <button>: a page's own rules paint every button (by night, a dark square round the logo); it is a plain element that acts as a key */
     var el = D.createElement("span");
     if (tag === "span") el.setAttribute("role", "img"); else { el.setAttribute("role", "button"); el.setAttribute("tabindex", "0"); }
     el.className = "phx-gold phx-gold-logo"; el.setAttribute("aria-label", label || "Phaistos"); el.style.setProperty("--g", size + "px");
     el.innerHTML = '<span class="phx-gold-tilt"><span class="phx-gold-img"></span></span>';
+    if (fixed) el.setAttribute("data-phx-fixed", fixed);
+    if (calm) { el.__calm = true; el.classList.add("phx-calm"); el.insertAdjacentHTML("afterbegin", '<i class="phx-fire-light" aria-hidden="true"></i>'); }
     el.__sweep = true; wireGold(el); dressLogo(el); return el;
   }
   function dressLogo(el) {
-    var im = el.querySelector(".phx-gold-img"), u = "url(" + logoUrl() + ")"; if (im && im.style.backgroundImage !== u) im.style.backgroundImage = u;
-    var tilt = el.querySelector(".phx-gold-tilt"), f = tilt && tilt.querySelector(".phx-fire"), want = logoKey() === "tripod";
+    var key = el.getAttribute("data-phx-fixed") || logoKey();
+    var im = el.querySelector(".phx-gold-img"), u = "url(" + logoUrl(key) + ")"; if (im && im.style.backgroundImage !== u) im.style.backgroundImage = u;
+    var tilt = el.querySelector(".phx-gold-tilt"), f = tilt && tilt.querySelector(".phx-fire"), want = key === "tripod";
     if (want && !f && tilt) { f = Fire.make(); tilt.insertBefore(f, tilt.firstChild); }
     if (!want && f) { Fire.drop(f); }
   }
@@ -106,14 +119,15 @@
      blue; still under Minimal motion; where the chip cannot draw it, the drawn flame of the logo flickers in its place ---------- */
   var Fire = (function () {
     var VS = "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}";
-    var FS = "precision mediump float;uniform vec2 R;uniform float T;" +
+    var FS = "precision mediump float;uniform vec2 R;uniform float T;uniform float B;" +
       "float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}" +
       "float n(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),u.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),u.x),u.y);}" +
       "float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p*=2.03;a*=.5;}return v;}" +
       "float tongue(vec2 p,float t,float s){float d=fbm(vec2(p.x*2.2+s,p.y*2.6-t));float d2=fbm(vec2(p.x*4.1+3.1+s,p.y*4.6-t*1.8));" +
       "float w=mix(.7,.05,pow(clamp(p.y,0.,1.),.8));float x=p.x+(d-.5)*.62*p.y+(d2-.5)*.16;" +
       "float body=1.-smoothstep(w*.45,w,abs(x));float top=1.-smoothstep(.48+d*.46,1.,p.y);return body*top*(.7+.6*d2);}" +
-      "void main(){vec2 uv=gl_FragCoord.xy/R;vec2 p=vec2((uv.x-.5)*2.,uv.y);float t=T*1.55;" +
+      /* 3.7: B, the flare when she presses the tripod: the flame stands taller, burns brighter and quicker, its light spreads */
+      "void main(){vec2 uv=gl_FragCoord.xy/R;vec2 p=vec2((uv.x-.5)*2.,uv.y/(1.+.42*B));float t=T*(1.55+.9*B);" +
       "float base=smoothstep(0.,.06,p.y);" +
       /* the flame: a main tongue and a second, smaller one that leans and dances beside it */
       "float f=tongue(p,t,0.)*base;float f2=tongue(vec2((p.x-.16*sin(T*1.3))*1.35,p.y*1.25),t*1.2,7.)*base*.8;f=max(f,f2);" +
@@ -124,9 +138,9 @@
       "sp+=(1.-k)*smoothstep(.035,0.,length((p-c)*vec2(1.,.7)));}" +
       /* the colour: deep orange at the edge, gold inside, near white at the heart (no red: no violet where it meets a pale blue) */
       "vec3 c=mix(vec3(1.,.55,.14),vec3(1.,.8,.32),smoothstep(.1,.5,f));c=mix(c,vec3(1.,.97,.86),clamp(core*1.3,0.,1.));" +
-      "float fa=clamp(f*1.75+core*.4,0.,1.);" +
+      "float fa=clamp((f*1.75+core*.4)*(1.+.5*B),0.,1.);" +
       /* the light it gives: a soft warm glow round it */
-      "float g=exp(-length(vec2(p.x*1.5,(p.y-.32)*1.15))*3.4)*.2;vec3 gc=vec3(1.,.72,.32);" +
+      "float g=exp(-length(vec2(p.x*1.5,(p.y-.32)*1.15))*3.4)*(.2+.22*B);vec3 gc=vec3(1.,.72,.32);" +
       "float sa=clamp(sp,0.,1.);vec3 sc=vec3(1.,.86,.5);" +
       "vec3 rgb=c*fa+gc*g*(1.-fa);float a=fa+g*(1.-fa);rgb=rgb*(1.-sa)+sc*sa;a=max(a,sa);" +
       "gl_FragColor=vec4(rgb,a);}";
@@ -139,19 +153,45 @@
       var pr = g.createProgram(); g.attachShader(pr, v); g.attachShader(pr, f); g.linkProgram(pr); if (!g.getProgramParameter(pr, g.LINK_STATUS)) return null;
       g.useProgram(pr); var b = g.createBuffer(); g.bindBuffer(g.ARRAY_BUFFER, b); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), g.STATIC_DRAW);
       var loc = g.getAttribLocation(pr, "a"); g.enableVertexAttribArray(loc); g.vertexAttribPointer(loc, 2, g.FLOAT, false, 0, 0);
-      return { g: g, R: g.getUniformLocation(pr, "R"), T: g.getUniformLocation(pr, "T") };
+      return { g: g, R: g.getUniformLocation(pr, "R"), T: g.getUniformLocation(pr, "T"), B: g.getUniformLocation(pr, "B") };
     }
     function draw(x, t) {
-      var cv = x.cv, r = cv.getBoundingClientRect(), dpr = Math.min(2, W.devicePixelRatio || 1), w = Math.max(8, Math.round(r.width * dpr)), h = Math.max(8, Math.round(r.height * dpr));
+      var cv = x.cv, r = cv.getBoundingClientRect(), dpr = Math.min(1.5, W.devicePixelRatio || 1), w = Math.max(8, Math.round(r.width * dpr)), h = Math.max(8, Math.round(r.height * dpr));
       if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
-      var g = x.ctx.g; g.viewport(0, 0, w, h); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT); g.uniform2f(x.ctx.R, w, h); g.uniform1f(x.ctx.T, t); g.drawArrays(g.TRIANGLE_STRIP, 0, 4);
+      var g = x.ctx.g; g.viewport(0, 0, w, h); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT); g.uniform2f(x.ctx.R, w, h); g.uniform1f(x.ctx.T, t); g.uniform1f(x.ctx.B, boost()); g.drawArrays(g.TRIANGLE_STRIP, 0, 4);
+      /* the light it gives the gold round it, flickering with it (a few slow and quick waves, never steady) */
+      var host = x.host || (x.host = cv.closest(".phx-gold")); if (host) host.style.setProperty("--phx-flick", flick(t).toFixed(3));
     }
-    var last = 0;
+    /* 3.7 (heat): the fire rests. It drew about thirty frames a second for as long as the app was open, out of sight or not, with no one
+       there; now it burns at 24 frames a second while she is at the app, burns on quietly at 8 after 40 seconds without a touch, a key or
+       the pointer, and draws nothing while the window is hidden or not the one in front, or no fire is in view; the first touch wakes it.
+       It is drawn at the screen's own sharpness only up to 1.5. */
+    var last = 0, touched = Date.now(), resting = false, IDLE = 40000, flareAt = 0;
+    function boost() { var a = (Date.now() - flareAt) / 1000; return a < 0 || a > 2.2 ? 0 : (a < .18 ? a / .18 : Math.exp(-(a - .18) * 2.1)); }
+    function flick(t) { return Math.max(.35, Math.min(1, .72 + .12 * Math.sin(t * 6.1) + .08 * Math.sin(t * 13.7 + 1.3) + .06 * Math.sin(t * 23.3 + .4) + .35 * boost())); }
+    function flare() { flareAt = Date.now(); wake(); }
+    function front() { try { return !D.hidden && (typeof D.hasFocus !== "function" || D.hasFocus()); } catch (e) { return true; } }
+    function wake() { touched = Date.now(); if (resting) { resting = false; D.documentElement.classList.remove("phx-rest"); } if (!raf && live.length) raf = requestAnimationFrame(loop); }
+    ["pointerdown", "pointermove", "keydown", "wheel", "touchstart", "focus"].forEach(function (ev) { W.addEventListener(ev, wake, { passive: true, capture: true }); });
+    D.addEventListener("visibilitychange", function () { if (!D.hidden) wake(); });
     function loop() {
-      raf = 0; var now = Date.now(); if (D.hidden) { raf = requestAnimationFrame(loop); return; }
-      if (now - last >= 33) { last = now; var t = still() ? 1.3 : (now - t0) / 1000;
-        live = live.filter(function (x) { return x.cv.isConnected; }); live.forEach(function (x) { if (x.ctx && x.cv.offsetParent) try { draw(x, t); } catch (e) {} }); }
-      if (live.length && !still()) raf = requestAnimationFrame(loop); else if (live.length) setTimeout(function () { if (!raf) raf = requestAnimationFrame(loop); }, 1000);
+      raf = 0; var now = Date.now();
+      live = live.filter(function (x) { return x.cv.isConnected; });
+      if (!live.length) return;
+      var seen = live.some(function (x) { return x.ctx && x.cv.offsetParent; });
+      if (still()) { live.forEach(function (x) { if (x.ctx && x.cv.offsetParent && !x.stillDrawn) { x.stillDrawn = 1; try { draw(x, 1.3); } catch (e) {} } }); return; }
+      if (!front() || !seen) {
+        /* hidden, behind another window, or no fire in view: nothing is drawn; a fire out of view is looked for again now and then */
+        resting = true; D.documentElement.classList.add("phx-rest");
+        if (!seen && front()) setTimeout(function () { if (!raf) raf = requestAnimationFrame(loop); }, 1500);
+        return;
+      }
+      /* 3.7: while she is at the app it burns at 24 frames a second; after 40 seconds without a touch it burns on, quietly, at 8 */
+      var idle = now - touched > IDLE && !boost(), every = idle ? 125 : 41;
+      if (idle && !resting) { resting = true; D.documentElement.classList.add("phx-rest"); }
+      if (now - last >= every) { last = now; var t = (now - t0) / 1000;
+        live.forEach(function (x) { if (x.ctx && x.cv.offsetParent) try { draw(x, t); } catch (e) {} }); }
+      if (idle) setTimeout(function () { if (!raf) raf = requestAnimationFrame(loop); }, every); else raf = requestAnimationFrame(loop);
     }
     function make() {
       var wrap = D.createElement("span"); wrap.className = "phx-fire"; var cv = D.createElement("canvas"); wrap.appendChild(cv);
@@ -160,11 +200,23 @@
       live.push({ cv: cv, ctx: ctx }); if (!raf) raf = requestAnimationFrame(loop); return wrap;
     }
     function drop(wrap) { var cv = wrap.querySelector("canvas"); live = live.filter(function (x) { return x.cv !== cv; }); try { var c = cv && cv.getContext("webgl"); var e = c && c.getExtension("WEBGL_lose_context"); if (e) e.loseContext(); } catch (e) {} wrap.remove(); }
-    return { make: make, drop: drop };
+    return { make: make, drop: drop, flare: flare };
+  })();
+  /* 3.7 (heat): the whole app rests after 40 seconds without a touch, a key or the pointer, and while its window is hidden or not the one
+     in front: Phaistos's own moving parts (the logo's sway and passing light, the medallions, the fire) wait, still, and the first touch
+     wakes them (html.phx-rest, design.css). A reply being written goes on as it is. */
+  (function () {
+    var t = Date.now(), H = D.documentElement;
+    function on() { t = Date.now(); H.classList.remove("phx-rest"); }
+    ["pointerdown", "pointermove", "keydown", "wheel", "touchstart", "focus"].forEach(function (ev) { W.addEventListener(ev, on, { passive: true, capture: true }); });
+    setInterval(function () {
+      var away = D.hidden || (typeof D.hasFocus === "function" && !D.hasFocus());
+      if (away || Date.now() - t > 40000) H.classList.add("phx-rest");
+    }, 2000);
   })();
   /* at rest, now and then, the light passes over the logo where it can be seen */
   setInterval(function () {
-    if (still() || D.hidden) return;
+    if (still() || D.hidden || D.documentElement.classList.contains("phx-rest")) return;  /* 3.7: and not while the app rests */
     [].forEach.call(D.querySelectorAll(".phx-gold-logo"), function (el) { if (el.offsetParent && !el.classList.contains("phx-hov") && Math.random() < .55) shine(el); });
   }, 7000);
   function brand() {
@@ -179,7 +231,14 @@
   /* ---------- the courtyard's head: the logo, the wordmark, the day and the words, kept in step with the sign-in's own ---------- */
   var DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
     MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-  function today() { var d = new Date(); return DAYS[d.getDay()] + ", " + d.getDate() + " " + MONTHS[d.getMonth()]; }
+  /* 3.7: the day in Latin, as the family writes its dates and as Phaistos names its pages (her words: "please rewrite the live English date
+     on Phaistos to either Latin or Ancient Greek to match the visuals and identity of the app"): the day of the week, the day of the month
+     in Roman numerals and the month in the genitive, Dies Solis · XXIX Novembris; the English date stays under the pointer */
+  function roman(n) { var v = [[1000, "M"], [900, "CM"], [500, "D"], [400, "CD"], [100, "C"], [90, "XC"], [50, "L"], [40, "XL"], [10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]], s = ""; v.forEach(function (p) { while (n >= p[0]) { s += p[1]; n -= p[0]; } }); return s; }
+  function todayEn() { var d = new Date(); return DAYS[d.getDay()] + ", " + d.getDate() + " " + MONTHS[d.getMonth()]; }
+  /* 3.7, her words (30 November 2026): "I want the latin date to be in Roman numerals, not written out": the day, the month and the year in
+     Roman numerals, as a date is cut in stone (XXX · XI · MMXXVI) */
+  function today() { var d = new Date(); return roman(d.getDate()) + " · " + roman(d.getMonth() + 1) + " · " + roman(d.getFullYear()); }
   function court() {
     var st = D.getElementById("sioStage"); if (!st) return;
     var head = st.querySelector(".sio-head"); if (!head) return;
@@ -214,9 +273,13 @@
       box = D.createElement("section"); box.className = "phx-home";
       /* Ingenium's own head (as its Ingenia head is made): the words and keys at the left, the gold logo standing free at the right */
       box.innerHTML = '<div class="phx-plaque phx-hero"><div class="phx-pl-words"><div class="phx-eyebrow"></div><h1 class="phx-title"></h1><p class="phx-lede"></p>' +
-        '<div class="phx-keys"></div><div class="phx-paper" hidden><span>Next</span><p class="phx-small"></p></div><p class="phx-hint">Press the golden \u03a6 for a little surprise.</p></div>' +
+        '<div class="phx-keys"></div><div class="phx-paper" hidden><span>Next</span><p class="phx-small"></p></div><p class="phx-hint">Press the golden tripod, and its fire answers.</p></div>' +
         '<div class="phx-pl-art"></div></div><div class="phx-tiles" role="list"></div>';
-      box.querySelector(".phx-pl-art").appendChild(goldLogo(200, "Phaistos. Press it for fun."));
+      /* 3.7: the welcome card's own drawing is the Golden Tripod, burning, whatever logo the header wears (her words, 30 November 2026: "replace
+         the Phaistos curved Phi logo from the Welcome card and instead put the tripod 3D design ... animate the fire ... lifelike like a real 3D
+         fire burning on the tripod ... animated on hover like the rest of the app ... clickable but appropriate to the design, it is supposed
+         to be a live burning tripod, its not supposed to jump up and down and flip side to side") */
+      box.querySelector(".phx-pl-art").appendChild(goldLogo(210, "The Golden Tripod. Press it, and its fire answers.", null, "tripod", true));
       var tiles = box.querySelector(".phx-tiles");
       /* each room a card: its medallion, its name in the serif, what it is for, and its key (the whole card opens it too) */
       TILES.forEach(function (t) {
@@ -235,6 +298,7 @@
       hx.parentNode.insertBefore(box, hx);
     }
     setText(box, ".phx-eyebrow", today());
+    var eb = box.querySelector(".phx-eyebrow"); if (eb && eb.title !== todayEn()) { eb.title = todayEn(); eb.setAttribute("lang", "la"); }
     var hello = say((D.getElementById("hxHello") || {}).textContent || "").trim();
     setText(box, ".phx-title", hello || greet());
     setText(box, ".phx-lede", LEDE);
@@ -256,9 +320,12 @@
     var sec = D.getElementById("page-" + page); if (!sec) return;
     var h = sec.querySelector(":scope > .page-title"), l = sec.querySelector(":scope > .lede"), pq = sec.querySelector(":scope > .phx-plaque");
     if (!pq) {
-      pq = D.createElement("div"); pq.className = "phx-plaque phx-compact";
+      /* 3.7: the Guide's and Settings's heads stand as tall as every other page's, their medallions as large (236, as Mentes's and
+         Concordia's), swaying under the pointer and answering a press as theirs do (her words: "give the Guide and Settings page their own
+         3D headers ... consistent with the other pages' 3D headers ... animated and clickable") */
+      pq = D.createElement("div"); pq.className = "phx-plaque phx-full";
       pq.innerHTML = '<div class="phx-pl-words"><div class="phx-eyebrow"></div><h1 class="phx-title"></h1><p class="phx-lede"></p></div>';
-      art(pq, k, 150); sec.insertBefore(pq, h || sec.firstChild);
+      art(pq, k, 236); sec.insertBefore(pq, h || sec.firstChild);
     }
     setText(pq, ".phx-eyebrow", brow); setText(pq, ".phx-title", h ? h.textContent.trim() : ""); setText(pq, ".phx-lede", l ? say(l.textContent.trim()) : "");
   }
@@ -363,6 +430,10 @@
   function hl(c) { var r = c[0] / 255, g = c[1] / 255, b = c[2] / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn, h = 0, s = 0;
     if (d > 1e-6) { s = l > .5 ? d / (2 - mx - mn) : d / (mx + mn); h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; if (h < 0) h += 360; } return [h, l, s]; }
   function mustard(c) { var x = hl(c); return x[0] >= 28 && x[0] <= 62 && x[2] >= .28 && x[1] <= .62 && x[1] >= .1; }
+  /* 3.7: a cream where Ingenium has a lavender (the builder moves each light purple to the old Primrose): by day it takes the palette's own
+     light colour, light blue in Light blue (her words: "apply the light blue or gold colours to the buttons in Phaistos that are amethyst or
+     lavender inside of Ingenium"; design.css, .phx-lav); by night nothing changes (black and gold) */
+  function cream(c) { var x = hl(c); return x[0] >= 30 && x[0] <= 62 && x[2] >= .80 && x[2] <= .965 && x[1] >= .25; }
   var GSEEN = new WeakSet(), GT = 0;
   function guard(root) {
     if (D.body.getAttribute("data-theme") === "night") return;
@@ -378,7 +449,7 @@
       if (bg.some(mustard)) {
         var key = tg === "BUTTON" || (tg === "A" && /btn|k\b|key/.test(e.className)) || e.getAttribute("role") === "button";
         e.classList.add(key ? "ph-keyfix" : "phx-acc-bg");
-      }
+      } else if (bg.some(cream)) e.classList.add("phx-lav");
       var bd = rgbs(cs.borderTopColor)[0]; if (bd && mustard(bd) && parseFloat(cs.borderTopWidth) > 0) e.classList.add("phx-acc-bd");
     } while ((e = w.nextNode()));
   }
