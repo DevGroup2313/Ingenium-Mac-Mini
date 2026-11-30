@@ -28,7 +28,7 @@ import base64, hashlib, io, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import no_purple as NP  # noqa: E402
-VERSION = "3.9"  # the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
+VERSION = "3.10"  # the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
 LEDE = "Your quiet place on this device to talk, write code and choose the minds that help you."
 # (the lettering a neutral charcoal: a brown-black turned olive by night on the large dark surfaces it also coloured)
 INK, INK2, INK3, SHADE = "#252525", "#555452", "#868480", "60,50,30"
@@ -374,6 +374,30 @@ def replace_each(s, pairs, what, log):
     return s
 
 
+def home_help(s, log):
+    """3.10: Help on Home speaks of Phaistos's own Home (the welcome card's box, its keys, the four rooms, where you left off, the Golden
+    Tripod), each "Show me" pointing at it. The page it is made from spoke of its own Home, hidden in Phaistos: rooms and apps Phaistos does
+    not carry (Build and Focus; Tabula, Abacus, Imago, Scriba and Fontes), and every "Show me" pointed at a part that is not shown."""
+    rx = (r'dos:\[\["Take your next step","The large key: bring in a model, load it, or start a chat\.","#heroNext"\],\s*'
+          r'\["Open a room","Chat, Code, Build and Focus each have a key\.","\.hx-work, \.hx-key"\],\s*'
+          r'\["Pick up where you left off","Your latest conversations, apps and documents, one press away\.","\.hx-recent"\],\s*'
+          r'\["Open an app","Tabula, Abacus, Imago, Scriba and Fontes open on the Desk inside Ingenium\. Each can also open in a window of its own\.","\.hx-appsec, \.hx-app"\]\]')
+    new = ('dos:[["Write to a mind","Write in the welcome card\'s box and press Enter: the conversation opens in Chat. Write, Explain, Code and Plan start your message for you.",".phx-ask"],'
+           '["Take your next step","The keys under the box: bring in a mind, take the guided tour, or read the short guide.",".phx-keys"],'
+           '["Open a room","Chat, Code, Mentes and Concordia each have a key under the welcome card.",".phx-rooms"],'
+           '["Pick up where you left off","Your latest conversations, a press away.",".phx-left"],'
+           '["Light the fire","Press the Golden Tripod, and its fire answers.",".phx-t3d"]]')
+    s, n = re.subn(rx, lambda m: new, s)
+    if n != 1:
+        sys.exit("make_phaistos.py: Home's help was found %d times, not once" % n)
+    s = once(s, 'plain:"If you ever feel lost, come back here: the large key at the top always points to one small next step.",',
+             'plain:"If you ever feel lost, come back here: the welcome card always has one small next step for you.",', "Home's help, in plain words")
+    s = once(s, '"Not sure what to do? Press the large purple key. It always points to one small step."',
+             '"Not sure what to do? Write a few words in the welcome card\'s box and press Enter."', "Home's first tip")
+    log("  Help on Home: Phaistos's own Home, each Show me on its own part      %d" % n)
+    return s
+
+
 def whats_new(s, log):
     """3.7: Phaistos's own What is new (whats_new.json) in place of the list the Gift edition carries (which spoke of another app's
     versions and had stopped long before); nothing is made when this version has no line, or a line names a later version. Her words
@@ -427,6 +451,7 @@ def build(gift, out, key="tripod", log=print):
         sys.exit("make_phaistos.py: the page's icon redrawing was not found")
     s = s.replace("function ingSyncIcons(){try{", 'function ingSyncIcons(){if(window.ING_APP==="phaistos")return;try{')
     log("  the icons kept as set (the page's redrawing stands aside)        %d" % n)
+    s = home_help(s, log)
     s = replace_each(s, WORDS, "words", log)
     s = papers(s, log)
     s = whats_new(s, log)

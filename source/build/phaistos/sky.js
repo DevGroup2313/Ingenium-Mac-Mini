@@ -204,7 +204,19 @@
       var mask = one ? "linear-gradient(180deg,#000 " + Math.round(ay + ah * 0.92) + "px,rgba(0,0,0,.55) " + Math.round(ay + ah + 150) + "px)"
         : "linear-gradient(90deg,rgba(0,0,0,.5) " + Math.max(0, Math.round(ax - aw * 1.15)) + "px,#000 " + Math.max(1, Math.round(ax - aw * 0.08)) + "px)";
       el.style.webkitMaskImage = mask; el.style.maskImage = mask;
-      return { w: w, h: h, dpr: dpr, bg: bg, far: farC, near: nearC, mist: mistC, mh: mh, mistY: mistY, tw: tw, lamps: lamps, glints: glints, hz: hzY };
+      /* 3.10: the Golden Tripod's terrace (its own picture, over this one) is softened behind the words exactly as the land is */
+      try { host.style.setProperty("--phx-skymask", mask); } catch (e) {}
+      /* 3.10: the hearth's fire warms the ground round the tripod's feet and the near land (drawn each frame, with the flames' own flicker) */
+      var warm = null;
+      if (kind === "hearth") {
+        var gw = Math.max(80, aw * 1.15), gh = Math.max(30, ah * 0.36), wc = cnv(gw * 2 * dpr, gh * 2 * dpr), wx = wc.getContext("2d");
+        wx.setTransform(dpr, 0, 0, dpr, 0, 0); wx.translate(gw, gh); wx.scale(1, gh / gw);
+        var wg = wx.createRadialGradient(0, 0, 0, 0, 0, gw);
+        wg.addColorStop(0, "rgba(255,168,84,.34)"); wg.addColorStop(0.35, "rgba(255,150,70,.14)"); wg.addColorStop(0.7, "rgba(255,140,60,.04)"); wg.addColorStop(1, "rgba(255,140,60,0)");
+        wx.fillStyle = wg; wx.fillRect(-gw, -gw, gw * 2, gw * 2);
+        warm = { c: wc, x: ax + aw * 0.5 - gw, y: ay + ah * 0.97 - gh, w: gw * 2, h: gh * 2 };
+      }
+      return { w: w, h: h, dpr: dpr, bg: bg, far: farC, near: nearC, mist: mistC, mh: mh, mistY: mistY, tw: tw, lamps: lamps, glints: glints, hz: hzY, warm: warm };
     }
 
     function draw(t) {
@@ -251,6 +263,10 @@
       c.setTransform(1, 0, 0, 1, 0, 0);
       if (L.near) c.drawImage(L.near, 0, 0);
       c.setTransform(L.dpr, 0, 0, L.dpr, 0, 0);
+      if (L.warm) {
+        var fk = 0.7; try { fk = parseFloat(getComputedStyle(host).getPropertyValue("--phx-flick")) || 0.7; } catch (e) {}
+        c.globalAlpha = Math.max(0.35, Math.min(1, 0.45 + 0.55 * fk)); c.drawImage(L.warm.c, L.warm.x, L.warm.y, L.warm.w, L.warm.h); c.globalAlpha = 1;
+      }
       /* the lamps of the villages, flickering a little, as oil lamps do */
       for (i = 0; i < L.lamps.length; i++) {
         s = L.lamps[i]; var lk = 0.7 + 0.18 * Math.sin(t * s.sp * 3.1 + s.ph) + 0.12 * Math.sin(t * s.sp * 7.3 + s.ph * 2);

@@ -130,8 +130,26 @@
     el.style.setProperty("--md-d", (Math.random() * 6).toFixed(1) + "s"); wireGold(el); dressArt(el); return el;
   }
   function dressArt(root) { [].forEach.call((root || D).querySelectorAll("img[data-phx-art]"), function (im) { var u = artUrl(im.getAttribute("data-phx-art"), im.getAttribute("data-phx-k")); if (u && im.getAttribute("src") !== u) im.src = u; }); }
+  /* 3.10: by night the tripod stands on the terrace (tripod3d.js), and its picture is the whole welcome card, edge to edge, under the words
+     too (her words: "fill it in the entire card of the Welcome text so that it reads as one design"); the tripod keeps its own size and
+     place, and the words stand over it. By day its own box, as before. */
+  function wideT3d(el) {
+    var t3 = el && el.__t3d, cv = el && el.querySelector("canvas"); if (!t3 || !cv || !t3.frame) return;
+    var night = D.body.getAttribute("data-theme") === "night", card = el.closest(".phx-plaque");
+    if (!night || !card || !el.offsetParent) {
+      if (el.__wide) { el.__wide = ""; cv.style.left = cv.style.top = cv.style.width = cv.style.height = ""; t3.frame(null); }
+      return;
+    }
+    var er = el.getBoundingClientRect(), cr = card.getBoundingClientRect();
+    if (er.width < 20 || er.height < 20) return;
+    var L = Math.max(0, er.left - cr.left - 1), R = Math.max(0, cr.right - er.right - 1), T = Math.max(0, er.top - cr.top - 1), B = Math.max(0, cr.bottom - er.bottom - 1);   /* inside the card's own ring */
+    var sig = [Math.round(L), Math.round(R), Math.round(T), Math.round(B), Math.round(er.width), Math.round(er.height)].join(",");
+    if (el.__wide === sig) return; el.__wide = sig;
+    cv.style.left = (-L) + "px"; cv.style.top = (-T) + "px"; cv.style.width = (er.width + L + R) + "px"; cv.style.height = (er.height + T + B) + "px";
+    t3.frame({ x0: L, y0: T, W0: er.width, H0: er.height });
+  }
   function dressAll() { dressArt(D); [].forEach.call(D.querySelectorAll(".phx-gold-logo:not(.phx-t3d)"), dressLogo);
-    var nt = D.body.getAttribute("data-theme") === "night"; [].forEach.call(D.querySelectorAll(".phx-t3d"), function (el) { if (el.__t3d && el.__t3dN !== nt) { el.__t3dN = nt; try { el.__t3d.setNight(nt); } catch (e) {} } });
+    var nt = D.body.getAttribute("data-theme") === "night"; [].forEach.call(D.querySelectorAll(".phx-t3d"), function (el) { if (el.__t3d && el.__t3dN !== nt) { el.__t3dN = nt; try { el.__t3d.setNight(nt); } catch (e) {} } try { wideT3d(el); } catch (e) {} });
     if (dressAll.__nt !== nt) { dressAll.__nt = nt; try { Fire.again(); } catch (e) {} } }
   /* 3.9: the starry night behind a 3D drawing (sky.js): behind the tripod on Home and the medallions of the Guide, Settings, Mentes and
      Concordia, by night only */
@@ -235,6 +253,7 @@
     function addSky(sk) { live.push({ cv: sk.cv, ctx: true, sky: sk }); if (!raf) raf = requestAnimationFrame(loop); }
     function again() { live.forEach(function (x) { x.stillDrawn = 0; }); wake(); }
     W.addEventListener("resize", again);
+    W.addEventListener("resize", function () { [].forEach.call(D.querySelectorAll(".phx-t3d"), function (el) { el.__wide = "x"; try { wideT3d(el); } catch (e) {} }); });
     return { make: make, drop: drop, flare: flare, add3d: add3d, addSky: addSky, again: again };
   })();
   /* 3.7 (heat): the whole app rests after 40 seconds without a touch, a key or the pointer, and while its window is hidden or not the one
@@ -385,8 +404,10 @@
       TILES.forEach(function (t, i) {
         var b = D.createElement("button"); b.type = "button"; b.className = "phx-room"; b.setAttribute("role", "listitem"); b.setAttribute("data-room", t[0]); b.title = t[2];
         b.appendChild(emblem(t[0], 50));
-        b.insertAdjacentHTML("beforeend", '<span class="phx-room-name"></span><sup class="phx-room-n" aria-hidden="true"></sup>');
-        b.querySelector(".phx-room-name").textContent = t[1]; b.querySelector(".phx-room-n").textContent = GREEK[i]; b.setAttribute("aria-label", t[1] + ": " + t[2]);
+        /* (3.10: no small letters in the keys' corners; her words, 30 November 2026: "I want the little letters that are on the top right
+           corners of the "Chat, Code, Mentes and Concordia" buttons on the Home page to be removed") */
+        b.insertAdjacentHTML("beforeend", '<span class="phx-room-name"></span>');
+        b.querySelector(".phx-room-name").textContent = t[1]; b.setAttribute("aria-label", t[1] + ": " + t[2]);
         b.addEventListener("click", function () { go(t[0]); }); rooms.appendChild(b);
       });
       /* (3.9: no "On this device" card: her words, "the "On this device" card from the Home page makes no sense there and is just flat and
@@ -394,6 +415,7 @@
       hx.parentNode.insertBefore(box, hx);
       sky(box.querySelector(".phx-hero"), "hearth", 11);
     }
+    try { var t3el = box.querySelector(".phx-t3d"); if (t3el) wideT3d(t3el); } catch (e) {}
     setText(box, ".phx-eyebrow", today());
     var eb = box.querySelector(".phx-eyebrow"); if (eb && eb.title !== todayEn()) { eb.title = todayEn(); eb.setAttribute("lang", "la"); }
     var hello = say((D.getElementById("hxHello") || {}).textContent || "").trim();
@@ -540,7 +562,10 @@
       var s = c.querySelectorAll("span"), name = s.length > 1 ? s[1].textContent.trim() : "";
       if (HIDE_CH[name]) { if (c.style.display !== "none") c.style.display = "none"; } else { n++; if (s[0] && s[0].textContent !== String(n)) s[0].textContent = String(n); }
     });
-    var cnt = g.querySelector(".gt2-count"); if (cnt && n && cnt.textContent !== n + " chapters") cnt.textContent = n + " chapters";
+    var cnt = g.querySelector(".gt2-count");
+    if (cnt && n) { var sm = /^(\d+) of \d+ seen$/.exec(cnt.textContent), want = sm ? Math.min(n, +sm[1]) + " of " + n + " seen" : n + " chapters"; if (cnt.textContent !== want) cnt.textContent = want; }
+    /* 3.10: the tour's own words count Phaistos's chapters, as the list beside them does (they said 13, the list 7) */
+    if (n) [].forEach.call(g.querySelectorAll("p"), function (p) { if (p.children.length) return; var t = p.textContent, t2 = t.replace(/\bin \d+ short chapters\b/, "in " + n + " short chapters"); if (t2 !== t) p.textContent = t2; });
     [].forEach.call(g.querySelectorAll(".rm-tab"), function (t) { if (/Making and study/.test(t.textContent)) t.style.display = "none"; });
   }
   /* ---------- 3.8: the side keys, as Ingenium's, every one with its work (her words, 30 November 2026: "I want you to add the side emoji
@@ -556,12 +581,21 @@
       if (c.__phx !== 1) { c.__phx = 1; c.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") clockKey(e); }, true); }
       var tt = "The time. Press it for Clepsydra, the water clock."; if (c.title !== tt) c.title = tt; }
   }
-  var KT = 0;
-  function keys() {
-    var now = Date.now(); if (now - KT < 1200) return; KT = now;
-    var acc = getComputedStyle(D.documentElement).getPropertyValue("--accent").trim(); if (!acc) return;
-    var d = D.createElement("i"); d.style.color = acc; D.body.appendChild(d); var A = getComputedStyle(d).color; d.remove();
-    [].forEach.call(D.querySelectorAll("button,[role=button],a.btn,.chip,.rm-tab,.rm-step"), function (e) {
+  var KT = 0, ACC = { k: "", v: "" };
+  function accent() {
+    var acc = getComputedStyle(D.documentElement).getPropertyValue("--accent").trim(); if (!acc) return "";
+    if (ACC.k !== acc) { var d = D.createElement("i"); d.style.color = acc; D.body.appendChild(d); ACC.v = getComputedStyle(d).color; d.remove(); ACC.k = acc; }
+    return ACC.v;
+  }
+  /* 3.10: a root (what was just added, or a page just shown) is marked at once, before the screen is drawn, so no key is ever seen in its old
+     colours first (her words: "The buttons on Phaistos also flashes briefly to their olf colour designs on the screen ... find the cause and
+     fix it at the root"); the whole page is looked over again only now and then */
+  function keys(root) {
+    if (!root) { var now = Date.now(); if (now - KT < 1200) return; KT = now; }
+    var A = accent(); if (!A) return;
+    var list = root ? [].slice.call(root.querySelectorAll ? root.querySelectorAll("button,[role=button],a.btn,.chip,.rm-tab,.rm-step") : []) : D.querySelectorAll("button,[role=button],a.btn,.chip,.rm-tab,.rm-step");
+    if (root && root.matches && root.matches("button,[role=button],a.btn,.chip,.rm-step")) list = [root].concat(list);
+    [].forEach.call(list, function (e) {
       if (!e.offsetParent || e.classList.contains("ph-keyfix") || e.classList.contains("rm-tab") || e.closest(".sio-orb,.phl,#sioStage,.brand,.phx-gold,.sticky-note,.tc-el,.rail-btn,.chat-grip,.phx-slide")) return;   /* 3.8: never the logo, a note, the thought bubble's bar or a side key */
       var cs = getComputedStyle(e);
       if (cs.backgroundColor === A || (cs.backgroundImage || "").indexOf(A) >= 0 || cs.color === "rgb(255, 255, 255)") e.classList.add("ph-keyfix");
@@ -612,16 +646,16 @@
      lavender inside of Ingenium"; design.css, .phx-lav); by night nothing changes (black and gold) */
   function cream(c) { var x = hl(c); return x[0] >= 30 && x[0] <= 62 && x[2] >= .80 && x[2] <= .965 && x[1] >= .25; }
   var GSEEN = new WeakSet(), GT = 0;
-  function guard(root) {
+  function guard(root, most) {
     if (D.body.getAttribute("data-theme") === "night") return;
     root = root || D.querySelector(".page.active") || D.body; if (!root || root.nodeType !== 1) return;
-    var w = D.createTreeWalker(root, NodeFilter.SHOW_ELEMENT, null), e = root, n = 0;
+    var w = D.createTreeWalker(root, NodeFilter.SHOW_ELEMENT, null), e = root, n = 0, lim = most || 4000;
     do {
       if (GSEEN.has(e)) continue; var tg = e.tagName; if (tg === "SCRIPT" || tg === "STYLE" || tg === "IMG" || tg === "CANVAS" || tg === "svg" || tg === "path" || tg === "INPUT" || tg === "TEXTAREA") continue;
       if (e.closest && e.closest(".phx-gold,.phx-plaque .phx-pl-art,#sioStage,.sticky-note,.tc-el,.brand")) continue;   /* 3.8: a note's ink and the thought bubble's bar are their own */
       /* 3.8: a status's own colour is never moved (the engine's dot green or amber, a model's swatch): it is its meaning, not a purple */
       if (/(^|\s)(dot|swatch|sw|sch-dot|ld|led|st-dot)(\s|$)/.test(String(e.className || "")) || (e.offsetWidth <= 14 && e.offsetHeight <= 14)) continue;
-      if (!e.offsetParent && e !== D.body) continue; GSEEN.add(e); if (++n > 4000) break;
+      if (!e.offsetParent && e !== D.body) continue; GSEEN.add(e); if (++n > lim) break;
       var cs = getComputedStyle(e), c = rgbs(cs.color)[0];
       if (c && mustard(c) && e.childNodes.length && [].some.call(e.childNodes, function (x) { return x.nodeType === 3 && x.nodeValue.trim(); })) e.classList.add("phx-acc-t");
       var bg = rgbs(cs.backgroundImage).concat(rgbs(cs.backgroundColor));
@@ -655,13 +689,40 @@
   }
   var Q = [], due = 0;
   function soon() { if (due) return; due = setTimeout(function () { due = 0; var q = Q; Q = []; all(q.length > 400 ? null : q); }, 120); }
+  /* 3.10: Help, laid out as tiles (design.css): the first six things most people do, the rest a press away */
+  function helpTiles(root) {
+    var ol = (root || D).querySelector ? (root || D).querySelector("#ihPanel ol.ih-dos") : null; if (!ol || ol.__phx === ol.children.length) return;
+    var lis = [].filter.call(ol.children, function (li) { return !li.classList.contains("phx-help-more-li"); });
+    var old = ol.querySelector(".phx-help-more-li"); if (old) old.remove();
+    if (lis.length > 6) {
+      lis.forEach(function (li, i) { li.classList.toggle("phx-more-hid", i >= 6); });
+      var li = D.createElement("li"); li.className = "phx-help-more-li"; li.style.gridColumn = "1 / -1"; li.style.display = "flex"; li.style.justifyContent = "center";
+      var k = D.createElement("button"); k.type = "button"; k.className = "phx-help-more"; k.textContent = "Show all " + lis.length;
+      k.addEventListener("click", function () { lis.forEach(function (x) { x.classList.remove("phx-more-hid"); }); li.remove(); ol.__phx = ol.children.length; });
+      li.appendChild(k); ol.appendChild(li);
+    }
+    ol.__phx = ol.children.length;
+  }
+  /* 3.10: what is drawn new is dressed before the screen shows it: the colour guard and the keys on the nodes just added, at once (a
+     MutationObserver's answer comes before the next frame is drawn), and on a page or a panel just shown */
+  function dressNow(n) {
+    if (!n || n.nodeType !== 1 || n.closest && n.closest(".phx-sky,canvas")) return;
+    try { guard(n, 12000); } catch (e) {}
+    try { keys(n); } catch (e) {}
+    try { if (n.id === "ihPanel" || n.id === "ihBody" || (n.closest && n.closest("#ihPanel")) || (n.querySelector && n.querySelector("#ihPanel"))) helpTiles(D); } catch (e) {}
+  }
   function start() {
     W.PHL.style(); all(null);
     try {
       new MutationObserver(function (ms) {
-        for (var i = 0; i < ms.length; i++) { var m = ms[i]; if (m.type === "characterData") Q.push(m.target); else for (var j = 0; j < m.addedNodes.length; j++) Q.push(m.addedNodes[j]); }
+        for (var i = 0; i < ms.length; i++) { var m = ms[i]; if (m.type === "characterData") Q.push(m.target); else for (var j = 0; j < m.addedNodes.length; j++) { Q.push(m.addedNodes[j]); dressNow(m.addedNodes[j]); } }
         soon();
       }).observe(D.body, { childList: true, subtree: true, characterData: true });
+      /* a page, a room, a panel or a sheet shown (its class or hidden changed): dressed before it is seen */
+      new MutationObserver(function (ms) {
+        for (var i = 0; i < ms.length; i++) { var t = ms[i].target; if (!t || t.nodeType !== 1) continue;
+          if (t.matches && t.matches("section.section,.page,.rm-panel,#ihPanel,#displayPanel,#modalRoot,.modal,aside,dialog,[role=dialog],.st-tile")) dressNow(t); }
+      }).observe(D.body, { subtree: true, attributes: true, attributeFilter: ["class", "hidden", "open"] });
     } catch (e) {}
     /* the sign-in's own words change without new nodes now and then (a greeting at a new hour): the head is read again each second */
     setInterval(function () { try { court(); } catch (e) {} }, 500);

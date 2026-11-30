@@ -841,7 +841,8 @@ html body[data-theme="night"] .phx-slide:not(#phx-z){--phx-own:1;color:#eef3fa !
 /* a phone: the head's two keys stay side by side, a little smaller */
 @media (max-width:480px){html body #page-models .tr-keys:not(#phx-z) .btn{padding:7px 10px !important;font-size:11.5px !important}html body #page-models .tr-keys:not(#phx-z){gap:6px !important}}
 /* Home's four rooms: their names never cut at the card's edge; the Greek numeral sits in the key's corner */
-html body .phx-room{min-width:0;padding:12px 30px 12px 12px}
+html body .phx-room{min-width:0;padding:12px 16px 12px 12px}
+html body .phx-room .phx-room-n{display:none !important}
 html body .phx-room .phx-room-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:clamp(15px,1.45vw,21px)}
 html body .phx-room .phx-room-n{position:absolute;top:9px;right:11px;margin:0}
 html body .phx-room>.phx-gold{--g:clamp(38px,3.4vw,50px) !important;flex:0 0 auto}
@@ -889,3 +890,204 @@ html body[data-theme="night"] #supNotice .sup-note:not(#phx-z) .btn:not(.primary
   background:linear-gradient(180deg,#1e3352,#16283f) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 2px 0 #07111f,0 6px 12px rgba(2,8,18,.45) !important}
 /* Schedae's ten papers: the swatches six to a row, as Carpe Diem's and Inkwell's are */
 html body .col-row:not(#phx-z){display:grid !important;grid-template-columns:repeat(6,max-content);gap:8px 7px !important}
+
+/* ======================= Phaistos 3.10 (30 November 2026, evening): her list ======================= */
+/* the page's ground runs on unbroken (its wash was a picture that repeated every screen's height, so a band began part way down every
+   page) */
+html body:not(#phx-z){background-repeat:no-repeat !important}
+html body[data-theme="night"]:not(#phx-z){--phx-own:1;background-color:#0b1626 !important}
+
+/* the words selected stay legible, by night above all (her words: "I can't see the words when I select them, it becomes ineligible
+   because its all entirely too bright"): a clear blue over a light ground, a deeper blue over the night's, never cream over cream */
+html body[data-theme="night"] ::selection{background:rgba(96,148,214,.62);color:#ffffff}
+html body:not([data-theme="night"]) .sticky-note ::selection{background:rgba(47,106,156,.24)}
+html body[data-theme="night"] .sticky-note ::selection{background:rgba(112,164,228,.5)}
+html body[data-theme="night"] .sticky-note[data-sn-paper="gold"] ::selection{background:rgba(24,52,92,.32)}
+
+/* the right-click panel in Phaistos's own colours (her words: "I also hate the colour of the right click copy/paste panel on Phaistos on
+   Night mode, it is dark brown and the wrong colour for Phaistos"): white and porcelain blue by day, the night's navy by night */
+html body #cd-em-menu:not(#phx-z){--phx-own:1;background:linear-gradient(180deg,#ffffff 0%,#f3f8fd 100%) !important;border:1px solid rgba(110,160,210,.32) !important;
+  box-shadow:inset 0 1px 0 #ffffff,0 2px 0 rgba(110,160,210,.22),0 10px 24px rgba(31,59,87,.14),0 26px 46px rgba(31,59,87,.10) !important}
+html body #cd-em-menu:not(#phx-z) .cd-em-row{color:#16324d !important}
+html body #cd-em-menu:not(#phx-z) .cd-em-row .cd-em-hint{color:#5e7a96 !important}
+html body #cd-em-menu:not(#phx-z) .cd-em-row:hover{background:linear-gradient(180deg,#f2f8fe,#e2eefa) !important;box-shadow:inset 0 1px 0 #ffffff,0 2px 0 rgba(110,160,210,.3),0 5px 10px rgba(31,59,87,.10) !important}
+html body #cd-em-menu:not(#phx-z) .cd-em-row:active{background:#dceaf8 !important;box-shadow:inset 0 1px 3px rgba(31,59,87,.18) !important}
+html body #cd-em-menu:not(#phx-z) .cd-em-sep{background:rgba(110,160,210,.22) !important}
+html body[data-theme="night"] #cd-em-menu:not(#phx-z){--phx-own:1;background:linear-gradient(180deg,#1a2d47 0%,#12213a 100%) !important;border-color:rgba(156,195,230,.24) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 2px 0 #07111f,0 12px 26px rgba(2,8,18,.55),0 28px 50px rgba(2,8,18,.4) !important}
+html body[data-theme="night"] #cd-em-menu:not(#phx-z) .cd-em-row{--phx-own:1;color:#eef3fa !important}
+html body[data-theme="night"] #cd-em-menu:not(#phx-z) .cd-em-row .cd-em-hint{--phx-own:1;color:rgba(214,226,242,.55) !important}
+html body[data-theme="night"] #cd-em-menu:not(#phx-z) .cd-em-row:hover{--phx-own:1;background:linear-gradient(180deg,#243c5e,#1b3150) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 2px 0 #07111f,0 6px 12px rgba(2,8,18,.45) !important}
+html body[data-theme="night"] #cd-em-menu:not(#phx-z) .cd-em-sep{--phx-own:1;background:rgba(156,195,230,.18) !important}
+html body[data-theme="night"] #cd-em-menu:not(#phx-z) .cd-em-note{--phx-own:1;color:rgba(214,226,242,.6) !important}
+/* the other edit panel (a note's, on a touch screen): the same dress over its own written colours */
+html body [data-ing-ctx="1"]:not(#phx-z){--phx-own:1;background:linear-gradient(180deg,#ffffff,#f3f8fd) !important;border:1px solid rgba(110,160,210,.32) !important;
+  box-shadow:0 2px 0 rgba(110,160,210,.22),0 10px 24px rgba(31,59,87,.14) !important}
+html body [data-ing-ctx="1"]:not(#phx-z) button{color:#16324d !important}
+html body [data-ing-ctx="1"]:not(#phx-z) button:hover{background:#e6f0fa !important}
+html body[data-theme="night"] [data-ing-ctx="1"]:not(#phx-z){--phx-own:1;background:linear-gradient(180deg,#1a2d47,#12213a) !important;border-color:rgba(156,195,230,.24) !important;box-shadow:0 2px 0 #07111f,0 12px 26px rgba(2,8,18,.55) !important}
+html body[data-theme="night"] [data-ing-ctx="1"]:not(#phx-z) button{--phx-own:1;color:#eef3fa !important}
+html body[data-theme="night"] [data-ing-ctx="1"]:not(#phx-z) button:hover{--phx-own:1;background:#243c5e !important}
+html body[data-theme="night"] [data-ing-ctx="1"]:not(#phx-z) div[style*="height:1px"]{--phx-own:1;background:rgba(156,195,230,.18) !important}
+
+/* ---------- the family's porcelain, Phaistos's own surfaces (by day white porcelain with a lit edge and a fine gold frame inside, as the
+   heads' plaques have; by night the navy enamel with the same gold frame); every key raised, lifting under the pointer, never changing
+   colour (her words: "the gold still flashes on them") ---------- */
+:root{--px-porc:linear-gradient(180deg,#ffffff 0%,#f5f9fe 100%);--px-porc-ring:inset 0 0 0 1px rgba(110,160,210,.24),inset 0 0 0 5px rgba(255,255,255,.9),inset 0 0 0 6px rgba(196,154,58,.2);
+  --px-porc-lift:0 1px 0 rgba(110,160,210,.18),0 10px 22px rgba(31,59,87,.07),0 24px 44px rgba(31,59,87,.05);
+  --px-porc-hi:0 2px 0 rgba(110,160,210,.22),0 14px 28px rgba(31,59,87,.10),0 30px 52px rgba(31,59,87,.07);
+  --px-tile:linear-gradient(180deg,#ffffff 0%,#f4f9ff 55%,#e6f1fb 100%);--px-tile-edge:rgba(110,160,210,.36);
+  --px-tile-pop:inset 0 1px 0 #ffffff,0 2px 0 rgba(110,160,210,.32),0 6px 12px rgba(31,59,87,.08);
+  --px-tile-hi:inset 0 1px 0 #ffffff,0 4px 0 rgba(110,160,210,.34),0 10px 18px rgba(31,59,87,.12);
+  --px-disc-face:radial-gradient(circle at 36% 28%,#ffffff 0%,#f1f7fd 38%,#d6e7f7 78%,#c4dbf1 100%);
+  --px-disc-rim:0 0 0 1.5px #c9a95e,0 0 0 3px #f2e2b2,0 0 0 4px #a8843e;
+  --px-disc-drop:0 3px 0 rgba(120,92,36,.22),0 6px 12px rgba(31,59,87,.16);--px-disc-ink:#94743a}
+html body[data-theme="night"]{--phx-own:1;--px-porc:linear-gradient(180deg,#17293f 0%,#112036 100%);
+  --px-porc-ring:inset 0 0 0 1px rgba(156,195,230,.16),inset 0 0 0 5px rgba(17,32,54,.9),inset 0 0 0 6px rgba(226,205,147,.2);
+  --px-porc-lift:0 2px 0 #07111f,0 12px 24px rgba(2,8,18,.45),0 28px 48px rgba(2,8,18,.32);--px-porc-hi:0 3px 0 #07111f,0 16px 30px rgba(2,8,18,.52),0 32px 56px rgba(2,8,18,.36);
+  --px-tile:linear-gradient(180deg,#203656 0%,#182a44 100%);--px-tile-edge:rgba(156,195,230,.24);
+  --px-tile-pop:inset 0 1px 0 rgba(255,255,255,.08),0 2px 0 #07111f,0 7px 14px rgba(2,8,18,.45);--px-tile-hi:inset 0 1px 0 rgba(255,255,255,.1),0 4px 0 #07111f,0 12px 22px rgba(2,8,18,.5);
+  --px-disc-face:radial-gradient(circle at 36% 28%,#2d4a70 0%,#1b3050 55%,#11203a 100%);--px-disc-drop:0 3px 0 #050c18,0 7px 14px rgba(2,8,18,.5);--px-disc-ink:#ead39b}
+/* a medallion disc, small: porcelain within a gold rim (by night navy enamel within it) */
+html body #page-settings .st-disc:not(#phx-z),html body #page-memoria .st-disc:not(#phx-z),html body #page-guide .gd-mark:not(#phx-z){--phx-own:1;
+  background:var(--px-disc-face) !important;color:var(--px-disc-ink) !important;border:0 !important;border-radius:50% !important;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.7),inset 0 -2px 4px rgba(31,59,87,.12),var(--px-disc-rim),var(--px-disc-drop) !important;transition:transform .3s cubic-bezier(.34,1.56,.64,1) !important}
+html body #page-settings .st-disc:not(#phx-z) svg,html body #page-guide .gd-mark:not(#phx-z) svg{color:var(--px-disc-ink) !important;stroke:var(--px-disc-ink) !important;filter:drop-shadow(0 1px 0 rgba(255,255,255,.55))}
+html body[data-theme="night"] #page-settings .st-disc:not(#phx-z) svg,html body[data-theme="night"] #page-guide .gd-mark:not(#phx-z) svg{--phx-own:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
+html body #page-settings .st-th:hover .st-disc:not(#phx-z),html body #page-guide .gd-head:hover .gd-mark:not(#phx-z){transform:translateY(-2px) scale(1.06) !important;background:var(--px-disc-face) !important}
+html body #page-settings .st-th:active .st-disc:not(#phx-z),html body #page-guide .gd-head:active .gd-mark:not(#phx-z){transform:translateY(1px) scale(.98) !important;background:var(--px-disc-face) !important}
+html body #page-guide .gd-mark:not(#phx-z){width:42px !important;height:42px !important;margin:3px}
+
+/* Settings: the search and its rooms on porcelain, each card a porcelain plaque with its gold frame */
+html body #page-settings #setConsole:not(#phx-z){--phx-own:1;background:var(--px-porc) !important;box-shadow:var(--px-porc-ring),var(--px-porc-lift) !important;border:0 !important;border-radius:22px !important}
+html body #page-settings #setTier:not(#phx-z){--phx-own:1;background:linear-gradient(180deg,rgba(110,160,210,.08),rgba(110,160,210,.03)) !important;border-top:1px solid rgba(110,160,210,.16) !important}
+html body[data-theme="night"] #page-settings #setTier:not(#phx-z){--phx-own:1;background:rgba(156,195,230,.05) !important;border-top-color:rgba(156,195,230,.12) !important}
+html body #page-settings .st-tile:not(#phx-z){--phx-own:1;background:var(--px-porc) !important;border:0 !important;border-radius:20px !important;
+  box-shadow:var(--px-porc-ring),var(--px-porc-lift) !important;transition:transform .25s cubic-bezier(.34,1.4,.64,1),box-shadow .25s ease !important}
+html body #page-settings .st-tile.rm-shut:not(#phx-z):hover{transform:translateY(-2px);box-shadow:var(--px-porc-ring),var(--px-porc-hi) !important}
+html body #page-settings .st-nm:not(#phx-z){color:var(--ink-1) !important}
+html body #page-settings .st-chip:not(#phx-z){--phx-own:1;background:linear-gradient(180deg,#f2f8fe,#e1eefa) !important;color:#2f6a9c !important;border:1px solid rgba(110,160,210,.3) !important;
+  box-shadow:inset 0 1px 0 #fff,0 1px 0 rgba(110,160,210,.3) !important}
+html body[data-theme="night"] #page-settings .st-chip:not(#phx-z){--phx-own:1;background:linear-gradient(180deg,#22395a,#1a2e4a) !important;color:#e2cd93 !important;border-color:rgba(156,195,230,.22) !important;box-shadow:0 1px 0 #07111f !important}
+html body #page-settings .st-chev:not(#phx-z){--phx-own:1;background:var(--px-tile) !important;color:#2f6a9c !important;border:1px solid var(--px-tile-edge) !important;box-shadow:var(--px-tile-pop) !important}
+html body[data-theme="night"] #page-settings .st-chev:not(#phx-z){--phx-own:1;color:#e2cd93 !important}
+html body #page-settings .st-pill:not(#phx-z):hover:not([aria-pressed="true"]){--phx-own:1;background:rgba(110,160,210,.14) !important;color:var(--ink-1) !important}
+html body[data-theme="night"] #page-settings .st-pill:not(#phx-z):hover:not([aria-pressed="true"]){--phx-own:1;background:rgba(156,195,230,.12) !important}
+
+/* the Guide: the tour as a porcelain plaque; its chapters raised tiles, two by two, each numbered in gold on a small medallion */
+html body #page-guide #guideTourCard:not(#phx-z),html body #page-guide .gd-tile:not(#phx-z){--phx-own:1;background:var(--px-porc) !important;border:0 !important;border-radius:22px !important;
+  box-shadow:var(--px-porc-ring),var(--px-porc-lift) !important}
+html body #page-guide .gd-tile:not(#phx-z){transition:transform .25s cubic-bezier(.34,1.4,.64,1),box-shadow .25s ease}
+html body #page-guide .gd-tile:not(#phx-z):hover{transform:translateY(-3px);box-shadow:var(--px-porc-ring),var(--px-porc-hi) !important}
+html body #page-guide .gt2-start:not(#phx-z){--phx-own:1;background:linear-gradient(180deg,#f1f7fd 0%,#e3eef9 100%) !important;border:0 !important;border-radius:18px !important;
+  box-shadow:inset 0 0 0 1px rgba(110,160,210,.26),inset 0 1px 0 #ffffff,0 2px 0 rgba(110,160,210,.2),0 8px 16px rgba(31,59,87,.06) !important}
+html body[data-theme="night"] #page-guide .gt2-start:not(#phx-z){--phx-own:1;background:linear-gradient(180deg,#1b3050,#14263f) !important;box-shadow:inset 0 0 0 1px rgba(156,195,230,.16),0 2px 0 #07111f,0 10px 20px rgba(2,8,18,.4) !important}
+html body #page-guide .gt2-chaps:not(#phx-z){--phx-own:1;background:transparent !important;box-shadow:none !important;border:0 !important}
+html body #page-guide .gt2-chaps .tour-entry-chaps:not(#phx-z){display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px 12px !important;max-width:none !important;
+  grid-template-rows:none !important;grid-auto-flow:row !important}   /* two by two, in order, whatever number of chapters Phaistos shows */
+html body #page-guide .tour-entry-chap:not(#phx-z){--phx-own:1;display:flex !important;align-items:center;gap:12px;width:100% !important;min-height:52px;padding:8px 14px 8px 10px !important;border-radius:14px !important;
+  background:var(--px-tile) !important;border:1px solid var(--px-tile-edge) !important;box-shadow:var(--px-tile-pop) !important;font:600 14px/1.25 var(--px-sans) !important;color:var(--ink-1) !important;
+  text-align:left;transition:transform .22s cubic-bezier(.34,1.56,.64,1),box-shadow .22s ease !important}
+html body #page-guide .tour-entry-chap:not(#phx-z):hover{transform:translateY(-3px);box-shadow:var(--px-tile-hi) !important}
+html body #page-guide .tour-entry-chap:not(#phx-z):active{transform:translateY(1px);box-shadow:inset 0 1px 3px rgba(31,59,87,.18) !important}
+html body #page-guide .tour-entry-chap .tour-mi-n:not(#phx-z){--phx-own:1;flex:0 0 auto;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;font:600 15px/1 var(--px-serif) !important;
+  color:var(--px-disc-ink) !important;background:var(--px-disc-face) !important;box-shadow:inset 0 1px 1px rgba(255,255,255,.7),0 0 0 1.25px #c9a95e,0 0 0 2.5px #f2e2b2,0 0 0 3.25px #a8843e,0 3px 6px rgba(31,59,87,.14) !important;margin:3px}
+html body #page-guide .gt2-chh:not(#phx-z){border-bottom:0 !important;margin-bottom:12px}
+html body #page-guide .gt2-chh:not(#phx-z)::after,html body #page-guide .gt2-chaps:not(#phx-z) .gt2-bar{display:none !important}
+@media (max-width:860px){html body #page-guide .gt2-chaps .tour-entry-chaps:not(#phx-z){grid-template-columns:1fr !important}}
+
+/* Concordia: its two cards porcelain plaques; the answers' place waits under two gold rings joined, as the medallion's; the steps' numbers
+   on small medallions */
+html body #page-blend .bl-setup:not(#phx-z),html body #page-blend #blendOut:not(#phx-z){--phx-own:1;background:var(--px-porc) !important;border:0 !important;border-radius:22px !important;
+  box-shadow:var(--px-porc-ring),var(--px-porc-lift) !important}
+html body #page-blend .bl-empty:not(#phx-z){position:relative;padding-top:96px !important}
+html body #page-blend .bl-empty:not(#phx-z)::before,html body #page-blend .bl-empty:not(#phx-z)::after{content:"";position:absolute;top:22px;width:54px;height:54px;border-radius:50%;
+  border:4px solid transparent;background:linear-gradient(145deg,#fff3cf,#d9bd7c 38%,#9c7a37 66%,#e9cf8e) border-box;
+  -webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;filter:drop-shadow(0 3px 4px rgba(31,59,87,.22))}
+html body #page-blend .bl-empty:not(#phx-z)::before{left:calc(50% - 46px)}
+html body #page-blend .bl-empty:not(#phx-z)::after{left:calc(50% - 8px)}
+html body #page-blend .bl-empty b{font:600 28px/1.15 var(--px-serif) !important;color:var(--ink-1) !important}
+html body #page-blend .bl-n:not(#phx-z){--phx-own:1;display:inline-grid;place-items:center;width:26px !important;height:26px !important;border-radius:50% !important;font:600 13px/1 var(--px-serif) !important;
+  color:var(--px-disc-ink) !important;background:var(--px-disc-face) !important;box-shadow:inset 0 1px 1px rgba(255,255,255,.7),0 0 0 1.25px #c9a95e,0 0 0 2.5px #f2e2b2,0 0 0 3.25px #a8843e,0 2px 5px rgba(31,59,87,.14) !important;margin:0 10px 0 3px}
+
+/* Mentes, its Health: raised porcelain tiles in the palette, never flat grey on white (her words: "The cards on the Health section of the
+   Mentes' "Your models" page are all pale and white") */
+html body #healthBox.health-card:not(#phx-z){--phx-own:1;background:var(--px-porc) !important;border:0 !important;border-radius:22px !important;box-shadow:var(--px-porc-ring),var(--px-porc-lift) !important}
+html body #healthBox .hl-row:not(#phx-z){--phx-own:1;background:var(--px-tile) !important;border:1px solid var(--px-tile-edge) !important;border-radius:14px !important;box-shadow:var(--px-tile-pop) !important;
+  transition:transform .22s cubic-bezier(.34,1.56,.64,1),box-shadow .22s ease}
+html body #healthBox .hl-row:not(#phx-z):hover{transform:translateY(-2px);box-shadow:var(--px-tile-hi) !important}
+html body #healthBox .hl-k:not(#phx-z){color:#2f6a9c !important}
+html body[data-theme="night"] #healthBox .hl-k:not(#phx-z){--phx-own:1;color:#e2cd93 !important}
+html body #healthBox .hl-a:not(#phx-z){--phx-own:1;background:linear-gradient(180deg,#f2f8fe,#e5f0fa) !important;border:1px solid rgba(110,160,210,.26) !important;box-shadow:inset 0 1px 0 #fff,0 1px 0 rgba(110,160,210,.22) !important}
+html body[data-theme="night"] #healthBox .hl-a:not(#phx-z){--phx-own:1;background:rgba(156,195,230,.07) !important;border-color:rgba(156,195,230,.16) !important;box-shadow:none !important}
+
+/* ---------- Help, as Clavis's Status and Menu panels are laid out (her words: "The "Help" panel for both Phaistos and Ingenium looks super
+   boring and plain, it is just a long running list ... give it the same redesign as the Online - Status and Menu panel from the Clavis
+   app"): its head, what the page is for in a framed lede, how help speaks as one row of three, what most people do as tiles two by two
+   (six at first, the rest a press away: runtime.js helpTiles), the tips in a card of their own, its keys raised ---------- */
+html body #ihPanel:not(#phx-z){--phx-own:1;width:min(460px,calc(100vw - 24px)) !important;background:var(--px-porc) !important;border:0 !important;border-radius:24px !important;
+  box-shadow:var(--px-porc-ring),0 2px 0 rgba(110,160,210,.2),0 18px 40px rgba(31,59,87,.18),0 40px 70px rgba(31,59,87,.12) !important;scrollbar-width:none}
+html body #ihPanel:not(#phx-z)::-webkit-scrollbar{display:none}
+html body[data-theme="night"] #ihPanel:not(#phx-z){--phx-own:1;box-shadow:var(--px-porc-ring),0 2px 0 #07111f,0 20px 44px rgba(2,8,18,.6) !important}
+html body #ihPanel .ih-head:not(#phx-z){padding-bottom:12px !important;border-bottom:1px solid rgba(110,160,210,.2) !important}
+html body #ihPanel .ih-head h2:not(#phx-z){font:600 30px/1.05 var(--px-serif) !important;color:var(--ink-1) !important;outline:none !important;box-shadow:none !important;border:0 !important}
+html body #ihPanel .ih-body:not(#phx-z) > h3{display:flex;align-items:center;gap:10px;margin:18px 0 9px !important;font:700 10.5px/1 var(--px-sans) !important;letter-spacing:.2em;text-transform:uppercase;color:#2f6a9c !important}
+html body[data-theme="night"] #ihPanel .ih-body:not(#phx-z) > h3{--phx-own:1;color:#e2cd93 !important}
+html body #ihPanel .ih-body:not(#phx-z) > h3::after{content:"";flex:1 1 auto;height:1px;background:linear-gradient(90deg,rgba(196,154,58,.4),rgba(196,154,58,0))}
+html body #ihPanel .ih-body:not(#phx-z) > h3 + p{margin:0 0 4px !important;padding:12px 14px !important;border-radius:14px;background:var(--px-tile);box-shadow:inset 0 0 0 1px var(--px-tile-edge);font-size:14px;line-height:1.5}
+html body #ihPanel .ih-lv:not(#phx-z){display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:6px !important;padding:4px !important;border-radius:16px !important;
+  background:rgba(110,160,210,.1) !important;box-shadow:inset 0 1px 3px rgba(31,59,87,.1) !important}
+html body[data-theme="night"] #ihPanel .ih-lv:not(#phx-z){--phx-own:1;background:rgba(2,8,18,.35) !important}
+html body #ihPanel .ih-lv .ih-lvk:not(#phx-z){--phx-own:1;display:flex !important;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:58px;padding:7px 4px !important;margin:0 !important;
+  border-radius:12px !important;background:transparent !important;border:0 !important;box-shadow:none !important;text-align:center;transition:transform .2s cubic-bezier(.34,1.56,.64,1),background .2s ease}
+html body #ihPanel .ih-lv .ih-lvk:not(#phx-z):hover{transform:translateY(-2px);background:rgba(255,255,255,.55) !important}
+html body[data-theme="night"] #ihPanel .ih-lv .ih-lvk:not(#phx-z):hover{--phx-own:1;background:rgba(156,195,230,.1) !important}
+html body #ihPanel .ih-lv .ih-lvk[aria-checked="true"]:not(#phx-z){background:var(--px-tile) !important;box-shadow:var(--px-tile-pop) !important}
+html body #ihPanel .ih-lv .ih-lvi:not(#phx-z){width:24px !important;height:24px !important;font-size:13px !important;background:transparent !important;box-shadow:none !important}
+html body #ihPanel .ih-lv .ih-lvn:not(#phx-z){font:600 12px/1.2 var(--px-sans) !important}
+html body #ihPanel .ih-lv .ih-lvd:not(#phx-z){display:none !important}
+html body #ihPanel ol.ih-dos:not(#phx-z){display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:9px !important;list-style:none !important;margin:0 !important;padding:0 !important}
+html body #ihPanel ol.ih-dos > li:not(#phx-z){margin:0 !important;min-width:0}
+html body #ihPanel ol.ih-dos > li.phx-more-hid{display:none !important}
+html body #ihPanel .ih-do:not(#phx-z){--phx-own:1;display:flex !important;flex-direction:column;align-items:flex-start;gap:4px;width:100%;height:100%;min-height:96px;padding:12px 12px 10px !important;margin:0 !important;
+  border-radius:16px !important;background:var(--px-tile) !important;border:1px solid var(--px-tile-edge) !important;box-shadow:var(--px-tile-pop) !important;text-align:left;
+  transition:transform .22s cubic-bezier(.34,1.56,.64,1),box-shadow .22s ease !important}
+html body #ihPanel .ih-do:not(#phx-z):hover{transform:translateY(-3px);box-shadow:var(--px-tile-hi) !important}
+html body #ihPanel .ih-do:not(#phx-z):active{transform:translateY(1px);box-shadow:inset 0 1px 3px rgba(31,59,87,.18) !important}
+html body #ihPanel .ih-do .ih-dt:not(#phx-z){font:600 13.5px/1.25 var(--px-sans) !important;color:var(--ink-1) !important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html body #ihPanel .ih-do .ih-dd:not(#phx-z){font-size:12px !important;line-height:1.4 !important;color:var(--ink-2) !important;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+html body #ihPanel .ih-do .ih-show:not(#phx-z){margin-top:auto;font:600 11.5px/1 var(--px-sans) !important;color:#2f6a9c !important;-webkit-text-fill-color:#2f6a9c !important}
+html body[data-theme="night"] #ihPanel .ih-do .ih-show:not(#phx-z){--phx-own:1;color:#e2cd93 !important;-webkit-text-fill-color:#e2cd93 !important}
+html body #ihPanel .ih-do .ih-show:not(#phx-z)::after{content:" \2192"}
+html body #ihPanel .phx-help-more:not(#phx-z){grid-column:1 / -1;justify-self:center;margin-top:4px;padding:8px 16px !important;border-radius:999px !important;font:600 12.5px/1 var(--px-sans) !important;
+  color:#2f6a9c !important;background:var(--px-tile) !important;border:1px solid var(--px-tile-edge) !important;box-shadow:var(--px-tile-pop) !important;cursor:pointer;transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
+html body #ihPanel .phx-help-more:not(#phx-z):hover{transform:translateY(-2px)}
+html body[data-theme="night"] #ihPanel .phx-help-more:not(#phx-z){--phx-own:1;color:#e2cd93 !important}
+html body #ihPanel .ih-tips:not(#phx-z){margin:0 !important;padding:12px 14px 12px 40px !important;border-radius:14px;background:var(--px-tile);box-shadow:inset 0 0 0 1px var(--px-tile-edge);position:relative;list-style:none}
+html body #ihPanel .ih-tips:not(#phx-z)::before{content:"\1F4A1";position:absolute;left:12px;top:11px;font-size:16px}
+html body #ihPanel .ih-tips li:not(#phx-z){margin:0 0 6px !important;font-size:12.5px;line-height:1.45}
+html body #ihPanel .ih-tips li:not(#phx-z):last-child{margin-bottom:0 !important}
+html body #ihPanel .ih-keys:not(#phx-z){display:flex !important;flex-wrap:wrap;gap:8px !important;margin-top:16px !important}
+html body #ihPanel details.ih-ctls:not(#phx-z){margin-top:14px;padding:10px 14px;border-radius:14px;background:var(--px-tile);box-shadow:inset 0 0 0 1px var(--px-tile-edge)}
+html body #ihPanel details.ih-ctls > summary:not(#phx-z){cursor:pointer;font:600 12.5px/1.3 var(--px-sans);color:var(--ink-1)}
+
+/* the tripod's picture never takes the pointer (its own box does, to turn it and to light its fire); by night it may be wider than its box */
+.phx-gold.phx-t3d>canvas{pointer-events:none}
+/* 3.10: by night the tripod's picture is the whole welcome card; the words stand over it */
+.phx-atrium .phx-hero>.phx-pl-words{position:relative;z-index:2}
+html body[data-theme="night"] .phx-atrium .phx-hero::after{z-index:3 !important}   /* the card's gold fillet stays over the picture */
+html body[data-theme="night"] .phx-atrium .phx-hero .phx-t3d>canvas{-webkit-mask-image:var(--phx-skymask,none);mask-image:var(--phx-skymask,none)}
+/* 3.10: on a narrow screen (a phone, a tablet upright, a narrow window) the Hearth fills the top of the welcome card, as large as the
+   screen allows, by day and by night (her words: "The Hearth needs to be made bigger on the smaller screens") */
+@media (max-width:860px){
+  html body .phx-atrium .phx-hero:not(#phx-z)>.phx-pl-art{--hg:clamp(270px,80vw,360px);height:calc(var(--hg) * 1.07) !important;max-height:none !important;min-height:0 !important;aspect-ratio:auto !important}
+  html body .phx-atrium .phx-hero:not(#phx-z)>.phx-pl-art>.phx-gold.phx-t3d{--g:var(--hg) !important}
+}
+
+/* 3.10: what the page hides stays hidden: a tile given its own place in the grids above never comes back once the page has put it away
+   (the Guide's chapter list carries every chapter of the tour and hides the ones Phaistos does not have) */
+html body #page-guide .tour-entry-chaps[style*="display: none"]:not(#phx-z),html body #page-guide .tour-entry-chap[style*="display: none"]:not(#phx-z),
+html body #ihPanel .ih-lv[style*="display: none"]:not(#phx-z),html body #ihPanel .ih-lvk[style*="display: none"]:not(#phx-z),
+html body #ihPanel ol.ih-dos[style*="display: none"]:not(#phx-z),html body #ihPanel ol.ih-dos>li[style*="display: none"]:not(#phx-z),
+html body #ihPanel .ih-do[style*="display: none"]:not(#phx-z),html body #ihPanel .ih-keys[style*="display: none"]:not(#phx-z),
+html body #page-guide [hidden]:not(#phx-z),html body #ihPanel [hidden]:not(#phx-z){display:none !important}
