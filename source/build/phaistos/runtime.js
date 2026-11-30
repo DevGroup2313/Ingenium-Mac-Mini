@@ -14,17 +14,17 @@
     ["models", "Mentes", "Choose the minds that answer, and keep them on this device.", "Choose a mind"],
     ["blend", "Concordia", "Ask several minds at once, and see where they agree.", "Start a blend"]];
   var ROMAN = { "I": "1", "II": "2", "III": "3", "IV": "4" };
-  var HIDE_CH = { "Home": 1, "Vesta": 1, "Your devices": 1, "Making things": 1, "Ingenia": 1, "Scholarship": 1, "The side buttons": 1 };
+  var HIDE_CH = { "Home": 1, "Vesta": 1, "Your devices": 1, "Making things": 1, "Ingenia": 1, "Scholarship": 1 };   /* 3.8: the side buttons are Phaistos's too */
   /* its own words where the page it is made from speaks of a desk, an orb or the name it came with */
   var SAY = [[/\bPress your orb to enter\./g, "Choose your name to come in."], [/\bPress your orb\./g, "Choose your name."],
     [/\bopens your desk again\b/g, "opens Phaistos again"], [/\bopens your desk\b/g, "opens Phaistos"],
     [/Everything is sealed until its profile signs in again\./g, "Everything stays locked until its person signs in again."],
     [/Each profile opens as its owner chose\./g, "Each person's space opens as its owner chose."],
     [/\bstep I\b/g, "step 1"], [/\bstep II\b/g, "step 2"], [/\bstep III\b/g, "step 3"], [/\bstep IV\b/g, "step 4"],
-    [/\bIngenium\b/g, "Phaistos"], [/\bINGENIUM\b/g, "PHAISTOS"],
+    [/\bIngenium\b/g, "Phaistos"], [/\bINGENIUM\b/g, "PHAISTOS"], [/\bthe leaf opens the quiet screen\b/g, "the dove opens the quiet screen"],
     [/[\u{1F331}\u{1F33F}\u{1F332}\u{1F333}\u{1F340}\u{1F343}\u{1F49A}\u{1F7E2}\u{1F96C}]/gu, "\u2726"], [/\u2705/g, "\u2713"]];   /* no green, even in a small picture */
   function say(v) { for (var i = 0; i < SAY.length; i++) v = v.replace(SAY[i][0], SAY[i][1]); return v; }
-  var TEST = /Ingenium|INGENIUM|Press your orb|your desk|sealed until its profile|Each profile opens|\bstep (?:I|II|III|IV)\b|[\u{1F331}\u{1F33F}\u{1F332}\u{1F333}\u{1F340}\u{1F343}\u{1F49A}\u{1F7E2}\u{1F96C}\u2705]/u;
+  var TEST = /Ingenium|INGENIUM|the leaf opens|Press your orb|your desk|sealed until its profile|Each profile opens|\bstep (?:I|II|III|IV)\b|[\u{1F331}\u{1F33F}\u{1F332}\u{1F333}\u{1F340}\u{1F343}\u{1F49A}\u{1F7E2}\u{1F96C}\u2705]/u;
   function skip(n) {
     for (var p = n.parentNode; p && p.nodeType === 1; p = p.parentNode) {
       var t = p.tagName; if (t === "SCRIPT" || t === "STYLE" || t === "TEXTAREA" || t === "svg" || t === "CODE" || t === "PRE") return true;
@@ -71,11 +71,12 @@
     el.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { el.classList.add("phx-hov"); shine(el); } });
     el.addEventListener("pointermove", function (e) {
       if (e.pointerType !== "mouse" || still()) return; var r = el.getBoundingClientRect(); if (!r.width) return;
+      if (el.__t3d) { el.__t3d.look(0.32 + ((e.clientX - r.left) / r.width - 0.5) * 0.36, 0.24 - ((e.clientY - r.top) / r.height - 0.5) * 0.12); return; }
       var k = el.__calm ? .3 : 1;   /* 3.7: a burning tripod only leans a little toward the pointer */
       el.style.setProperty("--ry", (((e.clientX - r.left) / r.width - .5) * 26 * k).toFixed(1) + "deg");
       el.style.setProperty("--rx", (-((e.clientY - r.top) / r.height - .5) * 22 * k).toFixed(1) + "deg");
     });
-    el.addEventListener("pointerleave", function () { el.classList.remove("phx-hov", "phx-down"); el.style.setProperty("--rx", "0deg"); el.style.setProperty("--ry", "0deg"); });
+    el.addEventListener("pointerleave", function () { el.classList.remove("phx-hov", "phx-down"); el.style.setProperty("--rx", "0deg"); el.style.setProperty("--ry", "0deg"); if (el.__t3d) el.__t3d.look(0.32, 0.24); });
     el.addEventListener("pointerdown", function () { el.classList.add("phx-down"); });
     el.addEventListener("pointerup", function () { el.classList.remove("phx-down"); (el.__calm ? flare : flourish)(el); });
     el.addEventListener("pointercancel", function () { el.classList.remove("phx-down", "phx-hov"); });
@@ -88,7 +89,7 @@
   function metalSuf() { return opt("metal", ["gold", "silver"], "gold") === "silver" ? "_s" : ""; }
   function faceSuf() { return D.body && D.body.getAttribute("data-theme") === "night" ? "_n" : (opt("pal", ["sky", "blush"], "sky") === "blush" ? "_b" : ""); }
   function artUrl(kind, k) { var set = GOLD[kind] || {}, m = metalSuf(), f = faceSuf(); return (set[m + f] || set[f] || set[""] || {})[k]; }
-  function logoKey() { return opt("logo", ["phi", "tripod"], "phi"); }
+  function logoKey() { return "phi"; }   /* 3.8: the Carved Phi alone, wherever the logo stands */
   function logoUrl(k) { var L = GOLD.frames[k || logoKey()] || GOLD.frames.phi; return L[metalSuf()] || L[""]; }
   function goldLogo(size, label, tag, fixed, calm) {
     /* never a <button>: a page's own rules paint every button (by night, a dark square round the logo); it is a plain element that acts as a key */
@@ -107,13 +108,30 @@
     if (want && !f && tilt) { f = Fire.make(); tilt.insertBefore(f, tilt.firstChild); }
     if (!want && f) { Fire.drop(f); }
   }
+  /* ---------- 3.8: the Golden Tripod as a true 3D model (tripod3d.js, drawn by three.js): a cauldron turned on a lathe with a beaded rim,
+     two ring handles, three legs, in the same champagne gold and the same light as the other 3D drawings, by day and by night; its live fire
+     burns in the bowl and its light falls on the gold. Under the pointer it turns a little toward her; pressed, its fire flares. Her words
+     (30 November 2026): "The 3D design of the tripod and fire look very fake and not realistic at all", then, of the model she chose: "Bring
+     back this design and commit and push it everywhere. It is the best looking one there" ---------- */
+  function tripod3d(size) {
+    if (!W.THREE || !W.PhxTripod) return null;
+    var el = D.createElement("span"), cv = D.createElement("canvas"), t3;
+    el.className = "phx-gold phx-gold-logo phx-calm phx-t3d"; el.setAttribute("role", "button"); el.setAttribute("tabindex", "0");
+    el.setAttribute("aria-label", "The Golden Tripod. Press it, and its fire answers."); el.style.setProperty("--g", size + "px");
+    cv.width = size; cv.height = Math.round(size * 1.07); el.appendChild(cv);
+    try { t3 = W.PhxTripod.make(cv, { w: size, h: Math.round(size * 1.07), ratio: Math.min(1.5, W.devicePixelRatio || 1), night: D.body.getAttribute("data-theme") === "night", dist: 7.5 }); }
+    catch (e) { return null; }
+    if (!t3) return null;
+    el.__t3d = t3; el.__calm = true; wireGold(el); Fire.add3d(cv, t3); return el;
+  }
   function emblem(k, size) {
     var el = D.createElement("span"); el.className = "phx-gold phx-emb"; el.setAttribute("aria-hidden", "true"); el.style.setProperty("--g", size + "px"); el.setAttribute("data-k", k);
     el.innerHTML = '<span class="phx-gold-tilt"><img class="phx-gold-pic" alt="" draggable="false" data-phx-art="emblems" data-phx-k="' + k + '"><i class="phx-glint" aria-hidden="true"></i></span>';
     el.style.setProperty("--md-d", (Math.random() * 6).toFixed(1) + "s"); wireGold(el); dressArt(el); return el;
   }
   function dressArt(root) { [].forEach.call((root || D).querySelectorAll("img[data-phx-art]"), function (im) { var u = artUrl(im.getAttribute("data-phx-art"), im.getAttribute("data-phx-k")); if (u && im.getAttribute("src") !== u) im.src = u; }); }
-  function dressAll() { dressArt(D); [].forEach.call(D.querySelectorAll(".phx-gold-logo"), dressLogo); }
+  function dressAll() { dressArt(D); [].forEach.call(D.querySelectorAll(".phx-gold-logo:not(.phx-t3d)"), dressLogo);
+    var nt = D.body.getAttribute("data-theme") === "night"; [].forEach.call(D.querySelectorAll(".phx-t3d"), function (el) { if (el.__t3d && el.__t3dN !== nt) { el.__t3dN = nt; try { el.__t3d.setNight(nt); } catch (e) {} } }); }
   /* ---------- the tripod's fire: a real flame, drawn by the graphics chip as it burns (rising turbulence, a licking tip, a white-hot heart);
      it stands behind the bowl's rim, so the bowl holds it; deep orange at its edge, never red, so it never turns violet where it meets a pale
      blue; still under Minimal motion; where the chip cannot draw it, the drawn flame of the logo flickers in its place ---------- */
@@ -156,6 +174,7 @@
       return { g: g, R: g.getUniformLocation(pr, "R"), T: g.getUniformLocation(pr, "T"), B: g.getUniformLocation(pr, "B") };
     }
     function draw(x, t) {
+      if (x.t3d) { x.t3d.render(t); var hh = x.host || (x.host = x.cv.closest(".phx-gold")); if (hh) hh.style.setProperty("--phx-flick", flick(t).toFixed(3)); return; }
       var cv = x.cv, r = cv.getBoundingClientRect(), dpr = Math.min(1.5, W.devicePixelRatio || 1), w = Math.max(8, Math.round(r.width * dpr)), h = Math.max(8, Math.round(r.height * dpr));
       if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
       var g = x.ctx.g; g.viewport(0, 0, w, h); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT); g.uniform2f(x.ctx.R, w, h); g.uniform1f(x.ctx.T, t); g.uniform1f(x.ctx.B, boost()); g.drawArrays(g.TRIANGLE_STRIP, 0, 4);
@@ -169,7 +188,7 @@
     var last = 0, touched = Date.now(), resting = false, IDLE = 40000, flareAt = 0;
     function boost() { var a = (Date.now() - flareAt) / 1000; return a < 0 || a > 2.2 ? 0 : (a < .18 ? a / .18 : Math.exp(-(a - .18) * 2.1)); }
     function flick(t) { return Math.max(.35, Math.min(1, .72 + .12 * Math.sin(t * 6.1) + .08 * Math.sin(t * 13.7 + 1.3) + .06 * Math.sin(t * 23.3 + .4) + .35 * boost())); }
-    function flare() { flareAt = Date.now(); wake(); }
+    function flare() { flareAt = Date.now(); live.forEach(function (x) { if (x.t3d) try { x.t3d.flare((flareAt - t0) / 1000); } catch (e) {} }); wake(); }
     function front() { try { return !D.hidden && (typeof D.hasFocus !== "function" || D.hasFocus()); } catch (e) { return true; } }
     function wake() { touched = Date.now(); if (resting) { resting = false; D.documentElement.classList.remove("phx-rest"); } if (!raf && live.length) raf = requestAnimationFrame(loop); }
     ["pointerdown", "pointermove", "keydown", "wheel", "touchstart", "focus"].forEach(function (ev) { W.addEventListener(ev, wake, { passive: true, capture: true }); });
@@ -200,7 +219,9 @@
       live.push({ cv: cv, ctx: ctx }); if (!raf) raf = requestAnimationFrame(loop); return wrap;
     }
     function drop(wrap) { var cv = wrap.querySelector("canvas"); live = live.filter(function (x) { return x.cv !== cv; }); try { var c = cv && cv.getContext("webgl"); var e = c && c.getExtension("WEBGL_lose_context"); if (e) e.loseContext(); } catch (e) {} wrap.remove(); }
-    return { make: make, drop: drop, flare: flare };
+    /* 3.8: the Golden Tripod in 3D (tripod3d.js) burns in the same loop, at the same pace, resting as the fire rests */
+    function add3d(cv, t3d) { live.push({ cv: cv, ctx: true, t3d: t3d }); if (!raf) raf = requestAnimationFrame(loop); }
+    return { make: make, drop: drop, flare: flare, add3d: add3d };
   })();
   /* 3.7 (heat): the whole app rests after 40 seconds without a touch, a key or the pointer, and while its window is hidden or not the one
      in front: Phaistos's own moving parts (the logo's sway and passing light, the medallions, the fire) wait, still, and the first touch
@@ -279,7 +300,7 @@
          the Phaistos curved Phi logo from the Welcome card and instead put the tripod 3D design ... animate the fire ... lifelike like a real 3D
          fire burning on the tripod ... animated on hover like the rest of the app ... clickable but appropriate to the design, it is supposed
          to be a live burning tripod, its not supposed to jump up and down and flip side to side") */
-      box.querySelector(".phx-pl-art").appendChild(goldLogo(210, "The Golden Tripod. Press it, and its fire answers.", null, "tripod", true));
+      box.querySelector(".phx-pl-art").appendChild(tripod3d(334) || goldLogo(210, "The Golden Tripod. Press it, and its fire answers.", null, "tripod", true));
       var tiles = box.querySelector(".phx-tiles");
       /* each room a card: its medallion, its name in the serif, what it is for, and its key (the whole card opens it too) */
       TILES.forEach(function (t) {
@@ -368,7 +389,9 @@
       while (e && !e.classList.contains("grp-label")) { if (e.style.display !== "none" && e.classList.contains("nav-btn") && e.getAttribute("data-page")) seen = true; e = e.nextElementSibling; }
       var v = seen ? "" : "none"; if (l.style.display !== v) l.style.display = v;
     });
-    [].forEach.call(D.querySelectorAll(".rail-btn,#railChevron"), function (b) { if (b.style.display !== "none") b.style.display = "none"; });  /* no moon, no side keys */
+    /* 3.8: the side keys stand again, every one with its work (the bell, Day or night, Clepsydra, Schedae, a thought caught, the quiet screen),
+       in Phaistos's own dress (design.css), at her word: "I want you to add the side emoji buttons and all of their functions and Schedae's
+       sticky notes and Clepsydra's timer with full and absolute parity" */
   }
   function guide() {
     var g = D.getElementById("page-guide"); if (!g) return; var n = 0;
@@ -379,13 +402,26 @@
     var cnt = g.querySelector(".gt2-count"); if (cnt && n && cnt.textContent !== n + " chapters") cnt.textContent = n + " chapters";
     [].forEach.call(g.querySelectorAll(".rm-tab"), function (t) { if (/Making and study/.test(t.textContent)) t.style.display = "none"; });
   }
+  /* ---------- 3.8: the side keys, as Ingenium's, every one with its work (her words, 30 November 2026: "I want you to add the side emoji
+     buttons and all of their functions and Schedae's sticky notes and Clepsydra's timer with full and absolute parity"). Two of them spoke of
+     a page Phaistos does not have (Vesta): the thought bubble's Inbox no longer offers Steps (they live on Vesta), and the time on the top bar
+     opens Clepsydra ---------- */
+  function clockKey(e) { if (e) { e.preventDefault(); e.stopPropagation(); } var f = D.getElementById("fabTimer"); if (f) f.click(); }
+  function side() {
+    var q = D.querySelector("#fabQuiet > span"); if (q && q.textContent !== "\uD83D\uDD4A\uFE0F") q.textContent = "\uD83D\uDD4A\uFE0F";
+    try { var P = W.IngInbox && W.IngInbox.places; if (P) for (var i = P.length - 1; i >= 0; i--) if (P[i] && P[i].key === "task") P.splice(i, 1); } catch (e) {}
+    var c = D.getElementById("clockPill");
+    if (c) { if (c.onclick !== clockKey) c.onclick = clockKey;
+      if (c.__phx !== 1) { c.__phx = 1; c.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") clockKey(e); }, true); }
+      var tt = "The time. Press it for Clepsydra, the water clock."; if (c.title !== tt) c.title = tt; }
+  }
   var KT = 0;
   function keys() {
     var now = Date.now(); if (now - KT < 1200) return; KT = now;
     var acc = getComputedStyle(D.documentElement).getPropertyValue("--accent").trim(); if (!acc) return;
     var d = D.createElement("i"); d.style.color = acc; D.body.appendChild(d); var A = getComputedStyle(d).color; d.remove();
     [].forEach.call(D.querySelectorAll("button,[role=button],a.btn,.chip,.rm-tab,.rm-step"), function (e) {
-      if (!e.offsetParent || e.classList.contains("ph-keyfix") || e.classList.contains("rm-tab") || e.closest(".sio-orb,.phl,#sioStage")) return;
+      if (!e.offsetParent || e.classList.contains("ph-keyfix") || e.classList.contains("rm-tab") || e.closest(".sio-orb,.phl,#sioStage,.brand,.phx-gold,.sticky-note,.tc-el,.rail-btn,.chat-grip")) return;   /* 3.8: never the logo, a note, the thought bubble's bar or a side key */
       var cs = getComputedStyle(e);
       if (cs.backgroundColor === A || (cs.backgroundImage || "").indexOf(A) >= 0 || cs.color === "rgb(255, 255, 255)") e.classList.add("ph-keyfix");
     });
@@ -417,7 +453,7 @@
   W.__phaistosPalette = pal; W.__phaistosChoose = choose;
   function chooser() {
     var t = D.getElementById("dpTheme"); if (!t || D.getElementById("phxPal")) return; var row = t.closest(".dp-row"); if (!row) return; var at = row;
-    ["pal", "metal", "logo"].forEach(function (name) { var c = CHOICE[name];
+    ["pal", "metal"].forEach(function (name) { var c = CHOICE[name];   /* 3.8: no Logo choice; the Carved Phi alone (the tripod burns on Home) */
       var r = D.createElement("div"); r.className = "dp-row"; r.innerHTML = '<div class="dp-label"></div><div class="phx-pal" role="group"></div>';
       r.querySelector(".dp-label").textContent = c.label; var g = r.querySelector(".phx-pal"); g.setAttribute("data-c", name); g.setAttribute("aria-label", "Phaistos's " + c.label.toLowerCase()); if (name === "pal") g.id = "phxPal";
       c.list.forEach(function (p) { var b = D.createElement("button"); b.type = "button"; b.setAttribute("data-v", p[0]); b.title = p[1]; b.setAttribute("aria-label", p[1]);
@@ -441,7 +477,9 @@
     var w = D.createTreeWalker(root, NodeFilter.SHOW_ELEMENT, null), e = root, n = 0;
     do {
       if (GSEEN.has(e)) continue; var tg = e.tagName; if (tg === "SCRIPT" || tg === "STYLE" || tg === "IMG" || tg === "CANVAS" || tg === "svg" || tg === "path" || tg === "INPUT" || tg === "TEXTAREA") continue;
-      if (e.closest && e.closest(".phx-gold,.phx-plaque .phx-pl-art,#sioStage")) continue;
+      if (e.closest && e.closest(".phx-gold,.phx-plaque .phx-pl-art,#sioStage,.sticky-note,.tc-el,.brand")) continue;   /* 3.8: a note's ink and the thought bubble's bar are their own */
+      /* 3.8: a status's own colour is never moved (the engine's dot green or amber, a model's swatch): it is its meaning, not a purple */
+      if (/(^|\s)(dot|swatch|sw|sch-dot|ld|led|st-dot)(\s|$)/.test(String(e.className || "")) || (e.offsetWidth <= 14 && e.offsetHeight <= 14)) continue;
       if (!e.offsetParent && e !== D.body) continue; GSEEN.add(e); if (++n > 4000) break;
       var cs = getComputedStyle(e), c = rgbs(cs.color)[0];
       if (c && mustard(c) && e.childNodes.length && [].some.call(e.childNodes, function (x) { return x.nodeType === 3 && x.nodeValue.trim(); })) e.classList.add("phx-acc-t");
@@ -469,7 +507,7 @@
     try { brand(); } catch (e) {} try { court(); } catch (e) {} try { welcome(); } catch (e) {} try { groups(); } catch (e) {}
     try { home(); } catch (e) {} try { heads(); } catch (e) {}
     try { if (q) q.forEach(rename); else rename(D.body); } catch (e) {}
-    try { guide(); } catch (e) {} try { keys(); } catch (e) {} try { bar(); } catch (e) {} try { chooser(); } catch (e) {} try { carts(); } catch (e) {}
+    try { guide(); } catch (e) {} try { keys(); } catch (e) {} try { bar(); } catch (e) {} try { chooser(); } catch (e) {} try { carts(); } catch (e) {} try { side(); } catch (e) {}
     try { var now = Date.now(); if (q && q.length) q.forEach(function (x) { if (x && x.nodeType === 1) guard(x); }); if (!q || now - GT > 2500) { GT = now; guard(null); } } catch (e) {}   /* (its titles keep their serif now: the old turning of serif titles into sans is gone) */
     if (D.title !== "Phaistos") D.title = "Phaistos";
   }

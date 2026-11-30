@@ -28,7 +28,7 @@ import base64, hashlib, io, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import no_purple as NP  # noqa: E402
-VERSION = "3.7"  # 3.7: the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
+VERSION = "3.8"  # the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
 LEDE = "Your quiet place on this device to talk, write code and choose the minds that help you."
 # (the lettering a neutral charcoal: a brown-black turned olive by night on the large dark surfaces it also coloured)
 INK, INK2, INK3, SHADE = "#252525", "#555452", "#868480", "60,50,30"
@@ -43,6 +43,87 @@ INK, INK2, INK3, SHADE = "#252525", "#555452", "#868480", "60,50,30"
 # 3.7: the gold is the 3D drawings' gold, measured on the Carved Phi (its body #927c55, its lit face #ba9e69, its glint #eeda96): her words,
 # "the gold colour of the buttons inside of Phaistos is far too bright and intense and does not match the gold shade of the 3D gold designs"
 P = dict(bg="#fdfdfc", side="#ffffff", top="#ffffff", card="#ffffff", key="#fbf3cf", edge="#cdb98a", gold="#ba9e69", deep="#8a7344")
+
+
+NIGHT = {"bg": "#0b1626"}   # 3.8: the night sky over Phaistos
+
+
+def navy_night(css):
+    """3.8: inside every rule for the night, a black, a grey or a dark brown becomes the night's navy at its own depth, and a cream or
+    tan lettering a cool ivory; the gold stays gold, and a rule that names --phx-own (Schedae's night papers) keeps its colours. Her
+    words (30 November 2026): "its just this weird black and tan look that I think looks hideous and disgusting"."""
+    import colorsys
+
+    def conv(r, g, b):
+        h, l, sat = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
+        deg = h * 360
+        if l < 0.5 and (sat < 0.18 or (15 <= deg <= 65 and l < 0.3)):
+            l2 = min(0.5, max(l, 0.05) * 1.12 + 0.025)                      # a touch lighter, so a black reads as the night's navy
+            s2 = 0.5 - 0.2 * min(1, max(0, (l - 0.15) / 0.35))              # deep ones a true navy, the lighter greys a quiet slate
+            nr, ng, nb = colorsys.hls_to_rgb(214 / 360, l2, s2)
+            return round(nr * 255), round(ng * 255), round(nb * 255)
+        if l >= 0.55 and 25 <= deg <= 62 and 0.1 <= sat <= 0.75 and not (sat >= 0.45 and 0.5 <= l <= 0.82):
+            nr, ng, nb = colorsys.hls_to_rgb(214 / 360, l, 0.32)
+            return round(nr * 255), round(ng * 255), round(nb * 255)
+        return r, g, b
+
+    def hx(m):
+        t = m.group(0)[1:]
+        if len(t) == 3:
+            t = "".join(c * 2 for c in t)
+        return "#%02x%02x%02x" % conv(int(t[0:2], 16), int(t[2:4], 16), int(t[4:6], 16))
+
+    def rg(m):
+        return "%s(%d,%d,%d" % ((m.group(1),) + conv(int(m.group(2)), int(m.group(3)), int(m.group(4))))
+
+    def rule(m):
+        sel, body = m.group(1), m.group(2)
+        if "--phx-own" in body or not re.search(r'data-theme="night"|data-theme=night|\.night\b|ib-night|ild-night|night="1"|-night\b|-dark\b', sel):
+            return m.group(0)
+        body = re.sub(r"#[0-9a-fA-F]{6}(?![0-9a-fA-F])|#[0-9a-fA-F]{3}(?![0-9a-fA-F])", hx, body)
+        body = re.sub(r"(rgba?)\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)", rg, body)
+        return sel + "{" + body + "}"
+
+    return re.sub(r"([^{}]+)\{([^{}]*)\}", rule, css)
+
+
+def navy_enamel(raw):
+    """3.8: by night a medallion's face is navy enamel, not black: each dark neutral pixel of its glaze takes the night's navy at its own
+    depth, its reflections and the gold untouched (the renders were painted with a black face, as the night was then)"""
+    import numpy as np
+    from PIL import Image
+    a = np.asarray(Image.open(io.BytesIO(raw)).convert("RGBA")).astype(np.float64) / 255
+    rgb, al = a[..., :3], a[..., 3:]
+    mx, mn = rgb.max(-1), rgb.min(-1)
+    L = (mx + mn) / 2
+    sat = np.where(mx - mn < 1e-6, 0, (mx - mn) / np.maximum(1e-6, 1 - np.abs(2 * L - 1)))
+
+    def ss(e0, e1, x):
+        t = np.clip((x - e0) / (e1 - e0), 0, 1)
+        return t * t * (3 - 2 * t)
+    w = (1 - ss(0.20, 0.40, L)) * (1 - ss(0.16, 0.36, sat))
+    tint = np.clip(rgb * np.array([0.92, 1.55, 2.45]) + np.array([0.004, 0.018, 0.045]), 0, 1)
+    out = np.concatenate([rgb + (tint - rgb) * w[..., None], al], -1)
+    b = io.BytesIO()
+    Image.fromarray((np.clip(out, 0, 1) * 255 + .5).astype(np.uint8), "RGBA").save(b, "WEBP", lossless=True, quality=100, method=4)
+    return b.getvalue()
+
+
+def navy_page(s, log):
+    """3.8: the same navy night in the page's own sheets (its <style> blocks), where its night was written in greys and creams"""
+    out, k, n = [], 0, 0
+    for m in re.finditer(r"(?:(?<=\n)|(?<=>)|(?<=^))(<style[^>]*>)([\s\S]*?)(</style>)", s):
+        if re.search(r"function\s*\(|<script|\bvar\s|=>", m.group(2)):
+            continue   # (a "<style" written inside a script is not a sheet)
+        out.append(s[k:m.start(2)])
+        c = navy_night(m.group(2))
+        if c != m.group(2):
+            n += 1
+        out.append(c)
+        k = m.end(2)
+    out.append(s[k:])
+    log("  the night made navy in the page's own sheets: %d of them" % n)
+    return "".join(out)
 
 
 def rgb(h):
@@ -69,14 +150,17 @@ def variables(p):
          "gold-ink": deep, "gold-line": edge, "gold-ring": "rgba(186,158,105,.45)", "gold-soft": "rgba(217,196,140,.25)",
          "ph-key": key, "ph-keyhi": "#fff8dc", "ph-keylo": "#fde9a6", "ph-edge": "#a58b5c", "ph-keyink": "#3d2c06", "ph-word": INK, "ph-acc": deep,
          "ph-top": "rgba(255,255,255,.78)", "ph-side": "rgba(255,255,255,.62)"}
-    nbg = "#000000"
-    n = {"accent": "#f2d27a", "accent-deep": edge, "accent-bright": "#fff1bd", "accent-soft": "rgba(242,210,122,0.18)", "accent-softer": "rgba(242,210,122,0.09)",
-         "accent-line-rgb": "242,210,122", "fill-hi": "#fff1bd", "fill-mid": "#f2d27a", "fill-lo": edge, "bg": nbg, "bg-2": "#0a0a0a", "card": "#141414",
-         "card-hi": "#1a1a1a", "card-lo": "#0d0d0d", "cl-solid": "#161616", "ink-1": "#f6efd9", "ink-2": "#d8cfb6", "ink-3": "#a89e86", "ink-body": "#efe7cf",
-         "hairline": "rgba(242,210,122,0.14)", "hairline-soft": "rgba(242,210,122,0.08)", "glass": "rgba(18,18,18,0.86)", "glass-strong": "rgba(18,18,18,0.96)",
-         "glass-border": "rgba(242,210,122,0.14)", "input-bg": "rgba(0,0,0,0.3)", "input-bg-hi": "rgba(0,0,0,0.4)", "face-a": "#1a1a1a", "face-b": "#111111",
-         "cast-rgb": "0,0,0", "ph-key": "#1c1c1c", "ph-keyhi": "#222222", "ph-keylo": "#1c1c1c", "ph-edge": "#8a6214", "ph-keyink": "#fff1c2",
-         "ph-word": "#f6efd9", "ph-acc": "#f2d27a", "ph-top": "rgba(10,10,10,.86)", "ph-side": "#0e0e0e"}
+    # 3.8: by night the night sky over Phaistos: deep navy, the 3D gold, lettering in a cool ivory; never black and tan (her words,
+    # 30 November 2026: "I really hate everything about Phaistos' Night mode look, it does not even match the Day mode light
+    # blue/white/gold look, its just this weird black and tan look that I think looks hideous and disgusting")
+    nbg = NIGHT["bg"]
+    n = {"accent": "#e2cd93", "accent-deep": "#ba9e69", "accent-bright": "#f1e2b4", "accent-soft": "rgba(217,196,140,0.18)", "accent-softer": "rgba(217,196,140,0.09)",
+         "accent-line-rgb": "217,196,140", "fill-hi": "#f1e2b4", "fill-mid": "#dcc690", "fill-lo": "#ba9e69", "bg": nbg, "bg-2": "#0e1a2c", "card": "#111f33",
+         "card-hi": "#15253c", "card-lo": "#0d1828", "cl-solid": "#13223a", "ink-1": "#eef3fa", "ink-2": "#c4d1e2", "ink-3": "#93a6bd", "ink-body": "#e6edf6",
+         "hairline": "rgba(156,195,230,0.16)", "hairline-soft": "rgba(156,195,230,0.09)", "glass": "rgba(14,26,44,0.86)", "glass-strong": "rgba(14,26,44,0.96)",
+         "glass-border": "rgba(156,195,230,0.16)", "input-bg": "rgba(5,12,24,0.45)", "input-bg-hi": "rgba(5,12,24,0.6)", "face-a": "#15253c", "face-b": "#101d31",
+         "cast-rgb": "2,8,18", "fam-rgb": "2,8,18", "ph-key": "#15253c", "ph-keyhi": "#1a2c46", "ph-keylo": "#13223a", "ph-edge": "#a58b5c", "ph-keyink": "#eef3fa",
+         "ph-word": "#eef3fa", "ph-acc": "#e2cd93", "ph-top": "rgba(11,22,38,.9)", "ph-side": "#0c1828"}
     return d, n
 
 
@@ -100,7 +184,7 @@ def by_lightness(p, L):
     if L >= 0.80: return mix(p["key"], "#fffdf8", (L - 0.80) / 0.12)
     if L >= 0.62: return mix("#d9c48c", p["key"], (L - 0.62) / 0.18)   # 3.7: the 3D gold, never the bright yellow gold
     if L >= 0.45: return mix(p["gold"], "#d9c48c", (L - 0.45) / 0.17)
-    return mix("#141414", "#4a4a48", L / 0.45)
+    return mix(NIGHT["bg"], "#4b5d78", L / 0.45)   # 3.8: a dark one is the night's navy, never black or brown
 
 
 def once(s, old, new, what):
@@ -197,7 +281,51 @@ WORDS = [("Not sure what to do? Press the large purple key.", "Not sure what to 
          # 3.7: the name on the loading page, and wherever the page it is made from still wrote its own name in its markup
          ('<h1 class="ib-name">Ingenium</h1>', '<h1 class="ib-name">Phaistos</h1>'),
          ('<div class="intro-word">Ingenium</div>', '<div class="intro-word">Phaistos</div>'),
-         ('<span id="footName">Ingenium</span>', '<span id="footName">Phaistos</span>')]
+         ('<span id="footName">Ingenium</span>', '<span id="footName">Phaistos</span>'),
+         # 3.8: About tells of Phaistos alone (her words: "Phaistos' About panel mentions Tabula and the other mini apps from Ingenium
+         # that Phaistos does not carry, please rewrite the About panel to actually reflect the Phaistos app")
+         ('<p class="small">Your own studio for local AI models. It runs on this device and keeps your work here. The phone, tablet and computer apps carry their own engine (llama.cpp) and built-in models; the page in a web browser uses the engine inside the page. It reaches the internet only when you ask for it: a connection, web search, research, or a copy of an app sent online.</p>',
+          '<p class="small">Phaistos is your quiet place on this device to talk, write code and choose the minds that help you. It runs here, with its own engine (llama.cpp) and its own models, and keeps everything here: your conversations, the minds you keep and your settings. It goes online only when you ask it to: to bring in a model, or to open a link.</p>'),
+         ('<p class="small">Schedae minds the quick notes, Clepsydra pours the hours with Custodia watching the long stretches, Tabula writes, and Abacus reckons.</p>',
+          '<p class="small">Chat and Code are where you work with a mind; Mentes keeps the minds, and Concordia asks several of them at once. Down the right side, Schedae keeps your quick notes, Clepsydra keeps the time while you work, and the bell keeps your reminders.</p>'),
+         ('<p class="small muted" id="rmProbe"></p><p class="small muted">The right click panel: right click any text field. If it does not appear, this line counts what arrived; copy it when reporting.</p>',
+          '<p class="small muted" id="rmProbe" hidden></p>'),
+         ('<p class="small muted" id="deskProbe"></p>', '<p class="small muted" id="deskProbe" hidden></p>'),
+         # 3.8: a thought parked waits in Phaistos itself (runtime.js keeps it in the side key's own panel; Phaistos has no Vesta)
+         ('var note=el("div","small muted","It waits on the Vesta page until you are ready.");', 'var note=el("div","small muted","It waits here, under the thought bubble, until you are ready.");'),
+         ('note.textContent="Parked. "+n+" waiting on the Vesta page.";', 'note.textContent="Parked. "+n+" waiting under the thought bubble.";')]
+# 3.8: Schedae's papers are Phaistos's own, with their own names by day and by night (her words: "I want the sticky notes to have their
+# own colour shades and their own pointer colour shade names and their own Night mode colour palette"). The ids stay, so every note
+# kept keeps its paper. By day: the sea, marble, gold leaf, a morning haze, a blush, an olive leaf; by night each its own deep shade.
+PAPERS = [  # id, day name, night name, day top, day foot, night face, night edge
+    ("violet", "Aegean", "Night sea", "#e6f1fc", "#d2e5f7", "#183252", "#0f2139"),
+    ("ivory", "Parian marble", "Basalt", "#fdfdfb", "#eeeeeb", "#2a323e", "#1b212a"),
+    ("gold", "Gilded", "Lamplight", "#f8efd3", "#ecdeb3", "#dcc58f", "#b39a64"),
+    ("sky", "Morning haze", "Deep harbour", "#e8f6f8", "#d3ebf0", "#163a44", "#0e272e"),
+    ("rose", "Blush", "Wine-dark", "#fceef1", "#f5dce3", "#401c24", "#2a1217"),
+    ("sage", "Olive leaf", "Olive grove", "#eef2e4", "#dfe7cf", "#2c3522", "#1d2416")]
+
+
+def papers(s, log):
+    def rgbt(h):
+        return ",".join(str(int(h[i:i + 2], 16)) for i in (1, 3, 5))
+    cols = "var STICKY_COLORS=[\n" + ",\n".join('  {id:"%s", name:"%s", night:"%s", bg:"linear-gradient(180deg, %s, %s)"}' % (i, a, b, t, f) for i, a, b, t, f, _, _ in PAPERS) + "];"
+    s, n1 = re.subn(r"var STICKY_COLORS=\[[\s\S]*?\];", lambda m: cols, s, count=1)
+    flat = "var STICKY_FLAT={" + ",".join('%s:"%s"' % (i, t) for i, _, _, t, _, _, _ in PAPERS) + "};"
+    s, n2 = re.subn(r"var STICKY_FLAT=\{[^}]*\};", lambda m: flat, s, count=1)
+    day = "var DAY = {\n" + ",\n".join("    '%s': { p:'%s', e:'%s', n:'%s' }" % (rgbt(t), p_, e, b) for i, a, b, t, f, p_, e in PAPERS) + "\n  };"
+    s, n3 = re.subn(r"var DAY = \{\n    '[0-9,]+': \{ p:[\s\S]*?\n  \};", lambda m: day, s, count=1)
+    night = {i: p_ for i, _, _, _, _, p_, _ in PAPERS}
+    s, n4 = re.subn(r'(body\[data-theme="night"\] \[data-sn-col="(\w+)"\],body\[data-theme="night"\] \[data-paper-dot="\2"\]\{)background:#[0-9a-fA-F]{6}( !important\})',
+                    lambda m: m.group(1) + "--phx-own:1;background:" + night.get(m.group(2), "#183252") + m.group(3), s)
+    for _, _, _, _, _, p_, e in PAPERS:   # (a night paper never in purple's hues, or the builder would move it)
+        for c in (p_, e):
+            if NP.is_purple(*(int(c[i:i + 2], 16) for i in (1, 3, 5))):
+                sys.exit("make_phaistos.py: the night paper %s is a purple" % c)
+    if (n1, n2, n3) != (1, 1, 1) or n4 != 6:
+        sys.exit("make_phaistos.py: Schedae's papers were not all found (%d %d %d %d)" % (n1, n2, n3, n4))
+    log("  Schedae's papers: Phaistos's own six, named by day and by night")
+    return s
 # colours chosen one by one, where moving by lightness alone would lose a difference that matters
 CHOSEN = [('color:"#708"', 'color:"#1e3a8a"'),                     # the code's keywords: navy (CodeMirror's own were purple)
           ('color:"#219"', 'color:"#8a6100"'),                     # its atoms, true and false, links: dark gold
@@ -273,6 +401,7 @@ def build(gift, out, key="tripod", log=print):
     s = s.replace("function ingSyncIcons(){try{", 'function ingSyncIcons(){if(window.ING_APP==="phaistos")return;try{')
     log("  the icons kept as set (the page's redrawing stands aside)        %d" % n)
     s = replace_each(s, WORDS, "words", log)
+    s = papers(s, log)
     s = whats_new(s, log)
     # 3.7: About shows Phaistos's own version (it showed the number of the edition Phaistos is made from, so Phaistos read as a version
     # of another app); the build number beside it is Phaistos's own too (refresh_apps.py stamps 3.7.<day>.<run>)
@@ -299,6 +428,8 @@ def build(gift, out, key="tripod", log=print):
     rd = os.path.join(HERE, "renders", key)
     def uri(f, mime):
         raw = open(os.path.join(rd, f), "rb").read()
+        if re.search(r"_n\.webp$", f):
+            raw = navy_enamel(raw)       # 3.8: a medallion's face by night is navy enamel, never black
         clean = NP.recolour_picture(raw, mime)          # the renders too are read for a stray tinted pixel at an edge
         if clean is not None:
             raw, mime = clean
@@ -326,6 +457,8 @@ def build(gift, out, key="tripod", log=print):
     # the sheets go in without their notes: what she said while it was made stays in the builder, never in the app she gives
     nocom = lambda c: re.sub(r"/\*(?!PHX_)[\s\S]*?\*/", "", c)
     design, look, court = nocom(design), nocom(look), nocom(court)
+    design, look, court = navy_night(design), navy_night(look), navy_night(court)   # 3.8: the night navy, never black and tan
+    s = navy_page(s, log)
     run = (run.replace("/*PHX_LOGO*/null", json.dumps(L)).replace('/*PHX_WORD*/""', json.dumps(word)).replace('/*PHX_LEDE*/""', json.dumps(LEDE))
            .replace("/*PHX_EMB*/null", json.dumps(emb, separators=(",", ":"))).replace("/*PHX_GOLD*/null", json.dumps(gold, separators=(",", ":"))))
     # its name, its icons, its colour in the window's frame
@@ -346,10 +479,17 @@ def build(gift, out, key="tripod", log=print):
     # before anything of the page runs: what it is, and that it asks for the second person's tablet
     stops = json.dumps([by_lightness(P, i / 100) for i in range(101)])
     guard = open(os.path.join(HERE, "guard.js"), encoding="utf-8").read().replace("/*PHX_STOPS*/[]", stops)
-    s = in_head(s, '<meta charset="utf-8">', '<meta charset="utf-8">\n<script id="phaistos-boot">window.ING_APP="phaistos";window.PHX_VERSION=' + json.dumps(VERSION) + ';window.ING_ORBIT_ADD=true;(function(h){var g=function(k){try{return localStorage.getItem(k);}catch(e){return null;}};h.setAttribute("data-phx-pal",g("phx-pal")==="blush"?"blush":"sky");h.setAttribute("data-phx-metal",g("phx-metal")==="silver"?"silver":"gold");h.setAttribute("data-phx-logo",g("phx-logo")==="tripod"?"tripod":"phi");})(document.documentElement);\n'
+    s = in_head(s, '<meta charset="utf-8">', '<meta charset="utf-8">\n<script id="phaistos-boot">window.ING_APP="phaistos";window.PHX_VERSION=' + json.dumps(VERSION) + ';window.ING_ORBIT_ADD=true;(function(h){var g=function(k){try{return localStorage.getItem(k);}catch(e){return null;}};h.setAttribute("data-phx-pal",g("phx-pal")==="blush"?"blush":"sky");h.setAttribute("data-phx-metal",g("phx-metal")==="silver"?"silver":"gold");h.setAttribute("data-phx-logo","phi");})(document.documentElement);\n'
                 + guard.replace("</script", "<\\/script") + '</script>', "the page's first line")
     i = s.find("</head>")
     s = s[:i] + '<style id="phaistos-look">' + css + "\n" + look + "\n" + court + "</style>\n" + s[i:]
+    i = s.rfind("</body>")
+    # 3.8: the Golden Tripod in true 3D (tripod3d.js) and the library that draws it (three.js r128, MIT licence, kept whole with its notice)
+    three = open(os.path.join(HERE, "vendor", "three.min.js"), encoding="utf-8").read()
+    t3d = open(os.path.join(HERE, "tripod3d.js"), encoding="utf-8").read()
+    if "SPDX-License-Identifier: MIT" not in three[:400]:
+        sys.exit("make_phaistos.py: vendor/three.min.js has lost its licence notice")
+    s = (s[:i] + '<script id="phaistos-three">' + three.replace("</script", "<\\/script") + '</script>\n<script id="phaistos-tripod">' + t3d.replace("</script", "<\\/script") + '</script>\n' + s[i:])
     i = s.rfind("</body>")
     s = (s[:i] + '<style id="phaistos-design">' + design + '</style>\n<script id="phaistos-phl">' + phl.replace("</", "<\\/") + "</script>\n<script id=\"phaistos-run\">"
          + run.replace("</script", "<\\/script") + "</script>\n" + s[i:])

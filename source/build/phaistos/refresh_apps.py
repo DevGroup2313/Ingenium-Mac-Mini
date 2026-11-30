@@ -109,7 +109,8 @@ def spec(s, win=False):
         s = s.replace(a, b)
     s = s.replace("Ingenium's", "Phaistos's")
     s = re.sub(r"(?<![-\w])Ingenium(?![-\w])", "Phaistos", s)
-    s = re.sub(r"'INGENIUM_VERSION', '[0-9.]+'", "'INGENIUM_VERSION', '3.7'", s)
+    from make_phaistos import VERSION   # 3.8: the version of the Phaistos being built, never a number written here
+    s = re.sub(r"'INGENIUM_VERSION', '[0-9.]+'", "'INGENIUM_VERSION', '%s'" % VERSION, s)
     return s
 
 

@@ -100,6 +100,17 @@ def main():
     if os.path.isdir(tools):
         shutil.rmtree(tools)
     shutil.copytree(os.path.join(TAB, "tools"), tools)
+    # 3.8: the tools come from the tablet's repository, where the iPhone project's own folder still had its old name; here it is Phaistos
+    # (the second build on GitHub stopped there, 30 November 2026: "No such file or directory: phaistos_ios_project/Ingenium/Info.plist")
+    for f in os.listdir(tools):
+        fp = os.path.join(tools, f)
+        if f.endswith(".py"):
+            t = open(fp, encoding="utf-8").read()
+            t2 = t.replace('"phaistos_ios_project", "Ingenium",', '"phaistos_ios_project", "Phaistos",').replace("phaistos_ios_project/Ingenium/", "phaistos_ios_project/Phaistos/")
+            if t2 != t:
+                open(fp, "w", encoding="utf-8").write(t2)
+    if '"phaistos_ios_project", "Phaistos", "Info.plist"' not in open(os.path.join(tools, "apply_app_config.py"), encoding="utf-8").read():
+        sys.exit("make_ios.py: tools/apply_app_config.py does not find the project's Info.plist")
     for f in ("mobile_models.json", "LICENCE.txt", "THIRD_PARTY_NOTICES.txt", "app.json"):
         if os.path.exists(os.path.join(TAB, f)):
             shutil.copy2(os.path.join(TAB, f), os.path.join(OUT, f))
