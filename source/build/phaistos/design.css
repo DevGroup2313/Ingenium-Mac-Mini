@@ -608,23 +608,20 @@ html body .topbar .cl-key .dot{--phx-own:1;background:#d08a1e !important;--dotc:
 html body .topbar .cl-key.live .dot{--phx-own:1;background:#2ea05a !important;--dotc:rgba(46,160,90,.55)}
 html body .topbar .cl-key.err .dot{--phx-own:1;background:#c0473f !important;--dotc:rgba(192,71,63,.6)}
 
-/* ---------- Schedae's papers: by day the lettering in Phaistos's own ink, as every page's (the colour guard no longer reads a note's ink, which
-   it had taken for a mustard and turned blue); by night a cool ivory on Phaistos's own deep papers (the builder names them, by day and by night) ---------- */
-html body:not([data-theme="night"]) .sticky-note.sticky-note,html body:not([data-theme="night"]) .sticky-note.sticky-note .sn-body,
-html body:not([data-theme="night"]) .sticky-note.sticky-note .sn-body *,html body:not([data-theme="night"]) .sticky-note.sticky-note .sn-btn{color:#252525 !important;-webkit-text-fill-color:#252525 !important}
-html body:not([data-theme="night"]) .sticky-note.sticky-note .sn-head,html body:not([data-theme="night"]) .sticky-note.sticky-note .sn-iconbtn,
-html body:not([data-theme="night"]) .sticky-note.sticky-note .sn-tool{color:#555452 !important;-webkit-text-fill-color:#555452 !important}
-html body:not([data-theme="night"]) .sticky-note.sticky-note .sn-iconbtn:hover,html body:not([data-theme="night"]) .sticky-note.sticky-note .sn-tool:hover{color:#252525 !important;-webkit-text-fill-color:#252525 !important}
-html body:not([data-theme="night"]) .sticky-note.sticky-note .sn-body:empty:before{color:rgba(37,37,37,.42) !important;-webkit-text-fill-color:rgba(37,37,37,.42) !important}
-html body[data-theme="night"] .sticky-note.sticky-note,html body[data-theme="night"] .sticky-note.sticky-note .sn-body,html body[data-theme="night"] .sticky-note.sticky-note .sn-body *{
-  --phx-own:1;color:#eef3fa !important;-webkit-text-fill-color:#eef3fa !important}
-html body[data-theme="night"] .sticky-note.sticky-note .sn-head,html body[data-theme="night"] .sticky-note.sticky-note .sn-iconbtn,html body[data-theme="night"] .sticky-note.sticky-note .sn-tool{--phx-own:1;color:#c4d1e2 !important}
-html body[data-theme="night"] .sticky-note.sticky-note .sn-body:empty:before{--phx-own:1;color:rgba(238,243,250,.42) !important}
-html body[data-theme="night"] .sticky-note.sticky-note[data-sn-paper="gold"],html body[data-theme="night"] .sticky-note.sticky-note[data-sn-paper="gold"] .sn-body,
-html body[data-theme="night"] .sticky-note.sticky-note[data-sn-paper="gold"] .sn-body *{--phx-own:1;color:#13243a !important;-webkit-text-fill-color:#13243a !important}
-html body[data-theme="night"] .sticky-note.sticky-note[data-sn-paper="gold"] .sn-head,html body[data-theme="night"] .sticky-note.sticky-note[data-sn-paper="gold"] .sn-iconbtn,
-html body[data-theme="night"] .sticky-note.sticky-note[data-sn-paper="gold"] .sn-tool,html body[data-theme="night"] .sticky-note.sticky-note[data-sn-paper="gold"] .sn-btn{--phx-own:1;color:#2c4260 !important;-webkit-text-fill-color:#2c4260 !important}
-html body[data-theme="night"] .sticky-note.sticky-note[data-sn-paper="gold"] .sn-body:empty:before{--phx-own:1;color:rgba(19,36,58,.45) !important}
+/* ---------- Schedae's notes: black writing by day (her words, 30 November 2026: "I want the text colours on the Day mode sticky notes to
+   be black instead of navy blue in Phaistos. That was one of my main issues with the sticky notes"), the note's tools in a dark grey
+   beside it; by night, as in Clavis and Ingenium, the papers turn dark and the writing cream (the builder leaves the notes' own night
+   rules as they were written). Lamplight, the one light paper by night, takes the day's black. ---------- */
+html body:not([data-theme="night"]) .sticky-note.sticky-note:not(#phx-z),html body:not([data-theme="night"]) .sticky-note.sticky-note:not(#phx-z) .sn-body,
+html body:not([data-theme="night"]) .sticky-note.sticky-note:not(#phx-z) .sn-body *,html body:not([data-theme="night"]) .sticky-note.sticky-note:not(#phx-z) .sn-btn{--phx-own:1;color:#141414 !important;-webkit-text-fill-color:#141414 !important}
+html body:not([data-theme="night"]) .sticky-note.sticky-note:not(#phx-z) .sn-head,html body:not([data-theme="night"]) .sticky-note.sticky-note:not(#phx-z) .sn-iconbtn,
+html body:not([data-theme="night"]) .sticky-note.sticky-note:not(#phx-z) .sn-tool{--phx-own:1;color:#3d3d3d !important;-webkit-text-fill-color:#3d3d3d !important}
+html body:not([data-theme="night"]) .sticky-note.sticky-note:not(#phx-z) .sn-iconbtn:hover,html body:not([data-theme="night"]) .sticky-note.sticky-note:not(#phx-z) .sn-tool:hover{--phx-own:1;color:#000000 !important;-webkit-text-fill-color:#000000 !important}
+html body:not([data-theme="night"]) .sticky-note.sticky-note:not(#phx-z) .sn-body:empty:before{--phx-own:1;color:rgba(20,20,20,.42) !important;-webkit-text-fill-color:rgba(20,20,20,.42) !important}
+html body[data-theme="night"] .sticky-note.sticky-note[data-sn-paper="gold"]:not(#phx-z),html body[data-theme="night"] .sticky-note.sticky-note[data-sn-paper="gold"]:not(#phx-z) .sn-body,
+html body[data-theme="night"] .sticky-note.sticky-note[data-sn-paper="gold"]:not(#phx-z) .sn-body *,html body[data-theme="night"] .sticky-note.sticky-note[data-sn-paper="gold"]:not(#phx-z) .sn-btn{--phx-own:1;color:#141414 !important;-webkit-text-fill-color:#141414 !important}
+html body[data-theme="night"] .sticky-note.sticky-note[data-sn-paper="gold"]:not(#phx-z) .sn-head,html body[data-theme="night"] .sticky-note.sticky-note[data-sn-paper="gold"]:not(#phx-z) .sn-iconbtn,
+html body[data-theme="night"] .sticky-note.sticky-note[data-sn-paper="gold"]:not(#phx-z) .sn-tool{--phx-own:1;color:#3d3d3d !important;-webkit-text-fill-color:#3d3d3d !important}
 
 /* ---------- the side keys, as Ingenium's: the bell, Day or night, Clepsydra, Schedae, the thought bubble (its Inbox keeps each thought caught
    until it goes to a note, the chat or a reminder), the quiet screen (its dove), and the arrow that lays them down ---------- */
@@ -654,8 +651,241 @@ html body .tc-el[data-tc-night="1"]:not(#phx-z) .tc-key:not(.tc-keep),html body 
 .phx-gold.phx-t3d{width:var(--g);height:calc(var(--g) * 1.07);perspective:none;cursor:pointer}
 .phx-gold.phx-t3d>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .phx-pl-art>.phx-gold.phx-t3d::after{content:none}
-.phx-gold.phx-t3d::before{content:"";position:absolute;left:8%;right:8%;top:-4%;height:58%;border-radius:50%;pointer-events:none;
+.phx-gold.phx-t3d::before{content:none !important;position:absolute;left:8%;right:8%;top:-4%;height:58%;border-radius:50%;pointer-events:none;
   background:radial-gradient(closest-side,rgba(255,196,110,.26),rgba(255,170,80,.08) 60%,rgba(255,170,80,0));opacity:calc(var(--phx-flick,.7) * .9);mix-blend-mode:multiply}
 html body[data-theme="night"] .phx-gold.phx-t3d::before{--phx-own:1;background:radial-gradient(closest-side,rgba(255,180,90,.3),rgba(255,150,60,.1) 60%,rgba(255,150,60,0));mix-blend-mode:screen}
 .phx-gold.phx-t3d:focus-visible{outline:2.5px solid var(--px-au);outline-offset:4px;border-radius:16px}
 
+/* ======================= Phaistos 3.9 (30 November 2026): Home, the Atrium, with the Hearth's tripod ======================= */
+.phx-atrium .phx-hero{min-height:410px !important;grid-template-columns:minmax(0,1fr) 400px !important;padding:30px 38px 26px 44px !important}
+.phx-atrium .phx-hero .phx-pl-art{height:390px;width:400px}
+.phx-atrium .phx-title{font-size:50px;margin:10px 0 16px}
+/* the fire's light on the card: a warm glow round the tripod that flickers with it (by night a light, by day a warmth) */
+/* 3.9: no square round the tripod by day (her words: "There is also a warm shadow square around the Hearth 3D design on Day mode, please
+   remove the sqaure but keep everything else the same"): the glow was blended into the card (multiply), and over the tripod's drawing the
+   browser blended it as a separate rectangle; it is now laid on plainly, wider and fainter at its edge, so nothing shows where the drawing
+   begins */
+.phx-hearth-light{position:absolute;right:-120px;top:-140px;width:760px;height:680px;border-radius:50%;pointer-events:none;z-index:0;
+  background:radial-gradient(closest-side,rgba(255,196,120,.2),rgba(255,190,110,.08) 45%,rgba(255,190,110,.025) 70%,rgba(255,190,110,0) 100%);opacity:calc(.55 + var(--phx-flick,.7) * .5)}
+html body[data-theme="night"] .phx-hearth-light{--phx-own:1;background:radial-gradient(closest-side,rgba(255,170,80,.13),rgba(255,150,60,.045) 55%,rgba(255,150,60,.012) 78%,rgba(255,150,60,0) 100%);width:820px;height:720px;right:-160px;top:-180px}
+html.phx-rest .phx-hearth-light{transition:opacity .4s linear}
+/* the message box on the card: white acrylic, raised, its keys raised */
+.phx-ask{position:relative;z-index:1;max-width:640px;border-radius:20px;padding:14px 14px 12px 18px;background:linear-gradient(180deg,#ffffff,#fbfdff);
+  box-shadow:inset 0 1px 0 #ffffff,inset 0 0 0 1px rgba(110,160,210,.3),0 2px 0 rgba(110,160,210,.28),0 10px 22px rgba(31,59,87,.09),0 22px 40px rgba(31,59,87,.06);transition:box-shadow .2s ease}
+.phx-ask:focus-within{box-shadow:inset 0 1px 0 #ffffff,inset 0 0 0 1.5px rgba(95,147,196,.6),0 2px 0 rgba(110,160,210,.32),0 12px 26px rgba(31,59,87,.12),0 26px 46px rgba(31,59,87,.08)}
+html body .phx-ask .phx-ask-in{display:block;width:100%;min-height:44px;max-height:140px;resize:none;border:0 !important;outline:0 !important;background:transparent !important;box-shadow:none !important;
+  padding:2px 0 8px !important;font:15px/1.45 var(--px-sans) !important;color:var(--ink-1) !important;scrollbar-width:none}
+.phx-ask .phx-ask-in::-webkit-scrollbar{display:none}
+.phx-ask .phx-ask-in::placeholder{color:var(--ink-3)}
+.phx-ask-bar{display:flex;align-items:center;gap:8px}
+.phx-chips{display:flex;gap:8px;flex-wrap:wrap}
+/* Write, Explain, Code and Plan: raised keys that pop out under the pointer and seat when pressed (her words: "popped out 3D animated") */
+html body .phx-chip{position:relative;font:600 12.5px/1 var(--px-sans);padding:8px 14px;border-radius:999px;cursor:pointer;color:var(--px-sel-ink);
+  border:1px solid var(--px-key-edge);background:linear-gradient(180deg,#ffffff 0%,#f6faff 55%,#e6f1fb 100%);
+  box-shadow:inset 0 1px 0 #ffffff,inset 0 -1.5px 0 rgba(var(--px-sel-cast),.12),0 2.5px 0 var(--px-key-edge),0 6px 11px rgba(var(--px-sel-cast),.12),0 13px 22px rgba(var(--px-sel-cast),.07);
+  transition:transform .22s cubic-bezier(.34,1.56,.64,1),box-shadow .22s ease}
+html body .phx-chip:hover{transform:translateY(-3px) scale(1.04);box-shadow:inset 0 1px 0 #ffffff,inset 0 -1.5px 0 rgba(var(--px-sel-cast),.12),0 5px 0 var(--px-key-edge),0 11px 18px rgba(var(--px-sel-cast),.16),0 22px 34px rgba(var(--px-sel-cast),.1)}
+html body .phx-chip:active{transform:translateY(1.5px) scale(.98);transition-duration:.06s;box-shadow:inset 0 2px 5px rgba(var(--px-sel-cast),.22),0 1px 0 var(--px-key-edge)}
+.phx-chip.phx-pop{animation:phxPop .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes phxPop{0%{transform:translateY(1px) scale(.97)}45%{transform:translateY(-5px) scale(1.07)}100%{transform:none}}
+html body[data-theme="night"] .phx-ask{--phx-own:1;background:linear-gradient(180deg,#16283f,#122238);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),inset 0 0 0 1px rgba(156,195,230,.2),0 2px 0 #07111f,0 12px 24px rgba(2,8,18,.45)}
+/* by night the four keys keep the light porcelain blue they have by day, raised on the navy (her words, 30 November 2026: "I want you to
+   make the "Write, Explain, Code and Plan" buttons a different lighter colour the same way that they are on Day mode") */
+html body[data-theme="night"] .phx-chip{--phx-own:1;color:#12385c;-webkit-text-fill-color:#12385c;border-color:#9cc3e6;
+  background:linear-gradient(180deg,#f4f9ff 0%,#dcebf9 55%,#c4dcf3 100%);
+  box-shadow:inset 0 1px 0 #ffffff,inset 0 -1.5px 0 rgba(30,70,110,.18),0 2.5px 0 #6f97c0,0 6px 12px rgba(2,8,18,.5),0 13px 22px rgba(2,8,18,.32)}
+html body[data-theme="night"] .phx-chip:hover{--phx-own:1;color:#0d2b47;-webkit-text-fill-color:#0d2b47;
+  box-shadow:inset 0 1px 0 #ffffff,inset 0 -1.5px 0 rgba(30,70,110,.18),0 5px 0 #6f97c0,0 12px 20px rgba(2,8,18,.55),0 22px 34px rgba(2,8,18,.36)}
+html body[data-theme="night"] .phx-chip:active{--phx-own:1;box-shadow:inset 0 2px 5px rgba(30,70,110,.3),0 1px 0 #6f97c0}
+html body .phx-ask-send{margin-left:auto;width:38px;height:38px;padding:0 !important;border-radius:50% !important;font:700 16px/1 var(--px-sans) !important;flex:0 0 auto}
+.phx-atrium .phx-keys{margin-top:14px}
+.phx-atrium .phx-keys .phx-key{padding:8px 14px;font-size:12.5px}
+.phx-atrium .phx-hint{padding-top:12px}
+@media (prefers-reduced-motion:reduce){.phx-chip,.phx-chip.phx-pop{animation:none;transition:none}}
+html body[data-motion="minimal"] .phx-chip.phx-pop{animation:none}
+/* where you left off, and your minds: raised cards, each line a key that lifts */
+.phx-cols{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin:0 0 16px}
+.phx-card{border-radius:18px;padding:18px 18px 12px 20px;background:var(--px-card);box-shadow:inset 0 0 0 1px var(--px-card-ring),var(--px-card-lift)}
+.phx-card-t{margin:0 0 8px;font:600 22px/1.1 var(--px-serif);color:var(--ink-1)}
+.phx-card ul{list-style:none;margin:0;padding:0}
+html body .phx-row{display:flex;align-items:center;gap:11px;width:100%;padding:10px 12px;margin:3px 0;border-radius:12px;border:1px solid transparent;background:transparent;cursor:pointer;text-align:left;
+  font:500 13.5px/1.3 var(--px-sans);color:var(--ink-1);transition:transform .18s var(--px-spring),box-shadow .18s ease,background .18s ease}
+html body .phx-row:hover{transform:translateY(-2px);background:var(--px-key);border-color:var(--px-key-edge);box-shadow:var(--px-key-pop)}
+html body .phx-row:active{transform:translateY(1px);box-shadow:var(--px-key-down)}
+.phx-row .phx-sw{flex:0 0 auto;width:10px;height:10px;border-radius:50%;box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 1px 2px rgba(0,0,0,.2)}
+.phx-row .phx-row-t{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.phx-row small{flex:0 0 auto;color:var(--ink-3);font-size:11.5px}
+.phx-empty{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 2px;font-size:13px;color:var(--ink-2)}
+.phx-empty .phx-key{padding:7px 13px;font-size:12.5px}
+html body[data-theme="night"] .phx-row:hover{--phx-own:1;background:linear-gradient(180deg,#1e3352,#16283f);border-color:rgba(156,195,230,.22)}
+/* the four rooms: raised keys, each its medallion, its name in the serif and a small Greek numeral */
+.phx-rooms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 22px}
+html body .phx-room{position:relative;display:flex;align-items:center;gap:12px;padding:12px 16px 12px 12px;border-radius:16px;cursor:pointer;text-align:left;
+  border:1px solid var(--px-key-edge);background:var(--px-key);box-shadow:var(--px-key-pop);color:var(--ink-1);transition:transform .2s var(--px-spring),box-shadow .2s ease}
+html body .phx-room:hover{transform:translateY(-3px);box-shadow:var(--px-key-hi)}
+html body .phx-room:active{transform:translateY(1px);box-shadow:var(--px-key-down)}
+.phx-room .phx-gold{margin:-2px 0}
+.phx-room-name{font:600 21px/1 var(--px-serif)}
+.phx-room-n{margin-left:auto;align-self:flex-start;font:600 11px/1 var(--px-serif);letter-spacing:.12em;color:var(--px-au-deep)}
+html body[data-theme="night"] .phx-room-n{--phx-own:1;color:#e2cd93}
+@media (max-width:860px){.phx-cols{grid-template-columns:1fr}.phx-rooms{grid-template-columns:repeat(2,minmax(0,1fr))}.phx-atrium .phx-hero .phx-pl-art{width:100%;height:300px}}
+
+/* ---------- 3.9: her list of 30 November 2026 ---------- */
+/* the Latin date on Home in gold, not blue (her words: "please make the latin date gold instead of the blue text colour from the Home page") */
+html body:not([data-theme="night"]) #page-home .phx-eyebrow{color:#9a7b42 !important;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+html body[data-theme="night"] #page-home .phx-eyebrow{--phx-own:1;color:#e2cd93 !important}
+/* Schedae's New note: Phaistos's main key, raised and legible by day and by night (it was Ingenium's amethyst jewel key, which had come out a
+   dark slate with its facets over the words) */
+html body #schedaePanel .gem-go.newnote:not(#phx-z),html body .gem-go.newnote:not(#phx-z){--phx-own:1;background:var(--px-gold) !important;background-image:var(--px-gold) !important;
+  border:1px solid var(--px-gold-edge) !important;color:var(--px-gold-ink) !important;-webkit-text-fill-color:var(--px-gold-ink) !important;text-shadow:none !important;
+  font:650 12.5px/1.2 var(--px-sans) !important;box-shadow:var(--px-gold-pop) !important;transition:transform .16s var(--px-spring),box-shadow .16s ease !important}
+html body .gem-go.newnote:not(#phx-z)::before,html body .gem-go.newnote:not(#phx-z)::after{display:none !important}
+html body .gem-go.newnote:not(#phx-z):hover{transform:translateY(-2px);box-shadow:var(--px-gold-hi) !important}
+html body .gem-go.newnote:not(#phx-z):active{transform:translateY(1px);box-shadow:var(--px-gold-down) !important}
+/* the Guide's and Settings's heads: the medallion shrinks with the card, never over the words (her words: "The 3D header of the Guide page
+   is distorted, the 3D drawing is covering the paragraph on the header card, its the same for the Settings page") */
+.phx-plaque.phx-full{grid-template-columns:minmax(0,1fr) clamp(150px,24vw,290px) !important;column-gap:28px !important}
+.phx-plaque.phx-full .phx-pl-art{width:100% !important;height:auto !important;aspect-ratio:1/0.86;min-height:150px;overflow:visible}
+.phx-plaque.phx-full .phx-pl-art>.phx-gold{--g:clamp(140px,21vw,250px) !important}
+.phx-plaque.phx-full .phx-pl-words{min-width:0;position:relative;z-index:2}
+@media (max-width:1100px){.phx-plaque.phx-full .phx-title{font-size:42px}}
+
+/* ---------- 3.9: the Atrium at every width (her window is about a thousand points wide): the tripod's place shrinks with the card, so the
+   message box and its four keys stay in one row; the page's own "Where you left off" stands aside (the Atrium has its own) ---------- */
+html body #page-home .hx-recent{display:none !important}
+.phx-atrium .phx-hero{grid-template-columns:minmax(0,1fr) clamp(200px,26vw,400px) !important;column-gap:22px !important}
+.phx-atrium .phx-hero .phx-pl-art{width:100% !important;height:auto !important;aspect-ratio:1/1.07;min-height:220px;max-height:390px;justify-self:stretch}
+.phx-atrium .phx-pl-art>.phx-gold.phx-t3d{--g:clamp(200px,25vw,360px) !important;margin:0 auto}
+.phx-atrium .phx-title{font-size:clamp(34px,3.6vw,50px)}
+.phx-atrium .phx-chips{flex-wrap:nowrap}
+@media (max-width:1100px){.phx-atrium .phx-hero{padding:24px 24px 22px 28px !important}.phx-ask{padding:12px 12px 10px 14px}html body .phx-chip{padding:7px 11px;font-size:12px}}
+@media (max-width:860px){.phx-atrium .phx-hero{grid-template-columns:1fr !important}.phx-atrium .phx-hero .phx-pl-art{order:-1;max-height:300px}.phx-atrium .phx-chips{flex-wrap:wrap}}
+
+/* ---------- 3.9: the starry night behind the 3D drawings (sky.js; her words, 30 November 2026: "I need you to give the Hearth 3D drawing
+   on the Home card an animated starry night landscape background and please weave that in some of the other 3D headers in the app on Night
+   mode"): by night, behind the tripod on Home, the sky over the Messara with Ida, its valley and the terrace; behind the medallions of the
+   Guide, Settings, Mentes and Concordia, the same sky, each its own. Inside the card, under its fillet frame and its words; by day it is
+   not there at all ---------- */
+.phx-sky{position:absolute;inset:1px;z-index:-1;display:none;pointer-events:none;border-radius:29px;overflow:hidden}
+.phx-sky>canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+html body[data-theme="night"] .phx-sky{--phx-own:1;display:block}
+@media (max-width:860px){.phx-sky{border-radius:23px}}
+
+
+/* ---------- 3.9: no narrow stacked columns anywhere (her words, 30 November 2026: "I really detest the stacked column look for Phaistos'
+   pages, I have told you already to FIX THAT"). Her window is about a thousand points wide: there the heads of Mentes and Concordia gave
+   their words 192 points beside a medallion's place fixed at 400, Home's three keys broke into two rows, Mentes's eight room tabs into two
+   or three, Settings left Ownership alone on a second row; and on a narrow window the Guide and Settings put a skinny column of words beside
+   the medallion. Now the medallion's place shrinks with the window, so the words keep the card's width; on a narrow window the medallion
+   stands beside the title and everything else runs the card's full width; a row of keys stays one row ---------- */
+@media (min-width:1301px){
+  html body #page-models .tr-head:not(#phx-z),html body #page-blend .bx-head:not(#phx-z){grid-template-columns:minmax(0,1fr) clamp(190px,23vw,400px) !important;column-gap:26px !important;min-height:0 !important}
+  html body #page-models .tr-head:not(#phx-z)>.phx-pl-art,html body #page-blend .bx-head:not(#phx-z)>.phx-pl-art{width:100% !important;height:auto !important;aspect-ratio:400/340;max-height:340px;min-height:170px;justify-self:stretch}
+  html body #page-models .tr-head:not(#phx-z)>.phx-pl-art>.phx-gold,html body #page-blend .bx-head:not(#phx-z)>.phx-pl-art>.phx-gold{--g:clamp(150px,18vw,236px) !important}
+}
+html body #page-models .tr-keys:not(#phx-z){flex-wrap:nowrap !important;gap:8px !important}
+html body #page-models .tr-keys:not(#phx-z)>*{flex:0 0 auto;white-space:nowrap}
+@media (max-width:1240px){html body #page-models .tr-keys:not(#phx-z) .btn{padding:8px 13px !important;font-size:12.5px !important}}
+/* Home's keys: one row; where the row is tight their shorter words stand in (runtime.js fitKeys) */
+.phx-atrium .phx-keys{flex-wrap:nowrap !important;gap:8px}
+.phx-atrium .phx-keys .phx-key{flex:0 0 auto;white-space:nowrap}
+.phx-keys .phx-ks{display:none}
+.phx-keys.phx-tight .phx-kf{display:none}
+.phx-keys.phx-tight .phx-ks{display:inline}
+.phx-keys.phx-tighter .phx-key{padding:7px 10px !important;font-size:12px !important}
+/* a row of room tabs (Mentes, Settings, the Guide, Concordia) stays one row: wider than the page, it slides sideways (no scroll bar ever),
+   its ends fading where more waits, with a small raised arrow key there (runtime.js slides) */
+html body .rm-row:not(#phx-z){flex-wrap:nowrap !important;position:relative}
+html body .rm-tabs:not(#phx-z){flex-wrap:nowrap !important;flex:1 1 auto !important;min-width:0 !important;overflow-x:auto !important;overflow-y:hidden !important;
+  scrollbar-width:none;-ms-overflow-style:none;padding:7px 4px 15px !important;margin:-7px -4px -15px !important;overscroll-behavior-x:contain}
+html body .rm-tabs:not(#phx-z)::-webkit-scrollbar{display:none !important;width:0 !important;height:0 !important}
+html body .rm-tabs:not(#phx-z)>*{flex:0 0 auto !important;white-space:nowrap}
+html body .rm-row:not(#phx-z)>.rm-allkey{flex:0 0 auto;white-space:nowrap}
+html body .rm-tabs.phx-more-r:not(#phx-z){-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 54px),transparent 100%);mask-image:linear-gradient(90deg,#000 calc(100% - 54px),transparent 100%)}
+html body .rm-tabs.phx-more-l:not(#phx-z){-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 54px);mask-image:linear-gradient(90deg,transparent 0,#000 54px)}
+html body .rm-tabs.phx-more-l.phx-more-r:not(#phx-z){-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 54px,#000 calc(100% - 54px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 54px,#000 calc(100% - 54px),transparent 100%)}
+html body .phx-slide:not(#phx-z){position:absolute;top:0;z-index:3;width:30px;height:30px;margin:0 !important;padding:0 !important;border-radius:50% !important;display:none;align-items:center;justify-content:center;
+  font:700 16px/1 var(--px-sans) !important;color:var(--px-sel-ink) !important;border:1px solid var(--px-key-edge) !important;background:linear-gradient(180deg,#ffffff,#eef5fc) !important;cursor:pointer;
+  box-shadow:inset 0 1px 0 #ffffff,0 2px 0 var(--px-key-edge),0 5px 10px rgba(31,59,87,.14) !important;transition:transform .16s var(--px-spring),box-shadow .16s ease}
+html body .phx-slide.phx-on:not(#phx-z){display:flex}
+html body .phx-slide:not(#phx-z):hover{transform:translateY(-2px)}
+html body .phx-slide:not(#phx-z):active{transform:translateY(1px);box-shadow:inset 0 1px 3px rgba(31,59,87,.2),0 1px 0 var(--px-key-edge) !important}
+html body[data-theme="night"] .phx-slide:not(#phx-z){--phx-own:1;color:#eef3fa !important;border-color:rgba(156,195,230,.28) !important;background:linear-gradient(180deg,#1e3352,#16283f) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 2px 0 #07111f,0 6px 12px rgba(2,8,18,.5) !important}
+/* up to a window 1300 points wide (hers is about a thousand): the medallion at the head's left, beside its title (her words, 30 November
+   2026: "the gold marble design is too far to the right and way too far from the rest of the 3D header card's contents"), the paragraph
+   and everything else beneath at the card's full width, never a column (her words: "I also told you how I hate how the paragraph of the 3D
+   headers especially on the Concordia page is stacked in a column, I told you MANY TIMES THAT I DON'T LIKE IT! Fix it now!") */
+@media (max-width:1300px){
+  .phx-plaque.phx-full:not(#phx-z){grid-template-columns:auto minmax(0,1fr) !important;grid-template-rows:none !important;grid-template-areas:"art brow" "art title" "lede lede" !important;column-gap:18px !important;row-gap:0 !important;align-items:center !important}
+  .phx-plaque.phx-full:not(#phx-z) .phx-pl-words{display:contents !important}
+  .phx-plaque.phx-full:not(#phx-z) .phx-eyebrow{grid-area:brow;align-self:end}
+  .phx-plaque.phx-full:not(#phx-z) .phx-title{grid-area:title;align-self:start;margin-bottom:0}
+  .phx-plaque.phx-full:not(#phx-z) .phx-lede{grid-area:lede;margin:12px 0 0;max-width:none}
+  html body #page-models .tr-head:not(#phx-z){grid-template-columns:auto minmax(0,1fr) !important;grid-template-rows:none !important;grid-template-areas:"art brow" "art title" "lede lede" "keys keys" "now now" !important;column-gap:18px !important;row-gap:0 !important;align-items:center !important}
+  html body #page-blend .bx-head:not(#phx-z){grid-template-columns:auto minmax(0,1fr) !important;grid-template-rows:none !important;grid-template-areas:"art brow" "art title" "lede lede" "bar bar" "count count" !important;column-gap:18px !important;row-gap:0 !important;align-items:center !important}
+  html body #page-models .tr-head:not(#phx-z) .tr-words,html body #page-blend .bx-head:not(#phx-z) .bx-words{display:contents !important}
+  html body #page-models .tr-head:not(#phx-z) .tr-words>.phx-eyebrow,html body #page-blend .bx-head:not(#phx-z) .bx-words>.phx-eyebrow{grid-area:brow;align-self:end}
+  html body #page-models .tr-head:not(#phx-z) .tr-words>.page-title,html body #page-blend .bx-head:not(#phx-z) .bx-words>.page-title{grid-area:title;align-self:start}
+  html body #page-models .tr-head:not(#phx-z) .tr-words>.lede,html body #page-blend .bx-head:not(#phx-z) .bx-words>.lede{grid-area:lede;max-width:none}
+  html body #page-models .tr-head:not(#phx-z) .tr-words>.tr-keys{grid-area:keys;margin-top:12px}
+  html body #page-models .tr-head:not(#phx-z) .tr-words>.tr-now{grid-area:now;margin-top:14px;max-width:none}
+  html body #page-blend .bx-head:not(#phx-z) .bx-words>.rm-bar{grid-area:bar;margin-top:12px}
+  html body #page-blend .bx-head:not(#phx-z)>.bx-count{grid-area:count !important}
+  .phx-plaque.phx-full:not(#phx-z)>.phx-pl-art,html body #page-models .tr-head:not(#phx-z)>.phx-pl-art,html body #page-blend .bx-head:not(#phx-z)>.phx-pl-art{grid-area:art !important;order:0 !important;
+    width:clamp(84px,13vw,168px) !important;height:clamp(84px,13vw,168px) !important;min-height:0 !important;aspect-ratio:auto !important;justify-self:start !important;align-self:center !important;margin:0 !important}
+  .phx-plaque.phx-full:not(#phx-z)>.phx-pl-art>.phx-gold,html body #page-models .tr-head:not(#phx-z)>.phx-pl-art>.phx-gold,html body #page-blend .bx-head:not(#phx-z)>.phx-pl-art>.phx-gold{--g:clamp(80px,12.2vw,158px) !important}
+  html body #page-models .tr-head:not(#phx-z),html body #page-blend .bx-head:not(#phx-z),.phx-plaque.phx-full:not(#phx-z){min-height:0 !important;padding-top:26px !important;padding-bottom:24px !important}
+  .phx-plaque.phx-full:not(#phx-z) .phx-lede,html body #page-models .tr-head:not(#phx-z) .tr-words>.lede,html body #page-blend .bx-head:not(#phx-z) .bx-words>.lede{font-size:15px;line-height:1.6}
+}
+/* a phone: the head's two keys stay side by side, a little smaller */
+@media (max-width:480px){html body #page-models .tr-keys:not(#phx-z) .btn{padding:7px 10px !important;font-size:11.5px !important}html body #page-models .tr-keys:not(#phx-z){gap:6px !important}}
+/* Home's four rooms: their names never cut at the card's edge; the Greek numeral sits in the key's corner */
+html body .phx-room{min-width:0;padding:12px 30px 12px 12px}
+html body .phx-room .phx-room-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:clamp(15px,1.45vw,21px)}
+html body .phx-room .phx-room-n{position:absolute;top:9px;right:11px;margin:0}
+html body .phx-room>.phx-gold{--g:clamp(38px,3.4vw,50px) !important;flex:0 0 auto}
+/* a phone: the side keys' folded handle is a raised tab at the screen's edge, never a bare arrow over the page's words */
+@media (max-width:600px){
+  html body.rail-collapsed #railChevron:not(#phx-z){right:0 !important;width:26px !important;height:54px !important;padding:0 0 0 3px !important;border-radius:16px 0 0 16px !important;
+    display:flex !important;align-items:center;justify-content:center;font-size:20px !important;line-height:1 !important;opacity:1 !important;color:var(--px-sel-ink) !important;
+    background:linear-gradient(180deg,#ffffff,#eaf3fc) !important;border:1px solid var(--px-key-edge) !important;border-right:0 !important;
+    box-shadow:inset 0 1px 0 #ffffff,-3px 4px 12px rgba(31,59,87,.18) !important}
+  html body[data-theme="night"].rail-collapsed #railChevron:not(#phx-z){--phx-own:1;color:#eef3fa !important;background:linear-gradient(180deg,#1e3352,#16283f) !important;
+    border-color:rgba(156,195,230,.28) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),-3px 4px 14px rgba(2,8,18,.5) !important}
+}
+
+/* ---------- 3.9: no gold on the keys by day (her words, 30 November 2026: "I don't like the gold shading that applies to the "Close" button
+   from the About panel when I hover over it or go to click on it, it cheapens the look of the app, please remove it and keep the button
+   blue with no added gold effect"; and of "Where you were": "please remove those light faded gold and creams buttons to Phaistos actual
+   colour palette and design"). By day every main key, in the page and in every panel and card (About, Help, Display, the tour, the
+   dialogs, the support notes), is the palette's own porcelain blue, at rest, under the pointer and pressed; by night the 3D gold with navy
+   lettering stays, as she chose it ---------- */
+html body:not([data-theme="night"]) .btn.primary:not(#phx-z),html body:not([data-theme="night"]) .btn.pri:not(#phx-z),html body:not([data-theme="night"]) button.primary:not(#phx-z){
+  background:var(--px-sel) !important;border:1px solid var(--px-sel-edge) !important;color:var(--px-sel-ink) !important;-webkit-text-fill-color:var(--px-sel-ink) !important;text-shadow:none !important;filter:none !important;
+  box-shadow:inset 0 1px 0 #ffffff,inset 0 -1.5px 0 rgba(var(--px-sel-cast),.14),0 2.5px 0 var(--px-sel-drop),0 7px 13px rgba(var(--px-sel-cast),.14),0 15px 26px rgba(var(--px-sel-cast),.08) !important}
+html body:not([data-theme="night"]) .btn.primary:not(#phx-z):hover,html body:not([data-theme="night"]) .btn.pri:not(#phx-z):hover,html body:not([data-theme="night"]) button.primary:not(#phx-z):hover{
+  background:var(--px-sel) !important;transform:translateY(-2px);filter:none !important;
+  box-shadow:inset 0 1px 0 #ffffff,inset 0 -1.5px 0 rgba(var(--px-sel-cast),.14),0 4px 0 var(--px-sel-drop),0 10px 17px rgba(var(--px-sel-cast),.18),0 20px 36px rgba(var(--px-sel-cast),.11) !important}
+html body:not([data-theme="night"]) .btn.primary:not(#phx-z):active,html body:not([data-theme="night"]) .btn.pri:not(#phx-z):active,html body:not([data-theme="night"]) button.primary:not(#phx-z):active{
+  background:var(--px-sel) !important;transform:translateY(1px);filter:none !important;box-shadow:inset 0 2px 6px rgba(var(--px-sel-cast),.24),0 1px 0 var(--px-sel-drop) !important}
+html body[data-theme="night"] .btn.primary:not(#phx-z),html body[data-theme="night"] .btn.pri:not(#phx-z),html body[data-theme="night"] button.primary:not(#phx-z){
+  --phx-own:1;background:var(--px-gold) !important;border:1px solid var(--px-gold-edge) !important;color:var(--px-gold-ink) !important;-webkit-text-fill-color:var(--px-gold-ink) !important;text-shadow:none !important;box-shadow:var(--px-gold-pop) !important}
+html body[data-theme="night"] .btn.primary:not(#phx-z):hover,html body[data-theme="night"] .btn.pri:not(#phx-z):hover,html body[data-theme="night"] button.primary:not(#phx-z):hover{--phx-own:1;background:var(--px-gold) !important;transform:translateY(-2px);box-shadow:var(--px-gold-hi) !important}
+html body[data-theme="night"] .btn.primary:not(#phx-z):active,html body[data-theme="night"] .btn.pri:not(#phx-z):active,html body[data-theme="night"] button.primary:not(#phx-z):active{--phx-own:1;background:var(--px-gold) !important;transform:translateY(1px);box-shadow:var(--px-gold-down) !important}
+/* "Where you were" and the other support notes: Phaistos's own card, white and blue by day, navy by night; their quiet keys raised and
+   white; the marks of each line on a blue disc */
+html body #supNotice .sup-note:not(#phx-z){--phx-own:1;background:linear-gradient(180deg,#ffffff,#f4f9fe) !important;border:1px solid rgba(110,160,210,.34) !important;color:#16324d !important;
+  box-shadow:inset 0 1px 0 #ffffff,0 2px 0 rgba(110,160,210,.30),0 12px 24px rgba(31,59,87,.12),0 26px 44px rgba(31,59,87,.08) !important}
+html body #supNotice .sup-note:not(#phx-z) .sup-note-title{color:#12385c !important;border-bottom-color:rgba(110,160,210,.3) !important}
+html body #supNotice .sup-note:not(#phx-z) .btn:not(.primary){--phx-own:1;color:#16324d !important;-webkit-text-fill-color:#16324d !important;border:1px solid rgba(110,160,210,.42) !important;
+  background:linear-gradient(180deg,#ffffff 0%,#f8fbfe 55%,#e8f2fc 100%) !important;box-shadow:inset 0 1px 0 #ffffff,0 2px 0 rgba(110,160,210,.4),0 6px 11px rgba(31,59,87,.1) !important}
+html body #supNotice .sup-note:not(#phx-z) .btn:not(.primary):hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 #ffffff,0 3.5px 0 rgba(110,160,210,.42),0 9px 16px rgba(31,59,87,.14) !important}
+html body #supNotice .sup-note:not(#phx-z) .fx-ico{background:linear-gradient(180deg,#7fb2de,#3f78ad) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 1px 0 rgba(20,50,80,.3),0 2px 5px rgba(20,50,80,.18) !important}
+html body[data-theme="night"] #supNotice .sup-note:not(#phx-z){--phx-own:1;background:linear-gradient(180deg,#18293f,#122138) !important;border-color:rgba(156,195,230,.22) !important;color:#eef3fa !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 2px 0 #07111f,0 12px 24px rgba(2,8,18,.5) !important}
+html body[data-theme="night"] #supNotice .sup-note:not(#phx-z) .sup-note-title{--phx-own:1;color:#f1e2b4 !important;border-bottom-color:rgba(156,195,230,.2) !important}
+html body[data-theme="night"] #supNotice .sup-note:not(#phx-z) .btn:not(.primary){--phx-own:1;color:#eef3fa !important;-webkit-text-fill-color:#eef3fa !important;border-color:rgba(156,195,230,.28) !important;
+  background:linear-gradient(180deg,#1e3352,#16283f) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 2px 0 #07111f,0 6px 12px rgba(2,8,18,.45) !important}
+/* Schedae's ten papers: the swatches six to a row, as Carpe Diem's and Inkwell's are */
+html body .col-row:not(#phx-z){display:grid !important;grid-template-columns:repeat(6,max-content);gap:8px 7px !important}

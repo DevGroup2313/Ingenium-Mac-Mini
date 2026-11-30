@@ -119,7 +119,7 @@
     el.className = "phx-gold phx-gold-logo phx-calm phx-t3d"; el.setAttribute("role", "button"); el.setAttribute("tabindex", "0");
     el.setAttribute("aria-label", "The Golden Tripod. Press it, and its fire answers."); el.style.setProperty("--g", size + "px");
     cv.width = size; cv.height = Math.round(size * 1.07); el.appendChild(cv);
-    try { t3 = W.PhxTripod.make(cv, { w: size, h: Math.round(size * 1.07), ratio: Math.min(1.5, W.devicePixelRatio || 1), night: D.body.getAttribute("data-theme") === "night", dist: 7.5 }); }
+    try { t3 = W.PhxTripod.make(cv, { w: size, h: Math.round(size * 1.07), ratio: Math.min(2, W.devicePixelRatio || 1), night: D.body.getAttribute("data-theme") === "night", dist: 7.5 }); }
     catch (e) { return null; }
     if (!t3) return null;
     el.__t3d = t3; el.__calm = true; wireGold(el); Fire.add3d(cv, t3); return el;
@@ -131,7 +131,14 @@
   }
   function dressArt(root) { [].forEach.call((root || D).querySelectorAll("img[data-phx-art]"), function (im) { var u = artUrl(im.getAttribute("data-phx-art"), im.getAttribute("data-phx-k")); if (u && im.getAttribute("src") !== u) im.src = u; }); }
   function dressAll() { dressArt(D); [].forEach.call(D.querySelectorAll(".phx-gold-logo:not(.phx-t3d)"), dressLogo);
-    var nt = D.body.getAttribute("data-theme") === "night"; [].forEach.call(D.querySelectorAll(".phx-t3d"), function (el) { if (el.__t3d && el.__t3dN !== nt) { el.__t3dN = nt; try { el.__t3d.setNight(nt); } catch (e) {} } }); }
+    var nt = D.body.getAttribute("data-theme") === "night"; [].forEach.call(D.querySelectorAll(".phx-t3d"), function (el) { if (el.__t3d && el.__t3dN !== nt) { el.__t3dN = nt; try { el.__t3d.setNight(nt); } catch (e) {} } });
+    if (dressAll.__nt !== nt) { dressAll.__nt = nt; try { Fire.again(); } catch (e) {} } }
+  /* 3.9: the starry night behind a 3D drawing (sky.js): behind the tripod on Home and the medallions of the Guide, Settings, Mentes and
+     Concordia, by night only */
+  function sky(host, kind, seed) {
+    if (!host || !W.PhxSky || host.querySelector(":scope > .phx-sky")) return;
+    try { Fire.addSky(W.PhxSky.make(host, kind, seed)); } catch (e) {}
+  }
   /* ---------- the tripod's fire: a real flame, drawn by the graphics chip as it burns (rising turbulence, a licking tip, a white-hot heart);
      it stands behind the bowl's rim, so the bowl holds it; deep orange at its edge, never red, so it never turns violet where it meets a pale
      blue; still under Minimal motion; where the chip cannot draw it, the drawn flame of the logo flickers in its place ---------- */
@@ -174,7 +181,9 @@
       return { g: g, R: g.getUniformLocation(pr, "R"), T: g.getUniformLocation(pr, "T"), B: g.getUniformLocation(pr, "B") };
     }
     function draw(x, t) {
-      if (x.t3d) { x.t3d.render(t); var hh = x.host || (x.host = x.cv.closest(".phx-gold")); if (hh) hh.style.setProperty("--phx-flick", flick(t).toFixed(3)); return; }
+      if (x.sky) { x.sky.draw(t); return; }   /* 3.9: the night sky behind a drawing (sky.js), at its own gentler pace */
+      if (x.t3d) { x.t3d.render(t); var hh = x.host || (x.host = x.cv.closest(".phx-gold")), fk = flick(t).toFixed(3); if (hh) hh.style.setProperty("--phx-flick", fk);
+        var pq = x.card || (x.card = x.cv.closest(".phx-plaque")); if (pq) pq.style.setProperty("--phx-flick", fk); return; }
       var cv = x.cv, r = cv.getBoundingClientRect(), dpr = Math.min(1.5, W.devicePixelRatio || 1), w = Math.max(8, Math.round(r.width * dpr)), h = Math.max(8, Math.round(r.height * dpr));
       if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
       var g = x.ctx.g; g.viewport(0, 0, w, h); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT); g.uniform2f(x.ctx.R, w, h); g.uniform1f(x.ctx.T, t); g.uniform1f(x.ctx.B, boost()); g.drawArrays(g.TRIANGLE_STRIP, 0, 4);
@@ -221,7 +230,12 @@
     function drop(wrap) { var cv = wrap.querySelector("canvas"); live = live.filter(function (x) { return x.cv !== cv; }); try { var c = cv && cv.getContext("webgl"); var e = c && c.getExtension("WEBGL_lose_context"); if (e) e.loseContext(); } catch (e) {} wrap.remove(); }
     /* 3.8: the Golden Tripod in 3D (tripod3d.js) burns in the same loop, at the same pace, resting as the fire rests */
     function add3d(cv, t3d) { live.push({ cv: cv, ctx: true, t3d: t3d }); if (!raf) raf = requestAnimationFrame(loop); }
-    return { make: make, drop: drop, flare: flare, add3d: add3d };
+    /* 3.9: the starry night (sky.js) is drawn in the same loop: only while it can be seen (by night, on the page in view), resting as the
+       fire rests; under Minimal motion it is drawn once, still, and again when the window's size or the night changes */
+    function addSky(sk) { live.push({ cv: sk.cv, ctx: true, sky: sk }); if (!raf) raf = requestAnimationFrame(loop); }
+    function again() { live.forEach(function (x) { x.stillDrawn = 0; }); wake(); }
+    W.addEventListener("resize", again);
+    return { make: make, drop: drop, flare: flare, add3d: add3d, addSky: addSky, again: again };
   })();
   /* 3.7 (heat): the whole app rests after 40 seconds without a touch, a key or the pointer, and while its window is hidden or not the one
      in front: Phaistos's own moving parts (the logo's sway and passing light, the medallions, the fire) wait, still, and the first touch
@@ -287,56 +301,182 @@
     var a = D.createElement("div"); a.className = "phx-pl-art"; a.appendChild(emblem(k, size || 132)); host.appendChild(a);
   }
   function eyebrow(words, t) { if (!words || words.querySelector(":scope > .phx-eyebrow")) return; var e = D.createElement("div"); e.className = "phx-eyebrow"; e.textContent = t; words.insertBefore(e, words.firstChild); }
+  /* ---------- 3.9: Home, the Atrium, with the Hearth's tripod (her choice of the previews, 30 November 2026: "I prefer the 3D tripod Hearth
+     design but I want the 3D header card design and page design of the Atrium option. The only thing that I want for is for the "Write,
+     Explain, Code and Plan" buttons to be popped out 3D animated, I don't want any flat surfaces on the Phaistos app display"): the welcome
+     card holds the date, the greeting and a message box that starts a conversation from Home; the Golden Tripod burns at its right, large,
+     its firelight warming the card; below, where you left off (the latest conversations) and your minds (the models kept, the one in use),
+     then the four rooms as raised keys numbered in small Greek numerals. Everything raised: no flat surface. ---------- */
+  var GREEK = ["Α′", "Β′", "Γ′", "Δ′"];
+  var STARTS = [["Write", "Help me write "], ["Explain", "Explain to me "], ["Code", "Help me with this code: "], ["Plan", "Help me plan "]];
+  function chatsNow() {
+    var L = []; try { L = (W.state && W.state.chats) || []; } catch (e) {}
+    function when(c) { var t = 0; (c.messages || []).forEach(function (m) { var x = m && (m.done || m.at || 0); if (x > t) t = x; }); return t || c.at || 0; }
+    return L.filter(function (c) { return c && (c.messages || []).some(function (m) { return m && (m.role === "me" || m.role === "bot") && (m.text || m.content); }); })
+      .map(function (c) { return { c: c, t: when(c) }; }).sort(function (x, y) { return y.t - x.t; }).slice(0, 3);
+  }
+  function whenWords(t) {
+    if (!t) return ""; var d = new Date(t), n = new Date(), day = 864e5, d0 = new Date(n.getFullYear(), n.getMonth(), n.getDate()).getTime();
+    var hm = d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+    if (t >= d0) return "Today, " + hm; if (t >= d0 - day) return "Yesterday";
+    if (t >= d0 - 6 * day) return d.toLocaleDateString([], { weekday: "long" });
+    return d.toLocaleDateString([], { day: "numeric", month: "long" });
+  }
+  function titleOf(c) {
+    var t = String(c.title || "").trim();
+    if (!t || /^(new (conversation|chat)|untitled)$/i.test(t)) { var m = (c.messages || []).filter(function (x) { return x && x.role === "me"; })[0]; t = m ? String(m.text || m.content || "") : "A conversation"; }
+    t = t.replace(/\s+/g, " "); return t.length > 60 ? t.slice(0, 58) + "…" : t;
+  }
+  function openConv(c) {
+    try { var cs = typeof W.ccState === "function" ? W.ccState() : null; if (cs) { if (c.kind === "code") cs.activeCode = c.id; else cs.activeChat = c.id; } } catch (e) {}
+    try { W.state.activeChat = c.id; if (typeof W.saveState === "function") W.saveState(); } catch (e) {}
+    try { go(c.kind === "code" ? "code" : "chat"); } catch (e) {} try { if (typeof W.renderChat === "function") W.renderChat(); } catch (e) {}
+  }
+  function mindsNow() {
+    var L = []; try { L = (W.state && W.state.models) || []; } catch (e) {}
+    var act = (W.state && W.state.activeModelId) || null;
+    L = L.filter(function (m) { return m && m.id; });
+    L.sort(function (a, b) { return (b.id === act) - (a.id === act); });
+    return { list: L.slice(0, 3), act: act };
+  }
+  function row(dot, words, when, onPress, label) {
+    var li = D.createElement("li"), k = D.createElement("button"); k.type = "button"; k.className = "phx-row";
+    k.innerHTML = '<i class="phx-sw" aria-hidden="true"></i><span class="phx-row-t"></span><small></small>';
+    k.querySelector(".phx-sw").style.background = dot; k.querySelector(".phx-row-t").textContent = words; k.querySelector("small").textContent = when || "";
+    k.setAttribute("aria-label", label || (words + (when ? ", " + when : ""))); k.addEventListener("click", onPress); li.appendChild(k); return li;
+  }
+  function emptyRow(words, key, to) {
+    var li = D.createElement("li"); li.className = "phx-empty";
+    li.innerHTML = '<span></span><button type="button" class="btn phx-key"></button>'; li.querySelector("span").textContent = words;
+    var b = li.querySelector("button"); b.textContent = key; b.addEventListener("click", function () { go(to); }); return li;
+  }
+  function askSend(box) {
+    var ta = box.querySelector(".phx-ask-in"), text = (ta.value || "").trim(); if (!text) { ta.focus(); return; }
+    var ci = D.getElementById("chatInput"); if (!ci) return;
+    try { go("chat"); } catch (e) {}
+    ci.value = text; try { ci.dispatchEvent(new Event("input", { bubbles: true })); } catch (e) {}
+    ta.value = ""; box.querySelector(".phx-ask").classList.remove("phx-has");
+    setTimeout(function () { try { if (typeof W.sendChat === "function") W.sendChat(); else { var sb = D.getElementById("chatSend"); if (sb) sb.click(); } } catch (e) {} }, 180);
+  }
   function home() {
     var pg = D.getElementById("page-home"), hx = D.getElementById("hx"); if (!pg || !hx) return;
     var box = pg.querySelector(".phx-home");
     if (!box) {
-      box = D.createElement("section"); box.className = "phx-home";
-      /* Ingenium's own head (as its Ingenia head is made): the words and keys at the left, the gold logo standing free at the right */
-      box.innerHTML = '<div class="phx-plaque phx-hero"><div class="phx-pl-words"><div class="phx-eyebrow"></div><h1 class="phx-title"></h1><p class="phx-lede"></p>' +
-        '<div class="phx-keys"></div><div class="phx-paper" hidden><span>Next</span><p class="phx-small"></p></div><p class="phx-hint">Press the golden tripod, and its fire answers.</p></div>' +
-        '<div class="phx-pl-art"></div></div><div class="phx-tiles" role="list"></div>';
-      /* 3.7: the welcome card's own drawing is the Golden Tripod, burning, whatever logo the header wears (her words, 30 November 2026: "replace
-         the Phaistos curved Phi logo from the Welcome card and instead put the tripod 3D design ... animate the fire ... lifelike like a real 3D
-         fire burning on the tripod ... animated on hover like the rest of the app ... clickable but appropriate to the design, it is supposed
-         to be a live burning tripod, its not supposed to jump up and down and flip side to side") */
-      box.querySelector(".phx-pl-art").appendChild(tripod3d(334) || goldLogo(210, "The Golden Tripod. Press it, and its fire answers.", null, "tripod", true));
-      var tiles = box.querySelector(".phx-tiles");
-      /* each room a card: its medallion, its name in the serif, what it is for, and its key (the whole card opens it too) */
-      TILES.forEach(function (t) {
-        var b = D.createElement("article"); b.className = "phx-tile"; b.setAttribute("role", "listitem"); b.setAttribute("data-room", t[0]);
-        b.appendChild(emblem(t[0], 84));
-        b.insertAdjacentHTML("beforeend", '<span class="phx-tile-name"></span><span class="phx-tile-says"></span><span class="phx-tile-keys"><button type="button" class="btn phx-key phx-tile-key"></button></span>');
-        b.querySelector(".phx-tile-name").textContent = t[1]; b.querySelector(".phx-tile-says").textContent = t[2];
-        var kb = b.querySelector(".phx-tile-key"); kb.textContent = t[3]; kb.setAttribute("aria-label", t[3] + ": " + t[1]);
-        b.addEventListener("click", function (e) { if (e.target.closest(".phx-gold")) return; go(t[0]); });
-        tiles.appendChild(b);
+      box = D.createElement("section"); box.className = "phx-home phx-atrium";
+      box.innerHTML = '<div class="phx-plaque phx-hero phx-hearth"><i class="phx-hearth-light" aria-hidden="true"></i><div class="phx-pl-words"><div class="phx-eyebrow"></div><h1 class="phx-title"></h1>' +
+        '<div class="phx-ask"><textarea class="phx-ask-in" rows="2" placeholder="What shall we work on?" aria-label="Write to a mind: Enter sends it to Chat"></textarea>' +
+        '<div class="phx-ask-bar"><span class="phx-chips"></span><button type="button" class="btn primary phx-ask-send" title="Send it to Chat" aria-label="Send it to Chat">↑</button></div></div>' +
+        '<div class="phx-keys"></div><p class="phx-hint">Press the golden tripod, and its fire answers.</p></div>' +
+        '<div class="phx-pl-art"></div></div>' +
+        '<div class="phx-cols"><div class="phx-card phx-left"><h2 class="phx-card-t">Where you left off</h2><ul></ul></div><div class="phx-card phx-minds"><h2 class="phx-card-t">Your minds</h2><ul></ul></div></div>' +
+        '<div class="phx-rooms" role="list"></div>';
+      box.querySelector(".phx-pl-art").appendChild(tripod3d(360) || goldLogo(210, "The Golden Tripod. Press it, and its fire answers.", null, "tripod", true));
+      var chips = box.querySelector(".phx-chips"), ta = box.querySelector(".phx-ask-in"), ask = box.querySelector(".phx-ask");
+      STARTS.forEach(function (st) {
+        var k = D.createElement("button"); k.type = "button"; k.className = "phx-chip"; k.textContent = st[0]; k.setAttribute("aria-label", st[0] + ": start the message with “" + st[1].trim() + "”");
+        k.addEventListener("click", function () { var v = ta.value || ""; ta.value = v.indexOf(st[1]) === 0 ? v : st[1] + v; ta.focus(); try { ta.setSelectionRange(ta.value.length, ta.value.length); } catch (e) {} ask.classList.add("phx-has");
+          k.classList.remove("phx-pop"); void k.offsetWidth; k.classList.add("phx-pop"); });
+        chips.appendChild(k);
       });
-      /* what Phaistos keeps, said once, plainly (as Carpe Diem says it is offline by design) */
-      var keep = D.createElement("div"); keep.className = "phx-keep";
-      keep.innerHTML = '<span class="phx-keep-mark" aria-hidden="true">\u2726</span><div><b>On this device</b><p>Your conversations, the minds you keep and your settings stay on this device.</p></div>';
-      box.appendChild(keep);
+      ta.addEventListener("input", function () { ask.classList.toggle("phx-has", !!ta.value.trim()); });
+      ta.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); askSend(box); } });
+      box.querySelector(".phx-ask-send").addEventListener("click", function () { askSend(box); });
+      var rooms = box.querySelector(".phx-rooms");
+      TILES.forEach(function (t, i) {
+        var b = D.createElement("button"); b.type = "button"; b.className = "phx-room"; b.setAttribute("role", "listitem"); b.setAttribute("data-room", t[0]); b.title = t[2];
+        b.appendChild(emblem(t[0], 50));
+        b.insertAdjacentHTML("beforeend", '<span class="phx-room-name"></span><sup class="phx-room-n" aria-hidden="true"></sup>');
+        b.querySelector(".phx-room-name").textContent = t[1]; b.querySelector(".phx-room-n").textContent = GREEK[i]; b.setAttribute("aria-label", t[1] + ": " + t[2]);
+        b.addEventListener("click", function () { go(t[0]); }); rooms.appendChild(b);
+      });
+      /* (3.9: no "On this device" card: her words, "the "On this device" card from the Home page makes no sense there and is just flat and
+         motionless, please remove it") */
       hx.parentNode.insertBefore(box, hx);
+      sky(box.querySelector(".phx-hero"), "hearth", 11);
     }
     setText(box, ".phx-eyebrow", today());
     var eb = box.querySelector(".phx-eyebrow"); if (eb && eb.title !== todayEn()) { eb.title = todayEn(); eb.setAttribute("lang", "la"); }
     var hello = say((D.getElementById("hxHello") || {}).textContent || "").trim();
     setText(box, ".phx-title", hello || greet());
-    setText(box, ".phx-lede", LEDE);
-    /* the next step is the page's own (it changes as a model is fetched): its words and its keys, mirrored here */
+    /* the next step is the page's own (it changes as a model is fetched): its keys, mirrored here */
     var nx = hx.querySelector(".hx-next"), keys = box.querySelector(".phx-keys");
     var src = nx ? [].filter.call(nx.querySelectorAll("button"), function (b) { return !b.hidden && b.style.display !== "none" && b.textContent.trim(); }) : [];
     var sig = src.map(function (b) { return b.textContent.trim(); }).join("|");
     if (keys.__sig !== sig) {
       keys.__sig = sig; keys.innerHTML = "";
-      src.forEach(function (b, i) {
-        var k = D.createElement("button"); k.type = "button"; k.className = "phx-key btn" + (i === 0 ? " gold primary" : ""); k.textContent = say(b.textContent.trim());
-        k.addEventListener("click", function () { b.click(); }); keys.appendChild(k);
+      src.slice(0, 3).forEach(function (b, i) {
+        var k = D.createElement("button"); k.type = "button"; k.className = "phx-key btn" + (i === 0 ? " gold primary" : ""); var full = say(b.textContent.trim());
+        k.innerHTML = '<span class="phx-kf"></span><span class="phx-ks" aria-hidden="true"></span>'; k.querySelector(".phx-kf").textContent = full; k.querySelector(".phx-ks").textContent = SHORT[full] || full;
+        k.setAttribute("aria-label", full); k.addEventListener("click", function () { b.click(); }); keys.appendChild(k);
       });
     }
-    var np = nx ? nx.querySelector("p") : null, note = np ? say(np.textContent.trim()) : "";
-    setText(box, ".phx-small", note); var pp = box.querySelector(".phx-paper"); if (pp && pp.hidden !== !note) pp.hidden = !note;
+    fitKeys(keys);
+    /* where you left off, and your minds: drawn again only when they change */
+    var cs = chatsNow(), csig = cs.map(function (x) { return x.c.id + ":" + x.t + ":" + titleOf(x.c); }).join("|"), ul = box.querySelector(".phx-left ul");
+    if (ul.__sig !== csig) {
+      ul.__sig = csig; ul.innerHTML = "";
+      if (!cs.length) ul.appendChild(emptyRow("No conversation yet: write one above, or open Chat.", "Start a conversation", "chat"));
+      cs.forEach(function (x) { ul.appendChild(row(x.c.kind === "code" ? "#ba9e69" : "#5f93c4", titleOf(x.c), whenWords(x.t), function () { openConv(x.c); }, "Open " + titleOf(x.c))); });
+    }
+    var mn = mindsNow(), live = !!(D.getElementById("enginePill") && D.getElementById("enginePill").classList.contains("live"));
+    var msig = mn.list.map(function (m) { return m.id + (m.id === mn.act ? "*" : "") + (m.fileState || ""); }).join("|") + (live ? "L" : ""), um = box.querySelector(".phx-minds ul");
+    if (um.__sig !== msig) {
+      um.__sig = msig; um.innerHTML = "";
+      if (!mn.list.length) um.appendChild(emptyRow("No mind yet: bring one onto this device.", "Bring in a mind", "models"));
+      mn.list.forEach(function (m) {
+        var on = m.id === mn.act, name = say(String(m.name || m.label || m.title || m.id));
+        um.appendChild(row(on ? (live ? "#2ea05a" : "#d08a1e") : "#9fb6cf", name, on ? (live ? "In use" : "Chosen") : (m.fileState === "ready" ? "Ready" : ""), function () { go("models"); }, name + (on ? ", the mind in use" : "")));
+      });
+    }
   }
+  /* 3.9: Home's keys stay in one row (her words, 30 November 2026: "I really detest the stacked column look for Phaistos' pages"): where the
+     row is tight, each key says it in fewer words, then a little smaller; never a second row */
+  var SHORT = { "Bring in your first model": "Bring in a model", "Take the guided tour": "Guided tour", "Read the short guide": "Short guide",
+    "Start a conversation": "Start a chat", "Bring in another model": "Another model" };
+  function fitKeys(keys) {
+    if (!keys || !keys.offsetParent) return;
+    keys.classList.remove("phx-tight", "phx-tighter");
+    if (keys.scrollWidth > keys.clientWidth + 1) keys.classList.add("phx-tight");
+    if (keys.scrollWidth > keys.clientWidth + 1) keys.classList.add("phx-tighter");
+  }
+  /* 3.9: a row of room tabs (Mentes, Settings, the Guide, Concordia) stays one row and slides sideways when it is wider than the page
+     (design.css .rm-tabs): its ends fade where more waits, a small raised arrow key there moves it along, and the tab chosen is brought
+     into view */
+  function slideState(t) {
+    var l = t.scrollLeft > 2, r = t.scrollLeft + t.clientWidth < t.scrollWidth - 2, a = t.__phxA;
+    if (t.classList.contains("phx-more-l") !== l) t.classList.toggle("phx-more-l", l);
+    if (t.classList.contains("phx-more-r") !== r) t.classList.toggle("phx-more-r", r);
+    if (!a) return;
+    a[0].classList.toggle("phx-on", l); a[1].classList.toggle("phx-on", r);
+    /* placed from the tabs' own box, against whatever box holds the keys (on a phone the row itself has none) */
+    var op = (l ? a[0] : r ? a[1] : null), ob = op && op.offsetParent; if (!ob) return;
+    var tr = t.getBoundingClientRect(), orr = ob.getBoundingClientRect(), top = Math.round(tr.top - orr.top + ob.scrollTop + (tr.height - 30) / 2) + "px";
+    a[0].style.left = Math.round(tr.left - orr.left + ob.scrollLeft - 4) + "px"; a[1].style.left = Math.round(tr.right - orr.left + ob.scrollLeft - 26) + "px";
+    a[0].style.top = top; a[1].style.top = top;
+  }
+  function bringIn(t, k) {
+    var kr = k.getBoundingClientRect(), tr = t.getBoundingClientRect(), m = 44;
+    if (kr.left < tr.left + m) t.scrollLeft -= tr.left + m - kr.left; else if (kr.right > tr.right - m) t.scrollLeft += kr.right - (tr.right - m);
+  }
+  function slides() {
+    [].forEach.call(D.querySelectorAll(".rm-tabs"), function (t) {
+      if (!t.offsetParent || !t.parentNode) return;
+      if (!t.__phxA) {
+        t.__phxA = ["\u2039", "\u203A"].map(function (g, i) {
+          var k = D.createElement("button"); k.type = "button"; k.className = "phx-slide " + (i ? "phx-slide-r" : "phx-slide-l"); k.textContent = g; k.tabIndex = -1;
+          k.setAttribute("aria-label", i ? "More tabs" : "The first tabs");
+          k.addEventListener("click", function () { var d = Math.max(120, t.clientWidth * 0.7) * (i ? 1 : -1); try { t.scrollBy({ left: d, behavior: "smooth" }); } catch (e) { t.scrollLeft += d; } });
+          t.parentNode.appendChild(k); return k;
+        });
+        t.addEventListener("scroll", function () { slideState(t); }, { passive: true });
+        t.addEventListener("click", function (e) { var k = e.target && e.target.closest && e.target.closest(".rm-tab"); if (k) bringIn(t, k); });
+        var on = t.querySelector('.rm-tab[aria-pressed="true"],.rm-tab[aria-selected="true"],.rm-tab.on,.rm-tab.active'); if (on) bringIn(t, on);
+      }
+      slideState(t);
+    });
+  }
+  var fitT = 0;
+  W.addEventListener("resize", function () { clearTimeout(fitT); fitT = setTimeout(function () { try { slides(); fitKeys(D.querySelector("#page-home .phx-keys")); } catch (e) {} }, 120); });
   function plaque(page, k, brow) {
     var sec = D.getElementById("page-" + page); if (!sec) return;
     var h = sec.querySelector(":scope > .page-title"), l = sec.querySelector(":scope > .lede"), pq = sec.querySelector(":scope > .phx-plaque");
@@ -347,6 +487,7 @@
       pq = D.createElement("div"); pq.className = "phx-plaque phx-full";
       pq.innerHTML = '<div class="phx-pl-words"><div class="phx-eyebrow"></div><h1 class="phx-title"></h1><p class="phx-lede"></p></div>';
       art(pq, k, 236); sec.insertBefore(pq, h || sec.firstChild);
+      sky(pq, page === "guide" ? "sea" : "ridge", page === "guide" ? 23 : 37);
     }
     setText(pq, ".phx-eyebrow", brow); setText(pq, ".phx-title", h ? h.textContent.trim() : ""); setText(pq, ".phx-lede", l ? say(l.textContent.trim()) : "");
   }
@@ -365,8 +506,8 @@
     });
   }
   function heads() {
-    var tm = D.querySelector("#page-models .tr-head"); if (tm) { art(tm, "models", 236); eyebrow(D.querySelector("#page-models .tr-words"), "Minds"); }
-    var tb = D.querySelector("#page-blend .bx-head"); if (tb) { art(tb, "blend", 236); eyebrow(D.querySelector("#page-blend .bx-words"), "Minds"); }
+    var tm = D.querySelector("#page-models .tr-head"); if (tm) { art(tm, "models", 236); eyebrow(D.querySelector("#page-models .tr-words"), "Minds"); sky(tm, "stars", 51); }
+    var tb = D.querySelector("#page-blend .bx-head"); if (tb) { art(tb, "blend", 236); eyebrow(D.querySelector("#page-blend .bx-words"), "Minds"); sky(tb, "ridge2", 67); }
     [].forEach.call(D.querySelectorAll("#page-blend .bx-steps li *"), function (e) { if (e.children.length) return; var n = ROMAN[(e.textContent || "").trim()]; if (n) e.textContent = n; });
     plaque("guide", "guide", "Help"); plaque("settings", "settings", "Help");
     /* (the chat box keeps its own small star: no gold drawing in it, at her word) */
@@ -421,7 +562,7 @@
     var acc = getComputedStyle(D.documentElement).getPropertyValue("--accent").trim(); if (!acc) return;
     var d = D.createElement("i"); d.style.color = acc; D.body.appendChild(d); var A = getComputedStyle(d).color; d.remove();
     [].forEach.call(D.querySelectorAll("button,[role=button],a.btn,.chip,.rm-tab,.rm-step"), function (e) {
-      if (!e.offsetParent || e.classList.contains("ph-keyfix") || e.classList.contains("rm-tab") || e.closest(".sio-orb,.phl,#sioStage,.brand,.phx-gold,.sticky-note,.tc-el,.rail-btn,.chat-grip")) return;   /* 3.8: never the logo, a note, the thought bubble's bar or a side key */
+      if (!e.offsetParent || e.classList.contains("ph-keyfix") || e.classList.contains("rm-tab") || e.closest(".sio-orb,.phl,#sioStage,.brand,.phx-gold,.sticky-note,.tc-el,.rail-btn,.chat-grip,.phx-slide")) return;   /* 3.8: never the logo, a note, the thought bubble's bar or a side key */
       var cs = getComputedStyle(e);
       if (cs.backgroundColor === A || (cs.backgroundImage || "").indexOf(A) >= 0 || cs.color === "rgb(255, 255, 255)") e.classList.add("ph-keyfix");
     });
@@ -508,6 +649,7 @@
     try { home(); } catch (e) {} try { heads(); } catch (e) {}
     try { if (q) q.forEach(rename); else rename(D.body); } catch (e) {}
     try { guide(); } catch (e) {} try { keys(); } catch (e) {} try { bar(); } catch (e) {} try { chooser(); } catch (e) {} try { carts(); } catch (e) {} try { side(); } catch (e) {}
+    try { slides(); } catch (e) {} try { fitKeys(D.querySelector("#page-home .phx-keys")); } catch (e) {}
     try { var now = Date.now(); if (q && q.length) q.forEach(function (x) { if (x && x.nodeType === 1) guard(x); }); if (!q || now - GT > 2500) { GT = now; guard(null); } } catch (e) {}   /* (its titles keep their serif now: the old turning of serif titles into sans is gone) */
     if (D.title !== "Phaistos") D.title = "Phaistos";
   }

@@ -83,17 +83,11 @@ def main():
     if os.path.exists(os.path.join(TAB, "phaistos_android_project")):
         # the tablet's own launcher icon is the same tile; the iPhone's is made from Phaistos's pictures, as the home screen's is
         pass
-    from make_phaistos import pictures_of
-    import base64
-    pic = pictures_of("phi")
-    raw = base64.b64decode(pic["tile512"].split(",", 1)[1])
-    from PIL import Image
-    import io
-    tile = Image.open(io.BytesIO(raw)).convert("RGBA").resize((1024, 1024), Image.LANCZOS)
-    # an iPhone icon has no transparency: the tile on its own ground
-    bg = Image.new("RGBA", (1024, 1024), (247, 251, 254, 255))
-    bg.alpha_composite(tile)
-    bg.convert("RGB").save(os.path.join(proj, "Phaistos", "Assets.xcassets", "AppIcon.appiconset", "icon-1024.png"), "PNG", optimize=True)
+    # 3.9: the icon is the Carved Phi in its own gold, large, on the light pearl porcelain of the 3D medallions (pearl_icon.py); never the
+    # yellow tile with a small logo of 3.7 (her words: "why did you add this stupid yellow background instead of the gold ... bring it back
+    # now for the Iphone builds or at least replace it with the light pearl design of Phaistos 3D headers")
+    import pearl_icon
+    pearl_icon.icon(os.path.join(proj, "Phaistos", "Assets.xcassets", "AppIcon.appiconset", "icon-1024.png"))
     # the page, the tools the build uses, the models list and the papers
     shutil.copy2("/home/user/Phaistos-Mac/phaistos.html", os.path.join(OUT, "phaistos.html"))
     tools = os.path.join(OUT, "tools")

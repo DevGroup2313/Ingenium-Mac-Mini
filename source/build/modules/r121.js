@@ -101,7 +101,7 @@ var SC=SupportCore.create({app:"ingenium",appName:function(){try{return ingAppNa
     {id:"end",when:"end",icon:"🌙",en:"End of the day",steps:[{en:"Write where the work stopped, in one line"},{en:"Empty your head into the Inbox"},{en:"Choose tomorrow’s first small step"}]}];},
   lowActs:function(box,k){box.appendChild(k.btn("⏱ Just start · 2 min","primary",function(){SC.justStart();}));
     if(SC.on("focus"))box.appendChild(k.btn("🎧 Open the Focus room","ghost",function(){SC.openFocus();}));
-    box.appendChild(k.btn("🌿 I need quiet","ghost",function(){quietOpen();}));},
+    box.appendChild(k.btn("🕊️ I need quiet","ghost",function(){quietOpen();}));},
   applyLow:apply});
 
 /* ---------- the module's cards in Ingenium's Focus grid ---------- */

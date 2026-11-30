@@ -1654,6 +1654,109 @@ edit('onThink:function(t){try{if(t&&typeof LX.onThink==="function")LX.onThink(t)
      'onThink:function(t){try{if(t&&typeof LX.onThink==="function")LX.onThink(t);}catch(_e){}},onRead:function(p){try{if(typeof LX.onRead==="function")LX.onRead(p);}catch(_e){}}})',
      "7.75 lxAsk hands on how far the engine has read")
 
+# ---- 8.20 (30 November 2026): the Quiet screen's side key is a dove, as Phaistos's is. Her words: "I really like the bird emoji for the Quiet
+#      Screen room from Phaistos and I want you to replace the leaf emoji from all of the apps buttons starting with Ingenium and Clavis" ----
+edit('<button class="rail-btn" id="fabQuiet" title="Quiet screen" aria-label="Quiet screen"><span>\U0001F33F</span></button>',
+     '<button class="rail-btn" id="fabQuiet" title="Quiet screen" aria-label="Quiet screen"><span>\U0001F54A\uFE0F</span></button>',
+     "8.20 the Quiet screen's key is a dove")
+# ---- 8.20 (30 November 2026): Copy the whole field, Copy whole note and Select all, at the root. Her words: "The "Copy the whole field"
+#      function on the right click copy/paste panels does not work. I tried to use it on the sticky notes to copy what I had typed to paste
+#      it into this chat's textbox and nothing appeared. I want that fixed as well please. The "Select all" function also seems to not work.
+#      There might be a bug in the panels, please investigate and fix all of these issues at the root so that this does not happen again."
+#      Found: both panels copied first inside the press (the browser's own copy) and went through the app only when that copy said no. In
+#      the Mac app's web view the browser's copy can say yes and still keep the words from the system's clipboard, so nothing reached the
+#      other app. Now every copy also goes through the app itself wherever there is an app (the Mac's, Windows's, the tablet's and the
+#      iPhone's own clipboard), and says "Copied". A press on a panel's key never moves the selection, and Select all is laid again once the
+#      panel has gone, where a web view moves the selection as it closes. ----
+edit("""  function copyText(txt, after){
+    var w=clipFn('__ingClipWrite');
+    if(nativeCopy(txt)){ try{ window.__ingLastCopy={how:'press',n:txt.length}; }catch(e){} }
+    else if(w){ try{ w(txt).then(function(){},function(){ legacyCopy(txt); }); }catch(e){ legacyCopy(txt); } }
+    else if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){},function(){ legacyCopy(txt); }); }
+    else { legacyCopy(txt); }""",
+     """  function copyText(txt, after){
+    var w=clipFn('__ingClipWrite'), nat=nativeCopy(txt);
+    if(nat){ try{ window.__ingLastCopy={how:'press',n:txt.length}; }catch(e){} }
+    if(w){ try{ w(txt).then(function(){ try{ window.__ingLastCopy={how:'app',n:txt.length}; }catch(e){} },function(){ if(!nat) legacyCopy(txt); }); }catch(e){ if(!nat) legacyCopy(txt); } }
+    else if(!nat&&navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){},function(){ legacyCopy(txt); }); }
+    else if(!nat){ legacyCopy(txt); }
+    try{ if(txt&&window.ingToast) window.ingToast(after==='cut'?'Cut':'Copied'); }catch(e){}""",
+     "8.20 the panel copies through the app too, and says so")
+edit("""  function selectAll(){
+    if(!target) return;
+    target.focus();
+    if(target.tagName==='TEXTAREA'||target.tagName==='INPUT'){ target.setSelectionRange(0,(target.value||'').length); return; }
+    try{ var r=document.createRange(); r.selectNodeContents(target);
+      var sel=window.getSelection(); sel.removeAllRanges(); sel.addRange(r); }catch(e){}
+  }""",
+     """  function selectAll(){
+    if(!target) return;
+    var t0=target;
+    function lay(){
+      try{ t0.focus({preventScroll:true}); }catch(e){ try{ t0.focus(); }catch(e2){} }
+      if(t0.tagName==='TEXTAREA'||t0.tagName==='INPUT'){ try{ t0.setSelectionRange(0,(t0.value||'').length); }catch(e){} return; }
+      try{ var r=document.createRange(); r.selectNodeContents(t0); var sel=window.getSelection(); sel.removeAllRanges(); sel.addRange(r); }catch(e){}
+      try{ if(!String(window.getSelection()||'').length) document.execCommand('selectAll',false,null); }catch(e){}
+    }
+    lay(); setTimeout(lay,0); setTimeout(lay,80);
+  }""", "8.20 Select all is laid again once the panel has gone")
+edit("""      b.onclick=function(){ if(b.getAttribute('aria-disabled')==='true') return; try{ it.act(); }catch(e){} if(!it.keepOpen) close(); };""",
+     """      b.onmousedown=function(ev){ ev.preventDefault(); };
+      b.onclick=function(){ if(b.getAttribute('aria-disabled')==='true') return; try{ it.act(); }catch(e){} if(!it.keepOpen) close(); };""",
+     "8.20 a press on the panel's keys never moves the selection")
+edit("""function copyText(txt){var f=clipFn("__ingClipWrite");
+      try{var ta0=document.createElement("textarea");ta0.value=txt;ta0.setAttribute("readonly","");ta0.style.cssText="position:fixed;left:-9999px;top:0;opacity:0";document.body.appendChild(ta0);ta0.select();var ok0=document.execCommand("copy");ta0.remove();if(ok0)return;}catch(e){}
+      if(f){try{f(txt).catch(function(){legacyCopy(txt);});return;}catch(e){}}""",
+     """function copyText(txt){var f=clipFn("__ingClipWrite"),ok0=false;
+      try{var ta0=document.createElement("textarea");ta0.value=txt;ta0.setAttribute("readonly","");ta0.style.cssText="position:fixed;left:-9999px;top:0;opacity:0";document.body.appendChild(ta0);ta0.select();ok0=document.execCommand("copy");ta0.remove();}catch(e){}
+      try{if(txt&&window.ingToast)window.ingToast("Copied");}catch(e){}
+      if(f){try{f(txt).catch(function(){if(!ok0)legacyCopy(txt);});return;}catch(e){}}
+      if(ok0)return;""",
+     "8.20 the edit panel copies through the app too, and says so")
+edit("""function selectAll(ed){
+      try{if(ed&&(ed.tagName==="INPUT"||ed.tagName==="TEXTAREA")){ed.focus();ed.select();return;}
+        if(ed){ed.focus();var r=document.createRange();r.selectNodeContents(ed);var s=window.getSelection();s.removeAllRanges();s.addRange(r);}}catch(e){}}""",
+     """function selectAll(ed){
+      function lay(){try{if(ed&&(ed.tagName==="INPUT"||ed.tagName==="TEXTAREA")){ed.focus();ed.select();return;}
+        if(ed){ed.focus();var r=document.createRange();r.selectNodeContents(ed);var s=window.getSelection();s.removeAllRanges();s.addRange(r);
+          if(!String(s||"").length)document.execCommand("selectAll",false,null);}}catch(e){}}
+      lay();setTimeout(lay,0);setTimeout(lay,80);}""",
+     "8.20 the edit panel's Select all is laid again once the panel has gone")
+
+# ---- 8.20 (30 November 2026): Schedae's papers, as many as Inkwell's and Carpe Diem's. Her words: "I want the Wisteria shade and the
+#      Aubergine or dark plum from Clavis to also be added to Phaistos' and Ingenium's sticky notes colour shades as well. I want their colour
+#      shade list to be as expanded as Inkwell's sticky notes colours are expanded to reflect my all of my other apps' colour shades". Four
+#      papers join Ingenium's six: Wisteria (Aubergine by night, Clavis's), Hydrangea (Twilight), Orchid (Mulberry) and Heather (Dusk),
+#      each its own night face; the swatches stand six to a row, as Carpe Diem's do. ----
+edit('{id:"sage", name:"Sage", night:"Moss", bg:"linear-gradient(180deg, #e6efe2, #d3e3cc)"}];',
+     '{id:"sage", name:"Sage", night:"Moss", bg:"linear-gradient(180deg, #e6efe2, #d3e3cc)"},\n'
+     '  {id:"wisteria", name:"Wisteria", night:"Aubergine", bg:"linear-gradient(180deg, #ebe2f5, #dccdef)"},\n'
+     '  {id:"hydrangea", name:"Hydrangea", night:"Twilight", bg:"linear-gradient(180deg, #e3e5f8, #d2d5f1)"},\n'
+     '  {id:"orchid", name:"Orchid", night:"Mulberry", bg:"linear-gradient(180deg, #f5e2f0, #eacfe4)"},\n'
+     '  {id:"heather", name:"Heather", night:"Dusk", bg:"linear-gradient(180deg, #ece8ee, #ddd7e1)"}];',
+     "8.20 four more papers")
+edit('var STICKY_FLAT={violet:"#efe7fb",ivory:"#fbf7ee",gold:"#f7eccb",sky:"#e4ebf8",rose:"#f8e4ec",sage:"#e6efe2"};',
+     'var STICKY_FLAT={violet:"#efe7fb",ivory:"#fbf7ee",gold:"#f7eccb",sky:"#e4ebf8",rose:"#f8e4ec",sage:"#e6efe2",wisteria:"#ebe2f5",hydrangea:"#e3e5f8",orchid:"#f5e2f0",heather:"#ece8ee"};',
+     "8.20 the four papers' flat faces")
+edit('var VALID_NOTE_IDS={ivory:1,gold:1,sky:1,rose:1,sage:1,violet:1};',
+     'var VALID_NOTE_IDS={ivory:1,gold:1,sky:1,rose:1,sage:1,violet:1,wisteria:1,hydrangea:1,orchid:1,heather:1};',
+     "8.20 a note keeps its new paper when the app opens again")
+edit('body[data-theme="night"] [data-sn-col="violet"],body[data-theme="night"] [data-paper-dot="violet"]{background:#2e2442 !important}',
+     'body[data-theme="night"] [data-sn-col="violet"],body[data-theme="night"] [data-paper-dot="violet"]{background:#2e2442 !important}'
+     ' body[data-theme="night"] [data-sn-col="wisteria"],body[data-theme="night"] [data-paper-dot="wisteria"]{background:#34203b !important}'
+     ' body[data-theme="night"] [data-sn-col="hydrangea"],body[data-theme="night"] [data-paper-dot="hydrangea"]{background:#222845 !important}'
+     ' body[data-theme="night"] [data-sn-col="orchid"],body[data-theme="night"] [data-paper-dot="orchid"]{background:#3b1e37 !important}'
+     ' body[data-theme="night"] [data-sn-col="heather"],body[data-theme="night"] [data-paper-dot="heather"]{background:#2c2830 !important}'
+     ' .col-row{display:grid !important;grid-template-columns:repeat(6,max-content);gap:8px 7px !important}',
+     "8.20 the four papers by night, and the swatches six to a row")
+edit("""    '230,239,226': { p:'#213328', e:'#15221a', n:'Moss' }
+  };""", """    '230,239,226': { p:'#213328', e:'#15221a', n:'Moss' },
+    '235,226,245': { p:'#34203b', e:'#221527', n:'Aubergine' },
+    '227,229,248': { p:'#222845', e:'#151a2e', n:'Twilight' },
+    '245,226,240': { p:'#3b1e37', e:'#271324', n:'Mulberry' },
+    '236,232,238': { p:'#2c2830', e:'#1c1920', n:'Dusk' }
+  };""", "8.20 the four papers' night faces when the night comes")
+
 for old, new, label, times in EDITS:
     n = out.count(old)
     if n != times:

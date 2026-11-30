@@ -281,6 +281,13 @@ function help(){var P=W.IngHelp&&IngHelp.pages;if(!P||typeof P!=="object")return
 
 /* ================= 5. the Guide: what is new, Folders, the Career Studio, the models ================= */
 var NEW=[
+  ["8.20", "Copy the whole field, Copy whole note and Select all work in the right-click panel again: every copy now goes through the app itself as well, so the words reach your other apps on a Mac too, and a small Copied says so. Select all holds its selection once the panel has closed."],
+  ["8.20", "Schedae is organised: your notes stand in their days (Today, Yesterday, Earlier this week, Earlier this month, Older), each with the day and hour it was written, and filters work with the search: when, pinned or put away, the paper, and the order (newest, oldest, A to Z)."],
+  ["8.20", "A note's typeface and size: an Aa key beside B, I and U opens a small card with four typefaces and five sizes, kept with the note; the right-click panel on a note offers it too."],
+  ["8.20", "Four more papers for your notes: Wisteria (Aubergine by night), Hydrangea (Twilight), Orchid (Mulberry) and Heather (Dusk), ten in all, the swatches six to a row."],
+  ["8.20", "Where you were, and every thought that comes back on the screen, can be held and moved anywhere in the window; the next one comes where you last laid one."],
+  ["8.20", "Memories are folded into a key: the long tray across the top of the conversation is gone, and a Memories key beside Controls shows how many went with the answer; pressed, the list rises under it and folds away again."],
+  ["8.20", "The Quiet screen's side key is a dove."],
   ["8.19", "Links open again: every link to another site, the sites on Mentes's Find models and their Sign in keys among them, opens in your computer's browser. On a Mac no link had opened: each was handed on in a way the Mac's window drops without a word."],
   ["8.19", "A link pressed inside one of the apps Ingenium carries opens in your browser too, one at a time.", "desk"],
   ["8.19", "On a computer, Ingenium no longer takes another of your apps for itself as it starts: it reads the name of the app that answers at its address, and if another app holds that address it says which one to quit, instead of closing without a word or opening without your work."],

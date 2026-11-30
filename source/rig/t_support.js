@@ -70,7 +70,7 @@ const ok = (c, m, d) => { console.log((c ? 'PASS ' : 'FAIL ') + m + (d !== undef
     acts: [...document.querySelectorAll('#fxLowHost button')].map(b => b.textContent), rt: document.getElementById('fxRoutinesHost').hidden, time: getComputedStyle(document.getElementById('fxTimeCard')).display,
     today: [...document.querySelectorAll('#fxTodayHost .sc-txt')].map(x => x.textContent), stored: JSON.stringify(state.supportCore.low) }));
   ok(low.attr && low.host && /A low-energy day/.test(low.h) && low.rt && low.time === 'none', 'a low day shows its card at the top and leaves out Routines and Time', JSON.stringify(low));
-  ok(low.acts.join('|') === '⏱ Just start · 2 min|🎧 Open the Focus room|🌿 I need quiet|Show everything again' && low.today.length === 3 && !low.today.some(t => /focus session|thoughts? wait/.test(t)),
+  ok(low.acts.join('|') === '⏱ Just start · 2 min|🎧 Open the Focus room|🕊️ I need quiet|Show everything again' && low.today.length === 3 && !low.today.some(t => /focus session|thoughts? wait/.test(t)),
     'it offers one small start, and Today keeps only what is essential', JSON.stringify({ a: low.acts, t: low.today }));
   await p.evaluate(() => window.scrollTo(0, 0)); await p.evaluate(() => document.getElementById('page-focus').scrollIntoView()); await p.waitForTimeout(300);
   await p.screenshot({ path: OUT + '/low-day.png' });

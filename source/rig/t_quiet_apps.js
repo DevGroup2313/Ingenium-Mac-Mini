@@ -112,7 +112,7 @@ async function sideKey(p, where) {
     return { label: k.getAttribute('aria-label'), title: k.getAttribute('title'), tag: k.tagName, w: Math.round(kr.width), h: Math.round(kr.height), x: Math.round(kr.x), y: Math.round(kr.y),
       inView: kr.left >= 0 && kr.top >= 0 && kr.right <= innerWidth && kr.bottom <= innerHeight, vis: cs.display !== 'none' && cs.visibility !== 'hidden' && +cs.opacity > 0.5,
       onTop: !!(top && k.contains(top)), hits, glyph: (k.textContent || '').trim() }; }, S);
-  ok(r && r.vis && r.inView && r.w >= 40 && r.h >= 40, where + ': the 🌿 key is shown at the side, in view, at least 40 px', r && { x: r.x, y: r.y, w: r.w, h: r.h, glyph: r.glyph });
+  ok(r && r.vis && r.inView && r.w >= 40 && r.h >= 40, where + ': the dove key is shown at the side, in view, at least 40 px', r && { x: r.x, y: r.y, w: r.w, h: r.h, glyph: r.glyph });
   ok(r && r.tag === 'BUTTON' && r.label === W.name && r.title === W.name, where + ': it is a button named "Quiet screen"', r && { label: r.label, title: r.title });
   ok(r && r.onTop && r.hits.length >= 3 && r.hits.every(h => h.overlap === 0 && !h.mineOnTop), where + ': it covers none of the other side keys and none covers it', r && r.hits);
   return r;

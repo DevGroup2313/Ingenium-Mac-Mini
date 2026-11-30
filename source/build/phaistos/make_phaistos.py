@@ -28,7 +28,7 @@ import base64, hashlib, io, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import no_purple as NP  # noqa: E402
-VERSION = "3.8"  # the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
+VERSION = "3.9"  # the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
 LEDE = "Your quiet place on this device to talk, write code and choose the minds that help you."
 # (the lettering a neutral charcoal: a brown-black turned olive by night on the large dark surfaces it also coloured)
 INK, INK2, INK3, SHADE = "#252525", "#555452", "#868480", "60,50,30"
@@ -78,7 +78,10 @@ def navy_night(css):
 
     def rule(m):
         sel, body = m.group(1), m.group(2)
-        if "--phx-own" in body or not re.search(r'data-theme="night"|data-theme=night|\.night\b|ib-night|ild-night|night="1"|-night\b|-dark\b', sel):
+        bare = re.sub(r':not\(\[data-theme="?night"?\]\)', "", sel)   # 3.9: a rule for the day ("not night") is never a night rule
+        if "sticky-note" in sel or "data-sn-col" in sel or "data-paper-dot" in sel:
+            return m.group(0)   # 3.9: Schedae's notes keep Ingenium's own template, by day and by night (her words: "You need to match Ingenium's template and format")
+        if "--phx-own" in body or not re.search(r'data-theme="night"|data-theme=night|\.night\b|ib-night|ild-night|night="1"|-night\b|-dark\b', bare):
             return m.group(0)
         body = re.sub(r"#[0-9a-fA-F]{6}(?![0-9a-fA-F])|#[0-9a-fA-F]{3}(?![0-9a-fA-F])", hx, body)
         body = re.sub(r"(rgba?)\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)", rg, body)
@@ -303,7 +306,15 @@ PAPERS = [  # id, day name, night name, day top, day foot, night face, night edg
     ("gold", "Gilded", "Lamplight", "#f8efd3", "#ecdeb3", "#dcc58f", "#b39a64"),
     ("sky", "Morning haze", "Deep harbour", "#e8f6f8", "#d3ebf0", "#163a44", "#0e272e"),
     ("rose", "Blush", "Wine-dark", "#fceef1", "#f5dce3", "#401c24", "#2a1217"),
-    ("sage", "Olive leaf", "Olive grove", "#eef2e4", "#dfe7cf", "#2c3522", "#1d2416")]
+    ("sage", "Olive leaf", "Olive grove", "#eef2e4", "#dfe7cf", "#2c3522", "#1d2416"),
+    # 3.9: four more, from her other apps, as many as Inkwell's (her words, 30 November 2026: "I want a lavender colour added to Phaistos'
+    # sticky notes colour shades with its own Night mode colour, add the purple colour shades from Ingenium's sticky notes. I want the
+    # Wisteria shade and the Aubergine or dark plum from Clavis to also be added ... while keeping Phaistos' own colour palette at its core")
+    ("lavender", "Lavender", "Amethyst", "#eee6fa", "#e1d5f5", "#2f2545", "#1f182e"),
+    ("wisteria", "Wisteria", "Aubergine", "#ebe2f5", "#dccdee", "#34203b", "#221527"),
+    ("hydrangea", "Hydrangea", "Twilight", "#e3e5f8", "#d2d5f1", "#222845", "#151a2e"),
+    ("orchid", "Orchid", "Mulberry", "#f5e2f0", "#eacfe4", "#3b1e37", "#271324")]
+PURPLE_OK = ("lavender", "wisteria", "hydrangea", "orchid")   # the papers she asked for in purple's hues, by name
 
 
 def papers(s, log):
@@ -316,15 +327,31 @@ def papers(s, log):
     day = "var DAY = {\n" + ",\n".join("    '%s': { p:'%s', e:'%s', n:'%s' }" % (rgbt(t), p_, e, b) for i, a, b, t, f, p_, e in PAPERS) + "\n  };"
     s, n3 = re.subn(r"var DAY = \{\n    '[0-9,]+': \{ p:[\s\S]*?\n  \};", lambda m: day, s, count=1)
     night = {i: p_ for i, _, _, _, _, p_, _ in PAPERS}
-    s, n4 = re.subn(r'(body\[data-theme="night"\] \[data-sn-col="(\w+)"\],body\[data-theme="night"\] \[data-paper-dot="\2"\]\{)background:#[0-9a-fA-F]{6}( !important\})',
-                    lambda m: m.group(1) + "--phx-own:1;background:" + night.get(m.group(2), "#183252") + m.group(3), s)
-    for _, _, _, _, _, p_, e in PAPERS:   # (a night paper never in purple's hues, or the builder would move it)
-        for c in (p_, e):
-            if NP.is_purple(*(int(c[i:i + 2], 16) for i in (1, 3, 5))):
+    found = set()
+    def nightrule(m):
+        found.add(m.group(2))
+        return m.group(1) + "--phx-own:1;background:" + night.get(m.group(2), "#183252") + m.group(3)
+    s, n4 = re.subn(r'(body\[data-theme="night"\] \[data-sn-col="(\w+)"\],body\[data-theme="night"\] \[data-paper-dot="\2"\]\{)background:#[0-9a-fA-F]{6}( !important\})', nightrule, s)
+    # 3.9: the papers she asked for in purple's hues stay as they are (their exact colours only); every other night paper is never in
+    # purple's hues, or the builder would move it
+    for i_, _, _, t, f, p_, e in PAPERS:
+        for c in (t, f, p_, e):
+            rgb = tuple(int(c[i:i + 2], 16) for i in (1, 3, 5))
+            if i_ in PURPLE_OK:
+                NP.ALLOW.add(rgb)
+            elif i_ not in PURPLE_OK and c in (p_, e) and NP.is_purple(*rgb):
                 sys.exit("make_phaistos.py: the night paper %s is a purple" % c)
-    if (n1, n2, n3) != (1, 1, 1) or n4 != 6:
-        sys.exit("make_phaistos.py: Schedae's papers were not all found (%d %d %d %d)" % (n1, n2, n3, n4))
-    log("  Schedae's papers: Phaistos's own six, named by day and by night")
+    # every paper is a note's own colour, kept when the app opens again (the page knew only its first six)
+    ids = "var VALID_NOTE_IDS={" + ",".join("%s:1" % x[0] for x in PAPERS) + "};"
+    s, n5 = re.subn(r"var VALID_NOTE_IDS=\{[^}]*\};", lambda m: ids, s, count=1)
+    # the new papers' night faces, beside the first six's
+    extra = "".join('body[data-theme="night"] [data-sn-col="%s"],body[data-theme="night"] [data-paper-dot="%s"]{--phx-own:1;background:%s !important}' % (i_, i_, p_)
+                    for i_, _, _, _, _, p_, _ in PAPERS if i_ not in found)   # (the papers the page it is made from has no night rule for)
+    k = s.find("</head>")
+    s = s[:k] + '<style id="phaistos-papers">' + extra + "</style>\n" + s[k:]
+    if (n1, n2, n3, n5) != (1, 1, 1, 1) or n4 < 6 or not {"violet", "ivory", "gold", "sky", "rose", "sage"} <= found:
+        sys.exit("make_phaistos.py: Schedae's papers were not all found (%d %d %d %d %d)" % (n1, n2, n3, n4, n5))
+    log("  Schedae's papers: Phaistos's own six and four from her other apps (%d in all), named by day and by night" % len(PAPERS))
     return s
 # colours chosen one by one, where moving by lightness alone would lose a difference that matters
 CHOSEN = [('color:"#708"', 'color:"#1e3a8a"'),                     # the code's keywords: navy (CodeMirror's own were purple)
@@ -484,12 +511,46 @@ def build(gift, out, key="tripod", log=print):
     i = s.find("</head>")
     s = s[:i] + '<style id="phaistos-look">' + css + "\n" + look + "\n" + court + "</style>\n" + s[i:]
     i = s.rfind("</body>")
+    # 3.9: Cambridge winter nights in the nature sounds (her words, 30 November 2026: "Cambridge Winter nights is missing from Phaistos nature
+    # sounds from the Display panel, this needs to be fixed"): her own recording, which the Gift edition leaves out, carried here at her word,
+    # checked against nature/nature.json as the master edition checks it
+    # (never by importing build_page.py: importing it runs a whole build of the other app's page)
+    r423 = open(os.path.join(os.path.dirname(HERE), "modules", "r423.js"), encoding="utf-8").read()
+    if r423.count('/*ING_CAMBRIDGE*/""') != 1:
+        sys.exit("make_phaistos.py: modules/r423.js: its place for the recording is not there once")
+    nj = json.load(open(os.path.join(os.path.dirname(HERE), "nature", "nature.json"), encoding="utf-8"))["cambridge"]
+    nb = open(os.path.join(os.path.dirname(HERE), "nature", nj["file"]), "rb").read()
+    if len(nb) != nj["bytes"] or hashlib.sha256(nb).hexdigest() != nj["sha256"]:
+        sys.exit("make_phaistos.py: nature/%s: its size or fingerprint does not match nature.json" % nj["file"])
+    r423 = r423.replace('/*ING_CAMBRIDGE*/""', '"' + base64.b64encode(nb).decode("ascii") + '"', 1)
+    r423 = r423.replace("Your own recording in Cambridge: a strong winter wind", "Recorded in Cambridge: a strong winter wind")
+    s = s[:i] + r423 + "\n" + s[i:]
+    i = s.rfind("</body>")
+    log("  Cambridge winter nights: carried in the nature sounds")
     # 3.8: the Golden Tripod in true 3D (tripod3d.js) and the library that draws it (three.js r128, MIT licence, kept whole with its notice)
     three = open(os.path.join(HERE, "vendor", "three.min.js"), encoding="utf-8").read()
     t3d = open(os.path.join(HERE, "tripod3d.js"), encoding="utf-8").read()
     if "SPDX-License-Identifier: MIT" not in three[:400]:
         sys.exit("make_phaistos.py: vendor/three.min.js has lost its licence notice")
-    s = (s[:i] + '<script id="phaistos-three">' + three.replace("</script", "<\\/script") + '</script>\n<script id="phaistos-tripod">' + t3d.replace("</script", "<\\/script") + '</script>\n' + s[i:])
+    # 3.9: the starry night behind the 3D drawings by night (sky.js), drawn in the fire's own loop, over the real land seen from the palace
+    # (night_render.py's pictures: renders/night, far and near for each view, and their measures in night.json)
+    skyjs = open(os.path.join(HERE, "sky.js"), encoding="utf-8").read()
+    nd = os.path.join(HERE, "renders", "night")
+    nmeta = json.load(open(os.path.join(nd, "night.json"), encoding="utf-8"))
+    night = {}
+    for view, meta in nmeta.items():
+        pair = {}
+        for part in ("far", "near"):
+            raw = open(os.path.join(nd, "%s_%s.webp" % (view, part)), "rb").read()
+            pair[part] = "data:image/webp;base64," + base64.b64encode(raw).decode("ascii")
+        pair["meta"] = meta
+        night[view] = pair
+    if sorted(night) != ["hearth", "ridge", "ridge2", "sea"]:
+        sys.exit("make_phaistos.py: renders/night does not hold the four views (%s)" % ", ".join(sorted(night)))
+    skyjs = "window.PHX_NIGHT=" + json.dumps(night, separators=(",", ":")) + ";\n" + skyjs
+    log("  the night's land: %d views from the palace, %d KB" % (len(night), sum(len(v["far"]) + len(v["near"]) for v in night.values()) // 1024))
+    s = (s[:i] + '<script id="phaistos-three">' + three.replace("</script", "<\\/script") + '</script>\n<script id="phaistos-tripod">' + t3d.replace("</script", "<\\/script") + '</script>\n'
+         + '<script id="phaistos-sky">' + skyjs.replace("</script", "<\\/script") + '</script>\n' + s[i:])
     i = s.rfind("</body>")
     s = (s[:i] + '<style id="phaistos-design">' + design + '</style>\n<script id="phaistos-phl">' + phl.replace("</", "<\\/") + "</script>\n<script id=\"phaistos-run\">"
          + run.replace("</script", "<\\/script") + "</script>\n" + s[i:])

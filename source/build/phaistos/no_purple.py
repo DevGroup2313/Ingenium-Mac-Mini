@@ -29,7 +29,16 @@ def hue_of(r, g, b):
     return colorsys.rgb_to_hls(r / 255, g / 255, b / 255)[0] * 360
 
 
+# 3.9 (30 November 2026): colours she asked for by name, kept as they are wherever they are written (Schedae's lavender, wisteria,
+# hydrangea and orchid papers and their night faces; her words: "I want a lavender colour added to Phaistos' sticky notes colour shades
+# with its own Night mode colour, add the purple colour shades from Ingenium's sticky notes. I want the Wisteria shade and the Aubergine
+# or dark plum from Clavis to also be added"). make_phaistos.py fills it with those papers' exact colours and nothing else.
+ALLOW = set()
+
+
 def is_purple(r, g, b):
+    if (r, g, b) in ALLOW:
+        return False
     return max(r, g, b) - min(r, g, b) >= SEEN and LO <= hue_of(r, g, b) <= HI
 
 
