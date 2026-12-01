@@ -28,7 +28,7 @@ import base64, hashlib, io, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import no_purple as NP  # noqa: E402
-VERSION = "3.13"  # the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
+VERSION = "3.15"  # the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
 LEDE = "Your quiet place on this device to talk, write code and choose the minds that help you."
 # (the lettering a neutral charcoal: a brown-black turned olive by night on the large dark surfaces it also coloured)
 INK, INK2, INK3, SHADE = "#252525", "#555452", "#868480", "60,50,30"
@@ -619,7 +619,7 @@ def build(gift, out, key="phi", log=print):
     def setof(fmt, keys):
         out = {}
         for m in ("", "_s"):
-            for f in ("", "_b", "_n"):
+            for f in ("", "_b", "_n", "_bn"):
                 d = {k: uri(fmt % (k, m + f), "image/webp") for k in keys if os.path.exists(os.path.join(rd, fmt % (k, m + f)))}
                 if d:
                     out[m + f] = d
@@ -635,7 +635,7 @@ def build(gift, out, key="phi", log=print):
     # 3.13: every picture of the gold there, in both metals and every face, or nothing is made (3.12 went out with none: blank doors on Home)
     lack = [nm for nm in ("phi", "tripod") if not all(m in frames.get(nm, {}) for m in ("", "_s"))]
     for kind, keys in (("emblems", EMB), ("houses", "VSMFO")):
-        for face in ("", "_b", "_n", "_s", "_s_b", "_s_n"):
+        for face in ("", "_b", "_n", "_bn", "_s", "_s_b", "_s_n", "_s_bn"):
             got = gold[kind].get(face, {})
             lack += ["%s%s %s" % (kind, face, k) for k in keys if k not in got]
     if lack:
@@ -694,46 +694,58 @@ def build(gift, out, key="phi", log=print):
     t3d = open(os.path.join(HERE, "tripod3d.js"), encoding="utf-8").read()
     if "SPDX-License-Identifier: MIT" not in three[:400]:
         sys.exit("make_phaistos.py: vendor/three.min.js has lost its licence notice")
-    # 3.9: the starry night behind the 3D drawings by night (sky.js), drawn in the fire's own loop, over the real land seen from the palace
-    # (night_render.py's pictures: renders/night, far and near for each view, and their measures in night.json)
-    skyjs = open(os.path.join(HERE, "sky.js"), encoding="utf-8").read()
-    nd = os.path.join(HERE, "renders", "night")
-    nmeta = json.load(open(os.path.join(nd, "night.json"), encoding="utf-8"))
-    night = {}
-    for view, meta in nmeta.items():
-        pair = {}
-        for part in ("far", "near"):
-            raw = open(os.path.join(nd, "%s_%s.webp" % (view, part)), "rb").read()
-            pair[part] = "data:image/webp;base64," + base64.b64encode(raw).decode("ascii")
-        pair["meta"] = meta
-        night[view] = pair
-    if sorted(night) != ["hearth", "ridge", "ridge2", "sea", "summit"]:
-        sys.exit("make_phaistos.py: renders/night does not hold the five views (%s)" % ", ".join(sorted(night)))
-    skyjs = "window.PHX_NIGHT=" + json.dumps(night, separators=(",", ":")) + ";\n" + skyjs
-    # 3.11: the Hearth's own land by day (night_render.py --day: renders/day, its measures in day.json)
-    dd_ = os.path.join(HERE, "renders", "day")
-    dmeta = json.load(open(os.path.join(dd_, "day.json"), encoding="utf-8"))
-    day = {}
-    for view, meta in dmeta.items():
-        pair = {}
-        for part in ("far", "near"):
-            raw = open(os.path.join(dd_, "%s_%s.webp" % (view, part)), "rb").read()
-            pair[part] = "data:image/webp;base64," + base64.b64encode(raw).decode("ascii")
-        pair["meta"] = meta
-        day[view] = pair
-    if sorted(day) != ["hearth", "ridge", "ridge2", "sea", "summit"]:   # 3.11: every header's land by day, as by night
-        sys.exit("make_phaistos.py: renders/day does not hold the five views (%s)" % ", ".join(sorted(day)))
-    skyjs = "window.PHX_DAY=" + json.dumps(day, separators=(",", ":")) + ";\n" + skyjs
-    log("  the day's land: %d view(s) from the palace, %d KB" % (len(day), sum(len(v["far"]) + len(v["near"]) for v in day.values()) // 1024))
-    log("  the night's land: %d views from the palace, %d KB" % (len(night), sum(len(v["far"]) + len(v["near"]) for v in night.values()) // 1024))
+    # 3.15: the heads are Vesta's pool made Phaistos's own (pool.js), and the far shore is the real outline of the land, read from a grid of
+    # heights round the palace (land_dem.py: renders/land/heights.webp, public elevation data); the old land pictures and sky.js are gone
+    skyjs = open(os.path.join(HERE, "pool.js"), encoding="utf-8").read()
+    hraw = open(os.path.join(HERE, "renders", "land", "heights.webp"), "rb").read()
+    if len(hraw) < 20000:
+        sys.exit("make_phaistos.py: renders/land/heights.webp is missing or too small")
+    skyjs = re.sub(r"/\*.*?\*/", "", skyjs, flags=re.S)   # (its notes stay in the source; the app carries the code alone)
+    skyjs = "window.PHX_HEIGHTS=" + json.dumps("data:image/webp;base64," + base64.b64encode(hraw).decode("ascii")) + ";\n" + skyjs
+    log("  the pool: the land's heights, %d KB" % (len(hraw) // 1024))
     s = (s[:i] + '<script id="phaistos-three">' + three.replace("</script", "<\\/script") + '</script>\n<script id="phaistos-tripod">' + t3d.replace("</script", "<\\/script") + '</script>\n'
          + '<script id="phaistos-sky">' + skyjs.replace("</script", "<\\/script") + '</script>\n' + s[i:])
     i = s.rfind("</body>")
+    # 3.14, her words (1 December 2026): "I also want for Clavis' search engine to be wired into both apps and their web browsers so that
+    # Clavis becomes truly embedded in their ecosystems", and: "You can add Clavis to the Phaistos' full edition, you can exempt my rule."
+    # Phaistos is one edition today, its full one; when it has a Standard edition beside it, Clavis rides with the Full alone.
+    # Clavis's own page (the copy the master edition carries: apps/builtin, from apps/clavis_bring.py), checked here against builtin.json and
+    # carried with its size and fingerprint, for the browser to check again before it opens it; its astrolabe laid flat, small (64 pixels),
+    # by day and by night, for its tab; and modules/r430.js, which brings it into the browser's place for a search engine (r428)
+    import gzip as _gz
+    from PIL import Image
+    bi = os.path.join(os.path.dirname(HERE), "apps", "builtin")
+    cm = json.load(open(os.path.join(bi, "builtin.json"), encoding="utf-8"))["clavis"]
+    cgz = open(os.path.join(bi, "clavis.html.gz"), "rb").read()
+    craw = _gz.decompress(cgz)
+    if len(craw) != cm["size"] or hashlib.sha256(craw).hexdigest() != cm["sha256"]:
+        sys.exit("make_phaistos.py: apps/builtin/clavis.html.gz: its size or fingerprint does not match builtin.json")
+    seal = json.load(open(os.path.join(bi, "clavis_mark.json"), encoding="utf-8"))["seal"]
+
+    def small(b64):
+        im = Image.open(io.BytesIO(base64.b64decode(b64))).convert("RGBA").resize((64, 64), Image.LANCZOS)
+        o = io.BytesIO(); im.save(o, "PNG", optimize=True); blob = o.getvalue()
+        fx = NP.recolour_picture(blob, "image/png")   # 3.15: no purple in Phaistos, not even in Clavis's small tab mark
+        if fx:
+            blob = fx[0]
+        return "data:image/png;base64," + base64.b64encode(blob).decode("ascii")
+    r430 = open(os.path.join(os.path.dirname(HERE), "modules", "r430.js"), encoding="utf-8").read()
+    if "IngBrowser" not in r430 or 'id="wb-clavis-page"' in r430:
+        sys.exit("make_phaistos.py: modules/r430.js is not the module that brings Clavis into the browser")
+    s = (s[:i] + '<script type="text/plain" id="wb-clavis-page" data-size="%d" data-sha256="%s" data-version="%s">' % (cm["size"], cm["sha256"], cm["version"])
+         + base64.b64encode(cgz).decode("ascii") + '</script>\n<script type="application/json" id="wb-clavis-seal">'
+         + json.dumps({"day": small(seal["day"]["b64"]), "night": small(seal["night"]["b64"])}) + '</script>\n' + r430 + "\n" + s[i:])
+    i = s.rfind("</body>")
+    log("  Clavis %s: carried for the browser's search (%d KB), checked against builtin.json" % (cm["version"], len(cgz) // 1024))
     s = (s[:i] + '<style id="phaistos-design">' + design + '</style>\n<script id="phaistos-phl">' + phl.replace("</", "<\\/") + "</script>\n<script id=\"phaistos-run\">"
          + run.replace("</script", "<\\/script") + "</script>\n" + s[i:])
     bare = re.sub(B64, "", s).lower()
+    # 3.14: Clavis is named where Phaistos carries it at her word (its page and astrolabe, r430, and What is new), and nowhere else
+    allowed = re.sub(r'<script type="text/plain" id="wb-clavis-page"[^>]*>[^<]*</script>|<script type="application/json" id="wb-clavis-seal">[^<]*</script>'
+                     r'|<style id="r430-css">[\s\S]*?\["p430"\]="running";\}catch\(_\)\{\}\s*</script>|var NEW=\[[\s\S]*?\]\];', "", s)
+    bare_c = re.sub(B64, "", allowed).lower()
     for w in ("lakay", "clavis"):
-        if re.search(r"(?<![a-z0-9+/])%s" % w, bare):
+        if re.search(r"(?<![a-z0-9+/])%s" % w, bare if w == "lakay" else bare_c):
             sys.exit("make_phaistos.py: %s is named in the app; Phaistos carries nothing of hers" % w)
     left = NP.check(s)
     if left:

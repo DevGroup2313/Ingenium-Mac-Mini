@@ -1,10 +1,50 @@
 {
   "_about": "Phaistos's own What is new, newest first, in Phaistos's own words (it names no other app). make_phaistos.py puts it in place of the list the page it is made from carries, and makes nothing when the version it makes has no line here, or a line names a later version.",
   "lines": [
-  ["3.13", "The Browser keeps to its own page: it no longer stands above Mentes, Concordia, the Guide, Settings, Chat or Home, and nothing of it runs while another page is open. Its page scrolls on to Phaistos's name and seal at its foot, and on a Mac each site shows in the Browser's own place."],
-  ["3.13", "Home's doors (Chat, Code, Mentes, Concordia) have their gold medallions again, and the loading door shows the Carved Phi: 3.12 had been made without its gold."],
-  ["3.13", "The right press keeps what you chose: the menu's own words can no longer be selected in place of yours, and Copy is always there for the words you chose."],
-  ["3.13", "The Hearth is drawn with a lighter hand, so Home keeps your computer cooler."],
+    [
+      "3.15",
+      "Each page's head is now a still pool that fills its card behind the words. The water moves with a slow swell and answers with rings when you press the page's medallion or the Golden Tripod; the sky has its drifting clouds by day, and its stars, the Milky Way and a young moon by night; and the far shore is the real outline of the land seen from the palace: Mount Ida with snow at its crest on Home, its western shoulder on Mentes, the Messara running east on Concordia, the Gulf of Messara on the Guide and the Asterousia on Settings."
+    ],
+    [
+      "3.15",
+      "The Golden Tripod stands in the water, mirrored in it with its fire, and the water laps round its three feet; each medallion is mirrored too. The heads rest after 30 seconds untouched, and the tripod is drawn in its own place only, which asks less of your device."
+    ],
+    [
+      "3.15",
+      "By night the medallions' enamel is navy with Light blue and deep red with Blush, instead of black."
+    ],
+    [
+      "3.15",
+      "The loading door and the welcome door are dressed in Blush by day and in its dark red by night, and the pages' 3D heads have no outline round them."
+    ],
+    [
+      "3.14",
+      "The browser has its own Home and its own New tab. Home greets you with the day and four doors (a new tab, the search, the history, clearing), the pages you left off at and the tabs open last time, your reading list and your favourites. Each New tab shows your favourites, the sites you visit most with their logos, your reading list, the tabs you closed, and a privacy summary that counts only what is true. Customise chooses what it shows, and whether a favourites bar stands under the address. More, then Add to the reading list, keeps a page to read later. The tracking marks in an address are taken off before it opens."
+    ],
+    [
+      "3.14",
+      "The head of the browser's tabs is Phaistos' own: its name and its gold Phi, which plays when you press it and brings the browser's Home."
+    ],
+    [
+      "3.14",
+      "Clavis, the Offline Project's search engine, is the browser's own: words typed in the address are searched there, in a tab of its own at the end of the tabs, and a result opens in a tab of the browser. Clavis is also first in the More list. It follows the app's Day and Night, opens only when you use it, and what it keeps stays on this device."
+    ],
+    [
+      "3.13",
+      "The Browser keeps to its own page: it no longer stands above Mentes, Concordia, the Guide, Settings, Chat or Home, and nothing of it runs while another page is open. Its page scrolls on to Phaistos's name and seal at its foot, and on a Mac each site shows in the Browser's own place."
+    ],
+    [
+      "3.13",
+      "Home's doors (Chat, Code, Mentes, Concordia) have their gold medallions again, and the loading door shows the Carved Phi: 3.12 had been made without its gold."
+    ],
+    [
+      "3.13",
+      "The right press keeps what you chose: the menu's own words can no longer be selected in place of yours, and Copy is always there for the words you chose."
+    ],
+    [
+      "3.13",
+      "The Hearth is drawn with a lighter hand, so Home keeps your computer cooler."
+    ],
     [
       "3.12",
       "Phaistos has its own browser: each site opens in a tab of its own inside Phaistos, under its tab strip and address bar, with back, forward, reload, a start page, find, print and zoom. The trackers are kept off every page, every site is reached over its own checked certificate, a private tab keeps nothing, and the history stays on this device."

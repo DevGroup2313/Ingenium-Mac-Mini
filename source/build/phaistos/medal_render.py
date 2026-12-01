@@ -80,8 +80,10 @@ FLOOR, HORIZON = .62, .46
 GOLD = CHAMPAGNE
 # (29 November, later: "I want the silver look built-in as a second option": the first champagne, which read as silver, in a neutral light)
 METALS_OUT = {"": (CHAMPAGNE, np.array([1.0, .975, .92])), "_s": (np.array([1.0, .915, .755]), np.array([1.0, 1.0, 1.0]))}
-# each medallion's face, by palette: pale-blue porcelain for Light blue, rose pearl for Blush, black enamel by night
-FACES = {"": np.array([.905, .948, .992]), "_b": np.array([1.0, .948, .95]), "_n": np.array([.075, .072, .07])}
+# each medallion's face, by palette: pale-blue porcelain for Light blue, rose pearl for Blush; by night (3.15, her words, 1 December 2026:
+# "Please make the fills in of the gold medallions navy blue and red instead of black") navy enamel for Light blue, deep red for Blush
+FACES = {"": np.array([.905, .948, .992]), "_b": np.array([1.0, .948, .95]), "_n": np.array([.052, .105, .215]), "_bn": np.array([.30, .042, .075])}
+NIGHT = ("_n", "_bn")
 
 
 def reflect(n):
@@ -198,7 +200,7 @@ def houses(out, size=192):
         for msuf, (F, Wm) in METALS_OUT.items():
             GOLD, WARMTH = F, Wm
             for suf, face in FACES.items():
-                img(medal(H, cover, suf == "_n", art=.5, face=face), size).save(os.path.join(out, "house_%s%s%s.webp" % (ch, msuf, suf)), "WEBP", lossless=True, quality=100, method=6)
+                img(medal(H, cover, suf in NIGHT, art=.5, face=face), size).save(os.path.join(out, "house_%s%s%s.webp" % (ch, msuf, suf)), "WEBP", lossless=True, quality=100, method=6)
 
 
 if __name__ == "__main__":
@@ -222,7 +224,7 @@ if __name__ == "__main__":
         for msuf, (F, Wm) in METALS_OUT.items():
             GOLD, WARMTH = F, Wm
             for suf, face in FACES.items():
-                img(medal(H, cover, suf == "_n", face=face), 480).save(os.path.join(out, "emblem_%s%s%s.webp" % (k, msuf, suf)), "WEBP", lossless=True, quality=100, method=6)
+                img(medal(H, cover, suf in NIGHT, face=face), 480).save(os.path.join(out, "emblem_%s%s%s.webp" % (k, msuf, suf)), "WEBP", lossless=True, quality=100, method=6)
         print("medallion", k)
     if only and "logo" not in only:
         sys.exit(0)

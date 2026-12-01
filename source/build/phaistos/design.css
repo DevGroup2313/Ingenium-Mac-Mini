@@ -1207,3 +1207,53 @@ html body[data-theme="night"] #page-browser .wb-top:not(#phx-z),html body[data-t
   background:linear-gradient(180deg,#18304f,#0f213a);border-color:rgba(226,205,147,.15);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 3px 0 rgba(2,8,18,.5),0 16px 32px rgba(2,8,18,.5)}
 html body[data-theme="night"] #page-browser .wb-start h2:not(#phx-z){color:#eef3fa}
 html body[data-theme="night"] #page-browser .wb-start p.wb-lead:not(#phx-z){color:#c9d5e6}
+/* 3.14: the browser's own Home and New tab (r428) and Clavis's tab (r430) in Phaistos's own colours: porcelain and pale blue by day with
+   the ink of its blue, navy by night with the cool ivory; the accents, the icons and the links gold (a deep gold by day, for its contrast) */
+html body:not([data-theme="night"]) #page-browser:not(#phx-z){--wbc-a:#ffffff;--wbc-b:#edf3f9;--wbc-edge:rgba(40,80,130,.16);--wbc-ink:#1d4468;--wbc-ink2:#35577a;--wbc-ink3:#5c7590;
+  --wbc-acc:#7a6232;--wbc-lip:rgba(40,80,130,.15);--wbc-drop:rgba(30,60,100,.14);--wbc-wash:rgba(40,80,130,.06)}
+html body[data-theme="night"] #page-browser:not(#phx-z){--wbc-a:#1c3355;--wbc-b:#152a48;--wbc-edge:rgba(226,205,147,.15);--wbc-ink:#eef3fa;--wbc-ink2:#c9d5e6;--wbc-ink3:#9fb2c9;
+  --wbc-acc:#e2cd93;--wbc-lip:rgba(2,8,18,.5);--wbc-drop:rgba(2,8,18,.45);--wbc-wash:rgba(255,255,255,.05)}
+/* 3.15: the loading door and the door in Blush by day, and in Blush's dark red by night. Why they had neither: the loading door names its night
+   by its own class (#ing-boot.ib-night) and the door by its own (#sioStage.night), while Blush's night (make_phaistos.py blush_night) is
+   written for the rules that name the app's night (body[data-theme="night"]); and neither had a Blush rule by day. The palette is set on
+   the page's first line (data-phx-pal), so the loading door is dressed in it before anything else arrives. */
+html[data-phx-pal="blush"] #ing-boot:not(.ib-night):not(#phx-z){background:radial-gradient(120% 85% at 50% 0%,#fbe0e6 0%,#fdeef1 38%,#fff8f9 72%,#ffffff 100%) !important;color:#5a1f2e !important}
+html[data-phx-pal="blush"] #ing-boot:not(.ib-night) .ib-card{background:linear-gradient(180deg,#ffffff 0%,#fff6f7 100%) !important;
+  box-shadow:inset 0 1px 0 #ffffff,inset 0 0 0 1px rgba(233,175,189,.55),0 2px 0 rgba(233,175,189,.55),0 14px 34px rgba(107,38,56,.12),0 34px 70px rgba(107,38,56,.08) !important}
+html[data-phx-pal="blush"] #ing-boot:not(.ib-night) .ib-name{color:#5a1f2e !important}
+html[data-phx-pal="blush"] #ing-boot:not(.ib-night) .ib-say,html[data-phx-pal="blush"] #ing-boot:not(.ib-night) .ib-more{color:#7a3346 !important}
+html[data-phx-pal="blush"] #ing-boot:not(.ib-night) .ib-pct{color:#8f4a5c !important}
+html[data-phx-pal="blush"] #ing-boot:not(.ib-night) .ib-bar{background:linear-gradient(180deg,#f6d3db,#fbe7ec) !important;box-shadow:inset 0 1px 2px rgba(107,38,56,.2),0 1px 0 #ffffff !important}
+html[data-phx-pal="blush"] #ing-boot:not(.ib-night) .ib-key:not(.ib-main){border-color:rgba(233,175,189,.8) !important;background:linear-gradient(180deg,#ffffff 0%,#fff6f7 55%,#fbe3e8 100%) !important;color:#5a1f2e !important;
+  box-shadow:inset 0 1px 0 #ffffff,0 2px 0 #eab6c3,0 6px 14px rgba(107,38,56,.12) !important}
+html[data-phx-pal="blush"] #ing-boot:not(.ib-night) .ib-key:focus-visible{outline-color:#e9afbd !important}
+html[data-phx-pal="blush"] #ing-boot.ib-night:not(#phx-z){background:radial-gradient(120% 85% at 50% 0%,#2e0507 0%,#1a0304 46%,#0e0102 100%) !important;color:#f7e9ec !important}
+html[data-phx-pal="blush"] #ing-boot.ib-night .ib-card{background:linear-gradient(180deg,#2a070c 0%,#1d0407 100%) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),inset 0 0 0 1px rgba(216,174,72,.3),0 18px 44px rgba(10,0,2,.6) !important}
+html[data-phx-pal="blush"] #ing-boot.ib-night .ib-bar{background:linear-gradient(180deg,#2a070c,#3a0b12) !important;box-shadow:inset 0 1px 2px rgba(10,0,2,.6) !important}
+html[data-phx-pal="blush"] #ing-boot.ib-night .ib-key:not(.ib-main){background:linear-gradient(180deg,#3a0b12,#2a070c) !important;color:#f7e9ec !important;border-color:rgba(216,174,72,.38) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 2px 0 #0e0102,0 6px 14px rgba(10,0,2,.5) !important}
+html[data-phx-pal="blush"] body #sioStage:not(.night):not(#phx-z){background:
+  radial-gradient(70% 46% at 50% 18%,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 70%),
+  radial-gradient(120% 70% at 50% 100%,#fbe6ea 0%,rgba(251,230,234,0) 60%),
+  linear-gradient(180deg,#f8dce3 0%,#fcecef 38%,#fff6f7 66%,#fffbfb 100%) !important}
+html[data-phx-pal="blush"] body #sioStage:not(.night) .phx-hello{color:#6b2638 !important}
+html[data-phx-pal="blush"] body #sioStage:not(.night) .phx-sub{color:#8f4a5c !important}
+html[data-phx-pal="blush"] body #sioStage:not(.night) .sio-ball{background:radial-gradient(circle at 36% 30%,#ffffff 0%,#fff3f5 34%,#fbdde4 74%,#f2c3ce 100%) !important}
+html[data-phx-pal="blush"] body #sioStage.night:not(#phx-z){background:radial-gradient(900px 520px at 50% 18%,rgba(216,174,72,.14),rgba(216,174,72,0) 70%),
+  radial-gradient(1200px 700px at 50% 120%,rgba(216,174,72,.07),rgba(216,174,72,0) 62%),radial-gradient(1400px 800px at 50% -10%,#2e0507,#160203 62%) !important}
+html[data-phx-pal="blush"] body #sioStage.night .sio-ball{background:radial-gradient(circle at 36% 30%,#4a1620 0%,#33090f 40%,#22050a 100%) !important}
+/* 3.15: no outline round the pages' 3D headers (her words: "remove the gold outlines from around the 3D headers from the Phaistos app's
+   pages, it detracts from the pages"): the fine fillet inside each head and its ring are gone; the head keeps its depth and its lift */
+html body .phx-plaque:not(#phx-z)::after,html body #page-models .tr-head:not(#phx-z)::after,html body #page-blend .bx-head:not(#phx-z)::after{display:none !important}
+html body .phx-plaque:not(#phx-z),html body #page-models .tr-head:not(#phx-z),html body #page-blend .bx-head:not(#phx-z){box-shadow:var(--px-lift) !important}
+/* 3.15: each head is Vesta's pool made Phaistos's own (pool.js): its canvas fills the card behind the words; the words and the instrument
+   stand over it; the old land's sky (sky.js) is gone */
+html body .phx-plaque>.phx-pool,html body #page-models .tr-head>.phx-pool,html body #page-blend .bx-head>.phx-pool{position:absolute;inset:0;width:100%;height:100%;
+  display:block;z-index:0;border-radius:inherit;pointer-events:none}
+html body .phx-plaque>.phx-sky,html body #page-models .tr-head>.phx-sky,html body #page-blend .bx-head>.phx-sky{display:none !important}
+html body .phx-plaque>.phx-pl-words,html body #page-models .tr-head .tr-words,html body #page-blend .bx-head .bx-words{position:relative;z-index:2}
+html body .phx-plaque>.phx-pl-art,html body #page-models .tr-head>.phx-pl-art,html body #page-blend .bx-head>.phx-pl-art{z-index:3}
+/* 3.15: the Home compose sits a little lower, with room under the greeting (her words, 1 December 2026: "lower the chat textbox from the
+   Home page a little bit lower and add some space between it and the 'Good evening/Good afternoon' text, it looks too piled on") */
+html body #page-home .phx-hero .phx-title:not(#phx-z){margin-bottom:4px !important}
+html body #page-home .phx-hero .phx-ask:not(#phx-z){margin-top:26px !important}

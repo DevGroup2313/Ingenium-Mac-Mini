@@ -87,7 +87,9 @@
      and I want the fire inside of the tripod to be made real and 3D and to be animated and look like a real fire") ---------- */
   function opt(name, ok, def) { var v = D.documentElement.getAttribute("data-phx-" + name); return ok.indexOf(v) >= 0 ? v : def; }
   function metalSuf() { return opt("metal", ["gold", "silver"], "gold") === "silver" ? "_s" : ""; }
-  function faceSuf() { return D.body && D.body.getAttribute("data-theme") === "night" ? "_n" : (opt("pal", ["sky", "blush"], "sky") === "blush" ? "_b" : ""); }
+  /* 3.15: by night the medallions' enamel is navy with Light blue and deep red with Blush (her words, 1 December 2026: "Please make the fills
+     in of the gold medallions navy blue and red instead of black") */
+  function faceSuf() { var b = opt("pal", ["sky", "blush"], "sky") === "blush"; return D.body && D.body.getAttribute("data-theme") === "night" ? (b ? "_bn" : "_n") : (b ? "_b" : ""); }
   function artUrl(kind, k) { var set = GOLD[kind] || {}, m = metalSuf(), f = faceSuf(); return (set[m + f] || set[f] || set[""] || {})[k]; }
   function logoKey() { return "phi"; }   /* 3.8: the Carved Phi alone, wherever the logo stands */
   function logoUrl(k) { var L = GOLD.frames[k || logoKey()] || GOLD.frames.phi; return L[metalSuf()] || L[""]; }
@@ -119,7 +121,7 @@
     el.className = "phx-gold phx-gold-logo phx-calm phx-t3d"; el.setAttribute("role", "button"); el.setAttribute("tabindex", "0");
     el.setAttribute("aria-label", "The Golden Tripod. Press it, and its fire answers."); el.style.setProperty("--g", size + "px");
     cv.width = size; cv.height = Math.round(size * 1.07); el.appendChild(cv);
-    try { t3 = W.PhxTripod.make(cv, { w: size, h: Math.round(size * 1.07), ratio: Math.min(2, W.devicePixelRatio || 1), night: D.body.getAttribute("data-theme") === "night", dist: 7.5 }); }
+    try { t3 = W.PhxTripod.make(cv, { w: size, h: Math.round(size * 1.07), ratio: Math.min(1.25, W.devicePixelRatio || 1), night: D.body.getAttribute("data-theme") === "night", dist: W.PhxPool ? 8.3 : 7.5, keep: !!W.PhxPool }); }
     catch (e) { return null; }
     if (!t3) return null;
     el.__t3d = t3; el.__calm = true; wireGold(el); Fire.add3d(cv, t3); return el;
@@ -135,7 +137,7 @@
      place, and the words stand over it. By day its own box, as before. */
   function wideT3d(el) {
     var t3 = el && el.__t3d, cv = el && el.querySelector("canvas"); if (!t3 || !cv || !t3.frame) return;
-    var card = el.closest(".phx-plaque");   /* 3.11: by day too, now that the Hearth has its land by day (its sand under the words as well) */
+    var card = W.PhxPool ? null : el.closest(".phx-plaque");   /* 3.15: in the pool the tripod is drawn in its own box only (lighter), the pool fills the card */
     if (!card || !el.offsetParent) {
       if (el.__wide) { el.__wide = ""; cv.style.left = cv.style.top = cv.style.width = cv.style.height = ""; t3.frame(null); }
       return;
@@ -156,6 +158,10 @@
      Concordia, by night only */
   var DAYSKY = [];
   function sky(host, kind, seed) {
+    /* 3.15: each head is Vesta's pool made Phaistos's own (pool.js): still water filling the card behind the words, the sky, the real outline
+       of the land from the palace, and the page's instrument standing in the water or mirrored in it (her words, 1 December 2026: "I want
+       full and absolute parity with Ingenium's pages"; of the preview: "Everything else looks great, commit and push it to the app please") */
+    if (host && W.PhxPool && W.PhxPool.head) { if (host.querySelector(":scope > .phx-pool")) return; try { var hd = W.PhxPool.head(host, kind); if (hd) Fire.addSky(hd); } catch (e) {} return; }
     if (!host || !W.PhxSky || host.querySelector(":scope > .phx-sky")) return;
     try { Fire.addSky(W.PhxSky.make(host, kind, seed)); } catch (e) {}
     /* 3.11: every header's land by day too (sky.js makeDay): a still picture, laid again only when its card changes size (her words,
@@ -768,5 +774,6 @@
     W.addEventListener("resize", function () { try { court(); } catch (e) {} });
   }
   if (D.body) start(); else D.addEventListener("DOMContentLoaded", start);
+  W.PhxLogoKey = function (size, label) { return goldLogo(size || 34, label || "Phaistos"); };   /* 3.14: the browser's head (r428) */
   W.__phaistos = { all: function () { all(null); }, say: say };
 })(window);

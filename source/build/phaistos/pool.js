@@ -1,0 +1,328 @@
+/* PHAISTOS · THE POOL: STILL WATER, THE SKY AND THE REAL OUTLINE OF CRETE (Phaistos 3.15, 1 December 2026; her preview, approved: "Everything else looks great, commit and push it to the app please")
+   Her words (1 December 2026): "I want you to elevate Phaistos' pages 3D headers landscapes designs as well as their animation match
+   Ingenium's pages. I want full and absolute parity with Ingenium's pages. Here is the recipe for Ingenium's 3D header as well as the
+   standalone HTML, I want you to use them as reference". Then, of a terrain traced from elevation data: "This looks like crap!"
+   So this is Vesta's own pool (Ingenium's Focus head, r291: the shader she approved, its water, its swell and rings, its sky, its clouds,
+   its stars, its northern lights, its mist and its light), copied into Phaistos as Phaistos's own code and made Phaistos's: its colours
+   (Light blue and Blush, by day and by night), the far shore drawn from the real outline of the land seen from the palace of Phaistos
+   (Mount Ida with its snow, the Asterousia, the Gulf of Messara), by night the Milky Way and a young moon, and its own instruments: on
+   Home the Golden Tripod standing on a stone in the water, on the other pages the medallion mirrored in the water.
+   PhxPool.make(canvas, opts) -> {draw(t), resize(), look(night, pal, aurora), camera(c), stone(s), medal(m), ring(x, z, amp, t), dispose()}
+   PhxPool.head(host, kind) -> {cv, draw(t)}: a page's head: the pool behind its words, its instrument mirrored in it (runtime.js)
+   WebGL 1 and GLSL ES 1.0, so older devices draw it too. */
+(function (W) {
+  "use strict";
+  var D = W.document;
+
+  /* each look's colours (in the shader's own light, before its tone curve): Vesta's are violet and pearl; these are Phaistos's */
+  var LOOKS = {
+    sky_day: { skyA: [1.0, 0.99, 0.975], skyB: [0.40, 0.64, 1.0], glow: [1.0, 0.93, 0.84], hillA: [0.66, 0.77, 0.94], hillN: [0.55, 0.66, 0.84],
+      deep: [0.34, 0.55, 0.85], mist: [0.97, 0.985, 1.0], stone: [0.94, 0.91, 0.85], amb: [0.44, 0.48, 0.56], sun: [1.0, 0.98, 0.95], rim: [0.92, 0.95, 1.0],
+      snow: [1.0, 1.0, 1.0], star: [1.0, 1.0, 1.0], way: [0.78, 0.84, 0.98], cloudA: [0.93, 0.95, 1.0], cloudB: [1.0, 1.0, 1.0] },
+    sky_night: { skyA: [0.11, 0.19, 0.36], skyB: [0.012, 0.025, 0.07], glow: [0.20, 0.32, 0.58], hillA: [0.075, 0.12, 0.23], hillN: [0.045, 0.075, 0.15],
+      deep: [0.015, 0.03, 0.075], mist: [0.20, 0.30, 0.50], stone: [0.70, 0.72, 0.80], amb: [0.13, 0.16, 0.26], sun: [0.78, 0.84, 1.0], rim: [0.55, 0.68, 1.0],
+      snow: [0.62, 0.70, 0.88], star: [0.96, 0.97, 1.0], way: [0.62, 0.70, 0.95], cloudA: [0.10, 0.16, 0.30], cloudB: [0.26, 0.36, 0.56] },
+    blush_day: { skyA: [1.0, 0.965, 0.955], skyB: [0.90, 0.58, 0.72], glow: [1.0, 0.90, 0.80], hillA: [0.90, 0.74, 0.82], hillN: [0.80, 0.62, 0.72],
+      deep: [0.80, 0.58, 0.68], mist: [1.0, 0.97, 0.975], stone: [0.97, 0.90, 0.87], amb: [0.52, 0.44, 0.50], sun: [1.0, 0.95, 0.92], rim: [1.0, 0.92, 0.95],
+      snow: [1.0, 0.98, 0.98], star: [1.0, 1.0, 1.0], way: [0.98, 0.84, 0.88], cloudA: [0.98, 0.90, 0.94], cloudB: [1.0, 0.99, 0.99] },
+    blush_night: { skyA: [0.30, 0.055, 0.095], skyB: [0.045, 0.008, 0.018], glow: [0.50, 0.12, 0.20], hillA: [0.17, 0.04, 0.07], hillN: [0.11, 0.025, 0.045],
+      deep: [0.04, 0.008, 0.016], mist: [0.42, 0.14, 0.22], stone: [0.80, 0.68, 0.70], amb: [0.22, 0.10, 0.13], sun: [1.0, 0.86, 0.88], rim: [1.0, 0.62, 0.72],
+      snow: [0.86, 0.70, 0.76], star: [1.0, 0.95, 0.92], way: [0.96, 0.74, 0.80], cloudA: [0.22, 0.05, 0.09], cloudB: [0.46, 0.16, 0.24] }
+  };
+
+  var VS = "attribute vec2 p;varying vec2 v;void main(){v=p*0.5+0.5;gl_Position=vec4(p,0.0,1.0);}";
+  var FS = [
+    "precision highp float;varying vec2 v;",
+    "uniform float uT,uN,uAur,uWS,uSc,uAz0;uniform vec2 uRes,uC;uniform vec3 uCP,uF,uR,uU;uniform vec4 uSt,uSt2;uniform vec4 uRp[6];uniform vec4 uMed,uMed2;uniform vec4 uFire;uniform vec2 uFt[3];uniform float uFtOn;",
+    "uniform sampler2D uProf,uMedT;",
+    "uniform vec3 cSkyA,cSkyB,cGlow,cHillA,cHillN,cDeep,cMist,cStone,cAmb,cSun,cRim,cSnow,cStar,cWay,cCloudA,cCloudB;uniform vec3 uL,uMoon,uMw;",
+    "float h1(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}",
+    "float vn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);",
+    "  return mix(mix(mix(h1(i),h1(i+vec3(1,0,0)),f.x),mix(h1(i+vec3(0,1,0)),h1(i+vec3(1,1,0)),f.x),f.y),mix(mix(h1(i+vec3(0,0,1)),h1(i+vec3(1,0,1)),f.x),mix(h1(i+vec3(0,1,1)),h1(i+vec3(1,1,1)),f.x),f.y),f.z);}",
+    "float hn(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}",
+    "float vn2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(hn(i),hn(i+vec2(1.0,0.0)),f.x),mix(hn(i+vec2(0.0,1.0)),hn(i+vec2(1.0,1.0)),f.x),f.y);}",
+    "float fbm(vec2 p){float s=0.0,a=0.5;for(int i=0;i<4;i++){s+=a*vn2(p);p=p*2.03+vec2(1.7,9.2);a*=0.5;}return s;}",
+    /* the far shore: the real outline of the land from where the eye stands (its far range, and its nearer hills), from the grid of heights */
+    "float dec(vec2 g){return (g.x*65280.0+g.y*255.0)/65535.0*0.34-0.03;}",
+    "vec3 shore(float az){float u=fract((az+uAz0)/6.2831853);vec4 a=texture2D(uProf,vec2(u,0.25));vec4 b=texture2D(uProf,vec2(u,0.75));return vec3(dec(a.rg),dec(b.rg),a.b);}",
+    "float stars(vec3 w){vec2 p=vec2(atan(w.x,-w.z)*70.0,asin(clamp(w.y,-1.0,1.0))*70.0);vec2 c=floor(p);vec2 f=fract(p)-0.5;float h=hn(c);if(h<0.84)return 0.0;",
+    "  vec2 o=vec2(hn(c+3.1),hn(c+7.7))-0.5;float d=length(f-o*0.7);float tw=0.55+0.45*sin(uT*(0.8+h*3.0)+h*40.0);return smoothstep(0.10,0.0,d)*tw*(0.35+0.65*(h-0.84)/0.16);}",
+    /* Vesta's northern lights, its full spectrum (her choice for Vesta, 7.01): offered here as a choice; by default Phaistos's night is the Milky Way */
+    "vec3 auroraSky(vec3 w){float az=atan(w.x,-w.z);float el=asin(clamp(w.y,-1.0,1.0));vec3 col=vec3(0.0);",
+    "  for(int L=0;L<3;L++){float fl=float(L);float x=az*(1.3+fl*0.35)+fl*3.1;",
+    "    float base=0.06+fl*0.035+0.04*sin(x*1.2+uT*0.06+fl)+0.022*sin(x*3.0-uT*0.10+fl*2.0)+0.035*(vn2(vec2(x*0.7,uT*0.04+fl*5.0))-0.5);",
+    "    float dy=el-base;float ry=vn2(vec2(x*16.0+uT*(0.20+fl*0.07),fl*7.0+uT*0.05));ry=pow(ry,1.6);",
+    "    float wave=0.5+0.5*sin(x*2.2-uT*0.55+fl*1.7);wave=0.45+0.55*wave*wave;",
+    "    float edge=smoothstep(-0.010,0.003,dy)*exp(-max(dy,0.0)/(0.075+0.03*fl));float a=edge*(0.30+0.70*ry)*wave*(0.66-fl*0.14);",
+    "    float hh=0.33+0.42*smoothstep(0.010,0.200,dy)+0.09*sin(x*0.35+uT*0.03+fl*2.1);vec3 c=0.58+0.42*cos(6.2831853*(vec3(hh)-vec3(0.0,0.3333,0.6667)));",
+    "    c=mix(vec3(1.0,0.50,0.86),c,smoothstep(0.0,0.014,dy));col+=c*a;}",
+    "  return col;}",
+    "vec3 skyBase(float up){vec3 c;if(uN>0.5){c=mix(cSkyA,cSkyB,pow(max(up,0.0),0.40));c+=cGlow*exp(-max(up,0.0)*12.0)*0.55;}",
+    "  else{c=mix(cSkyA,cSkyB,smoothstep(0.0,0.24,max(up,0.0)))*1.28;c+=mix(cGlow,vec3(1.0),0.3)*exp(-max(up,0.0)*14.0)*0.18;}return c;}",
+    "vec3 fogC(){return skyBase(0.07);}",
+    "vec3 sky(vec3 w){float up=w.y;float el=asin(clamp(up,-1.0,1.0));float az=atan(w.x,-w.z);vec3 c=skyBase(up);",
+    "  if(uN>0.5){",
+    "    c+=auroraSky(w)*1.65*uAur;c+=cStar*stars(w)*smoothstep(0.035,0.12,up)*1.6;",
+    /* Phaistos's own night: the Milky Way across the sky, and the young moon */
+    "    float mwd=dot(w,uMw);float band=exp(-mwd*mwd/0.028);vec2 mq=vec2(az*5.0,up*9.0);float lanes=smoothstep(0.48,0.78,fbm(mq*1.6+3.0));",
+    "    c+=cWay*band*(0.12+0.20*fbm(mq*2.3))*(1.0-0.7*lanes)*smoothstep(0.0,0.14,up)*(1.0-0.75*uAur);",
+    "    float md=dot(w,uMoon);float disc=smoothstep(0.99983,0.99989,md);vec3 off=normalize(uMoon+vec3(0.0105,0.0048,0.0058));",
+    "    float shd=smoothstep(0.99984,0.99990,dot(w,off));c+=vec3(1.0,0.97,0.90)*disc*(1.0-shd)*1.6+cStar*disc*shd*0.05;",
+    "    c+=cGlow*(pow(max(md,0.0),700.0)*0.5+pow(max(md,0.0),40.0)*0.16)*(1.0-0.6*uAur);}",
+    "  else{vec3 L=uL;float s=max(dot(w,L),0.0);c+=cSun*(pow(s,24.0)*0.5+pow(s,4.0)*0.14);",
+    "    if(up>0.0){vec2 cp=w.xz/(up+0.10)*0.85+vec2(uT*0.006,0.0)+vec2(sin(uT*0.05),cos(uT*0.043))*0.03;float cl=fbm(cp*0.9);float m=smoothstep(0.46,0.66,cl)*smoothstep(0.0,0.08,up);",
+    "      float lit=smoothstep(0.46,0.72,cl+0.08*vn2(cp*3.1));vec3 cc=mix(cCloudA*1.32,cCloudB*1.62,lit);c=mix(c,cc,m*0.95);}}",
+    "  if(uN>0.5&&up>0.0){vec2 cp=w.xz/(up+0.10)*0.85+vec2(uT*0.005,0.0);float cl=fbm(cp*0.9+3.0);float m=smoothstep(0.55,0.75,cl)*smoothstep(0.0,0.08,up);",
+    "    c=mix(c,mix(cCloudA,cCloudB,smoothstep(0.55,0.8,cl)),m*0.55);}",
+    /* the far shore: Ida's real outline, hazed, its snow at the crest; the nearer hills darker before it */
+    "  vec3 S=shore(az);float hf=S.x,hn3=S.y;",
+    "  if(el<hf&&el>-0.03){float k=clamp(el/max(hf,0.001),0.0,1.0);vec3 hc=uN>0.5?mix(cHillA,cHillN,0.35*k):mix(skyBase(0.0)*0.97,cHillA*1.18,0.30+0.40*k);",
+    "    float sn=smoothstep(0.072,0.10,hf)*smoothstep(hf-mix(0.014,0.008,uN),hf-0.0015,el)*(0.6+0.4*vn2(vec2(az*240.0,el*300.0)));hc=mix(hc,cSnow*mix(1.08,0.8,uN),sn*mix(0.55,0.28,uN));",
+    "    float hz=smoothstep(hf,hf-0.0035,el);c=mix(c,hc,(uN>0.5?0.94:0.86)*hz);}",
+    "  if(el<hn3&&el>-0.03){float k=clamp(el/max(hn3,0.001),0.0,1.0);vec3 hc=uN>0.5?mix(cHillN,cHillN*0.8,k):mix(skyBase(0.0)*0.95,cHillN*1.12,0.45+0.40*k);",
+    "    float hz=smoothstep(hn3,hn3-0.0025,el);c=mix(c,hc,(uN>0.5?0.96:0.90)*hz);}",
+    "  return c;}",
+    "float mist(vec3 p){vec2 q=p.xz/uWS*vec2(0.85,0.55)+vec2(uT*0.045,uT*0.011);float m=vn(vec3(q,uT*0.02))*0.65+vn(vec3(q*2.3,uT*0.035+5.0))*0.35;return smoothstep(0.36,0.84,m)*exp(-max(p.y,0.0)/uWS*10.0);}",
+    "vec3 mistC(){return cMist;}",
+    "vec3 rL(vec3 d,float ang){float c=cos(ang),s=sin(ang);return vec3(c*d.x+s*d.z,d.y,-s*d.x+c*d.z);}",
+    "vec3 rW(vec3 d,float ang){float c=cos(ang),s=sin(ang);return vec3(c*d.x-s*d.z,d.y,s*d.x+c*d.z);}",
+    /* the stone (Home's): Vesta's pebble, made large and flat for the Golden Tripod to stand on; x, z, half length, half width / y, half height, turn */
+    "float hitS(vec3 ro,vec3 rd,out vec3 nW,out vec3 pl){if(uSt2.y<=0.0)return 1e9;vec3 R=vec3(uSt.z,uSt2.y,uSt.w);vec3 o=rL(ro-vec3(uSt.x,uSt2.x,uSt.y),uSt2.z)/R,d=rL(rd,uSt2.z)/R;",
+    "  float A=dot(d,d),B=dot(o,d),C=dot(o,o)-1.0,h=B*B-A*C;if(h<0.0)return 1e9;float t=(-B-sqrt(h))/A;if(t<0.0)return 1e9;vec3 pu=o+d*t;pl=pu*R;",
+    "  nW=normalize(rW(pu/R,uSt2.z));vec3 pw=ro+rd*t;if(pw.y<-0.02*uWS)return 1e9;return t;}",
+    "vec3 shadeStone(vec3 p,vec3 n,vec3 pl,vec3 rd,float refl){",
+    "  float g=vn(pl*9.0/uWS)*0.6+vn(pl*23.0/uWS)*0.4;n=normalize(n+(vec3(vn(pl*6.0/uWS+1.0),vn(pl*6.0/uWS+2.0),vn(pl*6.0/uWS+3.0))-0.5)*0.16);",
+    "  vec3 al=cStone*(0.86+0.24*g);al+=vec3(0.03)*step(0.80,vn(pl*88.0/uWS))-vec3(0.025)*step(0.82,vn(pl*67.0/uWS+5.0));",
+    "  float wet=1.0-smoothstep(0.0,0.028*uWS,p.y);al*=1.0-0.40*wet;",
+    "  vec3 L=normalize(vec3(-0.5,0.62,0.35));float di=max(dot(n,L),0.0);float ao=0.55+0.45*smoothstep(-0.65,0.45,n.y);",
+    "  vec3 c=al*(cAmb+di*cSun*mix(1.02,0.62,uN))*ao;float rim=pow(1.0-max(dot(-rd,n),0.0),3.0);c+=cRim*mix(0.22,0.40,uN)*rim*smoothstep(-0.2,0.6,n.y);",
+    "  vec3 r=reflect(rd,n);float fz=0.04+0.96*pow(1.0-max(dot(-rd,n),0.0),5.0);float gl=mix(0.35,0.95,wet);",
+    "  c+=sky(r)*fz*gl*1.1+pow(max(dot(r,L),0.0),mix(40.0,110.0,wet))*mix(0.35,0.8,wet)*mix(vec3(1.0),cRim,uN);",
+    /* by night the fire's light on the stone, flickering, warmest under the bowl */
+    "  if(uFire.w>0.0){float fd=length(p.xz-uFire.xy);c+=vec3(1.0,0.62,0.28)*uFire.w*0.55/(1.0+fd*fd/(uWS*uWS)*2.2)*smoothstep(-0.3,0.8,n.y);}",
+    "  return c*refl;}",
+    /* the water's surface: Vesta's slow swell, the lapping round the stone, and the rings */
+    "float wh(vec2 p0){vec2 p=p0/uWS;float h=0.006*sin(p.x*2.1+uT*0.6)+0.005*sin(p.y*2.7-uT*0.5+p.x*0.6)+0.0035*sin((p.x+p.y)*4.3+uT*0.9);",
+    "  h+=0.0016*sin(dot(p,vec2(9.0,4.0))+uT*1.6)+0.0013*sin(dot(p,vec2(-5.0,8.5))+uT*1.25)+0.0009*sin(dot(p,vec2(13.0,-6.0))+uT*2.1);",
+    "  if(uSt2.y>0.0){vec2 c=uSt.xy/uWS;float rr=length((p-c)/(vec2(uSt.z,uSt.w)/uWS));float r=length(p-c);h+=0.005*sin(r*34.0-uT*2.2)*exp(-max(0.0,rr-1.0)*1.6)*step(1.0,rr);}",
+    "  if(uFtOn>0.5){for(int i=0;i<3;i++){float r=length(p0-uFt[i]);h+=0.0030*sin(r*40.0-uT*2.4+float(i)*2.1)*exp(-r*2.4)*smoothstep(0.015,0.06,r)/uWS;}}",
+    "  for(int j=0;j<6;j++){vec4 R=uRp[j];float age=uT-R.z;if(age>0.0&&age<6.0){float r=length(p-R.xy/uWS);float rad=age*0.55;",
+    "    h+=R.w*exp(-pow((r-rad)/0.13,2.0))*sin((r-rad)*28.0)*exp(-age*0.5)*smoothstep(0.0,0.3,age);}}",
+    "  return h*uWS;}",
+    "vec3 tm(vec3 c){return 1.0-exp(-c*mix(1.75,1.38,uN));}",
+    "void main(){vec2 px=vec2(v.x*uRes.x,(1.0-v.y)*uRes.y);vec3 rd=normalize(uF+uR*(px.x-uC.x)*uSc+uU*(uC.y-px.y)*uSc),ro=uCP;",
+    "  vec3 n,pl;float ts=hitS(ro,rd,n,pl);float tw=rd.y<0.0?-ro.y/rd.y:1e9;vec3 col;",
+    "  if(ts<tw){vec3 p=ro+rd*ts;col=shadeStone(p,n,pl,rd,1.0);float dist=ts/uWS;col=mix(col,mistC(),mist(p)*mix(0.03,0.16,smoothstep(1.0,5.0,dist)));col=mix(col,fogC(),1.0-exp(-max(0.0,dist-5.0)*0.10));}",
+    "  else if(tw<1e8){vec3 p=ro+rd*tw;float e=0.012*uWS;float hx=wh(p.xz+vec2(e,0.0))-wh(p.xz-vec2(e,0.0)),hz=wh(p.xz+vec2(0.0,e))-wh(p.xz-vec2(0.0,e));",
+    "    vec3 wn=normalize(vec3(-hx/(2.0*e),1.0,-hz/(2.0*e)));vec3 r=reflect(rd,wn);",
+    "    vec3 n2,pl2;float t2=hitS(p+wn*0.002,r,n2,pl2);vec3 rc=t2<1e8?shadeStone(p+r*t2,n2,pl2,r,0.9):min(sky(r),vec3(mix(1.6,0.7,uN)));",
+    "    float uw=uN*(1.0-smoothstep(0.30,0.50,v.x))*(1.0-smoothstep(0.50,0.72,v.y));rc*=1.0-0.5*uw;",
+    /* the medallion mirrored in the water, the mirror stirred by the water's own swell */
+    "    vec4 inst=vec4(0.0);if(uMed.z>0.0){vec2 q=vec2(px.x,2.0*uMed2.x-px.y)+wn.xz*vec2(uMed2.y,uMed2.y*0.6);vec2 tq=(q-uMed.xy)/(2.0*vec2(uMed.z,uMed2.z))+0.5;",
+    "      if(tq.x>0.0&&tq.x<1.0&&tq.y>0.0&&tq.y<1.0){vec4 mt=texture2D(uMedT,tq);inst=vec4(mt.rgb,mt.a*uMed.w);}}",
+    "    float F=0.02+0.98*pow(1.0-max(dot(-rd,wn),0.0),5.0);vec3 deep=cDeep;",
+    "    float ao=1.0;if(uSt2.y>0.0){float rr=length((p.xz-uSt.xy)/vec2(uSt.z,uSt.w));ao*=mix(0.55,1.0,smoothstep(1.0,1.5,rr));}",
+    "    col=mix(deep*ao,rc,clamp(F*2.4+mix(0.42,0.12,uN),0.0,1.0))*mix(1.0,ao,0.5);",
+    "    col=mix(col,inst.rgb*mix(0.80,0.92,uN)*mix(vec3(0.90,0.95,1.0),vec3(1.0),uN),clamp(inst.a,0.0,1.0)*mix(0.66,0.84,uN));",
+    "    if(uFtOn>0.5){float md=9.0;for(int i=0;i<3;i++){md=min(md,length(p.xz-uFt[i]));}",
+    "      col*=mix(0.72,1.0,smoothstep(0.035,0.20,md));col+=mix(vec3(0.95,0.97,1.0),vec3(1.0,0.78,0.5),uN)*0.22*exp(-pow((md-0.06)/0.014,2.0));}",
+    "    vec3 L=uL;float sp=pow(max(dot(r,L),0.0),mix(140.0,60.0,uN));float sg=uN>0.5?0.25+0.75*smoothstep(0.62,0.92,vn2(p.xz*vec2(2.6,8.0)/uWS+vec2(0.0,uT*0.35))):1.0;",
+    "    col+=sp*sg*mix(1.4,0.46,uN)*mix(vec3(1.0),cRim,uN)*(1.0-0.8*uw);",
+    /* by night the fire's light on the water round the stone, a warm path toward the eye */
+    "    if(uFire.w>0.0){vec2 dd=p.xz-uFire.xy;float fd=length(dd);col+=vec3(1.0,0.60,0.26)*uFire.w*0.22/(1.0+fd*fd/(uWS*uWS)*1.2)*(0.7+0.3*sin(p.x*9.0/uWS+uT*2.0));}",
+    "    float dist=tw/uWS;col=mix(col,mistC(),mist(p)*mix(0.03,0.16,smoothstep(1.0,5.0,dist)));float fog=1.0-exp(-max(0.0,dist-3.0)*0.085);col=mix(col,fogC(),fog);}",
+    "  else{col=sky(rd);}",
+    "  col=tm(col);gl_FragColor=vec4(col,1.0);}"
+  ].join("\n");
+
+  /* the far shore from the grid of heights: for each bearing, the highest angle the land rises to (its far range beyond 6 km, and its
+     nearer hills within 6 km), seen from the eye; worked out once for each view when the page opens (about 8 ms) */
+  var GRID = { x0: -42000, z0: -42000, w: 78000, d: 64000 };
+  var HC = null;
+  function heightAt(img, x, z) {
+    if (!HC) { var c = D.createElement("canvas"); c.width = img.width; c.height = img.height; var x2 = c.getContext("2d"); x2.drawImage(img, 0, 0); HC = { d: x2.getImageData(0, 0, c.width, c.height).data, w: c.width, h: c.height }; }
+    var u = (x - GRID.x0) / GRID.w * HC.w - 0.5, w = (z - GRID.z0) / GRID.d * HC.h - 0.5;
+    if (u < 0 || w < 0 || u > HC.w - 1 || w > HC.h - 1) return 0;
+    var i = Math.floor(u), j = Math.floor(w), fu = u - i, fw = w - j;
+    function at(a, b) { a = Math.min(HC.w - 1, a); b = Math.min(HC.h - 1, b); var s = HC.d[(b * HC.w + a) * 4] / 255; return s * s * 2600; }
+    return (at(i, j) * (1 - fu) + at(i + 1, j) * fu) * (1 - fw) + (at(i, j + 1) * (1 - fu) + at(i + 1, j + 1) * fu) * fw;
+  }
+  function profile(img, ox, oz, eyeUp, near0) {
+    var N = 1024, out = new Uint8Array(N * 2 * 4), e0 = heightAt(img, ox, oz) + eyeUp, R = 6371000 / 0.87;
+    function enc(k, row, el, dist) { var v = Math.max(0, Math.min(65535, Math.round((el + 0.03) / 0.34 * 65535))), o = (row * N + k) * 4; out[o] = v >> 8; out[o + 1] = v & 255; out[o + 2] = Math.min(255, dist / 45000 * 255) | 0; out[o + 3] = 255; }
+    var far = new Float32Array(N), nr = new Float32Array(N), fd = new Float32Array(N);
+    for (var k = 0; k < N; k++) {
+      var a = k / N * Math.PI * 2, sx = Math.sin(a), sz = -Math.cos(a), mf = -0.03, mn = -0.03, dmax = 0;
+      for (var d = near0; d < 46000; d *= 1.012) {
+        var h = heightAt(img, ox + sx * d, oz + sz * d) - d * d / (2 * R), el = Math.atan2(h - e0, d);
+        if (d < 6000) { if (el > mn) mn = el; } else if (el > mf) { mf = el; dmax = d; }
+      }
+      far[k] = mf; nr[k] = mn; fd[k] = dmax;
+    }
+    for (k = 0; k < N; k++) {   /* a little softened, as a far shore is seen through air */
+      var f = 0, n = 0; for (var q = -2; q <= 2; q++) { var kk = (k + q + N) % N, wq = 3 - Math.abs(q); f += far[kk] * wq; n += nr[kk] * wq; }
+      enc(k, 0, f / 9, fd[k]); enc(k, 1, n / 9, 0);
+    }
+    return out;
+  }
+
+  function make(cv, opts) {
+    opts = opts || {};
+    var gl = null, pr = null, U = {}, texP = null, texM = null, look = "sky_day", aur = 0, alive = true;
+    var CAM = null, ST = [0, 0, 0, 0], ST2 = [0, 0, 0, 0], RIPS = [], MED = null, FIRE = [0, 0, 0, 0], FEET = null;
+    try { gl = cv.getContext("webgl", { premultipliedAlpha: true, alpha: true, antialias: false, preserveDrawingBuffer: !!opts.keep, powerPreference: "low-power" }); } catch (e) { gl = null; }
+    if (!gl) return null;
+    function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
+    try { pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.bindAttribLocation(pr, 0, "p"); gl.linkProgram(pr);
+      if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr)); } catch (e) { if (W.console) console.warn("PhxPool", e); return null; }
+    gl.useProgram(pr);
+    var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    function u(n) { return U[n] !== undefined ? U[n] : (U[n] = gl.getUniformLocation(pr, n)); }
+    function tex(unit) { var t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 0]));
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); return t; }
+    texP = tex(0); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); texM = tex(1);
+    gl.uniform1i(u("uProf"), 0); gl.uniform1i(u("uMedT"), 1);
+    var W0 = 0, H0 = 0, BUDGET = opts.budget || 900000;
+    function resize() {
+      var r = cv.getBoundingClientRect(), w = Math.max(2, Math.round(r.width)), h = Math.max(2, Math.round(r.height));
+      var d = Math.min(opts.ratio || 1.25, Math.sqrt(BUDGET / (w * h))) * (opts.q || 1);
+      var pw = Math.round(w * d), ph = Math.round(h * d); if (cv.width !== pw || cv.height !== ph) { cv.width = pw; cv.height = ph; }
+      W0 = w; H0 = h;
+    }
+    function setShore(img, view) {
+      var data = profile(img, view.x || 0, view.z || 0, view.eyeUp || 8, view.near0 || 900);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, texP);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1024, 2, 0, gl.RGBA, gl.UNSIGNED_BYTE, data);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    }
+    function setMedal(img) {
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, texM);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+      try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); } catch (e) {}
+    }
+    function dirOf(az, el) { var a = az * Math.PI / 180, e = el * Math.PI / 180; return [Math.sin(a) * Math.cos(e), Math.sin(e), -Math.cos(a) * Math.cos(e)]; }
+    function draw(t) {
+      if (!alive || !CAM) return;
+      gl.viewport(0, 0, cv.width, cv.height); gl.useProgram(pr);
+      var L = LOOKS[look]; for (var k in L) { var n = "c" + k.charAt(0).toUpperCase() + k.slice(1); gl.uniform3fv(u(n), L[k]); }
+      var night = look.indexOf("night") > 0;
+      gl.uniform1f(u("uT"), t % 3600); gl.uniform1f(u("uN"), night ? 1 : 0); gl.uniform1f(u("uAur"), night ? aur : 0);
+      gl.uniform1f(u("uWS"), CAM.ws || 1); gl.uniform1f(u("uSc"), CAM.s); gl.uniform1f(u("uAz0"), CAM.az0 || 0);
+      gl.uniform2f(u("uRes"), W0, H0); gl.uniform2f(u("uC"), CAM.cx, CAM.cy);
+      gl.uniform3fv(u("uCP"), CAM.p); gl.uniform3fv(u("uF"), CAM.f); gl.uniform3fv(u("uR"), CAM.r); gl.uniform3fv(u("uU"), CAM.u);
+      /* the light in the scene's own frame: the sun by day (from the left, behind, as Vesta's), the moon by night; the moon drawn where the
+         view's own moon stands; the Milky Way across the view */
+      gl.uniform3fv(u("uL"), CAM.light || [-0.5, 0.35, -0.8]);
+      gl.uniform3fv(u("uMoon"), CAM.moon || dirOf(-18, 6)); gl.uniform3fv(u("uMw"), CAM.mw || [0.3, 0.55, 0.78]);
+      gl.uniform4fv(u("uSt"), ST); gl.uniform4fv(u("uSt2"), ST2);
+      var r = []; for (var j = 0; j < 6; j++) { var R = RIPS[j]; if (R) r.push(R[0], R[1], R[2] % 3600, R[3]); else r.push(0, 0, -99, 0); }
+      gl.uniform4fv(u("uRp[0]"), new Float32Array(r));
+      if (MED) { gl.uniform4f(u("uMed"), MED.cx, MED.cy, MED.r, MED.a == null ? 0.85 : MED.a); gl.uniform4f(u("uMed2"), MED.wy, MED.k || 26, MED.rh || MED.r, 0); } else gl.uniform4f(u("uMed"), 0, 0, 0, 0);
+      gl.uniform4fv(u("uFire"), FIRE); gl.uniform1f(u("uFtOn"), FEET ? 1 : 0); if (FEET) gl.uniform2fv(u("uFt[0]"), new Float32Array(FEET));
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
+    resize();
+    return {
+      draw: draw, resize: resize, setShore: setShore, setMedal: setMedal,
+      look: function (night, pal, aurora) { look = (pal === "blush" ? "blush" : "sky") + (night ? "_night" : "_day"); aur = aurora ? 1 : 0; },
+      camera: function (c) { CAM = c; }, stone: function (a, b2) { ST = a; ST2 = b2; }, medal: function (m) { MED = m; },
+      fire: function (f) { FIRE = f; }, feet: function (a) { FEET = a; },
+      ring: function (x, z, amp, t) { RIPS.push([x, z, t, amp]); if (RIPS.length > 6) RIPS.shift(); },
+      size: function () { return [W0, H0]; },
+      dispose: function () { alive = false; try { var x = gl.getExtension("WEBGL_lose_context"); if (x) x.loseContext(); } catch (e) {} }
+    };
+  }
+
+  /* ---------- a page's head: the pool filling its card behind the words, its instrument standing in it or mirrored in it ----------
+     The views from the palace of Phaistos (the bearing of the card's middle, in compass degrees): Home, Ida to the north; Mentes, Ida's
+     western shoulder; Concordia, the Messara running east; the Guide, the Gulf of Messara; Settings, the Asterousia to the south. The
+     outline of the land (W.PHX_HEIGHTS, land_dem.py) is read once for each view. Drawn in the fire's own loop (runtime.js Fire.addSky):
+     only while its card can be seen and the window is in front, at most 24 frames a second, and still after 30 seconds untouched. */
+  var VIEWS = { hearth: { head: 356 }, summit: { head: 333 }, ridge2: { head: 92 }, sea: { head: 236 }, ridge: { head: 162 } };
+  var HIMG = null, PROF = {}, lastIn = Date.now();
+  ["pointerdown", "pointermove", "keydown", "wheel", "touchstart"].forEach(function (ev) { W.addEventListener(ev, function () { lastIn = Date.now(); }, { passive: true, capture: true }); });
+  function sub(a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; } function dot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+  function nrm(a) { var l = Math.sqrt(dot(a, a)) || 1; return [a[0] / l, a[1] / l, a[2] / l]; } function crs(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
+  function add(a, b, k) { return [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k]; }
+  function rayAt(c, x, y) { return nrm(add(add(c.f, c.r, (x - c.cx) * c.s), c.u, (c.cy - y) * c.s)); }
+  function project(c, P) { var v = sub(P, c.p), z = dot(v, c.f); return [c.cx + dot(v, c.r) / z / c.s, c.cy - dot(v, c.u) / z / c.s, z]; }
+  function finish(c, w, h, V, night) {
+    var mid = rayAt(c, w / 2, h / 2), fa = Math.atan2(mid[0], -mid[2]); c.az0 = V.head * Math.PI / 180 - fa;
+    var fr = nrm([mid[0], 0, mid[2]]), lf = [fr[2], 0, -fr[0]];
+    c.light = nrm(add(add(add([0, 0, 0], fr, 0.80), lf, 0.50), [0, 1, 0], 0.35));
+    var mr = rayAt(c, w * 0.58, h * 0.065); c.moon = mr; if (night) c.light = nrm([mr[0], Math.max(0.10, mr[1]), mr[2]]);
+    var a1 = rayAt(c, w * 0.04, h * 0.42), a2 = rayAt(c, w * 0.96, -h * 0.25); c.mw = nrm(crs(a1, a2));
+    return c;
+  }
+  function head(host, kind) {
+    if (!host || !W.PHX_HEIGHTS) return null;
+    var cv = D.createElement("canvas"); cv.className = "phx-pool"; cv.setAttribute("aria-hidden", "true"); host.insertBefore(cv, host.firstChild);
+    var P = make(cv, { budget: 900000, ratio: 1.25 }); if (!P) { cv.remove(); return null; }
+    var V = VIEWS[kind] || VIEWS.ridge, look = "", CAM = null, sizeKey = "", medSrc = "", foot = [0.4, 0], lastRing = 0, drawnAt = 0, dirty = true, T3 = null, tcv = null, WATER = -1.372;
+    if (!HIMG) { HIMG = new Image(); HIMG.onload = function () { HIMG.ok = 1; }; HIMG.src = W.PHX_HEIGHTS; }
+    function night() { return D.body.getAttribute("data-theme") === "night"; }
+    function pal() { return D.documentElement.getAttribute("data-phx-pal") === "blush" ? "blush" : "sky"; }
+    function shore() { if (!HIMG.ok) return false; if (!PROF[kind]) { PROF[kind] = 1; } P.setShore(HIMG, { x: 0, z: 0, eyeUp: 9, near0: 900 }); return true; }
+    var shored = false;
+    function tripod() { var el = host.querySelector(".phx-t3d"); if (el && el.__t3d) { T3 = el.__t3d; tcv = el.querySelector("canvas");
+      if (!T3.__pool) { T3.__pool = 1; try { T3.scene.traverse(function (o) { if (o.isMesh && o.geometry && o.geometry.type === "PlaneGeometry" && o.material && o.material.isMeshBasicMaterial) o.visible = false; }); } catch (e) {} } } return T3; }
+    function layout() {
+      P.resize(); var sz = P.size(), w = sz[0], h = sz[1], cr = host.getBoundingClientRect(); if (w < 40 || h < 40) return false;
+      if (kind === "hearth" && tripod() && tcv) {
+        var cam = T3.camera; cam.updateMatrixWorld(); var m = cam.matrixWorld.elements, br = tcv.getBoundingClientRect(); if (br.height < 20) return false;
+        CAM = finish({ p: [cam.position.x, cam.position.y - WATER, cam.position.z], f: [-m[8], -m[9], -m[10]], r: [m[0], m[1], m[2]], u: [m[4], m[5], m[6]],
+          s: Math.tan(cam.fov * Math.PI / 360) / (br.height / 2), cx: br.left - cr.left + br.width / 2, cy: br.top - cr.top + br.height / 2, ws: 2.6 }, w, h, V, night());
+        foot = [0, 0];
+      } else {
+        var art = host.querySelector(".phx-pl-art"), ab = art ? art.getBoundingClientRect() : null;
+        var cx = ab && ab.width ? ab.left - cr.left + ab.width / 2 : w * 0.72, cy = ab && ab.height ? ab.top - cr.top + ab.height / 2 : h / 2;
+        var CP = [0.12, 1.12, 5.7], TG = [0.32, 0.55, -1.0], F = nrm(sub(TG, CP)), R = nrm(crs(F, [0, 1, 0])), U = crs(R, F);
+        CAM = finish({ p: CP, f: F, r: R, u: U, s: 2 * Math.tan(31 * Math.PI / 360) / h, cx: cx, cy: h / 2 - h * 0.06, ws: 1 }, w, h, V, night());
+        var rr = rayAt(CAM, cx, cy), M = add(CAM.p, rr, 4.4 / dot(rr, CAM.f)); foot = [M[0], M[2]]; CAM.medFoot = [M[0], 0, M[2]];
+      }
+      P.camera(CAM); return true;
+    }
+    var lastT = 0, lastTs = Date.now();
+    function tnow() { return lastT + (Date.now() - lastTs) / 1000; }
+    function press() { P.ring(foot[0], foot[1], 0.013, tnow()); setTimeout(function () { P.ring(foot[0], foot[1], 0.008, tnow()); }, 360); lastIn = Date.now(); }
+    host.addEventListener("pointerup", function (e) { if (e.target && e.target.closest && e.target.closest(".phx-pl-art .phx-gold,.phx-t3d")) press(); });
+    host.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && e.target && e.target.closest && e.target.closest(".phx-pl-art .phx-gold,.phx-t3d")) press(); });
+    function draw(t) {
+      var st = false; try { st = W.matchMedia("(prefers-reduced-motion: reduce)").matches || D.body.getAttribute("data-motion") === "minimal"; } catch (e) {}
+      var r = host.getBoundingClientRect(), key = Math.round(r.width) + "x" + Math.round(r.height) + (T3 ? 1 : 0);
+      var lk = night() + pal(); if (lk !== look) { look = lk; P.look(night(), pal(), false); dirty = true; }
+      if (key !== sizeKey || dirty) { if (layout()) { sizeKey = key; } }
+      if (!shored) shored = shore();
+      if (!CAM || !shored) return;
+      /* still after 30 seconds untouched (her rule), and under Minimal motion: drawn once, again only when something changes */
+      var idle = Date.now() - lastIn > 30000;
+      if ((st || idle) && !dirty && drawnAt) return;
+      var tt = st ? 12 : t;
+      if (!st && tt - lastRing > 7) { lastRing = tt; P.ring(foot[0], foot[1], 0.009, tt); }   /* a ring every seven seconds, Home's clock */
+      if (kind === "hearth" && T3 && tcv) {
+        var nt = night(), fk = nt ? 1.0 + 0.12 * Math.sin(tt * 7.3) + 0.06 * Math.sin(tt * 13.1) : 0, th = 0, fe = [];
+        try { th = T3.scene.children[0].rotation.y; } catch (e) {}
+        [90, 210, 330].forEach(function (d) { var a = d * Math.PI / 180 - th; fe.push(Math.cos(a) * 0.92, Math.sin(a) * 0.92); });   /* its three feet, as the tripod turns */
+        P.fire([0, 0, 0, fk * 0.55]); P.feet(fe);
+        var br = tcv.getBoundingClientRect(), cr = host.getBoundingClientRect(), wl = project(CAM, [0, 0, 0]);
+        P.setMedal(tcv); P.medal({ cx: br.left - cr.left + br.width / 2, cy: br.top - cr.top + br.height / 2, r: br.width / 2, rh: br.height / 2, wy: wl[1], k: 30, a: nt ? 0.75 : 0.62 });
+      } else {
+        var im = host.querySelector(".phx-pl-art .phx-gold-pic");
+        if (im && im.complete && im.naturalWidth) {
+          if (im.src !== medSrc) { medSrc = im.src; P.setMedal(im); }
+          var mr = im.getBoundingClientRect(), cr2 = host.getBoundingClientRect(), w2 = project(CAM, CAM.medFoot);
+          P.medal({ cx: mr.left - cr2.left + mr.width / 2, cy: mr.top - cr2.top + mr.height / 2, r: mr.width / 2, rh: mr.height / 2, wy: w2[1], k: 22, a: night() ? 0.7 : 0.6 });
+        } else P.medal(null);
+      }
+      lastT = tt; lastTs = Date.now(); P.draw(tt); drawnAt = Date.now(); dirty = false;
+    }
+    return { cv: cv, draw: draw, pool: P };
+  }
+  W.PhxPool = { make: make, LOOKS: LOOKS, head: head };
+
+})(window);
