@@ -28,7 +28,7 @@ import base64, hashlib, io, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import no_purple as NP  # noqa: E402
-VERSION = "3.12"  # the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
+VERSION = "3.13"  # the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
 LEDE = "Your quiet place on this device to talk, write code and choose the minds that help you."
 # (the lettering a neutral charcoal: a brown-black turned olive by night on the large dark surfaces it also coloured)
 INK, INK2, INK3, SHADE = "#252525", "#555452", "#868480", "60,50,30"
@@ -552,7 +552,12 @@ def whats_new(s, log):
     return "".join(out)
 
 
-def build(gift, out, key="tripod", log=print):
+def build(gift, out, key="phi", log=print):
+    # 3.13: the Carved Phi is Phaistos's logo wherever it stands (3.8), and its gold art is in renders/phi. 3.12 was made without the third
+    # word, so with the old default "tripod": its loading door showed the tripod picture and Home's doors had no gold at all (renders/tripod
+    # does not exist). The key is the Phi's alone now, and the gold is counted before anything is written.
+    if key != "phi":
+        sys.exit("make_phaistos.py: Phaistos is made with the Carved Phi (phi), not %r" % key)
     s = open(gift, encoding="utf-8").read()
     m = re.search(r'var ING_EDITION="(\w+)"', s)
     if not m or m.group(1) != "gift":
@@ -627,6 +632,14 @@ def build(gift, out, key="tripod", log=print):
             frames[nm] = d
     gold = {"frames": frames, "n": 32, "sweep": 24, "emblems": setof("emblem_%s%s.webp", EMB), "houses": setof("house_%s%s.webp", "VSMFO"),
             "flame": logos["tripod"]["layers"][2]["svg"] if "tripod" in logos else ""}
+    # 3.13: every picture of the gold there, in both metals and every face, or nothing is made (3.12 went out with none: blank doors on Home)
+    lack = [nm for nm in ("phi", "tripod") if not all(m in frames.get(nm, {}) for m in ("", "_s"))]
+    for kind, keys in (("emblems", EMB), ("houses", "VSMFO")):
+        for face in ("", "_b", "_n", "_s", "_s_b", "_s_n"):
+            got = gold[kind].get(face, {})
+            lack += ["%s%s %s" % (kind, face, k) for k in keys if k not in got]
+    if lack:
+        sys.exit("make_phaistos.py: the gold is not all there (renders/%s): %s" % (key, ", ".join(lack[:12])))
     design = open(os.path.join(HERE, "design.css"), encoding="utf-8").read()
     # the sheets go in without their notes: what she said while it was made stays in the builder, never in the app she gives
     nocom = lambda c: re.sub(r"/\*(?!PHX_)[\s\S]*?\*/", "", c)
@@ -737,4 +750,4 @@ def build(gift, out, key="tripod", log=print):
 if __name__ == "__main__":
     if len(sys.argv) < 3:
         sys.exit(__doc__)
-    build(sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else "tripod")
+    build(sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else "phi")

@@ -17,7 +17,9 @@
    - On a phone, a tablet or in a web browser there is no tab host: an address opens in the device's own browser, and the start says so.
    - Light on the device (her rule of 25 November): nothing here moves at rest; the watch on panels runs only while a site is shown.
    Phaistos (3.12) keeps the page in its own colours (phaistos/design.css): the class names below are the ones it dresses. */
-#page-browser{display:flex;flex-direction:column;gap:14px;height:var(--wb-h,calc(100vh - 90px));min-height:440px}
+/* 8.23: shown only when it is the page open (an id outweighs the app's .section{display:none}: 8.22 showed it above every page) */
+#page-browser.active{display:flex;flex-direction:column;gap:14px;height:var(--wb-h,calc(100vh - 90px));min-height:440px}
+#page-browser:not(.active){display:none !important}
 #page-browser > .page-title,#page-browser > .lede{display:none !important}
 #page-browser [hidden]{display:none !important}
 #page-browser .wb-top{flex:0 0 auto;display:grid;gap:8px;padding:10px 12px 11px;border-radius:20px;border:1px solid var(--hairline,rgba(106,63,181,.14));
@@ -453,10 +455,14 @@ function favToggle(u,title){var i=-1;DATA.favs.forEach(function(f,j){if(f.url===
 var layT=0,lastSent="";
 function zoomZ(){try{var z=W.IngSize&&typeof W.IngSize.zoom==="function"?+W.IngSize.zoom():1;return z>0?z:1;}catch(e){return 1;}}
 function ratio(){try{return typeof W.__ingRealRatio==="function"?W.__ingRealRatio():(W.devicePixelRatio||1);}catch(e){return 1;}}
-function size(){if(!sec||!VIS)return;var r=sec.getBoundingClientRect(),h=Math.max(440,Math.round(innerHeight-r.top-16));sec.style.setProperty("--wb-h",h+"px");}
+function size(){if(!sec||!VIS)return;var r=sec.getBoundingClientRect(),top=r.top+(W.pageYOffset||0),h=Math.max(440,Math.round(innerHeight-top-16));sec.style.setProperty("--wb-h",h+"px");}
+/* 8.23: the page scrolls on to the masthead at its foot; while the site's place is not wholly in view, the site rests under its still
+   picture (which scrolls with the page), and stands again once its place is whole */
+function barBottom(){var b=D.querySelector(".topbar");if(!b)return 0;var r=b.getBoundingClientRect();return r.bottom>0?r.bottom:0;}
+function whole(){if(!hole)return false;var r=hole.getBoundingClientRect();return r.top>=barBottom()-2&&r.bottom<=innerHeight+2&&r.height>40;}
 function layout(){if(layT)return;layT=requestAnimationFrame(function(){layT=0;size();if(!frame()){lastSent="";ground(false);if(VIS)unwatch();return;}
   var r=hole.getBoundingClientRect(),z=zoomZ(),rect={x:Math.round((r.left+1)*z),y:Math.round((r.top+1)*z),w:Math.max(0,Math.round((r.width-2)*z)),h:Math.max(0,Math.round((r.height-2)*z)),dpr:ratio()};
-  var k=JSON.stringify(rect);if(k!==lastSent){lastSent=k;call("tabs_layout",rect);}ground(!!FEAT.float);watch();check();});}
+  var k=JSON.stringify(rect);if(whole()&&k!==lastSent){lastSent=k;call("tabs_layout",rect);}ground(!!FEAT.float&&whole());watch();check();});}
 /* the Mac: the page clear where the site shows; its ground painted everywhere else */
 var groundEl=null;
 function ground(on){var h=D.documentElement;if(!on){if(h.classList.contains("wb-clear"))h.classList.remove("wb-clear");return;}
@@ -493,8 +499,8 @@ function solids(){var z=zoomZ(),vw=innerWidth,vh=innerHeight,modal=false,hr=hole
   if(modal)rects=[[0,0,Math.ceil(vw*z),Math.ceil(vh*z)]];return {rects:rects.slice(0,64),modal:modal};}
 var mo=null,pend=0,later=0,tick=0;
 function check(){if(!frame())return;if(FEAT.float){if(solidT)return;solidT=requestAnimationFrame(function(){solidT=0;if(!frame())return;var s=solids(),k=JSON.stringify(s);if(k!==lastSolid){lastSolid=k;call("tabs_solid",s);}});return;}
-  if(!pend)pend=requestAnimationFrame(function(){pend=0;if(frame())setLowered(covers().length>0);});
-  clearTimeout(later);later=setTimeout(function(){if(frame())setLowered(covers().length>0);},300);}
+  if(!pend)pend=requestAnimationFrame(function(){pend=0;if(frame())setLowered(!whole()||covers().length>0);});
+  clearTimeout(later);later=setTimeout(function(){if(frame())setLowered(!whole()||covers().length>0);},300);}
 function watch(){if(mo)return;try{mo=new MutationObserver(check);mo.observe(D.body,{childList:true,subtree:false});
     mo.observe(D.body,{attributes:true,subtree:true,attributeFilter:["class","hidden","open","aria-hidden"]});}catch(e){}
   tick=setInterval(function(){if(frame())check();},900);lastSolid="";check();}
@@ -547,6 +553,10 @@ W.addEventListener("resize",function(){if(VIS)layout();});
 W.addEventListener("scroll",function(){if(VIS&&frame())layout();},{passive:true});
 try{new MutationObserver(function(){theme();if(D.documentElement.classList.contains("wb-clear"))reground();if(VIS&&!frame())paint();}).observe(D.body,{attributes:true,attributeFilter:["data-theme"]});}catch(e){}
 W.addEventListener("pagehide",function(){if(NATIVE&&active)call("tabs_show",0);});
+/* 8.23: while the browser is the page open, its host is asked for as soon as the app is ready (pywebview's api comes a moment after the
+   page), and the page drawn again with what it says; elsewhere it waits until the browser opens, as before */
+function ready(){if(NATIVE||!VIS||!hostable())return;hello().then(function(ok){if(!VIS)return;paint();if(ok&&frame())call("tabs_show",active);});}
+W.addEventListener("pywebviewready",ready);setTimeout(ready,1200);setTimeout(ready,4000);
 W.AppTabs={native:native};
 /* her words (1 December 2026): "I was very clear about wanting all the browsing being kept in-house. Right now the links open on Safari
    instead on Ingenium's in-app browser like it used to on Build 8.17. I want everything to stay within Ingenium's app and have the web

@@ -1,6 +1,10 @@
 {
   "_about": "Phaistos's own What is new, newest first, in Phaistos's own words (it names no other app). make_phaistos.py puts it in place of the list the page it is made from carries, and makes nothing when the version it makes has no line here, or a line names a later version.",
   "lines": [
+  ["3.13", "The Browser keeps to its own page: it no longer stands above Mentes, Concordia, the Guide, Settings, Chat or Home, and nothing of it runs while another page is open. Its page scrolls on to Phaistos's name and seal at its foot, and on a Mac each site shows in the Browser's own place."],
+  ["3.13", "Home's doors (Chat, Code, Mentes, Concordia) have their gold medallions again, and the loading door shows the Carved Phi: 3.12 had been made without its gold."],
+  ["3.13", "The right press keeps what you chose: the menu's own words can no longer be selected in place of yours, and Copy is always there for the words you chose."],
+  ["3.13", "The Hearth is drawn with a lighter hand, so Home keeps your computer cooler."],
     [
       "3.12",
       "Phaistos has its own browser: each site opens in a tab of its own inside Phaistos, under its tab strip and address bar, with back, forward, reload, a start page, find, print and zoom. The trackers are kept off every page, every site is reached over its own checked certificate, a private tab keeps nothing, and the history stays on this device."

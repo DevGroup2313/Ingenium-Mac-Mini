@@ -31,7 +31,7 @@
 (function(){"use strict";
 var BY="Designed and built by Yannie D. Forest",RIGHTS="© 2026 Yannie D. Forest";
 /* the pages that scroll; the others fill the window */
-var SCROLLS={"page-home":1,"page-focus":1,"page-models":1,"page-blend":1,"page-build":1,"page-notes":1,"page-guide":1,"page-settings":1,"page-folders":1};
+var SCROLLS={"page-home":1,"page-focus":1,"page-models":1,"page-blend":1,"page-build":1,"page-notes":1,"page-guide":1,"page-settings":1,"page-folders":1,"page-browser":1};   /* 8.23: the browser too */
 /* 6.10.2: the rooms that fill the window end with it too, a short scroll below them */
 var ROOMS={"page-chat":1,"page-lector":1,"page-career":1,"page-fabrica":1};
 var foot=null,seal=null;

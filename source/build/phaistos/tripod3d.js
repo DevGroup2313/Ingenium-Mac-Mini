@@ -343,7 +343,11 @@
       camera.fov = 2 * Math.atan(Math.tan(baseFov * Math.PI / 360) * fh / fr.H0) * 180 / Math.PI; camera.aspect = fw / fh;
       camera.setViewOffset(fw, fh, fw / 2 - cx, fh / 2 - cy, w, h); camera.updateProjectionMatrix();
     }
-    function resize(w, h) { renderer.setSize(w, h, false); applyFrame(w, h); renderer.shadowMap.needsUpdate = true; }
+    /* 3.13: a budget of pixels, so the Hearth across the whole welcome card is not drawn at the screen's full sharpness 24 times a second (her
+       words, 1 December 2026: "making both apps overheat my devices"); a small tripod keeps the screen's own sharpness */
+    var RATIO0 = opts.ratio || Math.min(2, W.devicePixelRatio || 1), BUDGET = 2.6e6;
+    function resize(w, h) { var r = Math.max(1, Math.min(RATIO0, Math.sqrt(BUDGET / Math.max(1, w * h)))); if (Math.abs(renderer.getPixelRatio() - r) > 0.01) renderer.setPixelRatio(r);
+      renderer.setSize(w, h, false); applyFrame(w, h); renderer.shadowMap.needsUpdate = true; }
     resize(canvas.clientWidth || opts.w || 400, canvas.clientHeight || opts.h || 400);
     function nz(t) { return Math.sin(t * 7.3) * 0.5 + Math.sin(t * 13.1 + 1.3) * 0.3 + Math.sin(t * 23.7 + 2.1) * 0.2; }
     function render(t) {

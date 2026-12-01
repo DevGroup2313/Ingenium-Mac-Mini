@@ -28,7 +28,8 @@ RENAME = [("ClavisTabFrame", "TabsFrame"), ("ClavisTabDelegate", "TabsDelegate")
           ('"Mozilla/5.0 (Clavis)"', '"Mozilla/5.0 (" + APP_NAME + ")"'),
           ('"<!doctype html><meta charset=utf-8><title>Clavis</title>', '"<!doctype html><meta charset=utf-8><title>" + APP_NAME + "</title>'),
           ('"ClavisPrivate"', 'APP_NAME + "Private"'),
-          ('"window.LV&&LV.tabs&&LV.tabs.native(%s);void 0"', '"window.AppTabs&&AppTabs.native(%s);void 0"')]
+          ('"window.LV&&LV.tabs&&LV.tabs.native(%s);void 0"', '"window.AppTabs&&AppTabs.native(%s);void 0"'),
+          ("            if _mac_clear_page(page.__class__):", "            if CLEAR_PAGE and _mac_clear_page(page.__class__):")]
 HEAD = '''"""ING_TABS · the browser's tabs, for any app of the family (written by make_ing_tabs.py from the family's own tab host; do not edit by hand).
 Each site opens in a web view of its own inside the app's window, under the page's tab strip and address bar. setup() first."""
 import json as _json
@@ -43,6 +44,9 @@ APP_PORT = 0
 WINDOW_TITLE = "Ingenium"
 APP_NAME = "Ingenium"
 _HOOKS = {"log": None, "data": None, "open": None}
+# 8.23: on a Mac the sites' views lie over the app's page, as on Windows, and the page rests them under a still picture beneath its sheets.
+# The app's page clear over them (Clavis's floating page) left them unseen under Ingenium's and Phaistos's own grounds in 8.22.
+CLEAR_PAGE = False
 
 
 def setup(name, port, log=None, data_dir=None, open_url=None):
