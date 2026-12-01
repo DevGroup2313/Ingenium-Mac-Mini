@@ -41,15 +41,17 @@ const last = (p, kind) => p.evaluate(k => __mock.calls.filter(c => c[0] === k).s
   const n0 = await p.evaluate(() => { const L = [...document.querySelectorAll('.nav-btn')].map(b => b.getAttribute('data-page')); return { at: L.indexOf('browser'), before: L[L.indexOf('browser') - 1], page: (document.querySelector('section.active') || {}).id, hello: __mock.calls.length }; });
   ok(n0.at > 0 && n0.before === 'code' && n0.page !== 'page-browser' && n0.hello === 0, 'Browser in the side bar after Code; Ingenium opens on Home and the tab host is not asked until the browser opens', n0);
   await p.evaluate(() => go('browser')); await sleep(1500);
-  const s1 = await p.evaluate(() => ({ h2: (document.querySelector('#page-browser .wb-start h2') || {}).textContent, chips: [...document.querySelectorAll('#page-browser .wb-chip')].map(c => c.textContent), native: IngBrowser.native(), theme: __mock.theme, home: document.querySelector('#page-browser .wb-row .wb-k[aria-pressed="true"]') ? 1 : 0 }));
-  ok(s1.h2 === 'Where to?' && s1.chips.length === 4 && s1.native && s1.theme && s1.theme.night === false && s1.home === 1, 'the browser opens on its start, "Where to?", its four truths, the host answering and told the day', s1);
+  const s1 = await p.evaluate(() => ({ h2: (document.querySelector('#page-browser .nh-title') || {}).textContent, doors: document.querySelectorAll('#page-browser .nh-door').length, native: IngBrowser.native(), theme: __mock.theme, home: document.querySelector('#page-browser .wb-row .wb-home[aria-pressed="true"]') ? 1 : 0 }));
+  ok(/^Good /.test(s1.h2 || '') && s1.doors === 4 && s1.native && s1.theme && s1.theme.night === false && s1.home === 1, 'the browser opens on its own Home (8.24), the host answering and told the day', s1);
   await p.screenshot({ path: OUT + '/start_day.png' });
   await p.fill('#page-browser .wb-in', 'example.org'); await p.press('#page-browser .wb-in', 'Enter'); await sleep(700);
-  const s2 = await p.evaluate(() => { const r = document.querySelector('#page-browser .wb-hole').getBoundingClientRect(); return { open: __mock.calls.find(c => c[0] === 'open'), view: IngBrowser.view(), tabs: [...document.querySelectorAll('#page-browser .wb-tab .wb-tt')].map(t => t.textContent), rect: __mock.rect, hole: { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) }, addr: document.querySelector('#page-browser .wb-in').value, hist: IngBrowser.data().hist.map(e => e.url), fav: !!document.querySelector('#page-browser .wb-tab img.wb-fav'), lock: !!document.querySelector('#page-browser .wb-lock svg rect') }; });
+  const s2 = await p.evaluate(() => { const r = document.querySelector('#page-browser .wb-hole').getBoundingClientRect(); return { open: __mock.calls.find(c => c[0] === 'open'), view: IngBrowser.view(), tabs: [...document.querySelectorAll('#page-browser .wb-tab:not(.own) .wb-tt')].map(t => t.textContent), rect: __mock.rect, hole: { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) }, addr: document.querySelector('#page-browser .wb-in').value, hist: IngBrowser.data().hist.map(e => e.url), fav: !!document.querySelector('#page-browser .wb-tab img.wb-fav'), lock: !!document.querySelector('#page-browser .wb-lock svg rect') }; });
   ok(s2.open && s2.open[1] === 'https://example.org/' && s2.view === 'site' && s2.tabs[0] === 'An invented page 1' && s2.rect && Math.abs(s2.rect.x - s2.hole.x - 1) <= 1 && Math.abs(s2.rect.w - s2.hole.w + 2) <= 1 && s2.addr === 'https://example.org/' && s2.hist[0] === 'https://example.org/' && s2.fav && s2.lock,
     'an address opens in a tab of its own, laid exactly over the view; its title, its logo and its lock shown; kept in the history', s2);
   await p.fill('#page-browser .wb-in', 'offline project apps'); await p.press('#page-browser .wb-in', 'Enter'); await sleep(500);
-  const s3 = await last(p, 'load'); ok(s3 && s3[2] === 'https://duckduckgo.com/?q=offline%20project%20apps', 'words are searched, in the same tab', s3);
+  const s3 = await p.evaluate(() => ({ load: __mock.calls.filter(c => c[0] === 'load').slice(-1)[0] || null, view: IngBrowser.view(), engine: IngBrowser.engineOk() }));
+  ok(s3.engine ? (s3.view === 'engine' && !s3.load) : (s3.load && s3.load[2] === 'https://duckduckgo.com/?q=offline%20project%20apps'), 'words are searched: in the search engine\'s own tab where Clavis is carried (8.24), else in the same tab', s3);
+  await p.evaluate(() => { const t = IngBrowser.list().find(x => !x.internal); IngBrowser.show(t.id); }); await sleep(400);
   await p.click('#page-browser .wb-more'); await sleep(500);
   const s4 = await p.evaluate(() => ({ lower: __mock.calls.filter(c => c[0] === 'lower').map(c => c[1]), snap: !!document.querySelector('#page-browser .wb-hole.lowered .wb-snap[src]') }));
   await p.keyboard.press('Escape'); await sleep(700);
@@ -68,7 +70,7 @@ const last = (p, kind) => p.evaluate(k => __mock.calls.filter(c => c[0] === k).s
   await p.evaluate(() => go('home')); await sleep(600); const s8 = await last(p, 'show');
   await p.evaluate(() => go('browser')); await sleep(900); const s8b = await last(p, 'show');
   ok(s8 && s8[1] === 0 && s8b && s8b[1] > 0, 'leaving the browser sets the sites aside; coming back shows the tab again', { s8, s8b });
-  await p.click('#page-browser .wb-tab:not(.priv) .wb-tm'); await sleep(400);
+  await p.click('#page-browser .wb-tab:not(.priv):not(.own) .wb-tm'); await sleep(400);
   const before = await p.evaluate(() => IngBrowser.list().length); await p.keyboard.press('Control+w'); await sleep(400);
   const after = await p.evaluate(() => IngBrowser.list().length); await p.keyboard.press('Control+Shift+T'); await sleep(600);
   const again = await p.evaluate(() => IngBrowser.list().length);
@@ -108,8 +110,8 @@ const last = (p, kind) => p.evaluate(k => __mock.calls.filter(c => c[0] === k).s
   await p.addInitScript(() => { window.__opened = []; window.open = function (u) { window.__opened.push(u); return null; }; });
   await p.goto(URL_, { timeout: 600000 }); await enter(p); await p.evaluate(() => go('browser')); await sleep(900);
   await p.fill('#page-browser .wb-in', 'example.org'); await p.press('#page-browser .wb-in', 'Enter'); await sleep(400);
-  const f1 = await p.evaluate(() => ({ note: (document.querySelector('#page-browser .wb-note') || {}).textContent, opened: window.__opened, priv: document.querySelector('#page-browser .wb-privk').disabled }));
-  ok(/Here, a page opens in your own browser/.test(f1.note || '') && f1.opened[0] === 'https://example.org/' && f1.priv, 'without the tab host, an address opens in the device\'s own browser, and the start says so', f1);
+  const f1 = await p.evaluate(() => ({ note: (document.querySelector('#page-browser .wb-apart') || {}).textContent, opened: window.__opened, priv: document.querySelector('#page-browser .wb-privk').disabled }));
+  ok(/Here, a page opens in your own browser/.test(f1.note || '') && f1.opened[0] === 'https://example.org/' && f1.priv, 'without the tab host, an address opens in the device\'s own browser, and Home says so', f1);
   ok(errs3.length === 0, 'no page errors (no host)', errs3.slice(0, 5));
   await b.close(); console.log(pass + ' passed, ' + fail + ' failed'); process.exit(fail ? 1 : 0);
 })().catch(e => { console.log('FAIL (crash) ' + e.message); console.log(pass + ' passed, ' + (fail + 1) + ' failed'); process.exit(1); });

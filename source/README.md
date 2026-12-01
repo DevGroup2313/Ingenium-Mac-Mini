@@ -395,6 +395,29 @@ storage and do not show the card.
     python3 rig/t_682_drives.py <ingenium_app.py, patched>            # the app's own functions: 19 checks
     node rig/t_682_drives_page.js <run_app.py api port> <drive folder> # the card, bridged to the app: 16 checks
 
+Ingenium 8.24 (1 December 2026): the browser's own Home and New tab; the app's own head of the strip; Clavis as its search engine.
+
+- Her words (1 December 2026): "I want you to give Ingenium's and Phaistos' browsers their own Home page and their own "New Tab" pages
+  the same way that Clavis has them ... and I also want for Clavis' search engine to be wired into both apps and their web browsers";
+  then: "feel free to add Clavis to Ingenium's full edition. Clavis' button should not be placed on the top left corner of the browser,
+  it looks misleading like it is Clavis' browser instead of Ingenium, please fold into one of the drop down panel list and replace the
+  button with just Ingenium's title and its animate and clickable engine logo button."
+- `r428.js`: the browser's own tabs, as Clavis's (src/tabs.js): its Home (first, one, the house key) and each New tab (+, Ctrl or Cmd T).
+  Home (Clavis build 160): the day, a greeting, four doors, Pick up where you left off, the reading list, the favourites. The New tab
+  (Clavis build 148): favourites (Edit), Frequently visited, the reading list, the tabs closed, the privacy summary, Customise. An address
+  typed on a New tab opens in it. More, Add to the reading list. Tracking marks taken off every address opened (Clavis's list), counted
+  by day. The strip's head is the app's own: its name and its seal, lent by `r175.js` (IngSealPlay.lend: the same seal, tilt and
+  flourishes as on Home), or Phaistos's gold Phi (phaistos/runtime.js, PhxLogoKey). The search engine (IngBrowser.engine) opens in a tab
+  of its own at the end of the strip when used, and is first in the More list; closing its tab lets it go at once.
+- `r430.js`, new: Clavis in the browser (the master's, the full edition's and Phaistos's; editions.py leaves it out of the Gift and Demo
+  editions). Its page is checked against its size and SHA-256, then opened in a sandboxed frame; the browser lends it Clavis's own bridge
+  (window.CarpeNative), catches every link in it for a tab, hides the app's own bridge from it, sets its side keys aside, holds its Day or
+  Night to the app's, and closes it five minutes after the browser is left. The full edition carries its page and astrolabe for this
+  alone (build_page.py, wb-clavis-page and wb-clavis-seal); `rig/t_627_editions.js` checks Clavis is named nowhere else there.
+- `r143.js`: Clavis's own store ("clavis") stays on this device, never in a backup or Ingenium Cloud.
+- `r410.js`: the Full edition offers Someone else on the welcome orbit, as the master edition does.
+- Tests: rig/t_824_pages.js (new); rig/t_822_browser.js brought to the browser's own Home.
+
 Ingenium 8.22 (1 December 2026): the browser; every link stays inside Ingenium.
 
 - Her words (30 November 2026): "You also need to stop wasting my time and making me wait for the web browsers for Ingenium and

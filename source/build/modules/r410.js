@@ -241,7 +241,9 @@ function welcomeName(){var nm="";try{var pp=people();pp.list.forEach(function(p)
    other profile yet, the second orb is Someone else, which leads to adding one (the master edition, where its owner keeps the profiles; and
    an app made from Ingenium that asks for it, window.ING_ORBIT_ADD, as Phaistos does for the two people it is made for) */
 var NEWP="__sio_new";
-function canAdd(){try{return (typeof W.ING_EDITION!=="string"||W.ING_EDITION==="master"||W.ING_ORBIT_ADD===true)&&!!(W.IngProfiles&&typeof IngProfiles.owner==="function"&&IngProfiles.owner());}catch(e){return false;}}
+/* 8.24: the full edition too (her words, 1 December 2026: "the Full edition of Ingenium needs to also have a second orb ... the same way
+   that the Master Edition has one"); it carries the profiles (r331) */
+function canAdd(){try{return (typeof W.ING_EDITION!=="string"||W.ING_EDITION==="master"||W.ING_EDITION==="full"||W.ING_ORBIT_ADD===true)&&!!(W.IngProfiles&&typeof IngProfiles.owner==="function"&&IngProfiles.owner());}catch(e){return false;}}
 function welcomePeople(pp){var me=null,others=[];pp.list.forEach(function(p){if(p.id===pp.cur)me=p;else others.push(p);});var nm=welcomeName()||"You";
   var list=[{id:me?me.id:"owner",name:nm,pw:"none"}].concat(others.slice(0,5).map(function(p){return {id:p.id,name:p.name,pw:p.pw,t:p.t};}));
   if(list.length<2&&canAdd())list.push({id:NEWP,name:"Someone else",pw:"add"});

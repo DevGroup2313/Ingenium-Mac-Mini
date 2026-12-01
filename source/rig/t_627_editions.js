@@ -69,8 +69,10 @@ async function survey(b, ed, url) {
       const lakay = (src.match(/Lakay/g) || []).length;
       ok(lakay === 0, ed + ': the page names Lakay nowhere, not even unseen (Lakay is carried in the master edition alone)', lakay);
       // 7.65: nor Clavis, her search engine, in any letters (its page, seal, layers and code are the master edition's alone)
-      const clavis = (src.match(/clavis/gi) || []).length;
-      ok(clavis === 0, ed + ': the page names Clavis nowhere, in any letters, not even in its code (Clavis is carried in the master edition alone)', clavis);
+      // 8.24: the full edition carries Clavis for its browser alone, at her word (modules/r430.js, its page and its astrolabe), and names it nowhere else
+      const bare = ed === 'full' ? src.replace(/<style id="r430-css">[\s\S]*?\["p430"\]="running";\}catch\(_\)\{\}\s*<\/script>/, '').replace(/<script type="text\/plain" id="wb-clavis-page"[^>]*>[^<]*<\/script>/, '').replace(/<script type="application\/json" id="wb-clavis-seal">[^<]*<\/script>/, '') : src;
+      const clavis = (bare.match(/clavis/gi) || []).length;
+      ok(clavis === 0 && (ed !== 'full' || /id="wb-clavis-page"/.test(src)), ed + (ed === 'full' ? ': Clavis is carried for the browser alone, and named nowhere else' : ': the page names Clavis nowhere, in any letters, not even in its code (Clavis is carried in the master and full editions alone)'), clavis);
     }
     if (kind === 'public') {
       ok(r.ed === ed && JSON.stringify(r.nav) === JSON.stringify(PUBLIC_PAGES), ed + ': the side bar holds only Home, Chat, Code, Folders, Focus, Models, Blend, Build, the Guide and Settings', r.nav);

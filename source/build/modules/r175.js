@@ -57,7 +57,7 @@ function size(){if(!KEY)return;var isl=KEY.querySelector(".isl");if(!isl)return;
 /* ---------- the flourishes ---------- */
 /* each movement's end is taken as it starts: a glow cut short by the next one ends there and then */
 function anim(el,frames,o){if(!el||!el.animate)return null;try{var a=el.animate(frames,o);running.push(a);ends.push(a.finished.then(function(){},function(){}));return a;}catch(e){return null;}}
-function parts(){var isl=KEY.querySelector(".isl");return {fx:KEY.querySelector(".r175-fx"),glow:KEY.querySelector(".r175-glow"),ripple:KEY.querySelector(".r175-ripple"),
+function parts(K){K=K||KEY;var isl=K.querySelector(".isl");return {fx:K.querySelector(".r175-fx"),glow:K.querySelector(".r175-glow"),ripple:K.querySelector(".r175-ripple"),
   tilt:isl&&isl.querySelector(".isl-tilt"),cast:isl&&isl.querySelector(".isl-cast"),
   ring:isl&&isl.querySelector(".isl-ring > svg"),star:isl&&isl.querySelector(".isl-star > svg"),heart:isl&&isl.querySelector(".isl-heart > svg"),isl:isl};}
 function glow(P,gold,strong){if(!P.glow)return;P.glow.classList.toggle("gold",!!gold);
@@ -85,13 +85,13 @@ var FL={
 };
 var ORDER=["spin","pulse","hop","wobble","twirl","beat"];
 function pick(){count++;if(count%7===0)return "grand";var c=ORDER.filter(function(n){return n!==last;});return c[Math.floor(Math.random()*c.length)];}
-function play(){if(!KEY)return "";var P=parts();
+function play(K){K=K||KEY;if(!K)return "";var P=parts(K);
   if(still()){glow(P,false);return "glow";}
   busy=true;running=[];ends=[];var name=pick(),d=Math.random()<.5?-1:1;last=name;
   try{FL[name](P,d);}catch(e){}
-  KEY.setAttribute("data-flourish",name);
+  K.setAttribute("data-flourish",name);
   var mine=ends.slice();
-  function done(){busy=false;if(KEY&&KEY.getAttribute("data-flourish")===name)KEY.removeAttribute("data-flourish");if(again){again=false;play();}}
+  function done(){busy=false;if(K&&K.getAttribute("data-flourish")===name)K.removeAttribute("data-flourish");if(again){again=false;play(K);}}
   if(!mine.length)done();else Promise.all(mine).then(done);
   return name;}
 function press(){if(!KEY||!KEY.isConnected)mount();if(!KEY)return "";
@@ -100,7 +100,7 @@ function press(){if(!KEY||!KEY.isConnected)mount();if(!KEY)return "";
   return play();}
 
 /* ---------- the pointer: it tilts to follow a mouse, lifts under it and sinks when pressed (as the door's does) ---------- */
-function wire(k){
+function wire(k,own){
   function isl(){return k.querySelector(".isl");}
   k.addEventListener("pointerenter",function(e){var s=isl();if(s&&e.pointerType==="mouse"&&!still())s.classList.add("hover");});
   k.addEventListener("pointermove",function(e){var s=isl();if(!s)return;var r=s.getBoundingClientRect();if(!r.width)return;
@@ -111,7 +111,15 @@ function wire(k){
   k.addEventListener("pointerleave",function(){var s=isl();if(!s)return;s.classList.remove("hover","down");s.style.setProperty("--rx","0deg");s.style.setProperty("--ry","0deg");});
   k.addEventListener("pointerdown",function(){var s=isl();if(s&&!still())s.classList.add("down");},{passive:true});
   ["pointerup","pointercancel"].forEach(function(t){k.addEventListener(t,function(e){var s=isl();if(!s)return;s.classList.remove("down");if(e.pointerType!=="mouse")s.classList.remove("hover");},{passive:true});});
-  k.addEventListener("click",function(e){e.preventDefault();try{(window.IngSealPlay&&IngSealPlay.press||press)();}catch(x){press();}});}
+  k.addEventListener("click",function(e){e.preventDefault();if(own){if(busy){again=true;glow(parts(k),false);return;}play(k);return;}try{(window.IngSealPlay&&IngSealPlay.press||press)();}catch(x){press();}});}
+/* 8.24: the same seal, its tilt and its flourishes, lent to another place (the browser's head, r428): a key of its own that plays on itself */
+function lend(size){var seal=copySeal();if(!seal)return null;size=size||34;
+  var box=D.createElement("span");box.className="hx-seal r175-lent";box.style.width=box.style.height=size+"px";
+  var k=D.createElement("button");k.type="button";k.className="r175-seal";k.setAttribute("aria-label",NAME);
+  var g=D.createElement("span");g.className="r175-glow";g.setAttribute("aria-hidden","true");
+  var rp=D.createElement("span");rp.className="r175-ripple";rp.setAttribute("aria-hidden","true");
+  var fx=D.createElement("span");fx.className="r175-fx";fx.appendChild(seal);k.appendChild(g);k.appendChild(fx);k.appendChild(rp);box.appendChild(k);
+  seal.__S=size;seal.style.setProperty("--S",size+"px");wire(k,true);return box;}
 
 /* ---------- the key, in Home's head ---------- */
 function mount(){try{
@@ -133,7 +141,7 @@ function mount(){try{
   size();
 }catch(e){try{console.warn("Ingenium: the seal on Home",e&&e.message||e);}catch(_){}}}
 
-window.IngSealPlay={press:press,el:function(){return KEY;},last:function(){return last;}};
+window.IngSealPlay={press:press,el:function(){return KEY;},last:function(){return last;},lend:lend};
 mount();
 /* Home may draw its crest after this part has run, or be drawn again: looked at again, cheaply */
 try{var hb=$("hxSeal");if(hb)new MutationObserver(function(){if(!KEY||!KEY.isConnected||hb.children.length!==1)mount();}).observe(hb,{childList:true});}catch(e){}

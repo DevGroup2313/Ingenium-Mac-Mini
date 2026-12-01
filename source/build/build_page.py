@@ -1910,6 +1910,21 @@ for _k in [k for k in ("forge", "inkwell", "cd", "lakay", "clavis") if k in _bi]
 if _self_carried:  # the code that puts a copy back (pako's deflate and self_copy.js), read by modules/r275.js
     import self_copy as _sc
     _apps += '<script type="text/plain" id="ing-self-copy-src">' + _sc.source() + '</script>\n'
+# ---- 8.24 (1 December 2026): Clavis, her search engine, in the full edition's browser at her word ("feel free to add Clavis to Ingenium's
+#      full edition"): its page (apps/builtin, checked against builtin.json, carried with its size and fingerprint for modules/r430.js to
+#      check again) and its astrolabe laid flat, by day and by night. The full edition's app library, Ingenia and every other page still
+#      carry none of her apps (r120; editions.py, _no_clavis) ----
+if ED == "full" and os.environ.get("ING_LEAN") != "1":
+    _cbi = json.load(open(os.path.join(HERE, "apps", "builtin", "builtin.json")))["clavis"]
+    _cz = open(os.path.join(HERE, "apps", "builtin", "clavis.html.gz"), "rb").read()
+    _craw = _gz.decompress(_cz)
+    if len(_craw) != _cbi["size"] or _hl.sha256(_craw).hexdigest() != _cbi["sha256"]:
+        sys.exit("Clavis for the full edition's browser: its size or fingerprint does not match builtin.json")
+    _cmk = json.load(open(os.path.join(HERE, "apps", "builtin", "clavis_mark.json")))["seal"]
+    _apps += ('<script type="text/plain" id="wb-clavis-page" data-size="%d" data-sha256="%s" data-version="%s">' % (_cbi["size"], _cbi["sha256"], _cbi["version"])
+              + _b64.b64encode(_cz).decode("ascii") + '</script>\n<script type="application/json" id="wb-clavis-seal">'
+              + json.dumps({"day": "data:image/png;base64," + _cmk["day"]["b64"], "night": "data:image/png;base64," + _cmk["night"]["b64"]}) + '</script>\n')
+    print("the full edition's browser carries Clavis %s (%d KB)" % (_cbi["version"], len(_cz) // 1024))
 # ---- 6.77 (10 November 2026): the demonstrations the master edition carries (apps/demos, from apps/demos/make_demos.py), so The
 #      Offline Project made in Fabrica holds demonstrations only (modules/r268.js, modules/r246.js). The owner's words: "I want the
 #      Offline Project apps to only contain the apps demos and never the full version." Carpe Diem's Public sample rides along as

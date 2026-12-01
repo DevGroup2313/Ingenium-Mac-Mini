@@ -16,7 +16,31 @@
      told where something of the page stands over it. On Windows a panel, a menu or a sheet over the site rests it under a still picture.
    - On a phone, a tablet or in a web browser there is no tab host: an address opens in the device's own browser, and the start says so.
    - Light on the device (her rule of 25 November): nothing here moves at rest; the watch on panels runs only while a site is shown.
-   Phaistos (3.12) keeps the page in its own colours (phaistos/design.css): the class names below are the ones it dresses. */
+   Phaistos (3.12) keeps the page in its own colours (phaistos/design.css): the class names below are the ones it dresses.
+   8.24 and Phaistos 3.14, her words (1 December 2026): "I want you to give Ingenium's and Phaistos' browsers their own Home page and their
+   own "New Tab" pages the same way that Clavis has them. I want full parity with Clavis' browsers but repurposed for Ingenium and Phaistos
+   and I also want for Clavis' search engine to be wired into both apps and their web browsers so that Clavis becomes truly embedded in their
+   ecosystems and really function as the app's search engine to keep everything within the Offline Project family." Made as Clavis makes
+   them (Clavis 168, src/browser.js builds 148 and 160, src/tabs.js), in the app's own colours:
+   - the browser's Home, a tab of its own (⌂): the day, a greeting, four doors (a new tab, the search engine, the history, clearing), where
+     she left off (the tabs open last time and the latest pages), her reading list and her favourites. The browser opens to it;
+   - the New tab (+, Ctrl or ⌘ T), a tab of its own each time: her favourites (Edit takes one out), the sites she visits most with their
+     logos (each can be put away), the reading list, the tabs closed and those open last time (Reopen them), and a privacy summary that says
+     only what is true (the tracking marks cut from the addresses the browser opened, the sites kept only on this device, the web engine's
+     own protection). Customise chooses what it shows, and whether the favourites bar stands under the address. An address typed there
+     opens in that same tab; words are searched in Clavis's own tab;
+   - the strip's head is the app's own: its name and its animated logo, pressed for fun as on Home (lent by r175 in Ingenium, by Phaistos's
+     own runtime in Phaistos), which also brings the browser's Home. Her words (1 December 2026): "Clavis' button should not be placed on
+     the top left corner of the browser, it looks misleading like it is Clavis' browser instead of Ingenium, please fold into one of the
+     drop down panel list and replace the button with just Ingenium's title and its animate and clickable engine logo button";
+   - a search engine of the family's own (modules/r430.js: Clavis) in a tab of its own, opened only when it is used (words typed in the
+     address, the door on Home, or More, then its name in the list), at the end of the strip like any other tab, and closed like one.
+     Where none is carried (Ingenium's Demo and Gift editions), words go to DuckDuckGo, as before. A private tab's words go to DuckDuckGo
+     in a private tab, which keeps nothing, since Clavis keeps its own history;
+   - the reading list (More, Add to the reading list) and the tracking marks taken off every address the browser opens (Clavis's own list,
+     src/core.js cleanUrl), counted day by day for the privacy summary; all kept in the browser's own sealed store, as the history is.
+   8.23 (another session, 1 December 2026): the page held to itself (#page-browser.active), scrolling on to the masthead; on a Mac the
+   sites shown over the page as on Windows (desktop/make_ing_tabs.py CLEAR_PAGE); the host asked for as soon as the app is ready. */
 /* 8.23: shown only when it is the page open (an id outweighs the app's .section{display:none}: 8.22 showed it above every page) */
 #page-browser.active{display:flex;flex-direction:column;gap:14px;height:var(--wb-h,calc(100vh - 90px));min-height:440px}
 #page-browser:not(.active){display:none !important}
@@ -75,7 +99,7 @@
 @keyframes wbBreath{50%{opacity:.45}}
 #page-browser .wb-x{flex:0 0 auto;display:inline-grid;place-items:center;width:22px;height:22px;padding:0;margin:0;border:0;border-radius:7px;background:transparent;color:var(--ink-3,#7b7389);cursor:pointer;transition:background .14s,color .14s}
 #page-browser .wb-x svg{width:12px;height:12px}
-#page-browser .wb-x:hover{background:rgba(106,63,181,.10);color:var(--ink-1,#241a33)}
+#page-browser .wb-x:hover{background:rgba(40,40,48,.08);color:var(--ink-1,#241a33)}  /* 8.23: no purple shading on hover (her rule) */
 /* the find bar */
 #page-browser .wb-find{display:flex;align-items:center;gap:8px;min-width:0}
 #page-browser .wb-find[hidden]{display:none}
@@ -119,7 +143,7 @@
 #page-browser .wb-wide{width:auto;padding:0 14px;font:600 13px/1 var(--sans,system-ui,sans-serif)}
 #page-browser .wb-day{margin:18px 0 8px;font:600 12.5px/1 var(--sans,system-ui,sans-serif);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3,#7b7389)}
 #page-browser .wb-hr{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;transition:background .14s,transform .16s}
-#page-browser .wb-hr:hover{background:rgba(106,63,181,.06);transform:translateX(3px)}
+#page-browser .wb-hr:hover{background:rgba(40,40,48,.05);transform:translateX(3px)}
 #page-browser .wb-hr .wb-site{flex:1 1 auto;padding:0;border:0;background:none;box-shadow:none;transform:none}
 #page-browser .wb-hr time{flex:0 0 auto;font-size:12px;color:var(--ink-3,#7b7389)}
 #page-browser .wb-empty{color:var(--ink-3,#7b7389);font-size:15px;line-height:1.55}
@@ -129,7 +153,7 @@
   box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 3px 0 rgba(96,62,150,.10),0 18px 36px rgba(40,22,68,.20)}
 .wb-mi{display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%;padding:9px 11px;margin:0;border:0;border-radius:9px;background:transparent;box-shadow:none;
   color:inherit;font:500 13.5px/1.2 var(--sans,system-ui,sans-serif);text-align:left;cursor:pointer;transition:background .12s,transform .14s}
-.wb-mi:hover:not(:disabled),.wb-mi:focus-visible{background:rgba(106,63,181,.09);outline:0;transform:translateX(2px)}
+.wb-mi:hover:not(:disabled),.wb-mi:focus-visible{background:rgba(40,40,48,.07);outline:0;transform:translateX(2px)}
 .wb-mi:disabled{opacity:.42;cursor:default}
 .wb-mi kbd{font:500 11.5px/1 var(--sans,system-ui,sans-serif);color:var(--ink-3,#7b7389)}
 .wb-sep{height:1px;margin:5px 6px;border:0;background:var(--hairline,rgba(106,63,181,.14))}
@@ -157,6 +181,134 @@ body[data-motion="minimal"] #page-browser .wb-k,body[data-motion="minimal"] #pag
 body[data-motion="minimal"] #page-browser .wb-tab.loading .wb-ic,body[data-motion="minimal"] #page-browser .wb-tab.loading .wb-fav{animation:none}
 @media (prefers-reduced-motion:reduce){#page-browser .wb-k,#page-browser .wb-tab,#page-browser .wb-chip,#page-browser .wb-site{transition:none}#page-browser .wb-tab.loading .wb-ic,#page-browser .wb-tab.loading .wb-fav{animation:none}}
 @media (max-width:760px){#page-browser .wb-row{flex-wrap:wrap}#page-browser .wb-addr{order:9;flex:1 1 100%}#page-browser .wb-start{padding:34px 16px 24px}}
+/* ---------- 8.23: the browser's own tabs (Home, New tab, Clavis), its Home and its New tab, the favourites bar, Clavis's frame ---------- */
+#page-browser{--wbc-a:var(--card-hi,#ffffff);--wbc-b:var(--card-lo,#f4f0f9);--wbc-edge:var(--hairline,rgba(106,63,181,.14));--wbc-ink:var(--ink-1,#241a33);--wbc-ink2:var(--ink-2,#4b4359);
+  --wbc-ink3:var(--ink-3,#7b7389);--wbc-acc:var(--accent,#6a3fb5);--wbc-lip:rgba(96,62,150,.14);--wbc-drop:rgba(60,34,110,.11);--wbc-wash:rgba(106,63,181,.06)}
+body[data-theme="night"] #page-browser{--wbc-lip:rgba(0,0,0,.42);--wbc-drop:rgba(0,0,0,.40);--wbc-wash:rgba(255,255,255,.05)}
+#page-browser .wb-ti{flex:0 0 auto;display:inline-grid;place-items:center;width:18px;height:18px;color:var(--wbc-acc)}
+#page-browser .wb-ti svg{width:16px;height:16px}
+#page-browser .wb-tab.engine .wb-tm{padding-right:6px}
+/* 8.24: the strip's head, the app's own: its logo (lent by the app: r175's seal in Ingenium, the gold Phi in Phaistos) and its name */
+#page-browser .wb-brand{flex:0 0 auto;display:inline-flex;align-items:center;gap:9px;height:38px;padding:0 12px 0 4px;margin:0 2px 0 0;border:0;border-radius:12px;background:transparent;
+  box-shadow:none;color:var(--wbc-ink);cursor:pointer;-webkit-user-select:none;user-select:none}
+#page-browser .wb-bseal{flex:0 0 auto;display:inline-grid;place-items:center;width:34px;height:34px}
+#page-browser .wb-bseal .hx-seal{width:34px;height:34px}
+#page-browser .wb-bname{padding:0;margin:0;border:0;background:none;box-shadow:none;color:var(--wbc-ink);cursor:pointer;
+  font:600 13.5px/1 var(--sans,system-ui,sans-serif);letter-spacing:.2em;text-transform:uppercase;transition:transform .16s cubic-bezier(.34,1.35,.64,1)}
+#page-browser .wb-bname:hover{transform:translateY(-1px)}
+#page-browser .wb-bname:focus-visible{outline:2.5px solid var(--wbc-acc);outline-offset:3px;border-radius:6px}
+@media (max-width:760px){#page-browser .wb-bname{display:none}}
+#page-browser .wb-eseal{flex:0 0 auto;width:20px;height:20px;border-radius:50%;object-fit:contain}
+#page-browser .wb-ewrap{position:absolute;inset:0}
+#page-browser .wb-eframe{position:absolute;inset:0;width:100%;height:100%;border:0;margin:0;padding:0;display:block;background:transparent;color-scheme:normal}
+#page-browser .wb-ewait{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font-size:15px;line-height:1.5;color:var(--wbc-ink3)}
+#page-browser .wb-ewait .wb-k{width:auto;padding:0 16px;margin-top:12px}
+/* the favourites bar, under the address (Customise) */
+#page-browser .wb-favbar{display:flex;align-items:center;gap:8px;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:3px 2px 5px;margin:-2px 0 -4px}
+#page-browser .wb-favbar::-webkit-scrollbar{display:none}
+#page-browser .wb-fb{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;max-width:190px;height:28px;padding:0 11px 0 8px;margin:0;border-radius:999px;border:1px solid var(--wbc-edge);
+  background:linear-gradient(180deg,var(--wbc-a),var(--wbc-b));color:var(--wbc-ink);font:600 12.5px/1 var(--sans,system-ui,sans-serif);cursor:pointer;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 2px 0 var(--wbc-lip),0 4px 9px var(--wbc-drop);transition:transform .16s cubic-bezier(.34,1.35,.64,1),box-shadow .16s ease}
+#page-browser .wb-fb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#page-browser .wb-fb .wb-fav,#page-browser .wb-fb .wb-ic{width:15px;height:15px;font-size:9px}
+#page-browser .wb-fb:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 3px 0 var(--wbc-lip),0 8px 14px var(--wbc-drop)}
+#page-browser .wb-fb:active{transform:translateY(1px);box-shadow:inset 0 2px 4px rgba(40,22,68,.16);transition-duration:.06s}
+/* Home and the New tab: a column of raised cards, as Clavis's */
+#page-browser .wb-start.wb-pages{padding:0;text-align:left}
+#page-browser .wb-pg{max-width:1000px;margin:0 auto;padding:30px 28px 40px;box-sizing:border-box}
+#page-browser .nh-head{display:flex;align-items:center;gap:16px;margin:4px 0 24px}
+#page-browser .nh-titles{display:flex;flex-direction:column;gap:6px;min-width:0}
+#page-browser .nt-day{font:600 11px/1 var(--sans,system-ui,sans-serif);letter-spacing:.3em;text-transform:uppercase;color:var(--wbc-acc)}
+#page-browser .wb-pg .nh-title{margin:0;padding:0;border:0;font:500 clamp(30px,3vw,36px)/1.1 var(--serif,"Cormorant Garamond",Georgia,serif);color:var(--wbc-ink)}
+#page-browser .nh-sub{margin:0;font-size:15px;line-height:1.45;color:var(--wbc-ink2)}
+#page-browser .nh-doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:28px}
+#page-browser .nh-doors.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+#page-browser .nh-door{display:flex;flex-direction:column;gap:6px;padding:16px 17px 18px;border-radius:18px;border:1px solid var(--wbc-edge);cursor:pointer;text-align:left;
+  background:linear-gradient(180deg,var(--wbc-a),var(--wbc-b));color:var(--wbc-ink);font:inherit;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 3px 0 var(--wbc-lip),0 12px 24px -10px var(--wbc-drop);transition:transform .2s cubic-bezier(.34,1.35,.64,1),box-shadow .2s ease}
+#page-browser .nh-door:hover,#page-browser .nh-door:focus-visible{transform:translateY(-4px);outline:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 5px 0 var(--wbc-lip),0 18px 30px -12px var(--wbc-drop)}
+#page-browser .nh-door:focus-visible{box-shadow:0 0 0 2.5px var(--wbc-acc),0 5px 0 var(--wbc-lip)}
+#page-browser .nh-door:active{transform:translateY(1px);transition-duration:.06s;box-shadow:inset 0 2px 5px rgba(40,22,68,.16),0 1px 0 var(--wbc-lip)}
+#page-browser .nh-door b{font:600 17px/1.25 var(--serif,"Cormorant Garamond",Georgia,serif);color:var(--wbc-ink)}
+#page-browser .nh-door > span:not(.nh-ic){font-size:13px;line-height:1.4;color:var(--wbc-ink3)}
+#page-browser .nh-ic{display:inline-flex;width:30px;height:30px;color:var(--wbc-acc);transition:transform .26s cubic-bezier(.34,1.35,.64,1)}
+#page-browser .nh-ic svg,#page-browser .nh-ic img{width:100%;height:100%}
+#page-browser .nh-ic img{border-radius:50%;object-fit:contain}
+#page-browser .nh-door:hover .nh-ic{transform:translateY(-2px) rotate(-6deg)}
+#page-browser .nt-head{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+#page-browser .nt-fill{flex:1}
+#page-browser .nt-sec{margin:0 0 22px;padding:17px 18px 19px;border-radius:18px;border:1px solid var(--wbc-edge);background:linear-gradient(180deg,var(--wbc-a),var(--wbc-b));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 10px 26px -16px var(--wbc-drop);transition:transform .22s cubic-bezier(.34,1.35,.64,1),box-shadow .22s ease}
+#page-browser .nt-sec:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 18px 34px -18px var(--wbc-drop)}
+#page-browser .nt-sh{display:flex;align-items:baseline;gap:14px;margin-bottom:13px}
+#page-browser .wb-pg .nt-h2{margin:0;padding:0;border:0;font:600 24px/1.1 var(--serif,"Cormorant Garamond",Georgia,serif);color:var(--wbc-ink)}
+#page-browser .wb-pg .nt-cols .nt-h2{font-size:21px}
+#page-browser .nt-sh .nt-link{margin-left:auto}
+#page-browser .nt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:16px 11px}
+#page-browser .nt-grid.big{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:19px 13px}
+#page-browser .nt-tilewrap{position:relative}
+#page-browser .nt-tile{display:flex;flex-direction:column;align-items:center;gap:9px;width:100%;padding:3px 3px 6px;margin:0;border:0;border-radius:14px;background:none;box-shadow:none;color:var(--wbc-ink2);cursor:pointer;
+  font:inherit;transition:transform .2s cubic-bezier(.34,1.35,.64,1)}
+#page-browser .nt-tile:hover{transform:translateY(-4px) scale(1.03)}
+#page-browser .nt-tile:active{transform:translateY(1px) scale(.99);transition-duration:.06s}
+#page-browser .nt-tile:focus-visible{outline:2.5px solid var(--wbc-acc);outline-offset:3px}
+#page-browser .nt-plate{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:18px;border:1px solid var(--wbc-edge);
+  background:linear-gradient(180deg,var(--wbc-a),var(--wbc-b));box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 3px 0 var(--wbc-lip),0 12px 22px -14px var(--wbc-drop);transition:box-shadow .18s ease}
+#page-browser .nt-tile:hover .nt-plate{box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 5px 0 var(--wbc-lip),0 18px 28px -14px var(--wbc-drop)}
+#page-browser .nt-tile.big .nt-plate{width:84px;height:84px;border-radius:22px}
+#page-browser .nt-plate .wb-fav{width:34px;height:34px;border-radius:6px}
+#page-browser .nt-tile.big .nt-plate .wb-fav{width:46px;height:46px;border-radius:8px}
+#page-browser .nt-plate .wb-ic{width:34px;height:34px;border-radius:10px;font-size:16px}
+#page-browser .nt-tile.big .nt-plate .wb-ic{width:46px;height:46px;border-radius:12px;font-size:21px}
+#page-browser .nt-name{max-width:100%;text-align:center;font:500 13px/1.25 var(--sans,system-ui,sans-serif);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#page-browser .nt-x{position:absolute;top:-4px;left:50%;margin:0 0 0 26px;width:22px;height:22px;padding:0;display:inline-grid;place-items:center;border-radius:50%;border:1px solid var(--wbc-edge);
+  background:var(--wbc-a);box-shadow:0 2px 6px var(--wbc-drop);color:var(--wbc-ink2);font:600 14px/1 var(--sans,system-ui,sans-serif);opacity:0;transition:opacity .12s ease,transform .14s ease;cursor:pointer}
+#page-browser .nt-x:hover{transform:scale(1.1)}
+#page-browser .nt-tilewrap:hover .nt-x,#page-browser .nt-x:focus-visible,#page-browser .nt-grid.editing .nt-x{opacity:1}
+#page-browser .nt-grid.big .nt-x{margin-left:34px}
+#page-browser .nt-grid.editing .nt-tile{animation:wbJiggle .32s ease-in-out infinite alternate}
+@keyframes wbJiggle{from{transform:rotate(-1deg)}to{transform:rotate(1deg)}}
+#page-browser .nt-cols{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+#page-browser .nt-cols > .nt-sec{margin-bottom:22px}
+#page-browser .nt-rowwrap{position:relative}
+#page-browser .nt-x.row{top:50%;left:auto;right:6px;margin:-11px 0 0}
+#page-browser .nt-rowwrap:hover .nt-x.row{opacity:1}
+#page-browser .nt-row{display:flex;align-items:center;gap:11px;width:100%;padding:8px 9px;margin:0 0 3px;border-radius:11px;border:1px solid transparent;background:none;box-shadow:none;
+  color:var(--wbc-ink);font:inherit;text-align:left;cursor:pointer;transition:transform .16s cubic-bezier(.34,1.35,.64,1),box-shadow .16s ease,background .16s ease}
+#page-browser .nt-row:hover{transform:translateY(-2px);border-color:var(--wbc-edge);background:linear-gradient(180deg,var(--wbc-a),var(--wbc-b));box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 2px 0 var(--wbc-lip),0 8px 14px -6px var(--wbc-drop)}
+#page-browser .nt-row:active{transform:translateY(1px);box-shadow:inset 0 2px 4px rgba(40,22,68,.14);transition-duration:.06s}
+#page-browser .nt-row:focus-visible{outline:2.5px solid var(--wbc-acc);outline-offset:1px}
+#page-browser .nt-rt{display:flex;flex-direction:column;gap:2px;min-width:0}
+#page-browser .nt-rt b{font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#page-browser .nt-rt small{font-size:12px;color:var(--wbc-ink3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#page-browser .nt-none{margin:3px 0;font-size:14px;line-height:1.5;color:var(--wbc-ink3)}
+#page-browser .nt-last{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:9px 11px;border-radius:12px;background:var(--wbc-wash);font-size:13.5px;color:var(--wbc-ink2)}
+#page-browser .nt-last .wb-k{width:auto;height:30px;padding:0 13px;font:600 12.5px/1 var(--sans,system-ui,sans-serif)}
+#page-browser .nt-pgrid{display:grid;grid-template-columns:1fr 1fr 2fr;gap:14px}
+#page-browser .nt-pc{display:flex;flex-direction:column;gap:5px;padding:16px 17px;border-radius:16px;border:1px solid var(--wbc-edge);background:linear-gradient(180deg,var(--wbc-a),var(--wbc-b));cursor:pointer;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 3px 0 var(--wbc-lip),0 10px 18px -10px var(--wbc-drop);transition:transform .18s cubic-bezier(.34,1.35,.64,1),box-shadow .18s ease}
+#page-browser .nt-pc:hover,#page-browser .nt-pc:focus-visible{transform:translateY(-3px);outline:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 4px 0 var(--wbc-lip),0 16px 24px -12px var(--wbc-drop)}
+#page-browser .nt-pc:active{transform:translateY(1px);transition-duration:.06s}
+#page-browser .nt-pc b{font:600 32px/1 var(--serif,"Cormorant Garamond",Georgia,serif);color:var(--wbc-ink);font-variant-numeric:lining-nums tabular-nums}
+#page-browser .nt-pc span{font-size:13.5px;line-height:1.4;color:var(--wbc-ink2)}
+#page-browser .nt-pc small{font-size:12px;color:var(--wbc-ink3)}
+#page-browser .nt-pc .wb-shield{display:inline-flex;width:30px;height:30px;color:var(--wbc-acc)}
+#page-browser .nt-pc .wb-shield svg{width:100%;height:100%}
+#page-browser .nt-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:3px 6px;margin:8px 0 0;padding-top:18px;border-top:1px solid var(--wbc-edge);font-size:13px;color:var(--wbc-ink3)}
+#page-browser .nt-link{padding:0;margin:0;border:0;background:none;box-shadow:none;color:var(--wbc-acc);font:600 13.5px/1.4 var(--sans,system-ui,sans-serif);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#page-browser .nt-link:focus-visible{outline:2.5px solid var(--wbc-acc);outline-offset:2px}
+.wb-menu .nt-ck{display:flex;align-items:center;gap:10px;margin:0;padding:7px 9px;border-radius:9px;font-size:13.5px;cursor:pointer}
+.wb-menu .nt-ck:hover{background:rgba(40,40,48,.07)}
+.wb-menu .nt-ck input{accent-color:var(--accent,#6a3fb5)}
+body[data-theme="night"] .wb-menu .nt-ck:hover{background:rgba(255,255,255,.07)}
+body[data-theme="night"] #page-browser .nh-door,body[data-theme="night"] #page-browser .nt-plate,body[data-theme="night"] #page-browser .nt-pc,body[data-theme="night"] #page-browser .wb-fb,
+body[data-theme="night"] #page-browser .nt-sec,body[data-theme="night"] #page-browser .nt-row:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 3px 0 var(--wbc-lip),0 12px 24px -12px var(--wbc-drop)}
+body[data-motion="minimal"] #page-browser :is(.nh-door,.nh-ic,.nt-sec,.nt-tile,.nt-row,.nt-pc,.wb-fb){transition:none}
+body[data-motion="minimal"] #page-browser .nt-grid.editing .nt-tile{animation:none}
+@media (prefers-reduced-motion:reduce){#page-browser :is(.nh-door,.nh-ic,.nt-sec,.nt-tile,.nt-row,.nt-pc,.wb-fb){transition:none}#page-browser .nt-grid.editing .nt-tile{animation:none}}
+@media (max-width:900px){#page-browser .nh-doors,#page-browser .nh-doors.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){#page-browser .nt-cols{grid-template-columns:1fr}#page-browser .nt-pgrid{grid-template-columns:1fr 1fr}#page-browser .nt-pc.wide{grid-column:1 / -1}#page-browser .wb-pg{padding:22px 16px 28px}}
+@media (max-width:520px){#page-browser .nh-doors,#page-browser .nh-doors.three{grid-template-columns:1fr}}
 </style>
 <script>try{(window.__ingParts=window.__ingParts||{})["p428"]="started";}catch(_){}
 (function r428(){"use strict";
@@ -183,7 +335,25 @@ var T={name:"Browser",ph:"Search, or type an address",phPriv:"Private: search, o
   cCache:"Pictures and pages kept so they load faster",cRange:[["hour","The last hour"],["day","Today"],["week","The last 7 days"],["all","Everything"]],cGo:"Clear",cCancel:"Cancel",cDone:"Cleared.",
   tReload:"Reload",tDup:"Duplicate",tCopy:"Copy link",tClose:"Close",tOthers:"Close the other tabs",tRight:"Close the tabs to the right",tReopen:"Reopen the tab you closed",
   dlStart:"Downloading ",dlDone:"Downloaded: ",dlFail:"The download did not finish: ",resting:"The page rests under the panel; it comes back when the panel closes.",
-  refused:"That address cannot open in a tab."};
+  refused:"That address cannot open in a tab.",
+  /* 8.23: the browser's own pages, and Clavis */
+  homeT:"Home",homeTip:"The browser's Home",newT:"New tab",newPrivT:"Private tab",
+  hSub:"Ingenium's browser. Type an address or words in the bar above, or begin here.",
+  morning:"Good morning",afternoon:"Good afternoon",evening:"Good evening",night:"Good night",
+  dNew:"A new tab",dNewS:"The start page, with the sites you visit most.",
+  dWeb:"Search the web",dWebS:"Type words in the bar above: they are searched in a tab of their own.",
+  dHist:"History",dHistS:"Every page you opened, kept only on this device.",dClear:"Clear browsing data",dClearS:"The sites' cookies, data and cache, and the history.",
+  pick:"Pick up where you left off",pickNone:"The pages you open will wait here, the latest first.",last:"From last time",reopenAll:"Reopen them",tab1:"tab",tabN:"tabs",
+  read:"Reading list",noRead:"More (the three dots), then Add to the reading list, keeps a page here to read later.",readAdd:"Add to the reading list",readOut:"Take it out of the reading list",
+  readAdded:"Added to your reading list.",readGone:"Taken out of your reading list.",readX:"Take this page out of the reading list",
+  favsNone:"Press the star in the address of any page to keep it here.",edit:"Edit",done:"Done",freq:"Frequently visited",freqNone:"The sites you visit most will gather here, each with its own logo.",
+  hideSite:"Put this site away",favX:"Take this page out of your favourites",closedNone:"No tab closed yet.",priv:"Privacy",allHist:"All the history",custom:"Customise",
+  favBar:"The favourites bar under the address",startPage:"Start page",
+  pMarks:"tracking marks cut from the addresses the browser opened",p30:"Last 30 days",pSites:"sites visited, kept only on this device",page1:"page",pageN:"pages",
+  pMac:"WebKit's own protection: cookies from one site cannot follow you onto another, and known trackers are kept off every page.",
+  pWin:"Strict tracking prevention, as Edge has it, in every tab.",pApart:"Pages open in your own browser here; what this browser keeps stays on this device.",
+  pSealed:"Your history, favourites and reading list are sealed with your sign-in.",pHere:"Your history, favourites and reading list stay on this device.",
+  justNow:"just now",minAgo:" min ago",hAgo:" h ago"};
 var ENGINE="https://duckduckgo.com/?q=";
 var IC={globe:'<circle cx="12" cy="12" r="8.6"/><path d="M3.6 12h16.8M12 3.4c2.4 2.4 3.6 5.3 3.6 8.6s-1.2 6.2-3.6 8.6c-2.4-2.4-3.6-5.3-3.6-8.6s1.2-6.2 3.6-8.6z"/>',
   back:'<path d="M14.5 6l-6 6 6 6"/>',fwd:'<path d="M9.5 6l6 6-6 6"/>',reload:'<path d="M19.2 12.4a7.2 7.2 0 1 1-2.1-5.3"/><path d="M19.4 4.6v3.7h-3.7"/>',stop:'<path d="M7 7l10 10M17 7L7 17"/>',
@@ -192,7 +362,10 @@ var IC={globe:'<circle cx="12" cy="12" r="8.6"/><path d="M3.6 12h16.8M12 3.4c2.4
   find:'<circle cx="11" cy="11" r="6.2"/><path d="M20 20l-4.4-4.4"/>',print:'<path d="M7 9V4.5h10V9"/><rect x="4" y="9" width="16" height="7.5" rx="2"/><path d="M7.5 14h9v5.5h-9z"/>',
   more:'<circle cx="6" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="18" cy="12" r="1.3" fill="currentColor" stroke="none"/>',
   lock:'<rect x="6" y="10.5" width="12" height="9" rx="2"/><path d="M8.8 10.5V8a3.2 3.2 0 0 1 6.4 0v2.5"/>',
-  star:'<path d="M12 3.8l2.5 5.1 5.6.8-4.05 3.95.95 5.6L12 16.6l-5 2.65.95-5.6L3.9 9.7l5.6-.8z"/>',x:'<path d="M7 7l10 10M17 7L7 17"/>',up:'<path d="M6.5 14.5l5.5-5.5 5.5 5.5"/>',down:'<path d="M6.5 9.5l5.5 5.5 5.5-5.5"/>'};
+  star:'<path d="M12 3.8l2.5 5.1 5.6.8-4.05 3.95.95 5.6L12 16.6l-5 2.65.95-5.6L3.9 9.7l5.6-.8z"/>',x:'<path d="M7 7l10 10M17 7L7 17"/>',up:'<path d="M6.5 14.5l5.5-5.5 5.5 5.5"/>',down:'<path d="M6.5 9.5l5.5 5.5 5.5-5.5"/>',
+  /* 8.23: Clavis's own drawings for its Home's doors (src/browser.js ICO) */
+  tab:'<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M12 9.2v5.6M9.2 12h5.6"/>',hist:'<circle cx="12" cy="12" r="7.5"/><path d="M12 7.8V12l3 2"/>',
+  shield:'<path d="M12 3l7 3v5.5c0 4.4-3 7.9-7 9.5-4-1.6-7-5.1-7-9.5V6z"/>'};
 function svg(d){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+d+'</svg>';}
 function mk(t,c,x){var e=D.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
 function $(id){return D.getElementById(id);}
@@ -211,6 +384,15 @@ function asAddress(v){v=String(v||"").trim();if(!v||/\s/.test(v))return "";
   if(/^[^\/?#:@]+\.[a-z][a-z0-9\-]{1,62}(:\d+)?([\/?#]|$)/i.test(v))return safe("https://"+v);
   return "";}
 function searchUrl(q){return ENGINE+encodeURIComponent(String(q||"").trim());}
+/* 8.23: the tracking marks taken off an address before it is opened (Clavis's own list, src/core.js cleanUrl, build 146), and counted,
+   day by day, for the New tab's privacy summary. Only a mark truly taken off is counted; an address with none is left exactly as it was. */
+var MARKS=["utm_source","utm_medium","utm_campaign","utm_term","utm_content","utm_id","fbclid","gclid","dclid","msclkid","mc_cid","mc_eid","igshid","ref_src","_hsenc","_hsmi","yclid","spm",
+  "gbraid","wbraid","twclid","ttclid","li_fat_id","irclickid","clickid","click_id","cjevent","sscid","awc","ranMID","ranEAID","ranSiteID","_branch_match_id","mkt_tok","oly_enc_id","oly_anon_id",
+  "vero_id","__hstc","__hssc","__hsfp","s_cid","epik","rb_clickid","affid","aff_id","affiliate_id"],AMAZON=["tag","linkCode","linkId","ascsubtag","creative","creativeASIN","camp","ref_"];
+function clean(u,priv){if(!u)return "";var x;try{x=new URL(u);}catch(e){return u;}var n=0;
+  MARKS.forEach(function(k){if(x.searchParams.has(k)){x.searchParams.delete(k);n++;}});
+  if(/(^|\.)amazon\.[a-z.]+$/.test(x.hostname))AMAZON.forEach(function(k){if(x.searchParams.has(k)){x.searchParams.delete(k);n++;}});
+  if(!n)return u;if(!priv)countMark(n);return x.href;}
 function hostOf(u){try{return new URL(u).hostname.replace(/^www\d*\./i,"").toLowerCase();}catch(e){return "";}}
 function siteName(host){var p=String(host||"").split(".");if(p.length<2)return p[0]||"";p.pop();if(p.length>=2&&/^(co|ac|gov|org|com|edu|net|or|ne|go)$/.test(p[p.length-1]))p.pop();return p[p.length-1]||"";}
 var INKS=["#6f4b8b","#4f5d95","#8a5a7d","#5d6f8f","#7d6a9e","#93647a","#566f7a","#7a5c96"];
@@ -230,25 +412,40 @@ var NATIVE=false,FEAT={},PLATFORM="",HELLO=null;
 function hello(){if(NATIVE)return Promise.resolve(true);if(HELLO)return HELLO;if(!hostable())return Promise.resolve(false);
   HELLO=call("tabs_hello").then(function(s){HELLO=null;if(!s||!s.ok)return false;NATIVE=true;FEAT=s.features||{};PLATFORM=s.platform||"";sync(s);theme();paint();return true;});return HELLO;}
 
-/* ---------- what is open ---------- */
-var list=[],active=0,VIEW="start",privNext=false,shut=[],ICONS={};
+/* ---------- what is open ----------
+   8.23: besides the sites' own tabs (the host's ids, above 0), the browser's own pages are tabs too, as Clavis's are (src/tabs.js): its
+   Home (one, -1), Clavis (one, -2, at the head of the strip where Clavis is carried) and each New tab (-10 and below). VIEW is what the
+   view shows: "site", "home", "newtab", "clavis", or "history" (over whichever tab is chosen). */
+var list=[],active=0,VIEW="home",privNext=false,shut=[],ICONS={},editing=false;
+var HOME=-1,ENGID=-2,nextNew=-10;
 function byId(id){for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i];return null;}
-function cur(){return active>0?byId(active):null;}
+function cur(){return active?byId(active):null;}
+function natives(){return list.filter(function(t){return !t.internal;});}
 function upsert(t){var o=byId(t.id);if(!o){o={id:t.id,url:"",title:"",loading:false,back:false,fwd:false,err:"",progress:0,private:false,icon:"",zoom:1};list.push(o);}
   if(t.url!==undefined&&o.url&&hostOf(t.url||"")!==hostOf(o.url))o.icon="";
   ["url","title","loading","back","fwd","err","progress","private","zoom"].forEach(function(k){if(t[k]!==undefined)o[k]=t[k];});return o;}
-function label(t){return String(t.title||"").trim()||hostOf(t.url||"")||"New tab";}
-function sync(s){list=[];(s.tabs||[]).forEach(function(t){upsert(t);});active=byId(s.active)?s.active:0;if(active)VIEW="site";else if(VIEW==="site")VIEW="start";}
-function frame(){return NATIVE&&VIS&&VIEW==="site"&&!!cur();}
+/* one of the browser's own tabs: Home first in the strip; a New tab, and the search engine's tab, at the end */
+function addInt(kind,priv){var id=kind==="home"?HOME:kind==="engine"?ENGID:nextNew--,o=byId(id);if(o)return o;
+  o={id:id,internal:kind,url:"",title:"",private:!!priv,loading:false,back:false,fwd:false,err:"",progress:0,icon:"",zoom:1};
+  if(kind==="home")list.unshift(o);else list.push(o);return o;}   /* 8.24: Home first; the search engine's tab at the end, when it is used */
+function label(t){if(t.internal==="home")return T.homeT;if(t.internal==="engine")return ENG?ENG.name:"";if(t.internal==="newtab")return t.private?T.newPrivT:T.newT;
+  return String(t.title||"").trim()||hostOf(t.url||"")||T.newT;}
+/* the host's own account of its tabs: the browser's own tabs keep their places, the sites' are brought up to date */
+function sync(s){var nat={};(s.tabs||[]).forEach(function(t){nat[t.id]=1;});list=list.filter(function(t){return t.internal||nat[t.id];});(s.tabs||[]).forEach(function(t){upsert(t);});
+  var a=byId(s.active);if(a&&!a.internal){active=a.id;VIEW="site";}else if(VIEW==="site"||!byId(active))fallback();}
+/* where the view goes when its tab is gone: Home */
+function fallback(){var h=addInt("home");active=h.id;VIEW="home";privNext=false;}
+function frame(){var t=cur();return NATIVE&&VIS&&VIEW==="site"&&!!t&&!t.internal;}
 
 /* ---------- the page ---------- */
 var sec=null,strip=null,tabsEl=null,row=null,addr=null,hole=null,snap=null,startEl=null,histEl=null,findEl=null,R={},VIS=false;
 function install(){if($("page-browser"))return true;var main=D.querySelector(".main");if(!main)return false;
   sec=mk("section","section");sec.id="page-browser";sec.setAttribute("aria-label",T.name);
   sec.appendChild(mk("h1","page-title",T.name));
-  var top=mk("div","wb-top");strip=mk("div","wb-strip");tabsEl=mk("div","wb-tabs");tabsEl.setAttribute("role","tablist");tabsEl.setAttribute("aria-label",T.tabs);
+  var top=mk("div","wb-top");strip=mk("div","wb-strip");strip.appendChild(brand());tabsEl=mk("div","wb-tabs");tabsEl.setAttribute("role","tablist");tabsEl.setAttribute("aria-label",T.tabs);
   tabsEl.addEventListener("keydown",stripKeys);strip.appendChild(tabsEl);
-  R.newk=key("plus",T.newtab,function(){newTab(false);},"wb-new");R.priv=key("mask",T.newPriv,function(){newTab(!privNext);},"wb-privk");
+  R.newk=key("plus",T.newtab,function(){newTab(false);},"wb-new");
+  R.priv=key("mask",T.newPriv,function(){var t=cur();if(t&&t.internal==="newtab"&&t.private){focusAddr();return;}newTab(true);},"wb-privk");
   strip.appendChild(R.newk);strip.appendChild(R.priv);top.appendChild(strip);
   row=mk("div","wb-row");
   R.back=key("back",T.back,function(){nav("back");},"wb-back");R.fwd=key("fwd",T.fwd,function(){nav("forward");},"wb-fwd");
@@ -266,15 +463,27 @@ function install(){if($("page-browser"))return true;var main=D.querySelector(".m
   [R.lock,R.ins,addr,R.zoom,R.star,R.prog].forEach(function(e){R.addr.appendChild(e);});
   R.find=key("find",T.find,function(){find();},"wb-findk");R.print=key("print",T.print,function(){printPage();},"wb-printk");R.more=key("more",T.more,function(b){moreMenu(b);},"wb-more");
   [R.back,R.fwd,R.reload,R.home,R.addr,R.find,R.print,R.more].forEach(function(e){row.appendChild(e);});top.appendChild(row);
+  R.favbar=mk("div","wb-favbar");R.favbar.setAttribute("role","toolbar");R.favbar.setAttribute("aria-label",T.favs);R.favbar.hidden=true;top.appendChild(R.favbar);
   findEl=mk("div","wb-find");findEl.setAttribute("role","search");findEl.hidden=true;top.appendChild(findEl);
   hole=mk("div","wb-hole");snap=mk("img","wb-snap");snap.alt="";hole.appendChild(snap);
-  startEl=mk("div","wb-start");histEl=mk("div","wb-histv");histEl.hidden=true;hole.appendChild(startEl);hole.appendChild(histEl);
+  startEl=mk("div","wb-start wb-pages");histEl=mk("div","wb-histv");histEl.hidden=true;hole.appendChild(startEl);hole.appendChild(histEl);
+  ewrap=mk("div","wb-ewrap");ewrap.hidden=true;hole.appendChild(ewrap);
+  fallback();
   sec.appendChild(top);sec.appendChild(hole);
   var after=$("page-chat");if(after&&after.parentNode===main)main.insertBefore(sec,after.nextSibling);else main.appendChild(sec);
   try{new ResizeObserver(function(){layout();}).observe(hole);}catch(e){}
   nav0();if(W.PAGES&&W.PAGES.indexOf("browser")<0)W.PAGES.push("browser");
   try{new MutationObserver(function(){seen();}).observe(sec,{attributes:true,attributeFilter:["class"]});}catch(e){}
   paint();return true;}
+/* 8.24: the strip's head: the app's name and its own animated logo, pressed for fun as on Home; either brings the browser's Home. The logo
+   is lent by the app itself (Ingenium: r175's seal, IngSealPlay.lend; Phaistos: its gold Phi, PhxLogoKey), so neither app ever shows the
+   other's; where none is lent yet, it is asked for again a moment later */
+function brand(){var b=mk("div","wb-brand"),sl=mk("span","wb-bseal"),nm=mk("button","wb-bname","Ingenium");nm.type="button";nm.title=T.homeTip;
+  b.appendChild(sl);b.appendChild(nm);nm.addEventListener("click",function(e){e.preventDefault();home();});
+  sl.addEventListener("click",function(){setTimeout(home,260);});
+  var n=0;(function lend(){var k=null;try{if(typeof W.PhxLogoKey==="function")k=W.PhxLogoKey(34,T.homeTip);else if(W.IngSealPlay&&typeof W.IngSealPlay.lend==="function")k=W.IngSealPlay.lend(34);}catch(e){k=null;}
+    if(k){empty(sl);sl.appendChild(k);return;}if(++n<20)setTimeout(lend,1500);})();
+  return b;}
 /* in the side bar, under Studio, after Code (Phaistos keeps it there too: phaistos/runtime.js KEEP) */
 function nav0(){var nb=D.querySelector('.nav-btn[data-page="code"]')||D.querySelector('.nav-btn[data-page="chat"]');if(!nb)return;
   var b=D.querySelector('.nav-btn[data-page="browser"]');
@@ -283,56 +492,161 @@ function nav0(){var nb=D.querySelector('.nav-btn[data-page="code"]')||D.querySel
   if(nb.nextSibling!==b){nb.parentNode.insertBefore(b,nb.nextSibling);try{if(sec&&sec.classList.contains("active"))b.classList.add("active");}catch(e){}}}
 
 /* ---------- drawn again when anything changes ---------- */
-function paint(){if(!sec)return;renderTabs();renderRow();renderView();layout();}
+function paint(){if(!sec)return;renderTabs();renderRow();renderFavBar();renderView();layout();}
 function renderTabs(){empty(tabsEl);list.forEach(function(t){tabsEl.appendChild(tabEl(t));});
-  R.priv.setAttribute("aria-pressed",privNext?"true":"false");
+  R.priv.setAttribute("aria-pressed",privNext?"true":"false");R.newk.setAttribute("aria-pressed",VIEW==="newtab"&&!privNext?"true":"false");
   var can=NATIVE?!!FEAT.private:false;R.priv.disabled=NATIVE&&!can;R.priv.title=NATIVE?(can?T.newPriv:T.privOff):(hostable()?T.newPriv:T.privApart);R.priv.setAttribute("aria-label",R.priv.title);
   if(!NATIVE&&!hostable())R.priv.disabled=true;
   var on=tabsEl.querySelector(".wb-tab.on");if(on&&on.scrollIntoView)try{on.scrollIntoView({block:"nearest",inline:"nearest"});}catch(e){}}
-function tabEl(t){var on=t.id===active&&VIEW==="site",w=mk("div","wb-tab"+(on?" on":"")+(t.private?" priv":"")+(t.loading?" loading":"")+(t.err?" err":""));w.setAttribute("data-id",String(t.id));
+function tabEl(t){var on=t.id===active&&VIEW!=="history",w=mk("div","wb-tab"+(on?" on":"")+(t.private?" priv":"")+(t.loading?" loading":"")+(t.err?" err":"")+(t.internal?" own "+t.internal:""));w.setAttribute("data-id",String(t.id));
   var m=mk("button","wb-tm");m.type="button";m.setAttribute("role","tab");m.setAttribute("aria-selected",on?"true":"false");m.tabIndex=on?0:-1;
-  m.title=label(t)+(t.url?" · "+t.url:"")+(t.private?" · "+T.mPriv:"");m.appendChild(face(t.url,t.icon));m.appendChild(mk("span","wb-tt",label(t)));
-  m.addEventListener("click",function(){showTab(t.id);});
-  var x=mk("button","wb-x");x.type="button";x.innerHTML=svg(IC.x);x.tabIndex=-1;x.title=T.close;x.setAttribute("aria-label",T.close+": "+label(t));
-  x.addEventListener("click",function(e){e.stopPropagation();closeTab(t.id);});
-  w.appendChild(m);w.appendChild(x);
-  w.addEventListener("auxclick",function(e){if(e.button===1){e.preventDefault();closeTab(t.id);}});
-  w.addEventListener("contextmenu",function(e){e.preventDefault();tabMenu(t.id,e.clientX,e.clientY);});return w;}
+  m.title=t.internal==="engine"?(ENG?ENG.tip:""):t.internal==="home"?T.homeTip:label(t)+(t.url?" · "+t.url:"")+(t.private?" · "+T.mPriv:"");m.appendChild(faceOf(t));m.appendChild(mk("span","wb-tt",label(t)));
+  m.addEventListener("click",function(){showTab(t.id);});w.appendChild(m);
+  {var x=mk("button","wb-x");x.type="button";x.innerHTML=svg(IC.x);x.tabIndex=-1;x.title=T.close;x.setAttribute("aria-label",T.close+": "+label(t));
+    x.addEventListener("click",function(e){e.stopPropagation();closeTab(t.id);});w.appendChild(x);
+    w.addEventListener("auxclick",function(e){if(e.button===1){e.preventDefault();closeTab(t.id);}});}
+  w.addEventListener("contextmenu",function(e){e.preventDefault();if(!t.internal)tabMenu(t.id,e.clientX,e.clientY);});return w;}
+/* a tab's face: the site's own logo; Home's house, a New tab's plus (a private one's mask), and the search engine's own (r429: Clavis's astrolabe) */
+function ti(ic){var s=mk("span","wb-ti");s.innerHTML=svg(IC[ic]);s.setAttribute("aria-hidden","true");return s;}
+function faceOf(t){if(t.internal==="engine"){var f=null;try{f=ENG&&ENG.face?ENG.face():null;}catch(e){}return f||ti("find");}
+  if(t.internal==="home")return ti("home");if(t.internal==="newtab")return ti(t.private?"mask":"plus");return face(t.url,t.icon);}
+function night(){return D.body.getAttribute("data-theme")==="night";}
 function stripKeys(e){var ks=[].slice.call(tabsEl.querySelectorAll(".wb-tm")),i=ks.indexOf(D.activeElement);if(i<0)return;
   if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();ks[(i+(e.key==="ArrowRight"?1:-1)+ks.length)%ks.length].focus();}
   else if(e.key==="Delete"||e.key==="Backspace"){e.preventDefault();closeTab(+ks[i].parentNode.getAttribute("data-id"));}}
 function dis(b,off){b.disabled=!!off;}
 function renderRow(){var t=cur(),site=VIEW==="site"&&!!t;
   dis(R.back,!site||!t.back);dis(R.fwd,!site||!t.fwd);dis(R.reload,!site);dis(R.find,!site||!NATIVE);dis(R.print,!site||!NATIVE);
-  R.home.setAttribute("aria-pressed",VIEW==="start"?"true":"false");
+  R.home.setAttribute("aria-pressed",VIEW==="home"?"true":"false");
   if(site&&t.loading){R.reload.innerHTML=svg(IC.stop);R.reload.setAttribute("data-stop","1");R.reload.title=T.stop;R.reload.setAttribute("aria-label",T.stop);}
   else{R.reload.innerHTML=svg(IC.reload);R.reload.removeAttribute("data-stop");R.reload.title=T.reload;R.reload.setAttribute("aria-label",T.reload);}
   var http=site&&/^http:\/\//i.test(t.url||""),https=site&&/^https:\/\//i.test(t.url||"");
   R.ins.hidden=!http;R.lock.hidden=http;R.lock.className="wb-lock"+((site?t.private:privNext)?" mask":"");
   R.lock.innerHTML=svg((site?t.private:privNext)?IC.mask:https?IC.lock:IC.globe);R.lock.title=https?T.secure:"";
-  addr.placeholder=privNext&&!site?T.phPriv:T.ph;if(D.activeElement!==addr)addr.value=site?t.url||"":"";
+  var tp=site?!!t.private:privNext;addr.placeholder=tp?T.phPriv:engOk()&&ENG.ph?ENG.ph:T.ph;if(D.activeElement!==addr)addr.value=site?t.url||"":"";
   R.star.hidden=!site;if(site){var f=isFav(t.url);R.star.setAttribute("aria-pressed",f?"true":"false");R.star.title=f?T.unstar:T.star;R.star.setAttribute("aria-label",R.star.title);}
   var z=site?Math.round((t.zoom||1)*100):100;R.zoom.hidden=z===100;R.zoom.textContent=z+" %";
   var p=site&&t.loading&&t.progress>0&&t.progress<1?Math.round(t.progress*100):0;R.prog.style.width=p+"%";R.prog.hidden=!p;}
-function renderView(){startEl.hidden=VIEW!=="start";histEl.hidden=VIEW!=="history";if(VIEW==="start")drawStart();else if(VIEW==="history")drawHist();}
+function renderView(){var pg=VIEW==="home"||VIEW==="newtab";startEl.hidden=!pg;histEl.hidden=VIEW!=="history";if(ewrap)ewrap.hidden=VIEW!=="engine";
+  if(pg)drawPage();else{lastSig="";if(VIEW==="history")drawHist();}}
 
-/* ---------- the start ---------- */
-function drawStart(){empty(startEl);startEl.appendChild(mk("h2",null,T.where));var ld=mk("p","wb-lead",privNext?T.leadPriv:T.lead);startEl.appendChild(ld);
-  var ch=mk("div","wb-chips");T.chips.forEach(function(c){var s=mk("span","wb-chip",c);ch.appendChild(s);});startEl.appendChild(ch);
-  if(!NATIVE)startEl.appendChild(mk("p","wb-note",hostable()?T.starting:T.apart));
-  var d=data(),favs=d.favs.slice(0,24);
-  if(favs.length){var fs=section(T.favs);favs.forEach(function(f){fs.grid.appendChild(site(f.url,f.title));});startEl.appendChild(fs.el);}
-  var often=oftenVisited(d.hist);if(often.length){var os=section(T.often);often.forEach(function(o){os.grid.appendChild(site(o.url,o.title));});startEl.appendChild(os.el);}
-  if(shut.length){var cs=section(T.closed);shut.slice(-6).reverse().forEach(function(s){cs.grid.appendChild(site(s.url,s.title));});startEl.appendChild(cs.el);}
-  var ln=mk("p","wb-links"),h=mk("button","wb-link",T.mHist),c=mk("button","wb-link",T.mClear);h.type=c.type="button";
-  h.addEventListener("click",function(){showHistory();});c.addEventListener("click",function(){clearSheet();});ln.appendChild(h);ln.appendChild(D.createTextNode(" · "));ln.appendChild(c);startEl.appendChild(ln);}
-function section(title){var el=mk("section","wb-sec"),grid=mk("div","wb-sites");el.appendChild(mk("h3",null,title));el.appendChild(grid);return {el:el,grid:grid};}
+/* ---------- 8.23: the browser's Home and its New tab, drawn as Clavis draws its own (src/browser.js, builds 148 and 160) ---------- */
+var lastSig="",lastKind="";
+/* drawn again only when what it shows has changed (the sites' tabs tell the page of every step of their loading) */
+function pageSig(){var d=DATA,h0=d.hist[0],f0=d.favs[0],r0=d.read[0];
+  return [VIEW,active,privNext,NATIVE,hostable(),editing,new Date().getHours(),new Date().getDate(),d.hist.length,h0?h0.url+"|"+h0.title:"",d.favs.length,f0?f0.url+"|"+f0.title:"",
+    d.read.length,r0?r0.url:"",d.hide.length,JSON.stringify(d.ui||{}),shut.length,lastLeft().length,Object.keys(ICONS).length,cut30(),PLATFORM,lockOn()].join("\u0001");}
+function drawPage(){var sig=pageSig();if(sig===lastSig&&startEl.firstChild)return;lastSig=sig;
+  var y=lastKind===VIEW+active?startEl.scrollTop:0;lastKind=VIEW+active;empty(startEl);
+  var wrap=mk("div","wb-pg");startEl.appendChild(wrap);startEl.setAttribute("aria-label",VIEW==="home"?T.homeTip:T.startPage);
+  if(VIEW==="home")drawHome(wrap);else drawNew(wrap);startEl.scrollTop=y;}
+function shows(k){var s=(DATA.ui&&DATA.ui.show)||{};return s[k]!==false;}
+function dayLine(){try{return new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});}catch(e){return new Date().toDateString();}}
+function greet(){var hr=new Date().getHours();return hr<5?T.night:hr<12?T.morning:hr<18?T.afternoon:T.evening;}
+function ago(at){var s=(Date.now()-(at||0))/1000;if(s<60)return T.justNow;if(s<3600)return Math.round(s/60)+T.minAgo;if(s<86400)return Math.round(s/3600)+T.hAgo;
+  try{return new Date(at).toLocaleDateString("en-GB",{day:"numeric",month:"short"});}catch(e){return "";}}
+function sec2(k,title,extra){var el=mk("section","nt-sec nt-s-"+k),sh=mk("div","nt-sh");sh.appendChild(mk("h2","nt-h2",title));if(extra)sh.appendChild(extra);el.appendChild(sh);return el;}
+function linkKey(text,fn){var b=mk("button","nt-link",text);b.type="button";b.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();fn(b,e);});return b;}
+function door(ic,title,sayIt,go2,id){var c=mk("button","nh-door");c.type="button";if(id)c.id=id;c.title=title;var i=mk("span","nh-ic");i.setAttribute("aria-hidden","true");i.innerHTML=svg(IC[ic]);
+  c.appendChild(i);c.appendChild(mk("b",null,title));c.appendChild(mk("span",null,sayIt));c.addEventListener("click",function(e){e.preventDefault();go2();});return c;}
+/* a site's own name: the part its pages' titles share ("World news | The Guardian" and "Education | The Guardian": The Guardian); with one
+   page alone, the part after its separator; else the name in its address (Clavis's siteLabel, src/browser.js) */
+var SEP=/\s+[|\-–—·:]\s+/;
+function nameOf(host){var n=siteName(host)||host;return n.charAt(0).toUpperCase()+n.slice(1);}
+function siteLabel(titles,host){titles=(titles||[]).map(function(t){return String(t||"").trim();}).filter(function(t){return t&&!/^[^\s]+\.[a-z]{2,}$/i.test(t);});
+  var count={};titles.forEach(function(t){var seen={};t.split(SEP).forEach(function(p){p=p.trim();if(p.length<2||p.length>30||seen[p])return;seen[p]=1;count[p]=(count[p]||0)+1;});});
+  var best="",n=0;Object.keys(count).forEach(function(k){if(count[k]>n){n=count[k];best=k;}});
+  if(titles.length>1&&n>=2)return best;
+  if(titles.length===1){var parts=titles[0].split(SEP);if(parts.length>1){var last=parts[parts.length-1].trim();if(last.length>=2&&last.length<=24)return last;}}
+  return nameOf(host);}
+/* a site as a tile (its logo on a raised plate, its name under it), and a page as a row (its logo, its title, where and when) */
+function tile(url,title,big,onRemove){var host=hostOf(url),w=mk("div","nt-tilewrap"),b=mk("button","nt-tile"+(big?" big":""));b.type="button";
+  var name=big?trunc(title||nameOf(host),30):Array.isArray(title)?siteLabel(title,host):siteLabel([title],host);b.title=name+" · "+url;
+  var p=mk("span","nt-plate");p.appendChild(face(url));b.appendChild(p);b.appendChild(mk("span","nt-name",name));
+  b.addEventListener("click",function(e){e.preventDefault();if(editing&&big)return;openHere(url);});
+  b.addEventListener("auxclick",function(e){if(e.button===1){e.preventDefault();openUrl(url,{active:false});}});w.appendChild(b);
+  if(onRemove){var x=mk("button","nt-x","×");x.type="button";x.title=big?T.favX:T.hideSite;x.setAttribute("aria-label",x.title+": "+name);
+    x.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();onRemove();});w.appendChild(x);}
+  return w;}
+function prow(e,onRemove,xLabel){var host=hostOf(e.url||""),b=mk("button","nt-row");b.type="button";b.title=e.url||"";b.appendChild(face(e.url));
+  var rt=mk("span","nt-rt");rt.appendChild(mk("b",null,trunc(e.title||host||e.url,80)));rt.appendChild(mk("small",null,host+(e.at?" · "+ago(e.at):"")));b.appendChild(rt);
+  b.addEventListener("click",function(ev){ev.preventDefault();openHere(e.url);});
+  b.addEventListener("auxclick",function(ev){if(ev.button===1){ev.preventDefault();openUrl(e.url,{active:false});}});
+  if(!onRemove)return b;var w=mk("div","nt-rowwrap");w.appendChild(b);var x=mk("button","nt-x row","×");x.type="button";x.title=xLabel||T.readX;x.setAttribute("aria-label",x.title);
+  x.addEventListener("click",function(ev){ev.preventDefault();ev.stopPropagation();onRemove();});w.appendChild(x);return w;}
+/* the sites she visits most, over the last ninety days, her favourites' and those she put away left out */
+function freq(){var hid={},by={},since=Date.now()-90*864e5,favd={};(DATA.hide||[]).forEach(function(x){hid[x]=1;});DATA.favs.forEach(function(f){favd[hostOf(f.url)]=1;});
+  DATA.hist.forEach(function(e){if(!e||!e.url||e.at<since)return;var host=hostOf(e.url);if(!host||hid[host]||favd[host])return;
+    var o=by[host]||(by[host]={host:host,n:0,url:e.url,title:e.title,at:0,titles:[]});o.n++;if(o.titles.length<20&&e.title)o.titles.push(e.title);if(e.at>o.at){o.at=e.at;o.url=e.url;o.title=e.title;}});
+  return Object.keys(by).map(function(k){return by[k];}).sort(function(a,b){return b.n-a.n||b.at-a.at;}).slice(0,12);}
+function hideHost(host){var h=(DATA.hide||[]).slice();if(h.indexOf(host)<0)h.push(host);DATA.hide=h.slice(-200);store();paint();}
+/* the tabs open last time and not open now */
+function lastLeft(){var open={};natives().forEach(function(t){open[t.url]=1;});return (LAST||[]).filter(function(t){return t&&t.url&&!open[t.url];});}
+function lastBar(left){var b=mk("div","nt-last");b.appendChild(mk("span",null,T.last+": "+left.length+" "+(left.length===1?T.tab1:T.tabN)));
+  var k=mk("button","wb-k wb-wide",T.reopenAll);k.type="button";k.addEventListener("click",reopenLast);b.appendChild(k);return b;}
+function reopenLast(){var left=lastLeft();LAST=[];if(!left.length){paint();return;}var first=0;
+  left.reduce(function(p,t,i){return p.then(function(){return openUrl(t.url,{active:false}).then(function(id){if(!first&&id)first=id;});});},Promise.resolve()).then(function(){if(first)showTab(first);else paint();});}
+/* the browser's Home (Clavis's drawHome): the day and a greeting, four doors, where she left off, her reading list, her favourites */
+function drawHome(wrap){var head=mk("div","nh-head"),tt=mk("div","nh-titles");tt.appendChild(mk("div","nt-day",dayLine()));tt.appendChild(mk("h2","nh-title",greet()));
+  tt.appendChild(mk("p","nh-sub",T.hSub));head.appendChild(tt);wrap.appendChild(head);
+  var cl=engOk(),doors=mk("div","nh-doors");
+  doors.appendChild(door("tab",T.dNew,T.dNewS,function(){newTab(false);},"nh-new"));
+  doors.appendChild(cl?door("find",ENG.door[0],ENG.door[1],function(){engShow("");},"nh-search"):door("find",T.dWeb,T.dWebS,function(){focusAddr();},"nh-search"));
+  doors.appendChild(door("hist",T.dHist,T.dHistS,function(){showHistory();},"nh-hist"));
+  doors.appendChild(door("shield",T.dClear,T.dClearS,function(){clearSheet();},"nh-clear"));wrap.appendChild(doors);
+  if(!NATIVE)wrap.appendChild(mk("p","nt-none wb-apart",hostable()?T.starting:T.apart));
+  var cols=mk("div","nt-cols");wrap.appendChild(cols);
+  var ps=sec2("pick",T.pick);cols.appendChild(ps);var left=lastLeft();if(left.length)ps.appendChild(lastBar(left));
+  var seen={},n=0;DATA.hist.forEach(function(e){if(n>=6||!e||!e.url||seen[e.url])return;seen[e.url]=1;n++;ps.appendChild(prow(e));});
+  if(!n&&!left.length)ps.appendChild(mk("p","nt-none",T.pickNone));
+  var rs=sec2("read",T.read);cols.appendChild(rs);var rl=DATA.read.slice(0,5);if(rl.length)rl.forEach(function(l){rs.appendChild(prow(l));});else rs.appendChild(mk("p","nt-none",T.noRead));
+  var fs=sec2("fav",T.favs),fg=mk("div","nt-grid big");fs.appendChild(fg);wrap.appendChild(fs);
+  if(DATA.favs.length)DATA.favs.slice(0,12).forEach(function(f){fg.appendChild(tile(f.url,f.title,true,null));});else fs.appendChild(mk("p","nt-none",T.favsNone));}
+/* the New tab (Clavis's start page): her favourites, the sites she visits most, the reading list, the tabs closed, a true privacy summary */
+function drawNew(wrap){var cust=linkKey(T.custom,function(b){customise(b);});cust.classList.add("nt-custom");
+  var head=mk("div","nt-head");head.appendChild(mk("div","nt-day",dayLine()));head.appendChild(mk("span","nt-fill"));head.appendChild(cust);wrap.appendChild(head);
+  if(privNext)wrap.appendChild(mk("p","nt-none wb-privnote",T.leadPriv));
+  if(!NATIVE)wrap.appendChild(mk("p","nt-none wb-apart",hostable()?T.starting:T.apart));
+  var favs=DATA.favs;
+  if(shows("fav")){var ed=favs.length?linkKey(editing?T.done:T.edit,function(){editing=!editing;lastSig="";paint();}):null;
+    var fs=sec2("fav",T.favs,ed),fg=mk("div","nt-grid big"+(editing?" editing":""));fs.appendChild(fg);wrap.appendChild(fs);
+    if(favs.length)favs.forEach(function(f){fg.appendChild(tile(f.url,f.title,true,editing?function(){favToggle(f.url);}:null));});else fs.appendChild(mk("p","nt-none",T.favsNone));}
+  if(shows("freq")){var qs=sec2("freq",T.freq),qg=mk("div","nt-grid");qs.appendChild(qg);wrap.appendChild(qs);var f=freq();
+    if(f.length)f.forEach(function(s){qg.appendChild(tile(s.url,s.titles,false,function(){hideHost(s.host);}));});else qs.appendChild(mk("p","nt-none",T.freqNone));}
+  var cols=mk("div","nt-cols");
+  if(shows("read")){var rs=sec2("read",T.read);cols.appendChild(rs);var rl=DATA.read.slice(0,6);
+    if(rl.length)rl.forEach(function(l){rs.appendChild(prow(l,function(){readToggle(l.url);},T.readX));});else rs.appendChild(mk("p","nt-none",T.noRead));}
+  if(shows("closed")){var cs=sec2("closed",T.closed);cols.appendChild(cs);var sh=shut.slice(-5).reverse();
+    if(sh.length)sh.forEach(function(s){cs.appendChild(prow(s));});else cs.appendChild(mk("p","nt-none",T.closedNone));var left=lastLeft();if(left.length)cs.appendChild(lastBar(left));}
+  if(cols.children.length)wrap.appendChild(cols);
+  if(shows("priv")){var pv=sec2("priv",T.priv),pg=mk("div","nt-pgrid");pv.appendChild(pg);wrap.appendChild(pv);
+    var since=Date.now()-30*864e5,sites={},pages=0;DATA.hist.forEach(function(e){if(e&&e.url&&e.at>=since){pages++;sites[hostOf(e.url)]=1;}});
+    pg.appendChild(pcard(String(cut30()),T.pMarks,T.p30));
+    pg.appendChild(pcard(String(Object.keys(sites).length),T.pSites,pages+" "+(pages===1?T.page1:T.pageN)));
+    var plat=!NATIVE?T.pApart:PLATFORM==="darwin"?T.pMac:T.pWin,w=pcard("",plat,lockOn()?T.pSealed:T.pHere);w.classList.add("wide");
+    var sh2=mk("span","wb-shield");sh2.setAttribute("aria-hidden","true");sh2.innerHTML=svg(IC.shield);w.insertBefore(sh2,w.firstChild);pg.appendChild(w);}
+  var ft=mk("p","nt-foot");ft.appendChild(linkKey(T.allHist,function(){showHistory();}));ft.appendChild(D.createTextNode(" · "));ft.appendChild(linkKey(T.mClear,function(){clearSheet();}));wrap.appendChild(ft);}
+/* each privacy card presses: it opens Clear browsing data (Clavis build 159) */
+function pcard(n,t,s){var c=mk("button","nt-pc");c.type="button";c.title=T.cTitle;if(n)c.appendChild(mk("b",null,n));c.appendChild(mk("span",null,t));if(s)c.appendChild(mk("small",null,s));
+  c.addEventListener("click",function(e){e.preventDefault();clearSheet();});return c;}
+function lockOn(){try{var L=W.IngLock;return !!(L&&typeof L.active==="function"&&L.active());}catch(e){return false;}}
+/* Customise: what the New tab shows, and the favourites bar under the address */
+function customise(anchor){closeMenu();menuEl=mk("div","wb-menu nt-cust");menuEl.setAttribute("role","dialog");menuEl.setAttribute("aria-label",T.custom);
+  var ui=DATA.ui||(DATA.ui={}),items=[["fav",T.favs],["freq",T.freq],["read",T.read],["priv",T.priv],["closed",T.closed]];
+  items.forEach(function(it){var l=mk("label","nt-ck"),c=mk("input");c.type="checkbox";c.checked=shows(it[0]);
+    c.addEventListener("change",function(){var s=Object.assign({},ui.show||{});s[it[0]]=c.checked;ui.show=s;store();paint();});l.appendChild(c);l.appendChild(mk("span",null,it[1]));menuEl.appendChild(l);});
+  menuEl.appendChild(mk("hr","wb-sep"));var l2=mk("label","nt-ck"),fb=mk("input");fb.type="checkbox";fb.checked=ui.favBar!==false;
+  fb.addEventListener("change",function(){ui.favBar=fb.checked;store();paint();});l2.appendChild(fb);l2.appendChild(mk("span",null,T.favBar));menuEl.appendChild(l2);
+  var r=anchor.getBoundingClientRect();place(r.right,r.bottom+6,true);}
+/* the favourites bar under the address: with no favourite yet it does not stand (nothing empty is shown) */
+var fbSig="";
+function renderFavBar(){if(!R.favbar)return;var on=(DATA.ui||{}).favBar!==false&&DATA.favs.length>0,k=on?JSON.stringify(DATA.favs.map(function(f){return [f.url,f.title];}))+Object.keys(ICONS).length:"";
+  if(k===fbSig&&R.favbar.hidden===!on)return;fbSig=k;R.favbar.hidden=!on;empty(R.favbar);if(!on){layout();return;}
+  DATA.favs.slice(0,40).forEach(function(f){var b=mk("button","wb-fb");b.type="button";b.title=(f.title||hostOf(f.url))+" · "+f.url;b.appendChild(face(f.url));b.appendChild(mk("span",null,trunc(f.title||nameOf(hostOf(f.url)),28)));
+    b.addEventListener("click",function(){openHere(f.url);});b.addEventListener("auxclick",function(e){if(e.button===1){e.preventDefault();openUrl(f.url,{active:false});}});R.favbar.appendChild(b);});layout();}
 function site(url,title){var host=hostOf(url),b=mk("button","wb-site");b.type="button";b.title=(title||host)+" · "+url;b.appendChild(face(url));
   var n=mk("span","wb-sn");n.appendChild(D.createTextNode(trunc(title||host,40)));var sm=mk("small",null,host);n.appendChild(sm);b.appendChild(n);
   b.addEventListener("click",function(){openUrl(url,{});});b.addEventListener("auxclick",function(e){if(e.button===1){e.preventDefault();openUrl(url,{active:false});}});return b;}
-function oftenVisited(hist){var by={},since=Date.now()-90*864e5,fav={};data().favs.forEach(function(f){fav[hostOf(f.url)]=1;});
-  hist.forEach(function(e){if(!e||!e.url||e.at<since)return;var h=hostOf(e.url);if(!h||fav[h])return;var o=by[h]||(by[h]={url:e.url,title:e.title,n:0,at:0});o.n++;if(e.at>o.at){o.at=e.at;o.url=e.url;o.title=e.title;}});
-  return Object.keys(by).map(function(k){return by[k];}).filter(function(o){return o.n>=2;}).sort(function(a,b){return b.n-a.n||b.at-a.at;}).slice(0,8);}
 
 /* ---------- the history ---------- */
 var HQ="";
@@ -350,23 +664,46 @@ function listHist(){var box=histEl.querySelector(".wb-hlist");if(!box)return;emp
 function showHistory(){if(!sec)return;VIEW="history";hideTab();paint();try{if(!VIS)W.go("browser");}catch(e){}}
 
 /* ---------- going somewhere ---------- */
-function goTo(v){var a=asAddress(v),u=a||searchUrl(v);if(!u)return;var t=cur();
-  if(NATIVE&&t&&VIEW==="site"&&!privNext){upsert({id:t.id,url:u,loading:true,err:""});call("tabs_load",t.id,u);paint();addr.blur();return;}
-  openUrl(u,{private:privNext});addr.blur();}
+/* 8.23: an address opens in the tab it was typed in (a site's, or a New tab, which it becomes); words are searched in the search engine's own tab
+   where one is carried (r429: Clavis), else on DuckDuckGo; a private tab's words go to DuckDuckGo in a private tab, which keeps nothing */
+function goTo(v){var a=asAddress(v),t=cur(),priv=!!(t&&t.private&&t.internal!=="home"&&t.internal!=="clavis");
+  if(!a){var q=String(v||"").trim();if(!q)return;
+    if(engOk()&&!priv){var nt=t&&t.internal==="newtab"?t.id:0;engShow(q);if(nt)dropInt(nt);addr.blur();return;}
+    a=searchUrl(q);}
+  if(NATIVE&&t&&!t.internal&&VIEW==="site"){a=clean(a,t.private);upsert({id:t.id,url:a,loading:true,err:""});call("tabs_load",t.id,a);saveSession();paint();addr.blur();return;}
+  openUrl(a,{private:priv,replace:t&&t.internal==="newtab"?t.id:0});addr.blur();}
+/* a page opened where she is: in a site's own tab, in it; on a New tab, the New tab becomes it; elsewhere, in a new tab */
+function openHere(u){var t=cur();if(!safe(u))return;
+  if(NATIVE&&t&&!t.internal&&VIEW==="site"){var c=clean(safe(u),t.private);upsert({id:t.id,url:c,loading:true,err:""});call("tabs_load",t.id,c);saveSession();paint();return;}
+  openUrl(u,{private:!!(t&&t.private&&t.internal==="newtab"),replace:t&&t.internal==="newtab"?t.id:0});}
 function openUrl(u,o){o=o||{};u=safe(u);if(!u){say(T.refused);return Promise.resolve(0);}
-  if(!NATIVE)return hello().then(function(ok){if(ok)return openUrl(u,o);apart(u);return 0;});
-  var priv=!!o.private&&!!FEAT.private;
-  return call("tabs_open",u,o.active!==false,priv).then(function(id){if(!id){say(T.refused);return 0;}upsert({id:id,url:u,loading:true,private:priv});
-    if(o.active!==false){active=id;VIEW="site";privNext=false;call("tabs_show",id);}paint();return id;});}
+  if(!NATIVE)return hello().then(function(ok){if(ok)return openUrl(u,o);apart(clean(u,o.private||privNext));return 0;});
+  var priv=!!o.private&&!!FEAT.private;u=clean(u,priv);
+  return call("tabs_open",u,o.active!==false,priv).then(function(id){if(!id){say(T.refused);return 0;}
+    var at=-1,r=o.replace?byId(o.replace):null;if(r&&r.internal==="newtab"){at=list.indexOf(r);list.splice(at,1);}
+    var t=upsert({id:id,url:u,loading:true,private:priv});if(at>=0){list.splice(list.indexOf(t),1);list.splice(Math.min(at,list.length),0,t);}
+    if(o.active!==false){active=id;VIEW="site";privNext=false;call("tabs_show",id);}saveSession();paint();return id;});}
 /* where there is no tab host, the device's own browser opens it (the app's open_url, else a new window) */
 function apart(u){if(!privNext)remember({url:u,title:hostOf(u)});var a=api();if(a&&typeof a.open_url==="function"){call("open_url",u);return;}try{W.open(u,"_blank","noopener");}catch(e){}}
-function showTab(id){var t=byId(id);if(!t)return;active=id;VIEW="site";privNext=false;closeFind();call("tabs_show",id);paint();}
+function showTab(id){var t=byId(id);if(!t)return;active=id;closeFind();
+  if(t.internal){VIEW=t.internal;privNext=t.internal==="newtab"&&!!t.private;hideTab();paint();if(t.internal==="engine")engOpen("");else setTimeout(focusAddr,30);return;}
+  VIEW="site";privNext=false;call("tabs_show",id);paint();}
 function hideTab(){if(NATIVE)call("tabs_show",0);setLowered(false);}
-function home(){VIEW="start";hideTab();closeFind();paint();setTimeout(focusAddr,30);}
-function newTab(priv){privNext=!!priv&&(NATIVE?!!FEAT.private:false);VIEW="start";hideTab();closeFind();paint();setTimeout(focusAddr,30);}
-function closeTab(id,quiet){var t=byId(id);if(!t)return;var i=list.indexOf(t);list.splice(i,1);if(t.url&&!t.private){shut.push({url:t.url,title:t.title});if(shut.length>25)shut.shift();}
-  var next=active;if(active===id){var n=list[i]||list[i-1];next=n?n.id:0;active=next;if(!next)VIEW="start";}
-  call("tabs_close",id,next>0&&VIEW==="site"?next:0);paint();}
+/* the ⌂ key, the door and the first visit: the browser's one Home, shown again if it is open, else opened (Clavis build 160) */
+function home(){showTab(addInt("home").id);}
+function newTab(priv){var p=!!priv&&(NATIVE?!!FEAT.private:false);if(priv&&!p&&NATIVE)say(T.privOff);showTab(addInt("newtab",p).id);}
+/* one of the browser's own tabs taken away without a trace (a New tab that became a search in the search engine's tab) */
+function dropInt(id){var t=byId(id);if(!t||!t.internal||t.internal==="engine")return;list.splice(list.indexOf(t),1);if(active===id)fallback();paint();}
+function closable(t){return !!t;}   /* 8.24: the search engine's tab too */
+function closeTab(id){var t=byId(id);if(!closable(t))return;var i=list.indexOf(t);list.splice(i,1);
+  if(!t.internal&&t.url&&!t.private){shut.push({url:t.url,title:t.title});if(shut.length>25)shut.shift();}
+  var was=active===id;
+  if(was){var n=list[i]||list[i-1]||null;if(!n){fallback();}else{active=n.id;VIEW=n.internal||"site";privNext=n.internal==="newtab"&&!!n.private;}}
+  var c=cur(),show=VIEW==="site"&&c&&!c.internal?c.id:0;
+  if(!t.internal)call("tabs_close",id,show);else if(was&&show)call("tabs_show",show);
+  if(was&&VIEW==="engine")engOpen("");
+  if(t.internal==="engine"){try{if(ENG&&ENG.close)ENG.close();}catch(e){}}
+  if(!t.internal)saveSession();paint();}
 function reopen(){var s=shut.pop();if(s)openUrl(s.url,{});else paint();}
 function nav(what){var t=cur();if(!t||VIEW!=="site")return;call("tabs_go",t.id,what);}
 function cycle(d){if(!list.length)return;var i=list.indexOf(cur());var n=list[(i+d+list.length)%list.length];if(n)showTab(n.id);}
@@ -389,7 +726,7 @@ function find(){var t=cur();if(!t||VIEW!=="site"||!NATIVE)return;if(!findEl.hidd
   findIn.addEventListener("keydown",function(e){e.stopPropagation();if(e.key==="Enter"){e.preventDefault();run(e.shiftKey);}else if(e.key==="Escape"){e.preventDefault();closeFind();}});
   findEl.appendChild(box);findEl.appendChild(findN);findEl.appendChild(key("up",T.fPrev,function(){run(true);}));findEl.appendChild(key("down",T.fNext,function(){run(false);}));
   findEl.appendChild(key("x",T.fClose,closeFind));findEl.hidden=false;layout();setTimeout(function(){findIn.focus();},20);}
-function closeFind(){if(!findEl||findEl.hidden)return;findEl.hidden=true;empty(findEl);var t=cur();if(t&&NATIVE)call("tabs_find",t.id,"",false);layout();}
+function closeFind(){if(!findEl||findEl.hidden)return;findEl.hidden=true;empty(findEl);var t=cur();if(t&&!t.internal&&NATIVE)call("tabs_find",t.id,"",false);layout();}
 
 /* ---------- menus and the sheet: over the page, drawn on the body (so a site rests under them on Windows) ---------- */
 var menuEl=null,veil=null;
@@ -405,10 +742,13 @@ function place(x,y,right){D.body.appendChild(menuEl);var r=menuEl.getBoundingCli
   setTimeout(function(){D.addEventListener("pointerdown",outside,true);D.addEventListener("keydown",menuKeys,true);var f=menuEl&&menuEl.querySelector("button:not([disabled])");if(f)f.focus();},0);check();}
 function moreMenu(b){closeMenu();var t=cur(),site=VIEW==="site"&&!!t,mac=PLATFORM==="darwin",m=mac?"⌘":"Ctrl ";
   menuEl=mk("div","wb-menu");menuEl.setAttribute("role","menu");menuEl.setAttribute("aria-label",T.more);
+  /* 8.24: the search engine, folded into the list (her words: "please fold into one of the drop down panel list") */
+  if(engOk()){menuEl.appendChild(item(ENG.menu||ENG.name,function(){engShow("");}));menuEl.appendChild(mk("hr","wb-sep"));}
   [item(T.mFind,find,!site||!NATIVE,m+"F"),item(T.mPrint,printPage,!site||!NATIVE||FEAT.print===false,m+"P"),mk("hr","wb-sep"),
     item(T.zIn,function(){zoom("zoomin");},!site||!NATIVE,m+"+"),item(T.zOut,function(){zoom("zoomout");},!site||!NATIVE,m+"−"),item(T.z0,function(){zoom("zoom0");},!site||!NATIVE,m+"0"),
     mk("hr","wb-sep"),item(T.mPriv,function(){newTab(true);},!NATIVE||!FEAT.private,mac?"⇧⌘N":"Ctrl Shift N"),mk("hr","wb-sep"),
     item(T.mHist,showHistory,false,mac?"⌘Y":"Ctrl H"),item(T.mClear,clearSheet,false,mac?"⇧⌘⌫":"Ctrl Shift Del"),mk("hr","wb-sep"),
+    item(site&&isRead(t.url)?T.readOut:T.readAdd,function(){if(t&&t.url){var was=isRead(t.url);readToggle(t.url,t.title);say(was?T.readGone:T.readAdded);}},!site||!!(t&&t.private)),
     item(T.mCopy,function(){copyLink(t&&t.url);},!site),item(T.mOut,function(){if(t&&t.url)apartOnly(t.url);},!site)].forEach(function(e){menuEl.appendChild(e);});
   var r=b.getBoundingClientRect();place(r.right,r.bottom+6,true);}
 function apartOnly(u){var a=api();if(a&&typeof a.open_url==="function"){call("open_url",u);return;}try{W.open(u,"_blank","noopener");}catch(e){}}
@@ -433,7 +773,7 @@ function clearSheet(){closeMenu();veil=mk("div","wb-veil");veil.addEventListener
   setTimeout(function(){D.addEventListener("keydown",menuKeys,true);go2.focus();},0);check();}
 
 /* ---------- the history and the favourites: this device's own store, sealed while the sign-in is on ---------- */
-var DB="ingenium_browser",DATA={hist:[],favs:[]},LOADED=false,LOADING=null;
+var DB="ingenium_browser",DATA={hist:[],favs:[],read:[],hide:[],ui:{},priv:{},last:[]},LOADED=false,LOADING=null,LAST=null;
 function idb(){return new Promise(function(res,rej){var r;try{r=indexedDB.open(DB,1);}catch(e){rej(e);return;}r.onupgradeneeded=function(){if(!r.result.objectStoreNames.contains("b"))r.result.createObjectStore("b");};
   r.onsuccess=function(){res(r.result);};r.onerror=function(){rej(r.error);};});}
 function data(){return DATA;}
@@ -441,15 +781,36 @@ function load(){if(LOADING)return LOADING;LOADING=idb().then(function(db){return
   .then(function(v){if(v==null)return null;if(typeof v==="object")return v;var L=W.IngLock;
     if(L&&typeof L.openText==="function"&&/^[^{\[]/.test(String(v)))return Promise.resolve(L.ready?L.ready():null).then(function(){return L.openText(v,"browser");}).then(function(t){return JSON.parse(t);},function(){return null;});
     try{return JSON.parse(v);}catch(e){return null;}})
-  .then(function(v){if(v&&typeof v==="object"){DATA.hist=Array.isArray(v.hist)?v.hist:[];DATA.favs=Array.isArray(v.favs)?v.favs:[];}LOADED=true;if(VIS)paint();},function(){LOADED=true;});return LOADING;}
-var ST=0;function store(){clearTimeout(ST);ST=setTimeout(function(){var txt=JSON.stringify({hist:DATA.hist.slice(0,1500),favs:DATA.favs.slice(0,300)}),L=W.IngLock;
+  .then(function(v){if(v&&typeof v==="object"){
+      /* 8.23: what came before the store was read (a page a tab finished loading meanwhile) is kept, with what was kept before, never over it */
+      function merge(a,b,key){var seen={},out=[];(a||[]).concat(Array.isArray(b)?b:[]).forEach(function(e){var k=e&&e[key];if(!e||(k&&seen[k]&&key!=="at"))return;if(k)seen[k]=1;out.push(e);});return out;}
+      DATA.hist=(DATA.hist||[]).concat(Array.isArray(v.hist)?v.hist:[]);DATA.favs=merge(v.favs,DATA.favs,"url");
+      /* 8.23: the reading list, the sites put away, Customise's choices, the marks cut day by day, and the tabs open last time */
+      DATA.read=merge(DATA.read,v.read,"url");DATA.hide=Array.isArray(v.hide)?v.hide:DATA.hide;DATA.ui=v.ui&&typeof v.ui==="object"?v.ui:DATA.ui;
+      var pv=v.priv&&typeof v.priv==="object"?v.priv:{};Object.keys(DATA.priv||{}).forEach(function(k){pv[k]=(pv[k]||0)+DATA.priv[k];});DATA.priv=pv;
+      if(Array.isArray(v.last)&&!DATA.lastSet)DATA.last=v.last;}
+    if(LAST===null)LAST=(Array.isArray(v&&v.last)?v.last:[]).slice(0,40);LOADED=true;if(VIS)paint();},function(){LOADED=true;if(LAST===null)LAST=[];});return LOADING;}
+var ST=0;function store(){if(!LOADED){load().then(function(){store();});return;}clearTimeout(ST);ST=setTimeout(function(){var txt=JSON.stringify({hist:DATA.hist.slice(0,1500),favs:DATA.favs.slice(0,300),read:DATA.read.slice(0,300),
+    hide:DATA.hide.slice(-200),ui:DATA.ui||{},priv:DATA.priv||{},last:DATA.last.slice(0,40)}),L=W.IngLock;
   var sealed=L&&typeof L.active==="function"&&L.active()&&typeof L.sealText==="function"?Promise.resolve(L.ready?L.ready():null).then(function(){return L.sealText(txt,"browser");}):Promise.resolve(txt);
   sealed.then(function(v){return idb().then(function(db){db.transaction("b","readwrite").objectStore("b").put(v,"data");});}).then(null,function(){});},300);}
 function remember(e){if(!e||!/^https?:\/\//i.test(e.url||""))return;var h=DATA.hist,now=Date.now();
   if(h[0]&&h[0].url===e.url&&now-h[0].at<30*60e3){if(e.title&&h[0].title!==e.title){h[0].title=e.title;store();}return;}
   h.unshift({url:e.url,title:trunc(e.title||hostOf(e.url),160),at:now});if(h.length>1500)h.length=1500;store();}
 function isFav(u){return DATA.favs.some(function(f){return f.url===u;});}
-function favToggle(u,title){var i=-1;DATA.favs.forEach(function(f,j){if(f.url===u)i=j;});if(i>=0)DATA.favs.splice(i,1);else DATA.favs.unshift({url:u,title:trunc(title||hostOf(u),120),at:Date.now()});store();renderRow();}
+function favToggle(u,title){var i=-1;DATA.favs.forEach(function(f,j){if(f.url===u)i=j;});if(i>=0)DATA.favs.splice(i,1);else DATA.favs.unshift({url:u,title:trunc(title||hostOf(u),120),at:Date.now()});store();renderRow();renderFavBar();if(VIEW!=="site")renderView();}
+/* 8.23: the reading list (More, Add to the reading list), kept with the history */
+function isRead(u){return DATA.read.some(function(f){return f.url===u;});}
+function readToggle(u,title){var i=-1;DATA.read.forEach(function(f,j){if(f.url===u)i=j;});if(i>=0)DATA.read.splice(i,1);else DATA.read.unshift({url:u,title:trunc(title||hostOf(u),160),at:Date.now()});
+  if(DATA.read.length>300)DATA.read.length=300;store();if(VIEW!=="site")renderView();}
+/* 8.23: the tracking marks cut, counted by day (forty days kept), for the New tab's privacy summary */
+function dayKey(t){var d=new Date(t||Date.now());return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
+function countMark(n){var k=dayKey(),p=DATA.priv||(DATA.priv={});p[k]=(p[k]||0)+(n||1);var ks=Object.keys(p);if(ks.length>40)ks.slice(0,ks.length-40).forEach(function(x){delete p[x];});store();}
+function cut30(){var n=0,since=Date.now()-31*864e5,p=DATA.priv||{};Object.keys(p).forEach(function(k){var a=k.split("-");if(new Date(+a[0],+a[1]-1,+a[2]).getTime()>=since)n+=+p[k]||0;});return n;}
+/* 8.23: the tabs open, kept (never a private one) so the New tab and Home can offer them again the next time (Clavis's lastSession) */
+var ssT=0;
+function saveSession(){if(!LOADED)return;clearTimeout(ssT);ssT=setTimeout(function(){var n=natives().filter(function(t){return !t.private&&/^https?:\/\//i.test(t.url||"");})
+    .map(function(t){return {url:t.url,title:trunc(t.title||"",140)};}).slice(0,40);if(JSON.stringify(n)===JSON.stringify(DATA.last||[]))return;DATA.last=n;DATA.lastSet=true;store();},800);}
 
 /* ---------- where the site lies: the view's own place, told to the app (its Mac zoom and the screen's true pixels counted) ---------- */
 var layT=0,lastSent="";
@@ -516,10 +877,11 @@ var rsT=0;function soon(){if(rsT)return;rsT=setTimeout(function(){rsT=0;paint();
 function native(ev){if(!ev||typeof ev!=="object")return;
   switch(ev.t){
     case "tab":var o=byId(ev.id),was=!!(o&&o.loading),t=upsert(ev);if(was&&!t.loading&&!t.err&&!t.private)remember({url:t.url,title:t.title});
-      else if(!t.loading&&!t.private&&t.title&&DATA.hist[0]&&DATA.hist[0].url===t.url&&!DATA.hist[0].title)remember({url:t.url,title:t.title});soon();break;
-    case "new":upsert(ev);if(ev.active){active=ev.id;VIEW="site";}soon();break;
-    case "close":var c=byId(ev.id);if(c){list.splice(list.indexOf(c),1);if(c.url&&!c.private)shut.push({url:c.url,title:c.title});if(active===ev.id){active=byId(ev.active)?ev.active:0;if(!active)VIEW="start";}}soon();break;
-    case "show":if(ev.id===0){if(VIEW==="site")VIEW="start";active=0;}else if(byId(ev.id)){active=ev.id;VIEW="site";}soon();break;
+      else if(!t.loading&&!t.private&&t.title&&DATA.hist[0]&&DATA.hist[0].url===t.url&&!DATA.hist[0].title)remember({url:t.url,title:t.title});if(ev.url!==undefined)saveSession();soon();break;
+    case "new":upsert(ev);if(ev.active){active=ev.id;VIEW="site";privNext=false;}saveSession();soon();break;
+    case "close":var c=byId(ev.id);if(c&&!c.internal){list.splice(list.indexOf(c),1);if(c.url&&!c.private)shut.push({url:c.url,title:c.title});
+        if(active===ev.id){var nx=byId(ev.active);if(nx&&!nx.internal){active=nx.id;VIEW="site";}else fallback();}saveSession();}soon();break;
+    case "show":if(ev.id===0){if(VIEW==="site")fallback();}else{var sh=byId(ev.id);if(sh&&!sh.internal){active=ev.id;VIEW="site";privNext=false;}}soon();break;
     case "snap":if(lowered&&snap&&ev.id===active&&typeof ev.src==="string"&&/^data:image\/(jpeg|png);base64,/.test(ev.src))snap.src=ev.src;break;
     case "icon":var ic=byId(ev.id),pic=isPic(ev.now)?ev.now:isPic(ev.src)?ev.src:"";if(ic&&pic){ic.icon=pic;var hh=hostOf(ic.url||ev.url||"");if(hh)ICONS[hh]=pic;soon();}break;
     case "zoom":var zt=byId(ev.id);if(zt&&typeof ev.z==="number"){zt.zoom=ev.z;if(ev.id===active)renderRow();}break;
@@ -529,7 +891,7 @@ function native(ev){if(!ev||typeof ev!=="object")return;
 
 /* ---------- the keys, as a browser's (only while the browser is in view) ---------- */
 function keyCmd(c){switch(c){
-  case "newtab":case "newwin":newTab(false);break;case "newpriv":newTab(true);break;case "close":if(active&&VIEW==="site")closeTab(active);break;
+  case "newtab":case "newwin":newTab(false);break;case "newpriv":newTab(true);break;case "close":if(closable(cur())&&VIEW!=="history")closeTab(active);break;
   case "next":cycle(1);break;case "prev":cycle(-1);break;case "reopen":reopen();break;case "reload":nav("reload");break;
   case "back":nav("back");break;case "forward":nav("forward");break;case "addr":focusAddr();break;case "find":find();break;case "print":printPage();break;
   case "zoomin":case "zoomout":case "zoom0":zoom(c);break;case "history":showHistory();break;case "clear":clearSheet();break;
@@ -537,7 +899,7 @@ function keyCmd(c){switch(c){
 D.addEventListener("keydown",function(e){if(!VIS)return;var mod=e.metaKey||e.ctrlKey,k=(e.key||"").toLowerCase(),c="";
   if(e.ctrlKey&&k==="tab")c=e.shiftKey?"prev":"next";
   else if(mod&&e.shiftKey&&(k==="backspace"||k==="delete"))c="clear";
-  else if(mod&&!e.altKey){if(k==="t")c=e.shiftKey?"reopen":"newtab";else if(k==="w"&&active&&VIEW==="site")c="close";else if(k==="n"&&e.shiftKey)c="newpriv";else if(k==="l")c="addr";
+  else if(mod&&!e.altKey){if(k==="t")c=e.shiftKey?"reopen":"newtab";else if(k==="w"&&closable(cur())&&VIEW!=="history")c="close";else if(k==="n"&&e.shiftKey)c="newpriv";else if(k==="l")c="addr";
     else if(k==="r"&&VIEW==="site")c="reload";else if(k==="["&&VIEW==="site")c="back";else if(k==="]"&&VIEW==="site")c="forward";else if(/^[1-9]$/.test(k)&&list.length)c="nth"+k;
     else if(k==="f"&&VIEW==="site")c="find";else if(k==="p"&&VIEW==="site")c="print";else if((k==="y"&&e.metaKey)||(k==="h"&&e.ctrlKey&&!e.metaKey))c="history";
     else if((k==="="||k==="+")&&VIEW==="site")c="zoomin";else if(k==="-"&&VIEW==="site")c="zoomout";else if(k==="0"&&VIEW==="site")c="zoom0";}
@@ -545,13 +907,26 @@ D.addEventListener("keydown",function(e){if(!VIS)return;var mod=e.metaKey||e.ctr
   else if(k==="f5"&&VIEW==="site")c="reload";
   if(!c)return;e.preventDefault();e.stopPropagation();keyCmd(c);},true);
 
+/* ---------- 8.23: a search engine of the family's own, in a tab of its own at the head of the strip ----------
+   The browser keeps the place; the engine brings itself (modules/r429.js: Clavis, where it is carried: the master edition and Phaistos).
+   It is given the view's own place for it (ewrap) when its tab is shown, words to search, and word when the browser is left or the app turns
+   to Night; it opens what it finds through the browser (IngBrowser.openFrom), so a result comes to a tab here. Where no engine is carried
+   (the editions for other people), the browser searches on DuckDuckGo, as before. */
+var ENG=null,ewrap=null;
+function engOk(){try{return !!(ENG&&ENG.ok());}catch(e){return false;}}
+function engOpen(q){if(!ENG||!ewrap)return;try{ENG.show(ewrap,q||"");}catch(e){}}
+function engShow(q){if(!engOk())return;showTab(addInt("engine").id);if(q)engOpen(String(q));}
+function engine(e){if(!e||typeof e.ok!=="function"||typeof e.show!=="function"||!e.name)return false;ENG=e;if(sec)paint();return true;}
+/* a link the engine opens: in a tab here, its tracking marks taken off; where there is no tab host, in the device's own browser */
+function openFrom(u){var s2=safe(u);if(!s2)return false;if(!hostable()){apart(clean(s2,false));return true;}openUrl(s2,{});return true;}
+
 /* ---------- in view, and out of it ---------- */
 function seen(){var on=!!(sec&&sec.classList.contains("active"));if(on===VIS)return;VIS=on;
-  if(on){try{W.scrollTo(0,0);}catch(e){}load();hello().then(function(){paint();if(frame())call("tabs_show",active);});paint();}
-  else{closeMenu();closeFind();if(NATIVE)call("tabs_show",0);unwatch();ground(false);}}
+  if(on){try{W.scrollTo(0,0);}catch(e){}load();hello().then(function(){paint();if(frame())call("tabs_show",active);});paint();if(VIEW==="engine")engOpen("");}
+  else{closeMenu();closeFind();if(NATIVE)call("tabs_show",0);unwatch();ground(false);try{if(ENG&&ENG.away)ENG.away();}catch(e){}}}
 W.addEventListener("resize",function(){if(VIS)layout();});
 W.addEventListener("scroll",function(){if(VIS&&frame())layout();},{passive:true});
-try{new MutationObserver(function(){theme();if(D.documentElement.classList.contains("wb-clear"))reground();if(VIS&&!frame())paint();}).observe(D.body,{attributes:true,attributeFilter:["data-theme"]});}catch(e){}
+try{new MutationObserver(function(){theme();try{if(ENG&&ENG.dress)ENG.dress();}catch(e){}if(D.documentElement.classList.contains("wb-clear"))reground();if(VIS){if(frame())renderTabs();else paint();}}).observe(D.body,{attributes:true,attributeFilter:["data-theme"]});}catch(e){}
 W.addEventListener("pagehide",function(){if(NATIVE&&active)call("tabs_show",0);});
 /* 8.23: while the browser is the page open, its host is asked for as soon as the app is ready (pywebview's api comes a moment after the
    page), and the page drawn again with what it says; elsewhere it waits until the browser opens, as before */
@@ -571,7 +946,11 @@ function wrapGo(){var og=W.go;if(typeof og!=="function"||og.__r428)return;var ng
 setInterval(function(){try{nav0();if(typeof W.go==="function"&&!W.go.__r428)wrapGo();}catch(e){}},3000);
 W.IngBrowser={open:function(u){try{W.go("browser");}catch(e){}return openUrl(u,{});},list:function(){return list.slice();},active:function(){return active;},view:function(){return VIEW;},
   native:function(){return NATIVE;},features:function(){return FEAT;},data:function(){return DATA;},asAddress:asAddress,searchUrl:searchUrl,go:goTo,home:home,newTab:newTab,history:showHistory,
-  clearSheet:clearSheet,lowered:function(){return lowered;},solids:function(){return frame()?solids():null;},covers:function(){return covers().length;},layoutSent:function(){return lastSent;}};
+  clearSheet:clearSheet,lowered:function(){return lowered;},solids:function(){return frame()?solids():null;},covers:function(){return covers().length;},layoutSent:function(){return lastSent;},
+  /* 8.23 */
+  show:showTab,close:closeTab,clean:function(u){return clean(u,true);},reopenLast:reopenLast,last:function(){return lastLeft();},customise:function(){var b=sec&&sec.querySelector(".nt-custom");if(b)customise(b);},
+  read:{list:function(){return DATA.read.slice();},toggle:readToggle,has:isRead},
+  engine:engine,engineShow:engShow,engineOk:engOk,openFrom:openFrom,night:night};
 })();
 ;try{window.__ingParts["p428"]="running";}catch(_){}
 </script>
