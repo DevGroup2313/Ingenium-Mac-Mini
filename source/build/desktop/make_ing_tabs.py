@@ -27,7 +27,8 @@ RENAME = [("ClavisTabFrame", "TabsFrame"), ("ClavisTabDelegate", "TabsDelegate")
           ('opts.ProfileName = "ClavisWeb"', 'opts.ProfileName = APP_NAME + "Web"'),
           ('"Mozilla/5.0 (Clavis)"', '"Mozilla/5.0 (" + APP_NAME + ")"'),
           ('"<!doctype html><meta charset=utf-8><title>Clavis</title>', '"<!doctype html><meta charset=utf-8><title>" + APP_NAME + "</title>'),
-          ('"ClavisPrivate"', 'APP_NAME + "Private"')]
+          ('"ClavisPrivate"', 'APP_NAME + "Private"'),
+          ('"window.LV&&LV.tabs&&LV.tabs.native(%s);void 0"', '"window.AppTabs&&AppTabs.native(%s);void 0"')]
 HEAD = '''"""ING_TABS · the browser's tabs, for any app of the family (written by make_ing_tabs.py from the family's own tab host; do not edit by hand).
 Each site opens in a web view of its own inside the app's window, under the page's tab strip and address bar. setup() first."""
 import json as _json

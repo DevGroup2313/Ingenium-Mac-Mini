@@ -143,17 +143,29 @@ def own_number(s, what):
     return s2
 
 
+def tabs_822(launcher_text, k):
+    """Ingenium 8.22 (desktop/app_tabs_822.py): where the launcher carries the browser, its engine (ing_tabs.py) stands beside it"""
+    if "_tabs_822" not in launcher_text:
+        return
+    src = os.path.join(ING[k], "ing_tabs.py")
+    if not os.path.exists(src):
+        sys.exit("refresh_apps.py: the launcher carries the browser but %s has no ing_tabs.py" % ING[k])
+    write(os.path.join(PHX[k], "ing_tabs.py"), open(src, encoding="utf-8").read())
+
+
 def main():
     print("Phaistos's computer apps from Ingenium's current launcher:")
     # the Mac
     s = launcher(open(os.path.join(ING["mac"], "ingenium_app.py"), encoding="utf-8").read())
     write(os.path.join(PHX["mac"], "phaistos_app.py"), s)
+    tabs_822(s, "mac")
     write(os.path.join(PHX["mac"], "phaistos.spec"), spec(open(os.path.join(ING["mac"], "ingenium.spec"), encoding="utf-8").read()))
     wf = os.path.join(PHX["mac"], ".github", "workflows", "build-mac.yml")
     write(wf, own_number(pip_line(open(wf, encoding="utf-8").read(), "build-mac.yml"), "build-mac.yml"))
     # Windows
     s = launcher(open(os.path.join(ING["win"], "ingenium_app.py"), encoding="utf-8").read())
     write(os.path.join(PHX["win"], "phaistos_app.py"), s)
+    tabs_822(s, "win")
     write(os.path.join(PHX["win"], "phaistos_win.spec"), spec(open(os.path.join(ING["win"], "ingenium_win.spec"), encoding="utf-8").read(), True))
     wf = os.path.join(PHX["win"], ".github", "workflows", "build-windows.yml")
     write(wf, own_number(pip_line(open(wf, encoding="utf-8").read(), "build-windows.yml"), "build-windows.yml"))

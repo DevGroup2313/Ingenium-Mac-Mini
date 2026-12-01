@@ -581,7 +581,7 @@ def _tab_pusher():
     while True:
         window, ev = _TAB_PUSH.get()
         try:
-            window.run_js("window.LV&&LV.tabs&&LV.tabs.native(%s);void 0" % _json.dumps(ev, ensure_ascii=True))
+            window.run_js("window.AppTabs&&AppTabs.native(%s);void 0" % _json.dumps(ev, ensure_ascii=True))
         except Exception:
             _tab_note("the page did not hear what a tab did", True)
 

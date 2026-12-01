@@ -10,7 +10,7 @@
   python3 release.py editions                      -> the three other editions into the Mac mini repository's editions/, with their fingerprints
                                                       (from 6.77 the demo edition is the one "page" built, the very one the master page carries)
 """
-import sys, os, re, json, gzip, base64, subprocess, datetime
+import sys, os, re, json, gzip, base64, subprocess, datetime, shutil
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tail  # 6.8.1 (tail.py)
 import demo_recipe  # 6.77 (demo_recipe.py)
@@ -149,7 +149,8 @@ DESKTOP = [("app_lite_62", "_window_page", ("mini", "intel", "win")), ("app_refr
            ("app_awake_795", "_awake_set_795", ("mini", "intel", "win")),  # 7.95: the computer and its screen awake while Ingenium works or lends; out of App Nap
            ("app_quit_models_797", "_model_find_797", ("mini", "intel", "win")),  # 7.97: the app always quits; a model's file found again
            ("app_links_819", "_links_819", ("mini", "intel", "win")),  # 8.19: every link leaves the app again (the Mac dropped them)
-           ("app_port_819", "_port_819", ("mini", "intel", "win"))]  # 8.19: the app's address known by the name of the app that answers there
+           ("app_port_819", "_port_819", ("mini", "intel", "win")),  # 8.19: the app's address known by the name of the app that answers there
+           ("app_tabs_822", "_tabs_822", ("mini", "intel", "win"))]  # 8.22: the browser's tabs (ing_tabs.py laid beside the app at every release)
 
 
 def desktop():
@@ -157,6 +158,8 @@ def desktop():
         for k in repos:
             p = os.path.join(R[k], "ingenium_app.py")
             if mark in open(p, encoding="utf-8").read():
+                if name == "app_tabs_822":   # 8.22: the browser's engine is laid again, so a newer one reaches the apps
+                    shutil.copy2(os.path.join(H, "desktop", "ing_tabs.py"), os.path.join(R[k], "ing_tabs.py"))
                 continue
             subprocess.run([sys.executable, os.path.join(H, "desktop", name + ".py"), p], check=True)
     self_stamp()
