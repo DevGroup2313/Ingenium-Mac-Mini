@@ -7,7 +7,7 @@
   "use strict";
   var D = W.document;
   var LOGO = /*PHX_LOGO*/null, WORD = /*PHX_WORD*/"", LEDE = /*PHX_LEDE*/"", EMB = /*PHX_EMB*/null, GOLD = /*PHX_GOLD*/null;
-  var KEEP = { home: 1, chat: 1, code: 1, models: 1, blend: 1, guide: 1, settings: 1 };
+  var KEEP = { home: 1, chat: 1, code: 1, browser: 1, models: 1, blend: 1, guide: 1, settings: 1 };   /* 3.12: the browser (8.22) */
   /* Home's four doors, each with its own gold emblem (emblems.py) */
   var TILES = [["chat", "Chat", "Talk with a mind on this device, in your own words.", "Start a conversation"],
     ["code", "Code", "Make and change small apps, with a mind beside you.", "Open Code"],

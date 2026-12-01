@@ -149,8 +149,9 @@ DESKTOP = [("app_lite_62", "_window_page", ("mini", "intel", "win")), ("app_refr
            ("app_awake_795", "_awake_set_795", ("mini", "intel", "win")),  # 7.95: the computer and its screen awake while Ingenium works or lends; out of App Nap
            ("app_quit_models_797", "_model_find_797", ("mini", "intel", "win")),  # 7.97: the app always quits; a model's file found again
            ("app_links_819", "_links_819", ("mini", "intel", "win")),  # 8.19: every link leaves the app again (the Mac dropped them)
-           ("app_port_819", "_port_819", ("mini", "intel", "win")),  # 8.19: the app's address known by the name of the app that answers there
-           ("app_tabs_822", "_tabs_822", ("mini", "intel", "win"))]  # 8.22: the browser's tabs (ing_tabs.py laid beside the app at every release)
+           ("app_port_819", "_port_819", ("mini", "intel", "win"))]  # 8.19: the app's address known by the name of the app that answers there
+# 8.22 (the browser): ("app_tabs_822", "_tabs_822", ("mini", "intel", "win")) joins this list at 8.22's release, not before: release.py page
+# applies every patch listed here before it builds (8.21's first build took it in and stopped)
 
 
 def desktop():
@@ -310,9 +311,22 @@ def page():
     """The master edition into the four repositories (the owner's own apps are built from it).
     6.77: the demo edition is built first, from the same commits, and the master page carries it as a recipe.
     8.11: the full and gift editions too: the master page carries all three, and editions() publishes these very pages."""
+    # 8.21: the kit store is read from each repository's last commit for each edition and again for the master; a commit made to one of
+    # them while the page is built gives the editions and the master different stores, and the master then carries every edition's store
+    # whole (8.21's first build: 111 MB). The commits are taken at the start and checked before each part: nothing is committed meanwhile.
+    heads = {k: git(repo, "rev-parse", "HEAD").decode().strip() for k, repo in R.items()}
+
+    def still():
+        moved = [k for k, repo in R.items() if git(repo, "rev-parse", "HEAD").decode().strip() != heads[k]]
+        if moved:
+            sys.exit("a repository moved while the page was being built (%s): commit nothing to the four repositories during "
+                     "\"release.py page\", then run it again" % ", ".join(moved))
     for ek in ("demo", "full", "gift"):
+        still()
         build(ED_PAGES[ek], ek)
+    still()
     pg = build(os.path.join(H, "ingenium.html"), demo=DEMO_PAGE, others={k: ED_PAGES[k] for k in ("full", "gift")})
+    still()
     # GitHub keeps no file over 100 MiB: say so here, before anything is committed, rather than at the push
     if len(pg.encode("utf-8")) > 100 * 1024 * 1024:
         sys.exit("the master page is %d bytes, more than GitHub keeps in one file (100 MiB)" % len(pg.encode("utf-8")))

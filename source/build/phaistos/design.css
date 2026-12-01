@@ -1193,3 +1193,17 @@ html body:not([data-theme="night"]) .phx-atrium .phx-ask-send:active:not(#phx-z)
    the tour's cards, the small notices and choices that stand over the page) was a violet the builder had turned to grey; it is the night's
    own navy now, its rim a cool light, its words the cool ivory */
 html body[data-theme="night"]{--rc-face-a:#1c3355;--rc-face-b:#152a48;--rc-wall:#08142a;--rc-rim:rgba(156,195,230,.17);--rc-ink:#eef3fa;--rc-soft:rgba(226,236,247,.74)}
+/* 3.12: the browser (8.22's r428) in Phaistos's own colours: porcelain and pale blue by day, navy by night, the chosen tab and every
+   ring gold; its keys raised as every key of Phaistos's */
+html body #page-browser .wb-tab.on:not(#phx-z),html body #page-browser .wb-k:active:not(#phx-z),html body #page-browser .wb-k[aria-pressed="true"]:not(#phx-z){box-shadow:inset 0 2px 4px rgba(16,36,64,.2),0 0 0 2px var(--px-au,#ba9e69) !important}
+html body #page-browser .wb-addr:focus-within:not(#phx-z){box-shadow:inset 0 1px 3px rgba(16,36,64,.14),0 0 0 2px var(--px-au,#ba9e69) !important}
+html body #page-browser .wb-prog:not(#phx-z),html body #page-browser .wb-tab.priv .wb-tt:not(#phx-z)::before{background:var(--px-au,#ba9e69)}
+html body:not([data-theme="night"]) #page-browser .wb-top:not(#phx-z),html body:not([data-theme="night"]) #page-browser .wb-hole:not(#phx-z),html body:not([data-theme="night"]) #page-browser .wb-menu:not(#phx-z){
+  background:linear-gradient(180deg,#ffffff,#f2f7fc);border-color:rgba(40,80,130,.14);box-shadow:inset 0 1px 0 #fff,0 3px 0 rgba(40,80,130,.1),0 14px 28px rgba(30,60,100,.14)}
+html body:not([data-theme="night"]) #page-browser .wb-tab:not(#phx-z),html body:not([data-theme="night"]) #page-browser .wb-k:not(#phx-z),html body:not([data-theme="night"]) #page-browser .wb-site:not(#phx-z),
+html body:not([data-theme="night"]) #page-browser .wb-chip:not(#phx-z){background:linear-gradient(180deg,#ffffff,#edf3f9);border-color:rgba(40,80,130,.16);color:#1d4468}
+html body:not([data-theme="night"]) #page-browser .wb-addr:not(#phx-z){background:linear-gradient(180deg,#fbfdff,#eef4fa);border-color:rgba(40,80,130,.18)}
+html body[data-theme="night"] #page-browser .wb-top:not(#phx-z),html body[data-theme="night"] #page-browser .wb-hole:not(#phx-z),html body[data-theme="night"] #page-browser .wb-menu:not(#phx-z){
+  background:linear-gradient(180deg,#18304f,#0f213a);border-color:rgba(226,205,147,.15);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 3px 0 rgba(2,8,18,.5),0 16px 32px rgba(2,8,18,.5)}
+html body[data-theme="night"] #page-browser .wb-start h2:not(#phx-z){color:#eef3fa}
+html body[data-theme="night"] #page-browser .wb-start p.wb-lead:not(#phx-z){color:#c9d5e6}

@@ -2,6 +2,10 @@
   "_about": "Phaistos's own What is new, newest first, in Phaistos's own words (it names no other app). make_phaistos.py puts it in place of the list the page it is made from carries, and makes nothing when the version it makes has no line here, or a line names a later version.",
   "lines": [
     [
+      "3.12",
+      "Phaistos has its own browser: each site opens in a tab of its own inside Phaistos, under its tab strip and address bar, with back, forward, reload, a start page, find, print and zoom. The trackers are kept off every page, every site is reached over its own checked certificate, a private tab keeps nothing, and the history stays on this device."
+    ],
+    [
       "3.11",
       "By night About, Help, Display, the guided tour's cards and the small notices over the page are the night's own navy, never grey or brown."
     ],
