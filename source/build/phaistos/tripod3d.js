@@ -54,13 +54,43 @@
     var disc = S(0.9984, 0.9993, d) * 9.0, halo = Math.pow(Math.max(0, d), 36) * 0.5;
     return [r + (disc + halo) * 0.9, g + (disc + halo) * 0.95, b + (disc + halo) * 1.05];
   }
+  /* 3.11: by day the gold mirrors the day it stands in, not a lit room (her words, 1 December 2026: "the tripod looks fake against its real
+     darker 3D landscape look"): above, the clear sky, deep overhead and pale at its horizon, the sun behind the eye on the right where the
+     land's own sun is; at the horizon a band of distant hills; below, the sunlit sand it stands on, hazing towards the plain */
+  /* 3.11: the day's sun, where the land's own sun is (night_render.py SUN, Home: from the west-south-west in the afternoon, 26 degrees up):
+     seen from the eye it stands behind on the left, 109 degrees from where the eye looks; the same sun lights the land, the gold and the sand */
+  var SUNREL = -109, SUNEL = 26;
+  function sunDir(yaw) {   /* the sun's direction in the world (x, up, z), for an eye turned by yaw */
+    var f = [-Math.sin(yaw), -Math.cos(yaw)], r = [Math.cos(yaw), -Math.sin(yaw)], th = SUNREL * Math.PI / 180, el = SUNEL * Math.PI / 180;
+    var hx = f[0] * Math.cos(th) + r[0] * Math.sin(th), hz = f[1] * Math.cos(th) + r[1] * Math.sin(th);
+    return [hx * Math.cos(el), Math.sin(el), hz * Math.cos(el)];
+  }
+  var SUNP = (function () { var v = sunDir(0.32); return [v[0], -v[1], v[2]]; })();   /* as the painter below holds it: y down */
+  function dayOut(x, y, z) {   /* x right, y DOWN, z towards the eye */
+    var up = -y, r, g, b;
+    if (up >= 0) {
+      var t = Math.pow(Math.min(1, up), 0.55);
+      r = 0.80 + (0.30 - 0.80) * t; g = 0.86 + (0.52 - 0.86) * t; b = 0.93 + (0.82 - 0.93) * t;
+      var hill = (1 - S(0.0, 0.085, up)) * (0.55 + 0.45 * S(-0.4, 0.4, -z));
+      r += (0.56 - r) * hill * 0.7; g += (0.58 - g) * hill * 0.7; b += (0.60 - b) * hill * 0.7;
+    } else {
+      var dn = Math.min(1, -up / 0.6), near = S(0.0, 0.35, dn);
+      r = 0.66 + (0.80 - 0.66) * near; g = 0.63 + (0.68 - 0.63) * near; b = 0.52 + (0.50 - 0.52) * near;
+    }
+    var m = nrm([0.60, -0.56, 0.57]), d = x * m[0] + y * m[1] + z * m[2];
+    var disc = S(0.9986, 0.9994, d) * 14.0, glow = Math.pow(Math.max(0, d), 24) * 0.9;
+    return [r + (disc + glow) * 1.0, g + (disc + glow) * 0.96, b + (disc + glow) * 0.86];
+  }
   function gradEnv(night) {
     var Wd = 1024, Hd = 512, d = new Float32Array(Wd * Hd * 4), px, py;
     for (py = 0; py < Hd; py++) for (px = 0; px < Wd; px++) {
       /* three.js's equirectangular direction for this texel (y up), then the painter's (y down) */
       var u = (px + 0.5) / Wd, v = (py + 0.5) / Hd, phi = (u - 0.5) * 2 * Math.PI, th = (0.5 - v) * Math.PI;
       var dx = Math.cos(th) * Math.sin(phi), dy = Math.sin(th), dz = Math.cos(th) * Math.cos(phi);
-      var c = night ? nightRoom(dx, -dy, dz) : room(dx, -dy, dz), i = (py * Wd + px) * 4;
+      /* (3.11: by day the gold mirrors the day's world as it does the night's: so its bowl takes the sky's blue and its rims, rings and
+         legs the sand's gold, the blue and gold tripod she chose on 1 December: "I want the blueish gold look of the tripod on the first
+         Day mode look") */
+      var c = night ? nightRoom(dx, -dy, dz) : dayOut(dx, -dy, dz), i = (py * Wd + px) * 4;
       d[i] = c[0]; d[i + 1] = c[1]; d[i + 2] = c[2]; d[i + 3] = 1;
     }
     var tex = new THREE.DataTexture(d, Wd, Hd, THREE.RGBAFormat, THREE.FloatType);
@@ -128,6 +158,10 @@
     " vec3 g; g.x=a0.x*x0.x+h.x*x0.y; g.yz=a0.yz*x12.xz+h.yz*x12.yw; return 130.0*dot(m,g);}",
     "float fbm(vec2 p){float f=0.0,a=0.5; for(int i=0;i<5;i++){f+=a*snoise(p); p=p*2.03+vec2(1.7,9.2); a*=0.5;} return f;}"].join("\n");
 
+  /* 3.11, her words (1 December 2026): "the fire looks fake so please make it look more real". A wood fire's flame, as it is: several
+     tongues from one bed of coals, each wavering and leaning, torn by the rising air into licks that break away and vanish; white-hot
+     yellow low in the middle, orange as it cools, a dull red at its torn edges and tips; in daylight paler and thinner, with a little
+     smoke rising over it; at night bright, its light in the gold */
   function flameMat(seed) {
     return new THREE.ShaderMaterial({
       transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor,
@@ -135,29 +169,49 @@
       vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }",
       fragmentShader: [
         "uniform float t, seed, flare, night; varying vec2 vUv;", NOISE,
-        "vec3 ramp(float k){",                                     /* the colour of burning wood's flame by its heat */
-        "  vec3 c = mix(vec3(0.45,0.04,0.0), vec3(0.95,0.28,0.03), smoothstep(0.05,0.35,k));",
-        "  c = mix(c, vec3(1.0,0.62,0.16), smoothstep(0.3,0.6,k));",
-        "  c = mix(c, vec3(1.0,0.9,0.55), smoothstep(0.6,0.85,k));",
-        "  return mix(c, vec3(1.0,0.93,0.72), smoothstep(0.88,1.0,k)); }",
-        "float fb(vec2 p){float f=0.0,a=0.5; for(int i=0;i<4;i++){f+=a*snoise(p); p=p*2.0+vec2(1.7,9.2); a*=0.5;} return f;}",
-        "float churn(vec2 p, float t){ return mix(fb(p + vec2(0.0, -t)), fb(p*1.13 + vec2(3.1, -t*1.27)), 0.5 + 0.5*sin(t*0.61)); }",
+        "vec3 ramp(float k){",
+        "  vec3 c = mix(vec3(0.42,0.04,0.0), vec3(0.98,0.30,0.03), smoothstep(0.02,0.3,k));",
+        "  c = mix(c, vec3(1.0,0.58,0.1), smoothstep(0.25,0.55,k));",
+        "  c = mix(c, vec3(1.0,0.84,0.38), smoothstep(0.5,0.8,k));",
+        "  return mix(c, vec3(1.0,0.96,0.84), smoothstep(0.82,1.0,k)); }",
+        "float flb(vec2 p){float f=0.0,a=0.5; for(int i=0;i<5;i++){f+=a*snoise(p); p=p*2.03+vec2(1.7,9.2); a*=0.5;} return f;}",
         "void main(){",
-        "  float x = (vUv.x - 0.5) * 2.0, y = vUv.y, sp = 1.0 + flare*0.7, tt = t*sp + seed*7.0;",
-        "  float n1 = churn(vec2(x*1.05 + seed, y*1.35), tt*1.15);",          /* the large slow roll of the flame */
-        "  float n2 = churn(vec2(x*2.3 - seed*1.3, y*2.6), tt*1.9);",          /* its quicker licks */
-        "  float lean = 0.12*sin(t*0.7 + seed)*y*y;",
-        "  float xs = x + n1*0.34*(0.1 + y*1.2) + n2*0.08*y + lean;",
-        "  float h = 0.86 + 0.2*flare + 0.08*n1;",
-        "  float w = 0.58 * pow(max(0.0, 1.0 - y/h), 0.62) * (0.92 + 0.2*n1);",
-        "  float body = smoothstep(w, w*0.18, abs(xs));",
-        "  float tear = smoothstep(-0.45, 0.55, n2*0.9 + n1*0.5 + 0.62 - y*1.65);",   /* tongues that tear away and vanish towards the top */
-        "  float k = body * tear * smoothstep(0.0, 0.08, y);",
-        "  float core = smoothstep(0.7, 0.0, abs(xs)/max(w,0.001)) * smoothstep(0.55, 0.0, y) * body;",
-        "  float heat = clamp(k*0.8 + core*0.6, 0.0, 1.0);",
-        "  vec3 c = ramp(heat) * (0.7 + 0.75*heat);",
-        "  float a = smoothstep(0.05, 0.5, heat) * smoothstep(0.0, 0.2, k);",
-        "  gl_FragColor = vec4(c*a*1.2, a*0.92); }"].join("\n")
+        "  float x = (vUv.x - 0.5) * 2.0, y = vUv.y, sp = 1.0 + flare*0.8, tt = t*sp + seed*5.3;",
+        /* the air rising through it: the flame's own shape carried up and twisted */
+        "  vec2 q = vec2(x*1.3, y*1.5 - tt*1.25);",
+        "  vec2 w = vec2(flb(q + vec2(seed, 0.0)), flb(q + vec2(5.2 + seed, 1.3)));",
+        "  float n = flb(vec2(x*2.1, y*2.3 - tt*2.0) + w*1.3);",
+        "  float n2 = flb(vec2(x*5.2 - seed, y*4.6 - tt*3.6) + w*0.7);",
+        "  float h = 0.92 + 0.24*flare;",
+        "  float sway = (0.16*sin(tt*0.85 + y*2.4) + 0.22*w.x)*y*y;",
+        "  float xs = x - sway;",
+        "  float width = 0.6*pow(max(0.0, 1.0 - y/h), 0.55);",
+        "  float d = width - abs(xs) + 0.34*n*(0.25 + y) + 0.13*n2*y - 0.08;",
+        "  d *= smoothstep(0.0, 0.07, y);",
+        "  float tongue = smoothstep(-0.04, 0.24, d);",
+        "  float heat = clamp(d*2.4 + (1.0 - y)*0.38 - 0.14, 0.0, 1.0) * tongue;",
+        "  vec3 c = ramp(heat);",
+        "  c = mix(c, mix(c, vec3(dot(c, vec3(0.3,0.55,0.15))), 0.12), 1.0 - night);",            /* daylight washes its colour a little */
+        "  float a = tongue * smoothstep(0.03, 0.34, heat) * mix(0.8, 1.0, night);",
+        "  gl_FragColor = vec4(c * a * mix(1.0, 1.3, night), a * mix(0.76, 0.9, night)); }"].join("\n")
+    });
+  }
+  /* a little smoke over the fire by day, rising and thinning; at night it is lost in the dark */
+  function smokeMat() {
+    return new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false,
+      uniforms: { t: { value: 0 }, night: { value: 0 } },
+      vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }",
+      fragmentShader: [
+        "uniform float t, night; varying vec2 vUv;", NOISE,
+        "float smb(vec2 p){float f=0.0,a=0.5; for(int i=0;i<4;i++){f+=a*snoise(p); p=p*2.07+vec2(3.1,7.7); a*=0.5;} return f;}",
+        "void main(){",
+        "  float x = (vUv.x - 0.5) * 2.0, y = vUv.y;",
+        "  float drift = 0.25*y*y + 0.1*sin(t*0.3)*y;",
+        "  float n = smb(vec2((x - drift)*1.6, y*1.4 - t*0.32)) * 0.5 + 0.5;",
+        "  float col = smoothstep(0.75, 0.0, abs(x - drift) / (0.18 + 0.55*y));",
+        "  float a = col * smoothstep(0.42, 0.85, n) * smoothstep(0.0, 0.22, y) * smoothstep(1.0, 0.45, y) * 0.32 * (1.0 - night);",
+        "  gl_FragColor = vec4(vec3(0.74, 0.72, 0.70), a); }"].join("\n")
     });
   }
 
@@ -206,34 +260,49 @@
     /* 3.10 (her words: "fill it in the entire card of the Welcome text so that it reads as one design"): the terrace is the whole floor of
        the welcome card, under the words too, its stones whole to the card's edges, never cut in a line; behind the tripod it gives way,
        stone by stone, to the plain and the land beyond (sky.js); the further from the fire, the more only the moon lights it */
-    var gview = { value: new THREE.Vector2(0, 1) }, gmat = new THREE.MeshStandardMaterial({ color: 0x9a8a76, roughness: 0.93, metalness: 0,
-      map: flagstones(), transparent: true, depthWrite: false, envMapIntensity: 0.18 });
+    /* 3.11 (her words, 1 December 2026: "remove the brick floor and instead make it sand or something closer to Ancient Greece"): the ground is
+       the island's own, sand and red earth packed hard, faint ripples left by the wind, small pebbles of limestone scattered in it; by day too
+       (her words: "give the Hearth 3D header design its own landscape look on Day mode"), lit by the sun, giving way to the sunlit plain */
+    var SAND = sandground(), gview = { value: new THREE.Vector2(0, 1) }, gday = { value: night ? 0 : 1 }, gmat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.97, metalness: 0,
+      map: SAND.map, bumpMap: SAND.bump, bumpScale: 0.022, transparent: true, depthWrite: false, envMapIntensity: 0.14 });
     gmat.onBeforeCompile = function (sh) {
-      sh.uniforms.gView = gview;
+      sh.uniforms.gView = gview; sh.uniforms.gDay = gday;
       sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vGW;")
         .replace("#include <project_vertex>", "#include <project_vertex>\nvGW = (modelMatrix * vec4(transformed, 1.0)).xyz;");
-      sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec3 vGW;\nuniform vec2 gView;\n" +
+      sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec3 vGW;\nuniform vec2 gView;\nuniform float gDay;\n" +
           "float gH(vec2 q) { return fract(sin(dot(q, vec2(127.1, 311.7))) * 43758.5453); }\n" +
           "float gN(vec2 q) { vec2 i = floor(q), f = fract(q); f = f * f * (3.0 - 2.0 * f); return mix(mix(gH(i), gH(i + vec2(1.0, 0.0)), f.x), mix(gH(i + vec2(0.0, 1.0)), gH(i + vec2(1.0, 1.0)), f.x), f.y); }")
         .replace("#include <alphamap_fragment>", "#include <alphamap_fragment>\n" +
           "  float gz = dot(vGW.xz, gView), gx = dot(vGW.xz, vec2(gView.y, -gView.x));\n" +
           "  float gq = gN(vec2(gx * 0.32, 3.7)), gn = gN(vGW.xz * 1.35) * 0.65 + gN(vGW.xz * 3.1) * 0.35, gb = 0.9 + 1.4 * gq + 0.7 * gn;\n" +
-          "  diffuseColor.a *= (1.0 - smoothstep(gb, gb + 2.8, -gz)) * (1.0 - smoothstep(9.0, 12.5, abs(gx) + 1.6 * gn));")
+          "  diffuseColor.a *= (1.0 - smoothstep(gb, gb + mix(2.8, 9.0, gDay), -gz)) * (1.0 - smoothstep(9.0, 12.5, abs(gx) + 1.6 * gn));")
         /* away from the fire the stone is lit by the moon alone: darker, and of the land's own moonlit blue-grey; where it gives way it takes
            the very colour of the land beyond (sampled from the land behind it), so the terrace and the land are one night, not two pictures */
-        .replace("#include <tonemapping_fragment>", "  float gr = length(vGW.xz); gl_FragColor.rgb *= 0.34 + 0.66 * exp(-gr * gr / 10.0);\n#include <tonemapping_fragment>")
+        .replace("#include <tonemapping_fragment>", "  float gr = length(vGW.xz); gl_FragColor.rgb *= mix(0.34 + 0.66 * exp(-gr * gr / 10.0), 1.0, gDay) * mix(vec3(1.0), vec3(1.34, 1.3, 1.22), gDay);\n#include <tonemapping_fragment>")
         .replace("#include <premultiplied_alpha_fragment>", "  float gc = smoothstep(1.3, 4.6, gr), gm = dot(gl_FragColor.rgb, vec3(0.299, 0.587, 0.114));\n" +
-          "  gl_FragColor.rgb = mix(gl_FragColor.rgb, gm * vec3(0.8, 0.93, 1.14), 0.82 * gc);\n" +
-          "  gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.18, 0.214, 0.258), smoothstep(gb - 0.6, gb + 2.0, -gz));\n#include <premultiplied_alpha_fragment>");
+          "  gl_FragColor.rgb = mix(gl_FragColor.rgb, gm * vec3(0.8, 0.93, 1.14), 0.82 * gc * (1.0 - gDay));\n" +
+          "  gl_FragColor.rgb = mix(gl_FragColor.rgb, mix(vec3(0.18, 0.214, 0.258), vec3(0.663, 0.627, 0.475), gDay), smoothstep(gb - 0.6, gb + mix(2.0, 7.5, gDay), -gz));\n#include <premultiplied_alpha_fragment>");
     };
     var ground = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), gmat);
-    ground.rotation.x = -Math.PI / 2; ground.position.y = -1.372; ground.receiveShadow = true; ground.renderOrder = -2; ground.visible = night; scene.add(ground);
+    ground.rotation.x = -Math.PI / 2; ground.position.y = -1.372; ground.receiveShadow = true; ground.renderOrder = -2; scene.add(ground);
     var moon = new THREE.DirectionalLight(0xc4d6ff, 0.0); moon.position.set(-2.3, 3.3, -4.6); moon.castShadow = true;
     moon.shadow.mapSize.set(1024, 1024); moon.shadow.camera.left = -2.6; moon.shadow.camera.right = 2.6; moon.shadow.camera.top = 2.6; moon.shadow.camera.bottom = -2.6;
     moon.shadow.camera.near = 1; moon.shadow.camera.far = 14; moon.shadow.bias = -0.0008; scene.add(moon);
     /* half the moon's light casts no shadow (the sky's own light round it), so its shadows on the stone are soft and faint, as moonlight's
        are, never a dark blot in front of the tripod */
     var moonFill = new THREE.DirectionalLight(0xc4d6ff, 0.0); moonFill.position.copy(moon.position); scene.add(moonFill);
+    /* 3.11: by day the sun, where the land's sun is (night_render.py SUN: from the south-east, 34 degrees up: behind the eye, on the right),
+       and the light of the sky round it; half the sun's light casts no shadow, so the shadows on the sand are soft, as they are outdoors */
+    var sun = new THREE.DirectionalLight(0xfff1d8, 0.0); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 4;   /* an afternoon sun: long soft shadows */
+    sun.shadow.camera.left = -5.5; sun.shadow.camera.right = 5.5; sun.shadow.camera.top = 5.5; sun.shadow.camera.bottom = -5.5; sun.shadow.camera.near = 1; sun.shadow.camera.far = 18; sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.02;
+    scene.add(sun); scene.add(sun.target);
+    var sunFill = new THREE.DirectionalLight(0xfff1d8, 0.0); scene.add(sunFill);
+    var sky = new THREE.HemisphereLight(0xbcd5ef, 0xb59c74, 0.0); scene.add(sky);
+    function sunAt() { var v = sunDir(yaw); sun.position.set(v[0] * 7, v[1] * 7, v[2] * 7); sunFill.position.copy(sun.position); }
+    /* and under each foot a small soft shadow where it meets the ground (turning with the tripod) */
+    (function feet() { var ft = D2(); [90, 210, 330].forEach(function (deg) { var a = deg * Math.PI / 180;
+      var m = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.34), new THREE.MeshBasicMaterial({ map: ft, transparent: true, depthWrite: false, opacity: 0.55, premultipliedAlpha: true }));
+      m.rotation.x = -Math.PI / 2; m.position.set(Math.cos(a) * 0.92, -1.368, Math.sin(a) * 0.92); m.renderOrder = -1; T.add(m); }); })();
     var hearth = new THREE.PointLight(0xffa24e, 0.0, 7.5, 2); hearth.position.set(0, 0.98, 0.02); hearth.castShadow = true;
     hearth.shadow.mapSize.set(512, 512); hearth.shadow.bias = -0.004; hearth.shadow.camera.near = 0.08; hearth.shadow.camera.far = 8; scene.add(hearth);
     /* its shadow on the floor (3.9: small enough to fade away inside the drawing, so its edge is never cut off in a straight line where
@@ -243,7 +312,9 @@
     /* the fire: three crossed sheets of flame and a soft glow, its heart under the rim */
     var fire = new THREE.Group(); fire.position.set(0, 0.3, 0); scene.add(fire);
     var flames = [], i;
-    for (i = 0; i < 3; i++) { var f = new THREE.Mesh(new THREE.PlaneGeometry(1.2 - i * 0.18, 1.8 - i * 0.3), flameMat(i * 2.9 + 0.7)); f.position.set((i - 1) * 0.07, 0.78 - i * 0.07, -0.02 * i); fire.add(f); flames.push(f); }
+    [[0.0, 1.1, 1.55, 0.64, 0.0, 0.7], [-0.13, 0.8, 1.22, 0.55, -0.03, 3.6], [0.14, 0.76, 1.14, 0.52, 0.02, 6.5], [0.03, 0.68, 0.98, 0.47, -0.05, 9.1]].forEach(function (q) {
+      var f = new THREE.Mesh(new THREE.PlaneGeometry(q[1], q[2]), flameMat(q[5])); f.position.set(q[0], q[3], q[4]); fire.add(f); flames.push(f); });
+    var smoke = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 2.6), smokeMat()); smoke.position.set(0.05, 2.35, -0.06); fire.add(smoke);
     /* 3.9: no glow disc round the fire (her words: "remove the weird circle effect that is around the fire on the tripod on Night mode"); its
        light is in the gold itself */
     var glow = { material: {} }; if (false) { var glowTex = D2(true); glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xff9a40, transparent: true, blending: night ? THREE.AdditiveBlending : THREE.NormalBlending, depthWrite: false, opacity: night ? 0.5 : 0.22 }));
@@ -259,7 +330,9 @@
     
     var yaw = opts.yaw != null ? opts.yaw : 0.32, pitch = opts.pitch != null ? opts.pitch : 0.24, flare = 0, flareT = -9;
     /* by night the eye stands a little lower, nearer the terrace, as one stands beside a fire */
-    function place() { var d = opts.dist || 8.6, p = pitch - (night ? 0.07 : 0); camera.position.set(Math.sin(yaw) * d * Math.cos(p), -0.3 + Math.sin(p) * d, Math.cos(yaw) * d * Math.cos(p)); camera.lookAt(0, -0.2, 0); gview.value.set(Math.sin(yaw), Math.cos(yaw)); renderer.shadowMap.needsUpdate = true; }
+    /* 3.11: one eye by day and by night, a person's standing by the tripod, a little above its rim; the land behind is laid at this eye's
+       own horizon and scale (sky.js), so the tripod and the land are seen from one place, never two pictures put together */
+    function place() { var d = opts.dist || 8.6, p = pitch - 0.17; camera.position.set(Math.sin(yaw) * d * Math.cos(p), -0.3 + Math.sin(p) * d, Math.cos(yaw) * d * Math.cos(p)); camera.lookAt(0, -0.2, 0); gview.value.set(Math.sin(yaw), Math.cos(yaw)); sunAt(); renderer.shadowMap.needsUpdate = true; }
     place();
     /* 3.10: the drawing may be given more room round it (by night, for the terrace): the tripod keeps its own size and place in its box, and
        the picture widens round it */
@@ -276,6 +349,7 @@
     function render(t) {
       var k = Math.max(0, 1 - (t - flareT) / 1.6); flare = k * k;
       flames.forEach(function (f) { f.material.uniforms.t.value = t; f.material.uniforms.flare.value = flare; f.lookAt(camera.position.x, f.getWorldPosition(new THREE.Vector3()).y, camera.position.z); });
+      smoke.material.uniforms.t.value = t; smoke.lookAt(camera.position.x, smoke.getWorldPosition(new THREE.Vector3()).y, camera.position.z);
       
       em.uniforms.t.value = t; em.uniforms.px.value = renderer.getPixelRatio() * ((fr ? fr.H0 : canvas.clientHeight) || 400) / 140;
       var fk = 0.82 + 0.18 * nz(t) + flare * 0.9; fl.intensity = (night ? 2.6 : 1.7) * fk; fl2.intensity = (night ? 0.9 : 0.55) * fk;
@@ -284,16 +358,30 @@
     }
     /* by day the room's lights; by night a faint fill from the front, the moon behind on the left, the hearth's own light on the stone */
     function lights() {
-      key.intensity = night ? 0.28 : 1.35; key.castShadow = !night;
-      rim.color.set(night ? 0x9cc3e6 : 0xffffff); rim.intensity = night ? 0.55 : 0.8;
+      key.intensity = night ? 0.28 : 0.0; key.castShadow = false;   /* 3.11: by day the sun is the key */
+      sun.intensity = night ? 0 : 1.05; sunFill.intensity = night ? 0 : 0.85; sun.castShadow = !night; sky.intensity = night ? 0 : 0.5;
+      rim.color.set(night ? 0x9cc3e6 : 0xffffff); rim.intensity = night ? 0.55 : 0.45;
       moon.intensity = night ? 0.62 : 0; moonFill.intensity = night ? 0.63 : 0; moon.castShadow = night; hearth.intensity = night ? 7.5 : 0; hearth.castShadow = night;
-      ground.visible = night; ground.material.envMap = env(true); ground.material.needsUpdate = true; shadow.material.opacity = night ? 0.4 : 0.6;
+      gday.value = night ? 0 : 1; ground.material.envMap = env(night); ground.material.needsUpdate = true; shadow.material.opacity = night ? 0.4 : 0.5;
+      ground.receiveShadow = true;
+      /* 3.11, her words (1 December 2026): "You've regressed the look of the Hearth in both modes, I want these looks restored ... I love the
+         way the landscape looks on the second picture": the ground she chose is the land's own, drawn behind the tripod (sky.js), its sand
+         and plain; the tripod's own floor is not laid over it, by day or by night */
+      ground.visible = false;
+      flames.forEach(function (f) { f.material.uniforms.night.value = night ? 1 : 0; }); smoke.material.uniforms.night.value = night ? 1 : 0;
+      renderer.shadowMap.needsUpdate = true;
     }
     lights();
     return { render: render, resize: resize, scene: scene, camera: camera, renderer: renderer,
       setNight: function (b) { night = !!b; [mat, deep, ham].forEach(function (m) { m.envMap = env(night); m.needsUpdate = true; }); lights(); place(); },
       frame: function (o) { fr = o || null; resize(canvas.clientWidth || opts.w || 400, canvas.clientHeight || opts.h || 400); },
-      look: function (y, p) { yaw = y; pitch = p; place(); }, flare: function (t) { flareT = t; } };
+      /* 3.11: under the pointer the tripod itself turns a little toward her, and the eye stays where it is, so the ground and the land
+         behind never move (her words: "the landscape's floor moves on the Welcome card and its throwing me off ... please stop the movement") */
+      look: function (y, p) { T.rotation.y = -(y - yaw) * 0.9; renderer.shadowMap.needsUpdate = true; }, flare: function (t) { flareT = t; },   /* (about its own upright: its feet never leave the ground) */
+      /* where this eye's horizon crosses the picture (CSS pixels from its top), and how many pixels a degree is, for the land behind */
+      horizonPx: function () { var v = new THREE.Vector3(-Math.sin(yaw) * 1e4, camera.position.y, -Math.cos(yaw) * 1e4); camera.updateMatrixWorld(); v.project(camera);
+        return (1 - v.y) / 2 * (canvas.clientHeight || 1); },
+      pxPerDeg: function () { var hh = fr ? fr.H0 : (canvas.clientHeight || 1); return (hh / 2) / Math.tan(baseFov * Math.PI / 360) * Math.tan(Math.PI / 180); } };
   }
 
   function hammered() {   /* a hand-hammered surface: overlapping shallow dents, as a smith's hammer leaves them */
@@ -306,34 +394,48 @@
       var v = Math.sqrt(dx * dx + dy * dy + 1); var o = (j * n + i) * 4; im.data[o] = (0.5 - dx / v * 0.5) * 255; im.data[o + 1] = (0.5 - dy / v * 0.5) * 255; im.data[o + 2] = (0.5 + 0.5 / v) * 255; im.data[o + 3] = 255; }
     x.putImageData(im, 0, 0); var t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 1.5); return t;
   }
-  /* the terrace's flagstones: large slabs of the island's pale limestone, worn, their joints dark; twelve courses that meet themselves at
-     every edge, so the stone runs on with no seam and no tile to be seen */
-  function flagstones() {
-    var n = 1024, c = document.createElement("canvas"); c.width = c.height = n; var x = c.getContext("2d"), i, j, seed = 7;
+  /* 3.11: the ground of the island: sand and red earth packed hard (the terra rossa of Crete), faint ripples the wind leaves, and small
+     pebbles of limestone in it, each with its own light side and its shadow; one picture that meets itself at every edge, and its relief
+     (bump) beside it, so the fire's and the sun's light rake across it. Nothing repeats where the eye can follow it. */
+  function sandground() {
+    var n = 1024, i, j, k, seed = 11;
     function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
-    x.fillStyle = "#6a5f52"; x.fillRect(0, 0, n, n);
-    var hs = [], hsum = 0, rows = [0], y = 0;
-    for (j = 0; j < 12; j++) { var hh = 74 + rnd() * 22; hs.push(hh); hsum += hh; }
-    for (j = 0; j < 11; j++) { y += hs[j] * n / hsum; rows.push(Math.round(y)); }
-    rows.push(n);
-    for (j = 0; j < rows.length - 1; j++) {
-      var y0 = rows[j], y1 = rows[j + 1], ws = [], tot = 0;
-      while (tot < n - 110) { var w = 96 + rnd() * 76; ws.push(w); tot += w; }
-      var k = n / tot, xx = rnd() * n;
-      ws.forEach(function (w0) {
-        var w = w0 * k, v = 0.8 + rnd() * 0.32, r0 = Math.round(178 * v), g0 = Math.round(164 * v), b0 = Math.round(146 * v);
-        var a0 = 2 + rnd() * 2.2, a1 = 2 + rnd() * 2.2, a2 = 2 + rnd() * 2.2, a3 = 2 + rnd() * 2.2, a4 = 2 + rnd() * 2.2, a5 = 2 + rnd() * 2.2, a6 = 2 + rnd() * 2.2, a7 = 2 + rnd() * 2.2;
-        [xx - n, xx].forEach(function (x0) {
-          x.fillStyle = "rgb(" + r0 + "," + g0 + "," + b0 + ")";
-          x.beginPath(); x.moveTo(x0 + a0, y0 + a1); x.lineTo(x0 + w - a2, y0 + a3); x.lineTo(x0 + w - a4, y1 - a5); x.lineTo(x0 + a6, y1 - a7); x.closePath(); x.fill();
-        });
-        xx += w; if (xx > n) xx -= n;
+    function lattice(P) { var a = new Float32Array(P * P); for (var q = 0; q < P * P; q++) a[q] = rnd(); return a; }
+    function pn(L, P, x, y) { var fx = x * P / n, fy = y * P / n, x0 = Math.floor(fx), y0 = Math.floor(fy), tx = fx - x0, ty = fy - y0;
+      tx = tx * tx * (3 - 2 * tx); ty = ty * ty * (3 - 2 * ty); var x1 = (x0 + 1) % P, y1 = (y0 + 1) % P; x0 %= P; y0 %= P;
+      var a = L[y0 * P + x0], b = L[y0 * P + x1], c = L[y1 * P + x0], d = L[y1 * P + x1]; return a + (b - a) * tx + (c - a) * ty + (a - b - c + d) * tx * ty; }
+    var L4 = lattice(4), L12 = lattice(12), L40 = lattice(40), L130 = lattice(130), LR = lattice(9);
+    var cc = document.createElement("canvas"); cc.width = cc.height = n; var cx = cc.getContext("2d"), im = cx.createImageData(n, n), d = im.data;
+    var hc = document.createElement("canvas"); hc.width = hc.height = n; var hx = hc.getContext("2d"), hm = hx.createImageData(n, n), hd = hm.data;
+    for (j = 0; j < n; j++) for (i = 0; i < n; i++) {
+      var v1 = pn(L4, 4, i, j), v2 = pn(L12, 12, i, j), v3 = pn(L40, 40, i, j), v4 = pn(L130, 130, i, j);
+      var warp = pn(LR, 9, i, j) * 6.0, rip = 0.5 + 0.5 * Math.sin(6.2832 * (i * 13 + j * 4) / n + warp);   /* the wind's ripples, faint */
+      var red = Math.max(0, Math.min(1, (v1 - 0.38) * 2.2)), sh = 0.8 + 0.22 * (v2 - 0.5) + 0.12 * (v3 - 0.5) + 0.1 * (v4 - 0.5) + 0.05 * (rip - 0.5) + (rnd() - 0.5) * 0.07;
+      var r = (196 * (1 - red) + 170 * red) * sh, g = (172 * (1 - red) + 122 * red) * sh, b = (132 * (1 - red) + 92 * red) * sh, o = (j * n + i) * 4;
+      d[o] = r > 255 ? 255 : r; d[o + 1] = g > 255 ? 255 : g; d[o + 2] = b > 255 ? 255 : b; d[o + 3] = 255;
+      var hh = 128 + 46 * (v3 - 0.5) + 26 * (v4 - 0.5) + 30 * (rip - 0.5) + (rnd() - 0.5) * 18; hd[o] = hd[o + 1] = hd[o + 2] = hh < 0 ? 0 : hh > 255 ? 255 : hh; hd[o + 3] = 255;
+    }
+    cx.putImageData(im, 0, 0); hx.putImageData(hm, 0, 0);
+    /* the pebbles: many small, a few larger, limestone pale and grey, each drawn again across an edge so the picture meets itself */
+    function pebble(px, py, rx, ry, rot, tone) {
+      [[0, 0], [-n, 0], [n, 0], [0, -n], [0, n]].forEach(function (w) {
+        var x = px + w[0], y = py + w[1]; if (x < -rx * 2 || x > n + rx * 2 || y < -rx * 2 || y > n + rx * 2) return;
+        cx.save(); cx.translate(x, y); cx.rotate(rot);
+        cx.fillStyle = "rgba(40,28,18,.34)"; cx.beginPath(); cx.ellipse(rx * 0.22, ry * 0.34, rx * 1.04, ry * 1.04, 0, 0, 6.2832); cx.fill();
+        var gr = cx.createRadialGradient(-rx * 0.35, -ry * 0.4, 0, 0, 0, rx * 1.1);
+        gr.addColorStop(0, "rgb(" + Math.min(255, tone[0] + 34) + "," + Math.min(255, tone[1] + 32) + "," + Math.min(255, tone[2] + 28) + ")");
+        gr.addColorStop(1, "rgb(" + Math.round(tone[0] * 0.7) + "," + Math.round(tone[1] * 0.7) + "," + Math.round(tone[2] * 0.68) + ")");
+        cx.fillStyle = gr; cx.beginPath(); cx.ellipse(0, 0, rx, ry, 0, 0, 6.2832); cx.fill(); cx.restore();
+        hx.save(); hx.translate(x, y); hx.rotate(rot); var hg = hx.createRadialGradient(0, 0, 0, 0, 0, rx);
+        hg.addColorStop(0, "rgba(255,255,255,.9)"); hg.addColorStop(1, "rgba(255,255,255,0)"); hx.fillStyle = hg; hx.beginPath(); hx.ellipse(0, 0, rx, ry, 0, 0, 6.2832); hx.fill(); hx.restore();
       });
     }
-    var im = x.getImageData(0, 0, n, n), d = im.data;
-    for (i = 0; i < d.length; i += 4) { var q = (Math.random() - 0.5) * 22; d[i] = Math.max(0, Math.min(255, d[i] + q)); d[i + 1] = Math.max(0, Math.min(255, d[i + 1] + q * 0.95)); d[i + 2] = Math.max(0, Math.min(255, d[i + 2] + q * 0.9)); }
-    x.putImageData(im, 0, 0);
-    var t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(30 / 7.68, 30 / 7.68); t.anisotropy = 8; return t;
+    var TONES = [[206, 198, 182], [188, 176, 156], [152, 140, 124], [126, 114, 102], [214, 206, 190], [170, 150, 126]];
+    for (k = 0; k < 900; k++) { var rr = 1.4 + Math.pow(rnd(), 2.2) * 4.2; pebble(rnd() * n, rnd() * n, rr, rr * (0.6 + rnd() * 0.35), rnd() * 6.28, TONES[(rnd() * TONES.length) | 0]); }
+    for (k = 0; k < 26; k++) { var rb = 7 + rnd() * 9; pebble(rnd() * n, rnd() * n, rb, rb * (0.55 + rnd() * 0.3), rnd() * 6.28, TONES[(rnd() * TONES.length) | 0]); }
+    var map = new THREE.CanvasTexture(cc), bump = new THREE.CanvasTexture(hc);
+    [map, bump].forEach(function (t) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(30 / 6.4, 30 / 6.4); t.anisotropy = 8; });
+    return { map: map, bump: bump };
   }
   function D2(glow) {
     var c = document.createElement("canvas"); c.width = c.height = 128; var x = c.getContext("2d");

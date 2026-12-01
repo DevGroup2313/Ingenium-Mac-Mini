@@ -135,8 +135,8 @@
      place, and the words stand over it. By day its own box, as before. */
   function wideT3d(el) {
     var t3 = el && el.__t3d, cv = el && el.querySelector("canvas"); if (!t3 || !cv || !t3.frame) return;
-    var night = D.body.getAttribute("data-theme") === "night", card = el.closest(".phx-plaque");
-    if (!night || !card || !el.offsetParent) {
+    var card = el.closest(".phx-plaque");   /* 3.11: by day too, now that the Hearth has its land by day (its sand under the words as well) */
+    if (!card || !el.offsetParent) {
       if (el.__wide) { el.__wide = ""; cv.style.left = cv.style.top = cv.style.width = cv.style.height = ""; t3.frame(null); }
       return;
     }
@@ -147,16 +147,22 @@
     if (el.__wide === sig) return; el.__wide = sig;
     cv.style.left = (-L) + "px"; cv.style.top = (-T) + "px"; cv.style.width = (er.width + L + R) + "px"; cv.style.height = (er.height + T + B) + "px";
     t3.frame({ x0: L, y0: T, W0: er.width, H0: er.height });
+    setTimeout(daySky, 40);   /* 3.11: the day's land is laid again at the tripod's eye, now that its picture has its room */
   }
   function dressAll() { dressArt(D); [].forEach.call(D.querySelectorAll(".phx-gold-logo:not(.phx-t3d)"), dressLogo);
     var nt = D.body.getAttribute("data-theme") === "night"; [].forEach.call(D.querySelectorAll(".phx-t3d"), function (el) { if (el.__t3d && el.__t3dN !== nt) { el.__t3dN = nt; try { el.__t3d.setNight(nt); } catch (e) {} } try { wideT3d(el); } catch (e) {} });
-    if (dressAll.__nt !== nt) { dressAll.__nt = nt; try { Fire.again(); } catch (e) {} } }
+    if (dressAll.__nt !== nt) { dressAll.__nt = nt; try { Fire.again(); } catch (e) {} setTimeout(daySky, 60); } }
   /* 3.9: the starry night behind a 3D drawing (sky.js): behind the tripod on Home and the medallions of the Guide, Settings, Mentes and
      Concordia, by night only */
+  var DAYSKY = [];
   function sky(host, kind, seed) {
     if (!host || !W.PhxSky || host.querySelector(":scope > .phx-sky")) return;
     try { Fire.addSky(W.PhxSky.make(host, kind, seed)); } catch (e) {}
+    /* 3.11: every header's land by day too (sky.js makeDay): a still picture, laid again only when its card changes size (her words,
+       1 December 2026: "give the other 3D headers their own 3D landscape designs to match the Home page") */
+    if (W.PhxSky.makeDay) try { var dk = W.PhxSky.makeDay(host, kind); DAYSKY.push(dk); setTimeout(daySky, 60); } catch (e) {}
   }
+  function daySky() { if (D.body.getAttribute("data-theme") === "night") return; DAYSKY.forEach(function (d) { try { d.draw(); } catch (e) {} }); }
   /* ---------- the tripod's fire: a real flame, drawn by the graphics chip as it burns (rising turbulence, a licking tip, a white-hot heart);
      it stands behind the bowl's rim, so the bowl holds it; deep orange at its edge, never red, so it never turns violet where it meets a pale
      blue; still under Minimal motion; where the chip cannot draw it, the drawn flame of the logo flickers in its place ---------- */
@@ -253,7 +259,7 @@
     function addSky(sk) { live.push({ cv: sk.cv, ctx: true, sky: sk }); if (!raf) raf = requestAnimationFrame(loop); }
     function again() { live.forEach(function (x) { x.stillDrawn = 0; }); wake(); }
     W.addEventListener("resize", again);
-    W.addEventListener("resize", function () { [].forEach.call(D.querySelectorAll(".phx-t3d"), function (el) { el.__wide = "x"; try { wideT3d(el); } catch (e) {} }); });
+    W.addEventListener("resize", function () { [].forEach.call(D.querySelectorAll(".phx-t3d"), function (el) { el.__wide = "x"; try { wideT3d(el); } catch (e) {} }); setTimeout(daySky, 80); });
     return { make: make, drop: drop, flare: flare, add3d: add3d, addSky: addSky, again: again };
   })();
   /* 3.7 (heat): the whole app rests after 40 seconds without a touch, a key or the pointer, and while its window is hidden or not the one
@@ -369,10 +375,20 @@
     li.innerHTML = '<span></span><button type="button" class="btn phx-key"></button>'; li.querySelector("span").textContent = words;
     var b = li.querySelector("button"); b.textContent = key; b.addEventListener("click", function () { go(to); }); return li;
   }
+  /* 3.11: each message written on the welcome card starts a conversation of its own in Chat (her words, 1 December 2026: "I want it to open up
+     a new conversation in the chat pages inside of Phaistos when I type in a message to send instead of opening the old message thread on the
+     chat or code pages ... I want you to make every new typed in message on the Home page's welcome card to start its own thread") */
   function askSend(box) {
     var ta = box.querySelector(".phx-ask-in"), text = (ta.value || "").trim(); if (!text) { ta.focus(); return; }
     var ci = D.getElementById("chatInput"); if (!ci) return;
+    try {
+      var st = W.state, c = { id: "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 4), title: "New conversation", messages: [] };
+      st.chats = st.chats || []; st.chats.push(c); st.activeChat = c.id;
+      try { if (typeof W.ccState === "function") { var cs = W.ccState(); cs.activeChat = c.id; if (cs.mode) cs.mode = "chat"; } } catch (e) {}
+      try { W.saveState(); } catch (e) {}
+    } catch (e) {}
     try { go("chat"); } catch (e) {}
+    try { if (typeof W.renderChat === "function") W.renderChat(); } catch (e) {}
     ci.value = text; try { ci.dispatchEvent(new Event("input", { bubbles: true })); } catch (e) {}
     ta.value = ""; box.querySelector(".phx-ask").classList.remove("phx-has");
     setTimeout(function () { try { if (typeof W.sendChat === "function") W.sendChat(); else { var sb = D.getElementById("chatSend"); if (sb) sb.click(); } } catch (e) {} }, 180);
@@ -416,6 +432,7 @@
       sky(box.querySelector(".phx-hero"), "hearth", 11);
     }
     try { var t3el = box.querySelector(".phx-t3d"); if (t3el) wideT3d(t3el); } catch (e) {}
+    setTimeout(daySky, 80);
     setText(box, ".phx-eyebrow", today());
     var eb = box.querySelector(".phx-eyebrow"); if (eb && eb.title !== todayEn()) { eb.title = todayEn(); eb.setAttribute("lang", "la"); }
     var hello = say((D.getElementById("hxHello") || {}).textContent || "").trim();
@@ -528,7 +545,7 @@
     });
   }
   function heads() {
-    var tm = D.querySelector("#page-models .tr-head"); if (tm) { art(tm, "models", 236); eyebrow(D.querySelector("#page-models .tr-words"), "Minds"); sky(tm, "stars", 51); }
+    var tm = D.querySelector("#page-models .tr-head"); if (tm) { art(tm, "models", 236); eyebrow(D.querySelector("#page-models .tr-words"), "Minds"); sky(tm, "summit", 51); }
     var tb = D.querySelector("#page-blend .bx-head"); if (tb) { art(tb, "blend", 236); eyebrow(D.querySelector("#page-blend .bx-words"), "Minds"); sky(tb, "ridge2", 67); }
     [].forEach.call(D.querySelectorAll("#page-blend .bx-steps li *"), function (e) { if (e.children.length) return; var n = ROMAN[(e.textContent || "").trim()]; if (n) e.textContent = n; });
     plaque("guide", "guide", "Help"); plaque("settings", "settings", "Help");
@@ -705,6 +722,25 @@
   }
   /* 3.10: what is drawn new is dressed before the screen shows it: the colour guard and the keys on the nodes just added, at once (a
      MutationObserver's answer comes before the next frame is drawn), and on a page or a panel just shown */
+  /* 3.11: a key's gold follows its state (her words: "it does not matter what room I am on it always stays stuck and looks selected and I can't
+     remove it the selection even if I click on another room ... The Models and AI's room tabs have the same issue on the Settings page").
+     Found: a key chosen at the moment it was dressed was marked gold for good, and its mark stayed when another was chosen. Now, whenever a key
+     is chosen or let go, its row is looked at again: the marks come off and go back on the key that is chosen now. (A change of the mark
+     itself is not a change of the key, so this never runs in a circle.) */
+  var KEYSEL = "button,[role=button],[role=tab],a.btn,.chip,.rm-step", REK = [], REKT = 0;
+  function bare(c) { return String(c || "").replace(/(^|\s)(ph-keyfix|ing-done|phx-acc-t|phx-acc-bg|phx-acc-bd|phx-lav|phx-hov|phx-down|phx-notr)(?=\s|$)/g, " ").replace(/\s+/g, " ").trim(); }
+  function reKey(t) {
+    var g = t.parentElement; if (!g) return;
+    var sibs = [].filter.call(g.children, function (x) { return x.matches && x.matches(KEYSEL); });
+    if (!sibs.some(function (x) { return x.classList.contains("ph-keyfix"); })) return;
+    /* (read with their transitions held, or a key still fading from its old colour reads as that colour) */
+    sibs.forEach(function (x) { x.classList.add("phx-notr"); x.classList.remove("ph-keyfix"); });
+    void g.offsetWidth;
+    keys(g);
+    sibs.forEach(function (x) { x.classList.remove("phx-notr"); });
+  }
+  function reKeySoon(t) { if (REK.indexOf(t) < 0) REK.push(t); if (REKT) return;
+    REKT = W.requestAnimationFrame(function () { REKT = 0; var l = REK.splice(0), done = []; l.forEach(function (x) { var g = x.parentElement; if (!g || done.indexOf(g) >= 0) return; done.push(g); try { reKey(x); } catch (e) {} }); }); }
   function dressNow(n) {
     if (!n || n.nodeType !== 1 || n.closest && n.closest(".phx-sky,canvas")) return;
     try { guard(n, 12000); } catch (e) {}
@@ -718,11 +754,14 @@
         for (var i = 0; i < ms.length; i++) { var m = ms[i]; if (m.type === "characterData") Q.push(m.target); else for (var j = 0; j < m.addedNodes.length; j++) { Q.push(m.addedNodes[j]); dressNow(m.addedNodes[j]); } }
         soon();
       }).observe(D.body, { childList: true, subtree: true, characterData: true });
-      /* a page, a room, a panel or a sheet shown (its class or hidden changed): dressed before it is seen */
+      /* a page, a room, a panel or a sheet shown (its class or hidden changed): dressed before it is seen; 3.11: a key that is chosen or let go
+         (a tab, a room, a choice), its row's gold worked out again (see reKey) */
       new MutationObserver(function (ms) {
-        for (var i = 0; i < ms.length; i++) { var t = ms[i].target; if (!t || t.nodeType !== 1) continue;
+        for (var i = 0; i < ms.length; i++) { var m = ms[i], t = m.target; if (!t || t.nodeType !== 1) continue;
+          if (m.attributeName !== "class" && m.attributeName !== "hidden" && m.attributeName !== "open") { if (t.matches && t.matches(KEYSEL)) reKeySoon(t); continue; }
+          if (m.attributeName === "class" && t.matches && t.matches(KEYSEL)) { if (bare(m.oldValue) !== bare(t.getAttribute("class"))) reKeySoon(t); continue; }
           if (t.matches && t.matches("section.section,.page,.rm-panel,#ihPanel,#displayPanel,#modalRoot,.modal,aside,dialog,[role=dialog],.st-tile")) dressNow(t); }
-      }).observe(D.body, { subtree: true, attributes: true, attributeFilter: ["class", "hidden", "open"] });
+      }).observe(D.body, { subtree: true, attributes: true, attributeOldValue: true, attributeFilter: ["class", "hidden", "open", "aria-selected", "aria-pressed", "aria-checked", "aria-current"] });
     } catch (e) {}
     /* the sign-in's own words change without new nodes now and then (a greeting at a new hour): the head is read again each second */
     setInterval(function () { try { court(); } catch (e) {} }, 500);

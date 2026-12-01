@@ -90,6 +90,126 @@ def navy_night(css):
     return re.sub(r"([^{}]+)\{([^{}]*)\}", rule, css)
 
 
+def navy_deep(css):
+    """3.11: the night's navy deeper and richer (her words, 1 December 2026, of the night palettes: "Make it a darker and deeper red, make it a
+    wine red or a similar dark red shade. Do the same for the navy shade"): inside every rule for the night, each navy (its surfaces, its
+    edges, its shadows' casts) is taken a little darker and a good deal fuller, a true midnight blue rather than a greyed slate; the light
+    blues, the creams, the gold and every paper of Schedae keep their own colours."""
+    import colorsys
+
+    def conv(r, g, b):
+        h, l, sat = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
+        deg = h * 360
+        if 198 <= deg <= 236 and sat >= 0.18 and l <= 0.42:
+            nr, ng, nb = colorsys.hls_to_rgb(219 / 360, l * 0.88, min(0.8, sat * 1.3 + 0.03))
+            return round(nr * 255), round(ng * 255), round(nb * 255)
+        return r, g, b
+
+    def hx(m):
+        t = m.group(0)[1:]
+        if len(t) == 3:
+            t = "".join(c * 2 for c in t)
+        return "#%02x%02x%02x" % conv(int(t[0:2], 16), int(t[2:4], 16), int(t[4:6], 16))
+
+    def rg(m):
+        return "%s(%d,%d,%d" % ((m.group(1),) + conv(int(m.group(2)), int(m.group(3)), int(m.group(4))))
+
+    def rule(m):
+        sel, body = m.group(1), m.group(2)
+        if sel.lstrip().startswith("@"):
+            return m.group(0)
+        bare = re.sub(r':not\(\[data-theme="?night"?\]\)', "", sel)
+        if "sticky-note" in sel or "data-sn-col" in sel or "data-paper-dot" in sel or "data-sn-paper" in sel:
+            return m.group(0)
+        if not re.search(r'data-theme="night"|data-theme=night|\.night\b|ib-night|ild-night|night="1"|-night\b|-dark\b', bare):
+            return m.group(0)
+        body = re.sub(r"#[0-9a-fA-F]{6}(?![0-9a-fA-F])|#[0-9a-fA-F]{3}(?![0-9a-fA-F])", hx, body)
+        body = re.sub(r"(rgba?)\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)", rg, body)
+        return sel + "{" + body + "}"
+
+    return re.sub(r"([^{}]+)\{([^{}]*)\}", rule, css)
+
+
+def blush_night(css):
+    """3.11: Blush's own night. Her words (1 December 2026): "the Blush colour option on the Display panel of Phaistos does not have a Night
+    mode look it only has a Day mode look. I want you give it one, perhaps the plum Night mode look from Clavis or some variation of that to
+    match the Day mode's light blue's midnight navy blue Night mode companion." Every rule of the night whose surfaces are the night's navy
+    gets a twin for Blush, written just after it, the navy turned to a deep wine plum at the same depth (Clavis's Aubergine night, warmed
+    to the rose side so no purple comes into Phaistos: its hue stays clear of the purples the builder keeps out). The gold, the creams, the
+    whites and every paper of Schedae keep their own colours."""
+    import colorsys
+    HUE = 356 / 360      # and then: "make the red even more deepen and darker than that like dark blood red"
+    # (a dark blood red: almost no blue in it, deep)      # 3.11, her words (1 December 2026): "Make it a darker and deeper red, make it a wine red or a similar dark red shade";
+                         # then: "I want the red to be deeper and darker and not brighter, I want it to be close to crimson or some darker red"
+
+    def conv(r, g, b):
+        h, l, sat = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
+        deg = h * 360
+        if 190 <= deg <= 248 and sat >= 0.1:
+            # the night's navies a deep wine red, a little darker than the navy and as full; its light blues (hairlines, the light keys, the
+            # cool ivory) a rose at their own lightness
+            if l <= 0.62:
+                nr, ng, nb = colorsys.hls_to_rgb(HUE, l * 0.56, min(0.82, sat * 1.2))
+            else:
+                nr, ng, nb = colorsys.hls_to_rgb(HUE, l, min(0.45, sat * 0.7))
+            return round(nr * 255), round(ng * 255), round(nb * 255)
+        return r, g, b
+
+    def hx(m):
+        t = m.group(0)[1:]
+        if len(t) == 3:
+            t = "".join(c * 2 for c in t)
+        return "#%02x%02x%02x" % conv(int(t[0:2], 16), int(t[2:4], 16), int(t[4:6], 16))
+
+    def rg(m):
+        return "%s(%d,%d,%d" % ((m.group(1),) + conv(int(m.group(2)), int(m.group(3)), int(m.group(4))))
+
+    def sels(sel):
+        out, depth, cur = [], 0, ""
+        for ch in sel:
+            if ch == "(":
+                depth += 1
+            elif ch == ")":
+                depth -= 1
+            if ch == "," and depth == 0:
+                out.append(cur)
+                cur = ""
+            else:
+                cur += ch
+        out.append(cur)
+        res = []
+        for q in out:
+            q = q.strip()
+            if not q:
+                continue
+            if q.startswith("html"):
+                q = 'html[data-phx-pal="blush"]' + q[4:]
+            elif q.startswith(":root"):
+                q = ':root[data-phx-pal="blush"]' + q[5:]
+            else:
+                q = 'html[data-phx-pal="blush"] ' + q
+            res.append(q)
+        return ",".join(res)
+
+    def rule(m):
+        sel, body = m.group(1), m.group(2)
+        if sel.lstrip().startswith("@") or "data-phx-pal" in sel:
+            return m.group(0)
+        bare = re.sub(r':not\(\[data-theme="?night"?\]\)', "", sel)
+        if "sticky-note" in sel or "data-sn-col" in sel or "data-paper-dot" in sel or "data-sn-paper" in sel:
+            return m.group(0)
+        if not re.search(r'data-theme="night"|data-theme=night', bare):
+            return m.group(0)
+        b2 = re.sub(r"#[0-9a-fA-F]{6}(?![0-9a-fA-F])|#[0-9a-fA-F]{3}(?![0-9a-fA-F])", hx, body)
+        b2 = re.sub(r"(rgba?)\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)", rg, b2)
+        if b2 == body:
+            return m.group(0)
+        lead = re.match(r"\s*", sel).group(0)
+        return m.group(0) + lead + sels(sel) + "{" + b2 + "}"
+
+    return re.sub(r"([^{}]+)\{([^{}]*)\}", rule, css)
+
+
 def navy_enamel(raw):
     """3.8: by night a medallion's face is navy enamel, not black: each dark neutral pixel of its glaze takes the night's navy at its own
     depth, its reflections and the gold untouched (the renders were painted with a black face, as the night was then)"""
@@ -119,7 +239,7 @@ def navy_page(s, log):
         if re.search(r"function\s*\(|<script|\bvar\s|=>", m.group(2)):
             continue   # (a "<style" written inside a script is not a sheet)
         out.append(s[k:m.start(2)])
-        c = navy_night(m.group(2))
+        c = blush_night(navy_deep(navy_night(m.group(2))))   # 3.11: and Blush's own night beside the navy
         if c != m.group(2):
             n += 1
         out.append(c)
@@ -303,7 +423,9 @@ WORDS = [("Not sure what to do? Press the large purple key.", "Not sure what to 
 PAPERS = [  # id, day name, night name, day top, day foot, night face, night edge
     ("violet", "Aegean", "Night sea", "#e6f1fc", "#d2e5f7", "#183252", "#0f2139"),
     ("ivory", "Parian marble", "Basalt", "#fdfdfb", "#eeeeeb", "#2a323e", "#1b212a"),
-    ("gold", "Gilded", "Lamplight", "#f8efd3", "#ecdeb3", "#dcc58f", "#b39a64"),
+    # 3.11: its night is dark bronze, as every other paper's night is dark (her words, 1 December 2026: "The new "Lamplight" sticky notes colour
+    # shade looks absolutely horrible on Night mode and needs to be removed immediately. It is entirely too light against the dark surface")
+    ("gold", "Gilded", "Bronze", "#f8efd3", "#ecdeb3", "#3b2f19", "#281f0f"),
     ("sky", "Morning haze", "Deep harbour", "#e8f6f8", "#d3ebf0", "#163a44", "#0e272e"),
     ("rose", "Blush", "Wine-dark", "#fceef1", "#f5dce3", "#401c24", "#2a1217"),
     ("sage", "Olive leaf", "Olive grove", "#eef2e4", "#dfe7cf", "#2c3522", "#1d2416"),
@@ -510,6 +632,8 @@ def build(gift, out, key="tripod", log=print):
     nocom = lambda c: re.sub(r"/\*(?!PHX_)[\s\S]*?\*/", "", c)
     design, look, court = nocom(design), nocom(look), nocom(court)
     design, look, court = navy_night(design), navy_night(look), navy_night(court)   # 3.8: the night navy, never black and tan
+    design, look, court = navy_deep(design), navy_deep(look), navy_deep(court)      # 3.11: deeper, a true midnight blue
+    design, look, court = blush_night(design), blush_night(look), blush_night(court)   # 3.11: Blush's own night, a deep wine plum
     s = navy_page(s, log)
     run = (run.replace("/*PHX_LOGO*/null", json.dumps(L)).replace('/*PHX_WORD*/""', json.dumps(word)).replace('/*PHX_LEDE*/""', json.dumps(LEDE))
            .replace("/*PHX_EMB*/null", json.dumps(emb, separators=(",", ":"))).replace("/*PHX_GOLD*/null", json.dumps(gold, separators=(",", ":"))))
@@ -570,9 +694,24 @@ def build(gift, out, key="tripod", log=print):
             pair[part] = "data:image/webp;base64," + base64.b64encode(raw).decode("ascii")
         pair["meta"] = meta
         night[view] = pair
-    if sorted(night) != ["hearth", "ridge", "ridge2", "sea"]:
-        sys.exit("make_phaistos.py: renders/night does not hold the four views (%s)" % ", ".join(sorted(night)))
+    if sorted(night) != ["hearth", "ridge", "ridge2", "sea", "summit"]:
+        sys.exit("make_phaistos.py: renders/night does not hold the five views (%s)" % ", ".join(sorted(night)))
     skyjs = "window.PHX_NIGHT=" + json.dumps(night, separators=(",", ":")) + ";\n" + skyjs
+    # 3.11: the Hearth's own land by day (night_render.py --day: renders/day, its measures in day.json)
+    dd_ = os.path.join(HERE, "renders", "day")
+    dmeta = json.load(open(os.path.join(dd_, "day.json"), encoding="utf-8"))
+    day = {}
+    for view, meta in dmeta.items():
+        pair = {}
+        for part in ("far", "near"):
+            raw = open(os.path.join(dd_, "%s_%s.webp" % (view, part)), "rb").read()
+            pair[part] = "data:image/webp;base64," + base64.b64encode(raw).decode("ascii")
+        pair["meta"] = meta
+        day[view] = pair
+    if sorted(day) != ["hearth", "ridge", "ridge2", "sea", "summit"]:   # 3.11: every header's land by day, as by night
+        sys.exit("make_phaistos.py: renders/day does not hold the five views (%s)" % ", ".join(sorted(day)))
+    skyjs = "window.PHX_DAY=" + json.dumps(day, separators=(",", ":")) + ";\n" + skyjs
+    log("  the day's land: %d view(s) from the palace, %d KB" % (len(day), sum(len(v["far"]) + len(v["near"]) for v in day.values()) // 1024))
     log("  the night's land: %d views from the palace, %d KB" % (len(night), sum(len(v["far"]) + len(v["near"]) for v in night.values()) // 1024))
     s = (s[:i] + '<script id="phaistos-three">' + three.replace("</script", "<\\/script") + '</script>\n<script id="phaistos-tripod">' + t3d.replace("</script", "<\\/script") + '</script>\n'
          + '<script id="phaistos-sky">' + skyjs.replace("</script", "<\\/script") + '</script>\n' + s[i:])

@@ -68,12 +68,26 @@
      drawing (Ida's highest crest just left of the tripod; elsewhere the view's middle under the medallion), and the horizon's height */
   var PLACE = {
     hearth: { img: "hearth", deg: 20, crest: true, x: -0.02, x1: 0.2, y: 0.66 },
-    sea: { img: "sea", deg: 26, crest: false, x: 0.5, x1: 0.5, y: 0.82 },
-    ridge: { img: "ridge", deg: 26, crest: false, x: 0.5, x1: 0.5, y: 0.84 },
-    ridge2: { img: "ridge2", deg: 26, crest: false, x: 0.5, x1: 0.5, y: 0.86 },
+    /* 3.11: each header's land is a whole landscape, as Home's is (her words, 1 December 2026: "give the other 3D headers their own 3D
+       landscape designs to match the Home page"): larger, its horizon a third of the way up the medallion's place, its own ground below */
+    sea: { img: "sea", deg: 15, crest: false, x: 0.5, x1: 0.5, y: 0.66 },
+    ridge: { img: "ridge", deg: 13, crest: false, x: 0.5, x1: 0.5, y: 0.68 },
+    ridge2: { img: "ridge2", deg: 13, crest: false, x: 0.5, x1: 0.5, y: 0.68 },
+    /* Mentes: from the Nida plateau, high on Ida, up to the summit; the summit just left of the medallion */
+    summit: { img: "summit", deg: 30, crest: true, x: -0.08, x1: 0.22, y: 0.9 },
     stars: { img: "ridge", deg: 30, crest: false, x: 0.35, x1: 0.35, y: null }
   };
 
+  /* 3.11: the Hearth's land is laid at the Golden Tripod's own eye: its horizon where the tripod's camera sees the horizon, a degree of land
+     as large as a degree of the tripod's picture (her words, 1 December 2026: "the tripod looks fake against its real darker 3D landscape
+     look"): the tripod, its sand and the land are then seen from one place, as in one photograph */
+  function t3eye(host, el) {
+    var t = host.querySelector(".phx-t3d"), t3 = t && t.__t3d, cv = t && t.querySelector("canvas");
+    if (!t3 || !t3.horizonPx || !cv || !t.offsetParent) return null;
+    var cr = cv.getBoundingClientRect(), hr = el.getBoundingClientRect(); if (cr.height < 20 || cr.width < 20) return null;
+    var hz = cr.top - hr.top + t3.horizonPx(), ppd = t3.pxPerDeg(); if (!isFinite(hz) || !(ppd > 0)) return null;
+    return { hz: hz, ppd: ppd };
+  }
   function make(host, kind, seed) {
     var el = D.createElement("i"), cv = D.createElement("canvas");
     el.className = "phx-sky"; el.setAttribute("aria-hidden", "true"); el.setAttribute("data-sky", kind);
@@ -87,7 +101,7 @@
       var art = host.querySelector(".phx-pl-art"), ar = art && art.getBoundingClientRect();
       if (!ar || ar.width < 10) ar = { left: hr.right - hr.width * 0.4, top: hr.top + hr.height * 0.1, width: hr.width * 0.34, height: hr.height * 0.8 };
       return { w: Math.round(hr.width), h: Math.round(hr.height), ax: Math.round(ar.left - hr.left), ay: Math.round(ar.top - hr.top),
-        aw: Math.round(ar.width), ah: Math.round(ar.height), dpr: Math.min(1.5, W.devicePixelRatio || 1) };
+        aw: Math.round(ar.width), ah: Math.round(ar.height), dpr: Math.min(1.5, W.devicePixelRatio || 1), eye: kind === "hearth" ? t3eye(host, el) : null };
     }
 
     function layout(m) {
@@ -96,9 +110,9 @@
       /* the land: its picture's scale, the point of its view and its horizon in this card */
       var M = LD && LD.n === 2 ? LD.meta : null, s = 0, left = 0, top = 0, hzY;
       if (M) {
-        s = Math.max(ah, 120) / (P.deg * M.ppd);
+        s = m.eye ? m.eye.ppd / M.ppd : Math.max(ah, 120) / (P.deg * M.ppd);
         var px = P.crest ? M.anchor_x : M.w / 2, ptX = ax + aw * (one ? P.x1 : P.x);
-        hzY = P.y == null ? h - Math.max(16, h * 0.035) : ay + ah * P.y;
+        hzY = m.eye ? m.eye.hz : P.y == null ? h - Math.max(16, h * 0.035) : ay + ah * P.y;
         left = ptX - px * s; top = hzY - M.horizon_y * s;
         /* never a gap at a side of the card: the view slides, its point a little off, rather than leave one */
         var iw = M.w * s; if (left > 0) left = 0; if (left + iw < w) left = w - iw;
@@ -221,7 +235,7 @@
 
     function draw(t) {
       var m = measure(); if (!m) return;
-      var k = [m.w, m.h, m.ax, m.ay, m.aw, m.ah, m.dpr, LD ? LD.n : 0].join(",");
+      var k = [m.w, m.h, m.ax, m.ay, m.aw, m.ah, m.dpr, LD ? LD.n : 0, m.eye ? Math.round(m.eye.hz) + "/" + m.eye.ppd.toFixed(2) : ""].join(",");
       if (k !== key) { key = k; L = layout(m); lastDraw = -9; }
       if (!met && t - lastDraw < 0.075) return;   /* about twelve frames a second; a falling star is drawn at the fire's own pace */
       lastDraw = t;
@@ -285,5 +299,77 @@
     return { el: el, cv: cv, draw: draw, busy: function () { return !!met; } };
   }
 
-  W.PhxSky = { make: make };
+  /* ---------- 3.11: the same land by day, behind the Golden Tripod (her words, 1 December 2026: "I want you to give the Hearth 3D header design its
+     own landscape look on Day mode to match its Night mode look the same way it is done with the Vesta and Adamas page on Ingenium"): a clear
+     Cretan morning over Mount Ida, the sun behind the eye on the right, a few high clouds over the summits, the plain in a light haze. It is a
+     still picture: laid once for each size of the card and never drawn again until the card changes, so the day costs the computer nothing.
+     The land's pictures come in window.PHX_DAY (night_render.py --day, make_phaistos.py). ---------- */
+  var DAYLAND = {};
+  function landDay(name) {
+    var N = W.PHX_DAY && W.PHX_DAY[name]; if (!N) return null;
+    if (DAYLAND[name]) return DAYLAND[name];
+    var o = DAYLAND[name] = { meta: N.meta, far: new Image(), near: new Image(), n: 0, cbs: [] };
+    function done() { if (++o.n === 2) o.cbs.splice(0).forEach(function (f) { try { f(); } catch (e) {} }); }
+    o.far.onload = done; o.near.onload = done; o.far.src = N.far; o.near.src = N.near;
+    return o;
+  }
+  function makeDay(host, kind) {
+    var el = D.createElement("i"), cv = D.createElement("canvas");
+    el.className = "phx-sky phx-sky-day"; el.setAttribute("aria-hidden", "true"); el.setAttribute("data-sky", kind + "-day");
+    el.appendChild(cv); host.insertBefore(el, host.firstChild);
+    var c = cv.getContext("2d"), key = "", P = PLACE[kind] || PLACE.hearth, LD = landDay(P.img);
+    if (LD && LD.n < 2) LD.cbs.push(function () { key = ""; draw(); });
+    function draw() {
+      var hr = el.getBoundingClientRect(); if (hr.width < 24 || hr.height < 24) return;
+      var art = host.querySelector(".phx-pl-art"), ar = art && art.getBoundingClientRect();
+      if (!ar || ar.width < 10) ar = { left: hr.right - hr.width * 0.4, top: hr.top + hr.height * 0.1, width: hr.width * 0.34, height: hr.height * 0.8 };
+      var w = Math.round(hr.width), h = Math.round(hr.height), ax = Math.round(ar.left - hr.left), ay = Math.round(ar.top - hr.top), aw = Math.round(ar.width), ah = Math.round(ar.height);
+      var eye = kind === "hearth" ? t3eye(host, el) : null;
+      var dpr = Math.min(1.5, W.devicePixelRatio || 1), k = [w, h, ax, ay, aw, ah, dpr, LD ? LD.n : 0, eye ? Math.round(eye.hz) + "/" + eye.ppd.toFixed(2) : ""].join(",");
+      if (k === key) return; key = k;
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var r = rng(29), one = ax < w * 0.22, M = LD && LD.n === 2 ? LD.meta : null, s = 0, left = 0, top = 0, hzY = eye ? eye.hz : ay + ah * P.y;
+      if (M) {
+        s = eye ? eye.ppd / M.ppd : Math.max(ah, 120) / (P.deg * M.ppd);
+        var px = P.crest ? M.anchor_x : M.w / 2, ptX = ax + aw * (one ? P.x1 : P.x);
+        left = ptX - px * s; top = hzY - M.horizon_y * s;
+        var iw = M.w * s; if (left > 0) left = 0; if (left + iw < w) left = w - iw;
+      }
+      /* the sky: a deep clear blue overhead, paler to the horizon, and the morning's warmth on the side of the sun */
+      var g = c.createLinearGradient(0, 0, 0, Math.max(hzY, 40));
+      g.addColorStop(0, "#4f8fcd"); g.addColorStop(0.45, "#7fb2e2"); g.addColorStop(0.85, "#b7d2ec"); g.addColorStop(1, "#cbddee");
+      c.fillStyle = g; c.fillRect(0, 0, w, hzY + 1);
+      var sx_ = kind === "hearth" ? -w * 0.02 : w * 1.02;   /* 3.11: the afternoon's sun stands behind on the left over Home's land */
+      var sg = c.createRadialGradient(sx_, hzY * 0.15, 0, sx_, hzY * 0.15, Math.max(w, h) * 0.75);
+      sg.addColorStop(0, "rgba(255,247,228,.55)"); sg.addColorStop(0.4, "rgba(255,247,228,.16)"); sg.addColorStop(1, "rgba(255,247,228,0)");
+      c.fillStyle = sg; c.fillRect(0, 0, w, hzY + 1);
+      /* a few high clouds, soft, over the summits and across the sky */
+      for (var i = 0; i < 7; i++) {
+        var cx = w * (0.08 + r() * 0.9), cy = hzY * (0.12 + r() * 0.42), cw = Math.max(60, w * (0.08 + r() * 0.1)), ch = cw * (0.16 + r() * 0.1);
+        for (var j = 0; j < 7; j++) {
+          var bx = cx + (r() - 0.5) * cw, by = cy + (r() - 0.5) * ch * 0.7, br = ch * (0.6 + r() * 0.8);
+          c.save(); c.translate(bx, by); c.scale(1, 0.55);
+          var cg = c.createRadialGradient(0, 0, 0, 0, 0, br * 1.6); cg.addColorStop(0, "rgba(255,255,255,.55)"); cg.addColorStop(0.55, "rgba(255,255,255,.22)"); cg.addColorStop(1, "rgba(255,255,255,0)");
+          c.fillStyle = cg; c.fillRect(-br * 1.6, -br * 1.6, br * 3.2, br * 3.2); c.restore();
+        }
+      }
+      /* below the horizon, the sunlit plain where the near land gives way to the eye's own ground */
+      var gd = c.createLinearGradient(0, hzY, 0, h); gd.addColorStop(0, "#b8ae88"); gd.addColorStop(1, "#a99f7a");
+      c.fillStyle = gd; c.fillRect(0, hzY, w, h - hzY);
+      if (M) { c.drawImage(LD.far, left, top, M.w * s, M.h * s); c.drawImage(LD.near, left, top, M.w * s, M.h * s); }
+      /* a light morning haze along the plain */
+      var hz = c.createLinearGradient(0, hzY - ah * 0.05, 0, hzY + ah * 0.12);
+      hz.addColorStop(0, "rgba(226,234,242,0)"); hz.addColorStop(0.5, "rgba(226,234,242,.28)"); hz.addColorStop(1, "rgba(226,234,242,0)");
+      c.fillStyle = hz; c.fillRect(0, hzY - ah * 0.05, w, ah * 0.17);
+      /* softer behind the words, as by night; the tripod's ground (its own picture, over this one) is softened the same way */
+      var mask = one ? "linear-gradient(180deg,#000 " + Math.round(ay + ah * 0.92) + "px,rgba(0,0,0,.55) " + Math.round(ay + ah + 150) + "px)"
+        : "linear-gradient(90deg,rgba(0,0,0,.5) " + Math.max(0, Math.round(ax - aw * 1.15)) + "px,#000 " + Math.max(1, Math.round(ax - aw * 0.08)) + "px)";
+      el.style.webkitMaskImage = mask; el.style.maskImage = mask;
+      try { host.style.setProperty("--phx-skymask", mask); } catch (e) {}
+    }
+    try { if (W.ResizeObserver) new W.ResizeObserver(function () { draw(); }).observe(el); } catch (e) {}
+    return { el: el, cv: cv, draw: draw };
+  }
+
+  W.PhxSky = { make: make, makeDay: makeDay };
 })(window);

@@ -611,17 +611,13 @@ html body .topbar .cl-key.err .dot{--phx-own:1;background:#c0473f !important;--d
 /* ---------- Schedae's notes: black writing by day (her words, 30 November 2026: "I want the text colours on the Day mode sticky notes to
    be black instead of navy blue in Phaistos. That was one of my main issues with the sticky notes"), the note's tools in a dark grey
    beside it; by night, as in Clavis and Ingenium, the papers turn dark and the writing cream (the builder leaves the notes' own night
-   rules as they were written). Lamplight, the one light paper by night, takes the day's black. ---------- */
+   rules as they were written). (3.11: no paper is light by night any more: the Gilded paper's night is dark bronze.) ---------- */
 html body:not([data-theme="night"]) .sticky-note.sticky-note:not(#phx-z),html body:not([data-theme="night"]) .sticky-note.sticky-note:not(#phx-z) .sn-body,
 html body:not([data-theme="night"]) .sticky-note.sticky-note:not(#phx-z) .sn-body *,html body:not([data-theme="night"]) .sticky-note.sticky-note:not(#phx-z) .sn-btn{--phx-own:1;color:#141414 !important;-webkit-text-fill-color:#141414 !important}
 html body:not([data-theme="night"]) .sticky-note.sticky-note:not(#phx-z) .sn-head,html body:not([data-theme="night"]) .sticky-note.sticky-note:not(#phx-z) .sn-iconbtn,
 html body:not([data-theme="night"]) .sticky-note.sticky-note:not(#phx-z) .sn-tool{--phx-own:1;color:#3d3d3d !important;-webkit-text-fill-color:#3d3d3d !important}
 html body:not([data-theme="night"]) .sticky-note.sticky-note:not(#phx-z) .sn-iconbtn:hover,html body:not([data-theme="night"]) .sticky-note.sticky-note:not(#phx-z) .sn-tool:hover{--phx-own:1;color:#000000 !important;-webkit-text-fill-color:#000000 !important}
 html body:not([data-theme="night"]) .sticky-note.sticky-note:not(#phx-z) .sn-body:empty:before{--phx-own:1;color:rgba(20,20,20,.42) !important;-webkit-text-fill-color:rgba(20,20,20,.42) !important}
-html body[data-theme="night"] .sticky-note.sticky-note[data-sn-paper="gold"]:not(#phx-z),html body[data-theme="night"] .sticky-note.sticky-note[data-sn-paper="gold"]:not(#phx-z) .sn-body,
-html body[data-theme="night"] .sticky-note.sticky-note[data-sn-paper="gold"]:not(#phx-z) .sn-body *,html body[data-theme="night"] .sticky-note.sticky-note[data-sn-paper="gold"]:not(#phx-z) .sn-btn{--phx-own:1;color:#141414 !important;-webkit-text-fill-color:#141414 !important}
-html body[data-theme="night"] .sticky-note.sticky-note[data-sn-paper="gold"]:not(#phx-z) .sn-head,html body[data-theme="night"] .sticky-note.sticky-note[data-sn-paper="gold"]:not(#phx-z) .sn-iconbtn,
-html body[data-theme="night"] .sticky-note.sticky-note[data-sn-paper="gold"]:not(#phx-z) .sn-tool{--phx-own:1;color:#3d3d3d !important;-webkit-text-fill-color:#3d3d3d !important}
 
 /* ---------- the side keys, as Ingenium's: the bell, Day or night, Clepsydra, Schedae, the thought bubble (its Inbox keeps each thought caught
    until it goes to a note, the chat or a reminder), the quiet screen (its dove), and the arrow that lays them down ---------- */
@@ -902,7 +898,7 @@ html body[data-theme="night"]:not(#phx-z){--phx-own:1;background-color:#0b1626 !
 html body[data-theme="night"] ::selection{background:rgba(96,148,214,.62);color:#ffffff}
 html body:not([data-theme="night"]) .sticky-note ::selection{background:rgba(47,106,156,.24)}
 html body[data-theme="night"] .sticky-note ::selection{background:rgba(112,164,228,.5)}
-html body[data-theme="night"] .sticky-note[data-sn-paper="gold"] ::selection{background:rgba(24,52,92,.32)}
+
 
 /* the right-click panel in Phaistos's own colours (her words: "I also hate the colour of the right click copy/paste panel on Phaistos on
    Night mode, it is dark brown and the wrong colour for Phaistos"): white and porcelain blue by day, the night's navy by night */
@@ -1075,8 +1071,8 @@ html body #ihPanel details.ih-ctls > summary:not(#phx-z){cursor:pointer;font:600
 .phx-gold.phx-t3d>canvas{pointer-events:none}
 /* 3.10: by night the tripod's picture is the whole welcome card; the words stand over it */
 .phx-atrium .phx-hero>.phx-pl-words{position:relative;z-index:2}
-html body[data-theme="night"] .phx-atrium .phx-hero::after{z-index:3 !important}   /* the card's gold fillet stays over the picture */
-html body[data-theme="night"] .phx-atrium .phx-hero .phx-t3d>canvas{-webkit-mask-image:var(--phx-skymask,none);mask-image:var(--phx-skymask,none)}
+html body .phx-atrium .phx-hero::after{z-index:3 !important}   /* the card's gold fillet stays over the picture (3.11: by day too) */
+html body .phx-atrium .phx-hero .phx-t3d>canvas{-webkit-mask-image:var(--phx-skymask,none);mask-image:var(--phx-skymask,none)}
 /* 3.10: on a narrow screen (a phone, a tablet upright, a narrow window) the Hearth fills the top of the welcome card, as large as the
    screen allows, by day and by night (her words: "The Hearth needs to be made bigger on the smaller screens") */
 @media (max-width:860px){
@@ -1091,3 +1087,89 @@ html body #ihPanel .ih-lv[style*="display: none"]:not(#phx-z),html body #ihPanel
 html body #ihPanel ol.ih-dos[style*="display: none"]:not(#phx-z),html body #ihPanel ol.ih-dos>li[style*="display: none"]:not(#phx-z),
 html body #ihPanel .ih-do[style*="display: none"]:not(#phx-z),html body #ihPanel .ih-keys[style*="display: none"]:not(#phx-z),
 html body #page-guide [hidden]:not(#phx-z),html body #ihPanel [hidden]:not(#phx-z){display:none !important}
+
+/* ======================= Phaistos 3.11 (1 December 2026): her list ======================= */
+/* Mentes, its head: the engine's card raised as every surface of the app is, lifting under the pointer with a slow sheen across it (her words:
+   "make the "In the engine" card on the Mentes 3D header card animated and give it that raised upon hover animation that the rest of the
+   app's surface carries"); and while the Studio's rooms are open, the folded head keeps the engine's chip and the keys under the title, never
+   over it (they ran into "Mentes") */
+html body #page-models .tr-head .tr-now:not(#phx-z){--phx-own:1;position:relative;overflow:hidden;border-radius:16px !important;border:1px solid var(--px-tile-edge) !important;
+  background:var(--px-tile) !important;box-shadow:var(--px-tile-pop) !important;transition:transform .26s cubic-bezier(.34,1.4,.64,1),box-shadow .26s ease !important}
+html body #page-models .tr-head .tr-now:not(#phx-z):hover{transform:translateY(-3px);box-shadow:var(--px-tile-hi) !important}
+html body #page-models .tr-head .tr-now:not(#phx-z):active{transform:translateY(1px)}
+html body #page-models .tr-head .tr-now:not(#phx-z)::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;pointer-events:none;opacity:0;
+  background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.22) 50%,rgba(255,255,255,0));transform:skewX(-14deg)}
+html body #page-models .tr-head .tr-now:not(#phx-z):hover::after{animation:phxSheen 1.15s ease-out 1}
+html body[data-theme="night"] #page-models .tr-head .tr-now:not(#phx-z)::after{background:linear-gradient(100deg,rgba(226,205,147,0),rgba(226,205,147,.14) 50%,rgba(226,205,147,0))}
+@keyframes phxSheen{0%{left:-60%;opacity:0}15%{opacity:1}100%{left:120%;opacity:0}}
+html body #page-models.mc-on.mc-fold.r317-st .tr-head .tr-words:not(#phx-z){display:flex !important;flex-direction:column !important;align-items:flex-start !important;gap:4px !important}
+html body #page-models.mc-on.mc-fold.r317-st .tr-head .tr-keys:not(#phx-z){justify-self:auto !important;margin:10px 0 0 !important;display:flex !important;flex-wrap:wrap !important;gap:8px !important;align-items:center !important}
+html body #page-models.mc-on.mc-fold.r317-st .tr-head .page-title:not(#phx-z){margin:4px 0 0 !important}
+html body #page-models.mc-on.mc-fold.r317-st .r317-chip:not(#phx-z){--phx-own:1;order:-1;flex:0 0 auto;max-width:none !important;padding:8px 13px !important;border-radius:999px !important;
+  background:var(--px-tile) !important;border:1px solid var(--px-tile-edge) !important;color:var(--ink-1) !important;box-shadow:var(--px-tile-pop) !important;
+  transition:transform .22s cubic-bezier(.34,1.4,.64,1),box-shadow .22s ease !important}
+html body #page-models.mc-on.mc-fold.r317-st .r317-chip:not(#phx-z):hover{transform:translateY(-2px);box-shadow:var(--px-tile-hi) !important}
+@media (prefers-reduced-motion:reduce){html body #page-models .tr-head .tr-now:not(#phx-z)::after{display:none}}
+
+/* Mentes, its Health: the tiles a little deeper (her words: "The colours of the Health cards are slightly too pale and faded, please make them
+   a little deeper on the screen") */
+html body:not([data-theme="night"]) #healthBox .hl-row:not(#phx-z){--phx-own:1;background:linear-gradient(180deg,#e3effb 0%,#cfe2f5 100%) !important;border-color:rgba(74,125,178,.34) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 2px 0 rgba(74,125,178,.26),0 8px 16px rgba(31,59,87,.12) !important}
+html body:not([data-theme="night"]) #healthBox .hl-k:not(#phx-z){color:#245a88 !important}
+html body[data-theme="night"] #healthBox .hl-row:not(#phx-z){--phx-own:1;background:linear-gradient(180deg,#24426b 0%,#1a3253 100%) !important;border-color:rgba(156,195,230,.24) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 2px 0 #07111f,0 10px 20px rgba(2,8,18,.42) !important}
+
+/* a gold key's own words follow the key: a name or a line written smaller inside it keeps the key's ink (her words: "the model's name on the
+   "Who answers your chats ..." is ineligible since its written in white text on a very light surface") */
+html body .ph-keyfix:not(#phx-z) small,html body .ph-keyfix:not(#phx-z) .mr-sub,html body .ph-keyfix:not(#phx-z) em{--phx-own:1;color:inherit !important;-webkit-text-fill-color:currentColor !important;opacity:.82}
+
+/* the Hearth's land by day (sky.js makeDay): shown by day only, the night's sky by night only; the firelight laid on the card by day gives
+   way to the sun's own light over the land */
+html body:not([data-theme="night"]) .phx-hero>.phx-sky-day{--phx-own:1;display:block !important}
+html body[data-theme="night"] .phx-hero>.phx-sky-day{display:none !important}
+html body:not([data-theme="night"]) .phx-atrium .phx-hero .phx-hearth-light{display:none !important}
+html body .phx-notr,html body .phx-notr *{transition:none !important}
+
+/* 3.11: Schedae's filter card (8.21) in Phaistos's own colours (her words, 1 December 2026: "I don't like how flat the new buttons and
+   sections look on the Schedae panel ... It triggers my AuDHD sensory issues"): porcelain tiles in relief by day, navy by night, the icons
+   gold, the one chosen sunk in a gold ring with a gold dot, a switch gold when it is on */
+html body #schedaePanel .sch-ti:not(#phx-z){color:var(--px-au-deep,#927c55);background:linear-gradient(180deg,rgba(186,158,105,.22),rgba(186,158,105,.07))}
+html body #schedaePanel .sch-tile[aria-expanded="true"]:not(#phx-z),html body #schedaePanel .sch-opt[aria-checked="true"]:not(#phx-z),
+html body #schedaePanel .sch-fkey[aria-expanded="true"]:not(#phx-z){box-shadow:inset 0 2px 5px rgba(16,36,64,.2),0 0 0 2px var(--px-au,#ba9e69) !important}
+html body #schedaePanel .sch-opt[aria-checked="true"] .sch-ck:not(#phx-z){border-color:var(--px-au,#ba9e69);background:var(--px-au,#ba9e69)}
+html body #schedaePanel .sch-tog[aria-checked="true"]:not(#phx-z){background:var(--px-au-key,linear-gradient(180deg,#f6ecc9,#c8b07a)) !important;box-shadow:inset 0 1px 2px rgba(94,74,38,.3) !important}
+html body #schedaePanel .sch-fkey .sch-fdot:not(#phx-z){background:var(--px-au,#ba9e69)}
+html body:not([data-theme="night"]) #schedaePanel .sch-pop:not(#phx-z){background:linear-gradient(180deg,#ffffff,#f2f7fc);border-color:rgba(40,80,130,.14);
+  box-shadow:inset 0 1px 0 #fff,0 3px 0 rgba(40,80,130,.1),0 18px 36px rgba(30,60,100,.2)}
+html body:not([data-theme="night"]) #schedaePanel .sch-tile:not(#phx-z),html body:not([data-theme="night"]) #schedaePanel .sch-opt:not(#phx-z),
+html body:not([data-theme="night"]) #schedaePanel .sch-fkey:not(#phx-z),html body:not([data-theme="night"]) #schedaePanel .sch-clear:not(#phx-z),
+html body:not([data-theme="night"]) #schedaePanel .sch-px:not(#phx-z){background:linear-gradient(180deg,#ffffff,#edf3f9);border-color:rgba(40,80,130,.16)}
+html body:not([data-theme="night"]) #schedaePanel .sch-tile:not([aria-expanded="true"]):not(#phx-z),html body:not([data-theme="night"]) #schedaePanel .sch-opt:not([aria-checked="true"]):not(#phx-z),
+html body:not([data-theme="night"]) #schedaePanel .sch-clear:not(#phx-z),html body:not([data-theme="night"]) #schedaePanel .sch-px:not(#phx-z),
+html body:not([data-theme="night"]) #schedaePanel .sch-fkey:not([aria-expanded="true"]):not(#phx-z){box-shadow:inset 0 1px 0 #fff,0 2px 0 rgba(40,80,130,.15),0 6px 12px rgba(30,60,100,.1)}
+html body:not([data-theme="night"]) #schedaePanel .sch-tray:not(#phx-z){background:rgba(40,80,130,.06);box-shadow:inset 0 1px 3px rgba(40,80,130,.16),inset 0 -1px 0 rgba(255,255,255,.8)}
+html body:not([data-theme="night"]) #schedaePanel .sch-tile.chg .sch-tv:not(#phx-z){color:var(--px-acc,#2f6a9c)}
+html body[data-theme="night"] #schedaePanel .sch-pop:not(#phx-z){background:linear-gradient(180deg,#18304f,#0f213a);border-color:rgba(226,205,147,.16);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 3px 0 rgba(2,8,18,.5),0 18px 38px rgba(2,8,18,.55)}
+html body[data-theme="night"] #schedaePanel .sch-ti:not(#phx-z){color:var(--px-au-hi,#d9c48c);background:linear-gradient(180deg,rgba(226,205,147,.17),rgba(226,205,147,.05))}
+html body[data-theme="night"] #schedaePanel .sch-tile.chg .sch-tv:not(#phx-z){color:var(--px-au-hi,#d9c48c)}
+html body[data-theme="night"] #schedaePanel .sch-opt[aria-checked="true"] .sch-ck:not(#phx-z){box-shadow:inset 0 0 0 2.5px #142a47}
+/* 3.11: every header's land by day (sky.js makeDay), as the Hearth's: by day only, the night's sky by night only */
+html body:not([data-theme="night"]) .phx-sky.phx-sky-day{--phx-own:1;display:block !important}
+html body[data-theme="night"] .phx-sky.phx-sky-day{display:none !important}
+/* 3.11: now the tripod stands on its own sand under the words too, its line beneath the keys is written dark with a soft light halo by
+   day, so it reads over the ground */
+html body:not([data-theme="night"]) .phx-atrium .phx-hint:not(#phx-z){color:#262b33 !important;text-shadow:0 0 7px rgba(255,255,255,.9),0 0 2px rgba(255,255,255,.8)}
+/* 3.11, her words (1 December 2026): "Please make the light blue buttons on the text box dark blue on Night mode, the light blue colour looks off
+   on the dark page": by night Write, Explain, Code and Plan are deep blue enamel, raised on the navy box, their words a cool ivory */
+html body[data-theme="night"] .phx-chip:not(#phx-z){--phx-own:1;color:#eef3fa !important;-webkit-text-fill-color:#eef3fa !important;border:1px solid rgba(156,195,230,.3) !important;
+  background:linear-gradient(180deg,#2c4f7c 0%,#20406a 55%,#183356 100%) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1.5px 0 rgba(2,8,18,.3),0 2.5px 0 #0a1a30,0 6px 12px rgba(2,8,18,.5),0 13px 22px rgba(2,8,18,.32) !important}
+html body[data-theme="night"] .phx-chip:hover:not(#phx-z){box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1.5px 0 rgba(2,8,18,.3),0 5px 0 #0a1a30,0 12px 20px rgba(2,8,18,.55),0 22px 34px rgba(2,8,18,.36) !important}
+html body[data-theme="night"] .phx-chip:active:not(#phx-z){box-shadow:inset 0 2px 5px rgba(2,8,18,.55),0 1px 0 #0a1a30 !important}
+/* 3.11, her words (1 December 2026): "make the light textbox and the light blue buttons a little darker on the home page": by day the
+   welcome card's box a pale sky blue rather than white, and Write, Explain, Code and Plan and the keys beneath it a deeper light blue */
+html body:not([data-theme="night"]) .phx-atrium .phx-ask:not(#phx-z){background:linear-gradient(180deg,#e9f2fb,#d9e7f5)}
+html body:not([data-theme="night"]) .phx-atrium .phx-chip:not(#phx-z),html body:not([data-theme="night"]) .phx-atrium .phx-keys .phx-key:not(#phx-z){
+  background:linear-gradient(180deg,#e4effb 0%,#cfe1f3 55%,#bcd4ec 100%) !important;border-color:rgba(84,132,182,.42) !important}
+html body:not([data-theme="night"]) .phx-atrium .phx-ask-send:not(#phx-z){background:linear-gradient(180deg,#d6e7f7 0%,#b9d3ec 55%,#a3c4e4 100%) !important}

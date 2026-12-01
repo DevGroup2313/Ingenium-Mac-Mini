@@ -281,6 +281,8 @@ function help(){var P=W.IngHelp&&IngHelp.pages;if(!P||typeof P!=="object")return
 
 /* ================= 5. the Guide: what is new, Folders, the Career Studio, the models ================= */
 var NEW=[
+  ["8.21", "Schedae's filters fold away under one small filter key inside the search, so the panel is Schedae's own again. The key opens a calm card of four raised tiles, When, Which, Paper and Order, each showing its choice; press one and its few choices stand in its place, with a back key, and the tile shows what you chose. Two switches show the days as headings or the date on each note, and Clear puts every filter back."],
+  ["8.21", "A note's typeface and size now reach every word in it, a pasted paragraph too, whatever size it came with; the Aa key stands right beside B."],
   ["8.20", "Copy the whole field, Copy whole note and Select all work in the right-click panel again: every copy now goes through the app itself as well, so the words reach your other apps on a Mac too, and a small Copied says so. Select all holds its selection once the panel has closed."],
   ["8.20", "Schedae is organised: your notes stand in their days (Today, Yesterday, Earlier this week, Earlier this month, Older), each with the day and hour it was written, and filters work with the search: when, pinned or put away, the paper, and the order (newest, oldest, A to Z)."],
   ["8.20", "A note's typeface and size: an Aa key beside B, I and U opens a small card with four typefaces and five sizes, kept with the note; the right-click panel on a note offers it too."],

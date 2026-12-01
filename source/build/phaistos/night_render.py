@@ -38,8 +38,27 @@ VIEWS = {
     "sea":    (232.0, 62.0, 9.0, -38.0, 232.0),
     "ridge":  (160.0, 62.0, 9.0, -38.0, 160.0),
     "ridge2": (88.0, 62.0, 9.0, -38.0, 88.0),
+    # 3.11: Mentes's own (her words, 1 December 2026: "give the other 3D headers their own 3D landscape designs to match the Home page"):
+    # from the Nida plateau, high on Ida, west-north-west up to the summit of Psiloritis itself, 1,100 metres above the meadow
+    "summit": (289.0, 62.0, 30.0, -38.0, 289.0),
 }
-MOON = {"hearth": (290.0, 24.0), "sea": (200.0, 22.0), "ridge": (115.0, 22.0), "ridge2": (40.0, 24.0)}   # azimuth, elevation
+# where a view is seen from, if not the palace's terrace: latitude, longitude, metres above the ground (found in the elevation data: the
+# plateau's flat meadow at 1,341 m, 6.9 km east-south-east of the summit's 2,441 m)
+ORIGIN = {"summit": (35.2064, 24.8425, 4.0)}
+# 3.11: the headers' views are whole landscapes, the ground near at hand drawn too (the hill's own slope, the plateau's meadow), as Home's is
+# with its sand; only Home's view keeps its near ground open, for the tripod's own ground stands there. (near, ramp) in metres
+NEARFADE = {"hearth": (260.0, 1100.0)}
+# 3.11: the headers' moon from the side, so their hills stand in relief and their slopes catch its light (Home's as she chose it)
+MOON = {"hearth": (290.0, 24.0), "sea": (150.0, 30.0), "ridge": (250.0, 28.0), "ridge2": (178.0, 30.0), "summit": (200.0, 30.0)}   # azimuth, elevation
+# 3.11: the same land by day (her words, 1 December 2026: "give the Hearth 3D header design its own landscape look on Day mode to match its
+# Night mode look the same way it is done with the Vesta and Adamas page on Ingenium"): a clear Cretan morning, the sun in the south-east
+# behind the eye, so Ida's southern faces are lit; limestone and scrub on the mountains, olive groves and gold fields on the plain, snow on
+# the summit, the far land hazed into the sky's own pale blue at its horizon (sky.js's DAY_HORIZON)
+# 3.11: the sun from the side and a little behind, an afternoon's: the slopes lit on one side and shaded on the other, so the mountains stand
+# in relief rather than lie flat in a sun behind the eye (Home's: behind on the left, as tripod3d.js's own sun)
+SUN = {"hearth": (240.0, 26.0), "sea": (123.0, 30.0), "ridge": (269.0, 28.0), "ridge2": (197.0, 30.0), "summit": (180.0, 28.0)}
+DAY_HORIZON = (203, 221, 238)
+OUT_DAY = os.path.join(HERE, "renders", "day")
 
 
 def fetch_dem(work):
@@ -229,9 +248,15 @@ def tone(L):
     return np.power(v, 1 / 1.7)
 
 
-def render(land, name):
+def tone_day(L):
+    """the day as the eye keeps it: bright, soft in its highlights, never burnt"""
+    v = 1.0 - np.exp(-1.15 * np.maximum(L, 0))
+    return np.power(v, 1 / 1.85)
+
+
+def render(land, name, day=False):
     head, half, top, bot, anchor = VIEWS[name]
-    maz, mel = MOON[name]
+    maz, mel = (SUN if day else MOON)[name]
     ppd = PPD * SS
     ncol, nrow = int(round(2 * half * ppd)), int(round((top - bot) * ppd))
     az = head - half + (np.arange(ncol, dtype=np.float32) + 0.5) / ppd
@@ -243,7 +268,16 @@ def render(land, name):
         d.append(d[-1] * 1.0028 + 0.15)
     d = np.array(d, np.float32)
     K = len(d)
-    eye = land.ground + EYE
+    ocx, ocy, eye = land.cx, land.cy, land.ground + EYE
+    if name in ORIGIN:
+        # the eye elsewhere on the island: its place in the finer grid, and the ground under it
+        olat, olon, oup = ORIGIN[name]
+        n2 = 2 ** Z
+        tx = (olon + 180) / 360 * n2
+        ty = (1 - math.asinh(math.tan(math.radians(olat))) / math.pi) / 2 * n2
+        ocx = land.cx + (tx - (LON0 + 180) / 360 * n2) * 256 * 2
+        ocy = land.cy + (ty - (1 - math.asinh(math.tan(math.radians(LAT0))) / math.pi) / 2 * n2) * 256 * 2
+        eye = float(bilin(land.h, np.array([ocy], np.float32), np.array([ocx], np.float32))[0]) + oup
     curv = (d * d) / (2 * 6371000.0) * (1 - 0.13)
     sh = land.shadow(maz, mel)
     L = np.array([math.sin(math.radians(maz)) * math.cos(math.radians(mel)), math.cos(math.radians(maz)) * math.cos(math.radians(mel)), math.sin(math.radians(mel))], np.float32)
@@ -251,14 +285,14 @@ def render(land, name):
     alpha = np.zeros((nrow, ncol), np.float32)
     dist = np.full((nrow, ncol), np.inf, np.float32)
     lamps = []
-    rng = np.random.default_rng({"hearth": 3, "sea": 5, "ridge": 7, "ridge2": 11}[name])
+    rng = np.random.default_rng({"hearth": 3, "sea": 5, "ridge": 7, "ridge2": 11, "summit": 13}[name])
     CH = 600
     for c0 in range(0, ncol, CH):
         cs = slice(c0, min(ncol, c0 + CH))
         a = np.radians(az[cs])
         ex, ny_ = np.sin(a), np.cos(a)                                                   # east and north of each column
-        X = land.cx + (d[:, None] * ex[None, :]) / land.cell
-        Y = land.cy - (d[:, None] * ny_[None, :]) / land.cell
+        X = ocx + (d[:, None] * ex[None, :]) / land.cell
+        Y = ocy - (d[:, None] * ny_[None, :]) / land.cell
         hh = bilin(land.h, Y, X)
         t = (hh - eye - curv[:, None]) / d[:, None]                                       # the tangent of each sample's elevation
         M = np.maximum.accumulate(t, axis=0)
@@ -278,8 +312,8 @@ def render(land, name):
             f = np.where(kk == 0, 1.0, f)
             dd = d[kp] + (d[kk] - d[kp]) * f
             cj = c0 + j
-            xs = land.cx + dd * ex[j] / land.cell
-            ys = land.cy - dd * ny_[j] / land.cell
+            xs = ocx + dd * ex[j] / land.cell
+            ys = ocy - dd * ny_[j] / land.cell
             hgt = bilin(land.h, ys, xs)
             gx = bilin(land.gx, ys, xs); gy = bilin(land.gy, ys, xs)
             # the normal: x east, y north (rows grow southwards, so the north slope is -gy)
@@ -307,30 +341,64 @@ def render(land, name):
             alb = alb * (1 - gk) + alb * (0.5 + 1.0 * fgrain) * (1 - 0.6 * bush) * gk
             snow = np.clip((hgt - 1720) / 300, 0, 1) * np.clip((1.05 - slp) / 0.55, 0, 1) * np.clip((tex2 - 0.18) / 0.3, 0, 1)
             alb = alb * (1 - snow) + 0.82 * snow
-            moon = np.array([0.74, 0.83, 1.0], np.float32)
-            amb = np.array([0.10, 0.15, 0.28], np.float32)
-            Lr = alb[:, None] * (moon[None, :] * (ndl * shd)[:, None] * 1.05 + amb[None, :] * (ao * (0.55 + 0.45 * nz))[:, None])
-            col_rgb = tone(Lr) * 255.0
-            # the ground near at hand lies in the night's own dark: it gathers light only with distance
-            col_rgb = col_rgb * (0.45 + 0.55 * np.clip((dd - 300.0) / 2600.0, 0, 1))[:, None]
+            if day:
+                # by day: the ground's own colours (limestone, scrub, olive groves, gold fields, snow), the sun warm, the sky's light blue
+                rock = np.array([0.40, 0.375, 0.33], np.float32); scrub = np.array([0.25, 0.27, 0.16], np.float32)
+                grovec = np.array([0.15, 0.20, 0.10], np.float32); fieldc = np.array([0.50, 0.41, 0.23], np.float32)
+                greenf = np.array([0.29, 0.34, 0.16], np.float32); snowc = np.array([0.90, 0.92, 0.95], np.float32)
+                sc = np.clip(tex - 0.35, 0, 1)[:, None]
+                c_m = rock[None, :] * (1 - sc) + scrub[None, :] * sc
+                f2 = field[:, None]
+                c_p = (fieldc[None, :] * f2 + greenf[None, :] * (1 - f2)) * (1 - 0.6 * grove[:, None]) + grovec[None, :] * 0.6 * grove[:, None]
+                mp = m_plain[:, None]
+                past = (np.clip((0.14 - slp) / 0.08, 0, 1) * np.clip((hgt - 800) / 200, 0, 1))[:, None]
+                pastc = np.array([0.38, 0.35, 0.21], np.float32)
+                c_m = c_m * (1 - past) + pastc[None, :] * past
+                albc = (c_m * (1 - mp) + c_p * mp) * (0.78 + 0.44 * tex)[:, None]
+                near = gk[:, None]
+                albc = albc * (1 - near) + albc * (0.62 + 0.76 * fgrain)[:, None] * (1 - 0.45 * bush)[:, None] * near
+                albc = albc * (1 - snow[:, None]) + snowc[None, :] * snow[:, None]
+                sun = np.array([1.0, 0.94, 0.84], np.float32) * 1.62
+                amb = np.array([0.42, 0.52, 0.70], np.float32) * 0.31
+                Lr = albc * (sun[None, :] * (ndl * shd)[:, None] + amb[None, :] * (ao * (0.55 + 0.45 * nz))[:, None])
+                col_rgb = tone_day(Lr) * 255.0
+            else:
+                moon = np.array([0.74, 0.83, 1.0], np.float32)
+                amb = np.array([0.10, 0.15, 0.28], np.float32)
+                gain = 1.0 if name == "hearth" else 1.3     # 3.11: the headers' lands a little more moonlit, so they read as Home's does
+                Lr = alb[:, None] * (moon[None, :] * (ndl * shd)[:, None] * 1.05 * gain + amb[None, :] * (ao * (0.55 + 0.45 * nz))[:, None])
+                col_rgb = tone(Lr) * 255.0
+                # the ground near at hand lies in the night's own dark: it gathers light only with distance
+                near0 = 0.45 if name == "hearth" else 0.66
+                col_rgb = col_rgb * (near0 + (1 - near0) * np.clip((dd - 300.0) / 2600.0, 0, 1))[:, None]
             # the sea: the sky's own colour, a little darker, lighter towards its horizon
             if water.any():
                 g = np.clip(1 - dd[water] / 30000, 0, 1)
-                col_rgb[water] = (np.array(HORIZON, np.float32)[None, :] * (0.62 + 0.25 * (1 - g))[:, None])
-            # the night's haze: far land fades into the horizon's own colour; a mist lies over the plain
-            T = np.exp(-dd / 21000.0)
-            mist = (1 - np.exp(-dd / 4200.0)) * np.clip((175 - hgt) / 120, 0, 1) * 0.66
-            hz = np.array(HORIZON, np.float32)
-            mistc = np.array([52, 74, 110], np.float32)
+                if day:
+                    col_rgb[water] = (np.array([96, 142, 186], np.float32)[None, :] * (0.78 + 0.3 * (1 - g))[:, None])
+                else:
+                    col_rgb[water] = (np.array(HORIZON, np.float32)[None, :] * (0.62 + 0.25 * (1 - g))[:, None])
+            # the haze: far land fades into the horizon's own colour; a mist lies over the plain (by day a light morning haze)
+            if day:
+                T = np.exp(-dd / 44000.0)
+                mist = (1 - np.exp(-dd / 8000.0)) * np.clip((175 - hgt) / 120, 0, 1) * 0.16
+                hz = np.array(DAY_HORIZON, np.float32)
+                mistc = np.array([226, 233, 240], np.float32)
+            else:
+                T = np.exp(-dd / 21000.0)
+                mist = (1 - np.exp(-dd / 4200.0)) * np.clip((175 - hgt) / 120, 0, 1) * 0.66
+                hz = np.array(HORIZON, np.float32)
+                mistc = np.array([52, 74, 110], np.float32)
             col_rgb = col_rgb * T[:, None] + hz[None, :] * (1 - T)[:, None]
             col_rgb = col_rgb * (1 - mist)[:, None] + mistc[None, :] * mist[:, None]
             rgb[rows, cj] = col_rgb
             # near the eye the ground sinks into the night (the tripod stands in front of the land, on its own shadow)
-            alpha[rows, cj] = np.clip((dd - 260.0) / 1100.0, 0, 1) ** 1.3
+            n0, n1 = NEARFADE.get(name, (14.0, 40.0))
+            alpha[rows, cj] = np.clip((dd - n0) / n1, 0, 1) ** 1.3
             dist[rows, cj] = dd
             # the lamps of a village: low ground, not steep, near enough to see, lit now and then
             ok = (~water) & (dd > 1500) & (dd < 15000) & (hgt > 30) & (hgt < 700) & (slp < 0.22)
-            if ok.any() and rng.random() < 0.10:
+            if not day and ok.any() and rng.random() < 0.10:
                 cand = rows[ok]
                 pick = cand[rng.integers(0, len(cand))]
                 lamps.append((cj, int(pick), float(dist[pick, cj] if np.isfinite(dist[pick, cj]) else 5000)))
@@ -367,13 +435,17 @@ def render(land, name):
 
 def main():
     work = sys.argv[1] if len(sys.argv) > 1 else "/tmp/phaistos_dem"
-    os.makedirs(OUT, exist_ok=True)
+    args = sys.argv[2:]
+    day = "--day" in args                 # 3.11: python3 night_render.py WORKDIR --day hearth   (renders/day, day.json)
+    args = [a for a in args if a != "--day"]
+    out_dir = OUT_DAY if day else OUT
+    os.makedirs(out_dir, exist_ok=True)
     land = Land(work)
     meta = {}
-    for name in sys.argv[2:] or VIEWS:
-        imgs, m = render(land, name)
+    for name in args or VIEWS:
+        imgs, m = render(land, name, day)
         for part, im in imgs.items():
-            path = os.path.join(OUT, "%s_%s.webp" % (name, part))
+            path = os.path.join(out_dir, "%s_%s.webp" % (name, part))
             # written, then read back with the builder's own test: a compressed picture can shift a dark pixel's hue
             sys.path.insert(0, HERE)
             import no_purple as NP
@@ -389,10 +461,10 @@ def main():
             if n:
                 sys.exit("night_render.py: %s keeps %d purple pixels" % (path, n))
             if os.environ.get("PHX_NIGHT_PNG"):
-                im.save(os.path.join(OUT, "%s_%s.png" % (name, part)))      # (previews only; never kept in the repository)
+                im.save(os.path.join(out_dir, "%s_%s.png" % (name, part)))      # (previews only; never kept in the repository)
         meta[name] = m
         print(name, m["w"], "x", m["h"], "lamps", len(m["lamps"]))
-    path = os.path.join(OUT, "night.json")
+    path = os.path.join(out_dir, "day.json" if day else "night.json")
     old = json.load(open(path)) if os.path.exists(path) else {}
     old.update(meta)
     json.dump(old, open(path, "w"), indent=1)

@@ -5,7 +5,17 @@
    its menu panel. I want that beautifully wired and added it to fit and support the existing design and layout."
    An "Aa" key in the note's own row of tools, beside B, I and U, made as they are; pressed, a small card rises above it with the note's
    typeface (Note, Book, Sans, Mono, each shown in itself) and its size (five steps). The right-click panel on a note offers the same card
-   ("Font and size…"). The choice belongs to the note: it is kept with it and comes back with it. Nothing else of the note changes. */
+   ("Font and size…"). The choice belongs to the note: it is kept with it and comes back with it. Nothing else of the note changes.
+   8.21, her words (1 December 2026): "the new font and text size picker does not work. I tried to change the text size of a pasted paragraph
+   on the sticky notes ... and it did not change it to make it smaller ... Please deepen and expand the feature so that it works properly";
+   "The "Aa" is too far away from the bolded font "B" button, it looks off placed on the far left of the sticky notes' footer".
+   Found: the size was laid on the note's text box, and words pasted from elsewhere carry sizes and typefaces of their own, written on each
+   piece, which win over the box's. Now a size or a typeface chosen for a note holds for every word in it, pasted or typed, whatever it
+   carried (the pasted words keep their bold, italics, links and colours; nothing is stripped). And the Aa key stands just before B: it had
+   been put last in the row, where the note's footer keeps its Save key, and so it took Save's place at the far left. */
+.sticky-note[data-sn-fsize] .sn-body *{font-size:inherit !important;line-height:inherit !important}
+.sticky-note[data-sn-font] .sn-body *:not(code):not(pre):not(kbd){font-family:inherit !important}
+.sticky-note[data-sn-font="mono"] .sn-body *{font-family:inherit !important}
 .sn-aa{font:600 12px/1 Georgia,"Iowan Old Style",serif !important;letter-spacing:-.02em}
 .sn-style-card{position:fixed;z-index:2147483100;min-width:214px;padding:10px 10px 9px;border-radius:12px;background:var(--card-hi,#fff);color:var(--ink-1,#222);
   border:1px solid var(--hairline,rgba(0,0,0,.12));box-shadow:0 2px 0 rgba(0,0,0,.06),0 12px 26px rgba(0,0,0,.14),0 26px 44px rgba(0,0,0,.08);font:13px/1.3 var(--sans,system-ui)}
@@ -29,8 +39,11 @@ var SIZES=[["s","S",12],["m","M",13],["l","L",15],["xl","XL",18],["xxl","XXL",22
 function noteOf(card){var id=card&&card.getAttribute("data-sn-id");try{return (state.notes||[]).filter(function(n){return n.id===id;})[0]||null;}catch(e){return null;}}
 function apply(card){var n=noteOf(card),b=card&&card.querySelector(".sn-body");if(!n||!b)return;
   var f=FONTS.filter(function(x){return x[0]===n.font;})[0],z=SIZES.filter(function(x){return x[0]===n.fsize;})[0];
-  b.style.fontFamily=f&&f[0]!=="note"?f[2]:"";b.style.fontSize=z&&z[0]!=="m"?z[2]+"px":"";
-  if(f&&f[0]==="book"&&!z)b.style.fontSize="15px";}
+  /* 8.21: once chosen (the usual ones too), the choice holds for every word in the note, pasted ones with it */
+  b.style.fontFamily=f?f[2]:"";b.style.fontSize=z?z[2]+"px":"";b.style.lineHeight=z?(z[2]>=18?"1.35":"1.45"):"";
+  if(f&&f[0]==="book"&&!z)b.style.fontSize="15px";
+  if(f)card.setAttribute("data-sn-font",f[0]);else card.removeAttribute("data-sn-font");
+  if(z||(f&&f[0]==="book"))card.setAttribute("data-sn-fsize",z?z[0]:"l");else card.removeAttribute("data-sn-fsize");}
 var open=null;
 function close(){if(open){try{open.remove();}catch(e){}open=null;document.removeEventListener("pointerdown",away,true);document.removeEventListener("keydown",esc,true);}}
 function away(e){if(open&&!open.contains(e.target)&&!(e.target.closest&&e.target.closest(".sn-aa")))close();}
@@ -58,8 +71,8 @@ function arm(cardEl){
   var k=document.createElement("button");k.type="button";k.className=ref.className+" sn-aa";k.textContent="Aa";k.title="Typeface and size";k.setAttribute("aria-label","Typeface and size");
   k.onmousedown=function(ev){ev.preventDefault();};
   k.onclick=function(e){e.stopPropagation();if(open){close();return;}card(cardEl,k.getBoundingClientRect());};
-  var tl=tools.querySelectorAll(".sn-tool"),last=tl[tl.length-1];
-  if(last&&last.nextSibling)tools.insertBefore(k,last.nextSibling);else tools.appendChild(k);
+  /* 8.21: just before B (the row's first tool), never last: the last key of the row is the note's Save, kept where it always stood */
+  tools.insertBefore(k,ref);
 }
 function scan(root){if(!root||root.nodeType!==1)return;if(root.classList&&root.classList.contains("sticky-note"))arm(root);
   if(root.querySelectorAll)[].forEach.call(root.querySelectorAll(".sticky-note"),arm);}
