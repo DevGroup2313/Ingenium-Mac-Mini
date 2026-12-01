@@ -28,7 +28,7 @@ import base64, hashlib, io, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import no_purple as NP  # noqa: E402
-VERSION = "3.10"  # the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
+VERSION = "3.11"  # the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
 LEDE = "Your quiet place on this device to talk, write code and choose the minds that help you."
 # (the lettering a neutral charcoal: a brown-black turned olive by night on the large dark surfaces it also coloured)
 INK, INK2, INK3, SHADE = "#252525", "#555452", "#868480", "60,50,30"

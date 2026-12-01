@@ -13,9 +13,11 @@ import ast, re, sys
 
 CORE = ["_tab_note", "tab_url_ok", "dark_js", "_public_ip", "_sniff_image", "_icon_safe", "_png_of", "_dib_png", "_ico_png", "_icon_bytes",
         "_svg_held", "fetch_icon", "_tab_pusher", "tab_push", "TabHost", "_mac_classes", "_mac_host_of_page", "_mac_clear_page", "_mac_store",
-        "_mac_who", "_mac_alert", "_mac_host_of", "_mac_key_cmd", "_MacTabs", "_tab_error_page", "_WinTabs", "_ssl_contexts", "_cert_refused"]
+        "_mac_who", "_mac_alert", "_mac_host_of", "_mac_key_cmd", "_MacTabs", "_tab_error_page", "_WinTabs", "_ssl_contexts", "_cert_refused",
+        "_mac_rules", "_tracker_rules", "_private_store"]
 CONST = ["DARK_JS", "FIND_JS", "ICON_CACHE", "ICON_JS", "ICON_MAX", "LOOKSIG_JS", "LOOK_JS", "NOBAR_JS", "_LINKS_JS", "TAB_KEYS_FROM_PAGE",
-         "TAB_KEYS_JS", "TAB_MAX_URL", "_MAC", "_TAB_PUSH", "_TAB_STATE", "_SSL_CONTEXTS"]
+         "TAB_KEYS_JS", "TAB_MAX_URL", "_MAC", "_TAB_PUSH", "_TAB_STATE", "_SSL_CONTEXTS",
+         "TRACKER_DOMAINS", "TRACKER_HOSTS", "TRACKERS_V"]
 # the names inside the code, made neutral (each app's binary names no other app)
 RENAME = [("ClavisTabFrame", "TabsFrame"), ("ClavisTabDelegate", "TabsDelegate"), ("ClavisDownload", "TabsDownload"),
           ("__clavisNobar", "__appNobar"), ("__clavisKeys", "__appKeys"), ("__clavis_nobar", "__app_nobar"), ("__clavis_dark", "__app_dark"),
@@ -24,7 +26,8 @@ RENAME = [("ClavisTabFrame", "TabsFrame"), ("ClavisTabDelegate", "TabsDelegate")
           ('name="clavis-look-ask"', 'name="app-look-ask"'), ('name="clavis-icon-ask"', 'name="app-icon-ask"'),
           ('opts.ProfileName = "ClavisWeb"', 'opts.ProfileName = APP_NAME + "Web"'),
           ('"Mozilla/5.0 (Clavis)"', '"Mozilla/5.0 (" + APP_NAME + ")"'),
-          ('"<!doctype html><meta charset=utf-8><title>Clavis</title>', '"<!doctype html><meta charset=utf-8><title>" + APP_NAME + "</title>')]
+          ('"<!doctype html><meta charset=utf-8><title>Clavis</title>', '"<!doctype html><meta charset=utf-8><title>" + APP_NAME + "</title>'),
+          ('"ClavisPrivate"', 'APP_NAME + "Private"')]
 HEAD = '''"""ING_TABS · the browser's tabs, for any app of the family (written by make_ing_tabs.py from the family's own tab host; do not edit by hand).
 Each site opens in a web view of its own inside the app's window, under the page's tab strip and address bar. setup() first."""
 import json as _json
