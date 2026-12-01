@@ -395,6 +395,18 @@ storage and do not show the card.
     python3 rig/t_682_drives.py <ingenium_app.py, patched>            # the app's own functions: 19 checks
     node rig/t_682_drives_page.js <run_app.py api port> <drive folder> # the card, bridged to the app: 16 checks
 
+Ingenium 8.25 (1 December 2026): Make, Learn and Your models fold away in the side bar, as Apps does; Learn reordered.
+
+- Her words (1 December 2026): "I want you to make the "Make" section on the side navigation bar on Ingenium that shows the Adamas and
+  Fabrica page foldable from view in the same way that the "Apps" ... also give the "Learn" section ... I actually think that the Custodia
+  page should move on top and switch places with the Guide page in the middle and have the Settings page be last. I also want you to make
+  the local models list on the side navigation bar foldable from view too in the same manner, please apply this last request for both
+  Ingenium and Phaistos".
+- `r431.js`, new: each group's label is a key with its chevron (the choice kept in state.v6: makeFolded, learnFolded, modelsFolded); a
+  folded group wears a small gilt dot for each page; going to a page in a folded group opens it; Learn reads Custodia, the Guide, Settings.
+  A class of its own (ing-fold2), so r193's apps' colours stay on Apps alone. In Phaistos (its groups are its own) only Your models folds.
+- Test: `node rig/t_825_folds.js <page url> <out folder>` (14 checks).
+
 Ingenium 8.24 (1 December 2026): the browser's own Home and New tab; the app's own head of the strip; Clavis as its search engine.
 
 - Her words (1 December 2026): "I want you to give Ingenium's and Phaistos' browsers their own Home page and their own "New Tab" pages
