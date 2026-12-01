@@ -395,6 +395,31 @@ storage and do not show the card.
     python3 rig/t_682_drives.py <ingenium_app.py, patched>            # the app's own functions: 19 checks
     node rig/t_682_drives_page.js <run_app.py api port> <drive folder> # the card, bridged to the app: 16 checks
 
+Ingenium 8.22 (1 December 2026): the browser; every link stays inside Ingenium.
+
+- Her words (30 November 2026): "You also need to stop wasting my time and making me wait for the web browsers for Ingenium and
+  Phaistos. I HAVE BEEN WAITING SINCE LAST NIGHT FOR THEM! I want them now!", with "Clavis parity", a private window, no trackers,
+  encryption; and (1 December 2026): "I was very clear about wanting all the browsing being kept in-house. Right now the links open on
+  Safari instead on Ingenium's in-app browser like it used to on Build 8.17."
+- `r428.js`, new: the Browser page, in the side bar after Code (Phaistos keeps it too), drawn as the page she was shown: a raised card
+  with the tabs (each with its site's own logo, the title and a close key; a new tab and a private tab at its end) and the address row
+  (back, forward, reload or stop, the start, the address with its lock or Not secure, the zoom, the star, find, print and More); under
+  it the view, where the start asks "Where to?" with its four truths, the favourites, the sites visited often and the tabs closed.
+  History (search, take a page out) and Clear browsing data (the history by the hour, day, week or all; cookies; the cache). Words are
+  searched with DuckDuckGo; an address opens as https unless it says otherwise; no other scheme ever opens. The keys of a browser:
+  Ctrl or Cmd T, W, L, R, F, P, plus, minus, 0, Shift T, Shift N, Ctrl Tab, and the tabs' own.
+- The page's half of desktop/app_tabs_822.py (now on release.py's DESKTOP list, with ing_tabs.py laid beside each computer app): the
+  tabs_* calls and window.AppTabs.native, as Clavis's own browser (builds 147 to 165). On the Mac the page is clear where the site
+  shows (the host lays the site under it) and the app is told what of the page stands over it, so the notes, menus and panels float
+  over the live site; on Windows a panel over the site rests it under a still picture. The view's place is told in the window's own
+  units (the Mac page's zoom, r368, and the screen's true pixel ratio, r391, counted).
+- Every link to another site, from any page or any carried app, opens in a tab here wherever the app has its tab host
+  (window.__ingOpenOut, which safe_html.js's guard asks first since 8.19); More, Open in your own browser, still uses the computer's.
+- The history and the favourites: their own store on this device (ingenium_browser), sealed with the sign-in's keys while it is on
+  (IngLock.sealText), never in a backup or Ingenium Cloud (`r143.js` NEVER). A private tab adds nothing to it.
+- Without a tab host (a web browser, the phone and tablet apps) an address opens in the device's own browser, and the start says so.
+- Tests: rig/t_822_browser.js (22 checks, against a stand-in for the tab host: Windows, the Mac, and no host).
+
 Ingenium 8.18 (29 November 2026): Cambridge winter nights, her own recording, among the nature sounds.
 
 - Her words: "I want you to add the following nature sound that I recorded myself and I want you to clean the audio and refine it so that

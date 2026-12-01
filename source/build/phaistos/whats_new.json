@@ -6,6 +6,10 @@
       "Phaistos has its own browser: each site opens in a tab of its own inside Phaistos, under its tab strip and address bar, with back, forward, reload, a start page, find, print and zoom. The trackers are kept off every page, every site is reached over its own checked certificate, a private tab keeps nothing, and the history stays on this device."
     ],
     [
+      "3.12",
+      "Every link opens inside Phaistos, in its own browser, never in another one; More, then Open in your own browser, still hands a page to the computer's browser when you choose."
+    ],
+    [
       "3.11",
       "By night About, Help, Display, the guided tour's cards and the small notices over the page are the night's own navy, never grey or brown."
     ],

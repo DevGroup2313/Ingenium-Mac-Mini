@@ -149,9 +149,8 @@ DESKTOP = [("app_lite_62", "_window_page", ("mini", "intel", "win")), ("app_refr
            ("app_awake_795", "_awake_set_795", ("mini", "intel", "win")),  # 7.95: the computer and its screen awake while Ingenium works or lends; out of App Nap
            ("app_quit_models_797", "_model_find_797", ("mini", "intel", "win")),  # 7.97: the app always quits; a model's file found again
            ("app_links_819", "_links_819", ("mini", "intel", "win")),  # 8.19: every link leaves the app again (the Mac dropped them)
-           ("app_port_819", "_port_819", ("mini", "intel", "win"))]  # 8.19: the app's address known by the name of the app that answers there
-# 8.22 (the browser): ("app_tabs_822", "_tabs_822", ("mini", "intel", "win")) joins this list at 8.22's release, not before: release.py page
-# applies every patch listed here before it builds (8.21's first build took it in and stopped)
+           ("app_port_819", "_port_819", ("mini", "intel", "win")),  # 8.19: the app's address known by the name of the app that answers there
+           ("app_tabs_822", "_tabs_822", ("mini", "intel", "win"))]  # 8.22: the browser, each site in a web view of its own (ing_tabs.py; modules/r428.js)
 
 
 def desktop():
