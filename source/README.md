@@ -395,7 +395,8 @@ storage and do not show the card.
     python3 rig/t_682_drives.py <ingenium_app.py, patched>            # the app's own functions: 19 checks
     node rig/t_682_drives_page.js <run_app.py api port> <drive folder> # the card, bridged to the app: 16 checks
 
-Ingenium 8.26 (2 December 2026): the browser's Home a calm hall and its New tab one shelf; Your level three round medallions; no rings.
+Ingenium 8.26 (2 December 2026): the browser fills the window, with a way back to the app; every key in the matte raised lift she chose; the
+browser's Home a calm hall and its New tab one shelf; Your level three round medallions; no rings.
 
 - Her words (2 December 2026): "please redesign the page and give it the same treatment as the Clavis web browser home page"; "remove the
   gold outlines from the Home and little home symbol buttons ... do the same thing to the Ingenium web browser as well with the purple
@@ -404,13 +405,29 @@ Ingenium 8.26 (2 December 2026): the browser's Home a calm hall and its New tab 
   left off" cards please redesign them, they are too wide and long", "For the "Your level" options I choose option C the three round
   medallions", "please make sure you reduce the buttons height".
 - `r428.js`: drawHome is Clavis build 169's calm hall (the app's own seal, lent as the strip's is; the day; the greeting; four round ways
-  of 40 px in the earlier, flatter lift); where she left off is four short tiles at most (PICK "tiles"; "keys" lays four round keys
+  of 38 px); where she left off is four short tiles at most (PICK "tiles"; "keys" lays four round keys
   instead). drawNew is one shelf of round keys (favourites first with a gold star, then the sites she visits most), the reading list and
   the closed tabs as short tiles in two cards, the privacy summary, History and Clear browsing data as low chips. No ring on a tab, a key
   or the address in use. In Phaistos the strip's head waits for Phaistos's own gold Phi (isPhx).
 - `r432.js`, new: wherever the levels are chosen (r144's ih-lv groups) they are three round medallions (36 px) with line marks and
   names, the chosen one pressed in with a lit gold jewel, its line written once under the three; roles, keys and arrows unchanged.
-- Test: `node rig/t_826_browser.js <page url> <out folder>` (16 checks).
+- Her words (2 December 2026): "I want the web browser for Ingenium and Phaistos to fill the whole screen and I don't want the app and its
+  side navigation bar in view. I want a path back through the app but I want full parity with Clavis' web browser"; of the fifth preview:
+  "I want these raised popped out keys built into the app, not the flat keys from your pictures for Ingenium and Phaistos"; of the
+  browser's menu: "I also want the app's signature raised upon hover 3D popped out look for this drop down menu instead of this flat grey
+  look".
+- `r428.js`, the browser fills the window (html.wb-full, set in seen() and by a watch on the section's class): the section fixed over the
+  whole window (z-index 115: under the notes' layer, the menus, the toasts and the sign-in door); the top bar, the side navigation, the
+  side keys and the foot hidden and out of reach; the strip at the very top, the address beneath, the view filling the rest. The strip's
+  head (an arrow key, the app's logo and its name) brings back the side bar's key she used last (here(): Code is the Chat page in its code
+  mode, so the key, not the section, is kept); More (⋯) adds Quick notes (#fabNote), Day or night (#fabTheme) and the way back.
+  IngBrowser.full(), toApp() and cameFrom() for tests. The native tab host is told the view's new place at once (layout()).
+- `r428.js` and `r432.js`, the matte lift of the fifth preview: a plain face, a fine rim drawn by the lift (no border besides), a firm
+  two-pixel lip and a soft shadow (--wbc-pop), two pixels higher on a four-pixel lip under the pointer (--wbc-pop-hi), seated when
+  pressed or in use (--wbc-seat), cards on --wbc-card; the lip's colour the family's own (--wbc-f with its strengths, by day and by
+  night). The bar's keys and tabs 30 px, the address 32 px. The menu (also outside the page) carries the same values: its entries rise
+  as keys under the pointer, and the Clear browsing data sheet's keys are raised. The strip's name in the family's serif.
+- Tests: `node rig/t_826_browser.js <page url> <out folder>` (16 checks); `node rig/t_826_full.js <page url> <out folder>` (16 checks).
 
 Ingenium 8.25 (1 December 2026): Make, Learn and Your models fold away in the side bar, as Apps does; Learn reordered.
 

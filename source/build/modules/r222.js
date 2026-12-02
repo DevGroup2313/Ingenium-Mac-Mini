@@ -281,6 +281,8 @@ function help(){var P=W.IngHelp&&IngHelp.pages;if(!P||typeof P!=="object")return
 
 /* ================= 5. the Guide: what is new, Folders, the Career Studio, the models ================= */
 var NEW=[
+  ["8.26", "The browser now fills the whole window, as Clavis's does: the tabs along the top, the address beneath them and the page filling the rest, with no top bar, side bar or side keys in view. The arrow, Ingenium's logo and its name at the head of the tabs bring you back to the page you came from. The browser's menu (the three dots) also holds Quick notes, Day or night, and the way back."],
+  ["8.26", "In the browser and the Guide, every key, tab, tile and round key stands raised on a firm edge with a plain, matte face, rises a little under the pointer and sits in when pressed, as in the preview you chose. The entries of the browser's menu rise the same way under the pointer, in place of the grey band."],
   ["8.26", "The browser's Home is calm now, as Clavis's is: Ingenium's own seal, the day and the greeting in the middle, four small round keys to begin (a new tab, the search engine, History, Clear browsing data), and where you left off as four short tiles."],
   ["8.26", "The browser's New tab is one shelf: your favourites first, each with a small gold star, then the sites you visit most, as small round keys; your reading list and the tabs you closed side by side as short tiles; and the privacy summary, History and Clear browsing data as small chips beneath."],
   ["8.26", "In the Guide, Your level is three small round medallions: a sprout, a compass and a bolt. The one you choose sits pressed in with its small gold jewel lit, and its line is written under the three."],

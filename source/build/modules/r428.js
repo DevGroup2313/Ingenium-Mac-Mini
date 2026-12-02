@@ -53,23 +53,23 @@
 #page-browser .wb-tabs{display:flex;align-items:center;gap:8px;flex:1 1 auto;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:3px 2px 5px;margin:-3px 0 -5px}
 #page-browser .wb-tabs::-webkit-scrollbar{display:none}
 #page-browser .wb-row{display:flex;align-items:center;gap:8px;min-width:0}
-#page-browser .wb-k{flex:0 0 auto;display:inline-grid;place-items:center;width:36px;height:36px;padding:0;margin:0;border-radius:11px;border:1px solid var(--hairline,rgba(106,63,181,.14));
-  background:linear-gradient(180deg,var(--card-hi,#ffffff),var(--card-lo,#f4f0f9));color:var(--ink-1,#241a33);cursor:pointer;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 2px 0 rgba(96,62,150,.14),0 5px 10px rgba(60,34,110,.10);
+#page-browser .wb-k{flex:0 0 auto;display:inline-grid;place-items:center;width:30px;height:30px;padding:0;margin:0;border-radius:9px;border:1px solid var(--hairline,rgba(106,63,181,.14));
+  background:var(--wbc-a);color:var(--ink-1,#241a33);cursor:pointer;
+  box-shadow:var(--wbc-pop);
   transition:transform .16s cubic-bezier(.34,1.35,.64,1),box-shadow .16s ease;-webkit-tap-highlight-color:transparent}
-#page-browser .wb-k svg{width:17px;height:17px;display:block}
-#page-browser .wb-k:hover:not(:disabled){transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 3px 0 rgba(96,62,150,.16),0 9px 16px rgba(60,34,110,.14)}
-#page-browser .wb-k:active:not(:disabled){transform:translateY(1px);box-shadow:inset 0 2px 4px rgba(40,22,68,.18),0 1px 0 rgba(96,62,150,.12);transition-duration:.06s}
-#page-browser .wb-k:disabled{opacity:.4;cursor:default;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 1px 0 rgba(96,62,150,.08)}
+#page-browser .wb-k svg{width:16px;height:16px;display:block}
+#page-browser .wb-k:hover:not(:disabled){transform:translateY(-2px);box-shadow:var(--wbc-pop-hi)}
+#page-browser .wb-k:active:not(:disabled){transform:translateY(1px);box-shadow:var(--wbc-seat);transition-duration:.06s}
+#page-browser .wb-k:disabled{opacity:.45;cursor:default;box-shadow:var(--wbc-pop)}
 /* 8.26: a key in use sits pressed into the strip, with no ring round it (her words, 2 December 2026: "remove the gold outlines from the Home and
    little home symbol buttons, they look weird just selected like that. I also want you to do the same thing to the Ingenium web browser as well
    with the purple outline") */
-#page-browser .wb-k[aria-pressed="true"]{transform:translateY(1px);background:linear-gradient(180deg,var(--card-lo,#f4f0f9),var(--card-hi,#ffffff));box-shadow:inset 0 2px 4px rgba(40,22,68,.16),0 1px 0 rgba(255,255,255,.8)}
+#page-browser .wb-k[aria-pressed="true"]{transform:translateY(1px);background:var(--wbc-b);box-shadow:var(--wbc-seat)}
 #page-browser .wb-k:focus-visible,#page-browser .wb-tm:focus-visible,#page-browser .wb-site:focus-visible,#page-browser .wb-chip:focus-visible{outline:2.5px solid var(--accent,#6a3fb5);outline-offset:2px}
 /* the address */
-#page-browser .wb-addr{position:relative;flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:8px;height:36px;padding:0 6px 0 12px;border-radius:12px;
-  border:1px solid var(--hairline,rgba(106,63,181,.14));background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(246,242,251,.9));
-  box-shadow:inset 0 1px 3px rgba(40,22,68,.10),0 1px 0 rgba(255,255,255,.8);overflow:hidden}
+#page-browser .wb-addr{position:relative;flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:8px;height:32px;padding:0 6px 0 12px;border-radius:10px;
+  border:1px solid var(--hairline,rgba(106,63,181,.14));background:var(--wbc-well);
+  box-shadow:var(--wbc-seat);overflow:hidden}
 /* 8.26: the address, with the cursor in it, takes a brighter face and a deeper well, with no ring round it (her words, 2 December 2026: "do
    the same thing to the Ingenium web browser as well with the purple outline") */
 #page-browser .wb-addr:focus-within{background:linear-gradient(180deg,#ffffff,var(--card-hi,#ffffff));box-shadow:inset 0 1px 4px rgba(40,22,68,.16),inset 0 0 0 1px var(--wbc-edge,rgba(106,63,181,.14)),0 1px 0 rgba(255,255,255,.8)}
@@ -80,7 +80,7 @@ body[data-theme="night"] #page-browser .wb-addr:focus-within{background:rgba(255
 #page-browser .wb-lock svg{width:15px;height:15px}
 #page-browser .wb-lock.mask{color:var(--accent,#6a3fb5)}
 #page-browser .wb-insecure{flex:0 0 auto;padding:3px 8px;border-radius:999px;font:600 11.5px/1 var(--sans,system-ui,sans-serif);color:#8a4b12;background:rgba(214,140,60,.16)}
-#page-browser .wb-zoom{flex:0 0 auto;height:24px;padding:0 9px;border-radius:999px;border:1px solid var(--hairline,rgba(106,63,181,.14));background:linear-gradient(180deg,var(--card-hi,#fff),var(--card-lo,#f4f0f9));
+#page-browser .wb-zoom{flex:0 0 auto;height:24px;padding:0 9px;border-radius:999px;border:1px solid var(--hairline,rgba(106,63,181,.14));background:var(--wbc-a);
   color:var(--ink-2,#4b4359);font:600 11.5px/1 var(--sans,system-ui,sans-serif);cursor:pointer;box-shadow:0 1px 0 rgba(96,62,150,.12)}
 #page-browser .wb-star{flex:0 0 auto;display:inline-grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:9px;background:transparent;color:var(--ink-3,#7b7389);cursor:pointer;transition:transform .16s,color .16s}
 #page-browser .wb-star svg{width:16px;height:16px}
@@ -89,13 +89,13 @@ body[data-theme="night"] #page-browser .wb-addr:focus-within{background:rgba(255
 #page-browser .wb-star[aria-pressed="true"] svg path{fill:currentColor}
 #page-browser .wb-prog{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--accent,#6a3fb5);border-radius:2px;transition:width .3s ease}
 /* the tabs */
-#page-browser .wb-tab{position:relative;flex:0 0 auto;display:inline-flex;align-items:center;max-width:236px;height:36px;padding:0 4px 0 0;border-radius:12px;
-  border:1px solid var(--hairline,rgba(106,63,181,.14));background:linear-gradient(180deg,var(--card-hi,#ffffff),var(--card-lo,#f4f0f9));
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 2px 0 rgba(96,62,150,.14),0 5px 10px rgba(60,34,110,.10);transition:transform .16s cubic-bezier(.34,1.35,.64,1),box-shadow .16s ease}
-#page-browser .wb-tab:hover{transform:translateY(-2px)}
-#page-browser .wb-tab.on{transform:translateY(1px);background:linear-gradient(180deg,var(--card-lo,#f4f0f9),var(--card-hi,#ffffff));box-shadow:inset 0 2px 4px rgba(40,22,68,.14),0 1px 0 rgba(255,255,255,.8)}
+#page-browser .wb-tab{position:relative;flex:0 0 auto;display:inline-flex;align-items:center;max-width:236px;height:30px;padding:0 4px 0 0;border-radius:10px;
+  border:1px solid var(--hairline,rgba(106,63,181,.14));background:var(--wbc-a);
+  box-shadow:var(--wbc-pop);transition:transform .16s cubic-bezier(.34,1.35,.64,1),box-shadow .16s ease}
+#page-browser .wb-tab:hover{transform:translateY(-2px);box-shadow:var(--wbc-pop-hi)}
+#page-browser .wb-tab.on{transform:translateY(1px);background:var(--wbc-b);box-shadow:var(--wbc-seat)}
 #page-browser .wb-tab.on:hover{transform:translateY(1px)}
-#page-browser .wb-tm{display:inline-flex;align-items:center;gap:8px;min-width:0;height:100%;padding:0 4px 0 9px;margin:0;border:0;border-radius:12px;background:transparent;box-shadow:none;
+#page-browser .wb-tm{display:inline-flex;align-items:center;gap:8px;min-width:0;height:100%;padding:0 4px 0 9px;margin:0;border:0;border-radius:10px;background:transparent;box-shadow:none;
   color:var(--ink-1,#241a33);font:600 13px/1 var(--sans,system-ui,sans-serif);cursor:pointer}
 #page-browser .wb-tt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:150px}
 #page-browser .wb-tab.priv .wb-tt::before{content:"";display:inline-block;width:6px;height:6px;margin:0 7px 1px 0;border-radius:50%;background:var(--accent,#6a3fb5);vertical-align:middle}
@@ -104,7 +104,7 @@ body[data-theme="night"] #page-browser .wb-addr:focus-within{background:rgba(255
 #page-browser .wb-fav,.wb-menu .wb-fav{flex:0 0 auto;width:17px;height:17px;border-radius:4px;object-fit:contain}
 #page-browser .wb-tab.loading .wb-ic,#page-browser .wb-tab.loading .wb-fav{animation:wbBreath 1.1s ease-in-out infinite}
 @keyframes wbBreath{50%{opacity:.45}}
-#page-browser .wb-x{flex:0 0 auto;display:inline-grid;place-items:center;width:22px;height:22px;padding:0;margin:0;border:0;border-radius:7px;background:transparent;color:var(--ink-3,#7b7389);cursor:pointer;transition:background .14s,color .14s}
+#page-browser .wb-x{flex:0 0 auto;display:inline-grid;place-items:center;width:20px;height:20px;padding:0;margin:0;border:0;border-radius:7px;background:transparent;color:var(--ink-3,#7b7389);cursor:pointer;transition:background .14s,color .14s}
 #page-browser .wb-x svg{width:12px;height:12px}
 #page-browser .wb-x:hover{background:rgba(40,40,48,.08);color:var(--ink-1,#241a33)}  /* 8.23: no purple shading on hover (her rule) */
 /* the find bar */
@@ -127,17 +127,17 @@ body[data-theme="night"] #page-browser .wb-addr:focus-within{background:rgba(255
 #page-browser .wb-start p.wb-lead{margin:0 auto 20px;max-width:62ch;font-size:16px;line-height:1.5;color:var(--ink-2,#4b4359)}
 #page-browser .wb-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 auto 22px;max-width:980px}
 #page-browser .wb-chip{display:inline-flex;align-items:center;padding:7px 15px;border-radius:999px;border:1px solid var(--hairline,rgba(106,63,181,.14));
-  background:linear-gradient(180deg,var(--card-hi,#ffffff),var(--card-lo,#f4f0f9));color:var(--ink-1,#241a33);font:600 13.5px/1.2 var(--sans,system-ui,sans-serif);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 2px 0 rgba(96,62,150,.13),0 5px 10px rgba(60,34,110,.09);transition:transform .16s cubic-bezier(.34,1.35,.64,1),box-shadow .16s ease;cursor:default}
-#page-browser .wb-chip:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 3px 0 rgba(96,62,150,.15),0 9px 16px rgba(60,34,110,.13)}
+  background:var(--wbc-a);color:var(--ink-1,#241a33);font:600 13.5px/1.2 var(--sans,system-ui,sans-serif);
+  box-shadow:var(--wbc-pop);transition:transform .16s cubic-bezier(.34,1.35,.64,1),box-shadow .16s ease;cursor:default}
+#page-browser .wb-chip:hover{transform:translateY(-2px);box-shadow:var(--wbc-pop-hi)}
 #page-browser .wb-note{margin:0 auto;max-width:64ch;font-size:15px;line-height:1.55;color:var(--ink-3,#7b7389)}
 #page-browser .wb-sec{max-width:1000px;margin:30px auto 0;text-align:left}
 #page-browser .wb-sec h3{margin:0 0 12px;font:600 13px/1 var(--sans,system-ui,sans-serif);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3,#7b7389)}
 #page-browser .wb-sites{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
 #page-browser .wb-site{position:relative;display:flex;align-items:center;gap:10px;min-width:0;padding:11px 12px;border-radius:14px;border:1px solid var(--hairline,rgba(106,63,181,.14));
-  background:linear-gradient(180deg,var(--card-hi,#ffffff),var(--card-lo,#f4f0f9));color:var(--ink-1,#241a33);text-decoration:none;font:600 13.5px/1.25 var(--sans,system-ui,sans-serif);cursor:pointer;text-align:left;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 2px 0 rgba(96,62,150,.13),0 5px 10px rgba(60,34,110,.09);transition:transform .16s cubic-bezier(.34,1.35,.64,1),box-shadow .16s ease}
-#page-browser .wb-site:hover{transform:translateY(-3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 3px 0 rgba(96,62,150,.15),0 10px 18px rgba(60,34,110,.14)}
+  background:var(--wbc-a);color:var(--ink-1,#241a33);text-decoration:none;font:600 13.5px/1.25 var(--sans,system-ui,sans-serif);cursor:pointer;text-align:left;
+  box-shadow:var(--wbc-pop);transition:transform .16s cubic-bezier(.34,1.35,.64,1),box-shadow .16s ease}
+#page-browser .wb-site:hover{transform:translateY(-2px);box-shadow:var(--wbc-pop-hi)}
 #page-browser .wb-site .wb-sn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #page-browser .wb-site small{display:block;font-weight:500;font-size:11.5px;color:var(--ink-3,#7b7389);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #page-browser .wb-links{margin:28px auto 0;font-size:14px;color:var(--ink-3,#7b7389)}
@@ -156,11 +156,24 @@ body[data-theme="night"] #page-browser .wb-addr:focus-within{background:rgba(255
 #page-browser .wb-empty{color:var(--ink-3,#7b7389);font-size:15px;line-height:1.55}
 /* menus and the sheet, over the page */
 .wb-menu{position:fixed;z-index:920;min-width:240px;max-width:min(380px,94vw);padding:6px;border-radius:14px;border:1px solid var(--hairline,rgba(106,63,181,.16));
-  background:linear-gradient(180deg,var(--card-hi,#ffffff),var(--card-lo,#f7f4fb));color:var(--ink-1,#241a33);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 3px 0 rgba(96,62,150,.10),0 18px 36px rgba(40,22,68,.20)}
+  background:var(--wbc-b);color:var(--ink-1,#241a33);
+  box-shadow:0 0 0 1px var(--wbc-edge),0 3px 0 rgba(var(--wbc-f),var(--wbc-l8)),0 18px 36px -12px rgba(var(--wbc-f),var(--wbc-d)),0 30px 60px -30px rgba(var(--wbc-f),var(--wbc-d7))}
 .wb-mi{display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%;padding:9px 11px;margin:0;border:0;border-radius:9px;background:transparent;box-shadow:none;
-  color:inherit;font:500 13.5px/1.2 var(--sans,system-ui,sans-serif);text-align:left;cursor:pointer;transition:background .12s,transform .14s}
-.wb-mi:hover:not(:disabled),.wb-mi:focus-visible{background:rgba(40,40,48,.07);outline:0;transform:translateX(2px)}
+  color:inherit;font:500 13.5px/1.2 var(--sans,system-ui,sans-serif);text-align:left;cursor:pointer;
+  transition:transform .2s cubic-bezier(.34,1.35,.64,1),box-shadow .2s ease,background-color .12s ease}
+/* 8.26: an entry rises under the pointer as every key of the app does (her words, 2 December 2026: "I also want the app's signature raised upon
+   hover 3D popped out look for this drop down menu instead of this flat grey look"): plain words on the menu's face at rest; under the pointer
+   or the keyboard's focus a matte key, lifted two pixels on its firm lip and soft shadow; pressed, it sits in its seat */
+.wb-mi:hover:not(:disabled),.wb-mi:focus-visible{background:var(--wbc-a);outline:0;transform:translateY(-2px);box-shadow:var(--wbc-pop-hi)}
+.wb-mi:active:not(:disabled){transform:translateY(1px);box-shadow:var(--wbc-seat);background:var(--wbc-b);transition-duration:.06s}
+.wb-menu .wb-k{flex:0 0 auto;display:inline-grid;place-items:center;height:32px;padding:0 14px;margin:0;border:0;border-radius:10px;cursor:pointer;
+  font:600 13px/1 var(--sans,system-ui,sans-serif);color:var(--ink-1,#241a33);background:var(--wbc-a);box-shadow:var(--wbc-pop);
+  transition:transform .16s cubic-bezier(.34,1.35,.64,1),box-shadow .16s ease}
+.wb-menu .wb-k:hover{transform:translateY(-2px);box-shadow:var(--wbc-pop-hi)}
+.wb-menu .wb-k:active{transform:translateY(1px);box-shadow:var(--wbc-seat);transition-duration:.06s}
+body[data-motion="minimal"] .wb-mi,body[data-motion="minimal"] .wb-menu .wb-k{transition:none}
+body[data-motion="minimal"] .wb-mi:hover:not(:disabled),body[data-motion="minimal"] .wb-menu .wb-k:hover{transform:none}
+@media (prefers-reduced-motion:reduce){.wb-mi,.wb-menu .wb-k{transition:none}.wb-mi:hover:not(:disabled),.wb-menu .wb-k:hover{transform:none}}
 .wb-mi:disabled{opacity:.42;cursor:default}
 .wb-mi kbd{font:500 11.5px/1 var(--sans,system-ui,sans-serif);color:var(--ink-3,#7b7389)}
 .wb-sep{height:1px;margin:5px 6px;border:0;background:var(--hairline,rgba(106,63,181,.14))}
@@ -172,11 +185,11 @@ body[data-theme="night"] #page-browser .wb-addr:focus-within{background:rgba(255
 .wb-sheet select{margin-left:auto;height:30px;border-radius:9px;border:1px solid var(--hairline,rgba(106,63,181,.16));background:var(--card-hi,#fff);color:inherit;font:500 13px/1 var(--sans,system-ui,sans-serif)}
 .wb-sheet .wb-sk{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
 /* night */
-body[data-theme="night"] #page-browser .wb-addr{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));box-shadow:inset 0 1px 3px rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.04)}
+body[data-theme="night"] #page-browser .wb-addr{background:var(--wbc-well);box-shadow:var(--wbc-seat)}
 body[data-theme="night"] #page-browser .wb-hq{background:rgba(255,255,255,.04)}
 body[data-theme="night"] #page-browser .wb-lock{color:#7fc79f}
 body[data-theme="night"] #page-browser .wb-insecure{color:#f0b37a;background:rgba(214,140,60,.18)}
-body[data-theme="night"] #page-browser .wb-x:hover,body[data-theme="night"] .wb-mi:hover:not(:disabled){background:rgba(255,255,255,.08)}
+body[data-theme="night"] #page-browser .wb-x:hover{background:rgba(255,255,255,.08)}
 body[data-theme="night"] .wb-veil{background:rgba(4,2,10,.45)}
 /* the Mac: the page clear where the site shows (the host lays the site under the page) */
 #wbGround{position:fixed;inset:0;z-index:-1;pointer-events:none;display:none}
@@ -189,9 +202,22 @@ body[data-motion="minimal"] #page-browser .wb-tab.loading .wb-ic,body[data-motio
 @media (prefers-reduced-motion:reduce){#page-browser .wb-k,#page-browser .wb-tab,#page-browser .wb-chip,#page-browser .wb-site{transition:none}#page-browser .wb-tab.loading .wb-ic,#page-browser .wb-tab.loading .wb-fav{animation:none}}
 @media (max-width:760px){#page-browser .wb-row{flex-wrap:wrap}#page-browser .wb-addr{order:9;flex:1 1 100%}#page-browser .wb-start{padding:34px 16px 24px}}
 /* ---------- 8.23: the browser's own tabs (Home, New tab, Clavis), its Home and its New tab, the favourites bar, Clavis's frame ---------- */
-#page-browser{--wbc-a:var(--card-hi,#ffffff);--wbc-b:var(--card-lo,#f4f0f9);--wbc-edge:var(--hairline,rgba(106,63,181,.14));--wbc-ink:var(--ink-1,#241a33);--wbc-ink2:var(--ink-2,#4b4359);
-  --wbc-ink3:var(--ink-3,#7b7389);--wbc-acc:var(--accent,#6a3fb5);--wbc-lip:rgba(96,62,150,.14);--wbc-drop:rgba(60,34,110,.11);--wbc-wash:rgba(106,63,181,.06)}
-body[data-theme="night"] #page-browser{--wbc-lip:rgba(0,0,0,.42);--wbc-drop:rgba(0,0,0,.40);--wbc-wash:rgba(255,255,255,.05)}
+#page-browser,.wb-menu{--wbc-a:var(--card-hi,#ffffff);--wbc-b:var(--card-lo,#f4f0f9);--wbc-edge:var(--hairline,rgba(106,63,181,.14));--wbc-ink:var(--ink-1,#241a33);--wbc-ink2:var(--ink-2,#4b4359);
+  --wbc-ink3:var(--ink-3,#7b7389);--wbc-acc:var(--accent,#6a3fb5);--wbc-lip:rgba(96,62,150,.14);--wbc-drop:rgba(60,34,110,.11);--wbc-wash:rgba(106,63,181,.06);--wbc-well:rgba(40,22,68,.07);
+  --wbc-f:40,22,68;--wbc-l:.22;--wbc-l8:.176;--wbc-d:.2;--wbc-d7:.14;--wbc-d12:.24}
+/* 8.26: one matte lift for every key, tab, tile, chip, round key and card of the browser (her words, 2 December 2026: "The buttons are too
+   flat and do not have that slight popped out and raised upon hover look animation that it initally had ... the little arrow keys and the
+   round buttons are still too high and raised"; then, of a lighter lift with a lit top edge: "No they are still too glossy and flat"), as in
+   the fifth preview: a plain face (no sheen, no lit top edge), a fine rim, a firm two-pixel lip and a soft shadow at rest; under the pointer
+   it rises two pixels on a four-pixel lip and a deeper shadow; pressed or in use, it sits in a seat on the back face. The colour of the lip
+   and shadow is the family's own (--wbc-f, with its strengths), by day and by night; Phaistos sets its own (phaistos/design.css) */
+#page-browser,.wb-menu{--wbc-pop:inset 0 -1.5px 0 rgba(var(--wbc-f),.14),0 0 0 1px var(--wbc-edge),0 2px 0 rgba(var(--wbc-f),var(--wbc-l)),0 5px 8px -3px rgba(var(--wbc-f),var(--wbc-d)),0 10px 16px -10px rgba(var(--wbc-f),var(--wbc-d7));
+  --wbc-pop-hi:inset 0 -1.5px 0 rgba(var(--wbc-f),.14),0 0 0 1px var(--wbc-edge),0 4px 0 rgba(var(--wbc-f),var(--wbc-l)),0 9px 12px -4px rgba(var(--wbc-f),var(--wbc-d)),0 16px 24px -12px rgba(var(--wbc-f),var(--wbc-d7));
+  --wbc-card:inset 0 -2px 0 rgba(var(--wbc-f),.08),0 0 0 1px var(--wbc-edge),0 3px 0 rgba(var(--wbc-f),var(--wbc-l8)),0 14px 26px -16px rgba(var(--wbc-f),var(--wbc-d));
+  --wbc-card-hi:inset 0 -2px 0 rgba(var(--wbc-f),.08),0 0 0 1px var(--wbc-edge),0 4px 0 rgba(var(--wbc-f),var(--wbc-l8)),0 18px 30px -16px rgba(var(--wbc-f),var(--wbc-d));
+  --wbc-seat:inset 0 2px 5px rgba(var(--wbc-f),var(--wbc-d12)),0 0 0 1px var(--wbc-edge)}
+body[data-theme="night"] #page-browser,body[data-theme="night"] .wb-menu{--wbc-lip:rgba(0,0,0,.42);--wbc-drop:rgba(0,0,0,.40);--wbc-wash:rgba(255,255,255,.05);--wbc-well:rgba(0,0,0,.3);
+  --wbc-f:0,0,0;--wbc-l:.75;--wbc-l8:.6;--wbc-d:.55;--wbc-d7:.385;--wbc-d12:.66}
 #page-browser .wb-ti{flex:0 0 auto;display:inline-grid;place-items:center;width:18px;height:18px;color:var(--wbc-acc)}
 #page-browser .wb-ti svg{width:16px;height:16px}
 #page-browser .wb-tab.engine .wb-tm{padding-right:6px}
@@ -200,8 +226,12 @@ body[data-theme="night"] #page-browser{--wbc-lip:rgba(0,0,0,.42);--wbc-drop:rgba
   box-shadow:none;color:var(--wbc-ink);cursor:pointer;-webkit-user-select:none;user-select:none}
 #page-browser .wb-bseal{flex:0 0 auto;display:inline-grid;place-items:center;width:34px;height:34px}
 #page-browser .wb-bseal .hx-seal{width:34px;height:34px}
+/* 8.26: the lent logo is a 44 px key in a 34 px place; centred on it, so its disc no longer runs into the name (her words, 2 December 2026:
+   "Ingenium's logo is way too close to the title on top of the browser's header, please fix it"), and the name stands 12 px clear of it */
+#page-browser .wb-bseal .r175-seal{margin:0 -5px}
+#page-browser .wb-brand .wb-bname{margin-left:4px}
 #page-browser .wb-bname{padding:0;margin:0;border:0;background:none;box-shadow:none;color:var(--wbc-ink);cursor:pointer;
-  font:600 13.5px/1 var(--sans,system-ui,sans-serif);letter-spacing:.2em;text-transform:uppercase;transition:transform .16s cubic-bezier(.34,1.35,.64,1)}
+  font:600 14px/1 var(--serif,"Cormorant Garamond",Georgia,serif);letter-spacing:.26em;text-transform:uppercase;transition:transform .16s cubic-bezier(.34,1.35,.64,1)}
 #page-browser .wb-bname:hover{transform:translateY(-1px)}
 #page-browser .wb-bname:focus-visible{outline:2.5px solid var(--wbc-acc);outline-offset:3px;border-radius:6px}
 @media (max-width:760px){#page-browser .wb-bname{display:none}}
@@ -214,11 +244,11 @@ body[data-theme="night"] #page-browser{--wbc-lip:rgba(0,0,0,.42);--wbc-drop:rgba
 #page-browser .wb-favbar{display:flex;align-items:center;gap:8px;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:3px 2px 5px;margin:-2px 0 -4px}
 #page-browser .wb-favbar::-webkit-scrollbar{display:none}
 #page-browser .wb-fb{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;max-width:190px;height:28px;padding:0 11px 0 8px;margin:0;border-radius:999px;border:1px solid var(--wbc-edge);
-  background:linear-gradient(180deg,var(--wbc-a),var(--wbc-b));color:var(--wbc-ink);font:600 12.5px/1 var(--sans,system-ui,sans-serif);cursor:pointer;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 2px 0 var(--wbc-lip),0 4px 9px var(--wbc-drop);transition:transform .16s cubic-bezier(.34,1.35,.64,1),box-shadow .16s ease}
+  background:var(--wbc-a);color:var(--wbc-ink);font:600 12.5px/1 var(--sans,system-ui,sans-serif);cursor:pointer;
+  box-shadow:var(--wbc-pop);transition:transform .16s cubic-bezier(.34,1.35,.64,1),box-shadow .16s ease}
 #page-browser .wb-fb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #page-browser .wb-fb .wb-fav,#page-browser .wb-fb .wb-ic{width:15px;height:15px;font-size:9px}
-#page-browser .wb-fb:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 3px 0 var(--wbc-lip),0 8px 14px var(--wbc-drop)}
+#page-browser .wb-fb:hover{transform:translateY(-2px);box-shadow:var(--wbc-pop-hi)}
 #page-browser .wb-fb:active{transform:translateY(1px);box-shadow:inset 0 2px 4px rgba(40,22,68,.16);transition-duration:.06s}
 /* Home and the New tab: a column of raised cards, as Clavis's */
 #page-browser .wb-start.wb-pages{padding:0;text-align:left}
@@ -235,14 +265,13 @@ body[data-theme="night"] #page-browser{--wbc-lip:rgba(0,0,0,.42);--wbc-drop:rgba
 #page-browser .nh-ways{display:flex;justify-content:center;gap:22px;margin:0 0 34px;flex-wrap:wrap}
 #page-browser .nh-way{display:flex;flex-direction:column;align-items:center;gap:8px;width:86px;padding:0;margin:0;border:0;background:none;box-shadow:none;cursor:pointer;outline:none;
   -webkit-tap-highlight-color:transparent;color:inherit;font:inherit}
-#page-browser .nh-way-medal{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--wbc-acc);background:linear-gradient(180deg,var(--wbc-a),var(--wbc-b));
-  box-shadow:0 0 0 1px var(--wbc-edge),0 3px 0 -1px var(--wbc-lip),0 12px 20px -12px var(--wbc-drop),inset 0 1px 0 rgba(255,255,255,.8);
+#page-browser .nh-way-medal{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--wbc-acc);background:var(--wbc-a);
+  box-shadow:var(--wbc-pop);
   transition:transform .28s cubic-bezier(.34,1.35,.64,1),box-shadow .28s ease}
 #page-browser .nh-way-medal svg{width:18px;height:18px;transition:transform .28s cubic-bezier(.34,1.35,.64,1)}
-#page-browser .nh-way:hover .nh-way-medal,#page-browser .nh-way:focus-visible .nh-way-medal{transform:translateY(-3px);
-  box-shadow:0 0 0 1px var(--wbc-edge),0 5px 0 -1px var(--wbc-lip),0 18px 26px -14px var(--wbc-drop),inset 0 1px 0 rgba(255,255,255,.8)}
+#page-browser .nh-way:hover .nh-way-medal,#page-browser .nh-way:focus-visible .nh-way-medal{transform:translateY(-2px);box-shadow:var(--wbc-pop-hi)}
 #page-browser .nh-way:hover .nh-way-medal svg{transform:rotate(-6deg)}
-#page-browser .nh-way:active .nh-way-medal{transform:translateY(1px);transition-duration:.06s}
+#page-browser .nh-way:active .nh-way-medal{transform:translateY(1px);box-shadow:var(--wbc-seat);transition-duration:.06s}
 #page-browser .nh-way:focus-visible .nh-way-medal{outline:2px solid var(--wbc-acc);outline-offset:3px}
 #page-browser .nh-way-t{font:600 12px/1.3 var(--sans,system-ui,sans-serif);color:var(--wbc-ink2);text-align:center}
 /* 8.26: where she left off, short (her words, 2 December 2026: "I also don't like the "Pick up where you left off" cards please redesign them,
@@ -252,22 +281,22 @@ body[data-theme="night"] #page-browser{--wbc-lip:rgba(0,0,0,.42);--wbc-drop:rgba
 #page-browser .nh-pick .nt-tiles{justify-content:center}
 #page-browser .nh-pick .nt-none{text-align:center}
 #page-browser .wb-pg .nh-pick-h{margin:0;padding:5px 12px;border:0;border-radius:999px;font:600 13.5px/1 var(--serif,"Cormorant Garamond",Georgia,serif);color:var(--wbc-ink);
-  background:linear-gradient(180deg,var(--wbc-a),var(--wbc-b));box-shadow:0 0 0 1px var(--wbc-edge),0 2px 0 -1px var(--wbc-lip),0 8px 14px -9px var(--wbc-drop),inset 0 1px 0 rgba(255,255,255,.8)}
+  background:var(--wbc-a);box-shadow:var(--wbc-pop)}
 /* 8.26: the New tab, one shelf (her choice, 2 December 2026: "For the previews, I choose option A - the one shelf look"), every key low
    ("please make sure you reduce the buttons height") and nothing long and wide: the shelf of round keys, two cards of short tiles, chips */
 #page-browser .nt-chip{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 10px;margin:0;border:0;border-radius:999px;cursor:pointer;white-space:nowrap;
-  font:600 11.5px/1 var(--sans,system-ui,sans-serif);color:var(--wbc-ink2);background:linear-gradient(180deg,var(--wbc-a),var(--wbc-b));
-  box-shadow:var(--pop,inset 0 1px 0 rgba(255,255,255,.9),0 2px 0 var(--wbc-lip),0 4px 5px var(--wbc-drop));transition:transform .2s cubic-bezier(.34,1.35,.64,1),box-shadow .2s ease}
-#page-browser .nt-chip:hover{transform:translateY(-2px);box-shadow:var(--pop-hi,inset 0 1px 0 rgba(255,255,255,.9),0 3.5px 0 var(--wbc-lip),0 7px 9px var(--wbc-drop))}
-#page-browser .nt-chip:active{transform:translateY(1px);box-shadow:var(--seat,inset 0 2px 5px var(--wbc-drop))}
+  font:600 11.5px/1 var(--sans,system-ui,sans-serif);color:var(--wbc-ink2);background:var(--wbc-a);
+  box-shadow:var(--wbc-pop);transition:transform .2s cubic-bezier(.34,1.35,.64,1),box-shadow .2s ease}
+#page-browser .nt-chip:hover{transform:translateY(-2px);box-shadow:var(--wbc-pop-hi)}
+#page-browser .nt-chip:active{transform:translateY(1px);box-shadow:var(--wbc-seat)}
 #page-browser .nt-chip svg{width:13px;height:13px;color:var(--wbc-acc)}
 #page-browser .nt-shelf{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 12px;margin:4px 0 24px}
 #page-browser .nt-shelf .nt-tilewrap{width:76px}
 #page-browser .nt-shelf .nt-tile{gap:7px;padding:2px 2px 4px}
-#page-browser .nt-shelf .nt-tile .nt-plate,#page-browser .nt-shelf .nt-tile.big .nt-plate{width:40px;height:40px;border-radius:50%;
-  box-shadow:0 0 0 1px var(--wbc-edge),0 3px 0 -1px var(--wbc-lip),0 12px 20px -12px var(--wbc-drop),inset 0 1px 0 rgba(255,255,255,.8)}
-#page-browser .nt-shelf .nt-tile:hover .nt-plate{box-shadow:0 0 0 1px var(--wbc-edge),0 5px 0 -1px var(--wbc-lip),0 18px 26px -14px var(--wbc-drop),inset 0 1px 0 rgba(255,255,255,.8)}
-#page-browser .nt-shelf .nt-tile:hover{transform:translateY(-3px)}
+#page-browser .nt-shelf .nt-tile .nt-plate,#page-browser .nt-shelf .nt-tile.big .nt-plate{width:38px;height:38px;border-radius:50%;border:0;box-shadow:var(--wbc-pop)}
+#page-browser .nt-shelf .nt-tile:hover .nt-plate{box-shadow:var(--wbc-pop-hi)}
+#page-browser .nt-shelf .nt-tile:active .nt-plate{box-shadow:var(--wbc-seat)}
+#page-browser .nt-shelf .nt-tile:hover{transform:translateY(-2px)}
 #page-browser .nt-shelf .nt-plate .wb-fav,#page-browser .nt-shelf .nt-tile.big .nt-plate .wb-fav{width:22px;height:22px;border-radius:5px}
 #page-browser .nt-shelf .nt-plate .wb-ic,#page-browser .nt-shelf .nt-tile.big .nt-plate .wb-ic{width:22px;height:22px;border-radius:6px;font-size:11px}
 #page-browser .nt-shelf .nt-name{font-size:11.5px}
@@ -282,10 +311,10 @@ body[data-theme="night"] #page-browser{--wbc-lip:rgba(0,0,0,.42);--wbc-drop:rgba
 #page-browser .nt-tiles{display:flex;flex-wrap:wrap;gap:10px}
 #page-browser .nt-stilewrap{position:relative}
 #page-browser .nt-stile{display:flex;flex-direction:column;align-items:flex-start;gap:5px;width:118px;padding:9px 10px 8px;margin:0;border:0;border-radius:12px;cursor:pointer;text-align:left;
-  color:var(--wbc-ink);background:linear-gradient(180deg,var(--wbc-a),var(--wbc-b));
-  box-shadow:0 0 0 1px var(--wbc-edge),0 3px 0 -1px var(--wbc-lip),0 10px 16px -10px var(--wbc-drop),inset 0 1px 0 rgba(255,255,255,.8);transition:transform .25s cubic-bezier(.34,1.35,.64,1),box-shadow .25s ease}
-#page-browser .nt-stile:hover{transform:translateY(-2px);box-shadow:0 0 0 1px var(--wbc-edge),0 5px 0 -1px var(--wbc-lip),0 16px 22px -12px var(--wbc-drop),inset 0 1px 0 rgba(255,255,255,.8)}
-#page-browser .nt-stile:active{transform:translateY(1px);transition-duration:.06s}
+  color:var(--wbc-ink);background:var(--wbc-a);
+  box-shadow:var(--wbc-pop);transition:transform .25s cubic-bezier(.34,1.35,.64,1),box-shadow .25s ease}
+#page-browser .nt-stile:hover{transform:translateY(-2px);box-shadow:var(--wbc-pop-hi)}
+#page-browser .nt-stile:active{transform:translateY(1px);box-shadow:var(--wbc-seat);transition-duration:.06s}
 #page-browser .nt-stile:focus-visible{outline:2px solid var(--wbc-acc);outline-offset:2px}
 #page-browser .nt-stile .wb-fav,#page-browser .nt-stile .wb-ic{width:20px;height:20px;border-radius:6px;font-size:9.5px}
 #page-browser .nt-stile b{font:600 11.5px/1.25 var(--sans,system-ui,sans-serif);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:100%}
@@ -305,7 +334,7 @@ body[data-motion="minimal"] #page-browser .nh-way:hover .nh-way-medal,body[data-
 #page-browser .nh-doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:28px}
 #page-browser .nh-doors.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 #page-browser .nh-door{display:flex;flex-direction:column;gap:6px;padding:16px 17px 18px;border-radius:18px;border:1px solid var(--wbc-edge);cursor:pointer;text-align:left;
-  background:linear-gradient(180deg,var(--wbc-a),var(--wbc-b));color:var(--wbc-ink);font:inherit;
+  background:var(--wbc-a);color:var(--wbc-ink);font:inherit;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 3px 0 var(--wbc-lip),0 12px 24px -10px var(--wbc-drop);transition:transform .2s cubic-bezier(.34,1.35,.64,1),box-shadow .2s ease}
 #page-browser .nh-door:hover,#page-browser .nh-door:focus-visible{transform:translateY(-4px);outline:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 5px 0 var(--wbc-lip),0 18px 30px -12px var(--wbc-drop)}
 #page-browser .nh-door:focus-visible{box-shadow:0 0 0 2.5px var(--wbc-acc),0 5px 0 var(--wbc-lip)}
@@ -318,9 +347,9 @@ body[data-motion="minimal"] #page-browser .nh-way:hover .nh-way-medal,body[data-
 #page-browser .nh-door:hover .nh-ic{transform:translateY(-2px) rotate(-6deg)}
 #page-browser .nt-head{display:flex;align-items:center;gap:12px;margin-bottom:22px}
 #page-browser .nt-fill{flex:1}
-#page-browser .nt-sec{margin:0 0 22px;padding:17px 18px 19px;border-radius:18px;border:1px solid var(--wbc-edge);background:linear-gradient(180deg,var(--wbc-a),var(--wbc-b));
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 10px 26px -16px var(--wbc-drop);transition:transform .22s cubic-bezier(.34,1.35,.64,1),box-shadow .22s ease}
-#page-browser .nt-sec:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 18px 34px -18px var(--wbc-drop)}
+#page-browser .nt-sec{margin:0 0 22px;padding:17px 18px 19px;border-radius:18px;border:1px solid var(--wbc-edge);background:var(--wbc-a);
+  box-shadow:var(--wbc-card);transition:transform .22s cubic-bezier(.34,1.35,.64,1),box-shadow .22s ease}
+#page-browser .nt-sec:hover{transform:translateY(-2px);box-shadow:var(--wbc-card-hi)}
 #page-browser .nt-sh{display:flex;align-items:baseline;gap:14px;margin-bottom:13px}
 #page-browser .wb-pg .nt-h2{margin:0;padding:0;border:0;font:600 24px/1.1 var(--serif,"Cormorant Garamond",Georgia,serif);color:var(--wbc-ink)}
 #page-browser .wb-pg .nt-cols .nt-h2{font-size:21px}
@@ -334,8 +363,8 @@ body[data-motion="minimal"] #page-browser .nh-way:hover .nh-way-medal,body[data-
 #page-browser .nt-tile:active{transform:translateY(1px) scale(.99);transition-duration:.06s}
 #page-browser .nt-tile:focus-visible{outline:2.5px solid var(--wbc-acc);outline-offset:3px}
 #page-browser .nt-plate{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:18px;border:1px solid var(--wbc-edge);
-  background:linear-gradient(180deg,var(--wbc-a),var(--wbc-b));box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 3px 0 var(--wbc-lip),0 12px 22px -14px var(--wbc-drop);transition:box-shadow .18s ease}
-#page-browser .nt-tile:hover .nt-plate{box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 5px 0 var(--wbc-lip),0 18px 28px -14px var(--wbc-drop)}
+  background:var(--wbc-a);box-shadow:var(--wbc-pop);transition:box-shadow .18s ease}
+#page-browser .nt-tile:hover .nt-plate{box-shadow:var(--wbc-pop-hi)}
 #page-browser .nt-tile.big .nt-plate{width:84px;height:84px;border-radius:22px}
 #page-browser .nt-plate .wb-fav{width:34px;height:34px;border-radius:6px}
 #page-browser .nt-tile.big .nt-plate .wb-fav{width:46px;height:46px;border-radius:8px}
@@ -356,7 +385,7 @@ body[data-motion="minimal"] #page-browser .nh-way:hover .nh-way-medal,body[data-
 #page-browser .nt-rowwrap:hover .nt-x.row{opacity:1}
 #page-browser .nt-row{display:flex;align-items:center;gap:11px;width:100%;padding:8px 9px;margin:0 0 3px;border-radius:11px;border:1px solid transparent;background:none;box-shadow:none;
   color:var(--wbc-ink);font:inherit;text-align:left;cursor:pointer;transition:transform .16s cubic-bezier(.34,1.35,.64,1),box-shadow .16s ease,background .16s ease}
-#page-browser .nt-row:hover{transform:translateY(-2px);border-color:var(--wbc-edge);background:linear-gradient(180deg,var(--wbc-a),var(--wbc-b));box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 2px 0 var(--wbc-lip),0 8px 14px -6px var(--wbc-drop)}
+#page-browser .nt-row:hover{transform:translateY(-2px);border-color:var(--wbc-edge);background:var(--wbc-a);box-shadow:var(--wbc-pop-hi)}
 #page-browser .nt-row:active{transform:translateY(1px);box-shadow:inset 0 2px 4px rgba(40,22,68,.14);transition-duration:.06s}
 #page-browser .nt-row:focus-visible{outline:2.5px solid var(--wbc-acc);outline-offset:1px}
 #page-browser .nt-rt{display:flex;flex-direction:column;gap:2px;min-width:0}
@@ -366,9 +395,9 @@ body[data-motion="minimal"] #page-browser .nh-way:hover .nh-way-medal,body[data-
 #page-browser .nt-last{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:9px 11px;border-radius:12px;background:var(--wbc-wash);font-size:13.5px;color:var(--wbc-ink2)}
 #page-browser .nt-last .wb-k{width:auto;height:30px;padding:0 13px;font:600 12.5px/1 var(--sans,system-ui,sans-serif)}
 #page-browser .nt-pgrid{display:grid;grid-template-columns:1fr 1fr 2fr;gap:14px}
-#page-browser .nt-pc{display:flex;flex-direction:column;gap:5px;padding:16px 17px;border-radius:16px;border:1px solid var(--wbc-edge);background:linear-gradient(180deg,var(--wbc-a),var(--wbc-b));cursor:pointer;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 3px 0 var(--wbc-lip),0 10px 18px -10px var(--wbc-drop);transition:transform .18s cubic-bezier(.34,1.35,.64,1),box-shadow .18s ease}
-#page-browser .nt-pc:hover,#page-browser .nt-pc:focus-visible{transform:translateY(-3px);outline:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 4px 0 var(--wbc-lip),0 16px 24px -12px var(--wbc-drop)}
+#page-browser .nt-pc{display:flex;flex-direction:column;gap:5px;padding:16px 17px;border-radius:16px;border:1px solid var(--wbc-edge);background:var(--wbc-a);cursor:pointer;
+  box-shadow:var(--wbc-card);transition:transform .18s cubic-bezier(.34,1.35,.64,1),box-shadow .18s ease}
+#page-browser .nt-pc:hover,#page-browser .nt-pc:focus-visible{transform:translateY(-2px);outline:none;box-shadow:var(--wbc-card-hi)}
 #page-browser .nt-pc:active{transform:translateY(1px);transition-duration:.06s}
 #page-browser .nt-pc b{font:600 32px/1 var(--serif,"Cormorant Garamond",Georgia,serif);color:var(--wbc-ink);font-variant-numeric:lining-nums tabular-nums}
 #page-browser .nt-pc span{font-size:13.5px;line-height:1.4;color:var(--wbc-ink2)}
@@ -378,18 +407,46 @@ body[data-motion="minimal"] #page-browser .nh-way:hover .nh-way-medal,body[data-
 #page-browser .nt-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:3px 6px;margin:8px 0 0;padding-top:18px;border-top:1px solid var(--wbc-edge);font-size:13px;color:var(--wbc-ink3)}
 #page-browser .nt-link{padding:0;margin:0;border:0;background:none;box-shadow:none;color:var(--wbc-acc);font:600 13.5px/1.4 var(--sans,system-ui,sans-serif);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 #page-browser .nt-link:focus-visible{outline:2.5px solid var(--wbc-acc);outline-offset:2px}
-.wb-menu .nt-ck{display:flex;align-items:center;gap:10px;margin:0;padding:7px 9px;border-radius:9px;font-size:13.5px;cursor:pointer}
-.wb-menu .nt-ck:hover{background:rgba(40,40,48,.07)}
+.wb-menu .nt-ck{display:flex;align-items:center;gap:10px;margin:0;padding:7px 9px;border-radius:9px;font-size:13.5px;cursor:pointer;transition:transform .2s cubic-bezier(.34,1.35,.64,1),box-shadow .2s ease}
+.wb-menu .nt-ck:hover{background:var(--wbc-a);transform:translateY(-2px);box-shadow:var(--wbc-pop-hi)}
 .wb-menu .nt-ck input{accent-color:var(--accent,#6a3fb5)}
-body[data-theme="night"] .wb-menu .nt-ck:hover{background:rgba(255,255,255,.07)}
 body[data-theme="night"] #page-browser .nh-door,body[data-theme="night"] #page-browser .nt-plate,body[data-theme="night"] #page-browser .nt-pc,body[data-theme="night"] #page-browser .wb-fb,
-body[data-theme="night"] #page-browser .nt-sec,body[data-theme="night"] #page-browser .nt-row:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 3px 0 var(--wbc-lip),0 12px 24px -12px var(--wbc-drop)}
+body[data-theme="night"] #page-browser .nt-row:hover{box-shadow:var(--wbc-pop-hi)}
 body[data-motion="minimal"] #page-browser :is(.nh-door,.nh-ic,.nt-sec,.nt-tile,.nt-row,.nt-pc,.wb-fb){transition:none}
 body[data-motion="minimal"] #page-browser .nt-grid.editing .nt-tile{animation:none}
 @media (prefers-reduced-motion:reduce){#page-browser :is(.nh-door,.nh-ic,.nt-sec,.nt-tile,.nt-row,.nt-pc,.wb-fb){transition:none}#page-browser .nt-grid.editing .nt-tile{animation:none}}
 @media (max-width:900px){#page-browser .nh-doors,#page-browser .nh-doors.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){#page-browser .nt-cols{grid-template-columns:1fr}#page-browser .nt-pgrid{grid-template-columns:1fr 1fr}#page-browser .nt-pc.wide{grid-column:1 / -1}#page-browser .wb-pg{padding:22px 16px 28px}}
 @media (max-width:520px){#page-browser .nh-doors,#page-browser .nh-doors.three{grid-template-columns:1fr}}
+/* ============ 8.26 · THE BROWSER FILLS THE WINDOW (Ingenium 8.26 and Phaistos 3.17, 2 December 2026) ============
+   Her words (2 December 2026): "I want the web browser for Ingenium and Phaistos to fill the whole screen and I don't want the app and its
+   side navigation bar in view. I want a path back through the app but I want full parity with Clavis' web browser and have Ingenium and
+   Phaistos' browsers fill the entire page on the app. I want them to look and behave like proper web browsers but with more enhanced
+   features and a much more refined and polished look." Laid out as Clavis lays out its own (src/clavis.css, build 147: the tab strip at the
+   very top of the window, the address under it, the page filling the rest): while the browser is the page open it covers the whole window
+   (html.wb-full); the app's top bar, its side navigation, its side keys and its foot are out of view and out of reach; the head of the strip
+   (an arrow, the app's own logo and its name) is the way back to the page she came from, as the tab at the head of Clavis's strip brings
+   Clavis's own page. The sticky notes still float over the page (#notesLayer stands above it), and the browser's menu (⋯) carries the way
+   back, Schedae's quick notes and Day or night. Nothing slides when the browser opens: it is laid at once, so a site's own view is placed
+   exactly where the page shows it. */
+html.wb-full,html.wb-full body{overflow:hidden !important;overscroll-behavior:none}
+html.wb-full .topbar,html.wb-full .shell > .dock,html.wb-full .main > :not(#page-browser),html.wb-full .rail-btn,html.wb-full #railChevron{visibility:hidden !important;pointer-events:none !important}
+html.wb-full #page-browser.active{position:fixed !important;inset:0 !important;z-index:115;width:auto !important;max-width:none !important;height:auto !important;min-height:0 !important;
+  margin:0 !important;padding:0 !important;gap:0 !important;border-radius:0 !important;background:transparent;animation:none !important;transform:none !important}
+html.wb-full #page-browser .wb-top{position:relative;z-index:2;border-radius:0 !important;border-width:0 0 1px !important;padding:8px 14px 9px;gap:7px}
+html.wb-full #page-browser .wb-hole{border-radius:0 !important;border-width:0 !important;box-shadow:none !important;min-height:0 !important}
+/* the way back to the app, at the head of the strip: a small round key with an arrow, then the app's own logo and its name */
+#page-browser .wb-brand{gap:8px;padding:0 12px 0 2px}
+#page-browser .wb-bback{flex:0 0 auto;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;color:var(--wbc-ink2);cursor:pointer;
+  background:var(--wbc-a);box-shadow:var(--wbc-pop);transition:transform .16s cubic-bezier(.34,1.35,.64,1),box-shadow .16s ease,color .16s ease}
+#page-browser .wb-bback svg{width:14px;height:14px;display:block}
+#page-browser .wb-brand:hover .wb-bback{transform:translateY(-2px);box-shadow:var(--wbc-pop-hi);color:var(--wbc-ink)}
+#page-browser .wb-brand:active .wb-bback{transform:translateY(1px);box-shadow:var(--wbc-seat);transition-duration:.06s}
+body[data-motion="minimal"] #page-browser .wb-bback{transition:none}
+body[data-motion="minimal"] #page-browser .wb-brand:hover .wb-bback{transform:none}
+@media (prefers-reduced-motion:reduce){#page-browser .wb-bback{transition:none}#page-browser .wb-brand:hover .wb-bback{transform:none}}
+/* 8.26: as in the preview she chose, a key's edge is the fine rim its lift draws, with no border besides (a border and the rim made a double edge) */
+#page-browser :is(.wb-k,.wb-tab,.wb-chip,.wb-site,.wb-fb,.wb-zoom,.wb-addr,.nt-plate,.nt-sec,.nt-pc,.nt-stile,.nh-way-medal),.wb-menu{border:0 !important}
 </style>
 <script>try{(window.__ingParts=window.__ingParts||{})["p428"]="started";}catch(_){}
 (function r428(){"use strict";
@@ -418,7 +475,7 @@ var T={name:"Browser",ph:"Search, or type an address",phPriv:"Private: search, o
   dlStart:"Downloading ",dlDone:"Downloaded: ",dlFail:"The download did not finish: ",resting:"The page rests under the panel; it comes back when the panel closes.",
   refused:"That address cannot open in a tab.",
   /* 8.23: the browser's own pages, and Clavis */
-  homeT:"Home",homeTip:"The browser's Home",newT:"New tab",newPrivT:"Private tab",
+  homeT:"Home",homeTip:"The browser's Home",backTo:"Back to ",mNotes:"Quick notes",mDay:"Switch to day",mNight:"Switch to night",newT:"New tab",newPrivT:"Private tab",
   hSub:"Ingenium's browser. Type an address or words in the bar above, or begin here.",
   morning:"Good morning",afternoon:"Good afternoon",evening:"Good evening",night:"Good night",
   dNew:"A new tab",dNewS:"The start page, with the sites you visit most.",
@@ -553,6 +610,9 @@ function install(){if($("page-browser"))return true;var main=D.querySelector(".m
   sec.appendChild(top);sec.appendChild(hole);
   var after=$("page-chat");if(after&&after.parentNode===main)main.insertBefore(sec,after.nextSibling);else main.appendChild(sec);
   try{new ResizeObserver(function(){layout();}).observe(hole);}catch(e){}
+  /* 8.26: however the page is opened or left (go(), a link from another page, the app restoring the page it was on), the browser takes or
+     gives back the window at once */
+  try{new MutationObserver(function(){try{seen();}catch(e){}}).observe(sec,{attributes:true,attributeFilter:["class"]});}catch(e){}
   nav0();if(W.PAGES&&W.PAGES.indexOf("browser")<0)W.PAGES.push("browser");
   try{new MutationObserver(function(){seen();}).observe(sec,{attributes:true,attributeFilter:["class"]});}catch(e){}
   paint();return true;}
@@ -562,12 +622,27 @@ function install(){if($("page-browser"))return true;var main=D.querySelector(".m
 /* 8.26: in Phaistos the head waits for Phaistos's own gold Phi: it was asked for before Phaistos had lent it, and Ingenium's seal stood
    there instead (her words, 2 December 2026: "Phaistos' web browser has Ingenium's engine logo button next to its title") */
 function isPhx(){try{return W.ING_APP==="phaistos"||!!D.getElementById("phaistos-run")||!!W.__phaistos;}catch(e){return false;}}
-function brand(){var b=mk("div","wb-brand"),sl=mk("span","wb-bseal"),nm=mk("button","wb-bname","Ingenium");nm.type="button";nm.title=T.homeTip;
-  b.appendChild(sl);b.appendChild(nm);nm.addEventListener("click",function(e){e.preventDefault();home();});
-  sl.addEventListener("click",function(){setTimeout(home,260);});
-  var n=0;(function lend(){var k=null;try{if(typeof W.PhxLogoKey==="function")k=W.PhxLogoKey(34,T.homeTip);else if(!isPhx()&&W.IngSealPlay&&typeof W.IngSealPlay.lend==="function")k=W.IngSealPlay.lend(34);}catch(e){k=null;}
+/* 8.26: the head of the strip is the way back to the app (her words, 2 December 2026: "I want a path back through the app"): its arrow, its
+   logo (pressed, it plays as before, then the app comes back) and its name all bring back the page she came from; the browser's own Home
+   keeps its key (⌂) in the row beneath */
+var CAME="";
+function appName(){return isPhx()?"Phaistos":"Ingenium";}
+function lastName(){if(!CAME)return "";var b=D.querySelector('.nav-btn[data-page="'+CAME+'"]');return b?String(b.textContent||"").replace(/\s+/g," ").trim():"";}
+function backTip(){var n=lastName();return T.backTo+appName()+(n?": "+n:"");}
+/* where she is: the side bar's key in use (Code is the Chat page in its code mode, so the key, not the page, says where she was) */
+function here(){var nb=D.querySelector('.nav-btn.active[data-page]'),k=nb?nb.getAttribute("data-page"):"";if(k&&k!=="browser")return k;
+  var a=D.querySelector(".main > section.section.active");return a&&a.id&&a.id!=="page-browser"&&/^page-/.test(a.id)?a.id.slice(5):"";}
+function toApp(){var p=CAME&&CAME!=="browser"?CAME:"home";try{W.go(p);}catch(e){}}
+function brand(){var b=mk("div","wb-brand"),bk=mk("span","wb-bback"),sl=mk("span","wb-bseal"),nm=mk("button","wb-bname",appName());nm.type="button";
+  bk.innerHTML=svg(IC.back);bk.setAttribute("aria-hidden","true");nm.title=backTip();nm.setAttribute("aria-label",nm.title);
+  b.appendChild(bk);b.appendChild(sl);b.appendChild(nm);nm.addEventListener("click",function(e){e.preventDefault();toApp();});
+  bk.addEventListener("click",function(e){e.preventDefault();toApp();});
+  sl.addEventListener("click",function(){setTimeout(toApp,260);});
+  b.addEventListener("pointerenter",function(){var t=backTip();if(nm.title!==t){nm.title=t;nm.setAttribute("aria-label",t);}});
+  var n=0;(function lend(){var k=null;try{if(typeof W.PhxLogoKey==="function")k=W.PhxLogoKey(34,backTip());else if(!isPhx()&&W.IngSealPlay&&typeof W.IngSealPlay.lend==="function")k=W.IngSealPlay.lend(34);}catch(e){k=null;}
     if(k){empty(sl);sl.appendChild(k);return;}if(++n<20)setTimeout(lend,1500);})();
   return b;}
+function backTitle(){var nm=sec&&sec.querySelector(".wb-brand .wb-bname");if(!nm)return;var t=backTip();if(nm.title!==t){nm.title=t;nm.setAttribute("aria-label",t);}}
 /* in the side bar, under Studio, after Code (Phaistos keeps it there too: phaistos/runtime.js KEEP) */
 function nav0(){var nb=D.querySelector('.nav-btn[data-page="code"]')||D.querySelector('.nav-btn[data-page="chat"]');if(!nb)return;
   var b=D.querySelector('.nav-btn[data-page="browser"]');
@@ -625,7 +700,14 @@ function drawPage(){var sig=pageSig();if(sig===lastSig&&startEl.firstChild)retur
   var wrap=mk("div","wb-pg");startEl.appendChild(wrap);startEl.setAttribute("aria-label",VIEW==="home"?T.homeTip:T.startPage);
   if(VIEW==="home")drawHome(wrap);else drawNew(wrap);startEl.scrollTop=y;}
 function shows(k){var s=(DATA.ui&&DATA.ui.show)||{};return s[k]!==false;}
-function dayLine(){try{return new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});}catch(e){return new Date().toDateString();}}
+/* 8.26: the day in Latin, in the one form all her apps write it (her words, 2 December 2026: "Let's also keep the date in Latin instead of
+   English on the web browser pages"; then: "I want both apps to match the same template, I want the latin date written the same way for
+   both apps. I want it to be the same format as the latin date from all of my other apps"): Inkwell's own, as The Forge and Carpe Diem
+   write it, the day and the year in Roman numerals and the month's name in Latin capitals, V for U, between interpuncts (II · DECEMBRIS ·
+   MMXXVI), the same in Ingenium and in Phaistos */
+var LAT_MON=["IANVARII","FEBRVARII","MARTII","APRILIS","MAII","IVNII","IVLII","AVGVSTI","SEPTEMBRIS","OCTOBRIS","NOVEMBRIS","DECEMBRIS"];
+function roman(n){var v=[1000,900,500,400,100,90,50,40,10,9,5,4,1],s=["M","CM","D","CD","C","XC","L","XL","X","IX","V","IV","I"],o="";for(var i=0;i<v.length;i++)while(n>=v[i]){o+=s[i];n-=v[i];}return o;}
+function dayLine(){var d=new Date();return roman(d.getDate())+" · "+LAT_MON[d.getMonth()]+" · "+roman(d.getFullYear());}
 function greet(){var hr=new Date().getHours();return hr<5?T.night:hr<12?T.morning:hr<18?T.afternoon:T.evening;}
 function ago(at){var s=(Date.now()-(at||0))/1000;if(s<60)return T.justNow;if(s<3600)return Math.round(s/60)+T.minAgo;if(s<86400)return Math.round(s/3600)+T.hAgo;
   try{return new Date(at).toLocaleDateString("en-GB",{day:"numeric",month:"short"});}catch(e){return "";}}
@@ -857,6 +939,12 @@ function moreMenu(b){closeMenu();var t=cur(),site=VIEW==="site"&&!!t,mac=PLATFOR
     item(T.mHist,showHistory,false,mac?"⌘Y":"Ctrl H"),item(T.mClear,clearSheet,false,mac?"⇧⌘⌫":"Ctrl Shift Del"),mk("hr","wb-sep"),
     item(site&&isRead(t.url)?T.readOut:T.readAdd,function(){if(t&&t.url){var was=isRead(t.url);readToggle(t.url,t.title);say(was?T.readGone:T.readAdded);}},!site||!!(t&&t.private)),
     item(T.mCopy,function(){copyLink(t&&t.url);},!site),item(T.mOut,function(){if(t&&t.url)apartOnly(t.url);},!site)].forEach(function(e){menuEl.appendChild(e);});
+  /* 8.26: with the app's side keys out of view, the two she reaches for while reading (Schedae's quick notes, Day or night) and the way back */
+  var fn=$("fabNote"),ft=$("fabTheme"),night=D.body.getAttribute("data-theme")==="night";
+  menuEl.appendChild(mk("hr","wb-sep"));
+  if(fn)menuEl.appendChild(item(T.mNotes,function(){fn.click();}));
+  if(ft)menuEl.appendChild(item(night?T.mDay:T.mNight,function(){ft.click();}));
+  menuEl.appendChild(item(backTip(),toApp));
   var r=b.getBoundingClientRect();place(r.right,r.bottom+6,true);}
 function apartOnly(u){var a=api();if(a&&typeof a.open_url==="function"){call("open_url",u);return;}try{W.open(u,"_blank","noopener");}catch(e){}}
 function tabMenu(id,x,y){var t=byId(id);if(!t)return;closeMenu();var i=list.indexOf(t),right=list.slice(i+1);
@@ -926,7 +1014,7 @@ function ratio(){try{return typeof W.__ingRealRatio==="function"?W.__ingRealRati
 function size(){if(!sec||!VIS)return;var r=sec.getBoundingClientRect(),top=r.top+(W.pageYOffset||0),h=Math.max(440,Math.round(innerHeight-top-16));sec.style.setProperty("--wb-h",h+"px");}
 /* 8.23: the page scrolls on to the masthead at its foot; while the site's place is not wholly in view, the site rests under its still
    picture (which scrolls with the page), and stands again once its place is whole */
-function barBottom(){var b=D.querySelector(".topbar");if(!b)return 0;var r=b.getBoundingClientRect();return r.bottom>0?r.bottom:0;}
+function barBottom(){if(D.documentElement.classList.contains("wb-full"))return 0;var b=D.querySelector(".topbar");if(!b)return 0;var r=b.getBoundingClientRect();return r.bottom>0?r.bottom:0;}
 function whole(){if(!hole)return false;var r=hole.getBoundingClientRect();return r.top>=barBottom()-2&&r.bottom<=innerHeight+2&&r.height>40;}
 function layout(){if(layT)return;layT=requestAnimationFrame(function(){layT=0;size();if(!frame()){lastSent="";ground(false);if(VIS)unwatch();return;}
   var r=hole.getBoundingClientRect(),z=zoomZ(),rect={x:Math.round((r.left+1)*z),y:Math.round((r.top+1)*z),w:Math.max(0,Math.round((r.width-2)*z)),h:Math.max(0,Math.round((r.height-2)*z)),dpr:ratio()};
@@ -1029,7 +1117,9 @@ function openFrom(u){var s2=safe(u);if(!s2)return false;if(!hostable()){apart(cl
 
 /* ---------- in view, and out of it ---------- */
 function seen(){var on=!!(sec&&sec.classList.contains("active"));if(on===VIS)return;VIS=on;
-  if(on){try{W.scrollTo(0,0);}catch(e){}load();hello().then(function(){paint();if(frame())call("tabs_show",active);});paint();if(VIEW==="engine")engOpen("");}
+  /* 8.26: the browser covers the window while it is open, and gives the window back to the app when it is left */
+  D.documentElement.classList.toggle("wb-full",on);
+  if(on){try{W.scrollTo(0,0);}catch(e){}backTitle();layout();load();hello().then(function(){paint();if(frame())call("tabs_show",active);});paint();if(VIEW==="engine")engOpen("");}
   else{closeMenu();closeFind();if(NATIVE)call("tabs_show",0);unwatch();ground(false);try{if(ENG&&ENG.away)ENG.away();}catch(e){}}}
 W.addEventListener("resize",function(){if(VIS)layout();});
 W.addEventListener("scroll",function(){if(VIS&&frame())layout();},{passive:true});
@@ -1048,12 +1138,15 @@ W.AppTabs={native:native};
 W.__ingOpenOut=function(href){if(!hostable())return false;var u=safe(href);if(!u)return false;
   try{if(!VIS)W.go("browser");}catch(e){}openUrl(u,{});return true;};
 (function start(){var n=0;(function w(){if(install()){wrapGo();return;}if(++n<400)setTimeout(w,500);})();})();
-function wrapGo(){var og=W.go;if(typeof og!=="function"||og.__r428)return;var ng=function(p){var r=og.apply(this,arguments);try{seen();}catch(e){}return r;};
+function wrapGo(){var og=W.go;if(typeof og!=="function"||og.__r428)return;var ng=function(p){
+    /* 8.26: the page she leaves for another is remembered, so the way back from the browser brings her to it */
+    try{var h=here();if(h)CAME=h;}catch(e){}
+    var r=og.apply(this,arguments);try{seen();}catch(e){}return r;};
   try{Object.keys(og).forEach(function(k){ng[k]=og[k];});}catch(e){}ng.__r428=true;W.go=ng;try{go=ng;}catch(e){}}
 setInterval(function(){try{nav0();if(typeof W.go==="function"&&!W.go.__r428)wrapGo();}catch(e){}},3000);
 W.IngBrowser={open:function(u){try{W.go("browser");}catch(e){}return openUrl(u,{});},list:function(){return list.slice();},active:function(){return active;},view:function(){return VIEW;},
   native:function(){return NATIVE;},features:function(){return FEAT;},data:function(){return DATA;},asAddress:asAddress,searchUrl:searchUrl,go:goTo,home:home,newTab:newTab,history:showHistory,
-  clearSheet:clearSheet,lowered:function(){return lowered;},solids:function(){return frame()?solids():null;},covers:function(){return covers().length;},layoutSent:function(){return lastSent;},
+  clearSheet:clearSheet,full:function(){return D.documentElement.classList.contains("wb-full");},toApp:toApp,cameFrom:function(){return CAME;},lowered:function(){return lowered;},solids:function(){return frame()?solids():null;},covers:function(){return covers().length;},layoutSent:function(){return lastSent;},
   /* 8.23 */
   show:showTab,close:closeTab,clean:function(u){return clean(u,true);},reopenLast:reopenLast,last:function(){return lastLeft();},customise:function(){var b=sec&&sec.querySelector(".nt-custom");if(b)customise(b);},
   read:{list:function(){return DATA.read.slice();},toggle:readToggle,has:isRead},

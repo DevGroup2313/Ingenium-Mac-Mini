@@ -6,22 +6,24 @@
    sure you reduce the buttons height". Wherever the levels are chosen (the Guide's tour card, Help and the guided tour in Settings, the
    tour's own question) they are now three small round medallions in a row, each with its mark (a sprout, a compass, a bolt) and its name
    beneath; the one chosen sits pressed in, its small gold jewel lit, and its line is written once under the three. The cards with a line
-   inside each (r144's ih-lvk) keep their roles, keys and arrows: only their look changes. */
+   inside each (r144's ih-lvk) keep their roles, keys and arrows: only their look changes. Each medallion wears the browser's matte lift
+   (modules/r428.js): a plain face, a fine rim, a firm two-pixel lip and a soft shadow, rising two pixels under the pointer and seated when
+   chosen (her words of the earlier look, 2 December 2026: "No they are still too glossy and flat"). */
 .ih-lv.r432:not(#r432-z):not(#r432-y){display:flex !important;flex-direction:row !important;flex-wrap:nowrap !important;justify-content:center !important;align-items:flex-start !important;gap:clamp(12px,4vw,34px) !important;margin:8px 0 2px;grid-template-columns:none !important}
 .ih-lv.r432 .ih-lvk:not(#ih-z):not(#r432-z){flex:0 1 92px !important;display:flex !important;flex-direction:column !important;align-items:center;gap:6px;width:auto !important;max-width:92px;min-width:0;min-height:0;height:auto;padding:2px 2px 4px;margin:0;
   border:0 !important;background:none !important;box-shadow:none !important;transform:none !important;color:var(--ink-2,#4a4358);text-align:center;cursor:pointer;
   font:600 12px/1.25 var(--sans,system-ui,sans-serif)}
 .ih-lv.r432 .ih-lvk:not(#ih-z):not(#r432-z)::after,.ih-lv.r432 .ih-lvk:not(#ih-z):not(#r432-z)::before{display:none !important}
 .ih-lv.r432 .ih-lvk:not(#ih-z):not(#r432-z) .ih-lvi{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;margin:0;font-size:0;
-  color:var(--r432-acc,var(--accent,#6a3fb5));background:linear-gradient(180deg,var(--card-hi,#ffffff),var(--card-lo,#f4f0f9)) !important;
-  box-shadow:var(--pop,inset 0 1px 0 rgba(255,255,255,.95),0 2px 0 rgba(40,22,68,.22),0 4px 5px rgba(40,22,68,.14),0 9px 14px rgba(40,22,68,.09)) !important;
+  color:var(--r432-acc,var(--accent,#6a3fb5));background:var(--r432-a,var(--card-hi,#ffffff)) !important;
+  box-shadow:inset 0 -1.5px 0 rgba(var(--fam-rgb,40,22,68),.14),0 0 0 1px var(--hairline,rgba(34,26,46,.1)),0 2px 0 rgba(var(--fam-rgb,40,22,68),var(--r432-l,.22)),0 5px 8px -3px rgba(var(--fam-rgb,40,22,68),var(--r432-d,.2)),0 10px 16px -10px rgba(var(--fam-rgb,40,22,68),var(--r432-d7,.14)) !important;
   transform:none !important;transition:transform .25s cubic-bezier(.34,1.35,.64,1),box-shadow .25s ease !important;animation:none !important}
 .ih-lv.r432 .ih-lvk .ih-lvi svg{width:16px;height:16px;display:block}
-.ih-lv.r432 .ih-lvk:not(#ih-z):not(#r432-z):hover .ih-lvi{transform:translateY(-2px) !important;box-shadow:var(--pop-hi,inset 0 1px 0 rgba(255,255,255,.95),0 3.5px 0 rgba(40,22,68,.22),0 7px 9px rgba(40,22,68,.16),0 15px 22px rgba(40,22,68,.11)) !important}
+.ih-lv.r432 .ih-lvk:not(#ih-z):not(#r432-z):hover .ih-lvi{transform:translateY(-2px) !important;box-shadow:inset 0 -1.5px 0 rgba(var(--fam-rgb,40,22,68),.14),0 0 0 1px var(--hairline,rgba(34,26,46,.1)),0 4px 0 rgba(var(--fam-rgb,40,22,68),var(--r432-l,.22)),0 9px 12px -4px rgba(var(--fam-rgb,40,22,68),var(--r432-d,.2)),0 16px 24px -12px rgba(var(--fam-rgb,40,22,68),var(--r432-d7,.14)) !important}
 .ih-lv.r432 .ih-lvk:not(#ih-z):not(#r432-z):active .ih-lvi,.ih-lv.r432 .ih-lvk[aria-checked="true"]:not(#ih-z):not(#r432-z) .ih-lvi{transform:translateY(1px) !important;
-  background:linear-gradient(180deg,var(--r432-tint,var(--accent-softer,#f1ebfa)),var(--card-hi,#ffffff)) !important;box-shadow:var(--seat,inset 0 2px 5px rgba(40,22,68,.22),0 1px 0 rgba(255,255,255,.9)) !important}
+  background:var(--r432-tint,var(--accent-softer,#f1ebfa)) !important;box-shadow:inset 0 2px 5px rgba(var(--fam-rgb,40,22,68),var(--r432-d12,.24)),0 0 0 1px var(--hairline,rgba(34,26,46,.1)) !important}
 .ih-lv.r432 .ih-lvk[aria-checked="true"]:not(#ih-z):not(#r432-z){color:var(--ink-1,#221a2e)}
-.ih-lv.r432 .ih-lvk .ih-lvt:not(#r432-z){display:flex !important;flex-direction:column;align-items:center !important;gap:0;width:100%;text-align:center !important}
+.ih-lv.r432 .ih-lvk .ih-lvt:not(#r432-z){display:flex !important;flex-direction:column;align-items:center !important;gap:0;width:100%;min-height:2.5em;text-align:center !important}  /* two lines kept for every name, so the three jewels stand in one line */
 .ih-lv.r432 .ih-lvk .ih-lvn:not(#r432-z){display:block;color:inherit !important;font:inherit;text-align:center !important}
 .ih-lv.r432 .ih-lvk .ih-lvd{display:none !important}
 .ih-lv.r432 .r432-jewel{flex:none;width:7px;height:7px;border-radius:50%;box-shadow:inset 0 0 0 1.25px var(--ink-3,#6c6579);transition:background .2s,box-shadow .2s}
@@ -29,6 +31,8 @@
 .ih-lv.r432 .ih-lvk:focus-visible{outline:none}
 .ih-lv.r432 .ih-lvk:focus-visible .ih-lvi{outline:2px solid var(--r432-acc,var(--accent,#6a3fb5));outline-offset:3px}
 .r432-line{margin:8px 4px 0;text-align:center;font-size:12.5px;line-height:1.45;color:var(--ink-3,#6c6579);min-height:18px}
+body[data-theme="night"] .ih-lv.r432{--r432-l:.75;--r432-d:.55;--r432-d7:.385;--r432-d12:.66}
+body[data-theme="night"] .ih-lv.r432 .ih-lvk .ih-lvi{--fam-rgb:0,0,0}
 body[data-theme="night"] .ih-lv.r432 .r432-jewel{box-shadow:inset 0 0 0 1.25px rgba(255,255,255,.4)}
 @media (prefers-reduced-motion:reduce){.ih-lv.r432 .ih-lvk .ih-lvi{transition:none !important}.ih-lv.r432 .ih-lvk:not(#ih-z):not(#r432-z):hover .ih-lvi{transform:none !important}}
 body[data-motion="minimal"] .ih-lv.r432 .ih-lvk:not(#ih-z):not(#r432-z):hover .ih-lvi{transform:none !important}

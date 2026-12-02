@@ -1476,7 +1476,7 @@ var LXWAX={violet:{day:{base:[.45,.31,.72],deep:[.22,.13,.43],ink:[.95,.93,1],st
            white:{day:{base:[1,.995,1],deep:[.9,.87,.96],ink:[.36,.21,.66],star:[.46,.31,.8],collar:[.4,.24,.72],pearl:[1,.99,1],side0:"#ebe6f4",side1:"#dcd4ea",amb:.7,dif:.34,cavK:.22},
                   night:{base:[.25,.185,.38],deep:[.1,.068,.17],ink:[.8,.7,.99],star:[.52,.37,.88],collar:[.45,.3,.82],pearl:[.97,.95,1],side0:"#2b2142",side1:"#171226",amb:.46,dif:.68,cavK:.36}}};
 var LXL=(function(){var x=-.5,y=-.62,z=.6,l=Math.sqrt(x*x+y*y+z*z);return [x/l,y/l,z/l];})(),LXH=(function(){var x=LXL[0],y=LXL[1],z=LXL[2]+1,l=Math.sqrt(x*x+y*y+z*z);return [x/l,y/l,z/l];})();
-var LXMONTH=["IANUARII","FEBRUARII","MARTII","APRILIS","MAII","IUNII","IULII","AUGUSTI","SEPTEMBRIS","OCTOBRIS","NOVEMBRIS","DECEMBRIS"];
+var LXMONTH=["IANVARII","FEBRVARII","MARTII","APRILIS","MAII","IVNII","IVLII","AVGVSTI","SEPTEMBRIS","OCTOBRIS","NOVEMBRIS","DECEMBRIS"];   /* 8.26: Inkwell's own spelling (V for U), the family's one form */
 function lxRoman(n){var v=[1000,900,500,400,100,90,50,40,10,9,5,4,1],s=["M","CM","D","CD","C","XC","L","XL","X","IX","V","IV","I"],o="",i;for(i=0;i<v.length;i++)while(n>=v[i]){o+=s[i];n-=v[i];}return o;}
 /* today, in Latin, as Inkwell's seal gives its own: the day, the month and the year (XIII · NOVEMBRIS · MMXXVI) */
 function lxDate(d){d=d||new Date();return lxRoman(d.getDate())+" · "+LXMONTH[d.getMonth()]+" · "+lxRoman(d.getFullYear());}

@@ -38,7 +38,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   ok(h && h.ways === 4 && h.pick, 'Home is the calm hall: four round ways and where she left off', h);
   ok(h && !h.doors && !h.readList && !h.favs, 'no old doors on Home; the reading list and the favourites stay on the New tab', h);
   ok(h && h.medal >= 36 && h.medal <= 42, 'the round ways are small (40 px)', h && h.medal);
-  ok(h && /0px 3px 0px -1px/.test(h.medalSh), 'the round ways wear the earlier, flatter lift (Clavis\'s calm hall)', h && h.medalSh);
+  ok(h && /0px -1\.5px 0px 0px inset/.test(h.medalSh) && /0px 2px 0px 0px/.test(h.medalSh) && !/rgba\(255, 255, 255, 0\.\d+\) 0px 1px 0px 0px inset/.test(h.medalSh),
+    'the round ways wear the matte lift (no lit top edge, a firm two-pixel lip)', h && h.medalSh);
   ok(h && h.tiles >= 1 && h.tiles <= 4 && h.rows === 0 && h.tileW <= 130, 'where she left off: four short tiles at most, no long rows', h);
   ok(h && /\bisl\b|r175-lent/.test(h.seal), 'the hall carries Ingenium\'s own seal (lent from the door), not another app\'s mark', h && h.seal);
   const rings = await p.evaluate(() => { const on = document.querySelector('#page-browser .wb-tab.on'), ks = [...document.querySelectorAll('#page-browser .wb-k[aria-pressed="true"]')];
