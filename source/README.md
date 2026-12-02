@@ -395,18 +395,12 @@ storage and do not show the card.
     python3 rig/t_682_drives.py <ingenium_app.py, patched>            # the app's own functions: 19 checks
     node rig/t_682_drives_page.js <run_app.py api port> <drive folder> # the card, bridged to the app: 16 checks
 
-Phaistos 3.20 (2 December 2026): Schedae's keys in the matte lift, by day and by night.
+Phaistos 3.20 withdrawn (2 December 2026): Schedae's keys taken back out, at her word.
 
-- Her words (2 December 2026): "The sticky notes side menu panel on Phaistos still have the old popped out at rest look on the Blush's
-  theme's dark red Night mode look, please remove it and give it my signature raised upon hover 3D look and animation to match the rest of
-  the app".
-- Pin (or Unpin) and Delete had kept the base page's glossy pill in every look (a lit top edge, a dark inner foot and four shadows at rest),
-  and the filter's key and tiles a lift of their own. design.css now gives every Schedae key the browser's lift (r428's --wbc-pop,
-  --wbc-pop-hi and --wbc-seat, 3.17), with the browser's own values in each look: by night the browser's key faces (navy, and in Blush
-  the dark red), by day each key's own face. Chosen tiles are seated, with no gold ring. New note is the app's own gold key
-  (--px-gold-pop, --px-gold-hi, --px-gold-down); in Blush by day its lip had stayed light blue.
-- Checked in the built page, Light blue and Blush, by day and by night: the keys' rest, hover (two pixels up, a four-pixel lip) and the
-  values against the browser's keys. Made from the Gift edition of Ingenium 8.28.
+- Her words (2 December 2026): "I did not ask you to mess with the Schedae panel, revert what you did now please." The 3.20 sources
+  (17220f2: Schedae's keys in the matte lift, New note's gold lip in Blush) are reverted, and the four Phaistos repositories are back
+  to 3.19's page byte for byte; the 3.20 builds were cancelled. Schedae stays as it was in 3.19 until she asks for a change to it.
+- 3.20 is never used again: the next Phaistos is 3.21 (make_phaistos.py's VERSION).
 
 Ingenium 8.28 (2 December 2026): Instrumenta, the tools of the studio (Phaistos 3.19 too).
 
