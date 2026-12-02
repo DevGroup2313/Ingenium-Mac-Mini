@@ -31,7 +31,11 @@ function host(float) { return `(() => { const S = { next: 1, info: {}, active: 0
   window.__mock = S; })()`; }
 async function enter(p) {
   await p.waitForFunction(() => window.__ingReady === true && window.IngBrowser, null, { timeout: 600000 }); await sleep(2500);
+  /* 8.27: the terms agreed first, as she has agreed them (the veil otherwise stands over the page) */
+  await p.evaluate(() => { const cb = [...document.querySelectorAll('input[type=checkbox]')].find(x => x.offsetParent && /agree/i.test((x.closest('label') || x.parentElement || {}).textContent || '')); if (cb && !cb.checked) cb.click(); });
+  await p.evaluate(() => { const k = [...document.querySelectorAll('button')].find(x => /^(I agree)$/.test(x.textContent.trim()) && x.offsetParent); if (k) k.click(); }); await sleep(900);
   await p.evaluate(() => { const k = [...document.querySelectorAll('button')].find(x => /^(Enter|Come in)$/.test(x.textContent.trim()) && x.offsetParent); if (k) k.click(); try { tourEnd(); } catch (e) {} });
+  await p.evaluate(() => { const k = document.querySelector('#sioStage .sio-orb'); if (k) k.click(); }); await sleep(1500); await p.evaluate(() => { try { tourEnd(); } catch (e) {} });
   await sleep(800); }
 const last = (p, kind) => p.evaluate(k => __mock.calls.filter(c => c[0] === k).slice(-1)[0] || null, kind);
 (async () => {

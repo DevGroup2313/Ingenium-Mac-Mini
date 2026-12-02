@@ -395,7 +395,7 @@ storage and do not show the card.
     python3 rig/t_682_drives.py <ingenium_app.py, patched>            # the app's own functions: 19 checks
     node rig/t_682_drives_page.js <run_app.py api port> <drive folder> # the card, bridged to the app: 16 checks
 
-Ingenium 8.27 (2 December 2026): the browser's side keys back, in their own column; no arrow key at the head of the tabs; where she left off
+Ingenium 8.27 (2 December 2026): the browser's side keys back, standing on its page as on Clavis's; no arrow key at the head of the tabs; where she left off
 in tiles of one size; amethyst fold dots and each model's own colour; a record of the browser in About.
 
 - Her words (2 December 2026): "the side buttons are all missing from the web browser page"; "The logo engine button already takes me back
@@ -404,10 +404,15 @@ in tiles of one size; amethyst fold dots and each model's own colour; a record o
   navigation bar lavender or amethyst inside of Ingenium to fit better with the app's colour palette ... for the "Your Models" button ...
   give them their own colours that they have inside of the app"; "Ingenium's and Phaistos' web browsers are really slow and do not always
   open the website".
-- `r428.js`: in the full window (html.wb-full) the side keys (#fabNote and its column) stay in view on a Mac or a PC (wider than 760 px),
-  and the browser stops 66 px short of the right edge so they keep a column of their own (on a phone the browser covers the screen and
-  the keys float as on every page). The strip's head is the logo and the name only (brand(): no .wb-bback); on a phone, where the name is
-  hidden, the logo is the way back. Where she left off: each short tile 118 by 92 px, its title kept to two lines, its time at the foot.
+- Her words, of a first try that gave the keys a column of their own: "I don't want the side buttons to outside of the page. I want them
+  to be a part of the web browser's page the same way it is on Clavis' web browser."
+- `r428.js`: in the full window (html.wb-full) the browser covers the whole window and the side keys (.rail-btn, z-index 130) stand on its
+  page, as Clavis's side buttons stand on its own; the browser's pages keep 64 px clear at each side on a Mac or a PC; a site's view stops
+  SIDE_W (64 px, Clavis's tabs.js) short of the right edge unless the page floats over the site (sideW(), html.wb-sidekeys, the still
+  picture likewise), so no site covers the keys; and what covers a site is measured against the site's own place (siteBox()), so the keys
+  never hold a site under its still picture. Inside the app (its page at 127.0.0.1 with the app's ?b= mark) a site asked for while the
+  bridge is still starting waits for pywebviewready (eight seconds at most) instead of going to another browser (inDesk(), bridge()).
+  The strip's head is the logo and the name only (brand(): no .wb-bback); on a phone, where the name is hidden, the logo is the way back. Where she left off: each short tile 118 by 92 px, its title kept to two lines, its time at the foot.
   A record of the browser for About's What is running (browserLines(), added once to ingDiagLines): how long the tab host took to answer
   tabs_hello, and for the last six sites opened, how long each took to finish loading or the error it gave, and whether it was resting
   under its still picture; only the site's host name, only in memory. IngBrowser.record() for tests.
@@ -415,8 +420,10 @@ in tiles of one size; amethyst fold dots and each model's own colour; a record o
   from that model's swatch in the side bar (its bubble or its plain colour).
 - Phaistos 3.18 carries all of it (Phaistos's golden Phi and its name are the way back), and in Mentes the Health cards no longer light up
   under the pointer: each rises three pixels, by day and by night, in Light blue and in Blush (design.css).
-- Tests: `node rig/t_826_full.js <page url> <out folder>` (19 checks, now for 8.27); `node rig/t_826_browser.js <page url> <out folder>`
-  (16 checks).
+- Tests: `node rig/t_827_side.js <page url> <out folder>` (13 checks: the keys on the page at two widths, a site's view clear of them, a
+  late bridge, no wait outside the app); `node rig/t_826_full.js` (19 checks, now for 8.27); `node rig/t_822_browser.js` (22 checks,
+  brought to 8.27: the terms agreed first, the Home's ways, the side keys' band); `node rig/t_826_browser.js` (16 checks). The 8.24 test
+  `t_824_pages.js` describes the Home and keys that 8.26 replaced.
 
 Ingenium 8.26 (2 December 2026): the browser fills the window, with a way back to the app; every key in the matte raised lift she chose; the
 browser's Home a calm hall and its New tab one shelf; Your level three round medallions; no rings.

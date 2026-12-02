@@ -428,16 +428,22 @@ body[data-motion="minimal"] #page-browser .nt-grid.editing .nt-tile{animation:no
    Phaistos' browsers fill the entire page on the app. I want them to look and behave like proper web browsers but with more enhanced
    features and a much more refined and polished look." Laid out as Clavis lays out its own (src/clavis.css, build 147: the tab strip at the
    very top of the window, the address under it, the page filling the rest): while the browser is the page open it covers the whole window
-   (html.wb-full); the app's top bar, its side navigation and its foot are out of view and out of reach (8.27: the side keys stay, in their own column);
+   (html.wb-full); the app's top bar, its side navigation and its foot are out of view and out of reach (8.27: the side keys stay, standing on the browser's own page as on Clavis's);
    the head of the strip (the app's own logo and its name) is the way back to the page she came from, as the tab at the head of Clavis's strip brings
    Clavis's own page. The sticky notes still float over the page (#notesLayer stands above it), and the browser's menu (⋯) carries the way
    back, Schedae's quick notes and Day or night. Nothing slides when the browser opens: it is laid at once, so a site's own view is placed
    exactly where the page shows it. */
 html.wb-full,html.wb-full body{overflow:hidden !important;overscroll-behavior:none}
 html.wb-full .topbar,html.wb-full .shell > .dock,html.wb-full .main > :not(#page-browser){visibility:hidden !important;pointer-events:none !important}
-/* 8.27: the side keys stay, in a column of their own at the right of the browser, as Clavis keeps its side buttons (her words, 2 December 2026:
-   "the side buttons are all missing from the web browser page") */
-@media (min-width:761px){html.wb-full body #page-browser.active{right:66px !important}}
+/* 8.27: the side keys stay, standing on the browser's own page as Clavis's side buttons stand on its page (her words, 2 December 2026: "the
+   side buttons are all missing from the web browser page"; then, of a separate column: "I don't want the side buttons to outside of the page.
+   I want them to be a part of the web browser's page the same way it is on Clavis' web browser"). The browser covers the whole window; the
+   keys (.rail-btn, z-index 130) float on its page; the browser's own pages keep clear of them; and a site's view stops SIDE_W short of the
+   right edge (Clavis's tabs.js: SIDE_W=64, the hole's right unless the page floats over the site), so no site ever covers them. */
+@media (min-width:761px){
+  html.wb-full #page-browser.active .wb-start,html.wb-full #page-browser.active .wb-ewrap{padding-left:64px !important;padding-right:64px !important;box-sizing:border-box}
+  html.wb-full #page-browser.active .wb-histv{padding-right:64px !important;box-sizing:border-box}
+  html.wb-full.wb-sidekeys #page-browser .wb-snap{right:64px;width:auto}}
 html.wb-full #page-browser.active{position:fixed !important;inset:0 !important;z-index:115;width:auto !important;max-width:none !important;height:auto !important;min-height:0 !important;
   margin:0 !important;padding:0 !important;gap:0 !important;border-radius:0 !important;background:transparent;animation:none !important;transform:none !important}
 html.wb-full #page-browser .wb-top{position:relative;z-index:2;border-radius:0 !important;border-width:0 0 1px !important;padding:8px 14px 9px;gap:7px}
@@ -554,9 +560,19 @@ function recOpen(u){var r={host:hostOf(u)||"a site",t0:Date.now(),id:0,t1:0,t2:0
 function recBy(id){for(var i=0;i<REC.length;i++)if(REC[i].id===id)return REC[i];return null;}
 function secs(ms){return ms<1000?ms+" ms":(ms/1000).toFixed(1)+" s";}
 function browserLines(){var now=Date.now(),out=["The browser's tab host: "+(NATIVE?"answering"+(HELLO_MS>=0?" (in "+secs(HELLO_MS)+")":""):hostable()?(HELLO_FAIL?"did not answer ("+HELLO_FAIL+" times)":"not asked yet"):"none here (sites open in the device's own browser)")];
-  REC.slice(0,6).forEach(function(r){out.push("The browser, "+r.host+": "+(r.err?"did not open ("+r.err+")":r.t3?"opened in "+secs(r.t3-r.t0):r.t1?"still opening after "+secs(now-r.t0):"the tab host has not answered")+(r.low?", resting under its still picture":""));});
+  REC.slice(0,6).forEach(function(r){out.push("The browser, "+r.host+": "+(r.apart?"opened in the device's own browser (no tab host here)":r.err?"did not open ("+r.err+")":r.t3?"opened in "+secs(r.t3-r.t0):r.t1?"still opening after "+secs(now-r.t0):"the tab host has not answered")+(r.low?", resting under its still picture":""));});
   return out;}
-function hello(){if(NATIVE)return Promise.resolve(true);if(HELLO)return HELLO;if(!hostable())return Promise.resolve(false);var h0=Date.now();
+/* 8.27: a site asked for while the desktop app's bridge is still starting is no longer sent away: inside the app (its page served at the
+   computer's own address with the app's mark, ingenium_app.py: "http://127.0.0.1:%d/%s?b=%s") the browser waits for the bridge
+   (pywebviewready), eight seconds at most, before it gives up on its own tabs; anywhere else it never waits */
+function inDesk(){try{return location.protocol==="http:"&&/^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname)&&/[?&]b=/.test(location.search);}catch(e){return false;}}
+var BRIDGE=null;
+function bridge(ms){if(hostable())return Promise.resolve(true);if(!inDesk())return Promise.resolve(false);if(BRIDGE)return BRIDGE;
+  BRIDGE=new Promise(function(res){var done=false,t0=Date.now();function fin(v){if(done)return;done=true;BRIDGE=null;res(v);}
+    try{W.addEventListener("pywebviewready",function(){setTimeout(function(){fin(hostable());},0);});}catch(e){}
+    (function poll(){if(done)return;if(hostable())return fin(true);if(Date.now()-t0>ms)return fin(false);setTimeout(poll,150);})();});return BRIDGE;}
+function hello(){if(NATIVE)return Promise.resolve(true);if(HELLO)return HELLO;if(!hostable()){if(!inDesk())return Promise.resolve(false);
+    return bridge(8000).then(function(ok){return ok?hello():false;});}var h0=Date.now();
   HELLO=call("tabs_hello").then(function(s){HELLO=null;if(!s||!s.ok){HELLO_FAIL++;return false;}HELLO_MS=Date.now()-h0;NATIVE=true;FEAT=s.features||{};PLATFORM=s.platform||"";sync(s);theme();paint();return true;});return HELLO;}
 
 /* ---------- what is open ----------
@@ -875,8 +891,8 @@ function goTo(v){var a=asAddress(v),t=cur(),priv=!!(t&&t.private&&t.internal!=="
 function openHere(u){var t=cur();if(!safe(u))return;
   if(NATIVE&&t&&!t.internal&&VIEW==="site"){var c=clean(safe(u),t.private);upsert({id:t.id,url:c,loading:true,err:""});call("tabs_load",t.id,c);saveSession();paint();return;}
   openUrl(u,{private:!!(t&&t.private&&t.internal==="newtab"),replace:t&&t.internal==="newtab"?t.id:0});}
-function openUrl(u,o){o=o||{};u=safe(u);if(!u){say(T.refused);return Promise.resolve(0);}var rec=recOpen(u);
-  if(!NATIVE)return hello().then(function(ok){if(ok)return openUrl(u,o);apart(clean(u,o.private||privNext));return 0;});
+function openUrl(u,o){o=o||{};u=safe(u);if(!u){say(T.refused);return Promise.resolve(0);}var rec=o.__rec||recOpen(u);
+  if(!NATIVE){o.__rec=rec;return hello().then(function(ok){if(ok)return openUrl(u,o);rec.apart=true;apart(clean(u,o.private||privNext));return 0;});}
   var priv=!!o.private&&!!FEAT.private;u=clean(u,priv);
   return call("tabs_open",u,o.active!==false,priv).then(function(id){rec.t1=Date.now();rec.id=id||0;if(!id){rec.err="the tab host refused it";say(T.refused);return 0;}
     var at=-1,r=o.replace?byId(o.replace):null;if(r&&r.internal==="newtab"){at=list.indexOf(r);list.splice(at,1);}
@@ -1026,8 +1042,13 @@ function size(){if(!sec||!VIS)return;var r=sec.getBoundingClientRect(),top=r.top
    picture (which scrolls with the page), and stands again once its place is whole */
 function barBottom(){if(D.documentElement.classList.contains("wb-full"))return 0;var b=D.querySelector(".topbar");if(!b)return 0;var r=b.getBoundingClientRect();return r.bottom>0?r.bottom:0;}
 function whole(){if(!hole)return false;var r=hole.getBoundingClientRect();return r.top>=barBottom()-2&&r.bottom<=innerHeight+2&&r.height>40;}
+/* 8.27: the width the side keys keep at the right of a site's view (Clavis's SIDE_W): in the full window on a Mac or a PC, unless the page
+   floats over the site (then the keys stand over the site itself, as Clavis does on the Mac) */
+var SIDE_W=64,LASTRECT=null;
+function sideW(){return D.documentElement.classList.contains("wb-full")&&innerWidth>760&&!FEAT.float?SIDE_W:0;}
 function layout(){if(layT)return;layT=requestAnimationFrame(function(){layT=0;size();if(!frame()){lastSent="";ground(false);if(VIS)unwatch();return;}
-  var r=hole.getBoundingClientRect(),z=zoomZ(),rect={x:Math.round((r.left+1)*z),y:Math.round((r.top+1)*z),w:Math.max(0,Math.round((r.width-2)*z)),h:Math.max(0,Math.round((r.height-2)*z)),dpr:ratio()};
+  var r=hole.getBoundingClientRect(),z=zoomZ(),side=sideW(),rect={x:Math.round((r.left+1)*z),y:Math.round((r.top+1)*z),w:Math.max(0,Math.round((r.width-2-side)*z)),h:Math.max(0,Math.round((r.height-2)*z)),dpr:ratio()};
+  D.documentElement.classList.toggle("wb-sidekeys",side>0);LASTRECT=rect;
   var k=JSON.stringify(rect);if(whole()&&k!==lastSent){lastSent=k;call("tabs_layout",rect);}ground(!!FEAT.float&&whole());watch();check();});}
 /* the Mac: the page clear where the site shows; its ground painted everywhere else */
 var groundEl=null;
@@ -1049,7 +1070,10 @@ function hits(e,hr){if(!shown(e))return false;var r=e.getBoundingClientRect();re
    floating over the site, as Clavis counts its pinned notes (src/tabs.js, build 155) */
 function take(e,hr,out,depth){var st;try{st=getComputedStyle(e);}catch(x){return;}if(st.display==="none"||st.visibility==="hidden")return;
   if(st.pointerEvents!=="none"){if(hits(e,hr))out.push(e);return;}if(depth>8)return;for(var j=0;j<e.children.length;j++)take(e.children[j],hr,out,depth+1);}
-function covers(){var out=[];if(!hole)return out;var hr=hole.getBoundingClientRect(),kids=D.body.children;
+/* 8.27: what covers the site is measured against the site's own place (the view less the band the side keys keep at its right), so the
+   side keys standing on the page never count as covering it (else, on Windows, every site would rest under its still picture) */
+function siteBox(){var r=hole.getBoundingClientRect(),sw=sideW();return {left:r.left,top:r.top,right:r.right-sw,bottom:r.bottom,width:Math.max(0,r.width-sw),height:r.height};}
+function covers(){var out=[];if(!hole)return out;var hr=siteBox(),kids=D.body.children;
   for(var i=0;i<kids.length;i++){var e=kids[i],tg=e.tagName;if(tg==="SCRIPT"||tg==="STYLE"||tg==="LINK"||tg==="TEMPLATE"||tg==="NOSCRIPT"||SKIP[e.id]||(e.classList&&e.classList.contains("shell")))continue;
     take(e,hr,out,0);}
   var inner=D.querySelectorAll(".shell [role=menu],.shell [role=listbox],.shell [role=dialog],.shell .dd-list");for(var j=0;j<inner.length;j++)if(!sec.contains(inner[j])&&hits(inner[j],hr))out.push(inner[j]);
@@ -1059,7 +1083,7 @@ function setLowered(on){if(on===lowered)return;lowered=on;if(!hole)return;
   if(on){hole.classList.add("lowered");call("tabs_lower",true);}
   else{call("tabs_lower",false).then(function(){setTimeout(function(){if(!lowered){hole.classList.remove("lowered");snap.removeAttribute("src");}},80);});}}
 var solidT=0,lastSolid="";
-function solids(){var z=zoomZ(),vw=innerWidth,vh=innerHeight,modal=false,hr=hole.getBoundingClientRect(),rects=covers().map(function(e){var r=e.getBoundingClientRect();
+function solids(){var z=zoomZ(),vw=innerWidth,vh=innerHeight,modal=false,hr=siteBox(),rects=covers().map(function(e){var r=e.getBoundingClientRect();
     if(r.left<=hr.left+2&&r.top<=hr.top+2&&r.right>=hr.right-2&&r.bottom>=hr.bottom-2)modal=true;
     return [Math.floor(r.left*z),Math.floor(r.top*z),Math.ceil(r.width*z),Math.ceil(r.height*z)];});
   if(modal)rects=[[0,0,Math.ceil(vw*z),Math.ceil(vh*z)]];return {rects:rects.slice(0,64),modal:modal};}
@@ -1164,7 +1188,7 @@ wrapDiag();
 setInterval(function(){try{nav0();if(typeof W.go==="function"&&!W.go.__r428)wrapGo();wrapDiag();}catch(e){}},3000);
 W.IngBrowser={open:function(u){try{W.go("browser");}catch(e){}return openUrl(u,{});},list:function(){return list.slice();},active:function(){return active;},view:function(){return VIEW;},
   native:function(){return NATIVE;},features:function(){return FEAT;},data:function(){return DATA;},asAddress:asAddress,searchUrl:searchUrl,go:goTo,home:home,newTab:newTab,history:showHistory,
-  clearSheet:clearSheet,full:function(){return D.documentElement.classList.contains("wb-full");},toApp:toApp,cameFrom:function(){return CAME;},record:function(){return browserLines();},lowered:function(){return lowered;},solids:function(){return frame()?solids():null;},covers:function(){return covers().length;},layoutSent:function(){return lastSent;},
+  clearSheet:clearSheet,full:function(){return D.documentElement.classList.contains("wb-full");},toApp:toApp,cameFrom:function(){return CAME;},siteRect:function(){return LASTRECT;},record:function(){return browserLines();},lowered:function(){return lowered;},solids:function(){return frame()?solids():null;},covers:function(){return covers().length;},layoutSent:function(){return lastSent;},
   /* 8.23 */
   show:showTab,close:closeTab,clean:function(u){return clean(u,true);},reopenLast:reopenLast,last:function(){return lastLeft();},customise:function(){var b=sec&&sec.querySelector(".nt-custom");if(b)customise(b);},
   read:{list:function(){return DATA.read.slice();},toggle:readToggle,has:isRead},

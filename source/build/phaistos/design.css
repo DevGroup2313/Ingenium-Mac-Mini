@@ -1354,4 +1354,4 @@ html[data-phx-pal="blush"] body[data-theme="night"] #healthBox .hl-row:not(#phx-
   box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 4px 0 #120103,0 14px 24px rgba(10,0,2,.55) !important}
 html body[data-motion="minimal"] #healthBox .hl-row:not(#phx-z):not(#phx-z2):hover,html[data-phx-pal="blush"] body[data-motion="minimal"][data-theme="night"] #healthBox .hl-row:not(#phx-z):not(#phx-z2):hover{transform:none !important}
 @media (prefers-reduced-motion:reduce){html body #healthBox .hl-row:not(#phx-z):not(#phx-z2):hover,html[data-phx-pal="blush"] body[data-theme="night"] #healthBox .hl-row:not(#phx-z):not(#phx-z2):hover{transform:none !important}}
-/* 3.18: the folded Your models' dots in each model's own colour (Ingenium 8.27's r431); the browser's side keys in their own column (r428) */
+/* 3.18: the folded Your models' dots in each model's own colour (r431); the browser's side keys standing on its own page, as Clavis's do (r428) */

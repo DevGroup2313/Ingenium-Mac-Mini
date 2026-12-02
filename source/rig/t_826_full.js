@@ -28,15 +28,15 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const nm = sec.querySelector('.wb-brand .wb-bname');
     return { full: H.classList.contains('wb-full'), rect: [r.left, r.top, r.width, r.height].map(Math.round), top: [top.left, top.top, top.width, top.height].map(Math.round),
       hole: [hole.left, hole.top, hole.width, hole.height].map(Math.round), topbar: vis('.topbar'), dock: vis('.shell > .dock'), rail: vis('#fabNote'), chev: vis('#railChevron'), foot: vis('#ingColophon'),
-      atDock: at(100, 300), atBar: at(700, 20), atRail: at(1400, 700), railLeft: Math.round(document.getElementById('fabNote').getBoundingClientRect().left), back: !sec.querySelector('.wb-brand .wb-bback') && !!sec.querySelector('.wb-brand .wb-bname'), tip: nm ? nm.title : '', name: nm ? nm.textContent : '',
+      atDock: at(100, 300), atBar: at(700, 20), atRail: at(1400, 700), keysOnTop: [...document.querySelectorAll('.rail-btn')].filter(k => k.getBoundingClientRect().width > 0 && getComputedStyle(k).visibility !== 'hidden').map(k => { const q = k.getBoundingClientRect(), e = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2); return !!(e && (e === k || k.contains(e))); }), railLeft: Math.round(document.getElementById('fabNote').getBoundingClientRect().left), back: !sec.querySelector('.wb-brand .wb-bback') && !!sec.querySelector('.wb-brand .wb-bname'), tip: nm ? nm.title : '', name: nm ? nm.textContent : '',
       scrollH: document.scrollingElement.scrollHeight, overflow: getComputedStyle(document.body).overflow, last: window.IngBrowser.cameFrom(), api: window.IngBrowser.full() };
   });
   ok(f.full && f.api, 'the browser takes the window (html.wb-full)', f);
-  ok(f.rect.join() === '0,0,1374,900', 'the browser covers the window, the side keys keeping their own column at the right (8.27)', f.rect);
-  ok(f.top[1] === 0 && f.top[2] === 1374, 'the strip and the address stand at the very top, edge to edge', f.top);
-  ok(f.hole[0] === 0 && f.hole[2] === 1374 && Math.abs(f.hole[1] + f.hole[3] - 900) <= 1 && Math.abs(f.hole[1] - (f.top[1] + f.top[3])) <= 1, 'the page fills the rest of the window', { hole: f.hole, top: f.top });
+  ok(f.rect.join() === '0,0,1440,900', 'the browser covers the whole window, the side keys standing on its page as on Clavis\'s (8.27)', f.rect);
+  ok(f.top[1] === 0 && f.top[2] === 1440, 'the strip and the address stand at the very top, edge to edge', f.top);
+  ok(f.hole[0] === 0 && f.hole[2] === 1440 && Math.abs(f.hole[1] + f.hole[3] - 900) <= 1 && Math.abs(f.hole[1] - (f.top[1] + f.top[3])) <= 1, 'the page fills the rest of the window', { hole: f.hole, top: f.top });
   ok(f.topbar === 'hidden' && f.dock === 'hidden' && f.rail === 'visible' && f.foot === 'hidden', 'the top bar, the side navigation and the foot out of view; the side keys in view (8.27)', f);
-  ok(f.atDock && f.atBar && !f.atRail && f.railLeft >= 1374, 'where the side bar and the top bar stood, the browser answers; the side keys stand in their own column', f);
+  ok(f.atDock && f.atBar && f.keysOnTop.length >= 4 && f.keysOnTop.every(Boolean) && f.railLeft >= 1374, 'where the side bar and the top bar stood, the browser answers; the side keys stand on its page, each in reach', f);
   ok(f.back && /^Back to Ingenium: Chat$/.test(f.tip) && /ingenium/i.test(f.name), 'the logo and the name are the way back, named with the page she came from; no arrow key (8.27)', f);
   const dl = await p.evaluate(() => { const d = document.querySelector('#page-browser .nh-hall .nt-day'), sl = document.querySelector('#page-browser .wb-brand .wb-bseal'), nm = document.querySelector('#page-browser .wb-brand .wb-bname');
     const disc = sl.querySelector('.isl') || sl.firstElementChild || sl; return { day: d ? d.textContent.trim() : '', gap: Math.round(nm.getBoundingClientRect().left - disc.getBoundingClientRect().right) }; });
@@ -83,7 +83,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   /* the side bar's Browser key opens it again, whole */
   await p.evaluate(() => document.querySelector('.nav-btn[data-page="browser"]').click()); await sleep(1200);
   const w3 = await p.evaluate(() => { const r = document.getElementById('page-browser').getBoundingClientRect(); return [r.left, r.top, r.width, r.height].map(Math.round).join(); });
-  ok(w3 === '0,0,1374,900', 'opened again from the side bar, it covers the window beside the side keys', w3);
+  ok(w3 === '0,0,1440,900', 'opened again from the side bar, it covers the whole window', w3);
   /* a phone */
   await p.setViewportSize({ width: 390, height: 844 }); await sleep(1200);
   const ph = await p.evaluate(() => { const r = document.getElementById('page-browser').getBoundingClientRect(), b = document.querySelector('#page-browser .wb-bseal').getBoundingClientRect(); const sw = document.documentElement.scrollWidth;
