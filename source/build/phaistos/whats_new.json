@@ -2,6 +2,14 @@
   "_about": "Phaistos's own What is new, newest first, in Phaistos's own words (it names no other app). make_phaistos.py puts it in place of the list the page it is made from carries, and makes nothing when the version it makes has no line here, or a line names a later version.",
   "lines": [
     [
+      "3.20",
+      "Schedae's keys (Pin or Unpin, Delete, and the filter's key and tiles) no longer stand out shining at rest: they rest plain and seated, rise under the pointer and settle when pressed, as every other key in Phaistos does. By night in Blush's dark red and in Light blue's navy, and by day in both."
+    ],
+    [
+      "3.20",
+      "In Blush by day, the edge beneath New note is rose, as the rest of the key is, instead of light blue."
+    ],
+    [
       "3.19",
       "Instrumenta, a new page among the Minds: your tools. It opens on a golden disc turning above the still pool, its spiral stamped with the signs of your programs and the Phi at its heart; drag it to turn it, point at a sign to name its tool, press it to send a ring across the water."
     ],

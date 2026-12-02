@@ -395,6 +395,19 @@ storage and do not show the card.
     python3 rig/t_682_drives.py <ingenium_app.py, patched>            # the app's own functions: 19 checks
     node rig/t_682_drives_page.js <run_app.py api port> <drive folder> # the card, bridged to the app: 16 checks
 
+Phaistos 3.20 (2 December 2026): Schedae's keys in the matte lift, by day and by night.
+
+- Her words (2 December 2026): "The sticky notes side menu panel on Phaistos still have the old popped out at rest look on the Blush's
+  theme's dark red Night mode look, please remove it and give it my signature raised upon hover 3D look and animation to match the rest of
+  the app".
+- Pin (or Unpin) and Delete had kept the base page's glossy pill in every look (a lit top edge, a dark inner foot and four shadows at rest),
+  and the filter's key and tiles a lift of their own. design.css now gives every Schedae key the browser's lift (r428's --wbc-pop,
+  --wbc-pop-hi and --wbc-seat, 3.17), with the browser's own values in each look: by night the browser's key faces (navy, and in Blush
+  the dark red), by day each key's own face. Chosen tiles are seated, with no gold ring. New note is the app's own gold key
+  (--px-gold-pop, --px-gold-hi, --px-gold-down); in Blush by day its lip had stayed light blue.
+- Checked in the built page, Light blue and Blush, by day and by night: the keys' rest, hover (two pixels up, a four-pixel lip) and the
+  values against the browser's keys. Made from the Gift edition of Ingenium 8.28.
+
 Ingenium 8.28 (2 December 2026): Instrumenta, the tools of the studio (Phaistos 3.19 too).
 
 - Her words (2 December 2026): "build into Ingenium and Phaistos the ability to download tools and resources from the web"; of the previews:

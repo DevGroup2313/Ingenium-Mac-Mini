@@ -1355,3 +1355,31 @@ html[data-phx-pal="blush"] body[data-theme="night"] #healthBox .hl-row:not(#phx-
 html body[data-motion="minimal"] #healthBox .hl-row:not(#phx-z):not(#phx-z2):hover,html[data-phx-pal="blush"] body[data-motion="minimal"][data-theme="night"] #healthBox .hl-row:not(#phx-z):not(#phx-z2):hover{transform:none !important}
 @media (prefers-reduced-motion:reduce){html body #healthBox .hl-row:not(#phx-z):not(#phx-z2):hover,html[data-phx-pal="blush"] body[data-theme="night"] #healthBox .hl-row:not(#phx-z):not(#phx-z2):hover{transform:none !important}}
 /* 3.18: the folded Your models' dots in each model's own colour (r431); the browser's side keys standing on its own page, as Clavis's do (r428) */
+/* 3.20: Schedae's keys in the signature matte lift, by day and by night, in Light blue and in Blush (her words, 2 December 2026: "The sticky
+   notes side menu panel on Phaistos still have the old popped out at rest look on the Blush's theme's dark red Night mode look, please
+   remove it and give it my signature raised upon hover 3D look and animation to match the rest of the app"). Pin (or Unpin) and Delete
+   had kept the base page's glossy pill in every look (a lit top edge, a dark inner foot and four shadows at rest), and the filter's keys and
+   tiles a lift of their own. Now each is the browser's lift, the one she chose (3.17; r428's --wbc-pop, --wbc-pop-hi and --wbc-seat), in each
+   palette's own colours, the same values: a plain face, a fine rim, a firm two-pixel lip and a soft shadow at rest; two pixels higher on a
+   four-pixel lip under the pointer; seated when pressed or chosen, with no ring. By day each key keeps its own face. New note is the app's
+   own gold key (--px-gold-pop, --px-gold-hi, --px-gold-down), whose lip in Blush by day had stayed light blue. */
+html body:not([data-theme="night"]) #schedaePanel:not(#phx-z){--sch-b:#edf3f9;--sch-edge:rgba(40,80,130,.16);--sch-f:28,52,84;--sch-l:.2;--sch-d:.18;--sch-d7:.126;--sch-d12:.216}
+html[data-phx-pal="blush"] body:not([data-theme="night"]) #schedaePanel:not(#phx-z){--sch-b:#f6f0f1;--sch-edge:rgba(123,47,60,.16);--sch-f:72,36,46;--sch-l:.2;--sch-d:.17;--sch-d7:.119;--sch-d12:.204}
+html body[data-theme="night"] #schedaePanel:not(#phx-z){--sch-a:#1c3355;--sch-b:#152a48;--sch-edge:rgba(226,205,147,.15);--sch-f:2,8,18;--sch-l:.8;--sch-d:.55;--sch-d7:.385;--sch-d12:.66}
+html[data-phx-pal="blush"] body[data-theme="night"] #schedaePanel:not(#phx-z){--sch-a:#330508;--sch-b:#2a0407;--sch-edge:rgba(226,205,147,.15);--sch-f:10,0,2;--sch-l:.8;--sch-d:.55;--sch-d7:.385;--sch-d12:.66}
+html body[data-theme="night"] #schedaePanel :is(.sch-btn,.sch-fkey,.sch-tile,.sch-opt,.sch-px,.sch-clear):not(#phx-z):not(#phx-z2){background:var(--sch-a) !important}
+html body #schedaePanel :is(.sch-btn,.sch-fkey,.sch-tile,.sch-opt,.sch-px,.sch-clear):not(#phx-z):not(#phx-z2){transform:translateY(0);
+  box-shadow:inset 0 -1.5px 0 rgba(var(--sch-f),.14),0 0 0 1px var(--sch-edge),0 2px 0 rgba(var(--sch-f),var(--sch-l)),0 5px 8px -3px rgba(var(--sch-f),var(--sch-d)),0 10px 16px -10px rgba(var(--sch-f),var(--sch-d7)) !important;
+  transition:transform .16s cubic-bezier(.34,1.35,.64,1),box-shadow .16s ease,background-color .16s ease !important}
+html body #schedaePanel :is(.sch-btn,.sch-fkey,.sch-tile,.sch-opt,.sch-px,.sch-clear):not(#phx-z):not(#phx-z2):hover{transform:translateY(-2px) !important;
+  box-shadow:inset 0 -1.5px 0 rgba(var(--sch-f),.14),0 0 0 1px var(--sch-edge),0 4px 0 rgba(var(--sch-f),var(--sch-l)),0 9px 12px -4px rgba(var(--sch-f),var(--sch-d)),0 16px 24px -12px rgba(var(--sch-f),var(--sch-d7)) !important}
+html body #schedaePanel :is(.sch-btn,.sch-fkey,.sch-tile,.sch-opt,.sch-px,.sch-clear):not(#phx-z):not(#phx-z2):active,html body #schedaePanel .sch-tile[aria-expanded="true"]:not(#phx-z):not(#phx-z2),
+html body #schedaePanel .sch-opt[aria-checked="true"]:not(#phx-z):not(#phx-z2),html body #schedaePanel .sch-fkey[aria-expanded="true"]:not(#phx-z):not(#phx-z2){transform:translateY(1px) !important;
+  background:var(--sch-b) !important;box-shadow:inset 0 2px 5px rgba(var(--sch-f),var(--sch-d12)),0 0 0 1px var(--sch-edge) !important}
+html body #schedaePanel :is(.sch-btn,.sch-fkey,.sch-tile,.sch-opt,.sch-px,.sch-clear):not(#phx-z):not(#phx-z2):active{transition-duration:.06s !important}
+html body #schedaePanel .gem-go.newnote:not(#phx-z):not(#phx-z2){transform:translateY(0);box-shadow:var(--px-gold-pop) !important;
+  transition:transform .16s cubic-bezier(.34,1.35,.64,1),box-shadow .16s ease !important}
+html body #schedaePanel .gem-go.newnote:not(#phx-z):not(#phx-z2):hover{transform:translateY(-2px) !important;box-shadow:var(--px-gold-hi) !important}
+html body #schedaePanel .gem-go.newnote:not(#phx-z):not(#phx-z2):active{transform:translateY(1px) !important;box-shadow:var(--px-gold-down) !important;transition-duration:.06s !important}
+html body[data-motion="minimal"] #schedaePanel :is(.sch-btn,.sch-fkey,.sch-tile,.sch-opt,.sch-px,.sch-clear):hover,html body[data-motion="minimal"] #schedaePanel .gem-go.newnote:hover{transform:none !important}
+@media (prefers-reduced-motion:reduce){html body #schedaePanel :is(.sch-btn,.sch-fkey,.sch-tile,.sch-opt,.sch-px,.sch-clear):hover,html body #schedaePanel .gem-go.newnote:hover{transform:none !important}}
