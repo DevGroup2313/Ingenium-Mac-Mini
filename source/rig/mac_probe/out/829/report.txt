@@ -1,0 +1,8 @@
+Ingenium 8.29 on a Mac's web view: the browser over a site ((Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko))
+PASS the browser shows a site ({'x': 1, 'y': 96, 'w': 1022, 'h': 611, 'dpr': 1})
+PASS the page is made clear over the site (html.wb-clear)
+PASS nothing set the site aside under a still picture (0)
+FAIL the site's place shows through the page: 3321 of 3630 points magenta, the others 40,667 (218, 218, 218), 112,667 (240, 243, 242), 184,667 (91, 245, 117), 256,667 (218, 218, 218), 328,667 (252, 252, 252), 400,667 (253, 94, 86), 472,667 (218, 218, 218), 544,667 (255, 220, 82)
+PASS each side key is drawn over the site (its glyph covers 81%, 61%, 59%, 100%, 81%, 51% of its box)
+PASS the note is drawn over the site (100% of it)
+BROWSER-829: FAIL
