@@ -41,13 +41,25 @@ jobs:
           { echo '```'; head -40 "$RUNNER_TEMP/probe/report.txt" 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           exit $RC
 
+      # Ingenium 8.29: the browser over a site, as the Mac app lays it (ing_tabs.py, CLEAR_PAGE True): the page over a magenta ground
+      # with the web view's own background off; the site's place should show magenta, the side keys and the note drawn over it.
+      - name: The browser over a site, as the Mac app lays it (Ingenium 8.29)
+        if: always()
+        run: |
+          PROBE_CLEAR=1 bash source/rig/mac_probe/run.sh "$RUNNER_TEMP/probe829" "$GITHUB_WORKSPACE/ingenium.html" "$GITHUB_WORKSPACE/source/rig/mac_probe/setup_browser829.js"
+          RC=$?
+          { echo '```'; head -40 "$RUNNER_TEMP/probe829/report.txt" 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $RC
+
       - name: Keep what the Mac showed in this branch
         if: always()
         run: |
           OUT="$GITHUB_WORKSPACE/source/rig/mac_probe/out"
-          mkdir -p "$OUT"
+          mkdir -p "$OUT" "$OUT/829"
           for f in report.txt sheet.jpg probe.log; do [ -f "$RUNNER_TEMP/probe/$f" ] && cp "$RUNNER_TEMP/probe/$f" "$OUT/$f"; done
           if [ -f "$RUNNER_TEMP/probe/first.png" ]; then sips -s format jpeg -s formatOptions 60 "$RUNNER_TEMP/probe/first.png" --out "$OUT/first.jpg" > /dev/null 2>&1 || true; fi
+          for f in report.txt probe.log site829.jpg; do [ -f "$RUNNER_TEMP/probe829/$f" ] && cp "$RUNNER_TEMP/probe829/$f" "$OUT/829/$f"; done
+          if [ -f "$RUNNER_TEMP/probe829/first.png" ]; then sips -s format jpeg -s formatOptions 60 "$RUNNER_TEMP/probe829/first.png" --out "$OUT/829/first.jpg" > /dev/null 2>&1 || true; fi
           cd "$GITHUB_WORKSPACE"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

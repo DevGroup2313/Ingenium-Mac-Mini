@@ -26,12 +26,27 @@ final class Delegate: NSObject, NSApplicationDelegate, WKNavigationDelegate {
     let screen = NSScreen.main!.frame
     let w = min(1440, screen.width), h = min(900, screen.height - 60)
     let cfg = WKWebViewConfiguration()
-    cfg.userContentController.addUserScript(WKUserScript(source: setupJS, injectionTime: .atDocumentEnd, forMainFrameOnly: true))
+    // Ingenium 8.29: PROBE_CLEAR=1 lays the page over a magenta ground with the web view's own background off, as the Mac app lays its
+    // page over a site's view (ing_tabs.py, CLEAR_PAGE): wherever the page is clear the photograph shows magenta. Its setup script stands
+    // in for the app's tab host, so it is injected at the document's start.
+    let clear = ProcessInfo.processInfo.environment["PROBE_CLEAR"] == "1"
+    cfg.userContentController.addUserScript(WKUserScript(source: setupJS, injectionTime: clear ? .atDocumentStart : .atDocumentEnd, forMainFrameOnly: true))
     web = WKWebView(frame: NSRect(x: 0, y: 0, width: w, height: h), configuration: cfg)
     web.navigationDelegate = self
     window = NSWindow(contentRect: NSRect(x: 0, y: screen.height - h - 40, width: w, height: h), styleMask: [.titled], backing: .buffered, defer: false)
     window.title = "Ingenium look probe"
-    window.contentView = web
+    if clear {
+      let ground = NSView(frame: NSRect(x: 0, y: 0, width: w, height: h))
+      ground.wantsLayer = true
+      ground.layer?.backgroundColor = CGColor(srgbRed: 1, green: 0, blue: 1, alpha: 1)
+      web.setValue(false, forKey: "drawsBackground")
+      web.autoresizingMask = [.width, .height]
+      ground.addSubview(web)
+      window.contentView = ground
+      note("CLEAR the page over a magenta ground, its own background off")
+    } else {
+      window.contentView = web
+    }
     window.makeKeyAndOrderFront(nil)
     NSApp.activate(ignoringOtherApps: true)
     let r = window.contentRect(forFrameRect: window.frame)

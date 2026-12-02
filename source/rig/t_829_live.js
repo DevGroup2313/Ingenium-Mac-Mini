@@ -41,8 +41,11 @@ function host(platform, feat) { return `(() => { const S = { next: 1, info: {}, 
   window.__mock = S; })()`; }
 async function enter(p) {
   await p.waitForFunction(() => window.__ingReady === true && window.IngBrowser, null, { timeout: 600000 }); await sleep(2500);
-  await p.evaluate(() => { const k = [...document.querySelectorAll('button')].find(x => /^(Enter|Come in)$/.test(x.textContent.trim()) && x.offsetParent); if (k) k.click(); try { tourEnd(); } catch (e) {} });
+  await p.evaluate(() => { const k = [...document.querySelectorAll('button')].find(x => /^(Enter|Come in|Open straight to the app)$/.test(x.textContent.trim()) && x.offsetParent); if (k) k.click(); try { tourEnd(); } catch (e) {} });
   await sleep(800);
+  /* Phaistos's Courtyard: in through its first orb (the same test serves Phaistos 3.21) */
+  await p.evaluate(() => { const b = [...document.querySelectorAll('button,[role=button]')].find(x => x.offsetParent && /Opens straight away/.test(x.textContent)); if (b) b.click(); });
+  await sleep(1500);
   await p.evaluate(() => { const cb = [...document.querySelectorAll('input[type=checkbox]')].find(x => x.offsetParent && /agree/i.test((x.closest('label') || x.parentElement || {}).textContent || '')); if (cb && !cb.checked) cb.click(); });
   await p.evaluate(() => { const k = [...document.querySelectorAll('button')].find(x => /^(I agree)$/.test(x.textContent.trim()) && x.offsetParent); if (k) k.click(); }); await sleep(900);
   await p.evaluate(() => { const k = document.querySelector('#sioStage .sio-orb'); if (k) k.click(); }); await sleep(1500); await p.evaluate(() => { try { tourEnd(); } catch (e) {} });
