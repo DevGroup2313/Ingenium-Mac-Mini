@@ -61,13 +61,19 @@
 #page-browser .wb-k:hover:not(:disabled){transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 3px 0 rgba(96,62,150,.16),0 9px 16px rgba(60,34,110,.14)}
 #page-browser .wb-k:active:not(:disabled){transform:translateY(1px);box-shadow:inset 0 2px 4px rgba(40,22,68,.18),0 1px 0 rgba(96,62,150,.12);transition-duration:.06s}
 #page-browser .wb-k:disabled{opacity:.4;cursor:default;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 1px 0 rgba(96,62,150,.08)}
-#page-browser .wb-k[aria-pressed="true"]{box-shadow:inset 0 2px 4px rgba(40,22,68,.16),0 0 0 2px var(--accent,#6a3fb5)}
+/* 8.26: a key in use sits pressed into the strip, with no ring round it (her words, 2 December 2026: "remove the gold outlines from the Home and
+   little home symbol buttons, they look weird just selected like that. I also want you to do the same thing to the Ingenium web browser as well
+   with the purple outline") */
+#page-browser .wb-k[aria-pressed="true"]{transform:translateY(1px);background:linear-gradient(180deg,var(--card-lo,#f4f0f9),var(--card-hi,#ffffff));box-shadow:inset 0 2px 4px rgba(40,22,68,.16),0 1px 0 rgba(255,255,255,.8)}
 #page-browser .wb-k:focus-visible,#page-browser .wb-tm:focus-visible,#page-browser .wb-site:focus-visible,#page-browser .wb-chip:focus-visible{outline:2.5px solid var(--accent,#6a3fb5);outline-offset:2px}
 /* the address */
 #page-browser .wb-addr{position:relative;flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:8px;height:36px;padding:0 6px 0 12px;border-radius:12px;
   border:1px solid var(--hairline,rgba(106,63,181,.14));background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(246,242,251,.9));
   box-shadow:inset 0 1px 3px rgba(40,22,68,.10),0 1px 0 rgba(255,255,255,.8);overflow:hidden}
-#page-browser .wb-addr:focus-within{box-shadow:inset 0 1px 3px rgba(40,22,68,.12),0 0 0 2px var(--accent,#6a3fb5)}
+/* 8.26: the address, with the cursor in it, takes a brighter face and a deeper well, with no ring round it (her words, 2 December 2026: "do
+   the same thing to the Ingenium web browser as well with the purple outline") */
+#page-browser .wb-addr:focus-within{background:linear-gradient(180deg,#ffffff,var(--card-hi,#ffffff));box-shadow:inset 0 1px 4px rgba(40,22,68,.16),inset 0 0 0 1px var(--wbc-edge,rgba(106,63,181,.14)),0 1px 0 rgba(255,255,255,.8)}
+body[data-theme="night"] #page-browser .wb-addr:focus-within{background:rgba(255,255,255,.06);box-shadow:inset 0 1px 4px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.1)}
 #page-browser .wb-in{flex:1 1 auto;min-width:0;height:100%;padding:0;margin:0;border:0;outline:0;background:transparent;box-shadow:none;color:var(--ink-1,#241a33);font:500 14.5px/1 var(--sans,system-ui,sans-serif)}
 #page-browser .wb-in::placeholder{color:var(--ink-3,#7b7389);opacity:1}
 #page-browser .wb-lock{flex:0 0 auto;display:inline-grid;place-items:center;width:18px;height:18px;color:#2f7a55}
@@ -87,7 +93,8 @@
   border:1px solid var(--hairline,rgba(106,63,181,.14));background:linear-gradient(180deg,var(--card-hi,#ffffff),var(--card-lo,#f4f0f9));
   box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 2px 0 rgba(96,62,150,.14),0 5px 10px rgba(60,34,110,.10);transition:transform .16s cubic-bezier(.34,1.35,.64,1),box-shadow .16s ease}
 #page-browser .wb-tab:hover{transform:translateY(-2px)}
-#page-browser .wb-tab.on{box-shadow:inset 0 2px 4px rgba(40,22,68,.14),0 0 0 2px var(--accent,#6a3fb5)}
+#page-browser .wb-tab.on{transform:translateY(1px);background:linear-gradient(180deg,var(--card-lo,#f4f0f9),var(--card-hi,#ffffff));box-shadow:inset 0 2px 4px rgba(40,22,68,.14),0 1px 0 rgba(255,255,255,.8)}
+#page-browser .wb-tab.on:hover{transform:translateY(1px)}
 #page-browser .wb-tm{display:inline-flex;align-items:center;gap:8px;min-width:0;height:100%;padding:0 4px 0 9px;margin:0;border:0;border-radius:12px;background:transparent;box-shadow:none;
   color:var(--ink-1,#241a33);font:600 13px/1 var(--sans,system-ui,sans-serif);cursor:pointer}
 #page-browser .wb-tt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:150px}
@@ -217,6 +224,80 @@ body[data-theme="night"] #page-browser{--wbc-lip:rgba(0,0,0,.42);--wbc-drop:rgba
 #page-browser .wb-start.wb-pages{padding:0;text-align:left}
 #page-browser .wb-pg{max-width:1000px;margin:0 auto;padding:30px 28px 40px;box-sizing:border-box}
 #page-browser .nh-head{display:flex;align-items:center;gap:16px;margin:4px 0 24px}
+/* 8.26: the Home a calm hall (Clavis build 169's, in the app's own colours; see drawHome): the welcome alone in the middle, four round ways,
+   where she left off in one slim card */
+#page-browser .nh-hall{max-width:760px;margin:0 auto;padding:6vh 16px 40px;display:flex;flex-direction:column;align-items:center}
+#page-browser .nh-hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;margin-bottom:30px}
+#page-browser .nh-seal-hero{display:inline-flex;align-items:center;justify-content:center;width:72px;height:72px;margin-bottom:8px}
+#page-browser .nh-hall .nt-day{letter-spacing:.32em}
+#page-browser .wb-pg .nh-hall .nh-title{font:500 clamp(36px,3.8vw,46px)/1.06 var(--serif,"Cormorant Garamond",Georgia,serif);margin:2px 0 1px;color:var(--wbc-ink)}
+#page-browser .nh-hall .nh-sub{font-size:16px;line-height:1.5;color:var(--wbc-ink3);max-width:34rem}
+#page-browser .nh-ways{display:flex;justify-content:center;gap:22px;margin:0 0 34px;flex-wrap:wrap}
+#page-browser .nh-way{display:flex;flex-direction:column;align-items:center;gap:8px;width:86px;padding:0;margin:0;border:0;background:none;box-shadow:none;cursor:pointer;outline:none;
+  -webkit-tap-highlight-color:transparent;color:inherit;font:inherit}
+#page-browser .nh-way-medal{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--wbc-acc);background:linear-gradient(180deg,var(--wbc-a),var(--wbc-b));
+  box-shadow:0 0 0 1px var(--wbc-edge),0 3px 0 -1px var(--wbc-lip),0 12px 20px -12px var(--wbc-drop),inset 0 1px 0 rgba(255,255,255,.8);
+  transition:transform .28s cubic-bezier(.34,1.35,.64,1),box-shadow .28s ease}
+#page-browser .nh-way-medal svg{width:18px;height:18px;transition:transform .28s cubic-bezier(.34,1.35,.64,1)}
+#page-browser .nh-way:hover .nh-way-medal,#page-browser .nh-way:focus-visible .nh-way-medal{transform:translateY(-3px);
+  box-shadow:0 0 0 1px var(--wbc-edge),0 5px 0 -1px var(--wbc-lip),0 18px 26px -14px var(--wbc-drop),inset 0 1px 0 rgba(255,255,255,.8)}
+#page-browser .nh-way:hover .nh-way-medal svg{transform:rotate(-6deg)}
+#page-browser .nh-way:active .nh-way-medal{transform:translateY(1px);transition-duration:.06s}
+#page-browser .nh-way:focus-visible .nh-way-medal{outline:2px solid var(--wbc-acc);outline-offset:3px}
+#page-browser .nh-way-t{font:600 12px/1.3 var(--sans,system-ui,sans-serif);color:var(--wbc-ink2);text-align:center}
+/* 8.26: where she left off, short (her words, 2 December 2026: "I also don't like the "Pick up where you left off" cards please redesign them,
+   they are too wide and long and goes againt my preference and rules"): its name on a small raised label, and four short tiles at most (or,
+   by the switch PICK, four round keys as the New tab's shelf) */
+#page-browser .nh-pick{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
+#page-browser .nh-pick .nt-tiles{justify-content:center}
+#page-browser .nh-pick .nt-none{text-align:center}
+#page-browser .wb-pg .nh-pick-h{margin:0;padding:5px 12px;border:0;border-radius:999px;font:600 13.5px/1 var(--serif,"Cormorant Garamond",Georgia,serif);color:var(--wbc-ink);
+  background:linear-gradient(180deg,var(--wbc-a),var(--wbc-b));box-shadow:0 0 0 1px var(--wbc-edge),0 2px 0 -1px var(--wbc-lip),0 8px 14px -9px var(--wbc-drop),inset 0 1px 0 rgba(255,255,255,.8)}
+/* 8.26: the New tab, one shelf (her choice, 2 December 2026: "For the previews, I choose option A - the one shelf look"), every key low
+   ("please make sure you reduce the buttons height") and nothing long and wide: the shelf of round keys, two cards of short tiles, chips */
+#page-browser .nt-chip{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 10px;margin:0;border:0;border-radius:999px;cursor:pointer;white-space:nowrap;
+  font:600 11.5px/1 var(--sans,system-ui,sans-serif);color:var(--wbc-ink2);background:linear-gradient(180deg,var(--wbc-a),var(--wbc-b));
+  box-shadow:var(--pop,inset 0 1px 0 rgba(255,255,255,.9),0 2px 0 var(--wbc-lip),0 4px 5px var(--wbc-drop));transition:transform .2s cubic-bezier(.34,1.35,.64,1),box-shadow .2s ease}
+#page-browser .nt-chip:hover{transform:translateY(-2px);box-shadow:var(--pop-hi,inset 0 1px 0 rgba(255,255,255,.9),0 3.5px 0 var(--wbc-lip),0 7px 9px var(--wbc-drop))}
+#page-browser .nt-chip:active{transform:translateY(1px);box-shadow:var(--seat,inset 0 2px 5px var(--wbc-drop))}
+#page-browser .nt-chip svg{width:13px;height:13px;color:var(--wbc-acc)}
+#page-browser .nt-shelf{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 12px;margin:4px 0 24px}
+#page-browser .nt-shelf .nt-tilewrap{width:76px}
+#page-browser .nt-shelf .nt-tile{gap:7px;padding:2px 2px 4px}
+#page-browser .nt-shelf .nt-tile .nt-plate,#page-browser .nt-shelf .nt-tile.big .nt-plate{width:40px;height:40px;border-radius:50%;
+  box-shadow:0 0 0 1px var(--wbc-edge),0 3px 0 -1px var(--wbc-lip),0 12px 20px -12px var(--wbc-drop),inset 0 1px 0 rgba(255,255,255,.8)}
+#page-browser .nt-shelf .nt-tile:hover .nt-plate{box-shadow:0 0 0 1px var(--wbc-edge),0 5px 0 -1px var(--wbc-lip),0 18px 26px -14px var(--wbc-drop),inset 0 1px 0 rgba(255,255,255,.8)}
+#page-browser .nt-shelf .nt-tile:hover{transform:translateY(-3px)}
+#page-browser .nt-shelf .nt-plate .wb-fav,#page-browser .nt-shelf .nt-tile.big .nt-plate .wb-fav{width:22px;height:22px;border-radius:5px}
+#page-browser .nt-shelf .nt-plate .wb-ic,#page-browser .nt-shelf .nt-tile.big .nt-plate .wb-ic{width:22px;height:22px;border-radius:6px;font-size:11px}
+#page-browser .nt-shelf .nt-name{font-size:11.5px}
+#page-browser .nt-shelf .nt-when{display:block;margin-top:-4px;font:500 10.5px/1.2 var(--sans,system-ui,sans-serif);color:var(--wbc-ink3);text-align:center}
+#page-browser .nt-shelf .nt-x{margin-left:14px;width:18px;height:18px;font-size:12px}
+#page-browser .nt-shelf .nt-fav .nt-tile::after{content:"";position:absolute;top:-1px;left:50%;margin-left:11px;width:13px;height:13px;pointer-events:none;
+  background:radial-gradient(circle at 35% 30%,#fff4cf,#d9b45a 55%,#a8843e);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+#page-browser .nt-shelf .nt-tile{position:relative}
+#page-browser .nt-cols.nt-cols2{grid-template-columns:1fr 1fr;gap:16px}
+#page-browser .nt-cols.nt-cols2 > .nt-sec{margin-bottom:0;padding:13px 15px 14px}
+#page-browser .wb-pg .nt-cols.nt-cols2 .nt-h2{font-size:17px;margin-bottom:2px}
+#page-browser .nt-tiles{display:flex;flex-wrap:wrap;gap:10px}
+#page-browser .nt-stilewrap{position:relative}
+#page-browser .nt-stile{display:flex;flex-direction:column;align-items:flex-start;gap:5px;width:118px;padding:9px 10px 8px;margin:0;border:0;border-radius:12px;cursor:pointer;text-align:left;
+  color:var(--wbc-ink);background:linear-gradient(180deg,var(--wbc-a),var(--wbc-b));
+  box-shadow:0 0 0 1px var(--wbc-edge),0 3px 0 -1px var(--wbc-lip),0 10px 16px -10px var(--wbc-drop),inset 0 1px 0 rgba(255,255,255,.8);transition:transform .25s cubic-bezier(.34,1.35,.64,1),box-shadow .25s ease}
+#page-browser .nt-stile:hover{transform:translateY(-2px);box-shadow:0 0 0 1px var(--wbc-edge),0 5px 0 -1px var(--wbc-lip),0 16px 22px -12px var(--wbc-drop),inset 0 1px 0 rgba(255,255,255,.8)}
+#page-browser .nt-stile:active{transform:translateY(1px);transition-duration:.06s}
+#page-browser .nt-stile:focus-visible{outline:2px solid var(--wbc-acc);outline-offset:2px}
+#page-browser .nt-stile .wb-fav,#page-browser .nt-stile .wb-ic{width:20px;height:20px;border-radius:6px;font-size:9.5px}
+#page-browser .nt-stile b{font:600 11.5px/1.25 var(--sans,system-ui,sans-serif);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:100%}
+#page-browser .nt-stile small{font-size:10.5px;color:var(--wbc-ink3);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#page-browser .nt-stilewrap .nt-x{top:-6px;left:auto;right:-6px;margin:0;width:18px;height:18px;font-size:12px}
+#page-browser .nt-stilewrap:hover .nt-x{opacity:1}
+#page-browser .nt-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:18px 0 0}
+@media (max-width:760px){#page-browser .nt-cols.nt-cols2{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){#page-browser .nh-way:hover .nh-way-medal,#page-browser .nh-way:hover .nh-way-medal svg{transform:none}}
+body[data-motion="minimal"] #page-browser .nh-way:hover .nh-way-medal,body[data-motion="minimal"] #page-browser .nh-way:hover .nh-way-medal svg{transform:none}
+@media (max-width:640px){#page-browser .nh-ways{gap:18px}}
+
 #page-browser .nh-titles{display:flex;flex-direction:column;gap:6px;min-width:0}
 #page-browser .nt-day{font:600 11px/1 var(--sans,system-ui,sans-serif);letter-spacing:.3em;text-transform:uppercase;color:var(--wbc-acc)}
 #page-browser .wb-pg .nh-title{margin:0;padding:0;border:0;font:500 clamp(30px,3vw,36px)/1.1 var(--serif,"Cormorant Garamond",Georgia,serif);color:var(--wbc-ink)}
@@ -349,7 +430,7 @@ var T={name:"Browser",ph:"Search, or type an address",phPriv:"Private: search, o
   favsNone:"Press the star in the address of any page to keep it here.",edit:"Edit",done:"Done",freq:"Frequently visited",freqNone:"The sites you visit most will gather here, each with its own logo.",
   hideSite:"Put this site away",favX:"Take this page out of your favourites",closedNone:"No tab closed yet.",priv:"Privacy",allHist:"All the history",custom:"Customise",
   favBar:"The favourites bar under the address",startPage:"Start page",
-  pMarks:"tracking marks cut from the addresses the browser opened",p30:"Last 30 days",pSites:"sites visited, kept only on this device",page1:"page",pageN:"pages",
+  pMarks:"tracking marks cut from the addresses the browser opened",p30:"Last 30 days",pSites:"sites visited, kept only on this device",pMarksS:"tracking marks cut",pSitesS:"sites visited, kept on this device",page1:"page",pageN:"pages",
   pMac:"WebKit's own protection: cookies from one site cannot follow you onto another, and known trackers are kept off every page.",
   pWin:"Strict tracking prevention, as Edge has it, in every tab.",pApart:"Pages open in your own browser here; what this browser keeps stays on this device.",
   pSealed:"Your history, favourites and reading list are sealed with your sign-in.",pHere:"Your history, favourites and reading list stay on this device.",
@@ -478,10 +559,13 @@ function install(){if($("page-browser"))return true;var main=D.querySelector(".m
 /* 8.24: the strip's head: the app's name and its own animated logo, pressed for fun as on Home; either brings the browser's Home. The logo
    is lent by the app itself (Ingenium: r175's seal, IngSealPlay.lend; Phaistos: its gold Phi, PhxLogoKey), so neither app ever shows the
    other's; where none is lent yet, it is asked for again a moment later */
+/* 8.26: in Phaistos the head waits for Phaistos's own gold Phi: it was asked for before Phaistos had lent it, and Ingenium's seal stood
+   there instead (her words, 2 December 2026: "Phaistos' web browser has Ingenium's engine logo button next to its title") */
+function isPhx(){try{return W.ING_APP==="phaistos"||!!D.getElementById("phaistos-run")||!!W.__phaistos;}catch(e){return false;}}
 function brand(){var b=mk("div","wb-brand"),sl=mk("span","wb-bseal"),nm=mk("button","wb-bname","Ingenium");nm.type="button";nm.title=T.homeTip;
   b.appendChild(sl);b.appendChild(nm);nm.addEventListener("click",function(e){e.preventDefault();home();});
   sl.addEventListener("click",function(){setTimeout(home,260);});
-  var n=0;(function lend(){var k=null;try{if(typeof W.PhxLogoKey==="function")k=W.PhxLogoKey(34,T.homeTip);else if(W.IngSealPlay&&typeof W.IngSealPlay.lend==="function")k=W.IngSealPlay.lend(34);}catch(e){k=null;}
+  var n=0;(function lend(){var k=null;try{if(typeof W.PhxLogoKey==="function")k=W.PhxLogoKey(34,T.homeTip);else if(!isPhx()&&W.IngSealPlay&&typeof W.IngSealPlay.lend==="function")k=W.IngSealPlay.lend(34);}catch(e){k=null;}
     if(k){empty(sl);sl.appendChild(k);return;}if(++n<20)setTimeout(lend,1500);})();
   return b;}
 /* in the side bar, under Studio, after Code (Phaistos keeps it there too: phaistos/runtime.js KEEP) */
@@ -586,46 +670,69 @@ function lastBar(left){var b=mk("div","nt-last");b.appendChild(mk("span",null,T.
   var k=mk("button","wb-k wb-wide",T.reopenAll);k.type="button";k.addEventListener("click",reopenLast);b.appendChild(k);return b;}
 function reopenLast(){var left=lastLeft();LAST=[];if(!left.length){paint();return;}var first=0;
   left.reduce(function(p,t,i){return p.then(function(){return openUrl(t.url,{active:false}).then(function(id){if(!first&&id)first=id;});});},Promise.resolve()).then(function(){if(first)showTab(first);else paint();});}
-/* the browser's Home (Clavis's drawHome): the day and a greeting, four doors, where she left off, her reading list, her favourites */
-function drawHome(wrap){var head=mk("div","nh-head"),tt=mk("div","nh-titles");tt.appendChild(mk("div","nt-day",dayLine()));tt.appendChild(mk("h2","nh-title",greet()));
-  tt.appendChild(mk("p","nh-sub",T.hSub));head.appendChild(tt);wrap.appendChild(head);
-  var cl=engOk(),doors=mk("div","nh-doors");
-  doors.appendChild(door("tab",T.dNew,T.dNewS,function(){newTab(false);},"nh-new"));
-  doors.appendChild(cl?door("find",ENG.door[0],ENG.door[1],function(){engShow("");},"nh-search"):door("find",T.dWeb,T.dWebS,function(){focusAddr();},"nh-search"));
-  doors.appendChild(door("hist",T.dHist,T.dHistS,function(){showHistory();},"nh-hist"));
-  doors.appendChild(door("shield",T.dClear,T.dClearS,function(){clearSheet();},"nh-clear"));wrap.appendChild(doors);
-  if(!NATIVE)wrap.appendChild(mk("p","nt-none wb-apart",hostable()?T.starting:T.apart));
-  var cols=mk("div","nt-cols");wrap.appendChild(cols);
-  var ps=sec2("pick",T.pick);cols.appendChild(ps);var left=lastLeft();if(left.length)ps.appendChild(lastBar(left));
-  var seen={},n=0;DATA.hist.forEach(function(e){if(n>=6||!e||!e.url||seen[e.url])return;seen[e.url]=1;n++;ps.appendChild(prow(e));});
-  if(!n&&!left.length)ps.appendChild(mk("p","nt-none",T.pickNone));
-  var rs=sec2("read",T.read);cols.appendChild(rs);var rl=DATA.read.slice(0,5);if(rl.length)rl.forEach(function(l){rs.appendChild(prow(l));});else rs.appendChild(mk("p","nt-none",T.noRead));
-  var fs=sec2("fav",T.favs),fg=mk("div","nt-grid big");fs.appendChild(fg);wrap.appendChild(fs);
-  if(DATA.favs.length)DATA.favs.slice(0,12).forEach(function(f){fg.appendChild(tile(f.url,f.title,true,null));});else fs.appendChild(mk("p","nt-none",T.favsNone));}
+/* 8.26: the browser's Home is a calm hall, as Clavis's is (Clavis build 169, which she chose: "I really like the new Home page look for Clavis'
+   browser"; and of this one, 2 December 2026: "I have the same complaint for Phaistos' and Ingenium's web broswer's Home page and wanting a
+   redesign for it, please redesign the page and give it the same treatment as the Clavis web browser home page"). The welcome first and alone
+   in the middle (the app's own seal, the day, the greeting, one line); four round ways to begin under it; and, a little below, only where she
+   left off, a few pages in one slim card. The reading list and the favourites are the New tab's. */
+function drawHome(wrap){var hall=mk("div","nh-hall");wrap.appendChild(hall);
+  var hero=mk("div","nh-hero"),sl=mk("span","nh-seal-hero");sl.setAttribute("aria-hidden","true");hero.appendChild(sl);lendSeal(sl,72);
+  hero.appendChild(mk("div","nt-day",dayLine()));hero.appendChild(mk("h2","nh-title",greet()));hero.appendChild(mk("p","nh-sub",T.hSub));hall.appendChild(hero);
+  var cl=engOk(),ways=mk("div","nh-ways");
+  ways.appendChild(way("tab",T.dNew,function(){newTab(false);},"nh-new"));
+  ways.appendChild(cl?way("find",ENG.door[0],function(){engShow("");},"nh-search"):way("find",T.dWeb,function(){focusAddr();},"nh-search"));
+  ways.appendChild(way("hist",T.dHist,function(){showHistory();},"nh-hist"));
+  ways.appendChild(way("shield",T.dClear,function(){clearSheet();},"nh-clear"));hall.appendChild(ways);
+  if(!NATIVE)hall.appendChild(mk("p","nt-none wb-apart",hostable()?T.starting:T.apart));
+  var ps=mk("section","nh-pick");ps.appendChild(mk("h3","nh-pick-h",T.pick));hall.appendChild(ps);var left=lastLeft();if(left.length)ps.appendChild(lastBar(left));
+  var row=mk("div",PICK==="keys"?"nt-shelf":"nt-tiles"),seen={},n=0;
+  DATA.hist.forEach(function(e){if(n>=4||!e||!e.url||seen[e.url])return;seen[e.url]=1;n++;row.appendChild(PICK==="keys"?pkey(e):stile(e,null,null,true));});
+  if(n)ps.appendChild(row);else if(!left.length)ps.appendChild(mk("p","nt-none",T.pickNone));}
+/* 8.26: which of her two short designs stands for "Pick up where you left off": "tiles" (four short tiles) or "keys" (four round keys) */
+var PICK="tiles";
+/* a short tile: the site's mark, its title on two lines at most, and its site or when she was there (no long, wide row) */
+function stile(e,onRemove,xLabel,when){var host=hostOf(e.url||""),w=mk("div","nt-stilewrap"),b=mk("button","nt-stile");b.type="button";b.title=(e.title||host)+" · "+(e.url||"");
+  b.appendChild(face(e.url));b.appendChild(mk("b",null,trunc(e.title||nameOf(host)||e.url,70)));b.appendChild(mk("small",null,when&&e.at?ago(e.at):host));
+  b.addEventListener("click",function(ev){ev.preventDefault();openHere(e.url);});
+  b.addEventListener("auxclick",function(ev){if(ev.button===1){ev.preventDefault();openUrl(e.url,{active:false});}});w.appendChild(b);
+  if(onRemove){var x=mk("button","nt-x","×");x.type="button";x.title=xLabel||T.hideSite;x.setAttribute("aria-label",x.title);
+    x.addEventListener("click",function(ev){ev.preventDefault();ev.stopPropagation();onRemove();});w.appendChild(x);}
+  return w;}
+/* a round key for a page she was on, as the New tab's shelf, with when she was there under its name */
+function pkey(e){var t=tile(e.url,e.title,true,null);var nm=t.querySelector(".nt-name");if(nm)nm.textContent=trunc(e.title||nameOf(hostOf(e.url)),22);
+  if(e.at){var wn=mk("span","nt-when",ago(e.at));t.querySelector(".nt-tile").appendChild(wn);}return t;}
+/* a small raised chip that does one thing */
+function chip(text,fn,icon){var c=mk("button","nt-chip");c.type="button";if(icon){var i=mk("span",null,null);i.innerHTML=svg(IC[icon]);c.appendChild(i);}
+  c.appendChild(D.createTextNode(text));c.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();fn(c,e);});return c;}
+/* a round way to begin (Clavis's way()): a medal with its mark, and its name beneath */
+function way(ic,title,go2,id){var c=mk("button","nh-way");c.type="button";if(id)c.id=id;c.title=title;var m=mk("span","nh-way-medal");m.setAttribute("aria-hidden","true");m.innerHTML=svg(IC[ic]);
+  c.appendChild(m);c.appendChild(mk("span","nh-way-t",title));c.addEventListener("click",function(e){e.preventDefault();go2();});return c;}
+/* the app's own seal for the hall, lent as the strip's is: Phaistos's gold Phi in Phaistos, Ingenium's seal in Ingenium, never the other's */
+function lendSeal(sl,size){var n=0;(function lend(){var k=null;try{if(typeof W.PhxLogoKey==="function")k=W.PhxLogoKey(size,T.homeTip);
+    else if(!isPhx()&&W.IngSealPlay&&typeof W.IngSealPlay.lend==="function")k=W.IngSealPlay.lend(size);}catch(e){k=null;}
+  if(k){empty(sl);sl.appendChild(k);return;}if(++n<20&&sl.isConnected!==false)setTimeout(lend,900);})();}
 /* the New tab (Clavis's start page): her favourites, the sites she visits most, the reading list, the tabs closed, a true privacy summary */
-function drawNew(wrap){var cust=linkKey(T.custom,function(b){customise(b);});cust.classList.add("nt-custom");
+/* 8.26: the New tab as she chose it (her words, 2 December 2026: "For the previews, I choose option A - the one shelf look"): the day and
+   Customise; one shelf of round keys, her favourites first (a small gold star on each) and then the sites she visits most; the reading list
+   and the tabs she closed side by side, as short tiles; the privacy summary, History and Clear browsing data as small chips beneath */
+function drawNew(wrap){var cust=chip(T.custom,function(b){customise(b);});cust.classList.add("nt-custom");
   var head=mk("div","nt-head");head.appendChild(mk("div","nt-day",dayLine()));head.appendChild(mk("span","nt-fill"));head.appendChild(cust);wrap.appendChild(head);
   if(privNext)wrap.appendChild(mk("p","nt-none wb-privnote",T.leadPriv));
   if(!NATIVE)wrap.appendChild(mk("p","nt-none wb-apart",hostable()?T.starting:T.apart));
-  var favs=DATA.favs;
-  if(shows("fav")){var ed=favs.length?linkKey(editing?T.done:T.edit,function(){editing=!editing;lastSig="";paint();}):null;
-    var fs=sec2("fav",T.favs,ed),fg=mk("div","nt-grid big"+(editing?" editing":""));fs.appendChild(fg);wrap.appendChild(fs);
-    if(favs.length)favs.forEach(function(f){fg.appendChild(tile(f.url,f.title,true,editing?function(){favToggle(f.url);}:null));});else fs.appendChild(mk("p","nt-none",T.favsNone));}
-  if(shows("freq")){var qs=sec2("freq",T.freq),qg=mk("div","nt-grid");qs.appendChild(qg);wrap.appendChild(qs);var f=freq();
-    if(f.length)f.forEach(function(s){qg.appendChild(tile(s.url,s.titles,false,function(){hideHost(s.host);}));});else qs.appendChild(mk("p","nt-none",T.freqNone));}
-  var cols=mk("div","nt-cols");
-  if(shows("read")){var rs=sec2("read",T.read);cols.appendChild(rs);var rl=DATA.read.slice(0,6);
-    if(rl.length)rl.forEach(function(l){rs.appendChild(prow(l,function(){readToggle(l.url);},T.readX));});else rs.appendChild(mk("p","nt-none",T.noRead));}
-  if(shows("closed")){var cs=sec2("closed",T.closed);cols.appendChild(cs);var sh=shut.slice(-5).reverse();
-    if(sh.length)sh.forEach(function(s){cs.appendChild(prow(s));});else cs.appendChild(mk("p","nt-none",T.closedNone));var left=lastLeft();if(left.length)cs.appendChild(lastBar(left));}
+  var shelf=mk("div","nt-shelf"),n=0;
+  if(shows("fav"))DATA.favs.slice(0,8).forEach(function(f){var t=tile(f.url,f.title,true,function(){favToggle(f.url);});t.classList.add("nt-fav");shelf.appendChild(t);n++;});
+  if(shows("freq"))freq().slice(0,Math.max(0,10-n)).forEach(function(q){shelf.appendChild(tile(q.url,q.titles,false,function(){hideHost(q.host);}));n++;});
+  if(n)wrap.appendChild(shelf);else if(shows("fav"))wrap.appendChild(mk("p","nt-none",T.favsNone));
+  var cols=mk("div","nt-cols nt-cols2");
+  if(shows("read")){var rs=sec2("read",T.read),rg=mk("div","nt-tiles");rs.appendChild(rg);cols.appendChild(rs);var rl=DATA.read.slice(0,4);
+    if(rl.length)rl.forEach(function(l){rg.appendChild(stile(l,function(){readToggle(l.url);},T.readX));});else rs.appendChild(mk("p","nt-none",T.noRead));}
+  if(shows("closed")){var cs=sec2("closed",T.closed),cg=mk("div","nt-tiles");cs.appendChild(cg);cols.appendChild(cs);var sh=shut.slice(-4).reverse();
+    if(sh.length)sh.forEach(function(x){cg.appendChild(stile(x));});else cs.appendChild(mk("p","nt-none",T.closedNone));var left=lastLeft();if(left.length)cs.appendChild(lastBar(left));}
   if(cols.children.length)wrap.appendChild(cols);
-  if(shows("priv")){var pv=sec2("priv",T.priv),pg=mk("div","nt-pgrid");pv.appendChild(pg);wrap.appendChild(pv);
-    var since=Date.now()-30*864e5,sites={},pages=0;DATA.hist.forEach(function(e){if(e&&e.url&&e.at>=since){pages++;sites[hostOf(e.url)]=1;}});
-    pg.appendChild(pcard(String(cut30()),T.pMarks,T.p30));
-    pg.appendChild(pcard(String(Object.keys(sites).length),T.pSites,pages+" "+(pages===1?T.page1:T.pageN)));
-    var plat=!NATIVE?T.pApart:PLATFORM==="darwin"?T.pMac:T.pWin,w=pcard("",plat,lockOn()?T.pSealed:T.pHere);w.classList.add("wide");
-    var sh2=mk("span","wb-shield");sh2.setAttribute("aria-hidden","true");sh2.innerHTML=svg(IC.shield);w.insertBefore(sh2,w.firstChild);pg.appendChild(w);}
-  var ft=mk("p","nt-foot");ft.appendChild(linkKey(T.allHist,function(){showHistory();}));ft.appendChild(D.createTextNode(" · "));ft.appendChild(linkKey(T.mClear,function(){clearSheet();}));wrap.appendChild(ft);}
+  var ft=mk("div","nt-chips");
+  if(shows("priv")){var since=Date.now()-30*864e5,sites={};DATA.hist.forEach(function(e){if(e&&e.url&&e.at>=since)sites[hostOf(e.url)]=1;});
+    var pc=chip(cut30()+" "+T.pMarksS+" · "+Object.keys(sites).length+" "+T.pSitesS,function(){clearSheet();},"shield");pc.title=T.cTitle;ft.appendChild(pc);}
+  ft.appendChild(chip(T.allHist,function(){showHistory();}));ft.appendChild(chip(T.mClear.replace(/…$/,""),function(){clearSheet();}));wrap.appendChild(ft);}
 /* each privacy card presses: it opens Clear browsing data (Clavis build 159) */
 function pcard(n,t,s){var c=mk("button","nt-pc");c.type="button";c.title=T.cTitle;if(n)c.appendChild(mk("b",null,n));c.appendChild(mk("span",null,t));if(s)c.appendChild(mk("small",null,s));
   c.addEventListener("click",function(e){e.preventDefault();clearSheet();});return c;}

@@ -395,6 +395,23 @@ storage and do not show the card.
     python3 rig/t_682_drives.py <ingenium_app.py, patched>            # the app's own functions: 19 checks
     node rig/t_682_drives_page.js <run_app.py api port> <drive folder> # the card, bridged to the app: 16 checks
 
+Ingenium 8.26 (2 December 2026): the browser's Home a calm hall and its New tab one shelf; Your level three round medallions; no rings.
+
+- Her words (2 December 2026): "please redesign the page and give it the same treatment as the Clavis web browser home page"; "remove the
+  gold outlines from the Home and little home symbol buttons ... do the same thing to the Ingenium web browser as well with the purple
+  outline"; "The "Your level" cards on the Guide page are all raised at rest, please redesign them"; of the previews: "I choose option A -
+  the one shelf look", "I preferred the ealier flatter buttons look ... revert the buttons back", "I also don't like the "Pick up where you
+  left off" cards please redesign them, they are too wide and long", "For the "Your level" options I choose option C the three round
+  medallions", "please make sure you reduce the buttons height".
+- `r428.js`: drawHome is Clavis build 169's calm hall (the app's own seal, lent as the strip's is; the day; the greeting; four round ways
+  of 40 px in the earlier, flatter lift); where she left off is four short tiles at most (PICK "tiles"; "keys" lays four round keys
+  instead). drawNew is one shelf of round keys (favourites first with a gold star, then the sites she visits most), the reading list and
+  the closed tabs as short tiles in two cards, the privacy summary, History and Clear browsing data as low chips. No ring on a tab, a key
+  or the address in use. In Phaistos the strip's head waits for Phaistos's own gold Phi (isPhx).
+- `r432.js`, new: wherever the levels are chosen (r144's ih-lv groups) they are three round medallions (36 px) with line marks and
+  names, the chosen one pressed in with a lit gold jewel, its line written once under the three; roles, keys and arrows unchanged.
+- Test: `node rig/t_826_browser.js <page url> <out folder>` (16 checks).
+
 Ingenium 8.25 (1 December 2026): Make, Learn and Your models fold away in the side bar, as Apps does; Learn reordered.
 
 - Her words (1 December 2026): "I want you to make the "Make" section on the side navigation bar on Ingenium that shows the Adamas and
