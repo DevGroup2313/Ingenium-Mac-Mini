@@ -1342,3 +1342,16 @@ html body[data-motion="minimal"] .phx-atrium .phx-ask:not(#phx-z):hover,html bod
    cannot draw (a PC whose graphics refuse or lose it) */
 html body .phx-plaque>.phx-pool-slot,html body #page-models .tr-head>.phx-pool-slot,html body #page-blend .bx-head>.phx-pool-slot{background-size:cover;background-position:center 46%;background-repeat:no-repeat;overflow:hidden}
 .phx-pool-slot>canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:inherit}
+/* 3.18: Mentes's Health cards (This device, Loaded now, Installed models): no light sweeping over them on hover, in any mode, and a gentle
+   lift under the pointer by day and by night, Blush's dark red by night kept as it is (her words, 2 December 2026: "remove the lighting
+   effect that applies to Phaistos' Health "This device, Loaded now, Installed models" cards when I hover over them on Day mode ... and give
+   them another animation for when I hover over them because they are stiff and motionless when I hover over them on Night mode") */
+html body #healthBox .hl-row:not(#phx-z):not(#phx-z2)::before{opacity:0 !important}
+html body #healthBox .hl-row:not(#phx-z):not(#phx-z2){transition:transform .28s cubic-bezier(.34,1.35,.64,1),box-shadow .28s ease !important}
+html body #healthBox .hl-row:not(#phx-z):not(#phx-z2):hover{transform:translateY(-3px) !important}
+html[data-phx-pal="blush"] body[data-theme="night"] #healthBox .hl-row:not(#phx-z):not(#phx-z2){transition:transform .28s cubic-bezier(.34,1.35,.64,1),box-shadow .28s ease !important}
+html[data-phx-pal="blush"] body[data-theme="night"] #healthBox .hl-row:not(#phx-z):not(#phx-z2):hover{transform:translateY(-3px) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 4px 0 #120103,0 14px 24px rgba(10,0,2,.55) !important}
+html body[data-motion="minimal"] #healthBox .hl-row:not(#phx-z):not(#phx-z2):hover,html[data-phx-pal="blush"] body[data-motion="minimal"][data-theme="night"] #healthBox .hl-row:not(#phx-z):not(#phx-z2):hover{transform:none !important}
+@media (prefers-reduced-motion:reduce){html body #healthBox .hl-row:not(#phx-z):not(#phx-z2):hover,html[data-phx-pal="blush"] body[data-theme="night"] #healthBox .hl-row:not(#phx-z):not(#phx-z2):hover{transform:none !important}}
+/* 3.18: the folded Your models' dots in each model's own colour (Ingenium 8.27's r431); the browser's side keys in their own column (r428) */

@@ -317,7 +317,11 @@ body[data-theme="night"] #page-browser,body[data-theme="night"] .wb-menu{--wbc-l
 #page-browser .nt-stile:active{transform:translateY(1px);box-shadow:var(--wbc-seat);transition-duration:.06s}
 #page-browser .nt-stile:focus-visible{outline:2px solid var(--wbc-acc);outline-offset:2px}
 #page-browser .nt-stile .wb-fav,#page-browser .nt-stile .wb-ic{width:20px;height:20px;border-radius:6px;font-size:9.5px}
-#page-browser .nt-stile b{font:600 11.5px/1.25 var(--sans,system-ui,sans-serif);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:100%}
+#page-browser .nt-stile b{font:600 11.5px/1.25 var(--sans,system-ui,sans-serif);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:100%;min-height:2.5em}
+/* 8.27: every short tile the same size and height, its title given two lines whether it needs them or not, its time at the foot (her words,
+   2 December 2026: "I also don't like how the "Pick up where you left off" cards are all different sizes and heights") */
+#page-browser .nt-stile{height:92px;box-sizing:border-box;justify-content:flex-start;flex:0 0 118px}
+#page-browser .nt-stile small{margin-top:auto}
 #page-browser .nt-stile small{font-size:10.5px;color:var(--wbc-ink3);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #page-browser .nt-stilewrap .nt-x{top:-6px;left:auto;right:-6px;margin:0;width:18px;height:18px;font-size:12px}
 #page-browser .nt-stilewrap:hover .nt-x{opacity:1}
@@ -424,27 +428,21 @@ body[data-motion="minimal"] #page-browser .nt-grid.editing .nt-tile{animation:no
    Phaistos' browsers fill the entire page on the app. I want them to look and behave like proper web browsers but with more enhanced
    features and a much more refined and polished look." Laid out as Clavis lays out its own (src/clavis.css, build 147: the tab strip at the
    very top of the window, the address under it, the page filling the rest): while the browser is the page open it covers the whole window
-   (html.wb-full); the app's top bar, its side navigation, its side keys and its foot are out of view and out of reach; the head of the strip
-   (an arrow, the app's own logo and its name) is the way back to the page she came from, as the tab at the head of Clavis's strip brings
+   (html.wb-full); the app's top bar, its side navigation and its foot are out of view and out of reach (8.27: the side keys stay, in their own column);
+   the head of the strip (the app's own logo and its name) is the way back to the page she came from, as the tab at the head of Clavis's strip brings
    Clavis's own page. The sticky notes still float over the page (#notesLayer stands above it), and the browser's menu (⋯) carries the way
    back, Schedae's quick notes and Day or night. Nothing slides when the browser opens: it is laid at once, so a site's own view is placed
    exactly where the page shows it. */
 html.wb-full,html.wb-full body{overflow:hidden !important;overscroll-behavior:none}
-html.wb-full .topbar,html.wb-full .shell > .dock,html.wb-full .main > :not(#page-browser),html.wb-full .rail-btn,html.wb-full #railChevron{visibility:hidden !important;pointer-events:none !important}
+html.wb-full .topbar,html.wb-full .shell > .dock,html.wb-full .main > :not(#page-browser){visibility:hidden !important;pointer-events:none !important}
+/* 8.27: the side keys stay, in a column of their own at the right of the browser, as Clavis keeps its side buttons (her words, 2 December 2026:
+   "the side buttons are all missing from the web browser page") */
+@media (min-width:761px){html.wb-full body #page-browser.active{right:66px !important}}
 html.wb-full #page-browser.active{position:fixed !important;inset:0 !important;z-index:115;width:auto !important;max-width:none !important;height:auto !important;min-height:0 !important;
   margin:0 !important;padding:0 !important;gap:0 !important;border-radius:0 !important;background:transparent;animation:none !important;transform:none !important}
 html.wb-full #page-browser .wb-top{position:relative;z-index:2;border-radius:0 !important;border-width:0 0 1px !important;padding:8px 14px 9px;gap:7px}
 html.wb-full #page-browser .wb-hole{border-radius:0 !important;border-width:0 !important;box-shadow:none !important;min-height:0 !important}
-/* the way back to the app, at the head of the strip: a small round key with an arrow, then the app's own logo and its name */
 #page-browser .wb-brand{gap:8px;padding:0 12px 0 2px}
-#page-browser .wb-bback{flex:0 0 auto;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;color:var(--wbc-ink2);cursor:pointer;
-  background:var(--wbc-a);box-shadow:var(--wbc-pop);transition:transform .16s cubic-bezier(.34,1.35,.64,1),box-shadow .16s ease,color .16s ease}
-#page-browser .wb-bback svg{width:14px;height:14px;display:block}
-#page-browser .wb-brand:hover .wb-bback{transform:translateY(-2px);box-shadow:var(--wbc-pop-hi);color:var(--wbc-ink)}
-#page-browser .wb-brand:active .wb-bback{transform:translateY(1px);box-shadow:var(--wbc-seat);transition-duration:.06s}
-body[data-motion="minimal"] #page-browser .wb-bback{transition:none}
-body[data-motion="minimal"] #page-browser .wb-brand:hover .wb-bback{transform:none}
-@media (prefers-reduced-motion:reduce){#page-browser .wb-bback{transition:none}#page-browser .wb-brand:hover .wb-bback{transform:none}}
 /* 8.26: as in the preview she chose, a key's edge is the fine rim its lift draws, with no border besides (a border and the rim made a double edge) */
 #page-browser :is(.wb-k,.wb-tab,.wb-chip,.wb-site,.wb-fb,.wb-zoom,.wb-addr,.nt-plate,.nt-sec,.nt-pc,.nt-stile,.nh-way-medal),.wb-menu{border:0 !important}
 </style>
@@ -547,8 +545,19 @@ function call(name){var a=api(),args=[].slice.call(arguments,1);if(!a||typeof a[
   try{return Promise.resolve(a[name].apply(a,args)).then(null,function(){return null;});}catch(e){return Promise.resolve(null);}}
 function hostable(){var a=api();return !!(a&&typeof a.tabs_hello==="function");}
 var NATIVE=false,FEAT={},PLATFORM="",HELLO=null;
-function hello(){if(NATIVE)return Promise.resolve(true);if(HELLO)return HELLO;if(!hostable())return Promise.resolve(false);
-  HELLO=call("tabs_hello").then(function(s){HELLO=null;if(!s||!s.ok)return false;NATIVE=true;FEAT=s.features||{};PLATFORM=s.platform||"";sync(s);theme();paint();return true;});return HELLO;}
+/* 8.27: a record of how the browser fares, shown in About under What is running (her words, 2 December 2026: "Ingenium's and Phaistos' web
+   browsers are really slow and do not always open the website"): how long the tab host took to answer, and for the last sites opened, how
+   long each took or why it did not open, and whether it was resting under its still picture. Nothing of what she visits is kept beyond
+   the site's name, and only in memory: closing the app forgets it. */
+var REC=[],HELLO_MS=-1,HELLO_FAIL=0;
+function recOpen(u){var r={host:hostOf(u)||"a site",t0:Date.now(),id:0,t1:0,t2:0,t3:0,err:"",low:false};REC.unshift(r);if(REC.length>12)REC.pop();return r;}
+function recBy(id){for(var i=0;i<REC.length;i++)if(REC[i].id===id)return REC[i];return null;}
+function secs(ms){return ms<1000?ms+" ms":(ms/1000).toFixed(1)+" s";}
+function browserLines(){var now=Date.now(),out=["The browser's tab host: "+(NATIVE?"answering"+(HELLO_MS>=0?" (in "+secs(HELLO_MS)+")":""):hostable()?(HELLO_FAIL?"did not answer ("+HELLO_FAIL+" times)":"not asked yet"):"none here (sites open in the device's own browser)")];
+  REC.slice(0,6).forEach(function(r){out.push("The browser, "+r.host+": "+(r.err?"did not open ("+r.err+")":r.t3?"opened in "+secs(r.t3-r.t0):r.t1?"still opening after "+secs(now-r.t0):"the tab host has not answered")+(r.low?", resting under its still picture":""));});
+  return out;}
+function hello(){if(NATIVE)return Promise.resolve(true);if(HELLO)return HELLO;if(!hostable())return Promise.resolve(false);var h0=Date.now();
+  HELLO=call("tabs_hello").then(function(s){HELLO=null;if(!s||!s.ok){HELLO_FAIL++;return false;}HELLO_MS=Date.now()-h0;NATIVE=true;FEAT=s.features||{};PLATFORM=s.platform||"";sync(s);theme();paint();return true;});return HELLO;}
 
 /* ---------- what is open ----------
    8.23: besides the sites' own tabs (the host's ids, above 0), the browser's own pages are tabs too, as Clavis's are (src/tabs.js): its
@@ -633,10 +642,11 @@ function backTip(){var n=lastName();return T.backTo+appName()+(n?": "+n:"");}
 function here(){var nb=D.querySelector('.nav-btn.active[data-page]'),k=nb?nb.getAttribute("data-page"):"";if(k&&k!=="browser")return k;
   var a=D.querySelector(".main > section.section.active");return a&&a.id&&a.id!=="page-browser"&&/^page-/.test(a.id)?a.id.slice(5):"";}
 function toApp(){var p=CAME&&CAME!=="browser"?CAME:"home";try{W.go(p);}catch(e){}}
-function brand(){var b=mk("div","wb-brand"),bk=mk("span","wb-bback"),sl=mk("span","wb-bseal"),nm=mk("button","wb-bname",appName());nm.type="button";
-  bk.innerHTML=svg(IC.back);bk.setAttribute("aria-hidden","true");nm.title=backTip();nm.setAttribute("aria-label",nm.title);
-  b.appendChild(bk);b.appendChild(sl);b.appendChild(nm);nm.addEventListener("click",function(e){e.preventDefault();toApp();});
-  bk.addEventListener("click",function(e){e.preventDefault();toApp();});
+/* 8.27: no arrow key before the logo (her words, 2 December 2026: "The logo engine button already takes me back to the main app so the little
+   white circle button is redundant, please remove it"): the logo and the name are the way back */
+function brand(){var b=mk("div","wb-brand"),sl=mk("span","wb-bseal"),nm=mk("button","wb-bname",appName());nm.type="button";
+  nm.title=backTip();nm.setAttribute("aria-label",nm.title);
+  b.appendChild(sl);b.appendChild(nm);nm.addEventListener("click",function(e){e.preventDefault();toApp();});
   sl.addEventListener("click",function(){setTimeout(toApp,260);});
   b.addEventListener("pointerenter",function(){var t=backTip();if(nm.title!==t){nm.title=t;nm.setAttribute("aria-label",t);}});
   var n=0;(function lend(){var k=null;try{if(typeof W.PhxLogoKey==="function")k=W.PhxLogoKey(34,backTip());else if(!isPhx()&&W.IngSealPlay&&typeof W.IngSealPlay.lend==="function")k=W.IngSealPlay.lend(34);}catch(e){k=null;}
@@ -865,10 +875,10 @@ function goTo(v){var a=asAddress(v),t=cur(),priv=!!(t&&t.private&&t.internal!=="
 function openHere(u){var t=cur();if(!safe(u))return;
   if(NATIVE&&t&&!t.internal&&VIEW==="site"){var c=clean(safe(u),t.private);upsert({id:t.id,url:c,loading:true,err:""});call("tabs_load",t.id,c);saveSession();paint();return;}
   openUrl(u,{private:!!(t&&t.private&&t.internal==="newtab"),replace:t&&t.internal==="newtab"?t.id:0});}
-function openUrl(u,o){o=o||{};u=safe(u);if(!u){say(T.refused);return Promise.resolve(0);}
+function openUrl(u,o){o=o||{};u=safe(u);if(!u){say(T.refused);return Promise.resolve(0);}var rec=recOpen(u);
   if(!NATIVE)return hello().then(function(ok){if(ok)return openUrl(u,o);apart(clean(u,o.private||privNext));return 0;});
   var priv=!!o.private&&!!FEAT.private;u=clean(u,priv);
-  return call("tabs_open",u,o.active!==false,priv).then(function(id){if(!id){say(T.refused);return 0;}
+  return call("tabs_open",u,o.active!==false,priv).then(function(id){rec.t1=Date.now();rec.id=id||0;if(!id){rec.err="the tab host refused it";say(T.refused);return 0;}
     var at=-1,r=o.replace?byId(o.replace):null;if(r&&r.internal==="newtab"){at=list.indexOf(r);list.splice(at,1);}
     var t=upsert({id:id,url:u,loading:true,private:priv});if(at>=0){list.splice(list.indexOf(t),1);list.splice(Math.min(at,list.length),0,t);}
     if(o.active!==false){active=id;VIEW="site";privNext=false;call("tabs_show",id);}saveSession();paint();return id;});}
@@ -1071,7 +1081,9 @@ function isPic(v){return typeof v==="string"&&v.length<600000&&/^data:image\/(pn
 var rsT=0;function soon(){if(rsT)return;rsT=setTimeout(function(){rsT=0;paint();},60);}
 function native(ev){if(!ev||typeof ev!=="object")return;
   switch(ev.t){
-    case "tab":var o=byId(ev.id),was=!!(o&&o.loading),t=upsert(ev);if(was&&!t.loading&&!t.err&&!t.private)remember({url:t.url,title:t.title});
+    case "tab":var rr=recBy(ev.id);if(rr){if(!rr.t2&&(ev.progress>0||ev.loading===false))rr.t2=Date.now();if(ev.loading===false&&!rr.t3&&!ev.err)rr.t3=Date.now();
+        if(ev.err)rr.err=String(ev.err).slice(0,90);rr.low=lowered;}
+      var o=byId(ev.id),was=!!(o&&o.loading),t=upsert(ev);if(was&&!t.loading&&!t.err&&!t.private)remember({url:t.url,title:t.title});
       else if(!t.loading&&!t.private&&t.title&&DATA.hist[0]&&DATA.hist[0].url===t.url&&!DATA.hist[0].title)remember({url:t.url,title:t.title});if(ev.url!==undefined)saveSession();soon();break;
     case "new":upsert(ev);if(ev.active){active=ev.id;VIEW="site";privNext=false;}saveSession();soon();break;
     case "close":var c=byId(ev.id);if(c&&!c.internal){list.splice(list.indexOf(c),1);if(c.url&&!c.private)shut.push({url:c.url,title:c.title});
@@ -1143,10 +1155,16 @@ function wrapGo(){var og=W.go;if(typeof og!=="function"||og.__r428)return;var ng
     try{var h=here();if(h)CAME=h;}catch(e){}
     var r=og.apply(this,arguments);try{seen();}catch(e){}return r;};
   try{Object.keys(og).forEach(function(k){ng[k]=og[k];});}catch(e){}ng.__r428=true;W.go=ng;try{go=ng;}catch(e){}}
-setInterval(function(){try{nav0();if(typeof W.go==="function"&&!W.go.__r428)wrapGo();}catch(e){}},3000);
+/* wrapped once only: Phaistos wraps the same list after this, and a second wrap would write the browser's lines twice */
+var DIAGW=false;
+function wrapDiag(){if(DIAGW)return;var og=W.ingDiagLines;if(typeof og!=="function"||og.__r428)return;DIAGW=true;
+  var ng=function(){var d=og.apply(this,arguments);try{if(d&&d.parts)d.parts=d.parts.concat(browserLines());}catch(e){}return d;};ng.__r428=1;W.ingDiagLines=ng;
+  try{ingDiagLines=ng;}catch(e){}}
+wrapDiag();
+setInterval(function(){try{nav0();if(typeof W.go==="function"&&!W.go.__r428)wrapGo();wrapDiag();}catch(e){}},3000);
 W.IngBrowser={open:function(u){try{W.go("browser");}catch(e){}return openUrl(u,{});},list:function(){return list.slice();},active:function(){return active;},view:function(){return VIEW;},
   native:function(){return NATIVE;},features:function(){return FEAT;},data:function(){return DATA;},asAddress:asAddress,searchUrl:searchUrl,go:goTo,home:home,newTab:newTab,history:showHistory,
-  clearSheet:clearSheet,full:function(){return D.documentElement.classList.contains("wb-full");},toApp:toApp,cameFrom:function(){return CAME;},lowered:function(){return lowered;},solids:function(){return frame()?solids():null;},covers:function(){return covers().length;},layoutSent:function(){return lastSent;},
+  clearSheet:clearSheet,full:function(){return D.documentElement.classList.contains("wb-full");},toApp:toApp,cameFrom:function(){return CAME;},record:function(){return browserLines();},lowered:function(){return lowered;},solids:function(){return frame()?solids():null;},covers:function(){return covers().length;},layoutSent:function(){return lastSent;},
   /* 8.23 */
   show:showTab,close:closeTab,clean:function(u){return clean(u,true);},reopenLast:reopenLast,last:function(){return lastLeft();},customise:function(){var b=sec&&sec.querySelector(".nt-custom");if(b)customise(b);},
   read:{list:function(){return DATA.read.slice();},toggle:readToggle,has:isRead},

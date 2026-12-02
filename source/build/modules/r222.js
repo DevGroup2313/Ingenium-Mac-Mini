@@ -281,6 +281,10 @@ function help(){var P=W.IngHelp&&IngHelp.pages;if(!P||typeof P!=="object")return
 
 /* ================= 5. the Guide: what is new, Folders, the Career Studio, the models ================= */
 var NEW=[
+  ["8.27", "The browser's side keys are back: on a Mac or a PC they stand in their own column at the right of the browser (the bell, the dove, the thoughts, day or night, the hourglass and the notes), and the page fills the rest of the window. The arrow key at the head of the tabs is gone: Ingenium's logo and its name bring you back to the page you came from."],
+  ["8.27", "On the browser's Home, the tiles of where you left off are all the same size and height, however long a page's name."],
+  ["8.27", "In the side bar, the dots of Make and Learn are amethyst when they are folded away, and the dots of Your models each wear that model's own colour."],
+  ["8.27", "About, under What is running, now keeps a short record of the browser: whether the part that opens sites in tabs answered, and how quickly, and for the last six sites, how long each took to open or why it did not. Only the site's name is kept, and only until the app closes."],
   ["8.26", "The browser now fills the whole window, as Clavis's does: the tabs along the top, the address beneath them and the page filling the rest, with no top bar, side bar or side keys in view. The arrow, Ingenium's logo and its name at the head of the tabs bring you back to the page you came from. The browser's menu (the three dots) also holds Quick notes, Day or night, and the way back."],
   ["8.26", "In the browser and the Guide, every key, tab, tile and round key stands raised on a firm edge with a plain, matte face, rises a little under the pointer and sits in when pressed, as in the preview you chose. The entries of the browser's menu rise the same way under the pointer, in place of the grey band."],
   ["8.26", "The browser's Home is calm now, as Clavis's is: Ingenium's own seal, the day and the greeting in the middle, four small round keys to begin (a new tab, the search engine, History, Clear browsing data), and where you left off as four short tiles."],

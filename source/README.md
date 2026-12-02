@@ -395,6 +395,29 @@ storage and do not show the card.
     python3 rig/t_682_drives.py <ingenium_app.py, patched>            # the app's own functions: 19 checks
     node rig/t_682_drives_page.js <run_app.py api port> <drive folder> # the card, bridged to the app: 16 checks
 
+Ingenium 8.27 (2 December 2026): the browser's side keys back, in their own column; no arrow key at the head of the tabs; where she left off
+in tiles of one size; amethyst fold dots and each model's own colour; a record of the browser in About.
+
+- Her words (2 December 2026): "the side buttons are all missing from the web browser page"; "The logo engine button already takes me back
+  to the main app so the little white circle button is redundant, please remove it"; "I also don't like how the "Pick up where you left
+  off" cards are all different sizes and heights"; "I want you to make the little dots next to the "Make" and "Learn" buttons on the side
+  navigation bar lavender or amethyst inside of Ingenium to fit better with the app's colour palette ... for the "Your Models" button ...
+  give them their own colours that they have inside of the app"; "Ingenium's and Phaistos' web browsers are really slow and do not always
+  open the website".
+- `r428.js`: in the full window (html.wb-full) the side keys (#fabNote and its column) stay in view on a Mac or a PC (wider than 760 px),
+  and the browser stops 66 px short of the right edge so they keep a column of their own (on a phone the browser covers the screen and
+  the keys float as on every page). The strip's head is the logo and the name only (brand(): no .wb-bback); on a phone, where the name is
+  hidden, the logo is the way back. Where she left off: each short tile 118 by 92 px, its title kept to two lines, its time at the foot.
+  A record of the browser for About's What is running (browserLines(), added once to ingDiagLines): how long the tab host took to answer
+  tabs_hello, and for the last six sites opened, how long each took to finish loading or the error it gave, and whether it was resting
+  under its still picture; only the site's host name, only in memory. IngBrowser.record() for tests.
+- `r431.js`: the fold dots of Make and Learn in amethyst (#e6dafb to #6a3fb5); the dots of Your models in each model's own colour, read
+  from that model's swatch in the side bar (its bubble or its plain colour).
+- Phaistos 3.18 carries all of it (Phaistos's golden Phi and its name are the way back), and in Mentes the Health cards no longer light up
+  under the pointer: each rises three pixels, by day and by night, in Light blue and in Blush (design.css).
+- Tests: `node rig/t_826_full.js <page url> <out folder>` (19 checks, now for 8.27); `node rig/t_826_browser.js <page url> <out folder>`
+  (16 checks).
+
 Ingenium 8.26 (2 December 2026): the browser fills the window, with a way back to the app; every key in the matte raised lift she chose; the
 browser's Home a calm hall and its New tab one shelf; Your level three round medallions; no rings.
 

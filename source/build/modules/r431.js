@@ -17,8 +17,12 @@
 .dock .grp-label.ing-fold2[aria-expanded="false"] .chev{transform:rotate(-90deg)}
 .dock .grp-label.ing-fold2 .ing-f2-dots{display:none;align-items:center;gap:3px;margin-left:2px}
 .dock .grp-label.ing-fold2[aria-expanded="false"] .ing-f2-dots{display:inline-flex}
-.dock .grp-label.ing-fold2 .ing-f2-dots i{display:block;width:5px;height:5px;border-radius:50%;flex:none;background:linear-gradient(180deg,#e9d7a6,#c4a468);
-  box-shadow:0 0 0 .6px rgba(189,154,82,.9),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .16s ease}
+/* 8.27: the dots in Ingenium's own amethyst, and each model's dot in that model's own colour (her words, 2 December 2026: "I want you to make the
+   little dots next to the "Make" and "Learn" buttons on the side navigation bar lavender or amethyst inside of Ingenium to fit better with the
+   app's colour palette ... for the "Your Models" button ... give them their own colours that they have inside of the app") */
+.dock .grp-label.ing-fold2 .ing-f2-dots i{display:block;width:5px;height:5px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 30%,#e6dafb,#9b74dc 58%,#6a3fb5);
+  box-shadow:0 0 0 .6px rgba(106,63,181,.85),0 1px 1.5px rgba(40,22,68,.25);transition:transform .16s ease}
+.dock .grp-label.ing-fold2 .ing-f2-dots i.mc{background:var(--dc);box-shadow:0 0 0 .6px rgba(0,0,0,.16),0 1px 1.5px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.35)}
 .dock .grp-label.ing-fold2:hover .ing-f2-dots i{transform:translateY(-1px)}
 .dock .nav-btn.ing-folded2,.dock #dockModels.ing-folded2{display:none !important}
 .dock .nav-btn.ing-unfold2,.dock #dockModels.ing-unfold2>*{animation:r431Unfold .32s cubic-bezier(.34,1.35,.64,1) backwards}
@@ -45,8 +49,14 @@ function items(lab,g){if(g.box){var b=D.getElementById(g.box);return b?[b]:[];}
 function count(lab,g){if(!g.box)return items(lab,g).length;var b=D.getElementById(g.box);return b?b.querySelectorAll(".model-pill,[data-model],button").length:0;}
 function paint(g,anim){var lab=labelOf(g);if(!lab||!lab.classList.contains("ing-fold2"))return;var folded=!!S6()[g.key];
   lab.setAttribute("aria-expanded",folded?"false":"true");
-  var dots=lab.querySelector(".ing-f2-dots");if(dots){var n=Math.min(6,count(lab,g));if(dots.childElementCount!==n){dots.innerHTML="";for(var k=0;k<n;k++)dots.appendChild(D.createElement("i"));}}
+  var dots=lab.querySelector(".ing-f2-dots");if(dots){var n=Math.min(6,count(lab,g));if(dots.childElementCount!==n){dots.innerHTML="";for(var k=0;k<n;k++)dots.appendChild(D.createElement("i"));}
+    if(g.box)tint(dots,g);}
   items(lab,g).forEach(function(b,i){b.classList.toggle("ing-folded2",folded);b.classList.remove("ing-unfold2");if(!folded&&anim){void b.offsetWidth;b.classList.add("ing-unfold2");b.style.animationDelay=(i*0.035)+"s";}});}
+/* each model's dot takes that model's own colour: the colour its swatch wears in the list (its bubble, or its plain colour) */
+function tint(dots,g){var b=D.getElementById(g.box);if(!b)return;var sws=b.querySelectorAll(".model-pill .swatch");
+  [].forEach.call(dots.children,function(dt,k){var sw=sws[k];if(!sw){dt.classList.remove("mc");return;}var cs=getComputedStyle(sw);
+    var c=cs.backgroundImage&&cs.backgroundImage!=="none"?cs.backgroundImage:cs.backgroundColor;if(!c||c==="rgba(0, 0, 0, 0)"){dt.classList.remove("mc");return;}
+    if(dt.style.getPropertyValue("--dc")!==c)dt.style.setProperty("--dc",c);dt.classList.add("mc");});}
 function wire(g){if(g.ing&&phx())return;var lab=labelOf(g);if(!lab||lab.classList.contains("ing-fold2"))return;
   var name=lab.textContent.trim();lab.setAttribute("data-r431",name);lab.classList.add("ing-fold2");lab.setAttribute("role","button");lab.tabIndex=0;
   lab.title="Fold "+name+" away, or show it again";

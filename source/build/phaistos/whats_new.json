@@ -2,6 +2,26 @@
   "_about": "Phaistos's own What is new, newest first, in Phaistos's own words (it names no other app). make_phaistos.py puts it in place of the list the page it is made from carries, and makes nothing when the version it makes has no line here, or a line names a later version.",
   "lines": [
     [
+      "3.18",
+      "The browser's side keys are back: on a Mac or a PC they stand in their own column at the right of the browser, and the page fills the rest of the window. The arrow key at the head of the tabs is gone: Phaistos's golden Phi and its name bring you back to the page you came from."
+    ],
+    [
+      "3.18",
+      "On the browser's Home, the tiles of where you left off are all the same size and height, however long a page's name."
+    ],
+    [
+      "3.18",
+      "In Mentes, the Health cards (This device, Loaded now, The page itself, Installed models) no longer light up under the pointer: each rises gently instead, by day and by night, in Light blue and in Blush."
+    ],
+    [
+      "3.18",
+      "When Your models is folded away in the side bar, each model's dot wears that model's own colour."
+    ],
+    [
+      "3.18",
+      "About, under What is running, now keeps a short record of the browser: whether the part that opens sites in tabs answered, and how quickly, and for the last six sites, how long each took to open or why it did not. Only the site's name is kept, and only until Phaistos closes."
+    ],
+    [
       "3.17",
       "The browser now fills the whole window: the tabs along the top, the address beneath them and the page filling the rest, with no top bar, side bar or side keys in view. The arrow, Phaistos's golden Phi and its name at the head of the tabs bring you back to the page you came from, and the browser's menu (the three dots) also holds Quick notes, Day or night, and the way back."
     ],
