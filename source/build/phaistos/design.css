@@ -1197,28 +1197,43 @@ html body[data-theme="night"]{--rc-face-a:#1c3355;--rc-face-b:#152a48;--rc-wall:
    ring gold; its keys raised as every key of Phaistos's */
 /* 3.16: the tab in view, and a key in use (Home, the little house, a New tab), sit pressed into the strip with no gold ring round them
    (her words, 2 December 2026: "remove the gold outlines from the Home and little home symbol buttons, they look weird just selected like that") */
-html body #page-browser .wb-tab.on:not(#phx-z),html body #page-browser .wb-k:active:not(#phx-z),html body #page-browser .wb-k[aria-pressed="true"]:not(#phx-z){transform:translateY(1px);box-shadow:inset 0 2px 5px rgba(16,36,64,.2),0 1px 0 rgba(255,255,255,.75) !important}
-html body:not([data-theme="night"]) #page-browser .wb-tab.on:not(#phx-z),html body:not([data-theme="night"]) #page-browser .wb-k[aria-pressed="true"]:not(#phx-z){background:linear-gradient(180deg,#e6f0fa,#f6f9fd) !important}
-html[data-phx-pal="blush"] body:not([data-theme="night"]) #page-browser .wb-tab.on:not(#phx-z),html[data-phx-pal="blush"] body:not([data-theme="night"]) #page-browser .wb-k[aria-pressed="true"]:not(#phx-z){background:linear-gradient(180deg,#f8e6ea,#fdf6f7) !important}
-html body[data-theme="night"] #page-browser .wb-tab.on:not(#phx-z),html body[data-theme="night"] #page-browser .wb-k[aria-pressed="true"]:not(#phx-z){background:linear-gradient(180deg,#0f2038,#17304f) !important;box-shadow:inset 0 2px 5px rgba(2,8,18,.55),0 1px 0 rgba(255,255,255,.05) !important}
+/* 3.17: the browser's keys, tabs, chips, tiles and round keys in the matte lift she chose from the fifth preview (her words, 2 December 2026:
+   "I want these raised popped out keys built into the app, not the flat keys from your pictures for Ingenium and Phaistos"): a plain face, a
+   fine rim, a firm two-pixel lip and a soft shadow, rising under the pointer, seated when in use (r428's --wbc-pop, --wbc-pop-hi and
+   --wbc-seat, in each palette's own colours below); no ring anywhere, the address's gold ring included */
+html body #page-browser .wb-tab.on:not(#phx-z),html body #page-browser .wb-k:active:not(#phx-z),html body #page-browser .wb-k[aria-pressed="true"]:not(#phx-z){transform:translateY(1px);background:var(--wbc-b) !important;box-shadow:var(--wbc-seat) !important}
 html body #page-browser .wb-tab.on:not(#phx-z):hover{transform:translateY(1px)}
-html body #page-browser .wb-addr:focus-within:not(#phx-z){box-shadow:inset 0 1px 3px rgba(16,36,64,.14),0 0 0 2px var(--px-au,#ba9e69) !important}
+html body #page-browser .wb-addr:focus-within:not(#phx-z){background:var(--wbc-a) !important;box-shadow:var(--wbc-seat) !important}
 html body #page-browser .wb-prog:not(#phx-z),html body #page-browser .wb-tab.priv .wb-tt:not(#phx-z)::before{background:var(--px-au,#ba9e69)}
 html body:not([data-theme="night"]) #page-browser .wb-top:not(#phx-z),html body:not([data-theme="night"]) #page-browser .wb-hole:not(#phx-z),html body:not([data-theme="night"]) #page-browser .wb-menu:not(#phx-z){
   background:linear-gradient(180deg,#ffffff,#f2f7fc);border-color:rgba(40,80,130,.14);box-shadow:inset 0 1px 0 #fff,0 3px 0 rgba(40,80,130,.1),0 14px 28px rgba(30,60,100,.14)}
 html body:not([data-theme="night"]) #page-browser .wb-tab:not(#phx-z),html body:not([data-theme="night"]) #page-browser .wb-k:not(#phx-z),html body:not([data-theme="night"]) #page-browser .wb-site:not(#phx-z),
-html body:not([data-theme="night"]) #page-browser .wb-chip:not(#phx-z){background:linear-gradient(180deg,#ffffff,#edf3f9);border-color:rgba(40,80,130,.16);color:#1d4468}
-html body:not([data-theme="night"]) #page-browser .wb-addr:not(#phx-z){background:linear-gradient(180deg,#fbfdff,#eef4fa);border-color:rgba(40,80,130,.18)}
+html body:not([data-theme="night"]) #page-browser .wb-chip:not(#phx-z){background:var(--wbc-a);border-color:rgba(40,80,130,.16);color:#1d4468}
+html body:not([data-theme="night"]) #page-browser .wb-addr:not(#phx-z){background:var(--wbc-well);border-color:rgba(40,80,130,.18)}
 html body[data-theme="night"] #page-browser .wb-top:not(#phx-z),html body[data-theme="night"] #page-browser .wb-hole:not(#phx-z),html body[data-theme="night"] #page-browser .wb-menu:not(#phx-z){
   background:linear-gradient(180deg,#18304f,#0f213a);border-color:rgba(226,205,147,.15);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 3px 0 rgba(2,8,18,.5),0 16px 32px rgba(2,8,18,.5)}
 html body[data-theme="night"] #page-browser .wb-start h2:not(#phx-z){color:#eef3fa}
 html body[data-theme="night"] #page-browser .wb-start p.wb-lead:not(#phx-z){color:#c9d5e6}
 /* 3.14: the browser's own Home and New tab (r428) and Clavis's tab (r430) in Phaistos's own colours: porcelain and pale blue by day with
    the ink of its blue, navy by night with the cool ivory; the accents, the icons and the links gold (a deep gold by day, for its contrast) */
-html body:not([data-theme="night"]) #page-browser:not(#phx-z){--wbc-a:#ffffff;--wbc-b:#edf3f9;--wbc-edge:rgba(40,80,130,.16);--wbc-ink:#1d4468;--wbc-ink2:#35577a;--wbc-ink3:#5c7590;
-  --wbc-acc:#7a6232;--wbc-lip:rgba(40,80,130,.15);--wbc-drop:rgba(30,60,100,.14);--wbc-wash:rgba(40,80,130,.06)}
-html body[data-theme="night"] #page-browser:not(#phx-z){--wbc-a:#1c3355;--wbc-b:#152a48;--wbc-edge:rgba(226,205,147,.15);--wbc-ink:#eef3fa;--wbc-ink2:#c9d5e6;--wbc-ink3:#9fb2c9;
-  --wbc-acc:#e2cd93;--wbc-lip:rgba(2,8,18,.5);--wbc-drop:rgba(2,8,18,.45);--wbc-wash:rgba(255,255,255,.05)}
+html body:not([data-theme="night"]) #page-browser:not(#phx-z),html body:not([data-theme="night"]) .wb-menu:not(#phx-z){--wbc-a:#ffffff;--wbc-b:#edf3f9;--wbc-edge:rgba(40,80,130,.16);--wbc-ink:#1d4468;--wbc-ink2:#35577a;--wbc-ink3:#5c7590;
+  --wbc-acc:#7a6232;--wbc-lip:rgba(40,80,130,.15);--wbc-drop:rgba(30,60,100,.14);--wbc-wash:rgba(40,80,130,.06);--wbc-well:rgba(28,52,84,.07);
+  --wbc-f:28,52,84;--wbc-l:.2;--wbc-l8:.16;--wbc-d:.18;--wbc-d7:.126;--wbc-d12:.216}
+html body[data-theme="night"] #page-browser:not(#phx-z),html body[data-theme="night"] .wb-menu:not(#phx-z){--wbc-a:#1c3355;--wbc-b:#152a48;--wbc-edge:rgba(226,205,147,.15);--wbc-ink:#eef3fa;--wbc-ink2:#c9d5e6;--wbc-ink3:#9fb2c9;
+  --wbc-acc:#e2cd93;--wbc-lip:rgba(2,8,18,.5);--wbc-drop:rgba(2,8,18,.45);--wbc-wash:rgba(255,255,255,.05);--wbc-well:rgba(2,8,18,.38);
+  --wbc-f:2,8,18;--wbc-l:.8;--wbc-l8:.64;--wbc-d:.55;--wbc-d7:.385;--wbc-d12:.66}
+/* 3.17: Blush's own lift, by day and by night (the builder's Blush passes turn the colours above, never a bare triple: these come after) */
+html[data-phx-pal="blush"] body:not([data-theme="night"]) #page-browser:not(#phx-z),html[data-phx-pal="blush"] body:not([data-theme="night"]) .wb-menu:not(#phx-z){--wbc-f:72,36,46;--wbc-l:.2;--wbc-l8:.16;--wbc-d:.17;--wbc-d7:.119;--wbc-d12:.204;--wbc-well:rgba(72,36,46,.07)}
+html[data-phx-pal="blush"] body[data-theme="night"] #page-browser:not(#phx-z),html[data-phx-pal="blush"] body[data-theme="night"] .wb-menu:not(#phx-z){--wbc-f:10,0,2;--wbc-l:.8;--wbc-l8:.64;--wbc-d:.55;--wbc-d7:.385;--wbc-d12:.66;--wbc-well:rgba(10,0,2,.42)}
+/* 3.17: the Guide's three level medallions (Ingenium 8.26's r432) in Phaistos's own colours: the marks and the jewel gold, the lift in each
+   palette's own colours. Their marks are drawn in the key's colour, so they are shown again (the old marks were green pictures, hidden above) */
+html body .ih-lv.r432 .ih-lvk .ih-lvi:not(#phx-z){display:grid !important}
+html body .ih-lv.r432:not(#phx-z){--r432-acc:#a8843e;--r432-gold:#a8843e;--r432-a:#ffffff;--r432-tint:#e4f0fb;--r432-l:.2;--r432-d:.18;--r432-d7:.126;--r432-d12:.216}
+html body[data-theme="night"] .ih-lv.r432:not(#phx-z){--r432-acc:#e2cd93;--r432-gold:#e2cd93;--r432-a:#1e3758;--r432-tint:#22406a;--r432-l:.8;--r432-d:.55;--r432-d7:.385;--r432-d12:.66}
+html body[data-theme="night"] .ih-lv.r432 .ih-lvk .ih-lvi:not(#phx-z){--fam-rgb:2,8,18}
+html[data-phx-pal="blush"] body:not([data-theme="night"]) .ih-lv.r432:not(#phx-z){--r432-tint:#fbe9ee;--r432-d:.17;--r432-d7:.119;--r432-d12:.204}
+html[data-phx-pal="blush"] body[data-theme="night"] .ih-lv.r432:not(#phx-z){--r432-a:#46101a;--r432-tint:#561521}
+html[data-phx-pal="blush"] body[data-theme="night"] .ih-lv.r432 .ih-lvk .ih-lvi:not(#phx-z){--fam-rgb:10,0,2}
 /* 3.15: the loading door and the door in Blush by day, and in Blush's dark red by night. Why they had neither: the loading door names its night
    by its own class (#ing-boot.ib-night) and the door by its own (#sioStage.night), while Blush's night (make_phaistos.py blush_night) is
    written for the rules that name the app's night (body[data-theme="night"]); and neither had a Blush rule by day. The palette is set on

@@ -305,7 +305,11 @@
   function todayEn() { var d = new Date(); return DAYS[d.getDay()] + ", " + d.getDate() + " " + MONTHS[d.getMonth()]; }
   /* 3.7, her words (30 November 2026): "I want the latin date to be in Roman numerals, not written out": the day, the month and the year in
      Roman numerals, as a date is cut in stone (XXX · XI · MMXXVI) */
-  function today() { var d = new Date(); return roman(d.getDate()) + " · " + roman(d.getMonth() + 1) + " · " + roman(d.getFullYear()); }
+  /* 3.17, her words (2 December 2026): "I want both apps to match the same template, I want the latin date written the same way for both apps.
+     I want it to be the same format as the latin date from all of my other apps": the day and the year in Roman numerals and the month's
+     name in Latin capitals between them, as Inkwell, The Forge and Carpe Diem write it (II · DECEMBRIS · MMXXVI) */
+  var LAT_MON = ["IANVARII", "FEBRVARII", "MARTII", "APRILIS", "MAII", "IVNII", "IVLII", "AVGVSTI", "SEPTEMBRIS", "OCTOBRIS", "NOVEMBRIS", "DECEMBRIS"];
+  function today() { var d = new Date(); return roman(d.getDate()) + " · " + LAT_MON[d.getMonth()] + " · " + roman(d.getFullYear()); }
   /* 3.16: the browser's head carries Phaistos's own gold Phi, never Ingenium's seal. The head (r428) asked for its logo before Phaistos had lent
      it, and took Ingenium's (her words, 2 December 2026: "Phaistos' web browser has Ingenium's engine logo button next to its title in the
      web browser header"); whatever stands there that is not Phaistos's own is put away and the gold Phi laid in its place */
