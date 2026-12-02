@@ -395,6 +395,42 @@ storage and do not show the card.
     python3 rig/t_682_drives.py <ingenium_app.py, patched>            # the app's own functions: 19 checks
     node rig/t_682_drives_page.js <run_app.py api port> <drive folder> # the card, bridged to the app: 16 checks
 
+Ingenium 8.29 (2 December 2026): the side keys float over the website itself, and nothing of the app's own stops a website (Phaistos 3.21 too;
+Clavis build 172).
+
+- Her words (2 December 2026): "the side buttons are still not actually floating on the websites' pages on Ingenium's web browser, it just
+  has a [thinner] column. I want that gone. I want the side buttons to actually float on top of the webpages. Also the sticky notes do
+  float on top of the website pages but they still everything going on on the website and disrupts the website from running ... fix the
+  issue at the root ... in Ingenium's, Phaistos, and Clavis' web browsers and make sure that it does not get added to the upcoming Lakay
+  app web browser."
+- The root. A website's view is a window of its own, laid over the app's page: on Windows always (WebView2), and on a Mac since 8.23,
+  when the page stopped floating over the site (CLEAR_PAGE False). So whatever of the app's own stood over a site (a note, a menu, a
+  panel) could only be seen once the site was set aside: tabs_lower took a still picture of the site and hid its view, and a hidden site
+  stops (a video pauses, a page stops moving). And so that the side keys could be seen at all, the site's view stopped short of them:
+  that was the column (SIDE_W, 64 px, 8.27).
+- The fix is in the family's one tab host (Clavis's platforms/desktop/app.py, from which make_ing_tabs.py makes ing_tabs.py), so
+  Ingenium, Phaistos and Clavis all have it, and Lakay's browser will have it if it is made from the same host.
+  On a Mac the app's page floats over the live site again (make_ing_tabs.py: CLEAR_PAGE True). The page is clear over the site's
+  place, so the site shows through it; the page tells the app where its own parts stand (tabs_solid: each part's place and corners,
+  and whether a sheet covers all of it); a press on a part goes to the part, a press anywhere else goes to the site (passes()).
+  On Windows a site's window cannot be seen through, so the app cuts each part's shape out of the site's window (features.cut,
+  _WinTabs._cut: SetWindowRgn, round where the part is round). The site runs on around the cut, and it is set aside under its still
+  picture only when a sheet covers all of it, or when the page has scrolled so the site is not whole (whole()).
+- `r428.js`: overLive() (the host floats or cuts); sideW() holds no column then; solids() gives each part with its corners' radius
+  (corner(): a bare emoji key, with no colour of its own and 72 px or less, counts as a circle); check() sends them on the next frame
+  and again 300 ms later (sendSolid()), and never sets the site aside on a Mac.
+- What remains, plainly: on Windows each bare emoji key (the bell, the dove, the thought, the moon) shows on a small round plate of the
+  app's own ground, since the cut shows the app's page there and a cut cannot be partly clear; on a Mac they float with no plate. The
+  parts' own soft shadows fall a little way onto the site at their edges on a Mac, as over any page; on Windows they are cut off at
+  the part's edge.
+- Phaistos 3.21 carries all of it (3.20 is withdrawn, above), with its own What is new lines (phaistos/whats_new.json).
+- Tests: `node rig/t_829_live.js <page url> <out folder>` (22 checks, a stand-in for the host on a Mac and on Windows: the site to the
+  window's edge, the keys over it and told, a note over the live site and told, never set aside under it, the page clear over the site
+  outside its parts and their soft shadows, a sheet over all, and a host that can neither float nor cut keeping the column of 8.27).
+  The host's own test runs on GitHub's Mac and Windows for Clavis (CLAVIS_TEST_TABS, build172_checks: a site counting its frames keeps
+  counting under a note, and on Windows the screen shows the site around the note and the keys). GitHub's Windows has no graphics card,
+  so her own laptop may draw a little differently.
+
 Phaistos 3.20 withdrawn (2 December 2026): Schedae's keys taken back out, at her word.
 
 - Her words (2 December 2026): "I did not ask you to mess with the Schedae panel, revert what you did now please." The 3.20 sources

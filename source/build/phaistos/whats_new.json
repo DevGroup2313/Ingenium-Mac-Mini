@@ -2,6 +2,14 @@
   "_about": "Phaistos's own What is new, newest first, in Phaistos's own words (it names no other app). make_phaistos.py puts it in place of the list the page it is made from carries, and makes nothing when the version it makes has no line here, or a line names a later version.",
   "lines": [
     [
+      "3.21",
+      "In the browser, the side keys now float over the website itself, on a Mac and on Windows, with no column of their own: the website runs to the window's edge."
+    ],
+    [
+      "3.21",
+      "Sticky notes, menus and panels over a website no longer stop it: the website keeps running under them, so a video keeps playing and a page keeps moving. On Windows each side key shows on a small round plate of Phaistos's own colour, because a website's window there cannot be seen through; on a Mac it floats with no plate at all."
+    ],
+    [
       "3.19",
       "Instrumenta, a new page among the Minds: your tools. It opens on a golden disc turning above the still pool, its spiral stamped with the signs of your programs and the Phi at its heart; drag it to turn it, point at a sign to name its tool, press it to send a ring across the water."
     ],

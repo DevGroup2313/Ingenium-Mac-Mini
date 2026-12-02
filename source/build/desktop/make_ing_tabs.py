@@ -46,7 +46,12 @@ APP_NAME = "Ingenium"
 _HOOKS = {"log": None, "data": None, "open": None}
 # 8.23: on a Mac the sites' views lie over the app's page, as on Windows, and the page rests them under a still picture beneath its sheets.
 # The app's page clear over them (Clavis's floating page) left them unseen under Ingenium's and Phaistos's own grounds in 8.22.
-CLEAR_PAGE = False
+# 8.29 (Phaistos 3.21): clear again. Her words (2 December 2026): "I want the side buttons to actually float on top of the webpages", and
+# of the notes: "they still everything going on on the website and disrupts the website from running ... fix the issue at the root". With
+# the sites over the page, every note and side key set the site aside under its still picture (the site stopped) or kept a column of its
+# own. The page's grounds are now made clear over the site (r428.js: ground(), and rig/t_829_live.js proves no pixel of the page is drawn
+# there), so the page floats over the live site as Clavis's does; Windows cuts the app's parts out of the site's window (_WinTabs.cut).
+CLEAR_PAGE = True
 
 
 def setup(name, port, log=None, data_dir=None, open_url=None):

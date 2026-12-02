@@ -1043,9 +1043,16 @@ function size(){if(!sec||!VIS)return;var r=sec.getBoundingClientRect(),top=r.top
 function barBottom(){if(D.documentElement.classList.contains("wb-full"))return 0;var b=D.querySelector(".topbar");if(!b)return 0;var r=b.getBoundingClientRect();return r.bottom>0?r.bottom:0;}
 function whole(){if(!hole)return false;var r=hole.getBoundingClientRect();return r.top>=barBottom()-2&&r.bottom<=innerHeight+2&&r.height>40;}
 /* 8.27: the width the side keys keep at the right of a site's view (Clavis's SIDE_W): in the full window on a Mac or a PC, unless the page
-   floats over the site (then the keys stand over the site itself, as Clavis does on the Mac) */
+   floats over the site (then the keys stand over the site itself, as Clavis does on the Mac).
+   8.29 (Phaistos 3.21, Clavis 172): her words (2 December 2026): "the side buttons are still not actually floating on the websites' pages on
+   Ingenium's web browser, it just has a [thinner] column. I want that gone. I want the side buttons to actually float on top of the
+   webpages." The column came from 8.23, when the Mac's page stopped floating over the sites (CLEAR_PAGE in ing_tabs.py). Now the Mac's
+   page floats again (its grounds made clear over the site, ground() below) and Windows cuts the app's parts out of the site's own window
+   (FEAT.cut, the family's tab host): on both the site runs to the window's edge and the keys stand over it. The column is kept only for
+   a host that can do neither. */
 var SIDE_W=64,LASTRECT=null;
-function sideW(){return D.documentElement.classList.contains("wb-full")&&innerWidth>760&&!FEAT.float?SIDE_W:0;}
+function overLive(){return !!(FEAT.float||FEAT.cut);}
+function sideW(){return D.documentElement.classList.contains("wb-full")&&innerWidth>760&&!overLive()?SIDE_W:0;}
 function layout(){if(layT)return;layT=requestAnimationFrame(function(){layT=0;size();if(!frame()){lastSent="";ground(false);if(VIS)unwatch();return;}
   var r=hole.getBoundingClientRect(),z=zoomZ(),side=sideW(),rect={x:Math.round((r.left+1)*z),y:Math.round((r.top+1)*z),w:Math.max(0,Math.round((r.width-2-side)*z)),h:Math.max(0,Math.round((r.height-2)*z)),dpr:ratio()};
   D.documentElement.classList.toggle("wb-sidekeys",side>0);LASTRECT=rect;
@@ -1083,18 +1090,32 @@ function setLowered(on){if(on===lowered)return;lowered=on;if(!hole)return;
   if(on){hole.classList.add("lowered");call("tabs_lower",true);}
   else{call("tabs_lower",false).then(function(){setTimeout(function(){if(!lowered){hole.classList.remove("lowered");snap.removeAttribute("src");}},80);});}}
 var solidT=0,lastSolid="";
+/* 8.29: the radius of a part's corners (a fifth number), so Windows cuts a round key round. A small key with no plate of its own (a side
+   key is its emoji alone) is cut round about its emoji, since a window cannot be cut to an emoji's outline: on Windows it shows on a round
+   plate of the app's own ground, the live site all around it (on the Mac, where the page is clear, it floats with no plate at all) */
+function corner(e,r){try{var st=getComputedStyle(e),c=st.borderTopLeftRadius||"0",v=parseFloat(c)||0;if(/%/.test(c))v=Math.min(r.width,r.height)*v/100;
+  if(v<1&&r.width<=72&&r.height<=72&&/rgba\(0, 0, 0, 0\)|transparent/.test(st.backgroundColor))v=Math.min(r.width,r.height)/2;
+  return Math.max(0,Math.min(v,r.width/2,r.height/2));}catch(x){return 0;}}
 function solids(){var z=zoomZ(),vw=innerWidth,vh=innerHeight,modal=false,hr=siteBox(),rects=covers().map(function(e){var r=e.getBoundingClientRect();
     if(r.left<=hr.left+2&&r.top<=hr.top+2&&r.right>=hr.right-2&&r.bottom>=hr.bottom-2)modal=true;
-    return [Math.floor(r.left*z),Math.floor(r.top*z),Math.ceil(r.width*z),Math.ceil(r.height*z)];});
+    return [Math.floor(r.left*z),Math.floor(r.top*z),Math.ceil(r.width*z),Math.ceil(r.height*z),Math.round(corner(e,r)*z)];});
   if(modal)rects=[[0,0,Math.ceil(vw*z),Math.ceil(vh*z)]];return {rects:rects.slice(0,64),modal:modal};}
 var mo=null,pend=0,later=0,tick=0;
-function check(){if(!frame())return;if(FEAT.float){if(solidT)return;solidT=requestAnimationFrame(function(){solidT=0;if(!frame())return;var s=solids(),k=JSON.stringify(s);if(k!==lastSolid){lastSolid=k;call("tabs_solid",s);}});return;}
+/* 8.29: her words (2 December 2026): "the sticky notes do float on top of the website pages but they still everything going on on the
+   website and disrupts the website from running ... investigate the cause and fix the issue at the root". The cause: with the site's
+   view over the page (Windows always; the Mac since 8.23), any note, key, menu or panel over the site set it aside under a still picture
+   (tabs_lower), and a site set aside stops: no video, no typing, nothing moving. Now the app is told where each of its parts stands
+   (tabs_solid): the Mac passes the pointer to the site everywhere else under its clear page, Windows cuts the parts out of the site's
+   window. The site is set aside only under a sheet over all of it (modal), or while its place is scrolled partly out of view. */
+function sendSolid(){if(!frame())return;var s=solids(),k=JSON.stringify(s);if(k!==lastSolid){lastSolid=k;call("tabs_solid",s);}
+  if(!FEAT.float)setLowered(!!s.modal||!whole());}
+function check(){if(!frame())return;if(overLive()){if(!solidT)solidT=requestAnimationFrame(function(){solidT=0;sendSolid();});clearTimeout(later);later=setTimeout(sendSolid,300);return;}
   if(!pend)pend=requestAnimationFrame(function(){pend=0;if(frame())setLowered(!whole()||covers().length>0);});
   clearTimeout(later);later=setTimeout(function(){if(frame())setLowered(!whole()||covers().length>0);},300);}
 function watch(){if(mo)return;try{mo=new MutationObserver(check);mo.observe(D.body,{childList:true,subtree:false});
     mo.observe(D.body,{attributes:true,subtree:true,attributeFilter:["class","hidden","open","aria-hidden"]});}catch(e){}
   tick=setInterval(function(){if(frame())check();},900);lastSolid="";check();}
-function unwatch(){if(mo){mo.disconnect();mo=null;}clearInterval(tick);tick=0;clearTimeout(later);if(FEAT.float&&lastSolid!==""&&NATIVE)call("tabs_solid",{rects:[],modal:false});lastSolid="";if(lowered)setLowered(false);}
+function unwatch(){if(mo){mo.disconnect();mo=null;}clearInterval(tick);tick=0;clearTimeout(later);if(overLive()&&lastSolid!==""&&NATIVE)call("tabs_solid",{rects:[],modal:false});lastSolid="";if(lowered)setLowered(false);}
 
 /* ---------- night is the pages' too ---------- */
 var lastTheme="";
