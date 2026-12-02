@@ -22,9 +22,12 @@
     sky_night: { skyA: [0.11, 0.19, 0.36], skyB: [0.012, 0.025, 0.07], glow: [0.20, 0.32, 0.58], hillA: [0.075, 0.12, 0.23], hillN: [0.045, 0.075, 0.15],
       deep: [0.015, 0.03, 0.075], mist: [0.20, 0.30, 0.50], stone: [0.70, 0.72, 0.80], amb: [0.13, 0.16, 0.26], sun: [0.78, 0.84, 1.0], rim: [0.55, 0.68, 1.0],
       snow: [0.62, 0.70, 0.88], star: [0.96, 0.97, 1.0], way: [0.62, 0.70, 0.95], cloudA: [0.10, 0.16, 0.30], cloudB: [0.26, 0.36, 0.56] },
-    blush_day: { skyA: [1.0, 0.965, 0.955], skyB: [0.90, 0.58, 0.72], glow: [1.0, 0.90, 0.80], hillA: [0.90, 0.74, 0.82], hillN: [0.80, 0.62, 0.72],
-      deep: [0.80, 0.58, 0.68], mist: [1.0, 0.97, 0.975], stone: [0.97, 0.90, 0.87], amb: [0.52, 0.44, 0.50], sun: [1.0, 0.95, 0.92], rim: [1.0, 0.92, 0.95],
-      snow: [1.0, 0.98, 0.98], star: [1.0, 1.0, 1.0], way: [0.98, 0.84, 0.88], cloudA: [0.98, 0.90, 0.94], cloudB: [1.0, 0.99, 0.99] },
+    /* 3.16: Blush by day as light and as soft as Light blue (her words, 2 December 2026: "The entire screen of the app gets this really intense
+       pink tint on Blush Day mode and I hate it. I want you to remove the tint and match the Blush shade to the Light blue one on Day mode"):
+       a pale rose dawn over pale water, where the water had held a strong pink; every rose kept clear of the purples (its hue near 345) */
+    blush_day: { skyA: [1.0, 0.984, 0.98], skyB: [0.94, 0.80, 0.835], glow: [1.0, 0.93, 0.89], hillA: [0.93, 0.84, 0.8625], hillN: [0.86, 0.74, 0.77],
+      deep: [0.88, 0.76, 0.79], mist: [1.0, 0.982, 0.984], stone: [0.97, 0.92, 0.90], amb: [0.55, 0.49, 0.505], sun: [1.0, 0.97, 0.95], rim: [1.0, 0.95, 0.96],
+      snow: [1.0, 0.99, 0.99], star: [1.0, 1.0, 1.0], way: [0.99, 0.90, 0.925], cloudA: [0.99, 0.945, 0.955], cloudB: [1.0, 1.0, 1.0] },
     blush_night: { skyA: [0.30, 0.055, 0.095], skyB: [0.045, 0.008, 0.018], glow: [0.50, 0.12, 0.20], hillA: [0.17, 0.04, 0.07], hillN: [0.11, 0.025, 0.045],
       deep: [0.04, 0.008, 0.016], mist: [0.42, 0.14, 0.22], stone: [0.80, 0.68, 0.70], amb: [0.22, 0.10, 0.13], sun: [1.0, 0.86, 0.88], rim: [1.0, 0.62, 0.72],
       snow: [0.86, 0.70, 0.76], star: [1.0, 0.95, 0.92], way: [0.96, 0.74, 0.80], cloudA: [0.22, 0.05, 0.09], cloudB: [0.46, 0.16, 0.24] }
@@ -171,10 +174,11 @@
     var gl = null, pr = null, U = {}, texP = null, texM = null, look = "sky_day", aur = 0, alive = true;
     var CAM = null, ST = [0, 0, 0, 0], ST2 = [0, 0, 0, 0], RIPS = [], MED = null, FIRE = [0, 0, 0, 0], FEET = null;
     try { gl = cv.getContext("webgl", { premultipliedAlpha: true, alpha: true, antialias: false, preserveDrawingBuffer: !!opts.keep, powerPreference: "low-power" }); } catch (e) { gl = null; }
-    if (!gl) return null;
+    if (!gl) { W.__phxPoolWhy = "no WebGL context"; return null; }
+    if (gl.isContextLost && gl.isContextLost()) { W.__phxPoolWhy = "the WebGL context is lost"; return null; }
     function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
     try { pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.bindAttribLocation(pr, 0, "p"); gl.linkProgram(pr);
-      if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr)); } catch (e) { if (W.console) console.warn("PhxPool", e); return null; }
+      if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr)); } catch (e) { W.__phxPoolWhy = "the shader: " + String((e && e.message) || e).slice(0, 240); if (W.console) console.warn("PhxPool", e); return null; }
     gl.useProgram(pr);
     var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
     gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
@@ -233,6 +237,8 @@
       camera: function (c) { CAM = c; }, stone: function (a, b2) { ST = a; ST2 = b2; }, medal: function (m) { MED = m; },
       fire: function (f) { FIRE = f; }, feet: function (a) { FEET = a; },
       ring: function (x, z, amp, t) { RIPS.push([x, z, t, amp]); if (RIPS.length > 6) RIPS.shift(); },
+      clear: function () { RIPS = []; FEET = null; FIRE = [0, 0, 0, 0]; MED = null; CAM = null; },
+      lost: function () { try { return gl.isContextLost(); } catch (e) { return true; } },
       size: function () { return [W0, H0]; },
       dispose: function () { alive = false; try { var x = gl.getExtension("WEBGL_lose_context"); if (x) x.loseContext(); } catch (e) {} }
     };
@@ -259,19 +265,46 @@
     var a1 = rayAt(c, w * 0.04, h * 0.42), a2 = rayAt(c, w * 0.96, -h * 0.25); c.mw = nrm(crs(a1, a2));
     return c;
   }
+  /* 3.16: one drawing for every head (her words, 2 December 2026: "The 3D headers for the Mentes, Concordia, Guide and Settings pages are
+     blank and empty and only show the gold medaillon on the Windows app"). Each head had a canvas and a graphics context of its own, five
+     beside the tripod's and the fire's; on a PC (Edge's WebView2 draws through Direct3D) a context can be refused, or lost and never given
+     back, and nothing then stood behind the words. Now a single canvas, with one context, moves to the head in view (only one page is seen at
+     a time); a lost context is waited for, then made again on a new canvas; and where none can be had, each head shows a still picture of its
+     own water and land (W.PHX_POOL_STILLS, made from this file by pool_stills.js), so no head is ever blank. Why the live water is missing,
+     when it is, is kept in W.__phxPoolWhy for About's "What is running". */
+  var SH = { cv: null, P: null, owner: null, seenAt: 0, gen: 0, lostAt: 0, tries: 0, failed: "" };
+  function shared() {
+    if (SH.P) return SH.P;
+    if (SH.failed || SH.lostAt) return null;
+    var cv = D.createElement("canvas"); cv.className = "phx-pool-cv"; cv.setAttribute("aria-hidden", "true");
+    cv.addEventListener("webglcontextlost", function (e) {
+      e.preventDefault(); if (SH.cv !== cv) return; SH.P = null; SH.owner = null; SH.lostAt = Date.now(); W.__phxPoolWhy = "the WebGL context was lost";
+      /* given back within three seconds, it is used again; otherwise a new canvas is made, three times at most */
+      setTimeout(function () { if (SH.cv === cv && !SH.P && SH.lostAt) { SH.lostAt = 0; SH.cv = null; try { cv.remove(); } catch (x) {} if (++SH.tries > 3) SH.failed = "lost again and again"; } }, 3000);
+    }, false);
+    cv.addEventListener("webglcontextrestored", function () {
+      if (SH.cv !== cv) return; SH.lostAt = 0; var P = make(cv, { budget: 900000, ratio: 1.25 }); if (P) { SH.P = P; SH.gen++; W.__phxPoolWhy = ""; } else SH.failed = W.__phxPoolWhy || "not restored";
+    }, false);
+    var P = make(cv, { budget: 900000, ratio: 1.25 });
+    if (!P) { SH.failed = W.__phxPoolWhy || "no WebGL"; return null; }
+    SH.cv = cv; SH.P = P; SH.gen++; W.__phxPoolWhy = ""; return P;
+  }
   function head(host, kind) {
     if (!host || !W.PHX_HEIGHTS) return null;
-    var cv = D.createElement("canvas"); cv.className = "phx-pool"; cv.setAttribute("aria-hidden", "true"); host.insertBefore(cv, host.firstChild);
-    var P = make(cv, { budget: 900000, ratio: 1.25 }); if (!P) { cv.remove(); return null; }
+    var slot = D.createElement("div"); slot.className = "phx-pool phx-pool-slot"; slot.setAttribute("aria-hidden", "true"); slot.setAttribute("data-k", kind);
+    host.insertBefore(slot, host.firstChild);
     var V = VIEWS[kind] || VIEWS.ridge, look = "", CAM = null, sizeKey = "", medSrc = "", foot = [0.4, 0], lastRing = 0, drawnAt = 0, dirty = true, T3 = null, tcv = null, WATER = -1.372;
+    var me = { slot: slot }, gen = -1, shored = false;
     if (!HIMG) { HIMG = new Image(); HIMG.onload = function () { HIMG.ok = 1; }; HIMG.src = W.PHX_HEIGHTS; }
     function night() { return D.body.getAttribute("data-theme") === "night"; }
     function pal() { return D.documentElement.getAttribute("data-phx-pal") === "blush" ? "blush" : "sky"; }
-    function shore() { if (!HIMG.ok) return false; if (!PROF[kind]) { PROF[kind] = 1; } P.setShore(HIMG, { x: 0, z: 0, eyeUp: 9, near0: 900 }); return true; }
-    var shored = false;
+    /* the head's own still picture, beneath the canvas: what shows where the canvas cannot draw */
+    function still() { var k = kind + "_" + pal() + "_" + (night() ? "night" : "day"); if (slot.__still === k) return; slot.__still = k;
+      var u = W.PHX_POOL_STILLS && W.PHX_POOL_STILLS[k]; slot.style.backgroundImage = u ? "url(" + u + ")" : ""; }
+    function shore(P) { if (!HIMG.ok) return false; if (!PROF[kind]) { PROF[kind] = 1; } P.setShore(HIMG, { x: 0, z: 0, eyeUp: 9, near0: 900 }); return true; }
     function tripod() { var el = host.querySelector(".phx-t3d"); if (el && el.__t3d) { T3 = el.__t3d; tcv = el.querySelector("canvas");
       if (!T3.__pool) { T3.__pool = 1; try { T3.scene.traverse(function (o) { if (o.isMesh && o.geometry && o.geometry.type === "PlaneGeometry" && o.material && o.material.isMeshBasicMaterial) o.visible = false; }); } catch (e) {} } } return T3; }
-    function layout() {
+    function layout(P) {
       P.resize(); var sz = P.size(), w = sz[0], h = sz[1], cr = host.getBoundingClientRect(); if (w < 40 || h < 40) return false;
       if (kind === "hearth" && tripod() && tcv) {
         var cam = T3.camera; cam.updateMatrixWorld(); var m = cam.matrixWorld.elements, br = tcv.getBoundingClientRect(); if (br.height < 20) return false;
@@ -289,15 +322,27 @@
     }
     var lastT = 0, lastTs = Date.now();
     function tnow() { return lastT + (Date.now() - lastTs) / 1000; }
-    function press() { P.ring(foot[0], foot[1], 0.013, tnow()); setTimeout(function () { P.ring(foot[0], foot[1], 0.008, tnow()); }, 360); lastIn = Date.now(); }
+    function mine() { return SH.P && SH.owner === me && gen === SH.gen ? SH.P : null; }
+    function press() { var P = mine(); if (!P) return; P.ring(foot[0], foot[1], 0.013, tnow()); setTimeout(function () { var Q = mine(); if (Q) Q.ring(foot[0], foot[1], 0.008, tnow()); }, 360); lastIn = Date.now(); }
+    still();   /* 3.16: its still picture beneath it from the start, before anything is drawn */
     host.addEventListener("pointerup", function (e) { if (e.target && e.target.closest && e.target.closest(".phx-pl-art .phx-gold,.phx-t3d")) press(); });
     host.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && e.target && e.target.closest && e.target.closest(".phx-pl-art .phx-gold,.phx-t3d")) press(); });
     function draw(t) {
+      still();
+      var P = shared(); if (!P) return;
+      if (SH.owner !== me || gen !== SH.gen) {
+        /* the canvas is another head's: taken, unless that head is in view and drawn a moment ago (two heads are seen together only while
+           a page gives way to another) */
+        var o = SH.owner; if (o && o !== me && o.slot.offsetParent && Date.now() - SH.seenAt < 400 && gen === SH.gen) return;
+        if (SH.cv.parentNode !== slot) slot.appendChild(SH.cv);
+        SH.owner = me; gen = SH.gen; look = ""; sizeKey = ""; medSrc = ""; shored = false; dirty = true; drawnAt = 0; P.clear();
+      }
+      SH.seenAt = Date.now();
       var st = false; try { st = W.matchMedia("(prefers-reduced-motion: reduce)").matches || D.body.getAttribute("data-motion") === "minimal"; } catch (e) {}
       var r = host.getBoundingClientRect(), key = Math.round(r.width) + "x" + Math.round(r.height) + (T3 ? 1 : 0);
       var lk = night() + pal(); if (lk !== look) { look = lk; P.look(night(), pal(), false); dirty = true; }
-      if (key !== sizeKey || dirty) { if (layout()) { sizeKey = key; } }
-      if (!shored) shored = shore();
+      if (key !== sizeKey || dirty) { if (layout(P)) { sizeKey = key; } }
+      if (!shored) shored = shore(P);
       if (!CAM || !shored) return;
       /* still after 30 seconds untouched (her rule), and under Minimal motion: drawn once, again only when something changes */
       var idle = Date.now() - lastIn > 30000;
@@ -321,8 +366,12 @@
       }
       lastT = tt; lastTs = Date.now(); P.draw(tt); drawnAt = Date.now(); dirty = false;
     }
-    return { cv: cv, draw: draw, pool: P };
+    /* under Minimal motion the loop draws each head once; a head whose canvas has gone to another page's head asks to be drawn again */
+    function needs() { return !(SH.P && SH.owner === me && gen === SH.gen && SH.cv && SH.cv.parentNode === slot) || dirty; }
+    return { cv: slot, draw: draw, needs: needs, pool: null };
   }
-  W.PhxPool = { make: make, LOOKS: LOOKS, head: head };
+  /* what About's "What is running" says of the heads' water */
+  function state() { return SH.P ? "live (one canvas for every head)" : ("still pictures" + (SH.failed || W.__phxPoolWhy ? ": " + (SH.failed || W.__phxPoolWhy) : "")); }
+  W.PhxPool = { make: make, LOOKS: LOOKS, head: head, state: state, VIEWS: VIEWS };
 
 })(window);

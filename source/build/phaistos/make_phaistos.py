@@ -28,7 +28,7 @@ import base64, hashlib, io, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import no_purple as NP  # noqa: E402
-VERSION = "3.15"  # the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
+VERSION = "3.16"  # the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
 LEDE = "Your quiet place on this device to talk, write code and choose the minds that help you."
 # (the lettering a neutral charcoal: a brown-black turned olive by night on the large dark surfaces it also coloured)
 INK, INK2, INK3, SHADE = "#252525", "#555452", "#868480", "60,50,30"
@@ -195,10 +195,14 @@ def blush_night(css):
         sel, body = m.group(1), m.group(2)
         if sel.lstrip().startswith("@") or "data-phx-pal" in sel:
             return m.group(0)
-        bare = re.sub(r':not\(\[data-theme="?night"?\]\)', "", sel)
+        bare = re.sub(r':not\([^()]*night[^()]*\)', "", sel)
         if "sticky-note" in sel or "data-sn-col" in sel or "data-paper-dot" in sel or "data-sn-paper" in sel:
             return m.group(0)
-        if not re.search(r'data-theme="night"|data-theme=night', bare):
+        # 3.16: the night is named in other ways too, and each was left navy in Blush: the Thoughts' cards and popups (data-tc-night, her
+        # words, 2 December 2026: "The "Thoughts" panels and popups only have a navy blue night mode look and still show up as navy blue
+        # when the app is set to the blush's dark red night mode look"), the sky page's steps (data-sc-night), the lock and profile doors
+        # (ild-night, r344-night) and the model card's own night (dmc-night)
+        if not re.search(r'data-theme="night"|data-theme=night|data-tc-night="?1"?|data-sc-night="?1"?|\.ild-night\b|\.r344-night\b|\.dmc-night\b', bare):
             return m.group(0)
         b2 = re.sub(r"#[0-9a-fA-F]{6}(?![0-9a-fA-F])|#[0-9a-fA-F]{3}(?![0-9a-fA-F])", hx, body)
         b2 = re.sub(r"(rgba?)\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)", rg, b2)
@@ -208,6 +212,111 @@ def blush_night(css):
         return m.group(0) + lead + sels(sel) + "{" + b2 + "}"
 
     return re.sub(r"([^{}]+)\{([^{}]*)\}", rule, css)
+
+
+def blush_day(css):
+    """3.16: Blush's own day. Her words (2 December 2026): "The models cards on the Health section on the Mentes page are blue when the app
+    is set to "Blush" mode please fix that. Also, The entire screen of the app gets this really intense pink tint on Blush Day mode and I hate
+    it. I want you to remove the tint and match the Blush shade to the Light blue one on Day mode." Phaistos's own sheets were written in
+    Light blue and Blush took only its own keys, so many of Light blue's surfaces (the Health cards, the welcome's text box, its chips, the
+    browser, the panels) stayed blue under Blush. Every rule of the day, or of day and night alike, whose colours are Light blue's gets a
+    twin for Blush, written just after it and kept to the day: each blue a rose at its own lightness, a little softer than the blue was (a
+    rose reads stronger than a blue of the same depth), its hue clear of the purples the builder keeps out. The gold, the creams, the whites,
+    the greys, the palette chooser and every paper of Schedae keep their own colours."""
+    import colorsys
+    HUE = 350 / 360
+    NIGHT = re.compile(r'data-theme="night"|data-theme=night|data-tc-night="?1"?|data-sc-night="?1"?|\.ild-night\b|\.r344-night\b|\.dmc-night\b|\.ib-night\b|#sioStage\.night\b')
+    DAY = ':not([data-theme="night"])'
+
+    def conv(r, g, b):
+        h, l, sat = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
+        if 190 <= h * 360 <= 248 and sat >= 0.12:
+            ns = sat * 0.55 if l >= 0.80 else (min(0.55, sat * 0.75) if l >= 0.45 else min(0.6, sat * 0.85))
+            nr, ng, nb = colorsys.hls_to_rgb(HUE, l, ns)
+            return round(nr * 255), round(ng * 255), round(nb * 255)
+        return r, g, b
+
+    def hx(m):
+        t = m.group(0)[1:]
+        if len(t) == 3:
+            t = "".join(c * 2 for c in t)
+        return "#%02x%02x%02x" % conv(int(t[0:2], 16), int(t[2:4], 16), int(t[4:6], 16))
+
+    def rg(m):
+        return "%s(%d,%d,%d" % ((m.group(1),) + conv(int(m.group(2)), int(m.group(3)), int(m.group(4))))
+
+    def one(q):
+        q = q.strip()
+        if q.startswith("html body" + DAY):
+            return 'html[data-phx-pal="blush"] body' + DAY + q[len("html body" + DAY):]
+        if q.startswith("html body"):
+            return 'html[data-phx-pal="blush"] body' + DAY + q[len("html body"):]
+        if q.startswith(":root"):
+            return ':root[data-phx-pal="blush"]' + q[5:]   # (by night the body's own colours stand over the root's)
+        if q.startswith("html:root"):
+            return 'html:root[data-phx-pal="blush"]' + q[9:]
+        if q.startswith("html"):
+            return 'html[data-phx-pal="blush"]' + q[4:] if q[4:5] in ("", " ", ".", ":", "[", ">") else None
+        if q.startswith("body"):
+            return 'html[data-phx-pal="blush"] body' + DAY + q[4:] if q[4:5] in ("", " ", ".", ":", "[", ">", "#") else None
+        return 'html[data-phx-pal="blush"] body' + DAY + " " + q
+
+    def sels(sel):
+        out, depth, cur = [], 0, ""
+        for ch in sel:
+            if ch == "(":
+                depth += 1
+            elif ch == ")":
+                depth -= 1
+            if ch == "," and depth == 0:
+                out.append(cur)
+                cur = ""
+            else:
+                cur += ch
+        out.append(cur)
+        res = [one(q) for q in out if q.strip()]
+        return None if not res or any(r is None for r in res) else ",".join(res)
+
+    def rule(m):
+        sel, body = m.group(1), m.group(2)
+        if sel.lstrip().startswith("@") or "data-phx-pal" in sel or ".phx-pal" in sel:
+            return m.group(0)
+        if "sticky-note" in sel or "data-sn-col" in sel or "data-paper-dot" in sel or "data-sn-paper" in sel:
+            return m.group(0)
+        bare = re.sub(r':not\([^()]*night[^()]*\)', "", sel)
+        if NIGHT.search(bare):
+            return m.group(0)
+        b2 = re.sub(r"#[0-9a-fA-F]{6}(?![0-9a-fA-F])|#[0-9a-fA-F]{3}(?![0-9a-fA-F])", hx, body)
+        b2 = re.sub(r"(rgba?)\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)", rg, b2)
+        if b2 == body:
+            return m.group(0)
+        q = sels(sel)
+        if not q:
+            return m.group(0)
+        lead = re.match(r"\s*", sel).group(0)
+        return m.group(0) + lead + q + "{" + b2 + "}"
+
+    return re.sub(r"([^{}]+)\{([^{}]*)\}", rule, css)
+
+
+def pool_stills():
+    """3.16: the heads' still pictures (renders/pool, made by pool_stills.js from pool.js itself): every head, in each palette, by day and by
+    night; each read again for purple and recoloured where one is found, as every picture in Phaistos is"""
+    pd = os.path.join(HERE, "renders", "pool")
+    meta = json.load(open(os.path.join(pd, "stills.json"), encoding="utf-8"))["stills"]
+    out = {}
+    for kind in ("hearth", "summit", "ridge2", "sea", "ridge"):
+        for pal in ("sky", "blush"):
+            for tm in ("day", "night"):
+                name = "%s_%s_%s" % (kind, pal, tm)
+                if name not in meta:
+                    sys.exit("make_phaistos.py: renders/pool: %s is missing (run node pool_stills.js)" % name)
+                blob, mime = open(os.path.join(pd, name + ".webp"), "rb").read(), "image/webp"
+                fx = NP.recolour_picture(blob, mime)
+                if fx:
+                    blob, mime = fx
+                out[name] = "data:%s;base64,%s" % (mime, base64.b64encode(blob).decode("ascii"))
+    return out
 
 
 def navy_enamel(raw):
@@ -647,6 +756,7 @@ def build(gift, out, key="phi", log=print):
     design, look, court = navy_night(design), navy_night(look), navy_night(court)   # 3.8: the night navy, never black and tan
     design, look, court = navy_deep(design), navy_deep(look), navy_deep(court)      # 3.11: deeper, a true midnight blue
     design, look, court = blush_night(design), blush_night(look), blush_night(court)   # 3.11: Blush's own night, a deep wine plum
+    design, look, court = blush_day(design), blush_day(look), blush_day(court)   # 3.16: and Blush's own day: no Light blue left under Blush
     s = navy_page(s, log)
     run = (run.replace("/*PHX_LOGO*/null", json.dumps(L)).replace('/*PHX_WORD*/""', json.dumps(word)).replace('/*PHX_LEDE*/""', json.dumps(LEDE))
            .replace("/*PHX_EMB*/null", json.dumps(emb, separators=(",", ":"))).replace("/*PHX_GOLD*/null", json.dumps(gold, separators=(",", ":"))))
@@ -703,6 +813,10 @@ def build(gift, out, key="phi", log=print):
     skyjs = re.sub(r"/\*.*?\*/", "", skyjs, flags=re.S)   # (its notes stay in the source; the app carries the code alone)
     skyjs = "window.PHX_HEIGHTS=" + json.dumps("data:image/webp;base64," + base64.b64encode(hraw).decode("ascii")) + ";\n" + skyjs
     log("  the pool: the land's heights, %d KB" % (len(hraw) // 1024))
+    # 3.16: each head's still picture (pool_stills.js: renders/pool), shown where the live water cannot be drawn, so no head is ever blank
+    stills = pool_stills()
+    skyjs = "window.PHX_POOL_STILLS=" + json.dumps(stills, separators=(",", ":")) + ";\n" + skyjs
+    log("  the pool's still pictures: %d, %d KB" % (len(stills), sum(len(v) for v in stills.values()) * 3 // 4 // 1024))
     s = (s[:i] + '<script id="phaistos-three">' + three.replace("</script", "<\\/script") + '</script>\n<script id="phaistos-tripod">' + t3d.replace("</script", "<\\/script") + '</script>\n'
          + '<script id="phaistos-sky">' + skyjs.replace("</script", "<\\/script") + '</script>\n' + s[i:])
     i = s.rfind("</body>")

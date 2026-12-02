@@ -1195,7 +1195,13 @@ html body:not([data-theme="night"]) .phx-atrium .phx-ask-send:active:not(#phx-z)
 html body[data-theme="night"]{--rc-face-a:#1c3355;--rc-face-b:#152a48;--rc-wall:#08142a;--rc-rim:rgba(156,195,230,.17);--rc-ink:#eef3fa;--rc-soft:rgba(226,236,247,.74)}
 /* 3.12: the browser (8.22's r428) in Phaistos's own colours: porcelain and pale blue by day, navy by night, the chosen tab and every
    ring gold; its keys raised as every key of Phaistos's */
-html body #page-browser .wb-tab.on:not(#phx-z),html body #page-browser .wb-k:active:not(#phx-z),html body #page-browser .wb-k[aria-pressed="true"]:not(#phx-z){box-shadow:inset 0 2px 4px rgba(16,36,64,.2),0 0 0 2px var(--px-au,#ba9e69) !important}
+/* 3.16: the tab in view, and a key in use (Home, the little house, a New tab), sit pressed into the strip with no gold ring round them
+   (her words, 2 December 2026: "remove the gold outlines from the Home and little home symbol buttons, they look weird just selected like that") */
+html body #page-browser .wb-tab.on:not(#phx-z),html body #page-browser .wb-k:active:not(#phx-z),html body #page-browser .wb-k[aria-pressed="true"]:not(#phx-z){transform:translateY(1px);box-shadow:inset 0 2px 5px rgba(16,36,64,.2),0 1px 0 rgba(255,255,255,.75) !important}
+html body:not([data-theme="night"]) #page-browser .wb-tab.on:not(#phx-z),html body:not([data-theme="night"]) #page-browser .wb-k[aria-pressed="true"]:not(#phx-z){background:linear-gradient(180deg,#e6f0fa,#f6f9fd) !important}
+html[data-phx-pal="blush"] body:not([data-theme="night"]) #page-browser .wb-tab.on:not(#phx-z),html[data-phx-pal="blush"] body:not([data-theme="night"]) #page-browser .wb-k[aria-pressed="true"]:not(#phx-z){background:linear-gradient(180deg,#f8e6ea,#fdf6f7) !important}
+html body[data-theme="night"] #page-browser .wb-tab.on:not(#phx-z),html body[data-theme="night"] #page-browser .wb-k[aria-pressed="true"]:not(#phx-z){background:linear-gradient(180deg,#0f2038,#17304f) !important;box-shadow:inset 0 2px 5px rgba(2,8,18,.55),0 1px 0 rgba(255,255,255,.05) !important}
+html body #page-browser .wb-tab.on:not(#phx-z):hover{transform:translateY(1px)}
 html body #page-browser .wb-addr:focus-within:not(#phx-z){box-shadow:inset 0 1px 3px rgba(16,36,64,.14),0 0 0 2px var(--px-au,#ba9e69) !important}
 html body #page-browser .wb-prog:not(#phx-z),html body #page-browser .wb-tab.priv .wb-tt:not(#phx-z)::before{background:var(--px-au,#ba9e69)}
 html body:not([data-theme="night"]) #page-browser .wb-top:not(#phx-z),html body:not([data-theme="night"]) #page-browser .wb-hole:not(#phx-z),html body:not([data-theme="night"]) #page-browser .wb-menu:not(#phx-z){
@@ -1257,3 +1263,67 @@ html body .phx-plaque>.phx-pl-art,html body #page-models .tr-head>.phx-pl-art,ht
    Home page a little bit lower and add some space between it and the 'Good evening/Good afternoon' text, it looks too piled on") */
 html body #page-home .phx-hero .phx-title:not(#phx-z){margin-bottom:4px !important}
 html body #page-home .phx-hero .phx-ask:not(#phx-z){margin-top:26px !important}
+
+/* ============ 3.16 (2 December 2026) ============ */
+/* By day, no warm cream under anything. Her words (2 December 2026): "I also want you to remove the warm tint that is on Phaistos' display
+   on Day mode. I really hate how it shows up on the screen. I never asked for that to be added to Phaistos' display". What was warm,
+   measured on every page: the base the keys, the fields and the cards are made of was still the gold theme Phaistos began with, a cream
+   under every key and field (#fbf8ef), cream cards (#fffdf8), brown hairlines and brown shadows (150,112,30 and 60,50,30). By day they are
+   now each palette's own: a cool white and blue-grey with Light blue, a white and the faintest rose with Blush. */
+html[data-phx-pal="sky"] body:not([data-theme="night"]){--bg-2:#eef4fa;--card-lo:#f2f7fc;--cl-solid:#fbfdff;--face-b:#f6f9fd;
+  --hairline:rgba(40,80,130,.15);--hairline-soft:rgba(40,80,130,.08);--glass-border:rgba(40,80,130,.12);--rim-m:rgba(40,80,130,.10);--rim-b:rgba(40,80,130,.18);
+  --glint-lo:rgba(40,80,130,.05);--well-a:rgba(40,80,130,.08);--cast-rgb:28,52,84;--fam-rgb:28,52,84}
+html[data-phx-pal="blush"] body:not([data-theme="night"]){--bg-2:#f9f0f2;--card-lo:#fcf5f6;--cl-solid:#fffbfb;--face-b:#fdf8f9;
+  --hairline:rgba(140,60,80,.14);--hairline-soft:rgba(140,60,80,.075);--glass-border:rgba(140,60,80,.11);--rim-m:rgba(140,60,80,.09);--rim-b:rgba(140,60,80,.16);
+  --glint-lo:rgba(140,60,80,.045);--well-a:rgba(140,60,80,.075);--cast-rgb:72,36,46;--fam-rgb:72,36,46}
+/* Blush by day as light as Light blue (her words: "The entire screen of the app gets this really intense pink tint on Blush Day mode and I
+   hate it. I want you to remove the tint and match the Blush shade to the Light blue one on Day mode"): the ground's rose wash, the doors
+   and the heads' water (pool.js) are taken to the lightness and the softness of Light blue's; the keys and the cards keep a soft rose */
+:root[data-phx-pal="blush"]{--px-ground:#fffcfc;--px-ground-wash:linear-gradient(180deg,rgba(252,238,241,.4),rgba(252,238,241,0) 320px)}
+html[data-phx-pal="blush"] body #sioStage:not(.night):not(#phx-z):not(#phx-z2){background:
+  radial-gradient(70% 46% at 50% 18%,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 70%),
+  radial-gradient(120% 70% at 50% 100%,#fcf2f4 0%,rgba(252,242,244,0) 60%),
+  linear-gradient(180deg,#f8e9ec 0%,#fcf3f5 38%,#fffafa 66%,#fffdfd 100%) !important}
+html[data-phx-pal="blush"] #ing-boot:not(.ib-night):not(#phx-z):not(#phx-z2){background:radial-gradient(120% 85% at 50% 0%,#f9ebee 0%,#fdf5f6 38%,#fffbfb 72%,#ffffff 100%) !important}
+/* by night in Blush every main key is the 3D gold, in the panels as on the page: the About panel's Close had taken the dark red of a key
+   meant for violet with the gold key's dark lettering on it, and could hardly be read (her words: "the "Close" button on the About panel
+   has a reddish tint on it that almost makes it ineligible") */
+html[data-phx-pal="blush"] body[data-theme="night"] .btn.primary:not(#phx-z):not(#phx-z2),html[data-phx-pal="blush"] body[data-theme="night"] .btn.pri:not(#phx-z):not(#phx-z2),
+html[data-phx-pal="blush"] body[data-theme="night"] button.primary:not(#phx-z):not(#phx-z2){--phx-own:1;background:var(--px-gold) !important;border:1px solid var(--px-gold-edge) !important;
+  color:#3a0a12 !important;-webkit-text-fill-color:#3a0a12 !important;text-shadow:none !important;box-shadow:var(--px-gold-pop) !important}
+html[data-phx-pal="blush"] body[data-theme="night"] .btn.primary:not(#phx-z):not(#phx-z2):hover,html[data-phx-pal="blush"] body[data-theme="night"] .btn.pri:not(#phx-z):not(#phx-z2):hover,
+html[data-phx-pal="blush"] body[data-theme="night"] button.primary:not(#phx-z):not(#phx-z2):hover{--phx-own:1;background:var(--px-gold) !important;transform:translateY(-2px);box-shadow:var(--px-gold-hi) !important}
+html[data-phx-pal="blush"] body[data-theme="night"] .btn.primary:not(#phx-z):not(#phx-z2):active,html[data-phx-pal="blush"] body[data-theme="night"] .btn.pri:not(#phx-z):not(#phx-z2):active,
+html[data-phx-pal="blush"] body[data-theme="night"] button.primary:not(#phx-z):not(#phx-z2):active{--phx-own:1;background:var(--px-gold) !important;transform:translateY(1px);box-shadow:var(--px-gold-down) !important}
+/* Mentes's Health by night in Blush: This device, Loaded now, the page and Installed models in a dark red of their own, always, with no
+   change under the pointer (her words: "I want you to make the "This device, Loaded now, and Installed models" cards dark red, the same
+   dark red that shows up on the card when I hover on it, I want that effect removed on Blush Night mode and the dark red colour
+   permanently added to the cards instead to add some colour contrast to the Night mode look") */
+html[data-phx-pal="blush"] body[data-theme="night"] #healthBox .hl-row:not(#phx-z):not(#phx-z2),html[data-phx-pal="blush"] body[data-theme="night"] #healthBox .hl-row:not(#phx-z):not(#phx-z2):hover{--phx-own:1;
+  background:linear-gradient(180deg,#560d17 0%,#3f0910 100%) !important;border:1px solid rgba(240,176,188,.2) !important;transform:none !important;transition:none !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 2px 0 #120103,0 8px 18px rgba(10,0,2,.45) !important}
+html[data-phx-pal="blush"] body[data-theme="night"] #healthBox .hl-row:not(#phx-z):not(#phx-z2)::before,html[data-phx-pal="blush"] body[data-theme="night"] #healthBox .hl-row:not(#phx-z):not(#phx-z2)::after{opacity:0 !important}
+/* a little more colour in the night: the cards and the tiles stand out from the ground in the night's own navy (and, by the builder, in
+   Blush's own dark red), a shade fuller than the ground (her words: "Please add some subtle colour contrast to both the light blue and
+   blush themes on both Day and Night mode") */
+html body[data-theme="night"]{--card:#14263f;--card-hi:#1a2e4b;--card-lo:#0f1e33;--cl-solid:#172b46;
+  --px-porc:linear-gradient(180deg,#1c3352 0%,#142741 100%);--px-tile:linear-gradient(180deg,#25416a 0%,#1b3152 100%)}
+/* and by day: the cards' and the tiles' foot in the palette's own pale shade, so a card stands off the white ground */
+:root[data-phx-pal="sky"]{--px-porc:linear-gradient(180deg,#ffffff 0%,#f0f6fd 100%);--px-tile:linear-gradient(180deg,#ffffff 0%,#f1f7fe 55%,#e1eefa 100%)}
+/* the welcome's text box on Home answers the pointer: it rises as the pointer comes over it and sinks a little when it is pressed (her
+   words, 2 December 2026: "I want you to animate the mini textbox on the Home's pages header on Phaistos, I want the whole textbox card to
+   be animated upon hover and be clickable, it does not need to do anything just be animated upon hover"); pressed, it puts the cursor in
+   the box, as a text box does */
+html body .phx-atrium .phx-ask:not(#phx-z){transition:transform .3s cubic-bezier(.34,1.45,.64,1),box-shadow .3s ease;cursor:text}
+html body .phx-atrium .phx-ask:not(#phx-z):hover{transform:translateY(-3px)}
+html body .phx-atrium .phx-ask.phx-ask-down:not(#phx-z){transform:translateY(1px) scale(.996);transition-duration:.09s}
+html body:not([data-theme="night"]) .phx-atrium .phx-ask:not(#phx-z):hover{
+  box-shadow:inset 0 1px 0 #ffffff,inset 0 0 0 1px rgba(92,145,202,.58),inset 0 -3px 8px rgba(110,160,214,.16),0 5px 0 rgba(92,145,202,.36),0 16px 30px rgba(31,59,87,.2),0 32px 54px rgba(31,59,87,.12)}
+html body[data-theme="night"] .phx-atrium .phx-ask:not(#phx-z):hover{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),inset 0 0 0 1px rgba(156,195,230,.28),0 5px 0 #07111f,0 18px 32px rgba(2,8,18,.55)}
+@media (prefers-reduced-motion:reduce){html body .phx-atrium .phx-ask:not(#phx-z),html body .phx-atrium .phx-ask:not(#phx-z):hover,html body .phx-atrium .phx-ask.phx-ask-down:not(#phx-z){transform:none;transition:none}}
+html body[data-motion="minimal"] .phx-atrium .phx-ask:not(#phx-z):hover,html body[data-motion="minimal"] .phx-atrium .phx-ask.phx-ask-down:not(#phx-z){transform:none}
+/* the heads' pool (pool.js): one canvas, moved to the head in view; each head's own still picture beneath it, shown wherever the canvas
+   cannot draw (a PC whose graphics refuse or lose it) */
+html body .phx-plaque>.phx-pool-slot,html body #page-models .tr-head>.phx-pool-slot,html body #page-blend .bx-head>.phx-pool-slot{background-size:cover;background-position:center 46%;background-repeat:no-repeat;overflow:hidden}
+.phx-pool-slot>canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:inherit}

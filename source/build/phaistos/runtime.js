@@ -237,7 +237,8 @@
       live = live.filter(function (x) { return x.cv.isConnected; });
       if (!live.length) return;
       var seen = live.some(function (x) { return x.ctx && x.cv.offsetParent; });
-      if (still()) { live.forEach(function (x) { if (x.ctx && x.cv.offsetParent && !x.stillDrawn) { x.stillDrawn = 1; try { draw(x, 1.3); } catch (e) {} } }); return; }
+      /* 3.16: a head shown again whose one canvas has gone to another head is drawn again (pool.js needs()) */
+      if (still()) { live.forEach(function (x) { if (x.ctx && x.cv.offsetParent && (!x.stillDrawn || (x.sky && x.sky.needs && x.sky.needs()))) { x.stillDrawn = 1; try { draw(x, 1.3); } catch (e) {} } }); return; }
       if (!front() || !seen) {
         /* hidden, behind another window, or no fire in view: nothing is drawn; a fire out of view is looked for again now and then */
         resting = true; D.documentElement.classList.add("phx-rest");
@@ -305,6 +306,16 @@
   /* 3.7, her words (30 November 2026): "I want the latin date to be in Roman numerals, not written out": the day, the month and the year in
      Roman numerals, as a date is cut in stone (XXX · XI · MMXXVI) */
   function today() { var d = new Date(); return roman(d.getDate()) + " · " + roman(d.getMonth() + 1) + " · " + roman(d.getFullYear()); }
+  /* 3.16: the browser's head carries Phaistos's own gold Phi, never Ingenium's seal. The head (r428) asked for its logo before Phaistos had lent
+     it, and took Ingenium's (her words, 2 December 2026: "Phaistos' web browser has Ingenium's engine logo button next to its title in the
+     web browser header"); whatever stands there that is not Phaistos's own is put away and the gold Phi laid in its place */
+  function browserMark() {
+    var sl = D.querySelector("#page-browser .wb-brand .wb-bseal"); if (!sl) return;
+    if (sl.querySelector(".phx-gold-logo") && sl.children.length === 1) return;
+    while (sl.firstChild) sl.removeChild(sl.firstChild);
+    var nm = D.querySelector("#page-browser .wb-brand .wb-bname"), tip = (nm && nm.title) || "Phaistos's browser: its Home";
+    sl.appendChild(goldLogo(34, tip));
+  }
   function court() {
     var st = D.getElementById("sioStage"); if (!st) return;
     var head = st.querySelector(".sio-head"); if (!head) return;
@@ -422,6 +433,11 @@
       ta.addEventListener("input", function () { ask.classList.toggle("phx-has", !!ta.value.trim()); });
       ta.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); askSend(box); } });
       box.querySelector(".phx-ask-send").addEventListener("click", function () { askSend(box); });
+      /* 3.16: the whole box answers the hand: under the pointer it rises (design.css); pressed, it sinks a little and puts the cursor in the
+         box, as a text box does (her words, 2 December 2026: "I want the whole textbox card to be animated upon hover and be clickable") */
+      ask.addEventListener("pointerdown", function (e) { if (e.target && e.target.closest && e.target.closest("button")) return; ask.classList.add("phx-ask-down"); });
+      ["pointerup", "pointerleave", "pointercancel"].forEach(function (ev) { ask.addEventListener(ev, function () { ask.classList.remove("phx-ask-down"); }); });
+      ask.addEventListener("click", function (e) { if ((e.target && e.target.closest && e.target.closest("button")) || e.target === ta) return; try { ta.focus(); } catch (x) {} });
       var rooms = box.querySelector(".phx-rooms");
       TILES.forEach(function (t, i) {
         var b = D.createElement("button"); b.type = "button"; b.className = "phx-room"; b.setAttribute("role", "listitem"); b.setAttribute("data-room", t[0]); b.title = t[2];
@@ -766,14 +782,25 @@
         for (var i = 0; i < ms.length; i++) { var m = ms[i], t = m.target; if (!t || t.nodeType !== 1) continue;
           if (m.attributeName !== "class" && m.attributeName !== "hidden" && m.attributeName !== "open") { if (t.matches && t.matches(KEYSEL)) reKeySoon(t); continue; }
           if (m.attributeName === "class" && t.matches && t.matches(KEYSEL)) { if (bare(m.oldValue) !== bare(t.getAttribute("class"))) reKeySoon(t); continue; }
-          if (t.matches && t.matches("section.section,.page,.rm-panel,#ihPanel,#displayPanel,#modalRoot,.modal,aside,dialog,[role=dialog],.st-tile")) dressNow(t); }
+          if (t.matches && t.matches("section.section,.page,.rm-panel,#ihPanel,#displayPanel,#modalRoot,.modal,aside,dialog,[role=dialog],.st-tile")) dressNow(t);
+          /* 3.16: a page shown wakes the heads' loop, so its head is drawn at once, under Minimal motion too */
+          if (t.matches && t.matches("section.section") && t.classList.contains("active")) { try { Fire.again(); } catch (e) {} } }
       }).observe(D.body, { subtree: true, attributes: true, attributeOldValue: true, attributeFilter: ["class", "hidden", "open", "aria-selected", "aria-pressed", "aria-checked", "aria-current"] });
     } catch (e) {}
     /* the sign-in's own words change without new nodes now and then (a greeting at a new hour): the head is read again each second */
-    setInterval(function () { try { court(); } catch (e) {} }, 500);
+    setInterval(function () { try { court(); } catch (e) {} try { browserMark(); } catch (e) {} }, 500);
     W.addEventListener("resize", function () { try { court(); } catch (e) {} });
   }
   if (D.body) start(); else D.addEventListener("DOMContentLoaded", start);
   W.PhxLogoKey = function (size, label) { return goldLogo(size || 34, label || "Phaistos"); };   /* 3.14: the browser's head (r428) */
+  /* 3.16: About's "What is running" names the heads' water: running (drawn live), or shown as still pictures, and why; so a PC on which the
+     heads were blank can say what its graphics did (copied with the rest by "Copy these details") */
+  (function () {
+    var og = W.ingDiagLines; if (typeof og !== "function" || og.__phx) return;
+    var ng = function () { var d = og.apply(this, arguments);
+      try { if (d && d.parts && W.PhxPool && W.PhxPool.state) { var st = W.PhxPool.state(); d.parts.push("The heads' water: " + (/^live/.test(st) ? "running" : st)); } } catch (e) {}
+      return d; };
+    ng.__phx = true; W.ingDiagLines = ng; try { ingDiagLines = ng; } catch (e) {}
+  })();
   W.__phaistos = { all: function () { all(null); }, say: say };
 })(window);
