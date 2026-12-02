@@ -430,6 +430,11 @@ Clavis build 172).
   The host's own test runs on GitHub's Mac and Windows for Clavis (CLAVIS_TEST_TABS, build172_checks: a site counting its frames keeps
   counting under a note, and on Windows the screen shows the site around the note and the keys). GitHub's Windows has no graphics card,
   so her own laptop may draw a little differently.
+  On a Mac's own web view: the look probe (rig/mac_probe, mac-look-probe.yml) lays the page over a magenta ground with the web view's
+  own background off, as the Mac app lays it over a site's view, with a stand-in for the floating host, a site and a note
+  (setup_browser829.js); clear829.py measures the photograph (the site's place magenta outside the keys and the note, each key's glyph
+  and the note drawn). In 8.22 a page made clear left the sites unseen under the app's own ground on her Mac; this is the check of that
+  on GitHub's Mac, which Chromium and Linux WebKit cannot make.
 
 Phaistos 3.20 withdrawn (2 December 2026): Schedae's keys taken back out, at her word.
 
