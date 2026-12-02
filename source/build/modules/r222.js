@@ -281,6 +281,8 @@ function help(){var P=W.IngHelp&&IngHelp.pages;if(!P||typeof P!=="object")return
 
 /* ================= 5. the Guide: what is new, Folders, the Career Studio, the models ================= */
 var NEW=[
+  ["8.28", "Instrumenta, a new page under Make: the tools of your studio. It opens on an astrolabe made as the studio pages' instruments are, with the frosted plate, the compass's enamel dial and a turning silver rete that carries your programs in enamel settings; an alidade swings to the one you point at, and Ingenium's seal sits at its heart: press it for Home's flourish."],
+  ["8.28", "Instrumenta's shelf lists the programs (Blender, Inkscape, GIMP, Krita, FFmpeg), the editors that will open inside the app, and the connectors, each with where it comes from, its licence and how it is checked; the four steps (Get, Check, Keep, Use) show each part. Your choices for the connectors are kept now; getting, checking and running programs on your computers comes in a coming build, Blender first."],
   ["8.27", "The browser's side keys are back, standing on the browser's own page at its right as Clavis's do (the bell, the dove, the thoughts, day or night, the hourglass and the notes); a site opened in a tab never covers them. The arrow key at the head of the tabs is gone: Ingenium's logo and its name bring you back to the page you came from."],
   ["8.27", "On a Mac or a PC, a site asked for while the app is still starting is no longer lost or sent to another browser: the browser waits for the app to be ready, then opens it in a tab of its own."],
   ["8.27", "On the browser's Home, the tiles of where you left off are all the same size and height, however long a page's name."],

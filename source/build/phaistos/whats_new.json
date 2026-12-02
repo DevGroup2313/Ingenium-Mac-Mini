@@ -2,6 +2,14 @@
   "_about": "Phaistos's own What is new, newest first, in Phaistos's own words (it names no other app). make_phaistos.py puts it in place of the list the page it is made from carries, and makes nothing when the version it makes has no line here, or a line names a later version.",
   "lines": [
     [
+      "3.19",
+      "Instrumenta, a new page among the Minds: your tools. It opens on a golden disc turning above the still pool, its spiral stamped with the signs of your programs and the Phi at its heart; drag it to turn it, point at a sign to name its tool, press it to send a ring across the water."
+    ],
+    [
+      "3.19",
+      "Its shelf lists the programs (Blender first), the editors that will open inside Phaistos, and the connections, each with where it comes from and how it is checked. Your choices for the connections are kept now; getting and running programs on your computers comes in a coming build."
+    ],
+    [
       "3.18",
       "The browser's side keys are back, standing on the browser's own page at its right; a site opened in a tab never covers them. The arrow key at the head of the tabs is gone: Phaistos's golden Phi and its name bring you back to the page you came from."
     ],

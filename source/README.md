@@ -395,6 +395,23 @@ storage and do not show the card.
     python3 rig/t_682_drives.py <ingenium_app.py, patched>            # the app's own functions: 19 checks
     node rig/t_682_drives_page.js <run_app.py api port> <drive folder> # the card, bridged to the app: 16 checks
 
+Ingenium 8.28 (2 December 2026): Instrumenta, the tools of the studio (Phaistos 3.19 too).
+
+- Her words (2 December 2026): "build into Ingenium and Phaistos the ability to download tools and resources from the web"; of the previews:
+  "I want every surface of the Instrumenta app to be animated and clickable and most importantly it must fit the theme, design and overall
+  identity of Ingenium and Phaistos"; "I really like Phaistos Instrumenta's medaillon design. I want you to further polish and refine
+  Ingenium's 3D design ... incorporate Ingenium's logo as a clickable button inside of the design"; "I approve of the Instrumenta previews
+  for Ingenium, please commit and push it everywhere".
+- `r433.js`, new: the page Instrumenta (section page-instrumenta; its key in Make after Fabrica, in Phaistos among the Minds after
+  Concordia, listed in runtime.js's KEEP). Ingenium's head is the studio kit's own (r290 IngStudios.kit: hero, steps, label, sealKey,
+  plateUrl, dial, collarUrl), its instrument an astrolabe of those pieces in CSS 3D on the kit's stage and sway: the plate, the dial, a
+  silver rete turning (30 frames a second at most, still after 30 seconds untouched or when the pointer rests on it), five programs in
+  enamel settings, an alidade that swings to the one pointed at, Ingenium's seal key at the heart. Phaistos's head: its pool
+  (PhxPool.make, its own canvas) with the golden disc (WebGL, the relief painted once) mirrored in it; the kit's head rules and a small kit
+  of its own, since Phaistos's build leaves r290 out. Below: the steps, the shelf, the tool and At work, every row, chip and card raised.
+  The computer app's side (tools_state, tools_get, tools_progress, tools_open, tools_render, tools_job, tools_remove) is asked for and
+  not there yet: the page says so plainly, and keeps her connector choices (localStorage ing_instrumenta_v1).
+
 Ingenium 8.27 (2 December 2026): the browser's side keys back, standing on its page as on Clavis's; no arrow key at the head of the tabs; where she left off
 in tiles of one size; amethyst fold dots and each model's own colour; a record of the browser in About.
 
