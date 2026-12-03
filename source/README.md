@@ -395,6 +395,77 @@ storage and do not show the card.
     python3 rig/t_682_drives.py <ingenium_app.py, patched>            # the app's own functions: 19 checks
     node rig/t_682_drives_page.js <run_app.py api port> <drive folder> # the card, bridged to the app: 16 checks
 
+Ingenium 8.30 (3 December 2026): the heat, at its roots (Phaistos 3.22 too).
+
+- Her words (3 December 2026): "I think that Phaistos or Ingenium might be overheating my devices again, please find the issue and fix
+  it at the root so that it doesn't happen again".
+- How it was found. Each page was shown, the app's rest was called (IngStill.now(), the same rest that comes 30 s after the last touch
+  on a computer, 12 s on a phone or tablet), and for 6 s the page's own work (CDP TaskDuration), its style passes and the drawing
+  process's share of a core were counted (rig/t_830_rest.js). Then what still ran at rest was named: its frame loops and timers by
+  the code that asked for them, every change made to the page, and the code that made each (a DOM breakpoint through the debugger).
+- The roots, each a part that went on working with nobody there, or two parts that undid each other's work:
+  1. Phaistos's fire, tripod and night sky burned on at 8 frames a second after 40 s without a touch (runtime.js): about two fifths of
+     a core in drawing on Phaistos's Home, for as long as the window stayed in front. Now they hold their last frame; the first touch
+     wakes them where they were.
+  2. The Models turret swayed for ever (r304): about a seventh of a core for the page and a fifth for its drawing on Models, nothing
+     touched. Now it holds where it is when the app rests and the turret is calm.
+  3. Memoria's scene kept turning after the rest (r392). Now it stops at rest and comes back at the first touch.
+  4. Animations made by a script (the Web Animations interface, such as the Blend page's slow sway) were not held by the rest's rule in
+     the styles, which reaches only animations set in styles: two thirds of a core in drawing on Blend. r324 now pauses those still
+     running at rest, each where it is, and plays them again at the first touch; one that has ended is never touched.
+  5. The sign-in orbit (r410) ran two clocks at once while it stood (the welcome, a sign-in, Who is using Ingenium), so it was looked
+     at eight times a second, with nobody there too; and at each look it set the page's class and each orb's spoken label again,
+     unchanged. A class set again unchanged is still a change to every watcher of the page: the colophon drew its seal again (r189), the
+     code editor sized itself twice (below), the night watchers of Thought Cloud and Support Core woke. In Phaistos it was worse: the orbit
+     wrote back its own words over Phaistos's ("Press your orb to enter." against "Choose your name to come in."), Phaistos renamed them,
+     and each rewriting set all of runtime.js's dressing to work: about 40 style passes a second and 5 per cent of a core on every page,
+     nothing touched. Now there is one clock: each quarter of a second while she is at the device, every two seconds at rest, at once
+     when she comes back; and a word, a class or a label is written only when the one it wants has changed (anew()), so an app's own
+     wording is never written over.
+  6. Phaistos's fire loop set the app's rest mark (html.phx-rest) whenever no fire was in view and cleared it at each touch, so on every
+     page but Home each movement of the pointer changed the page's root twice, and the whole page worked out its styles again each
+     time. And each touch on such a page began a new look for a fire coming into view, every 1.5 s, that never ended: their number grew
+     all day as she worked. Now the fire leaves the mark to the rest (set or cleared only when it changes), looks one look at a time,
+     and not at all at rest.
+  7. The code editor (codeedit/entry.js, Ingenium's and The Forge's) copied the box's least height (0) and then set its own (160 px) at
+     every look, and it looks whenever the page's class changes: two changes of size and a new layout each time. Now each value is
+     written only when it differs. The colophon (r189) draws its seal and sets its marks only when they change. The editor's bundle
+     (thoughts/code_editor_core.html) is built again from entry.js with the same pinned packages (make_code_editor.py); built from the
+     earlier entry.js, the same steps give the earlier bundle byte for byte. The Forge carries the same editor; its copy is not changed
+     here.
+  8. The apps Ingenium carries (Tabula, Abacus and the others) and its previews each live in a frame of their own, which the rest never
+     reached (r324). Tabula's keys glittered on at rest, eight animations in all and about 60 style passes a second; and a touch inside a
+     frame did not count as hers, so the app could rest while she worked in Tabula. Now a touch in a frame counts, and at rest the
+     animations still running in it are paused as the page's own are, the finished ones never (7.72). Nothing of the app's own stays
+     changed: the rule that pauses is a sheet the frame holds only while it rests (adoptedStyleSheets; in an older browser, a style
+     element taken away at the first touch), and the marks on its finished animations are set at rest and taken away at the first
+     touch, so a page saved or copied from a frame never carries them. A frame that shows another site cannot be reached, and is left
+     as it is.
+  9. A style that set its animation as important, under a stronger selector, won over the rest's rule, and its animation ran on (found
+     in Tabula: the glitter of its keys, set as important under selectors that name an element). The rule now stands also in a layer of
+     its own (@layer ing-rest), and an important rule in a layer comes before every important rule outside one. A browser too old for
+     layers keeps the rule as it was; in a frame, a stronger copy of it.
+- Measured here, at rest, before and after (a browser that draws on the processor, so drawing shows as processor time):
+  Phaistos's Home 41 per cent of a core in drawing on 3.21, 0.2 now; every Phaistos page 4.4 to 6 per cent of a core for the page
+  itself and about 40 style passes a second, now 1.1 to 2.9 per cent and 6 or 7; Memoria in Phaistos 29 per cent and 12.5 in drawing,
+  now 1.8 and 0; Phaistos's welcome 5 per cent, now 1.3 to 1.6. Ingenium's Models 10 per cent of a core for the page, 31 style passes a
+  second and 22.5 per cent in drawing on 8.29, now 0.7 to 1, 4 and 0.2; Blend 69 per cent in drawing, now 0.2; Tabula 5.4 per cent, 63
+  style passes a second and 1.3 in drawing, now 2.1 to 2.7, 17 and 0.5 (what is left is the carried apps' own clocks, about a third
+  of one per cent of a core). Every page of the side bar, in both apps, now under 4 per cent of a core for itself and for its drawing.
+- Not the rest's work. In the first seconds after the page opens, the apps Ingenium carries are checked and, on a device that has not
+  yet kept them, unpacked, checked against their fingerprints and kept (r120, once for each new version). The first runs here counted
+  that work as the welcome's rest (7.7 to 17 per cent of a core); once it is over, the welcome at rest uses about 1 per cent (measured
+  0.9 to 3.8). The test now waits for it to end (window.__ingBuiltin).
+- Also in 8.30: r428 reads the body's ground with its fade held when day turns to night while a site shows, as Phaistos 3.21 does
+  (the 8.29 note above, "Known, and not seen").
+- For every app made from this page, Lakay's too: a part that runs on its own clock rests when IngStill rests (IngStill.on(),
+  IngStill.wake(fn)); a class, an attribute or a word is set only when it changes; two parts never write the same thing in turn; and
+  an app carried in a frame rests with the page.
+- Tests: `node rig/t_830_rest.js <page url> [label]`: the welcome (once the opening's work is over) and each page of the side bar at
+  rest, each under 4 per cent of a core for itself and for its drawing; the pointer wakes it; at rest no animation runs in the carried
+  apps' frames, a movement inside Tabula's frame alone wakes the app, and nothing of the rest is left in the frame; no page errors and
+  no part's warning in the console.
+
 Ingenium 8.29 (2 December 2026): the side keys float over the website itself, and nothing of the app's own stops a website (Phaistos 3.21 too;
 Clavis build 172).
 

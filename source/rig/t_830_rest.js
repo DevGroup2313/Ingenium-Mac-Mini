@@ -29,9 +29,13 @@ function gpuPids() { return tree(process.pid).filter(p => { try { return /--type
     res[pg] = r; if (!(r.page < 4 && r.drawing < 4)) hot[pg] = r; if (r.styles > 8) warm[pg] = r.styles;
     console.log((LABEL || '') + ' ' + pg + ' ' + JSON.stringify(r));
   }
-  // 8.30: the welcome (the sign-in orbit), left open with no one there, rests too (it rewrote its words about eight times a second)
+  // 8.30: the welcome (the sign-in orbit), left open with no one there, rests too (it rewrote its words about eight times a second).
+  // It is measured once the opening's own work is over: 9 s after the page is ready, the apps Ingenium carries are checked and, on a
+  // device that has not yet kept them, unpacked, checked against their fingerprints and kept (r120: once for each new version; every
+  // run here starts on a new profile, so it is done each time). That is the opening's work, not the rest's (measured on the welcome:
+  // 7.7 to 17 per cent of a core while it runs, about 1 per cent once it is over). r120 says when it is over (window.__ingBuiltin).
   const atDoor = await p.evaluate(() => document.body.classList.contains('sio-on'));
-  if (atDoor) { await sleep(6000); await measure('welcome'); }
+  if (atDoor) { await p.waitForFunction(() => !!window.__ingBuiltin, null, { timeout: 90000, polling: 500 }).catch(() => {}); await sleep(3000); await measure('welcome'); }
   // in, as Enter does (Phaistos keeps Enter out of sight and lets her orb enter; the key is pressed all the same)
   await p.evaluate(() => { const e = document.getElementById('introEnter'); if (e) e.click(); else { const k = [...document.querySelectorAll('button')].find(x => x.textContent.trim() === 'Enter' && x.offsetParent); if (k) k.click(); } try { tourEnd(); } catch (e) {} });
   await sleep(2500);
@@ -46,6 +50,22 @@ function gpuPids() { return tree(process.pid).filter(p => { try { return /--type
   if (Object.keys(warm).length) console.log('NOTE style passes a second above 8 at rest (cheap with nothing drawn; worth a look): ' + JSON.stringify(warm));
   await p.mouse.move(700, 420); await sleep(400);
   ok(!(await p.evaluate(() => IngStill.on())), 'the pointer wakes it');
+  // 8.30: the apps Ingenium carries rest with it, each in its own frame (Tabula's keys glittered on at rest: 63 style passes a second).
+  // At rest no animation runs in any frame the page can reach; a movement inside the frame alone wakes the app; and once awake nothing
+  // of the rest is left in the frame (no sheet, no marks), its animations running again.
+  if (pages.includes('tabula')) {
+    await p.evaluate(() => { try { go('tabula'); } catch (e) {} IngStill.touched(); }); await sleep(6000);
+    const frameState = () => p.evaluate(() => { const out = { frames: 0, running: 0, paused: 0, sheets: 0, marks: 0 }; const one = (doc, depth) => { if (depth > 3) return; doc.querySelectorAll('iframe,frame').forEach(f => { let c = null; try { c = f.contentDocument; } catch (e) {} if (!c || !c.documentElement) return;
+        out.frames++; const an = c.getAnimations ? c.getAnimations() : []; out.running += an.filter(a => a.playState === 'running').length; out.paused += an.filter(a => a.playState === 'paused').length;
+        out.sheets += (c.adoptedStyleSheets || []).length + (c.getElementById('ing-rest-f') ? 1 : 0); out.marks += c.querySelectorAll('.ing-done,.ing-done-b,.ing-done-a').length; one(c, depth + 1); }); }; one(document, 0); return out; });
+    const awake0 = await frameState();
+    await p.evaluate(() => IngStill.now()); await sleep(1500); const still = await frameState();
+    ok(still.frames > 0 && still.running === 0, 'at rest no animation runs in the carried apps\' frames (Tabula open)', { awake: awake0, rest: still });
+    const box = await p.evaluate(() => { const f = [...document.querySelectorAll('iframe')].find(x => x.offsetParent && x.getBoundingClientRect().width > 200); if (!f) return null; const r = f.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; });
+    if (box) { await p.mouse.move(box.x, box.y); await p.mouse.move(box.x + 12, box.y + 9); await sleep(600); }
+    const woke = await frameState();
+    ok(!!box && !(await p.evaluate(() => IngStill.on())) && woke.sheets === 0 && woke.marks === 0 && woke.running >= awake0.running, 'a movement inside Tabula\'s frame wakes the app, and nothing of the rest is left in the frame', woke);
+  }
   ok(errs.length === 0, 'no page errors', errs);
   await b.close(); console.log(pass + ' passed, ' + fail + ' failed'); process.exit(fail ? 1 : 0);
 })();
