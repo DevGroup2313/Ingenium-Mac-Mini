@@ -281,6 +281,9 @@ function help(){var P=W.IngHelp&&IngHelp.pages;if(!P||typeof P!=="object")return
 
 /* ================= 5. the Guide: what is new, Folders, the Career Studio, the models ================= */
 var NEW=[
+  ["8.31", "Instrumenta, the page under Make for the tools of your studio, is now called Opes wherever its name appears. Everything kept there stays where it was."],
+  ["8.31", "Clavis, the search engine and browser Ingenium carries, is now its build 173, with its new welcome door: the engraved plate behind it, three raised cards, and a key to open the search engine or to browse the web."],
+  ["8.31", "A file handed to Ingenium's browser opens in a tab of its own, and the browser opens only what is in that file's folder or the folders under it."],
   ["8.30", "Ingenium keeps your computer cooler. When you leave it alone, its moving parts hold still: the Models turret, the Memoria scene and the sway of the Blend page no longer move on with nobody there. The first touch wakes them where they were."],
   ["8.30", "The welcome and the sign-in now wait quietly. Before, they kept the computer working several times a second for as long as they stood open, even with nobody there."],
   ["8.30", "Small changes on a page no longer make the code editor size itself again, or the seal at the foot of a page draw itself again."],
