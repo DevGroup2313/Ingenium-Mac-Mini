@@ -281,6 +281,9 @@ function help(){var P=W.IngHelp&&IngHelp.pages;if(!P||typeof P!=="object")return
 
 /* ================= 5. the Guide: what is new, Folders, the Career Studio, the models ================= */
 var NEW=[
+  ["8.30", "Ingenium keeps your computer cooler. When you leave it alone, its moving parts hold still: the Models turret, the Memoria scene and the sway of the Blend page no longer move on with nobody there. The first touch wakes them where they were."],
+  ["8.30", "The welcome and the sign-in now wait quietly. Before, they kept the computer working several times a second for as long as they stood open, even with nobody there."],
+  ["8.30", "Small changes on a page no longer make the code editor size itself again, or the seal at the foot of a page draw itself again."],
   ["8.29", "In the browser, the side keys now float over the website itself, on a Mac and on Windows, with no column of their own: the website runs to the window's edge."],
   ["8.29", "Sticky notes, menus and panels over a website no longer stop it: the website keeps running under them, so a video keeps playing and a page keeps moving. On Windows each side key shows on a small round plate of the app's own colour, because a website's window there cannot be seen through; on a Mac it floats with no plate at all."],
   ["8.28", "Instrumenta, a new page under Make: the tools of your studio. It opens on an astrolabe made as the studio pages' instruments are, with the frosted plate, the compass's enamel dial and a turning silver rete that carries your programs in enamel settings; an alidade swings to the one you point at, and Ingenium's seal sits at its heart: press it for Home's flourish."],

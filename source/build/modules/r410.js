@@ -264,7 +264,7 @@ function dressCard(card,pp){var form=card.querySelector("#ildSign");
   var er=card.querySelector(".ild-err");if(er&&SUBMIT&&/does not open this copy/.test(er.textContent||"")&&er.offsetParent!==null){SUBMIT=0;logAdd("bad");var old2=card.querySelector("#sioRec");if(old2){var y=mk("div");y.innerHTML=recHtml(OPEN);old2.parentNode.replaceChild(y.firstChild,old2);dressCard(card,people());}}}
 var SUBMIT=0;
 /* ---------- Who is using Ingenium dressed: its own buttons stand where the orbs stand ---------- */
-function dressDoor(d,pp){d.classList.add("sio");if(d.getAttribute("aria-label")!=="Who is using Ingenium")d.setAttribute("aria-label","Who is using Ingenium");
+function dressDoor(d,pp){if(!d.classList.contains("sio"))d.classList.add("sio");if(d.getAttribute("aria-label")!=="Who is using Ingenium")d.setAttribute("aria-label","Who is using Ingenium");
   [].forEach.call(d.querySelectorAll(".r331-coin"),function(c,i){var id=c.getAttribute("data-door"),o=null;ORBS.forEach(function(x){if(x.getAttribute("data-p")===id)o=x;});
     if(!c.__sio){c.__sio=1;c.classList.add("sio-orb","dim");var p=null;pp.list.forEach(function(q){if(q.id===id)p=q;});var nm=p?p.name:(c.querySelector("b")||{}).textContent||"";
       var w=mk("span");w.innerHTML=ball(LOOKS[Math.min(i,5)],initial(nm))+'<span class="sio-nm">'+esc(nm)+'</span><span class="sio-st"><i></i><span class="sio-stt">'+esc((c.querySelector(".r331-cap")||{}).textContent||"")+'</span></span>';
@@ -282,7 +282,12 @@ function place(card,door,foot){var Wd=W.innerWidth,Hd=W.innerHeight,nar=Wd<760;S
 var WAS=false;
 function off(){D.body.classList.remove("sio-on");var l=$("ingLockDoor");if(l)l.classList.remove("sio");var dd=$("profDoor");if(dd)dd.classList.remove("sio");var idr=$("introDoor");if(idr)idr.classList.remove("sio");
   WAS=false;GOING=false;WELCOME=false;WGO=0;if(ST)ST.classList.remove("going","welcome");}
-function setText(sel,t){var e=ST.querySelector(sel);if(e&&e.textContent!==t)e.textContent=t;}
+/* 8.30 (heat, at its root): the orbit writes a word only when the word it wants has changed. Before, it wrote back whatever stood there
+   that was not its own, so when an app words a line its own way (Phaistos says "Choose your name to come in."), the two rewrote the line
+   in turn, about eight times a second, for as long as the welcome or the sign-in stood, and each rewriting set the whole page's watchers
+   to work. Measured in Phaistos at its welcome, nothing touched: about 40 style passes a second and 5 per cent of a core */
+function anew(e,k,t){if(!e||e[k]===t)return false;e[k]=t;return true;}
+function setText(sel,t){var e=ST.querySelector(sel);if(anew(e,"__sioWant",t)&&e.textContent!==t)e.textContent=t;}
 function tick(){var card=lockCard(),door=profDoor(),pp=people(),intro=(!card&&!door)?introCard():null;
   /* signed in: the orbit stands until the door has closed, then gives way to the desk (8.12: or to the welcome, where it opens next) */
   if(GOING){if(card||door)return;if(intro)GOING=false;else{if(ST&&!ST.classList.contains("going")){ST.classList.add("going");setTimeout(off,520);}return;}}
@@ -293,7 +298,7 @@ function tick(){var card=lockCard(),door=profDoor(),pp=people(),intro=(!card&&!d
   var l=$("ingLockDoor"),idr=$("introDoor");
   if(!want){if(WAS)off();return;}
   WELCOME=!!intro;
-  stage();sealIn();if(!WAS){logFix();WAS=true;}D.body.classList.add("sio-on");
+  stage();sealIn();if(!WAS){logFix();WAS=true;}if(!D.body.classList.contains("sio-on"))D.body.classList.add("sio-on");   /* (8.30: a class added that is already there is still a change to every watcher of the page) */
   var plate=!!card&&!door;ST.classList.toggle("plate",plate);ST.classList.toggle("doorup",!!door);ST.classList.toggle("welcome",WELCOME);ST.classList.toggle("night",nightNow());
   if(l)l.classList.toggle("sio",!!card);if(idr)idr.classList.toggle("sio",WELCOME);
   setText(".sio-date",latinDate());
@@ -303,8 +308,8 @@ function tick(){var card=lockCard(),door=profDoor(),pp=people(),intro=(!card&&!d
   var ppl=WELCOME?welcomePeople(pp):pp;
   orbs(ppl,W.innerWidth<760);
   ORBS.forEach(function(b){var id=b.getAttribute("data-p"),p=null;ppl.list.forEach(function(q){if(q.id===id)p=q;});var mine=id===ppl.cur||ppl.list.length<2;
-    b.classList.toggle("dim",WELCOME?!mine:(!plate||!mine));var s=b.querySelector(".sio-stt"),t=WELCOME?(id===NEWP?"Add their profile":mine?(signOn()?"Signed in":"Opens straight away"):(p&&p.pw==="none"?"Opens straight away":"Needs its password")):plate&&mine?(lockedAt()?"Locked":"Signing in"):(p&&p.pw==="none"?"Opens straight away":"Needs its password");if(s.textContent!==t)s.textContent=t;
-    b.setAttribute("aria-label",(p?p.name:"Profile")+": "+t+(WELCOME?(id===NEWP?". Press to add a profile for someone else.":mine?". Press to enter.":". Press to open this profile."):""));});
+    b.classList.toggle("dim",WELCOME?!mine:(!plate||!mine));var s=b.querySelector(".sio-stt"),t=WELCOME?(id===NEWP?"Add their profile":mine?(signOn()?"Signed in":"Opens straight away"):(p&&p.pw==="none"?"Opens straight away":"Needs its password")):plate&&mine?(lockedAt()?"Locked":"Signing in"):(p&&p.pw==="none"?"Opens straight away":"Needs its password");if(anew(s,"__sioWant",t)&&s.textContent!==t)s.textContent=t;
+    var al=(p?p.name:"Profile")+": "+t+(WELCOME?(id===NEWP?". Press to add a profile for someone else.":mine?". Press to enter.":". Press to open this profile."):"");if(anew(b,"__sioAl",al))b.setAttribute("aria-label",al);});
   if(card)dressCard(card,pp);
   place(plate?card:null,door,WELCOME?intro:null);
   if(door)dressDoor(door,pp);}
@@ -312,7 +317,17 @@ function tick(){var card=lockCard(),door=profDoor(),pp=people(),intro=(!card&&!d
 D.addEventListener("click",function(e){try{var t=e.target&&e.target.closest?e.target.closest("#introEnter,#introTour"):null;if(t&&WELCOME)WGO=Date.now();}catch(_){}},true);
 /* the welcome opens at once on the orbit, wherever it is opened from (each start, or the logo in the top bar) */
 /* and while it stands, every quarter of a second, so that whatever opens over it (a sign-in being set up) is answered at once */
-var FAST=0;function fast(){if(FAST)return;FAST=setInterval(function(){if(!WAS){clearInterval(FAST);FAST=0;return;}try{tick();}catch(e){warn(e);}},250);}
+/* 8.30 (heat, at its root): one clock for the orbit. Before, a second clock ran beside the first while the orbit stood, so it was looked at
+   eight times a second; and it went on at that pace while nobody was there (a welcome or a locked sign-in left open). Now it is looked at
+   each quarter of a second while she is at the device, every two seconds once the app rests (IngStill: 30 seconds without a touch on a
+   computer, 12 on a phone or tablet, or the window not in use), and at once when she comes back */
+var LT=0,LN=0;
+function resting(){try{return !!(W.IngStill&&W.IngStill.on());}catch(e){return false;}}
+function pace(){return WAS?(resting()?2000:250):(W.__ingReady===true&&!W.__ingLocked&&LN>40?2000:400);}
+function arm(ms){if(LT)clearTimeout(LT);LT=setTimeout(run,ms);}
+function run(){LT=0;LN++;try{tick();}catch(e){warn(e);}arm(pace());if(WAS&&resting())try{W.IngStill.wake(back);}catch(e){}}
+function back(){arm(0);}
+function fast(){if(WAS&&!resting())arm(250);}
 (function watch(){var d=$("introDoor");if(!d){setTimeout(watch,400);return;}try{new MutationObserver(function(){try{tick();}catch(e){warn(e);}if(WAS)fast();}).observe(d,{attributes:true,attributeFilter:["hidden"]});}catch(e){warn(e);}if(WAS)fast();})();
 /* signed in: a flourish of the seal, and the orbit gives way to the desk */
 W.addEventListener("ing-keys",function(e){var d=e&&e.detail||{};
@@ -320,7 +335,7 @@ W.addEventListener("ing-keys",function(e){var d=e&&e.detail||{};
   if(d.held&&WAS&&!GOING){logAdd("in");try{sessionStorage.removeItem(LOCKK);}catch(_){}flourish();GOING=true;return;}
   if(d.held===false&&GOING)GOING=false;});
 W.addEventListener("resize",function(){if(WAS)try{tick();}catch(e){warn(e);}});
-(function loop(n){try{tick();}catch(e){warn(e);}setTimeout(function(){loop(n+1);},WAS?250:(W.__ingReady===true&&!W.__ingLocked&&n>40?2000:400));})(0);
+run();
 W.IngSignOrbit={tick:tick,record:logRead};
 try{W.__ingParts["p410"]="running";}catch(_){}
 })();

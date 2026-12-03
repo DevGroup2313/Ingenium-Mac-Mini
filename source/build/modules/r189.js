@@ -36,8 +36,12 @@ var SCROLLS={"page-home":1,"page-focus":1,"page-models":1,"page-blend":1,"page-b
 var ROOMS={"page-chat":1,"page-lector":1,"page-career":1,"page-fabrica":1};
 var foot=null,seal=null;
 function night(){return document.body.getAttribute("data-theme")==="night";}
-function drawSeal(){try{if(!seal||typeof drawIngeniumSeal!=="function")return;var d=Math.max(1,Math.min(3,window.devicePixelRatio||1)),s=Math.round(46*d);
-  if(seal.width!==s){seal.width=s;seal.height=s;}drawIngeniumSeal(seal,{night:night()});}catch(e){}}
+/* 8.30 (heat, at its root): the seal is drawn again only when it would look different (its size, day or night, or a new canvas); and the
+   colophon's marks are set only when they change. Before, any change of the page's class drew it again and set its marks, and the
+   sign-in changed that class about eight times a second while it stood (r410) */
+function drawSeal(){try{if(!seal||typeof drawIngeniumSeal!=="function")return;var d=Math.max(1,Math.min(3,window.devicePixelRatio||1)),s=Math.round(46*d),n=night(),k=s+"/"+n;
+  if(seal.width!==s){seal.width=s;seal.height=s;seal.__k="";}if(seal.__k===k)return;seal.__k=k;drawIngeniumSeal(seal,{night:n});}catch(e){}}
+function mark(e,a,v){if(e.getAttribute(a)!==v)e.setAttribute(a,v);}
 function name(){var n=document.getElementById("footName");return (n&&n.textContent.trim())||"Ingenium";}
 function make(){var main=document.querySelector("main.main");if(!main)return null;
   foot=document.getElementById("ingColophon");
@@ -48,7 +52,7 @@ function make(){var main=document.querySelector("main.main");if(!main)return nul
   seal=foot.querySelector(".icol-seal");return foot;}
 function place(){try{if(!make())return;var a=document.querySelector("main.main > .section.active");
   var on=!!(a&&(SCROLLS[a.id]||ROOMS[a.id])&&!document.body.classList.contains("ing-desk-on"));
-  foot.setAttribute("data-on",on?"1":"0");foot.setAttribute("data-room",a&&ROOMS[a.id]?"1":"0");var w=foot.querySelector(".icol-word");if(w.textContent!==name())w.textContent=name();
+  mark(foot,"data-on",on?"1":"0");mark(foot,"data-room",a&&ROOMS[a.id]?"1":"0");var w=foot.querySelector(".icol-word");if(w.textContent!==name())w.textContent=name();
   if(on)drawSeal();}catch(e){}}
 /* About ends with who made it, as Carpe Diem's does */
 function credit(){try{var box=document.getElementById("modalBox");if(!box||!box.querySelector("#abVersion")||box.querySelector(".ab-credit"))return;

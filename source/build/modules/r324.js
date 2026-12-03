@@ -45,8 +45,16 @@ function markEnded(){try{if(!D.getAnimations)return;D.getAnimations().forEach(fu
 /* the page painted once more when the window comes back into view (a second safeguard) */
 function repaint(){var h=D.documentElement;if(!h||h.classList.contains("ing-repaint"))return;h.classList.add("ing-repaint");
   requestAnimationFrame(function(){requestAnimationFrame(function(){h.classList.remove("ing-repaint");});});}
-function set(on){if(on===ON)return;ON=on;if(on)markEnded();try{D.body.classList.toggle("ing-rest",on);}catch(e){}
-  if(!on)repaint();
+/* 8.30 (heat, at its root): animations made by a script (the Web Animations interface, such as the Blend page's slow sway) are not
+   held by the rule in the styles, which reaches only animations set in styles; measured on 8.29, the Blend page's sway alone kept the
+   drawing busy for two thirds of a processor core at rest. Now those still running are paused at rest, each where it is, and played
+   again at the first touch. Animations that have ended are never touched (see 7.72 above) */
+var HELD=[];
+function holdScripted(){try{if(!D.getAnimations)return;D.getAnimations().forEach(function(a){if(a.animationName!==undefined||a.transitionProperty!==undefined)return;
+  if(a.playState==="running"){a.pause();HELD.push(a);}});}catch(e){}}
+function freeScripted(){var h=HELD;HELD=[];h.forEach(function(a){try{if(a.playState==="paused")a.play();}catch(e){}});}
+function set(on){if(on===ON)return;ON=on;if(on){markEnded();holdScripted();}try{D.body.classList.toggle("ing-rest",on);}catch(e){}
+  if(!on){freeScripted();repaint();}
   if(!on){var w=WAKE;WAKE=[];w.forEach(function(f){try{f();}catch(e){}});try{W.dispatchEvent(new CustomEvent("ing-wake"));}catch(e){}}}
 function check(){T=0;if(ON)return;var idle=performance.now()-LAST;
   if(away()||idle>=AFTER){if(busy()){T=setTimeout(check,2000);return;}set(true);return;}

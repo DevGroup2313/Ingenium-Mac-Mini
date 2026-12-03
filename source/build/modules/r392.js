@@ -99,8 +99,12 @@ function draw(T){if(!g||!W0)return;var C=cam(),nt=night(),st=still();g.clearRect
     star(g,q.x,q.y,s,n.c[nt?1:0],T,n.ph,nt,sel===n.ab,hov===n.ab);
     g.font="600 "+Math.round(14*Math.min(1.2,q.k))+'px "Cormorant Garamond",Georgia,serif';g.textAlign="center";g.textBaseline="top";g.shadowColor=nt?"rgba(18,12,34,.9)":"rgba(250,246,255,.95)";g.shadowBlur=6;
     g.fillStyle=nt?"#efe9f6":"#2a2140";g.fillText(n.name,q.x,o.ly);g.restore();hits.push({ab:n.ab,x:q.x,y:q.y,r:Math.max(14,s*2)});});}
-function live(){return vis&&!D.hidden&&!still()&&performance.now()-lastUse<30000&&(!W.IngPace||!IngPace.idle());}
-function loop(now){raf=0;if(!live()){draw(now);return;}if(now-lastDraw>=31){lastDraw=now;if(!drag)ang+=0.0032;draw(now);}raf=requestAnimationFrame(loop);}
+/* 8.30 (heat, at its root): the scene also holds still the moment Ingenium rests (r324), even inside its own 30 seconds, and goes on
+   turning at the first touch, within those same 30 seconds; before, it turned on until its own 30 seconds ran out */
+function resting(){try{return !!(W.IngStill&&IngStill.on());}catch(e){return false;}}
+function resume(){if(!raf)raf=requestAnimationFrame(loop);}
+function live(){return vis&&!D.hidden&&!still()&&!resting()&&performance.now()-lastUse<30000&&(!W.IngPace||!IngPace.idle());}
+function loop(now){raf=0;if(!live()){draw(now);if(resting())IngStill.wake(resume);return;}if(now-lastDraw>=31){lastDraw=now;if(!drag)ang+=0.0032;draw(now);}raf=requestAnimationFrame(loop);}
 function wake(){lastUse=performance.now();if(!raf)raf=requestAnimationFrame(loop);}
 function hitAt(x,y){for(var i=hits.length-1;i>=0;i--){var h=hits[i];if(Math.hypot(h.x-x,h.y-y)<h.r)return h.ab;}return null;}
 function chips(){var A=apps(),K=W.IngKnow?IngKnow.store():{facts:[]},kept=(K.facts||[]).filter(function(f){return f.st==="kept";}).length,wt=(K.facts||[]).filter(function(f){return f.st==="waiting";}).length;

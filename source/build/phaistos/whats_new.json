@@ -2,6 +2,18 @@
   "_about": "Phaistos's own What is new, newest first, in Phaistos's own words (it names no other app). make_phaistos.py puts it in place of the list the page it is made from carries, and makes nothing when the version it makes has no line here, or a line names a later version.",
   "lines": [
     [
+      "3.22",
+      "Phaistos keeps your computer cooler. When you leave it alone, the fire, the tripod and the night sky hold still instead of burning on, and so do the turning parts of Models, Memoria and Blend. The first touch wakes them where they were."
+    ],
+    [
+      "3.22",
+      "The welcome and the sign-in now wait quietly. Before, they rewrote their own words several times a second for as long as they stood open, even with nobody there."
+    ],
+    [
+      "3.22",
+      "Moving the pointer on a page without a fire no longer makes Phaistos work out the whole page's look again at each movement, and Phaistos no longer looks for the fire more often the longer you work."
+    ],
+    [
       "3.21",
       "In the browser, the side keys now float over the website itself, on a Mac and on Windows, with no column of their own: the website runs to the window's edge."
     ],

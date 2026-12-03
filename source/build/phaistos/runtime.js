@@ -221,15 +221,20 @@
       var host = x.host || (x.host = cv.closest(".phx-gold")); if (host) host.style.setProperty("--phx-flick", flick(t).toFixed(3));
     }
     /* 3.7 (heat): the fire rests. It drew about thirty frames a second for as long as the app was open, out of sight or not, with no one
-       there; now it burns at 24 frames a second while she is at the app, burns on quietly at 8 after 40 seconds without a touch, a key or
-       the pointer, and draws nothing while the window is hidden or not the one in front, or no fire is in view; the first touch wakes it.
-       It is drawn at the screen's own sharpness only up to 1.5. */
-    var last = 0, touched = Date.now(), resting = false, IDLE = 40000, flareAt = 0;
+       there; now it burns at 24 frames a second while she is at the app, holds still after 40 seconds without a touch, a key or the
+       pointer (3.22; before, it burned on at 8), and draws nothing while the window is hidden or not the one in front, or no fire is in
+       view; the first touch wakes it. It is drawn at the screen's own sharpness only up to 1.5. */
+    /* 3.22 (heat, at its root): the fire no longer sets and clears the app's rest mark (html.phx-rest; the rest below keeps it, after 40
+       seconds without a touch or with the window away). It set the mark whenever no fire was in view and cleared it at each touch, so on
+       every page but Home each movement of the pointer changed the page's root twice, and the whole page worked out its styles again each
+       time. And a fire out of view is looked for by one look at a time: before, each touch on such a page began a new look that went on
+       every 1.5 seconds for ever, so their number grew all day as she worked. None is made while the app rests (the first touch looks) */
+    var last = 0, touched = Date.now(), IDLE = 40000, flareAt = 0, look = 0;
     function boost() { var a = (Date.now() - flareAt) / 1000; return a < 0 || a > 2.2 ? 0 : (a < .18 ? a / .18 : Math.exp(-(a - .18) * 2.1)); }
     function flick(t) { return Math.max(.35, Math.min(1, .72 + .12 * Math.sin(t * 6.1) + .08 * Math.sin(t * 13.7 + 1.3) + .06 * Math.sin(t * 23.3 + .4) + .35 * boost())); }
     function flare() { flareAt = Date.now(); live.forEach(function (x) { if (x.t3d) try { x.t3d.flare((flareAt - t0) / 1000); } catch (e) {} }); wake(); }
     function front() { try { return !D.hidden && (typeof D.hasFocus !== "function" || D.hasFocus()); } catch (e) { return true; } }
-    function wake() { touched = Date.now(); if (resting) { resting = false; D.documentElement.classList.remove("phx-rest"); } if (!raf && live.length) raf = requestAnimationFrame(loop); }
+    function wake() { touched = Date.now(); if (!raf && live.length) raf = requestAnimationFrame(loop); }
     ["pointerdown", "pointermove", "keydown", "wheel", "touchstart", "focus"].forEach(function (ev) { W.addEventListener(ev, wake, { passive: true, capture: true }); });
     D.addEventListener("visibilitychange", function () { if (!D.hidden) wake(); });
     function loop() {
@@ -239,18 +244,26 @@
       var seen = live.some(function (x) { return x.ctx && x.cv.offsetParent; });
       /* 3.16: a head shown again whose one canvas has gone to another head is drawn again (pool.js needs()) */
       if (still()) { live.forEach(function (x) { if (x.ctx && x.cv.offsetParent && (!x.stillDrawn || (x.sky && x.sky.needs && x.sky.needs()))) { x.stillDrawn = 1; try { draw(x, 1.3); } catch (e) {} } }); return; }
+      var ruled = false; try { ruled = !!(W.IngStill && W.IngStill.on()); } catch (e) {}
       if (!front() || !seen) {
-        /* hidden, behind another window, or no fire in view: nothing is drawn; a fire out of view is looked for again now and then */
-        resting = true; D.documentElement.classList.add("phx-rest");
-        if (!seen && front()) setTimeout(function () { if (!raf) raf = requestAnimationFrame(loop); }, 1500);
+        /* hidden, behind another window, or no fire in view: nothing is drawn; a fire out of view is looked for again now and then (one
+           look at a time; at rest, none: the first touch looks) */
+        if (ruled) W.IngStill.wake(wake);
+        else if (!seen && front() && !look) look = setTimeout(function () { look = 0; if (!raf) raf = requestAnimationFrame(loop); }, 1500);
         return;
       }
-      /* 3.7: while she is at the app it burns at 24 frames a second; after 40 seconds without a touch it burns on, quietly, at 8 */
-      var idle = now - touched > IDLE && !boost(), every = idle ? 125 : 41;
-      if (idle && !resting) { resting = true; D.documentElement.classList.add("phx-rest"); }
-      if (now - last >= every) { last = now; var t = (now - t0) / 1000;
+      /* 3.7: while she is at the app it burns at 24 frames a second. 3.22 (heat, at its root): after 40 seconds without a touch it no
+         longer burns on at 8 frames a second, which kept the drawing busy for as long as the window stayed in front (measured here, in a
+         browser that draws on the processor, about two fifths of a core on the Home page with nothing touched). It holds its last frame,
+         as Phaistos's other moving parts rest, the starry night and the tripod with it, and the first touch, key or pointer movement wakes
+         it where it was (wake) */
+      /* and it rests the moment the app's rest rule does (IngStill, carried from Ingenium: 30 seconds without a touch on a computer, 12 on a
+         phone or tablet, or the window not in use), so a phone is spared sooner; the first touch wakes both */
+      var idle = (now - touched > IDLE || ruled) && !boost();
+      if (idle) { if (ruled) W.IngStill.wake(wake); return; }
+      if (now - last >= 41) { last = now; var t = (now - t0) / 1000;
         live.forEach(function (x) { if (x.ctx && x.cv.offsetParent) try { draw(x, t); } catch (e) {} }); }
-      if (idle) setTimeout(function () { if (!raf) raf = requestAnimationFrame(loop); }, every); else raf = requestAnimationFrame(loop);
+      raf = requestAnimationFrame(loop);
     }
     function make() {
       var wrap = D.createElement("span"); wrap.className = "phx-fire"; var cv = D.createElement("canvas"); wrap.appendChild(cv);
@@ -274,16 +287,18 @@
      wakes them (html.phx-rest, design.css). A reply being written goes on as it is. */
   (function () {
     var t = Date.now(), H = D.documentElement;
-    function on() { t = Date.now(); H.classList.remove("phx-rest"); }
+    /* 3.22 (heat): the mark is set or cleared only when it changes (a class added that is there already, or taken away that is not, is
+       still a change to every watcher of the page; this ran at each movement of the pointer) */
+    function on() { t = Date.now(); if (H.classList.contains("phx-rest")) H.classList.remove("phx-rest"); }
     ["pointerdown", "pointermove", "keydown", "wheel", "touchstart", "focus"].forEach(function (ev) { W.addEventListener(ev, on, { passive: true, capture: true }); });
     setInterval(function () {
       var away = D.hidden || (typeof D.hasFocus === "function" && !D.hasFocus());
-      if (away || Date.now() - t > 40000) H.classList.add("phx-rest");
+      if ((away || Date.now() - t > 40000) && !H.classList.contains("phx-rest")) H.classList.add("phx-rest");
     }, 2000);
   })();
   /* at rest, now and then, the light passes over the logo where it can be seen */
   setInterval(function () {
-    if (still() || D.hidden || D.documentElement.classList.contains("phx-rest")) return;  /* 3.7: and not while the app rests */
+    if (still() || D.hidden || D.documentElement.classList.contains("phx-rest") || (W.IngStill && W.IngStill.on())) return;  /* 3.7: and not while the app rests (3.22: by either rest) */
     [].forEach.call(D.querySelectorAll(".phx-gold-logo"), function (el) { if (el.offsetParent && !el.classList.contains("phx-hov") && Math.random() < .55) shine(el); });
   }, 7000);
   function brand() {

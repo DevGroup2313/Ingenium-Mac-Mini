@@ -750,6 +750,11 @@ function mount(scene,opts){addCss();opts=opts||{};
       depth(RX,RY);
       if(T.runs.length||T.fxOn)drawRuns(dt);engFrame(false);ballFrame(dt);}
     else{tilt.style.transform="";depth(0,0);engFrame(true);}
+    /* 8.30 (heat, at its root): when Ingenium rests (r324: nothing touched for 30 seconds on a computer or 12 on a phone or tablet, or the
+       window not in use) and the turret is calm, it holds where it is, its sway and all, and draws nothing more; the first touch brings it
+       back where it was. Before, its endless slow sway kept drawing for as long as the page was shown (measured on 8.29: about a seventh
+       of a processor core for the page and a fifth for the drawing, with nothing touched) */
+    if(!st&&calm()&&W.IngStill&&IngStill.on()){T.lt=0;IngStill.wake(wake);return;}
     if(visible()&&(!st||T.mode!=="rest"||Math.abs(T.ivy)>.01)){if(!st&&calm()){T.idle=setTimeout(function(){T.idle=0;if(!T.raf&&visible())T.raf=requestAnimationFrame(loop);},24);}
       else T.raf=requestAnimationFrame(loop);}else T.lt=0;}
   /* 7.17 (her words, 16 November 2026: "Ingenium is still overheating and lagging and still move a bit too slowly on my devices"): whether it is shown is kept by the browser (IntersectionObserver) instead of being read from the layout every frame, which made the page lay itself out again 30 to 60 times a second while nothing moved but this */

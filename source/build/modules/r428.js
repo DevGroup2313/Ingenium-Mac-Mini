@@ -1065,7 +1065,12 @@ function ground(on){var h=D.documentElement;if(!on){if(h.classList.contains("wb-
     groundEl.style.backgroundSize=cs.backgroundSize;groundEl.style.backgroundPosition=cs.backgroundPosition;h.classList.add("wb-clear");}
   var r=hole.getBoundingClientRect(),L=Math.round(r.left)+"px",Tp=Math.round(r.top)+"px",Rr=Math.round(r.right)+"px",B=Math.round(r.bottom)+"px";
   groundEl.style.clipPath="polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,"+L+" "+Tp+","+Rr+" "+Tp+","+Rr+" "+B+","+L+" "+B+","+L+" "+Tp+")";}
-function reground(){var h=D.documentElement;if(!h.classList.contains("wb-clear"))return;h.classList.remove("wb-clear");ground(true);}
+/* 8.30: the body's ground fades over 0.3 s from one colour to the next, so it is read with the fade held, as Phaistos 3.21 does: else
+   Safari's engine can read it mid-fade, as the clear page it fades from, and paint that round the site */
+function reground(){var h=D.documentElement,b=D.body;if(!h.classList.contains("wb-clear")||!b)return;
+  var tv=b.style.getPropertyValue("transition"),tp=b.style.getPropertyPriority("transition");b.style.setProperty("transition","none","important");
+  h.classList.remove("wb-clear");ground(true);void getComputedStyle(b).backgroundColor;
+  if(tv)b.style.setProperty("transition",tv,tp);else b.style.removeProperty("transition");}
 
 /* ---------- what stands over the site: on the Mac told to the app (it passes the pointer through everywhere else);
    on Windows the site rests under a still picture while a panel, a menu or a sheet covers it ---------- */
