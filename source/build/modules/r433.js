@@ -207,6 +207,8 @@ html[data-phx-pal="sky"] body[data-theme="night"] #page-instrumenta{--ins-veil:r
 </style>
 <script>try{(window.__ingParts=window.__ingParts||{})["p433"]="started";}catch(_){}
 (function r433(){"use strict";
+/* 8.31: Instrumenta is now Opes wherever the name is seen (her word); its inner names (page-instrumenta, go("instrumenta"),
+   IngInstrumenta, the store ing_instrumenta_v1) stay, so nothing kept there is lost */
 if(window.IngInstrumenta)return;
 var W=window,D=document;
 function $(id){return D.getElementById(id);}
@@ -287,7 +289,7 @@ function pulse(e){if(!e)return;e.classList.remove("ins-pulse");void e.offsetWidt
 /* ---------------- the page and its key ---------------- */
 var sec=null,HD=null,built=false;
 function navKey(){var b=D.querySelector('.nav-btn[data-page="instrumenta"]');if(b)return b;var d=D.querySelector(".dock")||D.querySelector("nav");if(!d)return null;
-  b=mk("button","nav-btn");b.type="button";b.setAttribute("data-page","instrumenta");b.setAttribute("onclick","go('instrumenta')");b.title="Instrumenta: your tools";b.innerHTML=I.tools+"Instrumenta";
+  b=mk("button","nav-btn");b.type="button";b.setAttribute("data-page","instrumenta");b.setAttribute("onclick","go('instrumenta')");b.title="Opes: your tools";b.innerHTML=I.tools+"Opes";
   var labs=[].slice.call(d.querySelectorAll(".grp-label")),make=null,learn=null;labs.forEach(function(l){var t=(l.getAttribute("data-r431")||l.textContent||"").trim().toLowerCase();if(t.indexOf("make")===0)make=l;if(t.indexOf("learn")===0)learn=l;});
   /* Phaistos: among its Minds, after Concordia (its own groups: Talk, Minds, Help) */
   var cc=d.querySelector('.nav-btn[data-page="blend"]')||d.querySelector('.nav-btn[data-page="concordia"]');if(phx()&&cc){d.insertBefore(b,cc.nextSibling);return b;}
@@ -296,11 +298,11 @@ function navKey(){var b=D.querySelector('.nav-btn[data-page="instrumenta"]');if(
   else{var c=d.querySelector('.nav-btn[data-page="concordia"]')||d.querySelector('.nav-btn[data-page="models"]');if(c&&c.nextSibling)d.insertBefore(b,c.nextSibling);else d.appendChild(b);}
   return b;}
 function section(){if(sec&&sec.isConnected)return sec;sec=$("page-instrumenta");if(sec)return sec;var main=D.querySelector(".main");if(!main)return null;
-  sec=mk("section","section");sec.id="page-instrumenta";sec.setAttribute("aria-label","Instrumenta");main.appendChild(sec);
+  sec=mk("section","section");sec.id="page-instrumenta";sec.setAttribute("aria-label","Opes");main.appendChild(sec);
   try{if(W.PAGES&&W.PAGES.indexOf("instrumenta")<0)W.PAGES.push("instrumenta");}catch(e){}return sec;}
 function build(){if(built&&sec&&sec.isConnected&&HD&&HD.el.isConnected)return true;var s=section(),K=KIT();if(!s||!K)return false;s.innerHTML="";s.classList.add("sk-on");
   var wd=words();
-  HD=K.hero({title:"Instrumenta",eyebrow:phx()?"Your tools":"Make · your tools",lede:wd.lede,
+  HD=K.hero({title:"Opes",eyebrow:phx()?"Your tools":"Make · your tools",lede:wd.lede,
     keys:[{pri:true,ico:I.get,txt:"Get a tool",id:"insGet",fn:function(){S.tab="prog";var f=PROGS.filter(function(t){return !kept(t);})[0];S.sel=f?f.id:"blender";shelf();detail();pulse($("insTool"));}},
           {ico:I.render,txt:phx()?"Make a picture":"Render a scene",id:"insRender",fn:function(){S.tab="prog";S.sel="blender";shelf();detail();setTimeout(function(){pulse($("insRenderCard"));},80);}}],
     says:" ",hint:wd.hint});
@@ -350,7 +352,7 @@ function detail(){var t=byId(S.sel),d=$("insDet");if(!t||!d)return;$("insToolNam
   kp.id="insKeep";kp.onclick=function(){toast(k?"Removing it leaves nothing behind: its folder goes with it.":"Press Get it to keep it here.");};box.appendChild(kp);
   var acts=mk("div","ins-acts");acts.id="insActs";
   function key(txt,pri,fn,dis){var b=mk("button","ins-k"+(pri?" pri":""),txt);b.type="button";b.onclick=fn;if(dis)b.disabled=true;acts.appendChild(b);return b;}
-  if(!t.app){key("Get it",true,function(){toast(t.name+" comes to Instrumenta in a later build: Blender is the first.");});}
+  if(!t.app){key("Get it",true,function(){toast(t.name+" comes to Opes in a later build: Blender is the first.");});}
   else if(!hasApp()){key("Get it",true,function(){toast(api()?"Getting "+t.name+" comes to this computer app in a coming build.":phx()?"Open Phaistos on your Mac or PC to get "+t.name+".":"Open Ingenium on your Mac or PC to get "+t.name+".");});}
   else if(k){key("Open",true,function(){call("tools_open",t.id).then(function(r){toast(r&&r.ok?t.name+" opens in its own window.":"It could not be opened"+(r&&r.why?": "+r.why:"."));});});
     key(phx()?"Make a picture":"Render a scene",false,function(){pulse($("insRenderCard"));});
@@ -394,7 +396,7 @@ function feed(){var f=$("insFeed");if(!f)return;var wd=words();f.innerHTML="";
   var ask=mk("div","ins-card",'<h4>Asked of you</h4><div class="line">Nothing asked yet. When '+wd.model.toLowerCase()+' may use tools (a later build), each thing it would do waits here for your yes: once, for the chat, or not at all.</div>');
   ask.onclick=function(){ask.classList.toggle("open");};f.appendChild(ask);
   var jobs=APP.jobs||[];var h=mk("div","ins-pnh",'<div><small>Lately</small></div>');h.style.cursor="default";f.appendChild(h);
-  if(!jobs.length){var e=mk("div","ins-card",'<h4>Nothing yet</h4><div class="more">What Instrumenta gets, checks, keeps and renders is written here, on this computer only.</div>');e.onclick=function(){e.classList.toggle("open");};f.appendChild(e);}
+  if(!jobs.length){var e=mk("div","ins-card",'<h4>Nothing yet</h4><div class="more">What Opes gets, checks, keeps and renders is written here, on this computer only.</div>');e.onclick=function(){e.classList.toggle("open");};f.appendChild(e);}
   jobs.slice(0,6).forEach(function(j){var c=mk("div","ins-card",'<h4>'+String(j.title||"").replace(/</g,"&lt;")+'</h4><div class="more">'+String(j.text||"").replace(/</g,"&lt;")+'</div>');c.onclick=function(){c.classList.toggle("open");};f.appendChild(c);});}
 function promises(){var p=$("insPromises");if(!p)return;p.innerHTML="";
   [["From the makers' own address","Every tool comes only from a list of its makers' addresses held in the app; any other is refused."],["Checked against their fingerprint","Each download is checked against the SHA-256 its makers publish before anything is opened."],

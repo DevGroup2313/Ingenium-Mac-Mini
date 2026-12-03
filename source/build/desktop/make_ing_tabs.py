@@ -11,13 +11,16 @@ its address, its log, its data folder and its way of opening a link in the compu
 """
 import ast, re, sys
 
-CORE = ["_tab_note", "tab_url_ok", "dark_js", "_public_ip", "_sniff_image", "_icon_safe", "_png_of", "_dib_png", "_ico_png", "_icon_bytes",
+CORE = ["_tab_note", "tab_file_ok", "tab_url_ok", "dark_js", "_public_ip", "_sniff_image", "_icon_safe", "_png_of", "_dib_png", "_ico_png", "_icon_bytes",
         "_svg_held", "fetch_icon", "_tab_pusher", "tab_push", "TabHost", "_mac_classes", "_mac_host_of_page", "_mac_clear_page", "_mac_store",
         "_mac_who", "_mac_alert", "_mac_host_of", "_mac_key_cmd", "_MacTabs", "_tab_error_page", "_WinTabs", "_ssl_contexts", "_cert_refused",
         "_mac_rules", "_tracker_rules", "_private_store"]
 CONST = ["DARK_JS", "FIND_JS", "ICON_CACHE", "ICON_JS", "ICON_MAX", "LOOKSIG_JS", "LOOK_JS", "NOBAR_JS", "_LINKS_JS", "TAB_KEYS_FROM_PAGE",
          "TAB_KEYS_JS", "TAB_MAX_URL", "_MAC", "_TAB_PUSH", "_TAB_STATE", "_SSL_CONTEXTS",
-         "TRACKER_DOMAINS", "TRACKER_HOSTS", "TRACKERS_V"]
+         "TRACKER_DOMAINS", "TRACKER_HOSTS", "TRACKERS_V",
+         # Clavis 173: tab_url_ok asks tab_file_ok about a file: address (a page saved on the computer, handed to Clavis as the default
+         # browser); no file is ever handed to these apps, so _TAB_FILES stays empty and every file: address is refused, as before
+         "_TAB_FILES", "TAB_FILE_EXT"]
 # the names inside the code, made neutral (each app's binary names no other app)
 RENAME = [("ClavisTabFrame", "TabsFrame"), ("ClavisTabDelegate", "TabsDelegate"), ("ClavisDownload", "TabsDownload"),
           ("__clavisNobar", "__appNobar"), ("__clavisKeys", "__appKeys"), ("__clavis_nobar", "__app_nobar"), ("__clavis_dark", "__app_dark"),
@@ -41,12 +44,12 @@ import threading as _threading
 import time
 
 APP_PORT = 0
-WINDOW_TITLE = "Ingenium"
-APP_NAME = "Ingenium"
+WINDOW_TITLE = "App"
+APP_NAME = "App"
 _HOOKS = {"log": None, "data": None, "open": None}
 # 8.23: on a Mac the sites' views lie over the app's page, as on Windows, and the page rests them under a still picture beneath its sheets.
-# The app's page clear over them (Clavis's floating page) left them unseen under Ingenium's and Phaistos's own grounds in 8.22.
-# 8.29 (Phaistos 3.21): clear again. Her words (2 December 2026): "I want the side buttons to actually float on top of the webpages", and
+# The app's page clear over them (Clavis's floating page) left them unseen under the apps' own grounds at first.
+# Then clear again. Her words (2 December 2026): "I want the side buttons to actually float on top of the webpages", and
 # of the notes: "they still everything going on on the website and disrupts the website from running ... fix the issue at the root". With
 # the sites over the page, every note and side key set the site aside under its still picture (the site stopped) or kept a column of its
 # own. The page's grounds are now made clear over the site (r428.js: ground(), and rig/t_829_live.js proves no pixel of the page is drawn
@@ -58,7 +61,7 @@ def setup(name, port, log=None, data_dir=None, open_url=None):
     """the app's name (as the tabs' pages and messages say it), its own address (never opened in a tab), its log, its data folder and
     its way of opening a link in the computer's browser"""
     global APP_PORT, WINDOW_TITLE, APP_NAME
-    APP_NAME = WINDOW_TITLE = str(name or "Ingenium")
+    APP_NAME = WINDOW_TITLE = str(name or "App")
     APP_PORT = int(port or 0)
     _HOOKS.update({"log": log, "data": data_dir, "open": open_url})
 
