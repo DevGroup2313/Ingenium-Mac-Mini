@@ -18,6 +18,39 @@ const [URL_, OUT] = process.argv.slice(2); fs.mkdirSync(OUT, { recursive: true }
 let pass = 0, fail = 0; const ok = (c, m, d) => { console.log((c ? 'PASS ' : 'FAIL ') + m + (c || d === undefined ? '' : '  ' + JSON.stringify(d).slice(0, 900))); c ? pass++ : fail++; };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const PNG = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
+/* the measure of a screenshot with no background: is any pixel of the site's place drawn by the page, outside the app's own parts? */
+const CLEAR_PY = `
+import json,sys
+from PIL import Image
+im=Image.open(sys.argv[1]).convert('RGBA'); W,H=im.size; px=im.load()
+st=json.loads(sys.argv[2]); r=st['rect']; sol=st['solid']['rects'] if st['solid'] else []
+x0,y0,x1,y1=int(r['x'])+2,int(r['y'])+2,int(r['x']+r['w'])-2,int(r['y']+r['h'])-2
+def gap(x,y):
+    g=9999
+    for q in sol:
+        dx=max(q[0]-x,0,x-(q[0]+q[2])); dy=max(q[1]-y,0,y-(q[1]+q[3])); g=min(g,max(dx,dy))
+    return g
+# a part's own soft shadow may fall a little way onto the site (the keys', the note's, and the bar's above the site), as over any page;
+# so near a part (within 28 points) or under the bar (the site's top 16 points) only a pixel more than 43% covered counts as drawn; and
+# within 60 points of a part, or of the bar above the site, a shadow's pixel (black or nearly, at most 80% covered) never counts: by
+# night the note's and the bar's shadows are darker and reach further (the bar's fades out within about 55 points). Anywhere else, any
+# pixel more than 10% covered counts. A ground over the site is never a shadow: it is coloured, or it fully covers.
+n=0; tot=0; pts=[]; soft=0; hist={}
+for y in range(y0,y1,3):
+    for x in range(x0,x1,3):
+        g=gap(x,y)
+        if g<=3: continue
+        tot+=1; a=px[x,y][3]
+        if a==0: continue
+        near=g<=28 or y<y0+16
+        hist[(a//16)*16]=hist.get((a//16)*16,0)+1
+        shade=(g<=60 or y<y0+60) and max(px[x,y][:3])<=40 and a<=204
+        if a>(110 if near else 25) and not shade:
+            n+=1
+            if len(pts)<12 and (not pts or abs(pts[-1][0]-x)+abs(pts[-1][1]-y)>40): pts.append((x,y,px[x,y],g))
+        else: soft+=1
+print(json.dumps({'checked':tot,'drawn':n,'soft':soft,'hist':sorted(hist.items()),'pts':pts}))
+`;
 function host(platform, feat) { return `(() => { const S = { next: 1, info: {}, active: 0, calls: [] }; const PNG = '${PNG}';
   const push = ev => setTimeout(() => { if (window.AppTabs) window.AppTabs.native(ev); }, 25);
   const done = (id, url) => setTimeout(() => { if (!S.info[id]) return; S.info[id].loading = false; S.info[id].title = 'An invented page ' + id; push({ t: 'tab', id, url, title: S.info[id].title, loading: false, back: true, fwd: false }); }, 300);
@@ -88,43 +121,39 @@ async function enter(p) {
     ok(nr && nr.lowered === lowBefore, name + ': the note never sets the site aside under a still picture (the site keeps running)', { before: lowBefore, after: nr && nr.lowered });
     await p.screenshot({ path: OUT + '/live_' + name + '.png' });
     if (platform === 'darwin') {
-      /* the page clear over the site: a screenshot with no background, every pixel of the site's place outside the app's parts fully clear */
+      /* the page clear over the site: a screenshot with no background, every pixel of the site's place outside the app's parts fully clear;
+         in every look the page can wear, by day and by night, and in Phaistos in each of its colours, Light blue and Blush (Phaistos 3.21:
+         its own ground by day, a rule as strong as the clearing one and after it, stood over the site and hid it) */
       const st = await p.evaluate(() => ({ clear: document.documentElement.classList.contains('wb-clear'), solid: __mock.solid, rect: __mock.rect }));
       ok(st.clear, name + ': the page is made clear over the site (wb-clear)', st.clear);
-      await p.screenshot({ path: OUT + '/clear_' + name + '.png', omitBackground: true });
-      const rep = JSON.parse(execFileSync('python3', ['-c', `
-import json,sys
-from PIL import Image
-im=Image.open(sys.argv[1]).convert('RGBA'); W,H=im.size; px=im.load()
-st=json.loads(sys.argv[2]); r=st['rect']; sol=st['solid']['rects'] if st['solid'] else []
-x0,y0,x1,y1=int(r['x'])+2,int(r['y'])+2,int(r['x']+r['w'])-2,int(r['y']+r['h'])-2
-def gap(x,y):
-    g=9999
-    for q in sol:
-        dx=max(q[0]-x,0,x-(q[0]+q[2])); dy=max(q[1]-y,0,y-(q[1]+q[3])); g=min(g,max(dx,dy))
-    return g
-# a part's own soft shadow may fall a little way onto the site (the keys', the note's, and the bar's above the site), as over any page;
-# so near a part (within 28 points) or under the bar (the site's top 16 points) only a pixel more than 43% covered counts as drawn;
-# anywhere else, any pixel more than 10% covered counts.
-n=0; tot=0; pts=[]; soft=0; hist={}
-for y in range(y0,y1,3):
-    for x in range(x0,x1,3):
-        g=gap(x,y)
-        if g<=3: continue
-        tot+=1; a=px[x,y][3]
-        if a==0: continue
-        near=g<=28 or y<y0+16
-        hist[(a//16)*16]=hist.get((a//16)*16,0)+1
-        if a>(110 if near else 25):
-            n+=1
-            if len(pts)<12 and (not pts or abs(pts[-1][0]-x)+abs(pts[-1][1]-y)>40): pts.append((x,y,px[x,y],g))
-        else: soft+=1
-print(json.dumps({'checked':tot,'drawn':n,'soft':soft,'hist':sorted(hist.items()),'pts':pts}))
-`, OUT + '/clear_' + name + '.png', JSON.stringify(st)]).toString());
-      let who = [];
-      if (rep.drawn) who = await p.evaluate(pts => pts.map(([x, y]) => [x, y, document.elementsFromPoint(x, y).slice(0, 5).map(e => (e.id ? '#' + e.id : e.tagName.toLowerCase() + '.' + String(e.className || '').split(' ').slice(0, 2).join('.')) + ' bg:' + getComputedStyle(e).backgroundColor + ' img:' + getComputedStyle(e).backgroundImage.slice(0, 30))]), rep.pts);
-      console.log('    (' + rep.soft + ' faint shadow points beside the parts; alpha counts by 16: ' + JSON.stringify(rep.hist) + ')');
-      ok(rep.checked > 10000 && rep.drawn === 0, name + ': no pixel of the page is drawn over the site outside the app\'s parts and their soft shadows (' + rep.checked + ' points checked)', { drawn: rep.drawn, pts: rep.pts.slice(0, 6), who: who.slice(0, 4) });
+      const looks = await p.evaluate(() => { window.__look0 = { theme: document.body.getAttribute('data-theme'), pal: document.documentElement.getAttribute('data-phx-pal') };
+        return __look0.pal ? [['in Light blue by day', 'day', 'sky'], ['in Light blue by night', 'night', 'sky'], ['in Blush by day', 'day', 'blush'], ['in Blush by night', 'night', 'blush']]
+          : [['by day', 'day', null], ['by night', 'night', null]]; });
+      for (const [look, theme, pal] of looks) {
+        await p.evaluate(([theme, pal]) => { const b = document.body, h = document.documentElement, d = __look0.theme && __look0.theme !== 'night' ? __look0.theme : null;
+          if (theme === 'night') b.setAttribute('data-theme', 'night'); else if (d) b.setAttribute('data-theme', d); else b.removeAttribute('data-theme');
+          if (pal) h.setAttribute('data-phx-pal', pal); }, [theme, pal]);
+        await sleep(1200);
+        const s2 = await p.evaluate(() => ({ solid: __mock.solid, rect: __mock.rect, clear: document.documentElement.classList.contains('wb-clear') }));
+        const file = OUT + '/clear_' + name + '_' + look.replace(/\W+/g, '_') + '.png';
+        await p.screenshot({ path: file, omitBackground: true });
+        const rep = JSON.parse(execFileSync('python3', ['-c', CLEAR_PY, file, JSON.stringify(s2)]).toString());
+        let who = [];
+        if (rep.drawn) who = await p.evaluate(pts => pts.map(([x, y]) => [x, y, document.elementsFromPoint(x, y).slice(0, 5).map(e => (e.id ? '#' + e.id : e.tagName.toLowerCase() + '.' + String(e.className || '').split(' ').slice(0, 2).join('.')) + ' bg:' + getComputedStyle(e).backgroundColor + ' img:' + getComputedStyle(e).backgroundImage.slice(0, 30))]), rep.pts);
+        console.log('    (' + look + ': ' + rep.soft + ' faint shadow points beside the parts; alpha counts by 16: ' + JSON.stringify(rep.hist) + ')');
+        ok(s2.clear && rep.checked > 10000 && rep.drawn === 0, name + ' ' + look + ': no pixel of the page is drawn over the site outside the app\'s parts and their soft shadows (' + rep.checked + ' points checked)', { drawn: rep.drawn, pts: rep.pts.slice(0, 6), who: who.slice(0, 4) });
+        /* and the page's own ground, painted round the site, is the look's own (by night night's, in Blush Blush's) */
+        const gr = await p.evaluate(() => { const h = document.documentElement, g = document.getElementById('wbGround'); if (!g) return { none: true };
+          const gs = getComputedStyle(g), was = { c: gs.backgroundColor, i: gs.backgroundImage.slice(0, 200) };
+          /* (the body's ground fades over 0.3 s from one colour to the next: it is read with the fade held, else it reads as the clear page) */
+          const bd = document.body; bd.style.setProperty('transition', 'none', 'important');
+          h.classList.remove('wb-clear'); const bs = getComputedStyle(bd), want = { c: bs.backgroundColor, i: bs.backgroundImage.slice(0, 200) }; h.classList.add('wb-clear');
+          void getComputedStyle(bd).backgroundColor; bd.style.removeProperty('transition');
+          return { ground: was, want, same: was.c === want.c && was.i === want.i }; });
+        ok(gr.same, name + ' ' + look + ': the page\'s ground round the site is this look\'s own', gr);
+      }
+      await p.evaluate(() => { const b = document.body, h = document.documentElement; if (__look0.theme) b.setAttribute('data-theme', __look0.theme); else b.removeAttribute('data-theme');
+        if (__look0.pal) h.setAttribute('data-phx-pal', __look0.pal); }); await sleep(900);
     }
     /* a sheet over all of it (a stand-in veil over the whole window) */
     await p.evaluate(() => { const v = document.createElement('div'); v.id = 't829veil'; v.style.cssText = 'position:fixed;inset:0;z-index:900;background:rgba(0,0,0,.3)'; document.body.appendChild(v); }); await sleep(1500);

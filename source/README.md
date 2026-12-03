@@ -424,9 +424,28 @@ Clavis build 172).
   parts' own soft shadows fall a little way onto the site at their edges on a Mac, as over any page; on Windows they are cut off at
   the part's edge.
 - Phaistos 3.21 carries all of it (3.20 is withdrawn, above), with its own What is new lines (phaistos/whats_new.json).
-- Tests: `node rig/t_829_live.js <page url> <out folder>` (22 checks, a stand-in for the host on a Mac and on Windows: the site to the
-  window's edge, the keys over it and told, a note over the live site and told, never set aside under it, the page clear over the site
-  outside its parts and their soft shadows, a sheet over all, and a host that can neither float nor cut keeping the column of 8.27).
+  Before it went out, the test found Phaistos's own grounds standing over the site on a Mac, in all four of its looks, so the site
+  would not have shown through its page: by day its palette's wash (`html body:not([data-theme="night"])` in design.css, as strong as
+  r428's clearing rule and after it), by night its navy (with an id in it, so stronger), and Blush's copies of both (stronger still).
+  The fix is Phaistos's own, so Ingenium 8.29 stays as it is (its own page passed by day and by night): the last rule of design.css
+  keeps html and body clear while the page is clear (html.wb-clear), stronger than any ground of Phaistos's (two ids on each) and
+  with no colour in it, so no palette copies it; and runtime.js paints the ground round the site again when the palette changes
+  (r428 does so when day turns to night; the ground is copied from the body's own when the page is made clear). The body's ground
+  fades over 0.3 s from one colour to the next (`transition: background .3s`), and read at once it reads as the clear page it fades
+  from; so Phaistos reads it with the fade held. On GitHub's Mac (Safari's engine) r428's own refresh read it right, night to day
+  and back (the probe's day and night step), so Ingenium 8.29 needs no change there.
+- Known, and not seen: r428's own refresh of the ground (reground(), when data-theme is set) reads the body's ground at once; when the
+  theme is set again to the same value (applyTheme() runs at many Display changes) Chromium reads it mid-fade, and the ground round
+  the site is painted with no colour (t_829_live.js on Ingenium: 24 of 25, the day ground). Since 8.26 the browser covers the window
+  whenever a site shows (wb-full: the bar above, the site below), so that ground is never seen. The fix, holding the fade as
+  Phaistos's runtime.js does, goes into the next Ingenium version. Phaistos 3.21: 29 of 29.
+- For every app made from this page, Lakay's too: no look may paint html or body while html.wb-clear is set. t_829_live.js checks
+  every look a page can wear (Ingenium by day and by night; Phaistos in Light blue and in Blush, by day and by night), and that the
+  ground round the site is the look's own.
+- Tests: `node rig/t_829_live.js <page url> <out folder>` (a stand-in for the host on a Mac and on Windows: the site to the window's
+  edge, the keys over it and told, a note over the live site and told, never set aside under it, the page clear over the site outside
+  its parts and their soft shadows in every look, the ground round the site the look's own, a sheet over all, and a host that can
+  neither float nor cut keeping the column of 8.27).
   The host's own test runs on GitHub's Mac and Windows for Clavis (CLAVIS_TEST_TABS, build172_checks: a site counting its frames keeps
   counting under a note, and on Windows the screen shows the site around the note and the keys). GitHub's Windows has no graphics card,
   so her own laptop may draw a little differently.
@@ -434,7 +453,12 @@ Clavis build 172).
   own background off, as the Mac app lays it over a site's view, with a stand-in for the floating host, a site and a note
   (setup_browser829.js); clear829.py measures the photograph (the site's place magenta outside the keys and the note, each key's glyph
   and the note drawn). In 8.22 a page made clear left the sites unseen under the app's own ground on her Mac; this is the check of that
-  on GitHub's Mac, which Chromium and Linux WebKit cannot make.
+  on GitHub's Mac, which Chromium and Linux WebKit cannot make. In its first run the Dock covered the window's foot and its icons were
+  read as the page (the photograph showed the site's place clear, and the note and the keys floating over it with no plate); the
+  probe's window now stands inside the screen's visible part, and only the points inside it are measured. It also turns day to
+  night (or night to day) and back while the site shows, and checks that the ground round the site is the look's own each time.
+  Passed on GitHub's Mac (macOS 15.8.2): 3,113 of 3,113 points of the site's place clear, the keys and the note drawn, the ground
+  following day and night.
 
 Phaistos 3.20 withdrawn (2 December 2026): Schedae's keys taken back out, at her word.
 

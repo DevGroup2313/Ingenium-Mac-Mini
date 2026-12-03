@@ -1355,3 +1355,9 @@ html[data-phx-pal="blush"] body[data-theme="night"] #healthBox .hl-row:not(#phx-
 html body[data-motion="minimal"] #healthBox .hl-row:not(#phx-z):not(#phx-z2):hover,html[data-phx-pal="blush"] body[data-motion="minimal"][data-theme="night"] #healthBox .hl-row:not(#phx-z):not(#phx-z2):hover{transform:none !important}
 @media (prefers-reduced-motion:reduce){html body #healthBox .hl-row:not(#phx-z):not(#phx-z2):hover,html[data-phx-pal="blush"] body[data-theme="night"] #healthBox .hl-row:not(#phx-z):not(#phx-z2):hover{transform:none !important}}
 /* 3.18: the folded Your models' dots in each model's own colour (r431); the browser's side keys standing on its own page, as Clavis's do (r428) */
+/* 3.21: the page clear over a site on a Mac. The browser lays the page over the live site and makes the page clear where the site shows
+   (Ingenium 8.29's r428: html.wb-clear), painting the page's own ground round the site (#wbGround). Phaistos's own grounds were as strong
+   as the clearing rule or stronger (by day the palette's wash; by night its navy, with an id in it; and Blush's copies of both, stronger
+   still), so on a Mac they stood over the site and hid it. While the page is clear, its html and body are clear whatever the look: this
+   rule is stronger than any ground of Phaistos's own, and it carries no colour, so no palette copies it */
+html.wb-clear:not(#phx-wb):not(#phx-wb2),html.wb-clear:not(#phx-wb):not(#phx-wb2) body:not(#phx-wb):not(#phx-wb2){background:transparent !important;background-image:none !important}

@@ -806,5 +806,25 @@
       return d; };
     ng.__phx = true; W.ingDiagLines = ng; try { ingDiagLines = ng; } catch (e) {}
   })();
+  /* 3.21: on a Mac the browser lays the page over the live site and makes it clear where the site shows (r428: html.wb-clear); it paints
+     the page's ground round the site (#wbGround) from the body's own ground at that moment, and again when day turns to night. Phaistos's
+     ground is its palette's too (Light blue or Blush), so the ground round the site is painted again when the palette changes. The body's
+     ground fades over 0.3 s from one colour to the next, so it is read with the fade held (else it reads as the clear page it fades from) */
+  (function () {
+    function reground() {
+      var h = D.documentElement, b = D.body, g = D.getElementById("wbGround");
+      if (!g || !b || !h.classList.contains("wb-clear")) return;
+      var tv = b.style.getPropertyValue("transition"), tp = b.style.getPropertyPriority("transition");
+      b.style.setProperty("transition", "none", "important");
+      h.classList.remove("wb-clear");
+      var cs = W.getComputedStyle(b);
+      g.style.backgroundColor = cs.backgroundColor; g.style.backgroundImage = cs.backgroundImage;
+      g.style.backgroundSize = cs.backgroundSize; g.style.backgroundPosition = cs.backgroundPosition;
+      h.classList.add("wb-clear");
+      void W.getComputedStyle(b).backgroundColor;   /* the clear page settled while the fade is held, so no fade starts when it returns */
+      if (tv) b.style.setProperty("transition", tv, tp); else b.style.removeProperty("transition");
+    }
+    try { new MutationObserver(reground).observe(D.documentElement, { attributes: true, attributeFilter: ["data-phx-pal"] }); } catch (e) {}
+  })();
   W.__phaistos = { all: function () { all(null); }, say: say };
 })(window);
