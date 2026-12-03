@@ -45,10 +45,19 @@ W, H = im.size
 k = W / sw                    # the photograph's pixels for one of the screen's points
 f = cw / float(st["iw"])      # the screen's points for one of the page's pixels
 px = im.load()
+# the screen's visible part (clear of the menu bar and the Dock), in the screen's points from its top left; a point of the page outside it
+# is not measured (in the first run the Dock covered the window's foot, and its icons were read as the page)
+vis = [ln for ln in lines if ln.startswith("VISIBLE ")]
+VX, VY, VW, VH = (float(v) for v in vis[-1].split()[1:5]) if vis else (0.0, 0.0, sw, sh)
+hid = [0]
 
 
 def at(x, y):
-    X, Y = int((cx + x * f) * k), int((cy + y * f) * k)
+    sx, sy = cx + x * f, cy + y * f
+    if not (VX <= sx < VX + VW and VY <= sy < VY + VH):
+        hid[0] += 1
+        return None
+    X, Y = int(sx * k), int(sy * k)
     if 0 <= X < W and 0 <= Y < H:
         return px[X, Y]
     return None
@@ -86,8 +95,9 @@ if hole:
                         odd.append((int(x), int(y), c))
             x += 12
         y += 12
-say(tot > 2000 and mag >= tot * 0.995, "the site's place shows through the page: %d of %d points magenta%s" % (
-    mag, tot, (", the others " + ", ".join("%d,%d %s" % o for o in odd)) if odd else ""))
+say(tot > 2000 and mag >= tot * 0.995, "the site's place shows through the page: %d of %d points magenta%s%s" % (
+    mag, tot, (", the others " + ", ".join("%d,%d %s" % o for o in odd)) if odd else "",
+    (" (%d points under the menu bar or the Dock not measured)" % hid[0]) if hid[0] else ""))
 def drawn(q):
     """how much of a part's inner box is drawn by the page (a bare emoji key has no ground of its own, so its glyph alone counts)"""
     n = d = 0

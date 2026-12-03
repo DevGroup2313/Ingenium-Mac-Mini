@@ -24,16 +24,20 @@ final class Delegate: NSObject, NSApplicationDelegate, WKNavigationDelegate {
   var timer: Timer?
   func applicationDidFinishLaunching(_ n: Notification) {
     let screen = NSScreen.main!.frame
-    let w = min(1440, screen.width), h = min(900, screen.height - 60)
-    let cfg = WKWebViewConfiguration()
+    let vis = NSScreen.main!.visibleFrame
     // Ingenium 8.29: PROBE_CLEAR=1 lays the page over a magenta ground with the web view's own background off, as the Mac app lays its
     // page over a site's view (ing_tabs.py, CLEAR_PAGE): wherever the page is clear the photograph shows magenta. Its setup script stands
-    // in for the app's tab host, so it is injected at the document's start.
+    // in for the app's tab host, so it is injected at the document's start. Its window stands inside the screen's visible part, clear of
+    // the menu bar and the Dock (in its first run the Dock covered the window's foot, and the Dock's icons were read as the page).
     let clear = ProcessInfo.processInfo.environment["PROBE_CLEAR"] == "1"
+    let w = clear ? min(1440, vis.width) : min(1440, screen.width)
+    let h = clear ? min(900, vis.height - 40) : min(900, screen.height - 60)
+    let cfg = WKWebViewConfiguration()
     cfg.userContentController.addUserScript(WKUserScript(source: setupJS, injectionTime: clear ? .atDocumentStart : .atDocumentEnd, forMainFrameOnly: true))
     web = WKWebView(frame: NSRect(x: 0, y: 0, width: w, height: h), configuration: cfg)
     web.navigationDelegate = self
-    window = NSWindow(contentRect: NSRect(x: 0, y: screen.height - h - 40, width: w, height: h), styleMask: [.titled], backing: .buffered, defer: false)
+    let y0: CGFloat = clear ? vis.origin.y + 4 : screen.height - h - 40
+    window = NSWindow(contentRect: NSRect(x: clear ? vis.origin.x : 0, y: y0, width: w, height: h), styleMask: [.titled], backing: .buffered, defer: false)
     window.title = "Ingenium look probe"
     if clear {
       let ground = NSView(frame: NSRect(x: 0, y: 0, width: w, height: h))
@@ -51,6 +55,7 @@ final class Delegate: NSObject, NSApplicationDelegate, WKNavigationDelegate {
     NSApp.activate(ignoringOtherApps: true)
     let r = window.contentRect(forFrameRect: window.frame)
     note("SCREEN \(Int(screen.width)) \(Int(screen.height)) CONTENT \(Int(r.origin.x)) \(Int(screen.height - r.origin.y - r.height)) \(Int(r.width)) \(Int(r.height)) SCALE \(NSScreen.main!.backingScaleFactor)")
+    note("VISIBLE \(Int(vis.origin.x)) \(Int(screen.height - vis.origin.y - vis.height)) \(Int(vis.width)) \(Int(vis.height))")
     note("OS \(ProcessInfo.processInfo.operatingSystemVersionString)")
     web.loadFileURL(pageURL, allowingReadAccessTo: pageURL.deletingLastPathComponent())
     timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { _ in
