@@ -116,6 +116,10 @@ say(len(keys) >= 4 and all(v >= 0.15 for v in on_keys), "each side key is drawn 
 notes = st.get("notes") or []
 on_note = [drawn(q) for q in notes]
 say(len(notes) >= 1 and all(v >= 0.9 for v in on_note), "the note is drawn over the site (%s of it)" % ", ".join("%d%%" % (v * 100) for v in on_note))
+fl = st.get("flip") or {}
+say(bool(fl.get("g1")) and fl.get("g1") == fl.get("w1") and fl.get("g2") == fl.get("w2") and fl.get("g1") != fl.get("g2"),
+    "the page's ground round the site follows day and night (%s to %s: the ground %s, the look's own %s; and back: %s, %s)" % (
+        fl.get("from") or "day", fl.get("to"), fl.get("g1"), fl.get("w1"), fl.get("g2"), fl.get("w2")))
 if hole:
     box = (int((cx + hole["x"] * f) * k), int((cy + hole["y"] * f) * k), int((cx + (hole["x"] + hole["w"]) * f) * k), int((cy + (hole["y"] + hole["h"]) * f) * k))
     try:
