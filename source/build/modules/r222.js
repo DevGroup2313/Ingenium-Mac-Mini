@@ -281,6 +281,7 @@ function help(){var P=W.IngHelp&&IngHelp.pages;if(!P||typeof P!=="object")return
 
 /* ================= 5. the Guide: what is new, Folders, the Career Studio, the models ================= */
 var NEW=[
+  ["8.31", "Opes has a fourth group on its shelf, Libraries: Poly Haven and ambientCG, two free libraries of light, surfaces and models for 3D scenes, joined to Blender. Look inside Poly Haven from Opes itself, search it, and open any piece on its own page; ambientCG's lists open in a tab of the browser. Nothing is asked of either until you press."],
   ["8.30", "Ingenium keeps your computer cooler. When you leave it alone, its moving parts hold still: the Models turret, the Memoria scene and the sway of the Blend page no longer move on with nobody there. The first touch wakes them where they were."],
   ["8.30", "The welcome and the sign-in now wait quietly. Before, they kept the computer working several times a second for as long as they stood open, even with nobody there."],
   ["8.30", "Small changes on a page no longer make the code editor size itself again, or the seal at the foot of a page draw itself again."],
