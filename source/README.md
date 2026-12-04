@@ -395,6 +395,30 @@ storage and do not show the card.
     python3 rig/t_682_drives.py <ingenium_app.py, patched>            # the app's own functions: 19 checks
     node rig/t_682_drives_page.js <run_app.py api port> <drive folder> # the card, bridged to the app: 16 checks
 
+Ingenium 8.31 (sources, 4 December 2026): Opes's Libraries, Poly Haven and ambientCG, joined to Blender (Phaistos 3.23 too).
+
+- Her words (4 December 2026): "please download and install into Ingenium and Phaistos the following tools to best help you with making the
+  3D designs and animation graphics. Please dowload and use Poly Haven and ambientCG and also build it into Ingenium and Phaistos' Opes page to
+  join Blender".
+- Both are libraries of free files for 3D work, not programs: Poly Haven (HDRIs, textures, models) and ambientCG (materials, HDRIs, models),
+  both under CC0 1.0, free for any use with no credit needed (read on polyhaven.com/license and docs.ambientcg.com/license, 4 December 2026).
+  Poly Haven's API terms (github.com/Poly-Haven/Public-API, ToS.md, read the same day): free for any use; each request names the software;
+  what is shown through the live API is credited to Poly Haven, without implying that Poly Haven made or endorses the app.
+- `r433.js`: the shelf's fourth group, Libraries (kind "lib"; its four groups now stand two by two, each name on one line). Each library has
+  its chips (CC0 licence, its address, Joined to Blender, in Phaistos With Blender), a card that says how its files dress a Blender scene
+  (pressed, it opens Blender), and a window on it. Poly Haven's window asks api.polyhaven.com for its list (Light, Surfaces or Models) only
+  when she presses Look inside, sorts it by downloads, searches it by name, tags and categories, shows its pictures (from cdn.polyhaven.com
+  only) as raised tiles twelve at a time, and opens a chosen piece on its own page (polyhaven.com/a/<id>) in the app's browser
+  (IngBrowser.open), where it is downloaded. On a Mac or PC (the page has an address of its own there) the request's referrer is that
+  address with /Ingenium-Opes or /Phaistos-Opes, so the request names the app; the window says From Poly Haven. ambientCG's list cannot be
+  read by another page (its answers carry no Access-Control-Allow-Origin), so its window's keys open its own lists (ambientcg.com/list,
+  materials, HDRIs or models, with her search words) in the app's browser. Blender's own card names both libraries. Nothing is asked of
+  either until she presses, and nothing of hers is sent. IngInstrumenta.library() reports the window's state for tests.
+- What is new: a line for 8.31 (r222.js) and for Phaistos 3.23 (phaistos/whats_new.json).
+- Checked in the built pages of 8.30 and 3.22 with this module put in (Ingenium and Phaistos, day and night): the fourth group and its rows,
+  no request before a press, the list of light (1001 pieces) and of surfaces (874) from Poly Haven, the referrer naming the app, the tiles'
+  pictures from Poly Haven's own address, the search, a piece opened on its page, ambientCG's keys with her words, Blender's card, no errors.
+
 Ingenium 8.30 (3 December 2026): the heat, at its roots (Phaistos 3.22 too).
 
 - Her words (3 December 2026): "I think that Phaistos or Ingenium might be overheating my devices again, please find the issue and fix
