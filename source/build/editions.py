@@ -738,6 +738,18 @@ def _no_clavis(ed):
             ('{id:"c-web",kind:"conn",name:"The web, through Clavis",g:"globe",what:"Fetch and read a page as Clavis shows it, its trackers kept off.",',
              '{id:"c-web",kind:"conn",name:"The web, through the browser",g:"globe",what:"Fetch and read a page as the browser shows it, its trackers kept off.",',
              "Opes's web connector without Clavis", 1),
+            # 8.34: the last three places these editions named Clavis, in code alone (8.33's editions check counted them): the stores a
+            # backup leaves out and why (modules/r143.js, 8.24), and the browser's private tab (modules/r428.js), which can show Clavis
+            # only where r430 carries it, so here none of the three has anything to name.
+            ('var NEVER={ingenium_files:1,the_foundry_files:1,ingenium_desk:1,ingenium_cloudkey:1,ingenium_points:1,ingenium_conflicts:1,ingenium_browser:1,clavis:1};',
+             'var NEVER={ingenium_files:1,the_foundry_files:1,ingenium_desk:1,ingenium_cloudkey:1,ingenium_points:1,ingenium_conflicts:1,ingenium_browser:1};',
+             "the backup's stores without Clavis's", 1),
+            ('ingenium_browser:"the browser\'s history and favourites: they stay on this device",clavis:"what the search engine keeps (its library and its searches): it stays on this device",',
+             'ingenium_browser:"the browser\'s history and favourites: they stay on this device",',
+             "the backup's reasons without Clavis's store", 1),
+            ('priv=!!(t&&t.private&&t.internal!=="home"&&t.internal!=="clavis");',
+             'priv=!!(t&&t.private&&t.internal!=="home");',
+             "the browser's private tab without Clavis's view", 1),
         ]
     return E
 
