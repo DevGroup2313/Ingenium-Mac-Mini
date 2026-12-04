@@ -1,7 +1,8 @@
 """The owner's licence, version 3 (25 October 2026), for each of the owner's apps, from one text.
 
-    python3 -I make_licence.py            writes LICENCE_ingenium.txt and LICENCE_forge.txt beside this file
-    python3 -I make_licence.py check      fails if either file differs from what this script writes
+    python3 -I make_licence.py            writes LICENCE_<app>.txt beside this file for each app in APPS (Ingenium, the Forge,
+                                          Phaistos, Nexus and Clavis)
+    python3 -I make_licence.py check      fails if any file differs from what this script writes
 
 The owner's words (24 October 2026): "The license and permission needs to be better written and better formatted and made
 airtight." and earlier: "The app is my sole original work and only I am able to do distribute, sell, edit, remove or basically
@@ -35,6 +36,15 @@ APPS = {
               "others": "software and fonts", "carried": "code, templates, sounds or pictures",
               "offline": "works without the internet",
               "other_apps": "{A} works with other apps made by the owner, and some of its editions may carry copies of them."},
+    # 4 December 2026 (Clavis build 178): Clavis's own notice, beside its own terms of use and privacy notice
+    "clavis": {"name": "Clavis", "file": "LICENCE_clavis.txt",
+               "parts": "its guide, tour and help",
+               "made": "your own notes, lists and writing",
+               "made_long": "their own notes, lists, writing, documents and data",
+               "others": "software, dictionaries, word lists, citation styles, data, fonts and pictures",
+               "carried": "templates or pictures",
+               "offline": "works without a connection",
+               "other_apps": "{A} carries copies of other apps made by the owner, and some of the owner's other apps carry copies of {A}."},
 }
 DEFAULTS = {"made": "your own writing and apps", "made_long": "their own writing, documents, data and apps",
             "others": "software, fonts and models",
