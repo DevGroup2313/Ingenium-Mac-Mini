@@ -55,7 +55,18 @@ function prep(which,opts){opts=opts||{};var html=decode("ing-app-"+which);if(!ht
   if(!guard){try{console.warn("Ingenium: the sanitiser is missing, so "+which+" was not opened");}catch(e){}return null;}
   /* 6.11.1: Ingenium's own dialog in place of the browser's grey alert, confirm and prompt (modules/r216.js, IngDialogShim) */
   var dlg=window.IngDialogShim?'<script id="ing-dialogs">'+String(window.IngDialogShim).replace(/<\/script/gi,"<\\/script")+'<\/script>':"";
-  html=html.replace("<head>",function(){return "<head>"+guard+head+dlg;});
+  /* 8.33 (heat at rest; her words, 4 December 2026: "reduce the heat contribution because it is too close to the limit"): the app's
+     own frequent timers (Tabula keeps seventeen: its night dress read every 350 ms, its pages laid again every 1.5 s, its keys and
+     tags every 1.2 s) ran on at rest, while hidden, and when another page of Ingenium was in front, measured at 3.7 per cent of a
+     core with Tabula open and untouched. The rest (modules/r324.js) marks the frame's document (__ingStill.on); here, second in the
+     frame after the guard, every timer that repeats more often than every ten seconds skips its turn while the frame rests, while
+     the window is hidden, or while the frame is not shown, and takes it again at the first touch. A slower one (the 20-second
+     autosave) runs as before, and nothing the app does on a key, a click or a message waits. */
+  var gate='<script id="ing-rest-gate">(function(){var W=window,D=document,SI=W.setInterval;'
+    +'function still(){try{var s=D.__ingStill,f=W.frameElement;return D.hidden||!!(s&&s.on)||!!(f&&!f.getClientRects().length);}catch(e){return false;}}'
+    +'W.setInterval=function(fn,ms){if(typeof fn!=="function"||!(+ms<10000))return SI.apply(W,arguments);var a=[].slice.call(arguments,2);'
+    +'return SI.call(W,function(){if(still())return;return fn.apply(this,a);},ms);};})();<\/script>';
+  html=html.replace("<head>",function(){return "<head>"+guard+gate+head+dlg;});
   /* Carpe Diem's dress, in the places and the order Carpe Diem gives it */
   try{var items=(INJECT&&INJECT.apps&&INJECT.apps[which])||[],hs="",bs="";items.forEach(function(it){var t=INJECT.texts[it[3]];if(t==null)return;t=String(t).replace(/<\/(script|style)/gi,"<\\/$1");
       var tag=it[0]==="script"?'<script id="'+it[1]+'">'+t+'<\/script>':'<style id="'+it[1]+'">'+t+'</style>';if(it[2]==="head")hs+=tag;else bs+=tag;});

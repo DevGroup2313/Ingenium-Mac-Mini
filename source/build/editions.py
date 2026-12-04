@@ -729,6 +729,16 @@ def _no_clavis(ed):
             ('  if(k&&k!=="lakay"&&k!=="clavis"&&k!=="master"&&W.IngSeal&&typeof IngSeal.el==="function")',
              '  if(k&&k!=="lakay"&&k!=="master"&&W.IngSeal&&typeof IngSeal.el==="function")', "GitHub's logos: the seals", 1),
         ]
+    if ed not in ("master", "full"):
+        # 8.33 (4 December 2026): Opes's web connector (modules/r433.js, 8.28) named Clavis in the gift and demo editions too, which carry
+        # no Clavis (her rule, 8.11: "Lakay and Clavis must not appear (in any letters) in the full, gift or demo editions"; the full
+        # edition has carried Clavis in its browser since 8.24, at her word). There the page is read through the app's own browser, which
+        # keeps the trackers off the pages in its tabs as Clavis does (desktop/ing_tabs.py, from Clavis's build 165).
+        E += [
+            ('{id:"c-web",kind:"conn",name:"The web, through Clavis",g:"globe",what:"Fetch and read a page as Clavis shows it, its trackers kept off.",',
+             '{id:"c-web",kind:"conn",name:"The web, through the browser",g:"globe",what:"Fetch and read a page as the browser shows it, its trackers kept off.",',
+             "Opes's web connector without Clavis", 1),
+        ]
     return E
 
 
@@ -856,7 +866,10 @@ def _no_master_news(out, ed):
         if block[pos:m.start()].strip(", \n\t\r"):
             sys.exit("edition %s: something other than a news line in What is new, near %r" % (ed, block[pos:m.start()][:80]))
         flags = re.findall(r'"([a-z]+)"', m.group(1))
-        pieces.append((m.group(0), bool(flags) and flags[0] == "master"))
+        # 8.33 (4 December 2026): and in an edition that carries no Clavis (the gift and the demo: Clavis is the master's and, at her word,
+        # the full edition's), no line that names it. Until 8.32 six such lines (8.24 to 8.32) travelled in the gift and demo editions, the
+        # only places those pages named Clavis, though _no_clavis keeps its name out of everything else in them.
+        pieces.append((m.group(0), (bool(flags) and flags[0] == "master") or (ed not in ("master", "full") and "Clavis" in m.group(0))))
         pos = m.end()
     if block[pos:].strip(", \n\t\r") or not pieces:
         sys.exit("edition %s: What is new does not end with a news line (%r)" % (ed, block[pos:][:80]))

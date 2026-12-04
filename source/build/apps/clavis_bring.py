@@ -49,6 +49,18 @@ bi["clavis"] = {"key": "clavis", "title": "Clavis", "version": str(app["pass"]),
                 "size": len(raw), "sha256": hashlib.sha256(raw).hexdigest(), "name": "clavis.html"}
 with open(bi_path, "w", encoding="utf-8") as fh:
     fh.write(json.dumps(bi, indent=1) + "\n")
+# 8.33: Clavis's own notices of the work of others travel with it (THIRD_PARTY_NOTICES.txt, which its tools/make_notices.py writes
+# from the licence files beside each part). release.py puts them in each repository's licences/ folder as
+# Clavis-THIRD_PARTY_NOTICES.txt, beside Clavis's licence, and Ingenium's notices (number 19) point to them.
+notices = os.path.join(repo, "THIRD_PARTY_NOTICES.txt")
+if not os.path.exists(notices):
+    sys.exit("Clavis's THIRD_PARTY_NOTICES.txt is missing: run its tools/make_apps.py first")
+with open(notices, encoding="utf-8") as fh:
+    nt = fh.read().replace("\r\n", "\n")
+if not nt.startswith("CLAVIS: THIRD-PARTY NOTICES"):
+    sys.exit("Clavis's THIRD_PARTY_NOTICES.txt does not begin as Clavis's notices do")
+with open(os.path.join(bi_dir, "clavis_notices.txt"), "w", encoding="utf-8", newline="\n") as fh:
+    fh.write(nt)
 
 # its seal: the four layers at their depths, and the whole seal laid flat
 # 7.71 (23 November 2026): from Clavis 110 its logo is the astrolabe (her words, 22 November 2026: "I choose the astrolabe 3D design for

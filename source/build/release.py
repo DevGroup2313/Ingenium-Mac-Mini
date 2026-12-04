@@ -332,8 +332,34 @@ def page():
     for k, repo in R.items():
         open(os.path.join(repo, "ingenium.html"), "w", encoding="utf-8").write(pg)
     ship_rag()
+    papers()
     info()
     sync_sources()
+
+
+# 8.33: the papers stand alike in all four repositories. Until now they were copied by hand, and the privacy notice mended in the Mac
+# mini repository (its section 4 had run a paragraph into the list above it) stayed joined in the other three. TERMS.txt and
+# PRIVACY.txt are written from the card itself (source/licence/terms_txt.py) and THIRD_PARTY_NOTICES.txt is the Mac mini's; then
+# all three are copied, with Clavis's licence and its own notices (Ingenium's notices, number 19) in each licences/ folder.
+PAPERS = ("TERMS.txt", "PRIVACY.txt", "THIRD_PARTY_NOTICES.txt")
+
+
+def papers():
+    tt = os.path.join(R["mini"], "source", "licence", "terms_txt.py")
+    subprocess.run([sys.executable, "-I", tt], check=True)
+    clavis = {"Clavis-LICENCE.txt": os.path.join(R["mini"], "source", "licence", "LICENCE_clavis.txt"),
+              "Clavis-THIRD_PARTY_NOTICES.txt": os.path.join(H, "apps", "builtin", "clavis_notices.txt")}
+    for f, src in clavis.items():
+        if not os.path.exists(src):
+            sys.exit("papers: %s is missing (run apps/clavis_bring.py with Clavis's repository)" % src)
+    for k, repo in R.items():
+        if k != "mini":
+            for f in PAPERS:
+                shutil.copy2(os.path.join(R["mini"], f), os.path.join(repo, f))
+        os.makedirs(os.path.join(repo, "licences"), exist_ok=True)
+        for f, src in clavis.items():
+            shutil.copy2(src, os.path.join(repo, "licences", f))
+    print("papers: TERMS.txt, PRIVACY.txt and THIRD_PARTY_NOTICES.txt alike in the four repositories, with Clavis's licence and notices")
 
 
 # 6.59: the folder search travels beside the page in the Mac and Windows apps (source/rag/README.md, "How it is built and shipped"):

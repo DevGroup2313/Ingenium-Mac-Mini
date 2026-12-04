@@ -853,14 +853,21 @@ def build(gift, out, key="phi", log=print):
     log("  Clavis %s: carried for the browser's search (%d KB), checked against builtin.json" % (cm["version"], len(cgz) // 1024))
     s = (s[:i] + '<style id="phaistos-design">' + design + '</style>\n<script id="phaistos-phl">' + phl.replace("</", "<\\/") + "</script>\n<script id=\"phaistos-run\">"
          + run.replace("</script", "<\\/script") + "</script>\n" + s[i:])
-    bare = re.sub(B64, "", s).lower()
+    # 3.25 (4 December 2026): until 3.24 this guard took away every run of letters and digits before it looked (B64 matches any word),
+    # so it could never find a name. Base64 is now taken away only in runs of 100 characters or more, as the pictures and packed files
+    # are. Lakay is looked for in any letters; Clavis by its name as a person reads it (Clavis, CLAVIS), since the browser's own code
+    # keys what it keeps for Clavis under that word (clavis:1, t.internal!=="clavis"), where Phaistos carries Clavis at her word.
+    LONG64 = r"[A-Za-z0-9+/]{100,}={0,2}"
+    bare = re.sub(LONG64, "", s).lower()
     # 3.14: Clavis is named where Phaistos carries it at her word (its page and astrolabe, r430, and What is new), and nowhere else
     allowed = re.sub(r'<script type="text/plain" id="wb-clavis-page"[^>]*>[^<]*</script>|<script type="application/json" id="wb-clavis-seal">[^<]*</script>'
                      r'|<style id="r430-css">[\s\S]*?\["p430"\]="running";\}catch\(_\)\{\}\s*</script>|var NEW=\[[\s\S]*?\]\];', "", s)
-    bare_c = re.sub(B64, "", allowed).lower()
-    for w in ("lakay", "clavis"):
-        if re.search(r"(?<![a-z0-9+/])%s" % w, bare if w == "lakay" else bare_c):
-            sys.exit("make_phaistos.py: %s is named in the app; Phaistos carries nothing of hers" % w)
+    bare_c = re.sub(LONG64, "", allowed)
+    for w, rx, src in (("Lakay", r"(?<![a-z0-9+/])lakay", bare), ("Clavis", r"(?<![A-Za-z0-9+/])(?:Clavis|CLAVIS)", bare_c)):
+        hit = re.search(rx, src)
+        if hit:
+            sys.exit("make_phaistos.py: %s is named in the app (%r); Phaistos carries nothing of hers"
+                     % (w, src[max(0, hit.start() - 60):hit.start() + 40]))
     left = NP.check(s)
     if left:
         for what, at in left[:40]:

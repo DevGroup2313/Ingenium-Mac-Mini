@@ -73,3 +73,23 @@ keys must be treated as known to others, so both are being replaced.
   for Android 7 and 8 and the new key for Android 9 and newer.
 - Until the secret is set, Forge-Fire signs with the old key, read from the repository's history at build time (the APK on the
   tablet already has it), and Ingenium-Android-fire with the old key in its signing folder, as before.
+
+## 4 December 2026 (Ingenium 8.33, Clavis 180, Phaistos 3.25): the key files out of the repositories' working files
+
+The owner's words: "Please send me the Android signing keys here in this chat remove them from GitHub." She was given the key
+files and their passwords in the session itself; none of them is written here or in any other file of a repository.
+
+- Ingenium-Android-fire: `signing/ingenium-release.keystore` is no longer among the files of the branch its builds run from,
+  and `.gitignore` keeps any `signing/*.keystore`, `*.p12` or `*.jks` out. With the secret `ANDROID_SIGNING_PASSPHRASE` the
+  build signs through the lineage with the new key, as since 6.8. Without it, the build reads the old key from the
+  repository's own history, checks its fingerprint, signs with it, checks the app's certificate against the one the tablet
+  knows, and forgets the key when the job ends, so the app still installs over the one on the tablet.
+- Clavis-IOS-Android: its Fire key is no longer among its files since Clavis 180; its build reads it from the repository's
+  history in the same way.
+- Phaistos-Fire-Tab never had a key of its own: each build was signed with Android's debug key, made anew on each of
+  GitHub's machines, so each update asked for the old app to be removed. From 3.25 the debug key made by the first build is
+  kept in the repository's build cache (never in its files), read every Monday so GitHub keeps it, as Nexus's Fire app does.
+  The old app is removed once more, before 3.25.
+- What stays: the old keys remain in each repository's history and in the files of its older branches. Only rewriting the
+  history removes them from there, which is the owner's call. The lasting remedy is the change of key already prepared: once
+  the apps on her devices have taken a build signed through the lineage, an app signed with the old key alone is refused.
