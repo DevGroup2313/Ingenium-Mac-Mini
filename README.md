@@ -14,12 +14,16 @@ Two ways in. The first needs nothing at all.
 
 Double-click **ingenium.html**.
 
-That single file is the entire application, and it carries its engine inside
-it. It opens in your browser and runs your GGUF models completely offline: no
-account, no connection, nothing uploaded, nothing installed. Go to the Models
-page, add a .gguf file, and press Load. If you never do anything else in this
-folder, you still have the whole of Ingenium. (See ENGINE.txt for what was
-fixed in the engine.)
+That file is the application, and it carries its engine inside it. It opens
+in your browser and runs your GGUF models completely offline: no account, no
+connection, nothing uploaded, nothing installed. Go to the Models page, add a
+.gguf file, and press Load. (See ENGINE.txt for what was fixed in the engine.)
+
+Since version 8.34 the apps Ingenium carries are kept in the files beside it,
+carried-*.txt, so the page has room to grow: keep them together with it. A
+browser does not let a page opened as a file read the files beside it, so
+opened this way Ingenium runs without the apps it carries. The Mac app (below)
+carries the page whole, those apps included.
 
 ## 2. Build it as a proper Mac app
 
@@ -207,7 +211,8 @@ Two things to know:
 
 | File | What it is |
 | --- | --- |
-| `ingenium.html` | The entire application. One file. |
+| `ingenium.html` | The application. The apps it carries are kept beside it. |
+| `carried-*.txt` | The apps the page carries, one file each (since 8.34). The app's build checks each by its length and fingerprint and puts it back in the page. |
 | `Build Mac App.command` | Builds the standalone `.app`. Needs Python 3. |
 | `app.json` | Who the app is: its name, its id and its data folder. |
 | `desktop_model.json` | The built-in model: where it comes from and its checksum. |
@@ -234,9 +239,9 @@ once, then keeps them.
 
 ## If the app will not open, or closes at once
 
-**You never need it.** `ingenium.html` in this folder is the whole app.
-Double-click it and it runs offline, with nothing installed. The build is a
-convenience only.
+**You can do without it.** Double-click `ingenium.html` in this folder and it
+runs offline, with nothing installed, without the apps it carries (those open
+from the app).
 
 The things that can ever make a built app fail now speak up in a dialog and
 carry on where they can:
@@ -264,5 +269,4 @@ it on this Mac. The build now clears its own download quarantine, so on this
 Mac it opens by double-clicking. On another Mac the first open uses
 right-click then Open, because the app is not notarised by Apple. That prompt
 is a security check, not a missing file. You can also skip the app and open
-ingenium.html on its own, which is the whole app, offline, and needs no
-folder.
+ingenium.html on its own, offline, without the apps it carries.

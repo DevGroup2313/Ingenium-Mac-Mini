@@ -19,6 +19,7 @@ on:
     branches: ['**']
     paths:
       - 'ingenium.html'
+      - 'carried-*.txt'
       - 'ingenium_app.py'
       - 'ingenium.spec'
       - 'app.json'
@@ -254,10 +255,11 @@ jobs:
         run: |
           # the build number: the version, the day and this repository's run number;
           # the app shows it in About (stamped into the page) and macOS in Get Info
-          V="8.33.$(date -u +%Y%m%d).${{ github.run_number }}"
+          V="8.34.$(date -u +%Y%m%d).${{ github.run_number }}"
           echo "INGENIUM_VERSION=$V" >> "$GITHUB_ENV"
           python3 tools/stamp_build.py ingenium.html "$V"
-          echo "Fingerprint (SHA-256) of the page inside this app ($INGENIUM_CHIP): $(shasum -a 256 ingenium.html | cut -d' ' -f1)" | tee -a "$GITHUB_STEP_SUMMARY"
+          # 8.34: the page in the repository keeps the apps it carries beside it (carried-*.txt); the app holds it whole (ingenium.spec)
+          echo "Fingerprint (SHA-256) of the page inside this app ($INGENIUM_CHIP): $(python3 tools/carried.py sha ingenium.html)" | tee -a "$GITHUB_STEP_SUMMARY"
           INGENIUM_VERSION="$V" python3 -m PyInstaller --noconfirm --clean ingenium.spec
 
       - name: Put the engine and the models inside, and seal the app

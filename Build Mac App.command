@@ -140,9 +140,13 @@ SRC="$WORK/sources"
 mkdir -p "$SRC" 2>>"$LOG" || { say "Could not create $WORK"; read -r -p "Press Return to close. "; exit 1; }
 MISSING=0
 for f in ingenium.html ingenium_app.py ingenium.spec bake_engine.py make_ingenium_icon.py app.json desktop_model.json \
-         tools/build_engine_mac.sh tools/finish_mac_app.sh tools/prepare_desktop_model.py tools/check_lineup.py tools/stamp_build.py; do
+         tools/build_engine_mac.sh tools/finish_mac_app.sh tools/prepare_desktop_model.py tools/check_lineup.py tools/stamp_build.py \
+         tools/carried.py; do
   if [ -f "$f" ]; then mkdir -p "$SRC/$(dirname "$f")"; cp -f "$f" "$SRC/$f"; else say "MISSING from this folder: $f"; MISSING=1; fi
 done
+# 8.34: the apps the page carries, in files beside it (carried-*.txt); ingenium.spec puts them back into the page it packs
+rm -f "$SRC"/carried-*.txt
+for f in carried-*.txt; do [ -f "$f" ] && cp -f "$f" "$SRC/$f"; done
 for f in LICENCE.txt THIRD_PARTY_NOTICES.txt; do [ -f "$f" ] && cp -f "$f" "$SRC/$f"; done
 [ -f tools/IngeniumKey.swift ] && cp -f tools/IngeniumKey.swift "$SRC/tools/IngeniumKey.swift"   # 6.10.1: Touch ID (built when Swift is here)
 mkdir -p "$SRC/licences" && cp -f licences/* "$SRC/licences/" 2>>"$LOG" || true
@@ -275,7 +279,7 @@ say "put together on this Mac's disk, not on this folder."
 rm -rf "$WORK/sources/build" "$WORK/sources/dist"
 # R77: this build's own number (the version, the day and the time it was
 # built), shown in About and in Finder's Get Info, as the cloud builds show theirs
-BUILD_NO="8.33.$(date +%Y%m%d).$(date +%H%M)"
+BUILD_NO="8.34.$(date +%Y%m%d).$(date +%H%M)"
 if "$VPY" "$SRC/tools/stamp_build.py" "$SRC/ingenium.html" "$BUILD_NO" >>"$LOG" 2>&1; then
   say "Build number: $BUILD_NO"
 else
