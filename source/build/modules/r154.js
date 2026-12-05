@@ -7,7 +7,14 @@
    timed note could show over it. So Ingenium now opens the shared screen, as the Forge does: the same words, the same
    breathing circle and the same one way back (the key, or Esc), in Ingenium's own colours (the shared module's own, which are
    Ingenium's), its own serif and sans. The leaf, Focus's I need quiet, the support module and the tour open it. While it is
-   open, reminders, the thoughts panel's nudges and timed notes wait, and come after. */
+   open, reminders, the thoughts panel's nudges and timed notes wait, and come after.
+   8.35 (5 December 2026): the screen of version 3.2, the one Carpe Diem and the Forge carry (thoughts/quiet_screen.html, from
+   source/quiet_screen_v3 of Carpe Diem's design branch): a paper lantern afloat on the water, its light breathing, and across the
+   water a city rendered in 3D in Blender, by night with its lamps lit. Her words (5 December 2026): "Ingenium, Phaistos and Clavis
+   are all missing their new 3D landscapes cities for their Quiet Screens inside of the app. Please add it and make sure that the
+   Starlit city (Velaris) has its purple hue, sparkles and purple northern lights". Ingenium shows Velaris first, under its
+   starlit night (violet, with northern lights and sparkling stars); a raised key names the city and opens the list of the others
+   (thoughts/quiet_v3/places.py, the pictures in thoughts/quiet_v3/lands); her choice is kept. */
 #ingQuiet{--qsc-serif:var(--serif,Georgia,"Times New Roman",serif);--qsc-sans:var(--sans,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif)}
 /* the older screen is never shown again */
 #quietScreen{display:none !important}
@@ -24,7 +31,10 @@ function night(){return document.body.getAttribute("data-theme")==="night";}
 function still(){try{if(window.state&&state.motion==="minimal")return true;}catch(e){}try{if(typeof sup==="function"&&sup("calm"))return true;}catch(e){}
   return document.body.getAttribute("data-motion")==="minimal";}
 function inbox(){try{if(window.IngSupport&&!IngSupport.sc.on("inbox"))return null;}catch(e){}return window.IngInbox?IngInbox.tc:null;}
-var QS=QuietScreen.create({id:"ingQuiet",night:night,still:still,tc:inbox,
+/* the cities for the far shore (thoughts/quiet_v3/places.py writes this part at each build, and the cities' pictures after this
+   module, each read only when it is shown) */
+/*ING_QUIET_PLACES*/
+var QS=QuietScreen.create({id:"ingQuiet",night:night,still:still,tc:inbox,world:"starlit",places:places,place:"city",
   hold:{toast:function(){return $("sc-toast");},replay:function(h){try{IngSupport.sc.toast(h,9000,true);}catch(e){}},
     after:function(){try{var t=inbox();if(t&&t.tick)t.tick();}catch(e){}}},
   onOpen:function(){try{if(typeof refreshLayerState==="function")refreshLayerState();}catch(e){}},

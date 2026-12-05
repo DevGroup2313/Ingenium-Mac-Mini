@@ -2114,6 +2114,16 @@ def _modtext(m):
         t = open(os.path.join(HERE, "thoughts", "permit_core.html"), encoding="utf-8").read().rstrip("\n") + "\n" + t
     if os.path.basename(m) == "r154.js":  # R154: the shared quiet screen (the Forge carries the same), before Ingenium's own part of it
         t = open(os.path.join(HERE, "thoughts", "quiet_screen.html"), encoding="utf-8").read().rstrip("\n") + "\n" + t
+        # 8.35: version 3.2 of the screen, with the cities rendered in 3D for its far shore (thoughts/quiet_v3: places.py and the
+        # pictures in lands/): the list in the module's place for it, and each city's pictures after it, as a block of their own
+        if t.count("/*ING_QUIET_PLACES*/") != 1 or "v:3,rev:2" not in t:
+            sys.exit("modules/r154.js: the quiet screen of version 3.2, or the place for its cities, is not there once")
+        sys.path.insert(0, os.path.join(HERE, "thoughts", "quiet_v3"))
+        import places as _qp
+        _lands = os.path.join(HERE, "thoughts", "quiet_v3", "lands")
+        if len(_qp.ready(_lands)) < 7:
+            sys.exit("thoughts/quiet_v3/lands: fewer than seven cities are there")
+        t = t.replace("/*ING_QUIET_PLACES*/", _qp.js("ing-quiet", "false", _lands), 1) + "\n" + _qp.blocks("ing-quiet", _lands)
     if os.path.basename(m) == "r164.js":  # R164: the shared code editor (codeedit/, the Forge carries the same)
         t = open(os.path.join(HERE, "thoughts", "code_editor_core.html"), encoding="utf-8").read().rstrip("\n") + "\n" + t
     if os.path.basename(m) == "r163.js":  # R163: the shared opener of a window kept apart (the Forge carries the same)
