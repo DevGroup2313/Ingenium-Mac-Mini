@@ -11,6 +11,9 @@ ROOT=$(cd .. && pwd); U=http://127.0.0.1:8193; PAGE="$ROOT/ingenium.html"
 run(){ local name=$1; shift; timeout 1800 node "rig/$name.js" "$@" > "$OUT/$name${TAG:-}.txt" 2>&1; echo "$name${TAG:-} $(tail -1 "$OUT/$name${TAG:-}.txt")" >> "$R"; }
 pair(){ "$@" & }
 if [ "$WHAT" = master ]; then
+  # 8.34: the page in the repository keeps her apps beside it (carried-*.txt); the tests that read the page as a file read it whole, as
+  # the apps carry it (build/carried.py checks each file first), and the tests that open it served fetch the files as a browser does
+  python3 build/carried.py whole "$PAGE" "$OUT/ingenium_whole.html" > "$OUT/whole.txt" 2>&1 && PAGE="$OUT/ingenium_whole.html" || { echo "carried.py could not make the page whole: $(tail -1 "$OUT/whole.txt")" >> "$R"; }
   run t_736_security "$U/ingenium.html" "$OUT/sec"   # alone: it measures the sign-in's timing
   for t in "${EXTRA[@]}"; do run "$t" "$U/ingenium.html" "$OUT/$t"; done
   pair run t_770_ask "$ROOT" "$OUT/ask"; run t_771_carried_folders "$U/ingenium.html"; wait

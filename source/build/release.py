@@ -10,9 +10,10 @@
   python3 release.py editions                      -> the three other editions into the Mac mini repository's editions/, with their fingerprints
                                                       (from 6.77 the demo edition is the one "page" built, the very one the master page carries)
 """
-import sys, os, re, json, gzip, base64, subprocess, datetime, shutil
+import sys, os, re, json, gzip, base64, subprocess, datetime, shutil, hashlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tail  # 6.8.1 (tail.py)
+import carried  # 8.34 (carried.py): the apps Ingenium carries, beside its page
 import demo_recipe  # 6.77 (demo_recipe.py)
 H = os.path.dirname(os.path.abspath(__file__))
 R = {"mini": "/home/user/Ingenium-Mac-Mini", "intel": "/home/user/Ingenium-Mac-Intel",
@@ -64,6 +65,9 @@ KEYLIKE = re.compile(r"(^|/)signing/|\.(keystore|jks|p12|pfx|pem|key|mobileprovi
 
 def wanted(path, kits, source, shared, generated):
     if path in ("ingenium.html", "BUILD_INFO.txt") or path in generated:  # 6.2: BUILD_INFO.txt holds the page's fingerprint
+        return False
+    # 8.34: nor the apps the page carries beside it (carried.py): they are the page's own, never a kit's
+    if path.startswith(carried.PREFIX) and path.endswith(".txt") and "/" not in path:
         return False
     # 6.2: no signing key, and no note of one, ever goes into the page (build_page.py takes out any that is there too)
     if KEYLIKE.search(path):
@@ -326,11 +330,30 @@ def page():
     still()
     pg = build(os.path.join(H, "ingenium.html"), demo=DEMO_PAGE, others={k: ED_PAGES[k] for k in ("full", "gift")})
     still()
+    # 8.34: her apps and the Offline Project's demonstrations go beside the page, each in a file of its own (carried.py), so the page has
+    # room to grow and a new app is a new file. Her words: "I want more space added to Ingenium's page, there should be no limits."
+    built = pg
+    pg, side = carried.split(pg, os.path.join(H, "apps", "builtin"))
+    # and back again before anything is written, as every app's build does (its spec, tools/app_page.py): each text checked by its length
+    # and fingerprint, and the page put together again must be the very page built. An app made from its compressed page
+    # (data-carried-from) had no text in the page built, so whole() checks it alone.
+    back = carried.whole(pg, dict(side))
+    if "data-carried-from=" not in built and back != built:
+        sys.exit("carried: the page put together again is not the page built; nothing was written")
+    built = back = None
     # GitHub keeps no file over 100 MiB: say so here, before anything is committed, rather than at the push
     if len(pg.encode("utf-8")) > 100 * 1024 * 1024:
         sys.exit("the master page is %d bytes, more than GitHub keeps in one file (100 MiB)" % len(pg.encode("utf-8")))
+    for nm, text in side:
+        if len(text) > 100 * 1024 * 1024:
+            sys.exit("%s is %d bytes, more than GitHub keeps in one file (100 MiB)" % (nm, len(text)))
     for k, repo in R.items():
         open(os.path.join(repo, "ingenium.html"), "w", encoding="utf-8").write(pg)
+        carried.write(repo, side)
+        # the tool that puts the page together again travels with it: every app's build runs it
+        shutil.copy2(os.path.join(H, "carried.py"), os.path.join(repo, "tools", "carried.py"))
+    print("the master page: %d bytes, and %d files beside it (%d bytes): %s" % (len(pg.encode("utf-8")), len(side), sum(len(t) for _, t in side),
+          ", ".join("%s %.1f MB" % (nm, len(t) / 1e6) for nm, t in side)))
     ship_rag()
     papers()
     info()
@@ -411,13 +434,24 @@ def info():
             sys.exit("%s: the page is not version %s" % (pg, vj["v"]))
         head = ["Ingenium", "Version: %s (%s)" % (vj["v"], vj["date"]), "Edition: %s" % ed,
                 "Copyright (c) 2026 Yannie D. Forest. All rights reserved. See LICENCE.txt.",
-                "The page below is the app itself. The %s apps built from this repository carry it with their build number"
-                " stamped in%s, so each build's summary on GitHub lists the fingerprint of the copy inside it too."
+                "The page below, with the files it names beside it (carried-*.txt), is the app itself. The %s apps built from"
+                " this repository carry it whole again (tools/carried.py puts each file back in its place, checked by its length and"
+                " fingerprint), with their build number stamped in%s, so each build's summary on GitHub lists the fingerprint of the"
+                " copy inside it too."
                 % ({"fire": "Fire, Android, iPhone and iPad", "win": "Windows"}.get(k, "Mac"),
                    " and without its WebAssembly engine (tools/app_page.py)" if k == "fire" else " (tools/stamp_build.py)")]
         p = os.path.join(repo, "BUILD_INFO.txt")
         open(p, "w", encoding="utf-8", newline="").write("\n".join(head) + "\n")
-        fingerprint.write(p, ["ingenium.html"])
+        # 8.34: and the files the page carries beside it, each with its own fingerprint (carried.py)
+        fingerprint.write(p, ["ingenium.html"] + carried.names(t))
+        # and the page whole again, as the computer apps carry it before their build number is stamped in: the fingerprint Security
+        # reads in the app (desktop/app_self_758.py leaves the build number out)
+        w = carried.whole(t, repo) if carried.names(t) else t
+        wb = w.encode("utf-8")
+        with open(p, "a", encoding="utf-8", newline="") as f:
+            f.write("  %s  ingenium.html made whole again (%d bytes): the page inside the apps, before their build number is stamped in\n"
+                    % (hashlib.sha256(wb).hexdigest(), len(wb)))
+        w = wb = None
         print("BUILD_INFO.txt:", repo, fingerprint.sha(pg)[:16])
 
 def editions():

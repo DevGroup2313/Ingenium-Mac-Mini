@@ -28,7 +28,7 @@ import base64, hashlib, io, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import no_purple as NP  # noqa: E402
-VERSION = "3.25"  # (3.20 withdrawn) the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
+VERSION = "3.26"  # (3.20 withdrawn) the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
 LEDE = "Your quiet place on this device to talk, write code and choose the minds that help you."
 # (the lettering a neutral charcoal: a brown-black turned olive by night on the large dark surfaces it also coloured)
 INK, INK2, INK3, SHADE = "#252525", "#555452", "#868480", "60,50,30"
@@ -672,6 +672,23 @@ def build(gift, out, key="phi", log=print):
     if not m or m.group(1) != "gift":
         sys.exit("make_phaistos.py: Phaistos is made from the Gift edition alone (this page is %r)" % (m.group(1) if m else None))
     v = re.search(r'var ING_VERSION="([0-9.]+)"', s).group(1)
+    # 3.26 (5 December 2026): from Ingenium 8.34 the Gift edition names Clavis nowhere, not even in its code (editions._no_clavis): the
+    # stores a backup leaves out, the reason it gives for each, and the browser's private tab. Phaistos carries Clavis at her word (r430,
+    # below), so these three come back as the editions that carry Clavis have them, and what Clavis keeps stays on the device, out of
+    # every backup, as in 3.25.
+    sys.path.insert(0, os.path.dirname(HERE))
+    import editions as _ed
+    back = [e for e in _ed._no_clavis("gift") if e[2] in ("the backup's stores without Clavis's", "the backup's reasons without Clavis's store",
+                                                          "the browser's private tab without Clavis's view")]
+    if len(back) != 3:
+        sys.exit("make_phaistos.py: editions.py no longer names the Gift edition's three Clavis keys")
+    for old, new, label, _times in back:
+        if s.count(old) == 1:
+            continue   # a Gift edition older than 8.34 still has it (the reasons' shorter form is part of the longer)
+        if s.count(new) != 1:
+            sys.exit("make_phaistos.py: %s: neither form found once in the Gift edition" % label)
+        s = s.replace(new, old)
+    log("  Clavis's keys back in the backup's stores and reasons and in the browser's private tab   3")
     if "ING_ORBIT_ADD" not in s:
         print("make_phaistos.py: this Gift edition (%s) is older than 8.13: no tablet for a second person yet" % v)
     logos = json.load(open(os.path.join(HERE, "logos3.json"), encoding="utf-8"))

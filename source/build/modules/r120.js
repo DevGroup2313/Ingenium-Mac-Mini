@@ -27,7 +27,11 @@ if(window.__ingGuest)BI=null;
 if(typeof ING_EDITION==="string"&&ING_EDITION!=="master")BI=null;
 if(!BI||typeof libKeep!=="function"||typeof libState!=="function")return;
 var KEYS=["inkwell","forge","cd","lakay","clavis"].filter(function(k){return BI[k];}),DONE={},RUN=null;  /* 6.55: and Lakay; 7.65: and Clavis, her search engine, named by its pass */
+/* 8.34: and any other app builtin.json names, after these, so a new app needs no change here */
+Object.keys(BI).forEach(function(k){if(KEYS.indexOf(k)<0&&BI[k]&&BI[k].sha256)KEYS.push(k);});
 
+/* 8.34: an app named by the page, or, for one added to builtin.json since, by its own title */
+function nameOf(k){try{if(typeof LIB_NAMES==="object"&&LIB_NAMES[k])return LIB_NAMES[k];}catch(e){}return (BI[k]&&BI[k].title)||String(k);}
 /* ---------- versions: a pass (630), a dotted version (7.42) or a Forge stamp (9s62); unlike kinds are not compared ---------- */
 function parts(v){v=String(v||"").trim();var m;
   if((m=/^(\d+)s(\d+)$/.exec(v)))return {t:"stamp",n:[+m[1],+m[2]]};
@@ -47,7 +51,9 @@ function standing(k){var b=BI[k],m=libState().apps[k];if(!b)return "absent";if(!
   return "other";}
 
 /* ---------- the built-in page: decoded, inflated, and checked before it is kept ---------- */
-function bytesOf(k){var el=document.getElementById("ing-builtin-"+k);if(!el)return Promise.reject(new Error("this page carries no copy of "+LIB_NAMES[k]));
+function bytesOf(k){var el=document.getElementById("ing-builtin-"+k);if(!el)return Promise.reject(new Error("this page carries no copy of "+nameOf(k)));
+  /* 8.34: a copy of the page written without the files beside it (a test build: build_page.py names the app, carried.py makes its file) */
+  if(el.getAttribute("data-carried-from")&&!el.getAttribute("data-defer")&&!el.textContent.trim())return Promise.reject(new Error("this copy of the page was made without the file "+nameOf(k)+" is kept in"));
   /* 6.2 (R161): on a computer the copy may still be with the app, fetched the first time it is wanted */
   return (typeof ingFill==="function"?ingFill("ing-builtin-"+k):Promise.resolve())
     .then(function(){return new Promise(function(res){var s=atob(el.textContent.trim()),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);res(u);});})
@@ -57,11 +63,18 @@ function bytesOf(k){var el=document.getElementById("ing-builtin-"+k);if(!el)retu
     /* 6.82: an app carried without its own copy of itself (Carpe Diem) has it put back first (modules/r275.js) */
     .then(function(u8){return typeof window.ingBuiltinWhole==="function"?window.ingBuiltinWhole("ing-builtin-"+k,u8):u8;});}
 function unpack(k){var b=BI[k];
-  return bytesOf(k).then(function(u8){if(u8.length!==b.size)throw new Error(LIB_NAMES[k]+" did not unpack whole (its size differs)");
-    return libSha(u8).then(function(h){if(h!==b.sha256)throw new Error(LIB_NAMES[k]+" did not unpack whole (its fingerprint differs)");return u8;});});}
+  return bytesOf(k).then(function(u8){if(u8.length!==b.size)throw new Error(nameOf(k)+" did not unpack whole (its size differs)");
+    return libSha(u8).then(function(h){if(h!==b.sha256)throw new Error(nameOf(k)+" did not unpack whole (its fingerprint differs)");return u8;});});}
 function keep(k){var b=BI[k];
   return unpack(k).then(function(u8){var text=new TextDecoder().decode(u8);
-    return libKeep(k,Object.assign({title:b.title,version:b.version,build:b.build||"",date:b.date||"",size:b.size,sha256:b.sha256,name:b.name,source:"built in"},b.color?{color:b.color}:{}),u8,text);});}
+    return libKeep(k,Object.assign({title:b.title,version:b.version,build:b.build||"",date:b.date||"",size:b.size,sha256:b.sha256,name:b.name,source:"built in"},b.color?{color:b.color}:{}),u8,text);})
+    .then(function(r){letGo(k);return r;},function(e){letGo(k);throw e;});}
+/* 8.34: an app kept beside the page (carried.py: its block names its file in data-side) is let go once it is kept, or once it failed its
+   check: the block is emptied and names its file again, so the page holds none of the apps in memory, however many it carries. Anything
+   that wants one later fetches it again (ingFill). */
+function letGo(k){try{var id="ing-builtin-"+k,el=document.getElementById(id),side=el&&el.getAttribute("data-side");
+  if(!side||el.getAttribute("data-defer"))return;el.textContent="";el.setAttribute("data-defer",side);
+  try{if(typeof ING_FILL==="object"&&ING_FILL)delete ING_FILL[id];}catch(e){}}catch(e){}}
 /* a kept copy whose bytes are gone from this device is kept again */
 function present(m){if(!m||!m.ref)return Promise.resolve(false);
   return libTx("readonly",function(s){return s.count(m.ref);}).then(function(n){if(n>0)return true;
@@ -74,16 +87,16 @@ function seed(opts){opts=opts||{};if(RUN)return RUN;if(typeof libOn==="function"
       var m=libState().apps[k];
       var check=st==="same"?present(Object.assign({key:k},m)).then(function(ok){return ok?"same":"lost";}):Promise.resolve(st);
       return check.then(function(s){out[k]=s;if(s!=="none"&&s!=="older"&&s!=="lost")return;
-        return keep(k).then(function(r){out[k]=s==="lost"?"kept again":"kept";kept.push(LIB_NAMES[k]+" "+BI[k].version);},function(e){out[k]="failed: "+(e&&e.message||e);});});});},Promise.resolve())
+        return keep(k).then(function(r){out[k]=s==="lost"?"kept again":"kept";kept.push(nameOf(k)+" "+BI[k].version);},function(e){out[k]="failed: "+(e&&e.message||e);});});});},Promise.resolve())
   .then(function(){return selfSeed().then(function(st){out.ingenium=st;if(st==="kept"||st==="kept again")kept.push("Ingenium "+selfVersion()+" (this copy)");});})
   .then(function(){DONE=out;window.__ingBuiltin={states:out,ms:Date.now()-t0};
     if(kept.length&&!LIB.busy){LIB.warn=false;var carried=kept.filter(function(x){return !/\(this copy\)$/.test(x);}),me=kept.length>carried.length;
       LIB.note="Kept on this device from inside Ingenium: "+kept.join(", ")+"."+(carried.length?" Each app it carries was checked against its fingerprint.":"")+(me?" This copy of Ingenium was checked for the version it names.":"");}
     repaint();RUN=null;return out;});
   return RUN;}
-function useBuiltin(k,btn){if(LIB.busy)return;if(btn){btn.disabled=true;btn.textContent="Keeping…";}LIB.busy="Keeping the built-in "+LIB_NAMES[k]+" "+BI[k].version+"…";libPaint();
+function useBuiltin(k,btn){if(LIB.busy)return;if(btn){btn.disabled=true;btn.textContent="Keeping…";}LIB.busy="Keeping the built-in "+nameOf(k)+" "+BI[k].version+"…";libPaint();
   keep(k).then(function(r){LIB.busy=null;LIB.warn=false;DONE[k]="kept";
-      LIB.note=(r==="same"?"Already kept, unchanged: ":"Kept on this device: ")+LIB_NAMES[k]+" "+BI[k].version+" (built in). The copy before it stays one step back.";},
+      LIB.note=(r==="same"?"Already kept, unchanged: ":"Kept on this device: ")+nameOf(k)+" "+BI[k].version+" (built in). The copy before it stays one step back.";},
     function(e){LIB.busy=null;LIB.warn=true;LIB.note=String(e&&e.message||e);})
   .then(repaint);}
 function repaint(){try{libPaint();}catch(e){}
@@ -93,9 +106,9 @@ function repaint(){try{libPaint();}catch(e){}
 /* ---------- the Your apps card says what Ingenium carries, and offers it where her copy differs ---------- */
 /* R134: the apps it carries are named by version alone, with no date (the owner's words: "keep only the build number") */
 function also(a){return a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];}
-function line(){var names=KEYS.slice().reverse().filter(function(k){return BI[k];}).map(function(k){var b=BI[k];return esc(LIB_NAMES[k]+" "+b.version);});
+function line(){var names=KEYS.slice().reverse().filter(function(k){return BI[k];}).map(function(k){var b=BI[k];return esc(nameOf(k)+" "+b.version);});
   var keys=KEYS.slice().reverse().filter(function(k){var s=standing(k);return BI[k]&&(s==="newer"||s==="other");}).map(function(k){var s=standing(k);
-    return '<button class="btn small ghost" type="button" data-bi-use="'+k+'" title="'+(s==="newer"?"Your kept copy is newer; this goes back to the built-in one, and yours stays one step back":"Your kept copy is a different build; yours stays one step back")+'">Use the built-in '+esc(LIB_NAMES[k]+" "+BI[k].version)+'</button>';});
+    return '<button class="btn small ghost" type="button" data-bi-use="'+k+'" title="'+(s==="newer"?"Your kept copy is newer; this goes back to the built-in one, and yours stays one step back":"Your kept copy is a different build; yours stays one step back")+'">Use the built-in '+esc(nameOf(k)+" "+BI[k].version)+'</button>';});
   return '<p class="small muted lib-builtin" id="libBuiltin">Built into this Ingenium: '+also(names)+'. They are kept here on first start, checked against their fingerprints. A newer copy you add yourself always stays.'+selfLine()+'</p>'
     +(keys.length?'<div class="lx-row lib-builtin-keys">'+keys.join("")+'</div>':"");}
 /* the same, in the Your apps section of Lector's page */

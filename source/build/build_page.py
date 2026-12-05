@@ -365,8 +365,20 @@ edit('function ingSlot(id){var e=document.getElementById(id);return (e&&e.textCo
      '  e.textContent=t.textContent;t.parentNode.removeChild(t);e.removeAttribute("data-defer");e.removeAttribute("data-defer-bytes");return e;}\n'
      'function ingFill(id){var e=document.getElementById(id);if(!e||!e.getAttribute("data-defer"))return Promise.resolve(e);if(ING_FILL[id])return ING_FILL[id];var src=e.getAttribute("data-defer");\n'
      '  ING_FILL[id]=(src.charAt(0)==="#"?ingParsed().then(function(){if(!ingTake(id))throw new Error("Ingenium could not find its "+id);return null;})\n'
-     '    :fetch(src,{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("Ingenium could not fetch its "+id+" (HTTP "+r.status+")");return r.text();}))\n'
+     # 8.34: or it is kept in a file beside the page (carried.py: carried-<id>.txt, or its parts, named one after another), fetched,
+     # or read the older way where a fetch is refused (a page a web view opened as a file)
+     '    :Promise.all(src.split(/\\s+/).map(function(u){return ingGet(u,id);})).then(function(a){return ingSideOk(e,a.join(""),id);}))\n'
      '    .then(function(t){if(t!==null)e.textContent=t;e.removeAttribute("data-defer");e.removeAttribute("data-defer-bytes");return e;},function(err){delete ING_FILL[id];throw err;});return ING_FILL[id];}\n'
+     'function ingGet(u,id){return fetch(u,{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("Ingenium could not fetch its "+id+" (HTTP "+r.status+")");return r.text();},\n'
+     '  function(err){return new Promise(function(res,rej){var no=new Error("Ingenium could not read its "+id+(location.protocol==="file:"?": a page opened as a lone file cannot read the files kept beside it; open it from the Ingenium app":" ("+(err&&err.message||err)+")"));\n'
+     '    try{var x=new XMLHttpRequest();x.open("GET",u,true);x.onload=function(){if((x.status===200||x.status===0)&&x.responseText)res(x.responseText);else rej(no);};x.onerror=function(){rej(no);};x.send();}catch(e){rej(no);}});});}\n'
+     # 8.34: a text kept beside the page is used only when it is the one the page names, its length and its SHA-256 (carried.py), so the
+     # page's own signature covers every file beside it; the same check whole() makes in Python before an app's build carries it
+     'function ingSideOk(e,t,id){var want=e.getAttribute("data-side-sha256"),n=+e.getAttribute("data-defer-bytes")||0;if(!want)return t;\n'
+     '  if(n&&t.length!==n)throw new Error("Ingenium did not use its "+id+": the file beside the page is not whole (its length differs)");\n'
+     '  var u=new TextEncoder().encode(t),h=typeof libSha==="function"?libSha(u):(window.crypto&&crypto.subtle?crypto.subtle.digest("SHA-256",u).then(function(b){var x=new Uint8Array(b),s="";for(var i=0;i<x.length;i++)s+=(x[i]<16?"0":"")+x[i].toString(16);return s;})\n'
+     '    :Promise.reject(new Error("Ingenium could not check its "+id+": this browser takes no fingerprints")));\n'
+     '  return Promise.resolve(h).then(function(s){if(String(s).toLowerCase()!==want.toLowerCase())throw new Error("Ingenium did not use its "+id+": the file beside the page is not the one this page names (its fingerprint differs)");return t;});}\n'
      'function ingFillAll(){return Promise.all([].slice.call(document.querySelectorAll("script[data-defer]")).map(function(e){return ingFill(e.id);}));}\n'
      'function ingDeferredLeft(){return document.querySelectorAll("script[data-defer]").length;}\n'
      'function ingSlot(id){var e=document.getElementById(id);return (e&&(e.getAttribute("data-defer")||e.textContent.trim().length>100))?e:null;}',
@@ -1907,6 +1919,20 @@ for _k in [k for k in ("forge", "inkwell", "cd", "lakay", "clavis") if k in _bi]
             _self_carried = True
             print("built-in %s rides without its copy of itself, proved with the page's own code: %d bytes in the page, not %d" % (_k, len(_b64.b64encode(_z)) + len(_attrs), _whole))
     _apps += '<script type="text/plain" id="ing-builtin-' + _k + '"' + _attrs + '>' + _b64.b64encode(_z).decode("ascii") + '</script>\n'
+# ---- 8.34 (5 December 2026): an app of hers too large ever to ride inside the page (Phaistos's page alone is 70.5 MB), and any app added to
+#      builtin.json from now on, is named here with nothing in it (data-carried-from): carried.py makes its file beside the page,
+#      carried-ing-builtin-<key>.txt, from apps/builtin/<key>.html.gz when release.py writes the page into the repositories, as it
+#      moves every other app of hers beside the page. Her words: "there should be no limits". Checked here as the others are. ----
+for _k in [k for k in _bi if k not in ("forge", "inkwell", "cd", "lakay", "clavis")]:
+    _p = os.path.join(HERE, "apps", "builtin", _k + ".html.gz")
+    if not os.path.exists(_p):
+        sys.exit("built-in " + _k + ": builtin.json names it, and apps/builtin/" + _k + ".html.gz is not there")
+    _raw = _gz.decompress(open(_p, "rb").read())
+    if len(_raw) != _bi[_k]["size"] or _hl.sha256(_raw).hexdigest() != _bi[_k]["sha256"]:
+        sys.exit("built-in " + _k + ": its size or fingerprint does not match builtin.json")
+    _raw = None
+    _apps += '<script type="text/plain" id="ing-builtin-%s" data-carried-from="%s.html.gz"></script>\n' % (_k, _k)
+    print("built-in %s is carried beside the page (carried.py)" % _k)
 if _self_carried:  # the code that puts a copy back (pako's deflate and self_copy.js), read by modules/r275.js
     import self_copy as _sc
     _apps += '<script type="text/plain" id="ing-self-copy-src">' + _sc.source() + '</script>\n'

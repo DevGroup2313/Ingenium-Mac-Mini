@@ -43,12 +43,12 @@
  "clavis": {
   "key": "clavis",
   "title": "Clavis",
-  "version": "180",
-  "build": "fa57c8fd96",
-  "date": "2026-12-04",
+  "version": "182",
+  "build": "c2b022a431",
+  "date": "2026-12-05",
   "color": "#b8862f",
-  "size": 8225852,
-  "sha256": "3d861f53c1e5758422e5208c06fc93bcfe84938af3a9fede2cefd48f9e8644d5",
+  "size": 8299359,
+  "sha256": "c2dda3e103b48c05fe8be718bac06780ffdae18875691edebd14747c4ae37666",
   "name": "clavis.html"
  }
 }
