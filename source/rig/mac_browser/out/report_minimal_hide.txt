@@ -1,0 +1,26 @@
+[  35.3] macOS 15.8.2, pywebview ?, mode minimal, remedy hide
+[  35.4] may post pointer events: True
+[  42.3] A. the page, before the tab host
+    the page heard: {"pointermove":25,"mousemove":25,"mouseover":1,"pointerover":1,"lastTarget":"t","targetHovered":true,"deepestHovered":"div#t","hasFocus":true,"visibility":"visible"}
+    under the pointer by the page's own reckoning: div#t
+    the window: {"key": true, "main": true, "appActive": true, "firstResponder": "NSKVONotifying_WebKitHost", "firstResponderIsPage": true, "pageInWindow": true, "pageSuper": "NSKVONotifying_NSThemeFrame", "content": "NSKVONotifying_WebKitHost", "pageHidden": false, "siblings": ["NSKVONotifying_WebKitHost", "NSTitlebarContainerView"], "mouseMovedEvents": false, "tracking": ["WKMouseTrackingObserver opts=0x241 rect=1280x820", "WKMouseTrackingObserver opts=0x287 rect=1280x820", "NSKVONotifying_WebKitHost opts=0x228 rect=0x0"], "host": null}
+[  42.4] tabs_hello answered in 0.03 s: ok=True active=0 features={"icons": true, "dark": true, "find": true, "print": true, "zoom": true, "clear": true, "float": true, "downloads": true, "private": true, "trackers": "list"}
+[  48.1] B. the page, after the tab host was set up (the browser's first opening)
+    the page heard: {"pointermove":25,"mousemove":25,"mouseover":0,"pointerover":0,"lastTarget":"t","targetHovered":true,"deepestHovered":"div#t","hasFocus":true,"visibility":"visible"}
+    under the pointer by the page's own reckoning: div#t
+    the window: {"key": true, "main": true, "appActive": true, "firstResponder": "NSKVONotifying_WebKitHost", "firstResponderIsPage": true, "pageInWindow": true, "pageSuper": "TabsFrame", "content": "TabsFrame", "pageHidden": false, "siblings": ["NSKVONotifying_WebKitHost"], "mouseMovedEvents": false, "tracking": ["WKMouseTrackingObserver opts=0x241 rect=1280x820", "WKMouseTrackingObserver opts=0x287 rect=1280x820", "NSKVONotifying_WebKitHost opts=0x228 rect=0x0"], "host": {"active": 0, "rect": null, "floating": true}}
+[  52.8] B2. the same, after the remedy 'hide'
+    the page heard: {"pointermove":25,"mousemove":25,"mouseover":1,"pointerover":1,"lastTarget":"t","targetHovered":true,"deepestHovered":"div#t","hasFocus":true,"visibility":"visible"}
+    under the pointer by the page's own reckoning: div#t
+    the window: {"key": true, "main": true, "appActive": true, "firstResponder": "NSKVONotifying_WebKitHost", "firstResponderIsPage": true, "pageInWindow": true, "pageSuper": "TabsFrame", "content": "TabsFrame", "pageHidden": false, "siblings": ["NSKVONotifying_WebKitHost"], "mouseMovedEvents": false, "tracking": ["WKMouseTrackingObserver opts=0x241 rect=1280x820", "WKMouseTrackingObserver opts=0x287 rect=1280x820", "NSKVONotifying_WebKitHost opts=0x228 rect=0x0"], "host": {"active": 0, "rect": null, "floating": true}}
+[  57.9] C. after tabs_show(0) (what a New tab, or Home, asks)
+    the page heard: {"pointermove":25,"mousemove":25,"mouseover":1,"pointerover":1,"lastTarget":"t","targetHovered":true,"deepestHovered":"div#t","hasFocus":true,"visibility":"visible"}
+    under the pointer by the page's own reckoning: div#t
+    the window: {"key": true, "main": true, "appActive": true, "firstResponder": "NSKVONotifying_WebKitHost", "firstResponderIsPage": true, "pageInWindow": true, "pageSuper": "TabsFrame", "content": "TabsFrame", "pageHidden": false, "siblings": ["NSKVONotifying_WebKitHost"], "mouseMovedEvents": false, "tracking": ["WKMouseTrackingObserver opts=0x241 rect=1280x820", "WKMouseTrackingObserver opts=0x287 rect=1280x820", "NSKVONotifying_WebKitHost opts=0x228 rect=0x0"], "host": {"active": 0, "rect": null, "floating": true}}
+[  58.6] tab host's note: tabs: a site's logo could not be fetched (HTTPError)
+[  58.6] tab host's note: tabs: a site named 2 logo links and none could be had
+[  67.6] D. after a site opened in a tab and Home shown again
+    the page heard: {"pointermove":25,"mousemove":25,"mouseover":1,"pointerover":1,"lastTarget":"t","targetHovered":true,"deepestHovered":"div#t","hasFocus":true,"visibility":"visible"}
+    under the pointer by the page's own reckoning: div#t
+    the window: {"key": true, "main": true, "appActive": true, "firstResponder": "NSKVONotifying_WebKitHost", "firstResponderIsPage": true, "pageInWindow": true, "pageSuper": "TabsFrame", "content": "TabsFrame", "pageHidden": false, "siblings": ["NSKVONotifying_WKWebView:hidden", "NSKVONotifying_WebKitHost"], "mouseMovedEvents": false, "tracking": ["WKMouseTrackingObserver opts=0x241 rect=1280x820", "WKMouseTrackingObserver opts=0x287 rect=1280x820", "NSKVONotifying_WebKitHost opts=0x228 rect=0x0"], "host": {"active": 0, "rect": null, "floating": true}}
+[  67.6] calls the page made to the tab host: tabs_hello[] | tabs_show[0] | tabs_open["https://example.com/", true] | tabs_show[0]
