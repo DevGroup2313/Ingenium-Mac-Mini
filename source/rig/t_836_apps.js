@@ -54,9 +54,13 @@ const ok = (c, m, d) => { console.log((c ? 'PASS ' : 'FAIL ') + m + (d !== undef
   for (const [pg, sel] of [['lector', '#page-lector'], ['fabrica', '#page-fabrica']]) {
     await p.evaluate(x => { try { go(x); } catch (e) {} }, pg);
     await p.waitForTimeout(2500);
-    const txt = await p.evaluate(s => { const e = document.querySelector(s); return e ? e.innerText : ''; }, sel);
+    // Fabrica's own list holds the repositories kept in it; the app library's apps are offered under Bring one in
+    if (pg === 'fabrica') await p.evaluate(() => { const b = [...document.querySelectorAll('#page-fabrica button')].find(x => /Bring one in/.test(x.textContent) && x.offsetParent); if (b) b.click(); });
+    await p.waitForTimeout(1200);
+    const txt = await p.evaluate(s => { const e = document.querySelector(s); return (e ? e.innerText : '') + '\n' + [...document.querySelectorAll('.f-sheet, [role="dialog"]')].map(d => d.innerText).join('\n'); }, sel);
     ok(/Phaistos/.test(txt) && /Nexus/.test(txt), pg + ' lists Phaistos and Nexus', (txt.match(/(Phaistos|Nexus)[^\n]{0,40}/g) || []).slice(0, 4).join(' | '));
     await p.screenshot({ path: path.join(OUT, pg + '.png') });
+    await p.keyboard.press('Escape');
   }
 
   // 4. their logos: their own, by day and by night, flat and in 3D
@@ -74,8 +78,8 @@ const ok = (c, m, d) => { console.log((c ? 'PASS ' : 'FAIL ') + m + (d !== undef
   ok(['phaistos', 'nexus'].every(k => logos[k].layers), 'Ingenia and Lector stand each logo in 3D', JSON.stringify(logos));
 
   // 5. a page of either added by hand is known by name and its version read
-  const det = await p.evaluate(() => Promise.all(['phaistos', 'nexus'].map(k => libText(k).then(t => ({ k, det: libDetect(t), v: libVersionOf(k, t) })))));
-  ok(det.every(d => d.det === d.k && d.v === IngBuiltin.meta[d.k].version), 'each page read back whole is known by name, with its version', JSON.stringify(det));
+  const det = await p.evaluate(() => Promise.all(['phaistos', 'nexus'].map(k => libText(k).then(t => ({ k, det: libDetect(t), v: libVersionOf(k, t), want: IngBuiltin.meta[k].version })))));
+  ok(det.every(d => d.det === d.k && d.v === d.want), 'each page read back whole is known by name, with its version', JSON.stringify(det));
   const self = await p.evaluate(() => libDetect(document.documentElement.outerHTML.slice(0, 600000)));
   ok(self !== 'phaistos' && self !== 'nexus', 'this page is never taken for either', self);
 
