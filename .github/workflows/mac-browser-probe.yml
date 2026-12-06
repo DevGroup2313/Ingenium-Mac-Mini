@@ -1,0 +1,75 @@
+# The pointer probe (Ingenium 8.39): does the app's page still answer the pointer once the browser's tab host is set up on a Mac?
+# Her words (6 December 2026): the browser's Home is "stiff" on its first opening, with no hover and nothing that seems clickable, until
+# another tab is opened and Home shown again. This opens a page in pywebview 6.2.1 (as the Mac apps open theirs) on GitHub's Mac, sets up
+# the real tab host (source/build/desktop/ing_tabs.py) as the browser's first opening does, moves the computer's pointer over the page
+# before and after, and keeps what the page heard, in words only (source/rig/mac_browser/out/). Nothing is photographed or published.
+name: The browser's Home on a Mac (the pointer probe)
+
+on:
+  push:
+    paths:
+      - 'source/rig/mac_browser/**'
+      - '!source/rig/mac_browser/out/**'
+      - '.github/workflows/mac-browser-probe.yml'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mac-browser-probe-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  probe:
+    name: Move the pointer over the page, before and after the tab host
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: pywebview, as the apps are built with it
+        run: |
+          python -m pip install --disable-pip-version-check pywebview==6.2.1 pyobjc-framework-Quartz
+          sw_vers
+
+      - name: A small page, no remedy
+        timeout-minutes: 4
+        run: python source/rig/mac_browser/probe.py minimal "$RUNNER_TEMP/pp" || true
+
+      - name: A small page, remedies tried after the set-up
+        timeout-minutes: 10
+        run: |
+          for f in tracking key hide; do PROBE_FIX=$f python source/rig/mac_browser/probe.py minimal "$RUNNER_TEMP/pp" || true; done
+
+      - name: The app's own page, its browser opened as she opens it
+        timeout-minutes: 18
+        run: python source/rig/mac_browser/probe.py real "$RUNNER_TEMP/pp" "$GITHUB_WORKSPACE/ingenium.html" || true
+
+      - name: What the page heard
+        if: always()
+        run: |
+          for f in "$RUNNER_TEMP"/pp/report_*.txt; do echo "===== $f"; cat "$f"; done
+          { echo '```'; for f in "$RUNNER_TEMP"/pp/report_*.txt; do echo "===== $(basename "$f")"; head -60 "$f"; done; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the words in this branch
+        if: always()
+        run: |
+          OUT="$GITHUB_WORKSPACE/source/rig/mac_browser/out"
+          mkdir -p "$OUT"
+          cp "$RUNNER_TEMP"/pp/report_*.txt "$OUT/" 2>/dev/null || true
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add source/rig/mac_browser/out
+          if git diff --cached --quiet; then echo "nothing new to keep"; exit 0; fi
+          git commit -q -m "What the pointer probe heard on a Mac [skip ci]"
+          for i in 1 2 3 4; do
+            git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            sleep $((i * 10))
+          done
+          echo "::error::the words could not be kept in the branch"; exit 1

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Pointer probe</title>
+<style>
+html,body{margin:0;height:100%;background:#f4efe6;font:16px -apple-system,system-ui,sans-serif;color:#2b2540}
+#bar{height:64px;background:#e6ddcc}
+#t{position:absolute;left:120px;top:160px;width:640px;height:420px;background:#cfdcea;border-radius:14px;cursor:pointer}
+#t:hover{background:#ecc9bd}
+#side{position:absolute;right:12px;top:160px;width:44px;height:44px;border-radius:50%;background:#e9e3d6}
+</style></head>
+<body><div id="bar"></div><div id="t">A target that changes colour under the pointer</div><div id="side"></div>
+<script>
+/* the probe's counters (probe.py writes the same into the app's page) */
+(function(){var S={pm:0,mm:0,mo:0,po:0,last:""};
+addEventListener('pointermove',function(e){S.pm++;S.last=e.target&&e.target.id||'';},true);
+addEventListener('mousemove',function(){S.mm++;},true);addEventListener('mouseover',function(){S.mo++;},true);addEventListener('pointerover',function(){S.po++;},true);
+window.__probeReset=function(){S.pm=S.mm=S.mo=S.po=0;S.last="";};
+window.__probeState=function(sel){var e=sel?document.querySelector(sel):null;var h=document.querySelectorAll(':hover');var deep=h.length?h[h.length-1]:null;
+ return JSON.stringify({pointermove:S.pm,mousemove:S.mm,mouseover:S.mo,pointerover:S.po,lastTarget:S.last,targetHovered:e?e.matches(':hover'):null,
+  deepestHovered:deep?(deep.tagName.toLowerCase()+(deep.id?'#'+deep.id:'')):null,hasFocus:document.hasFocus(),visibility:document.visibilityState});};})();
+</script></body></html>

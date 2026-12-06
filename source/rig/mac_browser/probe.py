@@ -1,0 +1,369 @@
+"""The browser's Home on a Mac (Ingenium 8.39, 6 December 2026): does the app's page still answer the pointer once the tab host is set up?
+
+Her words (6 December 2026): "when I first open the web browser on its Home page everything is just stiff and have no animation upon hover
+... nothing is animated or responsive to my mouse or even seem clickable until I open another tab and then go back to the home and then
+movement and animation is suddenly restored". The tab host (ing_tabs.py) is set up the first time the browser opens: it lifts the page's
+web view out of the window and lays it in a frame of its own (_MacTabs._setup). This opens a page in pywebview 6.2.1, as the apps open
+theirs, moves the computer's pointer over it (Quartz events) before that set-up, after it, and after the ways she found that bring the page
+back, and writes what the page heard and what the window holds at each step. Text only: nothing is photographed.
+
+    python probe.py minimal <out folder>                 a small page of its own
+    python probe.py real <out folder> <ingenium.html>    the app's page, its browser opened as she opens it
+PROBE_FIX names a remedy to try right after the set-up (see FIXES below); without it, none is tried.
+"""
+import functools
+import http.server
+import json
+import os
+import shutil
+import sys
+import threading
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+sys.path.insert(0, os.path.join(ROOT, "source", "build", "desktop"))
+
+import webview  # noqa: E402
+import ing_tabs  # noqa: E402
+
+MODE = sys.argv[1] if len(sys.argv) > 1 else "minimal"
+OUT = os.path.abspath(sys.argv[2] if len(sys.argv) > 2 else "out")
+PAGE = sys.argv[3] if len(sys.argv) > 3 else None
+FIX = os.environ.get("PROBE_FIX", "")
+os.makedirs(OUT, exist_ok=True)
+REPORT = open(os.path.join(OUT, "report_%s%s.txt" % (MODE, ("_" + FIX) if FIX else "")), "w", encoding="utf-8")
+T0 = time.time()
+
+
+def say(s):
+    line = "[%6.1f] %s" % (time.time() - T0, s)
+    REPORT.write(line + "\n")
+    REPORT.flush()
+    print(line, flush=True)
+
+
+# ---- the page, served at the computer's own address as the apps serve theirs
+SITE = os.path.join(OUT, "site")
+os.makedirs(SITE, exist_ok=True)
+if MODE == "real":
+    shutil.copyfile(PAGE, os.path.join(SITE, "page.html"))
+else:
+    shutil.copyfile(os.path.join(HERE, "page.html"), os.path.join(SITE, "page.html"))
+
+
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+
+SERVER = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=SITE))
+PORT = SERVER.server_address[1]
+threading.Thread(target=SERVER.serve_forever, daemon=True).start()
+
+# ---- the app's own calls for its tabs, as ingenium_app.py makes them, each one noted
+HOST = {"h": None}
+CALLS = []
+
+
+class Api:
+    def _tabs(self):
+        if HOST["h"] is None:
+            ing_tabs.setup("Ingenium", PORT, log=lambda tag, exc=None: say("tab host's note: %s" % tag),
+                           data_dir=os.path.join(OUT, "data"), open_url=lambda u: say("open outside: %s" % u))
+            HOST["h"] = ing_tabs.TabHost(webview.windows[0], 1)
+        return HOST["h"]
+
+    def _note(self, name, *a):
+        CALLS.append("%s%s" % (name, json.dumps(a)[:120]))
+
+    def tabs_hello(self):
+        self._note("tabs_hello")
+        t = time.time()
+        r = self._tabs().hello()
+        say("tabs_hello answered in %.2f s: ok=%s active=%s features=%s" % (time.time() - t, r.get("ok"), r.get("active"), json.dumps(r.get("features"))))
+        return r
+
+    def tabs_open(self, url, active=True, private=False):
+        self._note("tabs_open", url, active)
+        return self._tabs().open(str(url or ""), bool(active), True if private else None)
+
+    def tabs_close(self, tid, next_active=0):
+        self._note("tabs_close", tid, next_active)
+        return self._tabs().close(int(tid or 0), int(next_active or 0))
+
+    def tabs_show(self, tid):
+        self._note("tabs_show", tid)
+        return self._tabs().show(int(tid or 0))
+
+    def tabs_go(self, tid, what):
+        self._note("tabs_go", tid, what)
+        return self._tabs().go(int(tid or 0), str(what or ""))
+
+    def tabs_load(self, tid, url):
+        self._note("tabs_load", tid)
+        return self._tabs().load(int(tid or 0), str(url or ""))
+
+    def tabs_layout(self, rect):
+        self._note("tabs_layout", rect)
+        return self._tabs().layout(rect if isinstance(rect, dict) else {})
+
+    def tabs_lower(self, on):
+        self._note("tabs_lower", on)
+        return self._tabs().lower(bool(on))
+
+    def tabs_theme(self, o):
+        self._note("tabs_theme", o)
+        return self._tabs().set_theme(o if isinstance(o, dict) else {})
+
+    def tabs_clear(self, o):
+        return self._tabs().clear(o if isinstance(o, dict) else {})
+
+    def tabs_find(self, tid, text="", back=False):
+        return self._tabs().find(tid, text, back)
+
+    def tabs_print(self, tid):
+        return self._tabs().print_page(tid)
+
+    def tabs_zoom(self, tid, how):
+        return self._tabs().zoom_page(tid, str(how or ""))
+
+    def tabs_solid(self, o):
+        self._note("tabs_solid", o)
+        return self._tabs().set_solid(o if isinstance(o, dict) else {})
+
+
+# ---- the window's own side, read and touched on its own thread
+def native():
+    from webview.platforms.cocoa import BrowserView
+    inst = BrowserView.instances.get(webview.windows[0].uid)
+    return inst.window, inst.webview
+
+
+def on_main(fn, wait=8.0):
+    from PyObjCTools import AppHelper
+    done, out = threading.Event(), {}
+
+    def run():
+        try:
+            out["v"] = fn()
+        except Exception as e:  # noqa: BLE001
+            out["e"] = repr(e)
+        finally:
+            done.set()
+    AppHelper.callAfter(run)
+    done.wait(wait)
+    if "e" in out:
+        say("on the window's thread: %s" % out["e"])
+    return out.get("v")
+
+
+def native_state():
+    def f():
+        import AppKit
+        win, page = native()
+        areas = []
+        for t in (page.trackingAreas() or []):
+            o = t.owner()
+            r = t.rect()
+            areas.append("%s opts=0x%x rect=%dx%d" % (o.__class__.__name__ if o is not None else "None", int(t.options()), int(r.size.width), int(r.size.height)))
+        fr = win.firstResponder()
+        sup = page.superview()
+        return {"key": bool(win.isKeyWindow()), "main": bool(win.isMainWindow()), "appActive": bool(AppKit.NSApp.isActive()),
+                "firstResponder": fr.__class__.__name__ if fr is not None else None, "firstResponderIsPage": bool(fr is page),
+                "pageInWindow": bool(page.window() is win), "pageSuper": sup.__class__.__name__ if sup is not None else None,
+                "content": win.contentView().__class__.__name__, "pageHidden": bool(page.isHidden()),
+                "siblings": [v.__class__.__name__ + (":hidden" if v.isHidden() else "") for v in (sup.subviews() if sup is not None else [])],
+                "mouseMovedEvents": bool(win.acceptsMouseMovedEvents()), "tracking": areas,
+                "host": {"active": HOST["h"].active, "rect": HOST["h"].rect, "floating": bool(getattr(HOST["h"].native, "floating", False)) if HOST["h"] and HOST["h"].native else None} if HOST["h"] else None}
+    return on_main(f)
+
+
+def page_to_screen(x, y):
+    def f():
+        import AppKit
+        win, page = native()
+        yy = y if page.isFlipped() else page.bounds().size.height - y
+        p = page.convertPoint_toView_(AppKit.NSMakePoint(x, yy), None)
+        r = win.convertRectToScreen_(AppKit.NSMakeRect(p.x, p.y, 0, 0))
+        sh = AppKit.NSScreen.screens()[0].frame().size.height
+        return (float(r.origin.x), float(sh - r.origin.y))
+    return on_main(f)
+
+
+def move_to(x, y):
+    import Quartz
+    ev = Quartz.CGEventCreateMouseEvent(None, Quartz.kCGEventMouseMoved, (x, y), Quartz.kCGMouseButtonLeft)
+    Quartz.CGEventPost(Quartz.kCGHIDEventTap, ev)
+
+
+def js(code, default=None):
+    try:
+        return webview.windows[0].evaluate_js(code)
+    except Exception as e:  # noqa: BLE001
+        say("script failed: %r" % e)
+        return default
+
+
+def until(code, secs, step=0.5):
+    t = time.time()
+    while time.time() - t < secs:
+        if js(code) is True:
+            return True
+        time.sleep(step)
+    return False
+
+
+COUNTERS = r"""(function(){if(window.__probeState)return true;var S={pm:0,mm:0,mo:0,po:0,last:""};
+addEventListener('pointermove',function(e){S.pm++;var t=e.target;S.last=t&&t.nodeType===1?(t.tagName.toLowerCase()+(t.id?'#'+t.id:'')+(typeof t.className==='string'&&t.className?'.'+t.className.split(' ').slice(0,2).join('.'):'')):'';},true);
+addEventListener('mousemove',function(){S.mm++;},true);addEventListener('mouseover',function(){S.mo++;},true);addEventListener('pointerover',function(){S.po++;},true);
+window.__probeReset=function(){S.pm=S.mm=S.mo=S.po=0;S.last="";};
+window.__probeState=function(sel){var e=sel?document.querySelector(sel):null;var h=document.querySelectorAll(':hover');var deep=h.length?h[h.length-1]:null;
+ return JSON.stringify({pointermove:S.pm,mousemove:S.mm,mouseover:S.mo,pointerover:S.po,lastTarget:S.last,targetHovered:e?e.matches(':hover'):null,
+  deepestHovered:deep?(deep.tagName.toLowerCase()+(deep.id?'#'+deep.id:'')):null,hasFocus:document.hasFocus(),visibility:document.visibilityState});};return true;})()"""
+
+
+def target_rect(sel):
+    r = js("(function(){var e=document.querySelector(%s);if(!e)return null;var r=e.getBoundingClientRect();return JSON.stringify([r.left,r.top,r.width,r.height]);})()" % json.dumps(sel))
+    return json.loads(r) if r else None
+
+
+def phase(name, sel):
+    rect = target_rect(sel)
+    if not rect or rect[2] < 4 or rect[3] < 4:
+        say("%s: the target %s is not on the page (%s)" % (name, sel, rect))
+        return
+    cx, cy = rect[0] + rect[2] / 2, rect[1] + rect[3] / 2
+    under = js("(function(){var e=document.elementFromPoint(%f,%f);return e?(e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(typeof e.className==='string'&&e.className?'.'+e.className.split(' ').slice(0,2).join('.'):'')):null;})()" % (cx, cy))
+    move_to(4, 4)          # away first, so the pointer comes in
+    time.sleep(0.4)
+    js("window.__probeReset&&window.__probeReset()")
+    for k in range(24):
+        px = cx + ((k % 6) - 2.5) * 5
+        py = cy + ((k // 6) - 1.5) * 5
+        s = page_to_screen(px, py)
+        if s:
+            move_to(*s)
+        time.sleep(0.05)
+    time.sleep(0.6)
+    st = js("window.__probeState(%s)" % json.dumps(sel))
+    say("%s\n    the page heard: %s\n    under the pointer by the page's own reckoning: %s\n    the window: %s" % (name, st, under, json.dumps(native_state())))
+
+
+# ---- remedies to try right after the set-up (PROBE_FIX)
+def fix_tracking():
+    win, page = native()
+    page.updateTrackingAreas()
+    win.invalidateCursorRectsForView_(page)
+
+
+def fix_key():
+    import AppKit
+    win, page = native()
+    win.makeKeyAndOrderFront_(None)
+    win.makeFirstResponder_(None)
+    win.makeFirstResponder_(page)
+    AppKit.NSApp.activateIgnoringOtherApps_(True)
+
+
+def fix_hide():
+    win, page = native()
+    page.setHidden_(True)
+    page.setHidden_(False)
+    win.makeFirstResponder_(page)
+
+
+FIXES = {"tracking": fix_tracking, "key": fix_key, "hide": fix_hide}
+
+
+def run():
+    try:
+        main()
+    except Exception as e:  # noqa: BLE001
+        import traceback
+        say("the probe stopped: %r\n%s" % (e, traceback.format_exc()))
+    finally:
+        say("calls the page made to the tab host: " + " | ".join(CALLS))
+        REPORT.close()
+        try:
+            webview.windows[0].destroy()
+        except Exception:
+            pass
+
+
+def main():
+    import platform
+    say("macOS %s, pywebview %s, mode %s, remedy %s" % (platform.mac_ver()[0], getattr(webview, "__version__", "?"), MODE, FIX or "none"))
+    try:
+        import Quartz
+        say("may post pointer events: %s" % (Quartz.CGPreflightPostEventAccess() if hasattr(Quartz, "CGPreflightPostEventAccess") else "unknown"))
+    except Exception as e:  # noqa: BLE001
+        say("Quartz: %r" % e)
+    if not until("document.readyState==='complete'", 600):
+        say("the page did not load")
+        return
+
+    def front():
+        import AppKit
+        win, page = native()
+        AppKit.NSApp.activateIgnoringOtherApps_(True)
+        win.makeKeyAndOrderFront_(None)
+        return True
+    on_main(front)
+    time.sleep(1.5)
+    if MODE == "real":
+        if not until("window.__ingReady===true", 900, 1.0):
+            say("the app's page did not get ready")
+            return
+        time.sleep(2)
+        js("""(function(){var cb=[].slice.call(document.querySelectorAll('input[type=checkbox]')).find(function(c){return c.offsetParent&&/agree/i.test((c.closest('label')||c.parentNode).innerText||'');});if(cb&&!cb.checked)cb.click();return true;})()""")
+        time.sleep(0.4)
+        js("""(function(){var k=[].slice.call(document.querySelectorAll('button')).find(function(x){return x.offsetParent&&/^\\s*I agree\\s*$/i.test(x.innerText);});if(k)k.click();return true;})()""")
+        time.sleep(3)
+        js("""(function(){var o=document.querySelector('.sio-orb[data-p="owner"]');if(o){o.click();return true;}var k=[].slice.call(document.querySelectorAll('button')).find(function(x){return x.textContent.trim()==='Enter'&&x.offsetParent;});if(k)k.click();return true;})()""")
+        time.sleep(4)
+        js("(function(){try{tourEnd();}catch(e){}try{go('home');}catch(e){}return true;})()")
+        time.sleep(3)
+        js(COUNTERS)
+        phase("A. the app's Home, before the browser was ever opened", "#addNote")
+        js("(function(){try{go('browser');}catch(e){}return true;})()")
+        if not until("!!(window.IngBrowser&&IngBrowser.view()==='home'&&document.querySelector('#page-browser .wb-start'))", 30):
+            say("the browser's Home did not show")
+        time.sleep(4)
+        sel = "#page-browser .wb-start .nh-door, #page-browser .wb-start .nt-tile, #page-browser .wb-start button, #page-browser .wb-start a"
+        phase("B. the browser's Home, opened for the first time", sel)
+        if FIX in FIXES:
+            on_main(FIXES[FIX])
+            time.sleep(1)
+            phase("B2. the same, after the remedy '%s'" % FIX, sel)
+        js("(function(){var k=document.querySelector('#page-browser .wb-new');if(k)k.click();return !!k;})()")
+        time.sleep(2)
+        js("(function(){var k=document.querySelector('#page-browser .wb-home');if(k)k.click();return !!k;})()")
+        time.sleep(3)
+        phase("C. the browser's Home again, after a New tab and back to Home", sel)
+        return
+    js(COUNTERS)
+    phase("A. the page, before the tab host", "#t")
+    js("window.pywebview.api.tabs_hello().then(function(r){window.__hello=r;})")
+    if not until("!!window.__hello", 30):
+        say("the tab host did not answer")
+    time.sleep(1.5)
+    phase("B. the page, after the tab host was set up (the browser's first opening)", "#t")
+    if FIX in FIXES:
+        on_main(FIXES[FIX])
+        time.sleep(1)
+        phase("B2. the same, after the remedy '%s'" % FIX, "#t")
+    js("window.pywebview.api.tabs_show(0)")
+    time.sleep(1.5)
+    phase("C. after tabs_show(0) (what a New tab, or Home, asks)", "#t")
+    js("window.pywebview.api.tabs_open('https://example.com/', true).then(function(i){window.__tid=i;})")
+    time.sleep(4)
+    js("window.pywebview.api.tabs_show(0)")
+    time.sleep(1.5)
+    phase("D. after a site opened in a tab and Home shown again", "#t")
+
+
+if __name__ == "__main__":
+    url = "http://127.0.0.1:%d/page.html" % PORT
+    webview.create_window("Ingenium pointer probe", url, js_api=Api(), width=1280, height=820)
+    webview.start(run)
