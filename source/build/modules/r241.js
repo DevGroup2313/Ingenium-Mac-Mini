@@ -125,13 +125,17 @@ if(typeof W.chatSystemPrompt==="function"){var oSP=W.chatSystemPrompt;
 
 /* ---------- 5. sources when she asks ---------- */
 var ASKS=/\b(sources?|citations?|cite|cited|citing|references?|bibliograph\w*|footnotes?|links?|urls?|where (?:did|does|do) (?:you|that|this|it) (?:get|come|find)|evidence for)\b/i;
-W.ingAsksSources=function(t){return ASKS.test(String(t||""));};
+/* the same request written in the language chosen (8.36, with lang/lingua.js): French and Kreyòl words for sources are heard too */
+var ASKS_L={fr:/(?:^|[^\wÀ-ÿ])(r[eé]f[eé]rences?|citez|citer|citations?|bibliographie|notes? de bas de page|liens?|d['’]o[uù] (?:vient|viennent|sort|tenez|tirez))(?![\wÀ-ÿ])/i,
+  ht:/(?:^|[^\wÀ-ÿ])(sous|sitasyon|site sous|referans|lyen)(?![\wÀ-ÿ])/i};
+function asks(t){t=String(t||"");if(ASKS.test(t))return true;try{var c=W.IngLang&&W.IngLang.lang&&W.IngLang.lang(),r=c&&ASKS_L[c];return !!(r&&r.test(t));}catch(e){return false;}}
+W.ingAsksSources=function(t){return asks(t);};
 /* the instruction the web search gives the model (build_page.py 6.46 calls it in place of "Cite them by number") */
-W.ingCiteRule=function(rec,scholarly){var asked=!!(rec&&ASKS.test(String(rec.text||"")));try{if(rec)rec.askSrc=asked;}catch(e){}
+W.ingCiteRule=function(rec,scholarly){var asked=!!(rec&&asks(rec.text));try{if(rec)rec.askSrc=asked;}catch(e){}
   if(asked)return scholarly?"Cite them by number after each claim they support, like [1] or [2, 4].":"Cite them by number, like [1], after each claim they support.";
   return "Do not put numbers, citations or a list of sources in your answer: the person has not asked for them, and they are kept under your answer.";};
 /* under the reply: the sources wait behind a key, unless she asked for them */
-function asked(mm){if(mm&&typeof mm.askSrc==="boolean")return mm.askSrc;try{var ms=curMsgs(),i=ms.indexOf(mm);for(var j=i-1;j>=0;j--)if(ms[j].role==="me")return ASKS.test(String(ms[j].text||""));}catch(e){}return false;}
+function asked(mm){if(mm&&typeof mm.askSrc==="boolean")return mm.askSrc;try{var ms=curMsgs(),i=ms.indexOf(mm);for(var j=i-1;j>=0;j--)if(ms[j].role==="me")return asks(ms[j].text);}catch(e){}return false;}
 if(typeof W.fillMsg==="function"){var oFill=W.fillMsg;
   W.fillMsg=function(d,mm){var r=oFill.apply(this,arguments);
     try{if(mm&&mm.role==="bot"&&mm.sources&&mm.sources.length&&!asked(mm)){[].slice.call(d.querySelectorAll(".msg-sources")).forEach(function(box){if(box.closest(".msg-src-fold"))return;

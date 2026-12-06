@@ -281,6 +281,10 @@ function help(){var P=W.IngHelp&&IngHelp.pages;if(!P||typeof P!=="object")return
 
 /* ================= 5. the Guide: what is new, Folders, the Career Studio, the models ================= */
 var NEW=[
+  ["8.36", "Your app library carries the latest build of each of your apps: Carpe Diem 1096, The Forge 659, Inkwell 7.53, Lakay 27 and Clavis 187, and now Phaistos 3.27 and Nexus 0.9 as well. Phaistos and Nexus stand with your other apps wherever your apps are listed: the app library, Lector, Fabrica, Home and Ingenia, each with its own logo by day and by night.", "master"],
+  ["8.36", "The Offline Project's demonstrations are made again from The Forge 659 and from Carpe Diem's Public sample 1093.", "master"],
+  ["8.36", "Clavis, the search engine and browser Ingenium carries, is now its build 187."],
+  ["8.36", "Ingenium speaks French and Haitian Creole as well as English. Choose your language in the Display panel, at the head of Settings' Everyday room, or on the welcome door; until you choose, Ingenium uses your device's language when it has it. Most of the app is translated in this version, and the rest follows."],
   ["8.34", "Clavis, the search engine and browser Ingenium carries, is now its build 182. Its Online key opens At the desk: your status, with its dot on the key and its time today, a time report for the day and the week, the Clepsydra and Custodia, and who is using Clavis, with Lock Clavis and Sign out. Its Settings has a page of its own, as Ingenium's has, and one console at the top finds any setting by its words."],
   ["8.34", "Room to grow: Ingenium's repositories now keep each app it carries in a file of its own beside its page, so the page has room for many more. The apps you install carry the page whole, as before, and each file is checked against the fingerprint the page names before it is used.", "master"],
   ["8.34", "Ingenium for Windows now carries its page byte for byte as its release has it, so its fingerprint is the same as on a Mac, and a signature of yours made on one computer serves the other.", "master"],

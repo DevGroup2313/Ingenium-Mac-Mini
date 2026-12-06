@@ -497,6 +497,8 @@ var FAPPS={cd:"Carpe Diem",forge:"The Forge",ingenium:"Ingenium",inkwell:"Inkwel
 /* 6.55: her apps beyond the four that the library names (Lakay, in the master edition), by the library's own name and colour */
 try{if(window.LIB_NAMES&&LIB_NAMES.lakay&&!FAPPS.lakay)FAPPS.lakay=LIB_NAMES.lakay;}catch(e){}
 try{if(window.LIB_NAMES&&LIB_NAMES.clavis&&!FAPPS.clavis)FAPPS.clavis=LIB_NAMES.clavis;}catch(e){}  /* 7.65: and Clavis */
+try{if(window.LIB_NAMES&&LIB_NAMES.phaistos&&!FAPPS.phaistos)FAPPS.phaistos=LIB_NAMES.phaistos;}catch(e){}  /* 8.36: and Phaistos */
+try{if(window.LIB_NAMES&&LIB_NAMES.nexus&&!FAPPS.nexus)FAPPS.nexus=LIB_NAMES.nexus;}catch(e){}  /* 8.36: and Nexus */
 function repoState(r,st,n){if(!r.head)return ["Started · nothing kept yet","none"];
   if(st&&!st.clean){var k=(st.changes||[]).length;return [plural(k,"change")+" to keep",""];}
   var t=n&&n.test,tested=!!(t&&t.ok&&(t.checks||[]).some(function(c){return c.id==="reads"&&c.state==="ok";}));
@@ -531,6 +533,8 @@ function fillFabrica(){var ul=list("fabrica");if(!ul)return Promise.resolve();va
 var LNAMES={cd:"Carpe Diem",forge:"The Forge",ingenium:"Ingenium",inkwell:"Inkwell"},LORDER=["cd","forge","ingenium","inkwell"];
 try{if(window.LIB_NAMES&&LIB_NAMES.lakay&&!LNAMES.lakay){LNAMES.lakay=LIB_NAMES.lakay;LORDER.push("lakay");}}catch(e){}
 try{if(window.LIB_NAMES&&LIB_NAMES.clavis&&!LNAMES.clavis){LNAMES.clavis=LIB_NAMES.clavis;LORDER.push("clavis");}}catch(e){}  /* 7.65: and Clavis */
+try{if(window.LIB_NAMES&&LIB_NAMES.phaistos&&!LNAMES.phaistos){LNAMES.phaistos=LIB_NAMES.phaistos;LORDER.push("phaistos");}}catch(e){}  /* 8.36: and Phaistos */
+try{if(window.LIB_NAMES&&LIB_NAMES.nexus&&!LNAMES.nexus){LNAMES.nexus=LIB_NAMES.nexus;LORDER.push("nexus");}}catch(e){}  /* 8.36: and Nexus */
 function setName(a){a=LORDER.filter(function(k){return (a||[]).indexOf(k)>=0;});var n=a.map(function(k){return LNAMES[k];});
   if(a.length===4&&["cd","forge","ingenium","inkwell"].every(function(k){return a.indexOf(k)>=0;}))return "The Offline Project";if(n.length<2)return n[0]||"Your apps";return n.slice(0,-1).join(", ")+" and "+n[n.length-1];}
 function docLabel(kind,a,p){var all=(a||[]).filter(function(k){return LNAMES[k];}).length===4;

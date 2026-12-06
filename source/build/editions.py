@@ -676,6 +676,81 @@ def _reset_words(ed):
     return [(old, new, "Reset everything: what it clears, in this edition", 1)]
 
 
+def _no_phaistos_nexus(ed):
+    """8.36 (6 December 2026): Phaistos and Nexus are carried and named among her apps in the master edition alone, as Lakay (6.55) and
+    Clavis (7.65) are. Her words (6 December 2026): "Phaistos and Nexus are still missing from the apps list inside of the app"; and her
+    rule (19 November 2026): "I do not want any of my apps built-in any editions outside of the master edition." So every other edition
+    carries neither page nor logo (build_page.py carries them only where editions.carries_apps), and its app library, Lector, Fabrica,
+    Home, Ingenia and the logos name neither as hers: each line 8.36 added is taken back here to what it was, before _no_clavis runs,
+    so that its rules meet the lines as they know them. The gift edition still names Phaistos where it runs as Phaistos (make_phaistos.py),
+    as it did before 8.36. A module the edition does not carry needs no rule: r258 and r336 are the master's alone, and r276 is carried
+    where Fabrica is (skip_modules)."""
+    H = ' Her words (6 December 2026): "Phaistos and Nexus are still missing from the apps list inside of the app"'
+    E = [
+        ('var LIB_KEYS=["cd","forge","inkwell","ingenium","lakay","clavis","phaistos","nexus"],LIB_NAMES={cd:"Carpe Diem",forge:"The Forge",inkwell:"Inkwell",ingenium:"Ingenium",lakay:"Lakay",clavis:"Clavis",phaistos:"Phaistos",nexus:"Nexus"};',
+         'var LIB_KEYS=["cd","forge","inkwell","ingenium","lakay","clavis"],LIB_NAMES={cd:"Carpe Diem",forge:"The Forge",inkwell:"Inkwell",ingenium:"Ingenium",lakay:"Lakay",clavis:"Clavis"};',
+         "the app library without Phaistos and Nexus", 1),
+        ('  if(/<meta name="phaistos-build" content="[\\d.]+"/i.test(head))return "phaistos";\n'
+         '  if(/<title>\\s*Nexus\\s*<\\/title>/i.test(head.slice(0,40000))&&/<meta name="version" content="[\\d.]+"/i.test(head.slice(0,40000)))return "nexus";\n', "",
+         "no Phaistos or Nexus page known by name", 1),
+        ('  if(key==="phaistos"&&(m=/<meta name="phaistos-build" content="([\\d.]+)"/.exec(s.slice(0,400000))))return m[1];\n'
+         '  if(key==="nexus"&&(m=/<meta name="version" content="([\\d.]+)"/.exec(s.slice(0,40000))))return m[1];\n', "",
+         "no Phaistos or Nexus version read", 1),
+        ('  if(/<meta name="phaistos-build" content="[\\d.]+"/i.test(head)||/^Phaistos$/i.test(t))return "phaistos";\n'
+         '  if(/^Nexus$/i.test(t)&&/<meta name="version" content="[\\d.]+"/i.test(head.slice(0,40000)))return "nexus";\n', "",
+         "no Phaistos or Nexus page known by name (the later reading)", 1),
+        # Lector's PDF (modules/r109.js), Fabrica (r112), Home (r147), the library's list (r240), Ingenia's folders (r362) and logos (r378),
+        # and the one place an app's logo is found (r277)
+        ('/* 8.36: and Phaistos and Nexus, her apps, the same way.' + H + ' */\n'
+         'try{if(window.LIB_NAMES&&LIB_NAMES.phaistos&&!NAMES.phaistos)NAMES.phaistos=LIB_NAMES.phaistos;}catch(e){}\n'
+         'try{if(window.LIB_NAMES&&LIB_NAMES.nexus&&!NAMES.nexus)NAMES.nexus=LIB_NAMES.nexus;}catch(e){}\n', "",
+         "Lector's PDF without Phaistos and Nexus", 1),
+        ('/* 8.36: and Phaistos, in the gold of its Phi, and Nexus, in the blue of its sapphire.' + H + ' */\n'
+         'try{if(window.LIB_NAMES&&LIB_NAMES.phaistos&&!APPS.phaistos){APPS.phaistos={name:LIB_NAMES.phaistos,color:"#a8843e"};DELAY.phaistos=10.2;}}catch(e){}\n'
+         'try{if(window.LIB_NAMES&&LIB_NAMES.nexus&&!APPS.nexus){APPS.nexus={name:LIB_NAMES.nexus,color:"#2d4cab"};DELAY.nexus=11.9;}}catch(e){}\n', "",
+         "Fabrica without Phaistos and Nexus", 1),
+        ('  var order=["cd","forge","inkwell","lakay","clavis","phaistos","nexus","ingenium","offline","offline3"];  /* 7.65: Clavis after Lakay; 8.36: Phaistos and Nexus after Clavis */\n',
+         '  var order=["cd","forge","inkwell","lakay","clavis","ingenium","offline","offline3"];  /* 7.65: Clavis after Lakay */\n',
+         "Fabrica's order without Phaistos and Nexus", 1),
+        ('try{if(window.LIB_NAMES&&LIB_NAMES.phaistos&&!FAPPS.phaistos)FAPPS.phaistos=LIB_NAMES.phaistos;}catch(e){}  /* 8.36: and Phaistos */\n'
+         'try{if(window.LIB_NAMES&&LIB_NAMES.nexus&&!FAPPS.nexus)FAPPS.nexus=LIB_NAMES.nexus;}catch(e){}  /* 8.36: and Nexus */\n', "",
+         "Home's Fabrica without Phaistos and Nexus", 1),
+        ('try{if(window.LIB_NAMES&&LIB_NAMES.phaistos&&!LNAMES.phaistos){LNAMES.phaistos=LIB_NAMES.phaistos;LORDER.push("phaistos");}}catch(e){}  /* 8.36: and Phaistos */\n'
+         'try{if(window.LIB_NAMES&&LIB_NAMES.nexus&&!LNAMES.nexus){LNAMES.nexus=LIB_NAMES.nexus;LORDER.push("nexus");}}catch(e){}  /* 8.36: and Nexus */\n', "",
+         "Home's Lector without Phaistos and Nexus", 1),
+        ('/* 8.36: and Phaistos and Nexus.' + H + ' */\n'
+         'var BEYOND=(typeof ING_EDITION!=="string"||ING_EDITION==="master")?["lakay","clavis","phaistos","nexus"]:[];\n',
+         'var BEYOND=(typeof ING_EDITION!=="string"||ING_EDITION==="master")?["lakay","clavis"]:[];\n',
+         "the library's list without Phaistos and Nexus", 1),
+        ('var ORDER=["cd","forge","ingenium","inkwell","lakay","clavis","phaistos","nexus"];  /* 8.36: Clavis, Phaistos and Nexus after Lakay */',
+         'var ORDER=["cd","forge","ingenium","inkwell","lakay"];', "Ingenia's folders' order without Phaistos and Nexus", 1),
+        ('var OBJ={clavis:1,phaistos:1,nexus:1};  /* 8.36: Phaistos\'s Phi and Nexus\'s knot too */', 'var OBJ={clavis:1};',
+         "Ingenia's logos without Phaistos's and Nexus's keys", 1),
+        ('   - Phaistos and Nexus (8.36): Phaistos\'s golden Phi and Nexus\'s gold knot round its sapphire, by day and by night (apps/phaistos_mark.json\n'
+         '     and nexus_mark.json, carried as ING_SEALS.phaistos, phaistosN, nexus and nexusN);\n', "",
+         "app logos: the note on Phaistos and Nexus", 1),
+        ('  if(n==="phaistos")return "phaistos";if(n==="nexus")return "nexus";\n', "", "app logos without Phaistos's and Nexus's names", 1),
+        ('var MORE={phaistos:1,nexus:1};function moreSrc(k){return flat(night()&&W.ING_SEALS&&ING_SEALS[k+"N"]?k+"N":k);}  /* 8.36: Phaistos and Nexus, by day and by night */\n', "",
+         "app logos without Phaistos's and Nexus's pictures", 1),
+        ('if(MORE[k]&&moreSrc(k))return moreSrc(k);', "", "app logos: an app's own logo, kept, without Phaistos and Nexus", 1),
+        ('  if(k&&k!=="lakay"&&k!=="clavis"&&!MORE[k]&&W.IngSeal&&typeof IngSeal.el==="function")',
+         '  if(k&&k!=="lakay"&&k!=="clavis"&&W.IngSeal&&typeof IngSeal.el==="function")', "app logos: the seals, without Phaistos and Nexus", 1),
+        ('  if(MORE[k]&&moreSrc(k))return img(moreSrc(k),size,k);\n', "", "app logos: no Phaistos or Nexus picture", 1),
+        ("/* 8.36: and Phaistos and Nexus wear their night pictures by night, and back by day */\n"
+         "(function(){function go(){[].forEach.call(D.querySelectorAll('img[data-applogo=\"phaistos\"],img[data-applogo=\"nexus\"]'),function(im){var s=moreSrc(im.getAttribute(\"data-applogo\"));if(s&&im.src!==s)im.src=s;});}"
+         "function on(){try{new MutationObserver(go).observe(D.body,{attributes:true,attributeFilter:[\"data-theme\"]});}catch(e){}}if(D.body)on();else D.addEventListener(\"DOMContentLoaded\",on);})();\n",
+         "", "app logos: Phaistos's and Nexus's night pictures not followed", 1),
+    ]
+    if has_fabrica(ed):  # a repository brought from GitHub (modules/r276.js), where there is a Fabrica
+        E += [
+            ('  if(/(^|[^a-z])phaistos([^a-z]|$)/.test(n))return "phaistos";if(/(^|[^a-z])nexus([^a-z]|$)/.test(n))return "nexus";  /* 8.36: Phaistos and Nexus, in each of their repositories */\n', "",
+             "GitHub's logos without Phaistos's and Nexus's names", 1),
+            ('  if(k&&k!=="lakay"&&k!=="clavis"&&k!=="phaistos"&&k!=="nexus"&&k!=="master"&&W.IngSeal&&typeof IngSeal.el==="function")',
+             '  if(k&&k!=="lakay"&&k!=="clavis"&&k!=="master"&&W.IngSeal&&typeof IngSeal.el==="function")', "GitHub's logos: the seals, without Phaistos and Nexus", 1),
+        ]
+    return E
+
+
 def _no_clavis(ed):
     """7.65 (21 November 2026): Clavis, her search engine, is carried and named in the master edition alone, as Lakay is (6.55). Her words
     (21 November 2026): "I want the app to be built into my master edition of Ingenium like the other apps"; and before (19 November
@@ -834,7 +909,7 @@ def _no_lakay_code(ed):
 def edits(ed):
     if ed == "master":
         return []
-    E = _no_clavis(ed) + _no_lakay() + _no_lakay_code(ed) + _fixed_name()  # 7.65: Clavis first, so the lines naming Lakay are as _no_lakay knows them
+    E = _no_phaistos_nexus(ed) + _no_clavis(ed) + _no_lakay() + _no_lakay_code(ed) + _fixed_name()  # 7.65: Clavis first, so the lines naming Lakay are as _no_lakay knows them; 8.36: Phaistos and Nexus before it, the same way
     for old, new, label, times in _personal():
         if label == "the edition":
             new = 'var ING_EDITION="%s";' % ed

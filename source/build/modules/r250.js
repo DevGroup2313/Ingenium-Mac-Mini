@@ -41,7 +41,7 @@ function tour(){try{if(!T())return;
     tip:"A compacted conversation costs fewer tokens on every reply, with a connected service as with a model on this device."});
   after("Reading its thinking",{r250:"thinklen",go:function(){W.go("chat");},ring:["#effKey","#chatInput"],
     t:"⏳ How long it thinks, and sources when you ask",
-    b:"In the effort key's menu, How long it thinks sets how long a model on this device may think before it answers (Brief, Standard, Deep or Open), and Only when it helps lets it skip thinking for an easy question. A model that goes round in circles is stopped and answers. Sources and citations come when you ask for them, not with every reply.",
+    b:"In the effort key's menu, How long it thinks sets how long a model on this device may think before it answers (Brief, Standard, Deep or No limit), and Only when it helps lets it skip thinking for an easy question. A model that goes round in circles is stopped and answers. Sources and citations come when you ask for them, not with every reply.",
     tip:"Write \"with sources\" or \"cite\" in a message when you want them."});
   if(W.IngOffline&&typeof W.IngOffline==="object")after("Fabrica",{r250:"offline",go:function(){W.go("fabrica");},ring:["#fbBring","#fbRepos"],
     t:"🏛️ The Offline Project, made from your apps",
@@ -67,7 +67,7 @@ function guide(){try{
     ["Fewer tokens.","After a compact, each reply sends the summary instead of every earlier message, so a long conversation costs less and stays within the model's window."],
     ["Slash commands.","Type / in any chat, in Chat or Code, for the list: compact, clear, a new chat, the effort and more. The + menu's Slash commands shows the same list."]],"whoGuide");
   topic("thinkGuide","Thinking and sources in a chat",[
-    ["How long it thinks.","In the effort key's menu: Brief, Standard, Deep or Open, for a model on this device. A model that goes round in circles is stopped and answers."],
+    ["How long it thinks.","In the effort key's menu: Brief, Standard, Deep or No limit, for a model on this device. A model that goes round in circles is stopped and answers."],
     ["Only when it helps.","The model skips thinking for an easy question and thinks for a hard one."],
     ["Sources when you ask.","Replies give sources and citations when you ask for them (\"with sources\", \"cite\"), not every time."]],"ctxGuide");
   /* 7.21 (her words, 15 November 2026: "The guided tour, its demonstrations and the Guide brought up to date with every page"): topics for the

@@ -158,6 +158,7 @@ body[data-theme="night"] .dmc-c[aria-checked="true"] .dmc-g::before{background:r
 .dmc-c:focus-visible,.dmc-s:focus-visible,.dmc-x:focus-visible,.dmc-k:focus-visible,.dmc-any:focus-within{outline:2.5px solid var(--dmc-acc);outline-offset:3px}
 .dmc-note{margin:8px 1px 0;font-size:11.8px;line-height:1.5;color:var(--dmc-ink3)}
 .dmc-note b{color:var(--dmc-ink2);font-weight:600}
+.dmc-note .dmc-s{display:inline;margin:0}
 /* 7.31: the families, two rows of six on their glass shelves; the shades, four and the night's own (in a dark well, for the night
    theme shows it by itself); her own colour, picked in a well */
 .dmc-fams{--sw:50px;grid-auto-rows:82px;row-gap:2px}
@@ -383,13 +384,19 @@ function gemFor(d){var g=strip(famSrc(d.fam,d.own,d.shade),0);return g;}
 var KEYGEM='<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.7 3.2h6.6l3.1 3.3L8 13.6 1.6 6.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M1.6 6.5h12.8M6.2 6.5 8 13.6l1.8-7.1" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" opacity=".8"/></svg>';
 function famName(f){var F=FAMS.filter(function(x){return x[0]===f;})[0];return F?F[1]:"";}
 function shadeName(s){var S=SHADES.filter(function(x){return x[0]===s;})[0];return S?S[1]:"";}
-function sayOf(d){var f=famName(d.fam),fl=d.fam==="own"?"your colour":d.fam==="clear"?"the clear crystal":f.toLowerCase().replace("ingenium's","Ingenium's");
-  var hour=d.fam==="purple"?"From 5:00 the <b>clear crystal</b>, from 11:00 <b>lavender</b>, from 14:00 <b>purple</b>, from 18:00 the <b>night stone</b>. With the night theme on, it is always the night stone."
-    :"From 5:00 the <b>clear crystal</b>, from 11:00 "+fl+"'s <b>pastel</b>, from 14:00 its <b>medium</b>, from 18:00 its <b>deep</b> shade. With the night theme on, its <b>night</b> shade.";
-  var one=d.fam==="purple"?{pastel:"<b>Lavender</b> all day.",medium:"The day <b>purple</b> all day.",deep:"The <b>night stone</b> by day, all day."}[d.shade]
-    :"Its <b>"+shadeName(d.shade).toLowerCase()+"</b> shade all day.";
-  var nt=d.night==="clear"?" At night, whatever the hour, the day's <b>clear crystal</b>, under northern lights in every colour.":d.night==="silver"?" At night, whatever the hour, the <b>silver diamond</b>, under northern lights in every colour.":d.night==="black"&&d.fam!=="clear"?" At night, whatever the hour, the <b>black diamond</b>, under northern lights in every colour.":"";
-  return (SAYF[d.fam]||"")+" "+(d.shade==="auto"?hour:one+" With the night theme on, its night shade shows instead"+(MASTER?", as a sticky note in Carpe Diem turns to its night paper.":"."))+nt;}
+/* 8.36: each sentence its own inline paragraph, so the language chosen (lang/lingua.js) reads it as a sentence of its own; the shade's
+   name is written whole ("its pastel shade"), so a language that agrees its words can write it */
+function sayOf(d){var S=function(t){return '<p class="dmc-s">'+t+"</p>";},out=[];
+  if(SAYF[d.fam])out.push(S(SAYF[d.fam]));
+  if(d.shade==="auto"){
+    if(d.fam==="purple"){out.push(S("From 5:00 the <b>clear crystal</b>, from 11:00 <b>lavender</b>, from 14:00 <b>purple</b>, from 18:00 the <b>night stone</b>."));out.push(S("With the night theme on, it is always the night stone."));}
+    else{out.push(S("From 5:00 the <b>clear crystal</b>, from 11:00 its <b>pastel shade</b>, from 14:00 its <b>medium shade</b>, from 18:00 its <b>deep shade</b>."));out.push(S("With the night theme on, its <b>night shade</b>."));}}
+  else{out.push(S(d.fam==="purple"?{pastel:"<b>Lavender</b> all day.",medium:"The day <b>purple</b> all day.",deep:"The <b>night stone</b> by day, all day."}[d.shade]
+      :"Its <b>"+shadeName(d.shade).toLowerCase()+" shade</b> all day."));
+    out.push(S("With the night theme on, its night shade shows instead"+(MASTER?", as a sticky note in Carpe Diem turns to its night paper.":".")));}
+  var nt=d.night==="clear"?"At night, whatever the hour, the day's <b>clear crystal</b>, under northern lights in every colour.":d.night==="silver"?"At night, whatever the hour, the <b>silver diamond</b>, under northern lights in every colour.":d.night==="black"&&d.fam!=="clear"?"At night, whatever the hour, the <b>black diamond</b>, under northern lights in every colour.":"";
+  if(nt)out.push(S(nt));
+  return out.join(" ");}
 
 var SEQ=0,PANELS=[];
 /* one panel: painted from the settings whenever anything changes, so the head's and Settings' panels agree */
@@ -419,7 +426,7 @@ function panel(where){var id="dmc"+(++SEQ),p=mk("div","dmc");p.setAttribute("rol
   var nk={};NIGHTS.forEach(function(Nn,ix){var b=mk("button","dmc-c dmc-night");b.type="button";b.setAttribute("role","radio");b.setAttribute("data-night",Nn[0]);b.setAttribute("aria-label","At night: "+Nn[1]);b.style.setProperty("--i",String(ix+7));
     var gw=mk("span","dmc-g"),g=mk("span");g.style.display="contents";gw.appendChild(g);b.appendChild(gw);var nn=mk("span","dmc-n",Nn[1]);b.appendChild(nn);
     b.addEventListener("click",function(){set({night:Nn[0]});});ch5.appendChild(b);nk[Nn[0]]={b:b,g:g,n:nn};});
-  ch5.classList.add("dmc-shelf");s4.appendChild(ch5);var note=mk("p","dmc-note");s4.appendChild(note);sc.appendChild(s4);
+  ch5.classList.add("dmc-shelf");s4.appendChild(ch5);var note=mk("div","dmc-note");s4.appendChild(note);sc.appendChild(s4);
   /* beside the diamond: a family chosen, the panel glides down until its shades are in view */
   function toShades(){if(where!=="head")return;setTimeout(function(){try{var d=ch4.getBoundingClientRect().bottom-sc.getBoundingClientRect().bottom+30;
     if(d>0)sc.scrollBy({top:d,behavior:stillNow()?"auto":"smooth"});}catch(e){}},60);}

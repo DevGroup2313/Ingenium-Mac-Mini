@@ -214,7 +214,7 @@ var CHEV='<i aria-hidden="true">'+svg('<path d="M6 9l6 6 6-6"/>')+'</i>';
 var CONF={
   settings:{label:"Settings, in rooms",find:true,all:true,rooms:[
     {k:"everyday",t:"Everyday",i:"day",says:"Everyday things: day or night, sound, and help. A refresh key is here too, for when the app glitches.",
-      ids:["ing-refresh-card",/^name$/,/^look and feel/,"ingSoundCard",/^sounds?\b/,"ihSetCard","dmcCard"]},  /* 7.29: the diamond on Adamas (r314) */
+      ids:["ingLangCard","ing-refresh-card",/^name$/,/^look and feel/,"ingSoundCard",/^sounds?\b/,"ihSetCard","dmcCard"]},  /* 7.29: the diamond on Adamas (r314) */
     {k:"calm",t:"Calm and focus",i:"calm",says:"Support for focus, time and a calmer screen. One group opens at a time.",ids:["supCard"]},
     {k:"ai",t:"Models and AI",i:"ai",says:"How Ingenium writes to you, and the models it may use. Web search, Ingenium's eyes and its ears (dictation) are here too.",
       ids:["personaCard",/^connect a cloud/,/^web search/,"linkCard","srvCard","ingEyesCard","ingEarsCard","ragCard","awakeCard","genLogCard","waysCard"]},  /* 7.39: Reply, Memory and Effort for each model (r321) */
@@ -229,7 +229,7 @@ var CONF={
     /* 6.25: the Author Studio (modules/r226.js, the master edition only; in every other edition the room holds nothing, so its tab hides) */
     {k:"author",t:"Author Studio",i:"author",says:"Your master edition's Author Studio, the room behind the rooms: Ingenium's words, names and look, its checks and errors, your own parts and its own page, every change kept and undoable.",ids:["wsStudio"],
       when:function(){try{return typeof ING_HAS!=="function"||ING_HAS("author");}catch(e){return true;}}}],
-    words:[[/sound|audio|volume|look|theme|appearance|name|help|tour|refresh/,"everyday"],[/support|calm|focus|sensory|routine/,"calm"],
+    words:[[/sound|audio|volume|look|theme|appearance|name|help|tour|refresh|language|langue|lang|idioma|língua|lingua|taal|sprache/,"everyday"],[/support|calm|focus|sensory|routine/,"calm"],
       [/model|cloud|server|search|eyes|persona|device/,"ai"],[/secur|protect|encrypt|seal|lock|offline|privacy|sign-?in|signature|scrambl/,"security"],[/data|backup|storage|import|export|chats|moving/,"data"],[/licen|permission|owner/,"own"]]},
   models:{label:"Models, in rooms",rooms:[
     {k:"yours",t:"Your models",i:"yours",says:"The models on this device and how well they run. Add a model file you already have.",ids:["healthBox","yourModelsCard","mdPlaceCard",/^add a model/]},

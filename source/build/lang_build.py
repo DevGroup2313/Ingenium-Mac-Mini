@@ -1,0 +1,123 @@
+"""8.36 (LINGUA, 5 December 2026): the languages, written into the page (lang/lingua.js, lang/<code>.json, modules/r434.js).
+
+Her words (5 December 2026): "I want Ingenium and Phaistos to be translated to French, Haitian Creole, Spanish, Portuguese, Italian,
+Dutch and German. I want to add more languages down the line."
+
+lang/languages.json names every language the app may speak; a language is offered once its file lang/<code>.json is there, so
+adding one is one more file. Each file holds its lines keyed by the English line, as Clavis keeps its Kreyòl:
+  x      the lines, whole: {"Settings": "Réglages"}
+  g      sentences drawn in pieces, each piece in its place: {"Press {1} to keep it.": "Appuyez sur {1} pour la garder."}
+  p      lines with changing parts: [["Part {#} of {#}", "Partie {#} sur {#}"]]; {#} a number as written, {n} a quantity (written as the
+         language writes numbers), {s} words (translated when they are a line of their own), {q} words in quotes, {d} a date and {t} a
+         time (both written as the language writes them); two of a kind are numbered ({s1}, {s2}) and may change places
+  num    how numbers are written (dec, grp, four: whether a four-figure number is grouped)
+  time   how a time is written ({H}:{M})
+  dates  the months, the days and the forms of a date ({W} {D} {M} {Y})
+insert(page, edition) puts each language's file into the page, then lingua.js, right after the loading page, so even the loading
+page speaks the language chosen. An edition that does not name a thing (Lector, Clavis, the owner's apps) carries no line that names
+it. The build stops on a line whose placeholders do not match its English."""
+import json, os, re, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+LANG = os.path.join(HERE, "lang")
+# names some editions do not carry: a line that names one is left out of an edition whose page does not name it
+WATCH = ["Lector", "Clavis", "Carpe Diem", "The Forge", "Forge", "Inkwell", "Lakay", "Tabula", "Abacus", "Imago", "Scriba", "Fontes",
+         "Vocatio", "Fabrica", "Career Studio", "Author Studio", "Phaistos", "Nexus", "Yannie"]
+PH = re.compile(r"\{(?:[#nsqdtw]\d*|\d+)\}")
+
+
+def languages():
+    return json.load(open(os.path.join(LANG, "languages.json"), encoding="utf-8"))
+
+
+def load(code):
+    p = os.path.join(LANG, code + ".json")
+    if not os.path.exists(p):
+        return None
+    d = json.load(open(p, encoding="utf-8"))
+    return d
+
+
+def check(code, d):
+    bad = []
+    for k, v in (d.get("x") or {}).items():
+        if not isinstance(v, str) or not v.strip():
+            bad.append("x %r: empty" % k)
+    for k, v in (d.get("g") or {}).items():
+        a, b = re.findall(r"\{\d+\}", k), re.findall(r"\{\d+\}", v)
+        if a != b:
+            bad.append("g %r: its pieces {1}, {2} ... must stand in the same order in %r" % (k, v))
+    for pr in d.get("p") or []:
+        if not (isinstance(pr, list) and len(pr) == 2):
+            bad.append("p %r: not a pair" % (pr,))
+            continue
+        a, b = sorted(PH.findall(pr[0])), sorted(PH.findall(pr[1]))
+        if a != b:
+            bad.append("p %r: its parts %s are not those of %r (%s)" % (pr[0], a, pr[1], b))
+        for nm in set(PH.findall(pr[0])):
+            if PH.findall(pr[0]).count(nm) > 1 and not re.search(r"\d\}$", nm):
+                bad.append("p %r: %s twice; number them ({s1}, {s2})" % (pr[0], nm))
+    if bad:
+        sys.exit("lang/%s.json:\n  " % code + "\n  ".join(bad[:40]))
+
+
+def _named(page):
+    bare = re.sub(r'(<script type="(?:text/plain|ingenium/[\w-]+|application/json)"[^>]*>)(.*?)(</script>)', r"\1\3", page, flags=re.S)
+    return {w for w in WATCH if w in bare}
+
+
+def _keep(text, absent):
+    return not any(w in text for w in absent)
+
+
+def data_for(code, page):
+    d = load(code)
+    if d is None:
+        return None
+    check(code, d)
+    absent = [w for w in WATCH if w not in _named(page)]
+    out = {"x": {k: v for k, v in (d.get("x") or {}).items() if _keep(k + v, absent)},
+           "g": {k: v for k, v in (d.get("g") or {}).items() if _keep(k + v, absent)},
+           "p": [pr for pr in (d.get("p") or []) if _keep(pr[0] + pr[1], absent)]}
+    for k in ("num", "time", "dates", "pad", "elide", "dnum"):
+        if k in d:
+            out[k] = d[k]
+    return out
+
+
+def _strip_comments(js):
+    return re.sub(r"/\*(?!ING_)[\s\S]*?\*/", "", js)
+
+
+def insert(page, edition):
+    langs = languages()
+    offer, blocks = [], []
+    for L in langs:
+        if L["c"] == "en":
+            offer.append(L)
+            continue
+        dd = data_for(L["c"], page)
+        if dd is None:
+            continue
+        offer.append(L)
+        j = json.dumps(dd, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/").replace("<!--", "<\\u0021--")
+        blocks.append('<script type="application/json" id="ing-lang-%s">%s</script>' % (L["c"], j))
+    js = open(os.path.join(LANG, "lingua.js"), encoding="utf-8").read()
+    if "</script" in js.lower() or "<!--" in js:
+        sys.exit("lang/lingua.js: it must not hold </script or <!--")
+    if js.count("/*ING_LANGS*/[]") != 1:
+        sys.exit("lang/lingua.js: its place for the languages is not there once")
+    js = js.replace("/*ING_LANGS*/[]", json.dumps(offer, ensure_ascii=False, separators=(",", ":")))
+    if edition != "master":
+        js = _strip_comments(js)
+    # the loading page (boot/splash.html) is the first thing in the body; its own script is its last part
+    if page.count('<div id="ing-boot"') != 1:
+        sys.exit("lang_build: the loading page is not in the page once")
+    b = page.find('<div id="ing-boot"')
+    e = page.find("</script>", b)
+    # its seal's two pictures are written inside it, so it is some 120 KB; its one script is the first to close after it
+    if e < 0 or e - b > 400000 or page[b:e].count("<script") != 1:
+        sys.exit("lang_build: the loading page's script was not found")
+    e += len("</script>")
+    add = "\n" + "\n".join(blocks) + ("\n" if blocks else "") + '<script id="ing-lingua">' + js + "</script>\n"
+    return page[:e] + add + page[e:], [L["c"] for L in offer]

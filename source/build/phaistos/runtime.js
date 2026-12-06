@@ -24,6 +24,9 @@
     [/\bIngenium\b/g, "Phaistos"], [/\bINGENIUM\b/g, "PHAISTOS"], [/\bthe leaf opens the quiet screen\b/g, "the dove opens the quiet screen"],
     [/[\u{1F331}\u{1F33F}\u{1F332}\u{1F333}\u{1F340}\u{1F343}\u{1F49A}\u{1F7E2}\u{1F96C}]/gu, "\u2726"], [/\u2705/g, "\u2713"]];   /* no green, even in a small picture */
   function say(v) { for (var i = 0; i < SAY.length; i++) v = v.replace(SAY[i][0], SAY[i][1]); return v; }
+  /* 3.27: the languages (lang/lingua.js): each line is read as Phaistos says it before it is looked for, so a line the page still writes
+     in the name it came with, or of an orb or a desk, is found in Phaistos's own words (its lines are made in them: make_phaistos.py) */
+  try { if (W.IngLang && typeof W.IngLang.pre === "function") W.IngLang.pre(say); } catch (e) {}
   var TEST = /Ingenium|INGENIUM|the leaf opens|Press your orb|your desk|sealed until its profile|Each profile opens|\bstep (?:I|II|III|IV)\b|[\u{1F331}\u{1F33F}\u{1F332}\u{1F333}\u{1F340}\u{1F343}\u{1F49A}\u{1F7E2}\u{1F96C}\u2705]/u;
   function skip(n) {
     for (var p = n.parentNode; p && p.nodeType === 1; p = p.parentNode) {

@@ -130,7 +130,7 @@ function state(){if(!mine())return "soon";if(!KS)look();return KS&&KS.s&&carried
 function well(chip){if(!mine())return "";if(!KS)look();
   var s=KS&&KS.s,keys="",p,fine;
   if(!KS){p="Looking for your reading key on this device…";}
-  else if(!s){p="Every copy of Ingenium is to be scrambled, and you to read it as written: in the Workshop, the Author Studio and Build, opened with your reading key. Make it here, on your own device. It is kept here only under its own password, and its public half goes into the next release, which scrambles every copy and carries your readable copy, sealed so that only this key opens it. Your owner key keeps signing alone.";
+  else if(!s){p="Every copy of Ingenium is to be scrambled, and you to read it as written: in the Author Studio and Build, opened with your reading key. Make it here, on your own device. It is kept here only under its own password, and its public half goes into the next release, which scrambles every copy and carries your readable copy, sealed so that only this key opens it. Your owner key keeps signing alone.";
     keys='<button type="button" class="sc-key pri" data-rk="make">Make your reading key</button><button type="button" class="sc-key" data-rk="bring">Bring it back from its backup…</button>';}
   else if(!carried(s.rid)){p="Your reading key is here. This release does not carry its public half yet: save it, and give the file for the next release. From that release every copy of Ingenium is scrambled, and yours opens as written with this key.";
     keys='<button type="button" class="sc-key pri" data-rk="pub">Save its public half</button><button type="button" class="sc-key" data-rk="backup">Save a backup of it</button>';}

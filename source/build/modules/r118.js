@@ -35,7 +35,7 @@ function night(){return document.body.getAttribute("data-theme")==="night";}
 function prep(which,opts){opts=opts||{};var html=decode("ing-app-"+which);if(!html)return null;var dark=(DARK&&DARK[which])||"";try{html=cdPrep(which,html);}catch(e){}
   /* R123: the app's own Close key shows where Carpe Diem shows it (an app open full width); a floating window has its own
      ✕ instead. A second document is the app's own instance (Carpe Diem's __CD_INSTANCE), kept apart from the first. */
-  var head='<script>'+(opts.close?'':'window.__CD_NOCLOSE=1;')+(opts.inst?'window.__CD_INSTANCE='+(+opts.inst)+';':'')+'window.__APP_LANG__="en";window.__ING_HOST=1;<\/script>';
+  var head='<script>'+(opts.close?'':'window.__CD_NOCLOSE=1;')+(opts.inst?'window.__CD_INSTANCE='+(+opts.inst)+';':'')+'window.__APP_LANG__='+JSON.stringify((function(){try{return window.IngLang&&IngLang.lang()==="fr"?"fr":"en";}catch(e){return "en";}})())+';window.__ING_HOST=1;<\/script>';
   var bridge='<style id="ing-dark">'+dark+'</style><script>(function(){var W='+JSON.stringify(which)+';function ap(d){document.documentElement.classList.toggle("cd-dark",!!d);}'
     +'function post(){try{parent.postMessage({kind:"cd-theme-state",which:W,dark:document.documentElement.classList.contains("cd-dark")},"*");}catch(e){}}'
     +'function init(){ap('+(night()?"true":"false")+');post();}'

@@ -86,7 +86,7 @@ function sizeOf(e){var w=parseFloat(e.style.width)||e.width||0;if(!w){var r=e.ge
 function h(tag,cls){var e=D.createElement(tag);if(cls)e.className=cls;return e;}
 /* Fabrica's sealEl, made for Ingenia: the seal in its layers, each at its depth, its edge and its cast; or, for a logo of her own, that logo */
 /* 8.04: objects, not plates, as Clavis's own door draws its astrolabe (its seal options, sopt-free): no rim and no plate's shadow */
-var OBJ={clavis:1};
+var OBJ={clavis:1,phaistos:1,nexus:1};  /* 8.36: Phaistos's Phi and Nexus's knot too */
 function make(k,size){var L=W.LX7_LAYERS||{},key=night()&&L[k+"N"]?k+"N":k,ls=L[key],own=mine(k);
   var root=h("span","ig-ls fd-seal");root.setAttribute("aria-hidden","true");root.setAttribute("data-fd-seal",k);root.setAttribute("data-ig",key+(own?":own":""));root.style.setProperty("--S",size+"px");
   var tilt=h("span","ig-ls-tilt"),idle=h("span","ig-ls-idle");idle.style.animationDelay=(-delayOf(k))+"s";idle.appendChild(h("i","ig-ls-cast"));

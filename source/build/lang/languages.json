@@ -1,0 +1,10 @@
+[
+  {"c": "en", "n": "English", "e": "English", "l": "en-GB", "h": "en"},
+  {"c": "fr", "n": "Français", "e": "French", "l": "fr-FR", "h": "fr"},
+  {"c": "ht", "n": "Kreyòl", "e": "Haitian Creole", "l": "fr-HT", "h": "ht"},
+  {"c": "es", "n": "Español", "e": "Spanish", "l": "es-ES", "h": "es"},
+  {"c": "pt", "n": "Português", "e": "Portuguese", "l": "pt-BR", "h": "pt-BR"},
+  {"c": "it", "n": "Italiano", "e": "Italian", "l": "it-IT", "h": "it"},
+  {"c": "nl", "n": "Nederlands", "e": "Dutch", "l": "nl-NL", "h": "nl"},
+  {"c": "de", "n": "Deutsch", "e": "German", "l": "de-DE", "h": "de"}
+]

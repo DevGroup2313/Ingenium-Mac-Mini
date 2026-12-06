@@ -95,7 +95,7 @@ function quiet(){try{if(window.IngSupport&&!IngSupport.sc.on("inbox"))return tru
   try{if(window.IngQuiet&&IngQuiet.isOpen())return true;}catch(e){}/* R154: the shared quiet screen */
   var q=$("quietScreen");return !!(q&&!q.hidden);}
 
-var TC=ThoughtCloud.create({app:"ingenium",prefix:"ing_tc_",fab:function(){return $("fabPark");},list:list,save:function(){try{saveState();}catch(e){}},
+var TC=ThoughtCloud.create({app:"ingenium",lang:function(){try{return window.IngLang&&IngLang.lang()==="fr"?"fr":"en";}catch(e){return "en";}},prefix:"ing_tc_",fab:function(){return $("fabPark");},list:list,save:function(){try{saveState();}catch(e){}},
   uid:function(){try{return uid();}catch(e){return "t"+Date.now().toString(36);}},toast:toast,
   night:function(){return document.body.getAttribute("data-theme")==="night";},calm:calm,quiet:quiet,places:PLACES,suggest:suggest,onChange:refresh,
   placeholder:"A thought, a task, a worry: let it go"});

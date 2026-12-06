@@ -88,7 +88,7 @@ function apply(low){var b=document.body;if(!b)return;
 window.addEventListener("keydown",function(e){if(e.ctrlKey&&!e.altKey&&!e.metaKey&&(e.key==="."||e.code==="Period")&&!SC.on("inbox")){e.preventDefault();e.stopImmediatePropagation();
   toast("The Inbox is switched off. Focus, Your supports, turns it back on.");}},true);
 
-var SC=SupportCore.create({app:"ingenium",appName:function(){try{return ingAppName();}catch(e){return "Ingenium";}},
+var SC=SupportCore.create({app:"ingenium",lang:function(){try{return window.IngLang&&IngLang.lang()==="fr"?"fr":"en";}catch(e){return "en";}},appName:function(){try{return ingAppName();}catch(e){return "Ingenium";}},
   store:function(){return STORE;},save:function(){try{saveState();}catch(e){}},
   night:function(){return document.body.getAttribute("data-theme")==="night";},
   still:function(){return document.body.getAttribute("data-motion")==="minimal";},

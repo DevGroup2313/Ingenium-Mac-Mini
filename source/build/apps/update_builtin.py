@@ -2,7 +2,8 @@
 # 2026) adds Lakay, her store's app, at her word: "I want its latest build embedded into Ingenium just like my other apps so that I can
 # continue working on it and developing it further."
 # Usage:  python3 -I update_builtin.py path/to/a_page.html [more pages ...]
-# Each page is recognised as The Forge, Inkwell, Carpe Diem or Lakay (in any order, any of them); for each one given, writes beside this
+# Each page is recognised as The Forge, Inkwell, Carpe Diem, Lakay, Phaistos or Nexus (8.36: the last two, with --date key=YYYY-MM-DD,
+# since their pages name no date) (in any order, any of them); for each one given, writes beside this
 # file builtin/<key>.html.gz (the page exactly as given, compressed) and its line in builtin/builtin.json (its version, build, date, size,
 # SHA-256 fingerprint and file name). The copies not given stay as they are. Lakay's latest page is app/Lakay.html in its repositories
 # (Lakay-Windows, Lakay-Mac, Lakay-Apps); its mark's layers come from apps/lakay_mark.py.
@@ -67,8 +68,29 @@ def lakay(text):
     return {"key": "lakay", "title": "Lakay", "version": m.group(1), "build": "", "date": d.group(1) if d else "", "color": c.group(1).lower() if c else ""}
 
 
+def phaistos(text):
+    """8.36: Phaistos, her app made from Ingenium's Gift edition (make_phaistos.py), known by its phaistos-build line and its title.
+    Its page names no date of its own: the date is given (--date phaistos=YYYY-MM-DD, its release's)"""
+    m = re.search(r'<meta name="phaistos-build" content="([\d.]+)"', text[:400000])
+    if not m or not re.search(r"<title>\s*Phaistos\b", text[:400000]):
+        sys.exit("this does not look like Phaistos's page (no phaistos-build line, or no Phaistos title)")
+    return {"key": "phaistos", "title": "Phaistos", "version": m.group(1), "build": "", "date": "", "color": "#a8843e"}
+
+
+def nexus(text):
+    """8.36: Nexus, her app, known by its title and the version its page names (<meta name="version">); its date is given, as Phaistos's"""
+    m = re.search(r'<meta name="version" content="([\d.]+)"', text[:400000])
+    if not m or not re.search(r"<title>\s*Nexus\s*</title>", text[:400000]):
+        sys.exit("this does not look like Nexus's page (no version line, or no Nexus title)")
+    return {"key": "nexus", "title": "Nexus", "version": m.group(1), "build": "", "date": "", "color": "#2d4cab"}
+
+
 def which(text):
     head = text[:400000]
+    if re.search(r'<meta name="phaistos-build"', head):
+        return phaistos
+    if re.search(r"<title>\s*Nexus\s*</title>", head) and re.search(r'<meta name="version"', head):
+        return nexus
     if re.search(r'<meta name="lakay-build"', head[:40000]):
         return lakay
     if re.search(r"<title>Inkwell\b", head[:20000]):
@@ -77,7 +99,7 @@ def which(text):
         return forge
     if "window.CD_BUILD" in text and title(text).startswith("Carpe Diem"):
         return carpediem
-    sys.exit("this page is none of The Forge, Inkwell, Carpe Diem or Lakay")
+    sys.exit("this page is none of The Forge, Inkwell, Carpe Diem, Lakay, Phaistos or Nexus")
 
 
 meta = {}
@@ -85,12 +107,22 @@ try:
     meta = json.load(open(os.path.join(OUT, "builtin.json")))
 except (OSError, ValueError):
     pass
-if len(sys.argv) < 2:
-    sys.exit("usage: python3 -I update_builtin.py path/to/a_page.html [more pages ...]")
-for path in sys.argv[1:]:
+args, dates = sys.argv[1:], {}
+while "--date" in args:  # 8.36: --date key=YYYY-MM-DD, for a page that names no date of its own (Phaistos, Nexus)
+    i = args.index("--date")
+    k, _, d = args[i + 1].partition("=")
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", d):
+        sys.exit("--date wants key=YYYY-MM-DD")
+    dates[k] = d
+    del args[i:i + 2]
+if not args:
+    sys.exit("usage: python3 -I update_builtin.py [--date key=YYYY-MM-DD ...] path/to/a_page.html [more pages ...]")
+for path in args:
     raw = open(path, "rb").read()
     text = raw.decode("utf-8", errors="replace")
     info = which(text)(text)
+    if info["key"] in dates:
+        info["date"] = dates[info["key"]]
     info.update(size=len(raw), sha256=hashlib.sha256(raw).hexdigest(), name=os.path.basename(path))
     gz = gzip.compress(raw, compresslevel=9, mtime=0)
     open(os.path.join(OUT, info["key"] + ".html.gz"), "wb").write(gz)

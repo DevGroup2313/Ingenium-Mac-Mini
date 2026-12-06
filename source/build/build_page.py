@@ -1606,6 +1606,34 @@ edit('libDetect=function(text){var s=String(text||""),head=s.slice(0,600000),t=(
      '  if(/<meta name="lakay-build"/i.test(head.slice(0,40000))||/^Lakay\\b/i.test(t))return "lakay";\n'
      '  if(/^Clavis\\b/i.test(t)&&/CLAVIS\\s*\\|\\s*Copyright/.test(head.slice(0,4000)))return "clavis";\n',
      "7.65 the library's later reading knows Lakay and Clavis")
+
+# ---- 8.36 (6 December 2026): Phaistos and Nexus among her apps, in the master edition, as Lakay (6.55) and Clavis (7.65) are. Her words
+#      (6 December 2026): "The apps still have not been updated inside of Ingenium even though I have made this request numerous times and
+#      Phaistos and Nexus are still missing from the apps list inside of the app". The cause, traced: the app library lists only the apps
+#      LIB_KEYS names (libApps and the Your apps card in the base page, libKeys in modules/r240.js), and neither app was named there, so
+#      no copy of either could ever be listed, kept by hand or carried. Now the library names both, knows their pages (Phaistos by its
+#      phaistos-build line, Nexus by its title and its version line; neither test can match its own words in this page, which name no
+#      number in their quotes) and reads their versions there. The master edition carries their latest pages (apps/builtin, from
+#      apps/update_builtin.py) and modules/r120.js keeps them on first start; no other edition carries or names them as her apps
+#      (editions.py, _no_phaistos_nexus) ----
+edit('var LIB_KEYS=["cd","forge","inkwell","ingenium","lakay","clavis"],LIB_NAMES={cd:"Carpe Diem",forge:"The Forge",inkwell:"Inkwell",ingenium:"Ingenium",lakay:"Lakay",clavis:"Clavis"};',
+     'var LIB_KEYS=["cd","forge","inkwell","ingenium","lakay","clavis","phaistos","nexus"],LIB_NAMES={cd:"Carpe Diem",forge:"The Forge",inkwell:"Inkwell",ingenium:"Ingenium",lakay:"Lakay",clavis:"Clavis",phaistos:"Phaistos",nexus:"Nexus"};',
+     "8.36 Phaistos and Nexus in the app library's list")
+edit('  if(/<title>\\s*Clavis\\b/i.test(head.slice(0,40000))&&/CLAVIS\\s*\\|\\s*Copyright/.test(head.slice(0,4000)))return "clavis";\n',
+     '  if(/<title>\\s*Clavis\\b/i.test(head.slice(0,40000))&&/CLAVIS\\s*\\|\\s*Copyright/.test(head.slice(0,4000)))return "clavis";\n'
+     '  if(/<meta name="phaistos-build" content="[\\d.]+"/i.test(head))return "phaistos";\n'
+     '  if(/<title>\\s*Nexus\\s*<\\/title>/i.test(head.slice(0,40000))&&/<meta name="version" content="[\\d.]+"/i.test(head.slice(0,40000)))return "nexus";\n',
+     "8.36 Phaistos and Nexus pages known by name")
+edit('  if(key==="clavis"&&(m=/<meta name="version" content="(\\d+)"/.exec(s.slice(0,40000))))return m[1];\n',
+     '  if(key==="clavis"&&(m=/<meta name="version" content="(\\d+)"/.exec(s.slice(0,40000))))return m[1];\n'
+     '  if(key==="phaistos"&&(m=/<meta name="phaistos-build" content="([\\d.]+)"/.exec(s.slice(0,400000))))return m[1];\n'
+     '  if(key==="nexus"&&(m=/<meta name="version" content="([\\d.]+)"/.exec(s.slice(0,40000))))return m[1];\n',
+     "8.36 Phaistos's and Nexus's versions read from their pages")
+edit('  if(/^Clavis\\b/i.test(t)&&/CLAVIS\\s*\\|\\s*Copyright/.test(head.slice(0,4000)))return "clavis";\n',
+     '  if(/^Clavis\\b/i.test(t)&&/CLAVIS\\s*\\|\\s*Copyright/.test(head.slice(0,4000)))return "clavis";\n'
+     '  if(/<meta name="phaistos-build" content="[\\d.]+"/i.test(head)||/^Phaistos$/i.test(t))return "phaistos";\n'
+     '  if(/^Nexus$/i.test(t)&&/<meta name="version" content="[\\d.]+"/i.test(head.slice(0,40000)))return "nexus";\n',
+     "8.36 the library's later reading knows Phaistos and Nexus")
 # 7.65: the chat's Your apps card counted four apps; with Lakay (6.55) and Clavis it is six in the master edition, and in another edition only
 # what the person adds, so it counts none
 edit("<b>Your apps</b><span>The latest builds of your four apps, carried in this copy of Ingenium.</span>",
@@ -1807,6 +1835,15 @@ if editions.carries_apps(ED) and os.environ.get("ING_LEAN") != "1" and os.path.e
     _CLAVIS_MARK = json.load(open(os.path.join(HERE, "apps", "builtin", "clavis_mark.json")))
     _seals["clavis"] = _CLAVIS_MARK["seal"]["day"]
     _seals["clavisN"] = _CLAVIS_MARK["seal"]["night"]
+# 8.36: Phaistos's golden Phi (the logo its own page wears) and Nexus's gold knot round its sapphire (Nexus-Mac's art/logo, by day and
+# by night), each laid flat at 256 pixels, where they are carried: the master edition, not the lean copy The Forge carries
+_MORE_MARKS = {}
+for _mk in ("phaistos", "nexus"):
+    _mp = os.path.join(HERE, "apps", "builtin", _mk + "_mark.json")
+    if editions.carries_apps(ED) and os.environ.get("ING_LEAN") != "1" and os.path.exists(_mp):
+        _MORE_MARKS[_mk] = json.load(open(_mp))
+        _seals[_mk] = _MORE_MARKS[_mk]["seal"]["day"]
+        _seals[_mk + "N"] = _MORE_MARKS[_mk]["seal"]["night"]
 out = out[:_m.start(2)] + json.dumps(_seals) + out[_m.end(2):]
 
 MARK = '<script>/* R95: every part has now wrapped'
@@ -2257,6 +2294,9 @@ if "/*R107_LAYERS*/null" in blob:
         _lay.update(_LAKAY_MARK["layers"])
     if _CLAVIS_MARK and "clavis" in _bi:  # 7.65: Clavis's seal in its four layers (plate, rays, key, star), by day and by night
         _lay.update(_CLAVIS_MARK["layers"])
+    for _mk, _mm in _MORE_MARKS.items():  # 8.36: Phaistos's Phi and Nexus's knot, each one face that Ingenia and Lector stand in 3D
+        if _mk in _bi and "layers" in _mm:
+            _lay.update(_mm["layers"])
     blob = blob.replace("/*R107_LAYERS*/null", json.dumps(_lay))
 if "/*R107_MASTER*/null" in blob:
     blob = blob.replace("/*R107_MASTER*/null", json.dumps({"night": "data:image/png;base64," + _ms["night"]["b64"]}))  # by day the page uses ING_SEALS.master
@@ -2266,6 +2306,13 @@ out = editions.apply(out, ED)  # 6.2: the edition's own changes (editions.py)
 out = editions.strip(out, ED)  # 6.3: every edition without the code's comments (6.2: and, without Lector, nothing of it left)
 import names as _names  # 7.12: the pages' names on screen, Concordia and Adamas, in one place (names.py); What is new left as written
 out = _names.rename(out, ED)
+# ---- 8.36 (LINGUA, 5 December 2026): the app in the language the person chooses. Her words: "I want Ingenium and Phaistos to be translated
+#      to French, Haitian Creole, Spanish, Portuguese, Italian, Dutch and German. I want to add more languages down the line." Each language
+#      is one file keyed by the English line (lang/<code>.json), written in with lang/lingua.js right after the loading page (lang_build.py);
+#      modules/r434.js is where it is chosen. Written in after the names, so its lines meet the words as the page shows them ----
+import lang_build as _lang_build
+out, _langs = _lang_build.insert(out, ED)
+print("languages offered: " + ", ".join(_langs))
 if ED != "master":  # 6.8.1: and stores under its own name, first of all its scripts (storage_shim.py)
     import storage_shim as _ss
     _hi = out.lower().find('<meta charset="utf-8">')

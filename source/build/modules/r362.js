@@ -17,7 +17,7 @@ if(W.__ingGuest)return;
 try{if(typeof ING_EDITION==="string"&&ING_EDITION!=="master")return;}catch(e){}
 function norm(s){return String(s||"").trim().toLowerCase().replace(/\s+/g," ").replace(/^the /,"");}
 /* the apps this copy carries for her, in her order, by the library's own names */
-var ORDER=["cd","forge","ingenium","inkwell","lakay"];
+var ORDER=["cd","forge","ingenium","inkwell","lakay","clavis","phaistos","nexus"];  /* 8.36: Clavis, Phaistos and Nexus after Lakay */
 function carried(){var N=(typeof LIB_NAMES==="object"&&LIB_NAMES)||{},keys=[];
   [].forEach.call(D.querySelectorAll('script[id^="ing-builtin-"],[id^="ing-builtin-"]'),function(el){var k=el.id.replace(/^ing-builtin-/,"");
     if(/^[a-z0-9]{2,24}$/.test(k)&&N[k]&&keys.indexOf(k)<0)keys.push(k);});

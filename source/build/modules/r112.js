@@ -506,6 +506,9 @@ var DELAY={cd:0,forge:1.7,ingenium:3.4,inkwell:5.1};
 try{if(window.LIB_NAMES&&LIB_NAMES.lakay&&!APPS.lakay){APPS.lakay={name:LIB_NAMES.lakay,color:"#5c63c6"};DELAY.lakay=6.8;}}catch(e){}
 /* 7.65: and Clavis, her search engine (her words, 21 November 2026: "I want the app to be built into my master edition of Ingenium like the other apps"), in its own gold */
 try{if(window.LIB_NAMES&&LIB_NAMES.clavis&&!APPS.clavis){APPS.clavis={name:LIB_NAMES.clavis,color:"#b8862f"};DELAY.clavis=8.5;}}catch(e){}
+/* 8.36: and Phaistos, in the gold of its Phi, and Nexus, in the blue of its sapphire. Her words (6 December 2026): "Phaistos and Nexus are still missing from the apps list inside of the app" */
+try{if(window.LIB_NAMES&&LIB_NAMES.phaistos&&!APPS.phaistos){APPS.phaistos={name:LIB_NAMES.phaistos,color:"#a8843e"};DELAY.phaistos=10.2;}}catch(e){}
+try{if(window.LIB_NAMES&&LIB_NAMES.nexus&&!APPS.nexus){APPS.nexus={name:LIB_NAMES.nexus,color:"#2d4cab"};DELAY.nexus=11.9;}}catch(e){}
 /* 7.23: a repository is known as one of the family's apps by its record, else by its name, as r276 knows one brought from GitHub (a
    repository opened from the drive, or brought in from a file, carried no record of it, and an Inkwell made there wore a gold I) */
 function famOf(name){var n=String(name||"").toLowerCase();if(/offline[\s._-]*project/.test(n))return null;  /* the Offline Project gathers the apps: it is none of them (iconOf knows it by name) */
@@ -1090,7 +1093,7 @@ function libEntries(){var lib=libList(),keys=[],own=[],made=[],seen={};
   try{if(window.IngOffline&&typeof IngOffline.data==="function"&&IngOffline.data())keys.push("offline","offline3");}catch(e){}
   C.repos.forEach(function(r){var k=keyOf(r);if(k){own.push({k:k,r:r});seen[k]=1;}else made.push({k:null,r:r});});
   keys.forEach(function(k){if(seen[k])return;own.push({k:k,r:null,m:lib.filter(function(x){return x.key===k;})[0]||null});});
-  var order=["cd","forge","inkwell","lakay","clavis","ingenium","offline","offline3"];  /* 7.65: Clavis after Lakay */
+  var order=["cd","forge","inkwell","lakay","clavis","phaistos","nexus","ingenium","offline","offline3"];  /* 7.65: Clavis after Lakay; 8.36: Phaistos and Nexus after Clavis */
   own.sort(function(a,b){var x=order.indexOf(a.k),y=order.indexOf(b.k);return (x<0?99:x)-(y<0?99:y)||String(a.r?a.r.name:"").localeCompare(String(b.r?b.r.name:""));});
   made.sort(function(a,b){return String(a.r.name).localeCompare(String(b.r.name));});
   return {own:own,made:made};}

@@ -28,7 +28,7 @@ import base64, hashlib, io, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import no_purple as NP  # noqa: E402
-VERSION = "3.26"  # (3.20 withdrawn) the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
+VERSION = "3.27"  # (3.20 withdrawn) the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
 LEDE = "Your quiet place on this device to talk, write code and choose the minds that help you."
 # (the lettering a neutral charcoal: a brown-black turned olive by night on the large dark surfaces it also coloured)
 INK, INK2, INK3, SHADE = "#252525", "#555452", "#868480", "60,50,30"
@@ -508,6 +508,8 @@ def own_pictures(s, pic, log):
 
 # words that speak of purple, and names of purple things, where Phaistos shows them
 WORDS = [("Not sure what to do? Press the large purple key.", "Not sure what to do? Press the large yellow key."),
+         # 3.27: the Guide's line on a Code session still named a purple key
+         ("the purple key in the message box stops it", "the yellow key in the message box stops it"),
          ('OWN=["Trained in Mentes","Amethyst",', 'OWN=["Trained in Mentes","Onyx",'),
          ('["DeepSeek","Indigo",', '["DeepSeek","Slate",'),
          # 3.7: the name on the loading page, and wherever the page it is made from still wrote its own name in its markup
@@ -605,6 +607,103 @@ def replace_each(s, pairs, what, log):
     return s
 
 
+# 3.27 (5 December 2026): the languages (lang/lingua.js and lang/<code>.json, from Ingenium 8.36). Her words: "I want Ingenium and
+# Phaistos to be translated to French, Haitian Creole, Spanish, Portuguese, Italian, Dutch and German." The Gift edition carries each
+# language's lines keyed by their English, in the name it came with. Phaistos speaks of itself alone, so its lines are made again here
+# from the same files, and the blocks the Gift edition carries are set aside before any of Phaistos's own words are written (a word
+# changed in the page must never be changed inside a translation, which would then say what the page no longer says):
+#   - a line that names Ingenium names Phaistos, in its English and in each language (French writes "de Phaistos" where it wrote
+#     "d'Ingenium": the file's "elide"); the language layer knows the app by that name (APP0), and runtime.js reads each line as Phaistos
+#     says it (IngLang.pre), so a line the page still writes in the old name, or of an orb or a desk, is looked for in Phaistos's words;
+#   - a line that names a thing Phaistos does not carry is left out, as each edition leaves them out (lang_build.WATCH);
+#   - Clavis is named only in the lines of the module that carries it at her word (modules/r430.js);
+#   - a line that speaks of a purple thing is left out: Phaistos shows none, so no translation of one stands in its page.
+LANG_BLOCK = re.compile(r'<script type="application/json" id="ing-lang-([A-Za-z-]+)">.*?</script>', re.S)
+PURPLE_WORD = re.compile(r"(?i)\b(?:purple|violet|violette|violets|violettes|lilac|lilas|lavender|lavande|mauve|mauves|amethyst|améthyste|"
+                         r"indigo|orchid|orchidée|pourpre|vyolèt|lila|lavand|mov)\b")
+
+
+def lift_languages(s):
+    """the language blocks the Gift edition carries, each set aside in a mark of its own (put back, as Phaistos's, by put_languages)"""
+    codes = []
+
+    def cut(m):
+        codes.append(m.group(1))
+        return "<!--PHX_LANG_%s-->" % m.group(1)
+    return LANG_BLOCK.sub(cut, s), codes
+
+
+def to_phaistos(t, elide=None):
+    for a, b in elide or []:
+        t = t.replace(a + "Ingenium", b + "Ingenium")
+    return re.sub(r"\bINGENIUM\b", "PHAISTOS", re.sub(r"\bIngenium\b", "Phaistos", t))
+
+
+def put_languages(s, codes, log):
+    sys.path.insert(0, os.path.dirname(HERE))
+    import lang_build as LB
+    r430 = open(os.path.join(os.path.dirname(HERE), "modules", "r430.js"), encoding="utf-8").read()
+    own = sorted({w.strip().rstrip(":").strip() for w in re.findall(r'"([^"\\]*Clavis[^"\\]*)"', r430)} - {"Clavis"}, key=len, reverse=True)
+    named = LB._named(s)
+    absent = [w for w in LB.WATCH if w not in named and w != "Clavis"] + ["Ingenium", "INGENIUM"]
+
+    def fit(k, v, el):
+        """the line as Phaistos carries it, or None"""
+        k2, v2 = to_phaistos(k), to_phaistos(v, el)
+        if not LB._keep(k2 + v2, absent) or PURPLE_WORD.search(k2) or PURPLE_WORD.search(v2):
+            return None
+        # a line that still names it in other letters (a file's name, ingenium.html) is one Phaistos's page never shows: left out,
+        # so no translation of it can name the app
+        if re.search(r"(?i)ingenium", k2 + v2):
+            return None
+        if ("Clavis" in k2 or "Clavis" in v2) and not any(k2 == o or k2.startswith(o + " ") or k2.startswith(o + ":") for o in own):
+            return None
+        return k2, v2
+    for code in codes:
+        d = LB.load(code)
+        if d is None:
+            sys.exit("make_phaistos.py: the Gift edition carries lang/%s.json, which is not there" % code)
+        LB.check(code, d)
+        el = d.get("elide")
+        out = {"x": {}, "g": {}, "p": []}
+        left = 0
+        # Phaistos's own lines (those of the files that name Phaistos) stand over a line renamed to the same English
+        for mine in (False, True):
+            for part in ("x", "g"):
+                for k, v in (d.get(part) or {}).items():
+                    if ("Phaistos" in k) != mine:
+                        continue
+                    kv = fit(k, v, el)
+                    if kv:
+                        out[part][kv[0]] = kv[1]
+                    else:
+                        left += 1
+        pats, seen = [], set()
+        for mine in (True, False):   # (the first pattern that fits a line is the one read: Phaistos's own first)
+            for k, v in d.get("p") or []:
+                if ("Phaistos" in k) != mine:
+                    continue
+                kv = fit(k, v, el)
+                if not kv:
+                    left += 1
+                elif kv[0] not in seen:
+                    seen.add(kv[0])
+                    pats.append(list(kv))
+        out["p"] = pats
+        for k in ("num", "time", "dates", "pad", "elide", "dnum"):
+            if k in d:
+                out[k] = d[k]
+        j = json.dumps(out, ensure_ascii=False, separators=(",", ":"))
+        if re.search(r"(?i)ingenium", j):
+            sys.exit("make_phaistos.py: lang/%s.json: a line still names Ingenium in Phaistos's words" % code)
+        j = j.replace("</", "<\\/").replace("<!--", "<\\u0021--")
+        mark = "<!--PHX_LANG_%s-->" % code
+        s = once(s, mark, '<script type="application/json" id="ing-lang-%s">%s</script>' % (code, j), "the place of the %s lines" % code)
+        log("  the %s lines in Phaistos's words: %d whole, %d in pieces, %d with changing parts (%d left out)"
+            % (code, len(out["x"]), len(out["g"]), len(out["p"]), left))
+    return s
+
+
 def home_help(s, log):
     """3.10: Help on Home speaks of Phaistos's own Home (the welcome card's box, its keys, the four rooms, where you left off, the Golden
     Tripod), each "Show me" pointing at it. The page it is made from spoke of its own Home, hidden in Phaistos: rooms and apps Phaistos does
@@ -672,6 +771,11 @@ def build(gift, out, key="phi", log=print):
     if not m or m.group(1) != "gift":
         sys.exit("make_phaistos.py: Phaistos is made from the Gift edition alone (this page is %r)" % (m.group(1) if m else None))
     v = re.search(r'var ING_VERSION="([0-9.]+)"', s).group(1)
+    # 3.27: the languages set aside before any word of the page is changed (put back as Phaistos's own by put_languages, at the end)
+    s, lang_codes = lift_languages(s)
+    if lang_codes:
+        s = once(s, 'var APP0 = "Ingenium";', 'var APP0 = "Phaistos";', "the language layer's name for the app")
+    log("  the languages set aside, to be written again in Phaistos's words: %s" % (", ".join(lang_codes) or "none (a Gift edition older than 8.36)"))
     # 3.26 (5 December 2026): from Ingenium 8.34 the Gift edition names Clavis nowhere, not even in its code (editions._no_clavis): the
     # stores a backup leaves out, the reason it gives for each, and the browser's private tab. Phaistos carries Clavis at her word (r430,
     # below), so these three come back as the editions that carry Clavis have them, and what Clavis keeps stays on the device, out of
@@ -870,6 +974,7 @@ def build(gift, out, key="phi", log=print):
     log("  Clavis %s: carried for the browser's search (%d KB), checked against builtin.json" % (cm["version"], len(cgz) // 1024))
     s = (s[:i] + '<style id="phaistos-design">' + design + '</style>\n<script id="phaistos-phl">' + phl.replace("</", "<\\/") + "</script>\n<script id=\"phaistos-run\">"
          + run.replace("</script", "<\\/script") + "</script>\n" + s[i:])
+    s = put_languages(s, lang_codes, log)
     # 3.25 (4 December 2026): until 3.24 this guard took away every run of letters and digits before it looked (B64 matches any word),
     # so it could never find a name. Base64 is now taken away only in runs of 100 characters or more, as the pictures and packed files
     # are. Lakay is looked for in any letters; Clavis by its name as a person reads it (Clavis, CLAVIS), since the browser's own code
@@ -878,7 +983,8 @@ def build(gift, out, key="phi", log=print):
     bare = re.sub(LONG64, "", s).lower()
     # 3.14: Clavis is named where Phaistos carries it at her word (its page and astrolabe, r430, and What is new), and nowhere else
     allowed = re.sub(r'<script type="text/plain" id="wb-clavis-page"[^>]*>[^<]*</script>|<script type="application/json" id="wb-clavis-seal">[^<]*</script>'
-                     r'|<style id="r430-css">[\s\S]*?\["p430"\]="running";\}catch\(_\)\{\}\s*</script>|var NEW=\[[\s\S]*?\]\];', "", s)
+                     r'|<style id="r430-css">[\s\S]*?\["p430"\]="running";\}catch\(_\)\{\}\s*</script>|var NEW=\[[\s\S]*?\]\];'
+                     r'|<script type="application/json" id="ing-lang-[A-Za-z-]+">[\s\S]*?</script>', "", s)   # 3.27: r430's own lines, translated
     bare_c = re.sub(LONG64, "", allowed)
     for w, rx, src in (("Lakay", r"(?<![a-z0-9+/])lakay", bare), ("Clavis", r"(?<![A-Za-z0-9+/])(?:Clavis|CLAVIS)", bare_c)):
         hit = re.search(rx, src)
