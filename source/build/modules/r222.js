@@ -281,6 +281,8 @@ function help(){var P=W.IngHelp&&IngHelp.pages;if(!P||typeof P!=="object")return
 
 /* ================= 5. the Guide: what is new, Folders, the Career Studio, the models ================= */
 var NEW=[
+  ["8.37", "French and Haitian Creole now cover every line found in the app, where 8.36 covered about four lines in five. A list of names, such as the apps in your library, is joined as each language joins one."],
+  ["8.37", "The Quiet Screen speaks the language you chose: its words, the name of each city and the line said about it, in English, French or Haitian Creole."],
   ["8.36", "Your app library carries the latest build of each of your apps: Carpe Diem 1096, The Forge 659, Inkwell 7.53, Lakay 27 and Clavis 187, and now Phaistos 3.27 and Nexus 0.9 as well. Phaistos and Nexus stand with your other apps wherever your apps are listed: the app library, Lector, Fabrica, Home and Ingenia, each with its own logo by day and by night.", "master"],
   ["8.36", "The Offline Project's demonstrations are made again from The Forge 659 and from Carpe Diem's Public sample 1093.", "master"],
   ["8.36", "Clavis, the search engine and browser Ingenium carries, is now its build 187."],

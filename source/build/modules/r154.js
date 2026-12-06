@@ -34,17 +34,29 @@ function inbox(){try{if(window.IngSupport&&!IngSupport.sc.on("inbox"))return nul
 /* the cities for the far shore (thoughts/quiet_v3/places.py writes this part at each build, and the cities' pictures after this
    module, each read only when it is shown) */
 /*ING_QUIET_PLACES*/
+/* 8.37: the screen's own words in the language chosen (English, French or Haitian Creole; thoughts/quiet_v3/places.py writes them
+   at each build): the breathing words, the last words and the city key's, set each time it opens, so a language chosen meanwhile is
+   followed; the cities' names and lines follow it too (places above) */
+var QW=/*ING_QUIET_WORDS*/{};
+function qlang(){try{var c=window.IngLang&&IngLang.lang();return c==="fr"||c==="ht"?c:"en";}catch(e){return "en";}}
+function qwords(){try{var c=qlang(),w=QW[c]||QW.en;if(!w||!QS||!QS.words)return;for(var k in w)if(w.hasOwnProperty(k))QS.words[k]=w[k];
+  /* once built, its keys keep the words they were made with: they are given the language chosen since */
+  var r=$("ingQuiet");if(!r||r.__qlang===c)return;r.__qlang=c;r.setAttribute("aria-label",w.name);
+  var big=r.querySelector(".qsc-big");if(big)big.textContent=w.big;var bk=$("ingQuiet-back");if(bk)bk.textContent=w.back;
+  var ct=$("ingQuiet-catch");if(ct)ct.textContent=w.thought;var sk=$("ingQuiet-sound");
+  if(sk){var tn=null;for(var i=sk.childNodes.length-1;i>=0;i--)if(sk.childNodes[i].nodeType===3){tn=sk.childNodes[i];break;}
+    var st=String(w.sound).replace(/^\S+\s+/,"");if(tn)tn.nodeValue=st;}}catch(e){}}
 var QS=QuietScreen.create({id:"ingQuiet",night:night,still:still,tc:inbox,world:"starlit",places:places,place:"city",
   hold:{toast:function(){return $("sc-toast");},replay:function(h){try{IngSupport.sc.toast(h,9000,true);}catch(e){}},
     after:function(){try{var t=inbox();if(t&&t.tick)t.tick();}catch(e){}}},
   onOpen:function(){try{if(typeof refreshLayerState==="function")refreshLayerState();}catch(e){}},
   onClose:function(){try{if(typeof refreshLayerState==="function")refreshLayerState();}catch(e){}},
   returnTo:function(){var k=$("fabQuiet");if(seen(k))return k;var w=document.querySelector("#fxCalmCard .fx-quiet");return seen(w)?w:null;}});
-window.IngQuiet={open:function(){QS.open();},close:function(){QS.close();},isOpen:function(){return QS.isOpen();},screen:QS};
+window.IngQuiet={open:function(){qwords();QS.open();},close:function(){QS.close();},isOpen:function(){return QS.isOpen();},screen:QS};
 /* every way in (the leaf, Focus, the support module, the tour) calls quietOpen by name; the leaf was bound to the older one */
-window.quietOpen=function(){QS.open();};window.quietClose=function(){QS.close();};
+window.quietOpen=function(){qwords();QS.open();};window.quietClose=function(){QS.close();};
 try{quietOpen=window.quietOpen;quietClose=window.quietClose;}catch(e){}
-function bind(){var k=$("fabQuiet");if(k&&k.__r154!==1){k.onclick=function(e){if(e){e.preventDefault();e.stopPropagation();}QS.open();};k.__r154=1;}}
+function bind(){var k=$("fabQuiet");if(k&&k.__r154!==1){k.onclick=function(e){if(e){e.preventDefault();e.stopPropagation();}qwords();QS.open();};k.__r154=1;}}
 bind();if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",bind);[600,2500].forEach(function(ms){setTimeout(bind,ms);});
 })();
 ;try{window.__ingParts["p75"]="running";}catch(_){}

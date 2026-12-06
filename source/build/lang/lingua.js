@@ -54,7 +54,7 @@
     try { return JSON.parse(tcGet(e)); } catch (x) { return null; }
   }
   /* {w}: a person's own words in a line (a name they gave), kept exactly as written and never looked up */
-  var PH = { "#": "(\\d+(?:[.,:\\u00a0\\u202f]\\d+)*)", n: "(\\d{1,3}(?:,\\d{3})*(?:\\.\\d+)?|\\d+(?:\\.\\d+)?)", s: "(.+?)", w: "(.+?)", q: "([\\u201c\"\\u2018'][^\\u201d\"\\u2019]*[\\u201d\"\\u2019'])", d: null, t: "(\\d{1,2}:\\d{2}(?:\\s?[AaPp]\\.?[Mm]\\.?)?|\\d{1,2}\\s?[AaPp]\\.?[Mm]\\.?)" };
+  var PH = { "#": "(\\d+(?:[.,:\\u00a0\\u202f]\\d+)*)", n: "(\\d{1,3}(?:,\\d{3})*(?:\\.\\d+)?|\\d+(?:\\.\\d+)?)", s: "(.+?)", w: "(.+?)", l: "(.+?)", q: "([\\u201c\"\\u2018'][^\\u201d\"\\u2019]*[\\u201d\"\\u2019'])", d: null, t: "(\\d{1,2}:\\d{2}(?:\\s?[AaPp]\\.?[Mm]\\.?)?|\\d{1,2}\\s?[AaPp]\\.?[Mm]\\.?)" };
   function load(c) {
     DATA = null; X = {}; G = {}; GS = []; SK = {}; PB = {}; PS = {}; PA = []; CACHE = new Map(); MISS = {};
     if (c === "en") return;
@@ -69,8 +69,8 @@
       var en = pr[0], to = pr[1];
       /* a line whose only changing parts are numbers is found at once by its shape */
       if (/^[^{}]*(?:\{[#n]\d*\}[^{}]*)+$/.test(en) && !/\d/.test(en.replace(/\{[#n]\d*\}/g, ""))) { SK[en.replace(/\{[#n]\d*\}/g, "\u0001")] = { en: en, to: to, names: (en.match(/\{[#n]\d*\}/g) || []) }; return; }
-      var names = [], rx = "^" + en.split(/(\{[#nsqdtw]\d*\})/).map(function (part) {
-        var m = /^\{([#nsqdtw])(\d*)\}$/.exec(part); if (!m) return esc(part);
+      var names = [], rx = "^" + en.split(/(\{[#nsqdtwl]\d*\})/).map(function (part) {
+        var m = /^\{([#nsqdtwl])(\d*)\}$/.exec(part); if (!m) return esc(part);
         names.push(part); return m[1] === "d" ? "(" + DATE_RX + ")" : PH[m[1]];
       }).join("") + "$";
       var o; try { o = { rx: new RegExp(rx), names: names, to: to }; } catch (e) { return; }
@@ -133,6 +133,20 @@
   }
 
   /* ---------- one English line, in the language chosen; null when the language has none for it ---------- */
+  /* 8.37: a list of names ("Carpe Diem 1096, The Forge 659 and Nexus 0.9", {l}) joined as the language joins one: each name read as
+     a line of its own (a version after it kept as it is), and the last two joined by the file's "and" */
+  function list(v) {
+    var and = (DATA && DATA.and) || "and", i = v.lastIndexOf(" and "), last = i > 0 ? v.slice(i + 5) : null;
+    var items = (last == null ? v : v.slice(0, i)).split(", ");
+    if (last != null) items.push(last);
+    items = items.map(function (it) {
+      var r = look(it, 1); if (r != null) return r;
+      var m = /^(.*\S)\s(\d[\w.]*)$/.exec(it); if (m) { var nm = look(m[1], 1); if (nm != null) return nm + " " + m[2]; }
+      return it;
+    });
+    if (last == null || items.length < 2) return items.join(", ");
+    return items.slice(0, -1).join(", ") + " " + and + " " + items[items.length - 1];
+  }
   function fill(o, caps) {
     var out = o.to;
     o.names.forEach(function (nm, i) {
@@ -141,6 +155,7 @@
       else if (k === "d") r = date(v);
       else if (k === "t") r = time(v);
       else if (k === "s") { var tv = look(v, 1); r = tv != null ? tv : v; }
+      else if (k === "l") r = list(v);
       if (/\d\}$/.test(nm)) out = out.split(nm).join(r); else out = out.replace(nm, function () { return r; });
     });
     return out;

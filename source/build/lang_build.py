@@ -9,7 +9,9 @@ adding one is one more file. Each file holds its lines keyed by the English line
   g      sentences drawn in pieces, each piece in its place: {"Press {1} to keep it.": "Appuyez sur {1} pour la garder."}
   p      lines with changing parts: [["Part {#} of {#}", "Partie {#} sur {#}"]]; {#} a number as written, {n} a quantity (written as the
          language writes numbers), {s} words (translated when they are a line of their own), {q} words in quotes, {d} a date and {t} a
-         time (both written as the language writes them); two of a kind are numbered ({s1}, {s2}) and may change places
+         time (both written as the language writes them), {l} a list of names (8.37: each name read as a line of its own, the
+         last two joined by the file's "and"); two of a kind are numbered ({s1}, {s2}) and may change places
+  and    the word that joins the last two names of a list ("et", "ak")
   num    how numbers are written (dec, grp, four: whether a four-figure number is grouped)
   time   how a time is written ({H}:{M})
   dates  the months, the days and the forms of a date ({W} {D} {M} {Y})
@@ -23,7 +25,7 @@ LANG = os.path.join(HERE, "lang")
 # names some editions do not carry: a line that names one is left out of an edition whose page does not name it
 WATCH = ["Lector", "Clavis", "Carpe Diem", "The Forge", "Forge", "Inkwell", "Lakay", "Tabula", "Abacus", "Imago", "Scriba", "Fontes",
          "Vocatio", "Fabrica", "Career Studio", "Author Studio", "Phaistos", "Nexus", "Yannie"]
-PH = re.compile(r"\{(?:[#nsqdtw]\d*|\d+)\}")
+PH = re.compile(r"\{(?:[#nsqdtwl]\d*|\d+)\}")
 
 
 def languages():
@@ -79,7 +81,7 @@ def data_for(code, page):
     out = {"x": {k: v for k, v in (d.get("x") or {}).items() if _keep(k + v, absent)},
            "g": {k: v for k, v in (d.get("g") or {}).items() if _keep(k + v, absent)},
            "p": [pr for pr in (d.get("p") or []) if _keep(pr[0] + pr[1], absent)]}
-    for k in ("num", "time", "dates", "pad", "elide", "dnum"):
+    for k in ("num", "time", "dates", "pad", "elide", "dnum", "and"):
         if k in d:
             out[k] = d[k]
     return out

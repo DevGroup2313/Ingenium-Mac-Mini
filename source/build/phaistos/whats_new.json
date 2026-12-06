@@ -2,6 +2,14 @@
   "_about": "Phaistos's own What is new, newest first, in Phaistos's own words (it names no other app). make_phaistos.py puts it in place of the list the page it is made from carries, and makes nothing when the version it makes has no line here, or a line names a later version.",
   "lines": [
     [
+      "3.28",
+      "French and Haitian Creole now cover every line found in the app, where 3.27 covered about four lines in five. A list of names is joined as each language joins one."
+    ],
+    [
+      "3.28",
+      "The Quiet Screen speaks the language you chose: its words, the name of each city and the line said about it, in English, French or Haitian Creole."
+    ],
+    [
       "3.27",
       "Clavis, the search engine and browser inside Phaistos, is now its build 187."
     ],
