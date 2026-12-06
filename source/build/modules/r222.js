@@ -281,6 +281,13 @@ function help(){var P=W.IngHelp&&IngHelp.pages;if(!P||typeof P!=="object")return
 
 /* ================= 5. the Guide: what is new, Folders, the Career Studio, the models ================= */
 var NEW=[
+  ["8.38", "The Quiet Screen has a sound of its own for each city, soft and low: its own instrument over the breathing chord, its own water (the sea, a river, a lake or the falls), and by night or by day a few far creatures. A change of city, or the hour turning night to day, fades one sound into the next."],
+  ["8.38", "The whole Quiet Screen answers a press: on the water, rings spread from where you pressed; on the lantern, it rocks and a ring spreads from under it; in the sky, a star falls. With the sound on, each has its own soft sound."],
+  ["8.38", "The elven valley joins the Quiet Screen's cities: across the lake, the elven halls glow among six waterfalls under the moon."],
+  ["8.38", "Númenor joins them as well: across the harbour, the island kingdom's white tower keeps its silver light under the stars."],
+  ["8.38", "In French, the Quiet Screen's key for coming back now reads \"Je reviens\", which suits anyone."],
+  ["8.38", "For a computer without internet, the copy with the models now carries Velox, and Scriba's model is published beside it as a file of its own: the two together had grown too large for one download. Under Models, Add a model takes the file in and knows it as Scriba, even when the download was given a mark such as (1)."],
+  ["8.38", "Your app library carries Clavis 190, whose Quiet Screen now has each place's own sound, answers a press on the scene and has the elven valley among its places."],
   ["8.37", "French and Haitian Creole now cover every line found in the app, where 8.36 covered about four lines in five. A list of names, such as the apps in your library, is joined as each language joins one."],
   ["8.37", "The Quiet Screen speaks the language you chose: its words, the name of each city and the line said about it, in English, French or Haitian Creole."],
   ["8.36", "Your app library carries the latest build of each of your apps: Carpe Diem 1096, The Forge 659, Inkwell 7.53, Lakay 27 and Clavis 187, and now Phaistos 3.27 and Nexus 0.9 as well. Phaistos and Nexus stand with your other apps wherever your apps are listed: the app library, Lector, Fabrica, Home and Ingenia, each with its own logo by day and by night.", "master"],

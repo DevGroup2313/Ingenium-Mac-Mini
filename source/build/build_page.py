@@ -2153,8 +2153,9 @@ def _modtext(m):
         t = open(os.path.join(HERE, "thoughts", "quiet_screen.html"), encoding="utf-8").read().rstrip("\n") + "\n" + t
         # 8.35: version 3.2 of the screen, with the cities rendered in 3D for its far shore (thoughts/quiet_v3: places.py and the
         # pictures in lands/): the list in the module's place for it, and each city's pictures after it, as a block of their own
-        if t.count("/*ING_QUIET_PLACES*/") != 1 or "v:3,rev:2" not in t:
-            sys.exit("modules/r154.js: the quiet screen of version 3.2, or the place for its cities, is not there once")
+        # 8.38: version 3.3 (each place's own sound; the whole scene answers a press)
+        if t.count("/*ING_QUIET_PLACES*/") != 1 or "v:3,rev:3" not in t:
+            sys.exit("modules/r154.js: the quiet screen of version 3.3, or the place for its cities, is not there once")
         sys.path.insert(0, os.path.join(HERE, "thoughts", "quiet_v3"))
         import places as _qp
         _lands = os.path.join(HERE, "thoughts", "quiet_v3", "lands")

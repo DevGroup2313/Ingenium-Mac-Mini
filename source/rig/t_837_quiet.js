@@ -9,7 +9,7 @@ let pass = 0, fail = 0;
 const ok = (c, m, d) => { console.log((c ? 'PASS ' : 'FAIL ') + m + (c || d === undefined ? '' : '  ' + String(d).slice(0, 300))); c ? pass++ : fail++; };
 const WANT = {
   en: { big: 'Nothing needs doing right now.', back: 'I am ready to come back', city: 'Thebes', and: ' and Nexus 0.9.' },
-  fr: { big: 'Rien n’est à faire pour l’instant.', back: 'Je suis prêt à revenir', city: 'Thèbes', and: ' et Nexus 0.9.' },
+  fr: { big: 'Rien n’est à faire pour l’instant.', back: 'Je reviens', city: 'Thèbes', and: ' et Nexus 0.9.' },
   ht: { big: 'Pa gen anyen pou fè kounye a.', back: 'Mwen pare pou m retounen', city: 'Tèb', and: ' ak Nexus 0.9.' },
 };
 const LIST = 'Built into this Ingenium: Carpe Diem 1096, The Forge 659 and Nexus 0.9. They are kept here on first start, checked against their fingerprints. A newer copy you add yourself always stays.';
