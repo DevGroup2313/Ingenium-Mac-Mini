@@ -448,6 +448,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -- "$RUNNER_TEMP/${APP_FILE}-${{ matrix.zip }}.zip" "${APP_FILE}-${{ matrix.zip }}.zip"
-          if [ -d "dist/${APP_FILE}.app/Contents/Resources/models" ]; then set -- "$@" "$RUNNER_TEMP/${APP_FILE}-${{ matrix.zip }}-with-models.zip" "${APP_FILE}-${{ matrix.zip }}-with-models.zip"; fi
           # R74: the name used before the app alone became the main download is retired
-          OBSOLETE="${APP_FILE}-${{ matrix.zip }}-no-model.zip" bash tools/publish_release.sh Mac "$@"
+          GONE="${APP_FILE}-${{ matrix.zip }}-no-model.zip"
+          # 8.38: GitHub refuses a file of 2 GiB. 8.37's copy with the models was 2,149,677,956 bytes even without the folder search,
+          # and both Mac jobs stopped here after the app alone was published. As on Windows, the copy with the models goes up only
+          # below 2,140,000,000 bytes (the summary says); when it does not, an older copy is taken off the release (R74), so it is
+          # never mistaken for this build's.
+          if [ -d "dist/${APP_FILE}.app/Contents/Resources/models" ]; then
+            SZ=$(stat -f%z "$RUNNER_TEMP/${APP_FILE}-${{ matrix.zip }}-with-models.zip")
+            if [ "$SZ" -le 2140000000 ]; then set -- "$@" "$RUNNER_TEMP/${APP_FILE}-${{ matrix.zip }}-with-models.zip" "${APP_FILE}-${{ matrix.zip }}-with-models.zip"
+            else echo "::warning::The copy with the models is $SZ bytes, over GitHub's limit: it is not published this time"; GONE="$GONE ${APP_FILE}-${{ matrix.zip }}-with-models.zip"; fi
+          fi
+          OBSOLETE="$GONE" bash tools/publish_release.sh Mac "$@"
