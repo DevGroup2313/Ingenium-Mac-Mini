@@ -197,6 +197,28 @@ def move_to(x, y):
     Quartz.CGEventPost(Quartz.kCGHIDEventTap, ev)
 
 
+def click_at(x, y):
+    import Quartz
+    for t in (Quartz.kCGEventLeftMouseDown, Quartz.kCGEventLeftMouseUp):
+        ev = Quartz.CGEventCreateMouseEvent(None, t, (x, y), Quartz.kCGMouseButtonLeft)
+        Quartz.CGEventPost(Quartz.kCGHIDEventTap, ev)
+        time.sleep(0.06)
+
+
+def click_el(sel):
+    r = target_rect(sel)
+    if not r or r[2] < 2 or r[3] < 2:
+        say("nothing to click at %s" % sel)
+        return False
+    s = page_to_screen(r[0] + r[2] / 2, r[1] + r[3] / 2)
+    if not s:
+        return False
+    move_to(*s)
+    time.sleep(0.15)
+    click_at(*s)
+    return True
+
+
 def js(code, default=None):
     try:
         return webview.windows[0].evaluate_js(code)
@@ -316,17 +338,26 @@ def main():
             say("the app's page did not get ready")
             return
         time.sleep(2)
+        js(COUNTERS)
+        # the first start's own questions answered as she would: the terms agreed, the protection put off, the door passed
         js("""(function(){var cb=[].slice.call(document.querySelectorAll('input[type=checkbox]')).find(function(c){return c.offsetParent&&/agree/i.test((c.closest('label')||c.parentNode).innerText||'');});if(cb&&!cb.checked)cb.click();return true;})()""")
         time.sleep(0.4)
         js("""(function(){var k=[].slice.call(document.querySelectorAll('button')).find(function(x){return x.offsetParent&&/^\\s*I agree\\s*$/i.test(x.innerText);});if(k)k.click();return true;})()""")
         time.sleep(3)
+        for _ in range(3):
+            left = js("""(function(){var s=document.getElementById('secAsk');if(!s||s.hidden||!s.getClientRects().length)return 'none';var ks=[].slice.call(s.querySelectorAll('button'));
+              var k=ks.find(function(b){return /not now|later|skip|without|no thanks|continue/i.test(b.textContent);});if(k){var t=k.textContent.trim();k.click();return 'answered: '+t.slice(0,40);}s.hidden=true;return 'hidden: '+ks.map(function(b){return b.textContent.trim().slice(0,24);}).join(' | ');})()""")
+            say("the first start's protection prompt: %s" % left)
+            time.sleep(1.5)
+            if left == "none":
+                break
         js("""(function(){var o=document.querySelector('.sio-orb[data-p="owner"]');if(o){o.click();return true;}var k=[].slice.call(document.querySelectorAll('button')).find(function(x){return x.textContent.trim()==='Enter'&&x.offsetParent;});if(k)k.click();return true;})()""")
         time.sleep(4)
         js("(function(){try{tourEnd();}catch(e){}try{go('home');}catch(e){}return true;})()")
         time.sleep(3)
-        js(COUNTERS)
-        phase("A. the app's Home, before the browser was ever opened", "#addNote")
-        js("(function(){try{go('browser');}catch(e){}return true;})()")
+        say("over the middle of the window: %s" % js("(function(){var e=document.elementFromPoint(innerWidth/2,innerHeight/2);return e?(e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(typeof e.className==='string'&&e.className?'.'+e.className.split(' ').slice(0,2).join('.'):'')):null;})()"))
+        phase("A. the app's Home, before the browser was ever opened (the Chat key of the side bar)", '.dock .nav-btn[data-page="chat"]')
+        click_el('.dock .nav-btn[data-page="browser"]')     # the browser opened as she opens it: a real click on its key
         if not until("!!(window.IngBrowser&&IngBrowser.view()==='home'&&document.querySelector('#page-browser .wb-start'))", 30):
             say("the browser's Home did not show")
         time.sleep(4)
@@ -336,11 +367,11 @@ def main():
             on_main(FIXES[FIX])
             time.sleep(1)
             phase("B2. the same, after the remedy '%s'" % FIX, sel)
-        js("(function(){var k=document.querySelector('#page-browser .wb-new');if(k)k.click();return !!k;})()")
+        click_el("#page-browser .wb-new")
         time.sleep(2)
-        js("(function(){var k=document.querySelector('#page-browser .wb-home');if(k)k.click();return !!k;})()")
+        click_el("#page-browser .wb-home")
         time.sleep(3)
-        phase("C. the browser's Home again, after a New tab and back to Home", sel)
+        phase("C. the browser's Home again, after a New tab and back to Home (real clicks)", sel)
         return
     js(COUNTERS)
     phase("A. the page, before the tab host", "#t")

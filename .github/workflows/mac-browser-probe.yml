@@ -24,7 +24,7 @@ jobs:
   probe:
     name: Move the pointer over the page, before and after the tab host
     runs-on: macos-15
-    timeout-minutes: 40
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v5
 
@@ -41,14 +41,14 @@ jobs:
         timeout-minutes: 4
         run: python source/rig/mac_browser/probe.py minimal "$RUNNER_TEMP/pp" || true
 
-      - name: A small page, remedies tried after the set-up
-        timeout-minutes: 10
-        run: |
-          for f in tracking key hide; do PROBE_FIX=$f python source/rig/mac_browser/probe.py minimal "$RUNNER_TEMP/pp" || true; done
-
       - name: The app's own page, its browser opened as she opens it
-        timeout-minutes: 18
+        timeout-minutes: 8
         run: python source/rig/mac_browser/probe.py real "$RUNNER_TEMP/pp" "$GITHUB_WORKSPACE/ingenium.html" || true
+
+      - name: The app's own page, remedies tried once the browser is open
+        timeout-minutes: 24
+        run: |
+          for f in tracking key hide; do PROBE_FIX=$f python source/rig/mac_browser/probe.py real "$RUNNER_TEMP/pp" "$GITHUB_WORKSPACE/ingenium.html" || true; done
 
       - name: What the page heard
         if: always()
