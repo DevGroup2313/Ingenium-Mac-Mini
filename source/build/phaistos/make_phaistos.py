@@ -728,6 +728,48 @@ def home_help(s, log):
     return s
 
 
+# 3.27 (5 December 2026): the Quiet Screen of version 3.2 with its cities (from Ingenium 8.35): a paper lantern on the water and, across it, a
+# city rendered in 3D. Phaistos shows it in its own colours, the elven night in navy and pale gold (thoughts/quiet_v3/palettes.js, the same
+# lists Carpe Diem's and the Forge's builds read), and first the Minoan town across the bay (Phaistos was a Minoan palace); every other city is
+# in the list. The starlit city brings its own sky, whose colours the page writes as colours (and so are moved off purple with the rest); its
+# northern lights also mix in two colours the shader writes as numbers (a rose-lilac lower edge and an indigo top), which no reading of the
+# page's colours finds: here a warm champagne and a clear blue, and every colour a shader writes is then read for purple (quiet_check).
+QUIET_CALL = 'var QS=QuietScreen.create({id:"ingQuiet",night:night,still:still,tc:inbox,world:"starlit",places:places,place:"city",'
+AURORA = (("vec3(1.0,0.76,0.97)", "vec3(1.0,0.90,0.70)"), ("vec3(0.36,0.33,0.98)", "vec3(0.30,0.46,0.86)"))
+VEC3 = re.compile(r"vec3\(\s*([0-9]*\.?[0-9]+)\s*,\s*([0-9]*\.?[0-9]+)\s*,\s*([0-9]*\.?[0-9]+)\s*\)")
+
+
+def quiet(s, log):
+    pj = open(os.path.join(os.path.dirname(HERE), "thoughts", "quiet_v3", "palettes.js"), encoding="utf-8").read()
+    order = json.loads(re.search(r"var QSC_ORDER = (\[[^\]]*\])", pj).group(1))
+    m = re.search(r"phaistos:\s*\{\s*night:\s*qscLook\((\[[^\]]*\])\),\s*day:\s*qscLook\((\[[^\]]*\])\)", pj)
+    if not m:
+        sys.exit("make_phaistos.py: thoughts/quiet_v3/palettes.js has no look for Phaistos")
+    night, day = (json.loads(m.group(k)) for k in (1, 2))
+    if len(night) != len(order) or len(day) != len(order):
+        sys.exit("make_phaistos.py: Phaistos's Quiet Screen look does not have its %d colours" % len(order))
+    look = json.dumps({"night": dict(zip(order, night)), "day": dict(zip(order, day))}, separators=(",", ":"))
+    s = once(s, QUIET_CALL, QUIET_CALL.replace('world:"starlit",places:places,place:"city",',
+                                               'look:%s,world:"elven",places:places,place:"minoan",' % look), "the Quiet Screen's call")
+    for a, b in AURORA:
+        s = once(s, a, b, "a colour of the northern lights (%s)" % a)
+    log("  the Quiet Screen in Phaistos's navy and pale gold, the Minoan town first; the northern lights' own two colours off purple   3")
+    return s
+
+
+def quiet_check(s):
+    """every colour the Quiet Screen's shaders write as numbers (vec3 of three values from 0 to 1), read for purple"""
+    i, j = s.find('<style id="qsc-css">'), s.find("window.QuietScreen={create:create")
+    if i < 0 or j < i or s.count('<style id="qsc-css">') != 1:
+        sys.exit("make_phaistos.py: the Quiet Screen's module was not found once in the page")
+    bad = []
+    for m in VEC3.finditer(s, i, j):
+        v = [float(x) for x in m.groups()]
+        if max(v) <= 1.0 and NP.is_purple(*(round(x * 255) for x in v)):
+            bad.append((m.group(0), m.start()))
+    return bad
+
+
 def whats_new(s, log):
     """3.7: Phaistos's own What is new (whats_new.json) in place of the list the Gift edition carries (which spoke of another app's
     versions and had stopped long before); nothing is made when this version has no line, or a line names a later version. Her words
@@ -812,6 +854,7 @@ def build(gift, out, key="phi", log=print):
     s = replace_each(s, WORDS, "words", log)
     s = papers(s, log)
     s = whats_new(s, log)
+    s = quiet(s, log)
     # 3.7: About shows Phaistos's own version (it showed the number of the edition Phaistos is made from, so Phaistos read as a version
     # of another app); the build number beside it is Phaistos's own too (refresh_apps.py stamps 3.7.<day>.<run>)
     vl = 'function ingVersionLine(){var n=ingBuildNo();return "Version "+ING_VERSION+'
@@ -991,6 +1034,11 @@ def build(gift, out, key="phi", log=print):
         if hit:
             sys.exit("make_phaistos.py: %s is named in the app (%r); Phaistos carries nothing of hers"
                      % (w, src[max(0, hit.start() - 60):hit.start() + 40]))
+    gl = quiet_check(s)
+    if gl:
+        for what, at in gl[:20]:
+            log("  purple left in a shader: %s at %d" % (what, at))
+        sys.exit("make_phaistos.py: %d purples left in the shaders; Phaistos is not written" % len(gl))
     left = NP.check(s)
     if left:
         for what, at in left[:40]:
