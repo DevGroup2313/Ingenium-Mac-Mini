@@ -18,6 +18,7 @@
    whole where WebKit drew its light softly. Only in Safari's engine (WebKit: her Mac, iPhone and iPad), where it was measured to help; in
    Chrome's (her Windows laptop's web view, the Fire tablet), measured without a graphics chip it cost more, so there the seal is as it
    was, as it is where a browser cannot turn a drawing on its own (Safari before 14.1).
+   8.39 (7 December 2026): Home's orbs drift smooth on the graphics chip, never in steps (see driftCheck and modules/r439.js).
    7.18 (her words, 16 November 2026: "Yes, fix the larger seals the same way next and continue working on my requests."): every seal of
    its kind, not the top bar's alone: Home's (132 px), Concordia's (70) and Vocatio's (53) as well. Their shadows are read from each
    seal's own style (a head may set its own) and its own light filter, and drawn again when the theme changes. A press on those seals
@@ -165,6 +166,10 @@ function driftCheck(o){var A=cssAnim(o.d);
   if(A===o.A&&A.playState!=="running"&&o.M&&A.effect.getTiming().duration===o.dur)return;
   var kf=keyframes(A.animationName,"x");if(!kf){driftOff(o);return;}
   var tm=A.effect.getTiming(),ease=String(getComputedStyle(o.d).animationTimingFunction||"linear"),ct=o.M?o.M.currentTime:(A.currentTime||0);
+  /* 8.39: a drift in steps (Home's orbs: 600 steps a minute, to spare the processor where the drawing moves it) is handed to the graphics
+     chip smooth. A Mac's chip cannot take a stepped motion, so its processor moved each of the six orbs at every step (see modules/r439.js);
+     each step was about a tenth of a pixel, too small to be seen, so the drift looks as it did. */
+  if(/^step/.test(ease))ease="linear";
   if(A!==o.A||A.playState==="running")ct=A.currentTime||0;else if(o.M&&o.dur)ct=(o.M.currentTime%o.dur)/o.dur*tm.duration;
   if(o.M){try{o.M.cancel();}catch(e){}}
   var frames=kf.map(function(f){return {offset:f.offset,translate:(f.x/o.V*100).toFixed(4)+"% 0",easing:ease};});

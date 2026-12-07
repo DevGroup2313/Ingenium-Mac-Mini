@@ -39,9 +39,12 @@ jobs:
           sw_vers
           sysctl -n machdep.cpu.brand_string hw.ncpu hw.memsize || true
 
-      - name: The page as released, opened as the Mac app opens it
+      # The fourth form: GitHub's Mac has Reduce motion on, so the third probe saw Home nearly still. Here the page moves as it moves for
+      # her (HEAT_MOTION=normal: its words for reduced motion turned into a size no window has), and its parts are stilled one at a
+      # time, the graphics chip's motions with them (HEAT_PLAN=v3). The candidate is also opened under the Mac's own setting.
+      - name: The page as released, with motion on, opened as the Mac app opens it
         timeout-minutes: 25
-        run: python source/rig/mac_heat/heat.py "$RUNNER_TEMP/heat" "$GITHUB_WORKSPACE" ingenium.html || true
+        run: HEAT_LABEL=released_normal HEAT_MOTION=normal HEAT_PLAN=v3 HEAT_KINDS=0 python source/rig/mac_heat/heat.py "$RUNNER_TEMP/heat" "$GITHUB_WORKSPACE" ingenium.html || true
 
       - name: The candidate, the page built from this commit's sources (source/rig/mac_heat/make_page.py)
         id: cand
@@ -49,10 +52,15 @@ jobs:
         continue-on-error: true
         run: python source/rig/mac_heat/make_page.py "$RUNNER_TEMP/cand"
 
-      - name: The candidate, opened as the Mac app opens it (at its own address, so its store starts empty)
+      - name: The candidate, with motion on (at its own address, so its store starts empty)
         if: steps.cand.outcome == 'success'
         timeout-minutes: 25
-        run: HEAT_LABEL=candidate HEAT_PORT=17954 HEAT_KINDS=0 python source/rig/mac_heat/heat.py "$RUNNER_TEMP/heat" "$RUNNER_TEMP/cand" ingenium.html || true
+        run: HEAT_LABEL=candidate_normal HEAT_PORT=17954 HEAT_MOTION=normal HEAT_PLAN=v3 HEAT_KINDS=0 python source/rig/mac_heat/heat.py "$RUNNER_TEMP/heat" "$RUNNER_TEMP/cand" ingenium.html || true
+
+      - name: The candidate, under the Mac's own setting (Reduce motion on), at a third address
+        if: steps.cand.outcome == 'success'
+        timeout-minutes: 25
+        run: HEAT_LABEL=candidate_system HEAT_PORT=17955 HEAT_MOTION=system HEAT_PLAN=v3 HEAT_KINDS=0 python source/rig/mac_heat/heat.py "$RUNNER_TEMP/heat" "$RUNNER_TEMP/cand" ingenium.html || true
 
       - name: What the Mac counted
         if: always()

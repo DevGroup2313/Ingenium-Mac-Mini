@@ -30,6 +30,12 @@ OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else "out")
 SITE = os.path.abspath(sys.argv[2] if len(sys.argv) > 2 else ".")
 NAME = sys.argv[3] if len(sys.argv) > 3 else "ingenium.html"
 LABEL = os.environ.get("HEAT_LABEL", "")
+# HEAT_MOTION=normal: the page is served and run as on a Mac whose Reduce motion is off (GitHub's Mac has it on, so the third probe found
+# Home nearly still: the seals' parts, the orbs and the stars are stilled under reduced motion). The page's own words for reduced motion
+# are turned into a size no window has, in its styles and in its scripts, so it moves as it moves for her.
+MOTION = os.environ.get("HEAT_MOTION", "system")
+# HEAT_PLAN=v3: Home's parts stilled one at a time, the graphics chip's motions too (modules/r306.js), in place of the seal's kinds
+PLAN = os.environ.get("HEAT_PLAN", "seal")
 os.makedirs(OUT, exist_ok=True)
 REPORT = open(os.path.join(OUT, "report%s.txt" % (("_" + LABEL) if LABEL else "")), "w", encoding="utf-8")
 T0 = time.time()
@@ -49,6 +55,37 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
     def end_headers(self):
         self.send_header("Cache-Control", "no-store")
         super().end_headers()
+
+    def do_GET(self):
+        if MOTION == "normal" and self.path.split("?")[0].lstrip("/") == NAME:
+            data = neutral_page()
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+            return
+        return super().do_GET()
+
+
+_NEUTRAL = {}
+RM = [(rb"\(\s*prefers-reduced-motion\s*:\s*reduce\s*\)", b"(min-width: 99999px)"),
+      (rb"\(\s*prefers-reduced-motion\s*:\s*no-preference\s*\)", b"(min-width: 0px)"),
+      (rb"\(\s*prefers-reduced-motion\s*\)", b"(min-width: 99999px)")]
+
+
+def neutral_page():
+    """the page with its words for reduced motion turned into a size no window has (styles and scripts alike)"""
+    if "b" not in _NEUTRAL:
+        import re as _re
+        data = open(os.path.join(SITE, NAME), "rb").read()
+        n = 0
+        for pat, rep in RM:
+            data, k = _re.subn(pat, rep, data)
+            n += k
+        _NEUTRAL["b"] = data
+        _NEUTRAL["n"] = n
+    return _NEUTRAL["b"]
 
 
 # The Mac app's own address (17953). The candidate is served at another (HEAT_PORT=17954): a page's storage is kept by its address, so
@@ -139,6 +176,13 @@ def share(a, b, secs):
 
 W = {"w": None}
 
+MOTION_JS = r"""(function(){try{var mm=window.matchMedia;if(!mm||window.__heatMM)return;window.__heatMM=1;
+window.__heatRealReduce=mm.call(window,'(prefers-reduced-motion: reduce)').matches;
+window.matchMedia=function(q){q=String(q);if(/prefers-reduced-motion/.test(q)){q=q.replace(/\(\s*prefers-reduced-motion\s*:\s*reduce\s*\)/g,'(min-width: 99999px)')
+.replace(/\(\s*prefers-reduced-motion\s*:\s*no-preference\s*\)/g,'(min-width: 0px)').replace(/\(\s*prefers-reduced-motion\s*\)/g,'(min-width: 99999px)');}
+return mm.call(window,q);};}catch(e){}})();"""
+REAL_JS = r"""(function(){try{if(window.__heatRealReduce===undefined)window.__heatRealReduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}})();"""
+
 # the page's timers and frames, counted by where they were set (a script the web view runs before any of the page's own)
 COUNT = r"""(function(){if(window.__heatT)return;var H=window.__heatT={on:false,t:{},r:{}};
 function site(){var s=(new Error().stack||'').split('\n');return s.slice(2,4).map(function(x){return x.replace(/^.*?@/,function(m){return m;}).replace(/https?:\/\/[^\/]+\/[^:]*?([^\/:]+):(\d+):(\d+)/,'$1:$2:$3').slice(0,90);}).join(' < ');}
@@ -157,7 +201,8 @@ def inject():
         done = []
         for bv in list(BrowserView.instances.values()):
             ucc = bv.webview.configuration().userContentController()
-            ucc.addUserScript_(WebKit.WKUserScript.alloc().initWithSource_injectionTime_forMainFrameOnly_(COUNT, 0, True))
+            src = (MOTION_JS if MOTION == "normal" else REAL_JS) + COUNT
+            ucc.addUserScript_(WebKit.WKUserScript.alloc().initWithSource_injectionTime_forMainFrameOnly_(src, 0, True))
             done.append(1)
         say("the counting script is in place (%d web view)" % len(done))
     except Exception as e:  # noqa: BLE001
@@ -273,42 +318,9 @@ def style(css):
     time.sleep(1.5)
 
 
-def run():
-    time.sleep(1)
-    from PyObjCTools import AppHelper
-    AppHelper.callAfter(inject)
-    time.sleep(1.5)
-    W["w"].load_url("http://127.0.0.1:%d/%s" % (PORT, NAME))
-    time.sleep(2)
-    say("macOS %s, pywebview %s" % (subprocess.run(["sw_vers", "-productVersion"], capture_output=True, text=True).stdout.strip(),
-                                    getattr(__import__("webview"), "__version__", "?")))
-    a = procs()
-    t = time.time()
-    if not wait("window.__ingReady===true", 300):
-        say("the page never said it was ready")
-        return
-    say("ready after %.1f s" % (time.time() - t))
-    js(WATCH)
-    js("(function(){var x=[].slice.call(document.querySelectorAll('button')).find(function(e){return e.textContent.trim()==='Enter'&&e.offsetParent});if(x)x.click();try{tourEnd()}catch(e){}return 1})()")
-    ok = wait("!!window.__ingBuiltin", 420, 1.0)
-    dt = time.time() - t
-    b = procs()
-    st = js("JSON.stringify(window.__ingBuiltin||null)")
-    lag = js("JSON.stringify((window.__heat||{}).lag||[])") or "[]"
-    L = json.loads(lag)
-    say("1. the first opening: the apps it carries kept after %.1f s (%s)" % (dt, "done" if ok else "not done"))
-    say("   kept: %s" % st)
-    say("   the page stalled %d times over 60 ms, %.1f s in all, the longest %d ms" % (len(L), sum(L) / 1000.0, max(L) if L else 0))
-    say("   through the app's side: %s" % json.dumps(BRIDGE))
-    say("   %s" % json.dumps(share(a, b, dt)))
-    js(UNWATCH)
-    time.sleep(4)
-    page = js("(function(){var p=[].slice.call(document.querySelectorAll('[id^=\"page-\"]')).filter(function(e){return e.offsetParent});return p.map(function(e){return e.id}).join(',')})()")
-    say("2. Home while she is there (kept awake, nothing pressed); page shown: %s" % page)
-    cz = json.loads(js(CENSUS) or "{}")
-    say("   the animations running (%s), by name, what they move, where:" % cz.get("running"))
-    for line in (cz.get("groups") or [])[:40]:
-        say("     " + line[:200])
+
+def seal_stages():
+    """the second and third probes' stages: Home's parts stilled one at a time, the seal taken apart, and the kinds of motion"""
     stage("   as it is", 25)
     # The first probe stilled one part at a time and nothing changed until all was stilled. So here everything is stilled but one
     # part: if a single small motion (the bell alone) costs as much as all of them, the cost is the page's own work for each frame,
@@ -372,6 +384,120 @@ def run():
                "document.body.appendChild(d);}d.innerHTML=h;return 1;})(%s)" % json.dumps(html))
             stage("   kind: " + label, 20)
         js("(function(){var d=document.getElementById('heatk');if(d)d.remove();return 1;})()")
+
+
+STATE = r"""JSON.stringify({realReduce:window.__heatRealReduce,pageReduce:matchMedia('(prefers-reduced-motion: reduce)').matches,
+motion:document.body.getAttribute('data-motion'),vendor:navigator.vendor,gc:!!window.IngSealGC,
+seal:window.IngSealGC?IngSealGC.state():null,drifts:window.IngSealGC?IngSealGC.drifts():null})"""
+# each running motion by name, what it moves, its easing, and whether the page's own style (css) or a script (js) moves it
+CENSUS3 = r"""(function(){var an=document.getAnimations?document.getAnimations().filter(function(a){return a.playState==='running';}):[];
+function vis(e){try{var r=e.getBoundingClientRect();if(r.width<1||r.height<1||r.bottom<0||r.top>innerHeight)return false;var c=getComputedStyle(e);return c.visibility!=='hidden'&&c.display!=='none';}catch(x){return false;}}
+function where(e){var p=e.closest&&e.closest('[id^="page-"]');var x=e;while(x&&x.parentElement&&x.parentElement!==document.body)x=x.parentElement;
+  return (p?p.id:'-')+' / '+(x?(x.tagName.toLowerCase()+(x.id?'#'+x.id:'')+(typeof x.className==='string'&&x.className?'.'+x.className.trim().split(/\s+/)[0]:'')):'?');}
+var g={};an.forEach(function(a){var e=a.effect&&a.effect.target;if(!e)return;var pr='',ez='';try{var f=a.effect.getKeyframes();var s={},z={};f.forEach(function(k){for(var p in k)if(['offset','computedOffset','easing','composite'].indexOf(p)<0)s[p]=1;if(k.easing)z[k.easing]=1;});
+  pr=Object.keys(s).join(',');z[a.effect.getTiming().easing]=1;ez=Object.keys(z).filter(function(x){return x!=='linear';}).join('/')||'linear';}catch(x){}
+  var css=a.animationName!==undefined||a.transitionProperty!==undefined;
+  var k=(css?'css ':'js ')+(a.animationName||a.transitionProperty||'')+(a.effect.pseudoElement||'')+' ['+pr+'] '+ez+' '+e.tagName.toLowerCase()+(e.ownerSVGElement?' (in svg)':'')+' '+(vis(e)?'seen':'unseen')+' @ '+where(e);g[k]=(g[k]||0)+1;});
+return JSON.stringify({running:an.length,groups:Object.keys(g).sort(function(a,b){return g[b]-g[a];}).map(function(k){return g[k]+'x '+k;})});})()"""
+# the motions scripts move (the graphics chip's, modules/r306.js) held: those outside sel (inside=false) or inside it (inside=true)
+HOLD = r"""(function(sel,inside){var n=0;document.getAnimations().forEach(function(a){if(a.animationName!==undefined||a.transitionProperty!==undefined)return;
+  var t=a.effect&&a.effect.target,m=!!(sel&&t&&t.closest&&t.closest(sel)),hold=inside?m:!m;
+  if(!hold){if(a.__heatHeld){a.__heatHeld=0;try{a.play();}catch(e){}}return;}
+  if(a.playState==='running'){a.pause();a.__heatHeld=1;}if(a.__heatHeld)n++;});return n;})(%s,%s)"""
+FREE = r"""(function(){var n=0;document.getAnimations().forEach(function(a){if(a.__heatHeld){a.__heatHeld=0;try{a.play();}catch(e){}n++;}});return n;})()"""
+
+
+def stage3(label, css, hold, secs=25):
+    """one stage of v3: the page's styles stilled but sel (css), the scripts' motions held as asked (hold: None, or (sel, inside))"""
+    style(css)
+    js(FREE)
+    code = (HOLD % (json.dumps(hold[0]), "true" if hold[1] else "false")) if hold else None
+    held = js(code) if code else 0
+    a = procs()
+    t = time.time()
+    while time.time() - t < secs:
+        awake()
+        if code:
+            js(code)
+        time.sleep(1.5)
+    dt = time.time() - t
+    b = procs()
+    say("%-56s %s%s" % (label, json.dumps(share(a, b, dt)), ("  (%s held)" % held) if code else ""))
+
+
+def v3_home():
+    """Home under motion as she has it: everything, nothing, then one part at a time, the graphics chip's motions held with the rest"""
+    say("   the page's state: %s" % js(STATE))
+    cz = json.loads(js(CENSUS3) or "{}")
+    say("   every motion running (%s): css or js, its name, what it moves, its easing, where:" % cz.get("running"))
+    for line in (cz.get("groups") or [])[:60]:
+        say("     " + line[:220])
+    P = "{animation-play-state:paused!important}"
+
+    def only(sel):
+        n = ":not(%s):not(%s *)" % (sel, sel)
+        return "*%s,*%s::before,*%s::after%s" % (n, n, n, P)
+
+    def but(sel):
+        return "%s,%s *,%s *::before,%s *::after%s" % (sel, sel, sel, sel, P)
+
+    ALL = "*,*::before,*::after" + P
+    for label, css, hold in [
+        ("   as it is", "", None),
+        ("   nothing moving", ALL, ("", False)),
+        ("   only the top bar moving (its seal, the status dots)", only(".topbar"), (".topbar", False)),
+        ("   only the seals' parts (on the graphics chip)", ALL, (".isl", False)),
+        ("   only Home's orbs moving (their sway, lift and drift)", only("#page-home .oxo"), ("#page-home .oxo", False)),
+        ("   only Home's stars moving", only("#page-home .ox-stars"), ("#page-home .ox-stars", False)),
+        ("   only the side keys moving (bell, look, timer, note)", only(".rail-btn"), (".rail-btn", False)),
+        ("   everything but Home's orbs", but("#page-home .oxo"), ("#page-home .oxo", True)),
+        ("   as it is, again", "", None),
+    ]:
+        stage3(label, css, hold)
+    style("")
+    js(FREE)
+
+
+def run():
+    time.sleep(1)
+    from PyObjCTools import AppHelper
+    AppHelper.callAfter(inject)
+    time.sleep(1.5)
+    W["w"].load_url("http://127.0.0.1:%d/%s" % (PORT, NAME))
+    time.sleep(2)
+    say("macOS %s, pywebview %s" % (subprocess.run(["sw_vers", "-productVersion"], capture_output=True, text=True).stdout.strip(),
+                                    getattr(__import__("webview"), "__version__", "?")))
+    a = procs()
+    t = time.time()
+    if not wait("window.__ingReady===true", 300):
+        say("the page never said it was ready")
+        return
+    say("ready after %.1f s" % (time.time() - t))
+    js(WATCH)
+    js("(function(){var x=[].slice.call(document.querySelectorAll('button')).find(function(e){return e.textContent.trim()==='Enter'&&e.offsetParent});if(x)x.click();try{tourEnd()}catch(e){}return 1})()")
+    ok = wait("!!window.__ingBuiltin", 420, 1.0)
+    dt = time.time() - t
+    b = procs()
+    st = js("JSON.stringify(window.__ingBuiltin||null)")
+    lag = js("JSON.stringify((window.__heat||{}).lag||[])") or "[]"
+    L = json.loads(lag)
+    say("1. the first opening: the apps it carries kept after %.1f s (%s)" % (dt, "done" if ok else "not done"))
+    say("   kept: %s" % st)
+    say("   the page stalled %d times over 60 ms, %.1f s in all, the longest %d ms" % (len(L), sum(L) / 1000.0, max(L) if L else 0))
+    say("   through the app's side: %s" % json.dumps(BRIDGE))
+    say("   %s" % json.dumps(share(a, b, dt)))
+    js(UNWATCH)
+    time.sleep(4)
+    page = js("(function(){var p=[].slice.call(document.querySelectorAll('[id^=\"page-\"]')).filter(function(e){return e.offsetParent});return p.map(function(e){return e.id}).join(',')})()")
+    say("2. Home while she is there (kept awake, nothing pressed); page shown: %s" % page)
+    cz = json.loads(js(CENSUS) or "{}")
+    say("   the animations running (%s), by name, what they move, where:" % cz.get("running"))
+    for line in (cz.get("groups") or [])[:40]:
+        say("     " + line[:200])
+    if PLAN == "v3":
+        v3_home()
+    else:
+        seal_stages()
     style("")
     counted("   as it is, the timers and frames (awake)", 25)
     # 3. typing in Home's box, as she types
