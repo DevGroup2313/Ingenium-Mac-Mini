@@ -23,7 +23,7 @@ jobs:
   probe:
     name: Open the page in a Mac web view and count its work
     runs-on: macos-15
-    timeout-minutes: 60
+    timeout-minutes: 110
     steps:
       - uses: actions/checkout@v5
 
@@ -41,14 +41,16 @@ jobs:
         timeout-minutes: 25
         run: python source/rig/mac_heat/heat.py "$RUNNER_TEMP/heat" "$GITHUB_WORKSPACE" ingenium.html || true
 
-      - name: A candidate page, when one is named (source/rig/mac_heat/candidate.txt names a release's page to fetch)
-        if: hashFiles('source/rig/mac_heat/candidate.txt') != ''
+      - name: The candidate, the page built from this commit's sources (source/rig/mac_heat/make_page.py)
+        id: cand
+        timeout-minutes: 35
+        continue-on-error: true
+        run: python source/rig/mac_heat/make_page.py "$RUNNER_TEMP/cand"
+
+      - name: The candidate, opened as the Mac app opens it (at its own address, so its store starts empty)
+        if: steps.cand.outcome == 'success'
         timeout-minutes: 25
-        run: |
-          URL="$(head -1 source/rig/mac_heat/candidate.txt)"
-          mkdir -p "$RUNNER_TEMP/cand"
-          curl -fsSL "$URL" -o "$RUNNER_TEMP/cand/page.zip" && (cd "$RUNNER_TEMP/cand" && unzip -q page.zip) || true
-          if [ -f "$RUNNER_TEMP/cand/ingenium.html" ]; then HEAT_LABEL=candidate python source/rig/mac_heat/heat.py "$RUNNER_TEMP/heat" "$RUNNER_TEMP/cand" ingenium.html || true; fi
+        run: HEAT_LABEL=candidate HEAT_PORT=17954 python source/rig/mac_heat/heat.py "$RUNNER_TEMP/heat" "$RUNNER_TEMP/cand" ingenium.html || true
 
       - name: What the Mac counted
         if: always()

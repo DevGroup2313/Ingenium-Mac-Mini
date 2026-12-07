@@ -1406,6 +1406,26 @@ edit("""var u8=new TextEncoder().encode(r.text);libTx("readwrite",function(s){re
      """var u8=new TextEncoder().encode(r.text);libSeal(id,u8).then(function(v){return libTx("readwrite",function(s){return s.put(v,id);});}).catch(function(){});return r.text;}""",
      "6.32 a page brought back from the disk copy is sealed as it is kept")
 
+# ---- 8.39 (7 December 2026): the heat of a version's first opening. Her words (7 December 2026): "As soon as I opened Ingenium, it
+#      started lagging and freezing inside of the app even when I am typing and my macbook's fan is just on full blast ... fix it at the
+#      root". Each app Ingenium carries was written twice as it was kept: into the page's store, and its whole text through the computer
+#      app's bridge to the disk (Phaistos alone 62 MB; some 170 MB for each new version). And a copy missing from the page's store was
+#      read back whole through the bridge, only to learn that it was there. An app the page carries needs no second copy, since the page
+#      can always keep it again; so a text given as a function (modules/r120.js gives one for the apps the page carries and for its own
+#      copy) is made, and written to the disk, only when the page's store would not keep it, and the same app again is checked by its
+#      count in the store, never by reading it back. A text given as it is (an app she adds) is written to both, as before. ----
+edit("""  var a=libShell(),p2=a?Promise.resolve().then(function(){return a.big_put(id,text);}).then(function(r){return !!(r&&r.ok!==false);},function(){return false;}):Promise.resolve(false);""",
+     """  var a=libShell();if(typeof text==="function"){var lazy=text;return p1.then(function(ok){if(ok)return true;
+    return (a?Promise.resolve().then(function(){return a.big_put(id,lazy());}).then(function(r){return !!(r&&r.ok!==false);},function(){return false;}):Promise.resolve(false))
+      .then(function(ok2){if(!ok2)throw new Error("this device would not keep it (its storage is full or switched off)");return true;});});}
+  var p2=a?Promise.resolve().then(function(){return a.big_put(id,text);}).then(function(r){return !!(r&&r.ok!==false);},function(){return false;}):Promise.resolve(false);""",
+     "8.39 an app the page carries goes through the bridge to the disk only when the page's store would not keep it")
+edit("""  if(cur&&cur.sha256===meta.sha256)return libText(key).then(""",
+     """  if(cur&&cur.sha256===meta.sha256&&typeof text==="function")return libTx("readonly",function(s){return s.count(cur.ref);})
+    .then(function(n){return n>0?"same":libPut(cur.ref,u8,text).then(function(){return "kept";});},function(){return libPut(cur.ref,u8,text).then(function(){return "kept";});});
+  if(cur&&cur.sha256===meta.sha256)return libText(key).then(""",
+     "8.39 the same app again, when the page carries it, is checked by its count in the store, never read back through the bridge")
+
 # ---- 6.33 (6 November 2026): Reset everything leaves nothing of the earlier desk behind. Found by rig/t_700d_lock_backup.js, which
 #      failed once in a full sweep: a seal of the desk still on its way when Reset was pressed was written after the reset had removed
 #      the desk, and the lock record came back from the sealed desk's head, so the fresh copy opened to the sign-in. rig/t_633_reset.js

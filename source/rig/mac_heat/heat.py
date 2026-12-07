@@ -51,7 +51,9 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
         super().end_headers()
 
 
-SERVER = http.server.ThreadingHTTPServer(("127.0.0.1", 17953), functools.partial(Quiet, directory=SITE))
+# The Mac app's own address (17953). The candidate is served at another (HEAT_PORT=17954): a page's storage is kept by its address, so
+# the candidate starts from an empty store, as the released page did, and the two first openings can be set side by side.
+SERVER = http.server.ThreadingHTTPServer(("127.0.0.1", int(os.environ.get("HEAT_PORT", "17953"))), functools.partial(Quiet, directory=SITE))
 PORT = SERVER.server_address[1]
 threading.Thread(target=SERVER.serve_forever, daemon=True).start()
 
@@ -137,6 +139,58 @@ def share(a, b, secs):
 
 W = {"w": None}
 
+# the page's timers and frames, counted by where they were set (a script the web view runs before any of the page's own)
+COUNT = r"""(function(){if(window.__heatT)return;var H=window.__heatT={on:false,t:{},r:{}};
+function site(){var s=(new Error().stack||'').split('\n');return s.slice(2,4).map(function(x){return x.replace(/^.*?@/,function(m){return m;}).replace(/https?:\/\/[^\/]+\/[^:]*?([^\/:]+):(\d+):(\d+)/,'$1:$2:$3').slice(0,90);}).join(' < ');}
+function add(o,k){o[k]=(o[k]||0)+1;}
+var st=window.setTimeout,si=window.setInterval,ra=window.requestAnimationFrame;
+window.setTimeout=function(f,d){if(H.on)add(H.t,'T'+(d|0)+' '+site());return st.apply(window,arguments);};
+window.setInterval=function(f,d){var k='I'+(d|0)+' '+site(),g=f,a=[].slice.call(arguments);a[0]=function(){if(H.on)add(H.t,k);return typeof g==='function'?g.apply(this,arguments):undefined;};return si.apply(window,a);};
+window.requestAnimationFrame=function(cb){if(H.on)add(H.r,'R '+((cb&&cb.name)||'')+' '+site());return ra.call(window,cb);};})();"""
+
+
+def inject():
+    """the counting script, given to the web view before the page is opened (pywebview's own web view, through PyObjC)"""
+    try:
+        import WebKit
+        from webview.platforms.cocoa import BrowserView
+        done = []
+        for bv in list(BrowserView.instances.values()):
+            ucc = bv.webview.configuration().userContentController()
+            ucc.addUserScript_(WebKit.WKUserScript.alloc().initWithSource_injectionTime_forMainFrameOnly_(COUNT, 0, True))
+            done.append(1)
+        say("the counting script is in place (%d web view)" % len(done))
+    except Exception as e:  # noqa: BLE001
+        say("the counting script could not be put in place: %r" % e)
+
+
+def counted(label, secs, keep_awake=True):
+    """the page's timers and frames for secs, by where they were set, the most frequent first"""
+    js("if(window.__heatT){__heatT.t={};__heatT.r={};__heatT.on=true;};1")
+    a = procs()
+    t = time.time()
+    while time.time() - t < secs:
+        if keep_awake:
+            awake()
+        time.sleep(1.5)
+    dt = time.time() - t
+    b = procs()
+    r = json.loads(js("(function(){if(!window.__heatT)return 'null';__heatT.on=false;return JSON.stringify({t:__heatT.t,r:__heatT.r});})()") or "null") or {}
+    say("%s: %s" % (label, json.dumps(share(a, b, dt))))
+    for kind in ("t", "r"):
+        items = sorted((r.get(kind) or {}).items(), key=lambda x: -x[1])[:18]
+        for k, n in items:
+            say("     %5.1f/s  %s" % (n / dt, k[:170]))
+
+
+CENSUS = r"""(function(){var an=document.getAnimations?document.getAnimations().filter(function(a){return a.playState==='running';}):[];
+function vis(e){try{var r=e.getBoundingClientRect();if(r.width<1||r.height<1||r.bottom<0||r.top>innerHeight)return false;var c=getComputedStyle(e);return c.visibility!=='hidden'&&c.display!=='none';}catch(x){return false;}}
+function where(e){var p=e.closest&&e.closest('[id^="page-"]');var x=e;while(x&&x.parentElement&&x.parentElement!==document.body)x=x.parentElement;
+  return (p?p.id:'-')+' / '+(x?(x.tagName.toLowerCase()+(x.id?'#'+x.id:'')+(typeof x.className==='string'&&x.className?'.'+x.className.trim().split(/\s+/)[0]:'')):'?');}
+var g={};an.forEach(function(a){var e=a.effect&&a.effect.target;if(!e)return;var pr='';try{var f=a.effect.getKeyframes();var s={};f.forEach(function(k){for(var p in k)if(['offset','computedOffset','easing','composite'].indexOf(p)<0)s[p]=1;});pr=Object.keys(s).join(',');}catch(x){}
+  var k=(a.animationName||a.transitionProperty||'anim')+(a.effect.pseudoElement||'')+' ['+pr+'] '+e.tagName.toLowerCase()+(e.ownerSVGElement?' (in svg)':'')+' '+(vis(e)?'seen':'unseen')+' @ '+where(e);g[k]=(g[k]||0)+1;});
+return JSON.stringify({running:an.length,groups:Object.keys(g).sort(function(a,b){return g[b]-g[a];}).map(function(k){return g[k]+'x '+k;})});})()"""
+
 
 def js(code, default=None):
     try:
@@ -183,6 +237,11 @@ def style(css):
 
 def run():
     time.sleep(1)
+    from PyObjCTools import AppHelper
+    AppHelper.callAfter(inject)
+    time.sleep(1.5)
+    W["w"].load_url("http://127.0.0.1:%d/%s" % (PORT, NAME))
+    time.sleep(2)
     say("macOS %s, pywebview %s" % (subprocess.run(["sw_vers", "-productVersion"], capture_output=True, text=True).stdout.strip(),
                                     getattr(__import__("webview"), "__version__", "?")))
     a = procs()
@@ -207,19 +266,24 @@ def run():
     time.sleep(4)
     page = js("(function(){var p=[].slice.call(document.querySelectorAll('[id^=\"page-\"]')).filter(function(e){return e.offsetParent});return p.map(function(e){return e.id}).join(',')})()")
     say("2. Home while she is there (kept awake, nothing pressed); page shown: %s" % page)
-    stage("   as it is", 30)
-    style("svg *{animation-play-state:paused!important}")
-    stage("   the drawings' inner motion stilled (seals, orbs)", 30)
-    style("#page-home i{animation-play-state:paused!important}")
-    stage("   the stars stilled", 30)
-    style("#page-home .hx-next{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}")
-    stage("   no blur behind the next-step card", 30)
-    style("#page-home,#page-home *{animation-play-state:paused!important}")
-    stage("   all of Home stilled", 30)
-    style("*,*::before,*::after{animation-play-state:paused!important}")
-    stage("   everything stilled", 30)
+    cz = json.loads(js(CENSUS) or "{}")
+    say("   the animations running (%s), by name, what they move, where:" % cz.get("running"))
+    for line in (cz.get("groups") or [])[:40]:
+        say("     " + line[:200])
+    stage("   as it is", 25)
+    P = "{animation-play-state:paused!important}"
+    style(".topbar,.topbar *,.topbar *::before,.topbar *::after" + P)
+    stage("   the top bar stilled", 25)
+    style(".rail-btn,.rail-btn *,.rail-btn *::before,.rail-btn *::after" + P)
+    stage("   the side keys stilled (bell, look, timer, note)", 25)
+    style("#page-home,#page-home *,#page-home *::before,#page-home *::after" + P)
+    stage("   all of Home stilled, with its ::before and ::after", 25)
+    style("body > :not(.shell),body > :not(.shell) *,body > :not(.shell) *::before,body > :not(.shell) *::after" + P)
+    stage("   everything outside the app's shell stilled", 25)
+    style("*,*::before,*::after" + P)
+    stage("   everything stilled", 25)
     style("")
-    stage("   as it is (again)", 30)
+    counted("   as it is, the timers and frames (awake)", 25)
     # 3. typing in Home's box, as she types
     box = js("(function(){var c=[].slice.call(document.querySelectorAll('#page-home textarea,#page-home input[type=text],textarea')).filter(function(e){return e.offsetParent});if(!c.length)return '';c[0].focus();return c[0].id||c[0].className||'a box'})()")
     if box:
@@ -243,7 +307,7 @@ def run():
         say("3. no box to type in was found on Home")
     js("try{IngStill.now()}catch(e){};1")
     time.sleep(3)
-    stage("4. Home at rest", 30, keep_awake=False)
+    counted("4. Home at rest, the timers and frames", 30, keep_awake=False)
     # 5. the second opening
     BRIDGE.update(put=0, put_chars=0, get=0, get_chars=0)
     a = procs()
@@ -267,7 +331,7 @@ def main():
     import webview
     store = os.path.join(OUT, "store")
     os.makedirs(store, exist_ok=True)
-    W["w"] = webview.create_window("Ingenium", url="http://127.0.0.1:%d/%s" % (PORT, NAME), width=1440, height=900, js_api=Api())
+    W["w"] = webview.create_window("Ingenium", html="<!doctype html><title>Ingenium</title>", width=1440, height=900, js_api=Api())
 
     def go():
         try:

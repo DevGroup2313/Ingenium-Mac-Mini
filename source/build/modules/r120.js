@@ -51,7 +51,41 @@ function standing(k){var b=BI[k],m=libState().apps[k];if(!b)return "absent";if(!
   return "other";}
 
 /* ---------- the built-in page: decoded, inflated, and checked before it is kept ---------- */
+/* 8.39 (7 December 2026): the heavy part off the page's own thread. Her words: "As soon as I opened Ingenium, it started lagging and
+   freezing inside of the app even when I am typing and my macbook's fan is just on full blast ... fix it at the root". The first
+   opening of each version kept every app the page carries (some 170 MB of text with Phaistos) on the page's own thread: each file
+   read whole into the page, checked, turned from base64 into bytes one character at a time, unpacked and checked again, and each
+   app's whole text sent through the computer app's bridge as well. Now a worker does the reading, the check of the file beside the
+   page (its length and SHA-256, as ingFill checks it), the base64 and the unpacking, and hands the bytes back without a copy; the page
+   checks them against the app's size and fingerprint as before. Where a device has no worker, no unpacking stream or no fingerprints
+   for a worker, the page does it as before. */
+var KW=["self.onmessage=function(ev){var d=ev.data||{};",
+  "function hex(b){var x=new Uint8Array(b),s='';for(var i=0;i<x.length;i++)s+=(x[i]<16?'0':'')+x[i].toString(16);return s;}",
+  "function b64(t){if(typeof Uint8Array.fromBase64==='function'){try{return Uint8Array.fromBase64(t);}catch(e){}}var s=atob(t),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u;}",
+  "var p=typeof d.text==='string'?Promise.resolve(d.text):Promise.all(d.urls.map(function(u){return fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text();});})).then(function(a){return a.join('');});",
+  "p.then(function(t){if(d.n&&t.length!==d.n)throw new Error('the file beside the page is not whole (its length differs)');",
+  "  return d.sha?crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)).then(function(h){if(hex(h)!==d.sha)throw new Error('the file beside the page is not whole (its fingerprint differs)');return t;}):t;})",
+  ".then(function(t){var gz=b64(t.trim());t=null;return new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();})",
+  ".then(function(b){self.postMessage({ok:true,out:b},[b]);},function(e){self.postMessage({ok:false,err:String(e&&e.message||e)});});};"].join("\n");
+var KWURL=null;
+function inWorker(el){if(typeof Worker!=="function"||typeof DecompressionStream!=="function"||typeof Blob!=="function"||!(window.crypto&&crypto.subtle))return null;
+  var d={},src=el.getAttribute("data-defer");
+  if(src){if(src.charAt(0)==="#")return null;
+    try{d.urls=src.split(/\s+/).filter(Boolean).map(function(u){return new URL(u,document.baseURI).href;});}catch(e){return null;}
+    d.n=+el.getAttribute("data-defer-bytes")||0;d.sha=el.getAttribute("data-side-sha256")||"";}
+  else{var t=el.textContent;if(!t||t.length<100)return null;d.text=t;}
+  return new Promise(function(res,rej){var w=null;
+    try{if(!KWURL)KWURL=URL.createObjectURL(new Blob([KW],{type:"text/javascript"}));w=new Worker(KWURL);}catch(e){rej(e);return;}
+    w.onmessage=function(ev){try{w.terminate();}catch(e){}var r=ev.data||{};if(r.ok&&r.out){res(new Uint8Array(r.out));return;}
+      var x=new Error(r.err||"it could not be unpacked");x.inWork=true;rej(x);};
+    w.onerror=function(ev){try{ev.preventDefault();}catch(e){}try{w.terminate();}catch(e){}rej(new Error("the worker could not run"));};
+    w.postMessage(d);});}
 function bytesOf(k){var el=document.getElementById("ing-builtin-"+k);if(!el)return Promise.reject(new Error("this page carries no copy of "+nameOf(k)));
+  var off=null;try{off=inWorker(el);}catch(e){off=null;}
+  if(off)return off.then(function(u8){return typeof window.ingBuiltinWhole==="function"?window.ingBuiltinWhole("ing-builtin-"+k,u8):u8;},
+    function(e){if(e&&e.inWork)throw new Error(nameOf(k)+": "+e.message);return bytesHere(k,el);});
+  return bytesHere(k,el);}
+function bytesHere(k,el){
   /* 8.34: a copy of the page written without the files beside it (a test build: build_page.py names the app, carried.py makes its file) */
   if(el.getAttribute("data-carried-from")&&!el.getAttribute("data-defer")&&!el.textContent.trim())return Promise.reject(new Error("this copy of the page was made without the file "+nameOf(k)+" is kept in"));
   /* 6.2 (R161): on a computer the copy may still be with the app, fetched the first time it is wanted */
@@ -66,7 +100,9 @@ function unpack(k){var b=BI[k];
   return bytesOf(k).then(function(u8){if(u8.length!==b.size)throw new Error(nameOf(k)+" did not unpack whole (its size differs)");
     return libSha(u8).then(function(h){if(h!==b.sha256)throw new Error(nameOf(k)+" did not unpack whole (its fingerprint differs)");return u8;});});}
 function keep(k){var b=BI[k];
-  return unpack(k).then(function(u8){var text=new TextDecoder().decode(u8);
+  /* 8.39: an app the page carries is written to the page's store; its text goes through the computer app's bridge to the disk only when
+     that store would not keep it (libPut), since the page can always keep it again */
+  return unpack(k).then(function(u8){var text=function(){return new TextDecoder().decode(u8);};
     return libKeep(k,Object.assign({title:b.title,version:b.version,build:b.build||"",date:b.date||"",size:b.size,sha256:b.sha256,name:b.name,source:"built in"},b.color?{color:b.color}:{}),u8,text);})
     .then(function(r){letGo(k);return r;},function(e){letGo(k);throw e;});}
 /* 8.34: an app kept beside the page (carried.py: its block names its file in data-side) is let go once it is kept, or once it failed its
@@ -78,6 +114,9 @@ function letGo(k){try{var id="ing-builtin-"+k,el=document.getElementById(id),sid
 /* a kept copy whose bytes are gone from this device is kept again */
 function present(m){if(!m||!m.ref)return Promise.resolve(false);
   return libTx("readonly",function(s){return s.count(m.ref);}).then(function(n){if(n>0)return true;
+    /* 8.39: a copy of an app the page carries is not read back whole through the computer app's bridge only to learn that it is there
+       (Phaistos alone is 62 MB): missing from the page's store, it is kept again from the page */
+    if(m.source==="built in"||m.source==="this copy")return false;
     return libText(m.key||"").then(function(t){return !!t;},function(){return false;});},function(){return true;});}
 
 /* ---------- the quiet first start: once per opening, when nothing else is busy ---------- */
@@ -150,7 +189,8 @@ function keepSelf(){var v=selfVersion();
   return selfBytes().then(function(u8){var head=new TextDecoder().decode(u8.subarray(0,Math.min(u8.length,400000)));
       if(libDetect(head)!=="ingenium")throw new Error("the page read back is not Ingenium's");
       var nv=namedVersion(u8);if(nv!==v)throw new Error("the page read back names "+(nv||"no version")+", not "+v);
-      return libSha(u8).then(function(h){var text=libShell()?new TextDecoder().decode(u8):"";
+      /* 8.39: its text is made, and sent through the computer app's bridge, only if the page's store would not keep it (libPut) */
+      return libSha(u8).then(function(h){var text=function(){return libShell()?new TextDecoder().decode(u8):"";};
         return libKeep("ingenium",{title:"Ingenium",version:v,build:"",date:"",size:u8.length,sha256:h,name:"ingenium.html",source:"this copy"},u8,text);});});}
 function selfSeed(){var st=selfStanding();if(st==="absent"||st==="newer"||st==="other"){SELF.state=st;return Promise.resolve(st);}
   var m=libState().apps.ingenium,check=st==="same"?present(Object.assign({key:"ingenium"},m)).then(function(ok){return ok?"same":"lost";}):Promise.resolve(st);
