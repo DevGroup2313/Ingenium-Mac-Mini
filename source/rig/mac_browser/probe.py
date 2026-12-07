@@ -8,8 +8,18 @@ theirs, moves the computer's pointer over it (Quartz events) before that set-up,
 back, and writes what the page heard and what the window holds at each step. Text only: nothing is photographed.
 
     python probe.py minimal <out folder>                 a small page of its own
+    python probe.py minclick <out folder>                the same, the tab host set up by a real press on a key of the page
     python probe.py real <out folder> <ingenium.html>    the app's page, its browser opened as she opens it
 PROBE_FIX names a remedy to try right after the set-up (see FIXES below); without it, none is tried.
+
+What the second form found (7 December 2026, GitHub's Mac, macOS 15.8.2): with the app's own page, once its browser is open, the page hears
+no move of the pointer at all (no pointermove, no mouseover, and its hover stays where it was), while a press still reaches it; with the
+small page, every move is heard. Nothing tried brought the moves back: Home's own call (tabs_show 0), the window's first responder given
+again, the page hidden and shown, the window made key again, the page's tracking areas asked to update, a New tab and Home again. The
+window's side looked the same in both (the same tracking areas, the page the first responder of the key window).
+The third form (7 December 2026) listens at two more depths, so the place where the moves stop is known: the app itself (every move the
+window server hands it, and for which window: MON), and which window the computer finds under the pointer. It tries six more remedies, each
+at a different depth (accepts, readd, nudge, newview, track, site), and whether a press that sets the host up is what matters (minclick).
 """
 import functools
 import http.server
@@ -134,6 +144,11 @@ class Api:
 
 
 # ---- the window's own side, read and touched on its own thread
+MON = {"n": 0, "ours": 0, "other": 0, "none": 0, "monitor": None}   # every move of the pointer the app is handed, and for which window
+TRK = {"n": 0, "in": 0, "out": 0}                                    # the probe's own tracking area (remedy 'track')
+KEEP = {}
+
+
 def native():
     from webview.platforms.cocoa import BrowserView
     inst = BrowserView.instances.get(webview.windows[0].uid)
@@ -176,6 +191,57 @@ def native_state():
                 "siblings": [v.__class__.__name__ + (":hidden" if v.isHidden() else "") for v in (sup.subviews() if sup is not None else [])],
                 "mouseMovedEvents": bool(win.acceptsMouseMovedEvents()), "tracking": areas,
                 "host": {"active": HOST["h"].active, "rect": HOST["h"].rect, "floating": bool(getattr(HOST["h"].native, "floating", False)) if HOST["h"] and HOST["h"].native else None} if HOST["h"] else None}
+    return on_main(f)
+
+
+def monitor_on():
+    """every move of the pointer the window server hands the app, counted before any view sees it (an NSEvent local monitor)"""
+    def f():
+        import AppKit
+        win, page = native()
+        ours = int(win.windowNumber())
+        mask = getattr(AppKit, "NSEventMaskMouseMoved", None) or AppKit.NSMouseMovedMask
+
+        def heard(ev):
+            try:
+                MON["n"] += 1
+                w = ev.window()
+                if w is None:
+                    MON["none"] += 1
+                elif int(w.windowNumber()) == ours:
+                    MON["ours"] += 1
+                else:
+                    MON["other"] += 1
+            except Exception:  # noqa: BLE001
+                pass
+            return ev
+        MON["monitor"] = AppKit.NSEvent.addLocalMonitorForEventsMatchingMask_handler_(mask, heard)
+        return True
+    return on_main(f)
+
+
+def heard_reset():
+    MON.update(n=0, ours=0, other=0, none=0)
+    TRK.update(n=0, out=0)
+    TRK["in"] = 0
+
+
+def windows_at(px, py):
+    """the app's windows, and the window the computer finds under the pointer at this point of the page"""
+    def f():
+        import AppKit
+        win, page = native()
+        out = []
+        for w in AppKit.NSApp.windows():
+            fr = w.frame()
+            out.append("%s%s level %d, %dx%d%s%s" % (w.__class__.__name__, "" if w.isVisible() else " (hidden)", int(w.level()),
+                                                   int(fr.size.width), int(fr.size.height), ", lets the pointer through" if w.ignoresMouseEvents() else "",
+                                                   ", alpha %.2f" % w.alphaValue() if w.alphaValue() < 1 else ""))
+        yy = py if page.isFlipped() else page.bounds().size.height - py
+        p = page.convertPoint_toView_(AppKit.NSMakePoint(px, yy), None)
+        sp = win.convertRectToScreen_(AppKit.NSMakeRect(p.x, p.y, 0, 0)).origin
+        n = int(AppKit.NSWindow.windowNumberAtPoint_belowWindowWithWindowNumber_(sp, 0))
+        return {"underPointerIsOurs": bool(n == int(win.windowNumber())), "underPointer": n, "ours": int(win.windowNumber()), "windows": out}
     return on_main(f)
 
 
@@ -306,6 +372,7 @@ def phase(name, sel):
     move_to(4, 4)          # away first, so the pointer comes in
     time.sleep(0.4)
     js("window.__probeReset&&window.__probeReset()")
+    heard_reset()
     for k in range(24):
         px = cx + ((k % 6) - 2.5) * 5
         py = cy + ((k // 6) - 1.5) * 5
@@ -315,8 +382,12 @@ def phase(name, sel):
         time.sleep(0.05)
     time.sleep(0.6)
     st = js("window.__probeState(%s)" % json.dumps(sel))
-    say("%s\n    the page heard: %s\n    under the pointer by the page's own reckoning: %s\n    a press there would reach: %s\n    the window: %s"
-        % (name, st, under, json.dumps(hit_at(cx, cy)), json.dumps(native_state())))
+    app = dict(MON)
+    app.pop("monitor", None)
+    say("%s\n    the page heard: %s\n    the app was handed (moves of the pointer): %s%s\n    under the pointer by the page's own reckoning: %s\n"
+        "    a press there would reach: %s\n    the window: %s\n    the windows: %s"
+        % (name, st, json.dumps(app), ("\n    the probe's own tracking area heard: %s" % json.dumps(TRK)) if "area" in KEEP else "", under,
+           json.dumps(hit_at(cx, cy)), json.dumps(native_state()), json.dumps(windows_at(cx, cy))))
 
 
 # ---- remedies to try right after the set-up (PROBE_FIX)
@@ -348,9 +419,78 @@ def fix_first():
     win.makeFirstResponder_(page)
 
 
-FIXES = {"tracking": fix_tracking, "key": fix_key, "hide": fix_hide, "first": fix_first}
+def fix_accepts():
+    """the window asks the window server for every move of the pointer, and hands each to its first responder (the page)"""
+    win, page = native()
+    win.setAcceptsMouseMovedEvents_(True)
+
+
+def fix_readd():
+    """the page lifted out of its frame and laid back in it"""
+    win, page = native()
+    box = page.superview()
+    page.removeFromSuperview()
+    box.addSubview_(page)
+    win.makeFirstResponder_(page)
+
+
+def fix_nudge():
+    """the page's frame made a point narrower and given back (its tracking areas follow its visible part)"""
+    import AppKit
+    win, page = native()
+    f = page.frame()
+    page.setFrame_(AppKit.NSMakeRect(f.origin.x, f.origin.y, f.size.width - 1, f.size.height))
+    page.setFrame_(f)
+
+
+def fix_newview():
+    """what a site's tab does to the window, without the site: a web view of its own laid under the page, hidden, and left there"""
+    import AppKit
+    import WebKit
+    win, page = native()
+    box = page.superview()
+    wv = WebKit.WKWebView.alloc().initWithFrame_configuration_(AppKit.NSMakeRect(0, 96, 400, 300), WebKit.WKWebViewConfiguration.alloc().init())
+    wv.setHidden_(True)
+    box.addSubview_positioned_relativeTo_(wv, AppKit.NSWindowBelow, page)
+    KEEP["wv"] = wv
+
+
+def fix_track():
+    """a tracking area of the probe's own on the page's frame: it counts the moves the window gives it (TRK), and it makes the window
+    tell the window server again that it wants the pointer's moves"""
+    import AppKit
+    win, page = native()
+    box = page.superview()
+
+    class ProbeTracker(AppKit.NSObject):
+        def mouseMoved_(self, ev):
+            TRK["n"] += 1
+
+        def mouseEntered_(self, ev):
+            TRK["in"] += 1
+
+        def mouseExited_(self, ev):
+            TRK["out"] += 1
+    t = ProbeTracker.alloc().init()
+    opts = AppKit.NSTrackingMouseMoved | AppKit.NSTrackingMouseEnteredAndExited | AppKit.NSTrackingActiveAlways | AppKit.NSTrackingInVisibleRect
+    area = AppKit.NSTrackingArea.alloc().initWithRect_options_owner_userInfo_(AppKit.NSMakeRect(0, 0, 0, 0), opts, t, None)
+    box.addTrackingArea_(area)
+    KEEP["tracker"], KEEP["area"] = t, area
+
+
+FIXES = {"tracking": fix_tracking, "key": fix_key, "hide": fix_hide, "first": fix_first,
+         "accepts": fix_accepts, "readd": fix_readd, "nudge": fix_nudge, "newview": fix_newview, "track": fix_track}
 # the page's own remedy (7 December 2026): what Home asks of the tab host when it is shown again (tabs_show(0)), asked by the page itself
 PAGE_FIXES = {"show0": "window.pywebview.api.tabs_show(0)"}
+
+
+def fix_site():
+    """her own way back (7 December 2026): a site opened in another tab, then Home again, by a real press on the Home key"""
+    js("(function(){try{IngBrowser.open('https://example.com/');}catch(e){}return true;})()")
+    time.sleep(6)
+    say("a site opened in a tab: %s" % js("(function(){try{return JSON.stringify({view:IngBrowser.view(),active:IngBrowser.active()});}catch(e){return String(e);}})()"))
+    click_el("#page-browser .wb-home")
+    time.sleep(3)
 
 
 def remedy(name, sel):
@@ -358,6 +498,8 @@ def remedy(name, sel):
         on_main(FIXES[FIX])
     elif FIX in PAGE_FIXES:
         js(PAGE_FIXES[FIX])
+    elif FIX == "site" and MODE == "real":
+        fix_site()
     else:
         return
     time.sleep(1.5)
@@ -399,6 +541,7 @@ def main():
         return True
     on_main(front)
     time.sleep(1.5)
+    monitor_on()
     if MODE == "real":
         if not until("window.__ingReady===true", 900, 1.0):
             say("the app's page did not get ready")
@@ -459,7 +602,10 @@ def main():
         return
     js(COUNTERS)
     phase("A. the page, before the tab host", "#t")
-    js("window.pywebview.api.tabs_hello().then(function(r){window.__hello=r;})")
+    if MODE == "minclick":
+        click_el("#hello")     # the host set up by a real press on a key of the page, as the browser's key does it in the app
+    else:
+        js("window.pywebview.api.tabs_hello().then(function(r){window.__hello=r;})")
     if not until("!!window.__hello", 30):
         say("the tab host did not answer")
     time.sleep(1.5)

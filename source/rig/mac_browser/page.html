@@ -6,8 +6,10 @@ html,body{margin:0;height:100%;background:#f4efe6;font:16px -apple-system,system
 #t{position:absolute;left:120px;top:160px;width:640px;height:420px;background:#cfdcea;border-radius:14px;cursor:pointer}
 #t:hover{background:#ecc9bd}
 #side{position:absolute;right:12px;top:160px;width:44px;height:44px;border-radius:50%;background:#e9e3d6}
+#hello{position:absolute;left:120px;top:90px;width:160px;height:44px;border-radius:10px;border:0;background:#d9cbb2;font:inherit}
 </style></head>
 <body><div id="bar"></div><div id="t">A target that changes colour under the pointer</div><div id="side"></div>
+<button id="hello" type="button" onclick="window.pywebview.api.tabs_hello().then(function(r){window.__hello=r;})">Open the browser</button>
 <script>
 /* the probe's counters (probe.py writes the same into the app's page) */
 (function(){var S={pm:0,mm:0,mo:0,po:0,last:""};

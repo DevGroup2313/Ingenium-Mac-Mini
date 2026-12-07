@@ -1,4 +1,5 @@
-# The pointer probe (Ingenium 8.39): does the app's page still answer the pointer once the browser's tab host is set up on a Mac?
+# The pointer probe (Ingenium 8.39, third form): does the app's page still answer the pointer once the browser's tab host is set up on a Mac?
+# If not, where do the pointer's moves stop (the app, the window, the page), and what brings them back?
 # Her words (6 December 2026): the browser's Home is "stiff" on its first opening, with no hover and nothing that seems clickable, until
 # another tab is opened and Home shown again. This opens a page in pywebview 6.2.1 (as the Mac apps open theirs) on GitHub's Mac, sets up
 # the real tab host (source/build/desktop/ing_tabs.py) as the browser's first opening does, moves the computer's pointer over the page
@@ -37,20 +38,20 @@ jobs:
           python -m pip install --disable-pip-version-check pywebview==6.2.1 pyobjc-framework-Quartz
           sw_vers
 
-      - name: A small page, no remedy, then the page's own remedy (Home's call)
+      - name: A small page, its tab host set up by the page's script, then by a real press on a key of the page
         timeout-minutes: 8
         run: |
           python source/rig/mac_browser/probe.py minimal "$RUNNER_TEMP/pp" || true
-          PROBE_FIX=show0 python source/rig/mac_browser/probe.py minimal "$RUNNER_TEMP/pp" || true
+          python source/rig/mac_browser/probe.py minclick "$RUNNER_TEMP/pp" || true
 
       - name: The app's own page, its browser opened as she opens it
         timeout-minutes: 8
         run: python source/rig/mac_browser/probe.py real "$RUNNER_TEMP/pp" "$GITHUB_WORKSPACE/ingenium.html" || true
 
-      - name: The app's own page, remedies tried once the browser is open
-        timeout-minutes: 20
+      - name: The app's own page, six remedies, each at its own depth, tried once the browser is open
+        timeout-minutes: 40
         run: |
-          for f in show0 first; do PROBE_FIX=$f python source/rig/mac_browser/probe.py real "$RUNNER_TEMP/pp" "$GITHUB_WORKSPACE/ingenium.html" || true; done
+          for f in accepts track newview readd nudge site; do PROBE_FIX=$f python source/rig/mac_browser/probe.py real "$RUNNER_TEMP/pp" "$GITHUB_WORKSPACE/ingenium.html" || true; done
 
       - name: What the page heard
         if: always()
