@@ -24,7 +24,7 @@ jobs:
   probe:
     name: Move the pointer over the page, before and after the tab host
     runs-on: macos-15
-    timeout-minutes: 50
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v5
 
@@ -37,18 +37,20 @@ jobs:
           python -m pip install --disable-pip-version-check pywebview==6.2.1 pyobjc-framework-Quartz
           sw_vers
 
-      - name: A small page, no remedy
-        timeout-minutes: 4
-        run: python source/rig/mac_browser/probe.py minimal "$RUNNER_TEMP/pp" || true
+      - name: A small page, no remedy, then the page's own remedy (Home's call)
+        timeout-minutes: 8
+        run: |
+          python source/rig/mac_browser/probe.py minimal "$RUNNER_TEMP/pp" || true
+          PROBE_FIX=show0 python source/rig/mac_browser/probe.py minimal "$RUNNER_TEMP/pp" || true
 
       - name: The app's own page, its browser opened as she opens it
         timeout-minutes: 8
         run: python source/rig/mac_browser/probe.py real "$RUNNER_TEMP/pp" "$GITHUB_WORKSPACE/ingenium.html" || true
 
       - name: The app's own page, remedies tried once the browser is open
-        timeout-minutes: 24
+        timeout-minutes: 40
         run: |
-          for f in tracking key hide; do PROBE_FIX=$f python source/rig/mac_browser/probe.py real "$RUNNER_TEMP/pp" "$GITHUB_WORKSPACE/ingenium.html" || true; done
+          for f in show0 first tracking key hide; do PROBE_FIX=$f python source/rig/mac_browser/probe.py real "$RUNNER_TEMP/pp" "$GITHUB_WORKSPACE/ingenium.html" || true; done
 
       - name: What the page heard
         if: always()

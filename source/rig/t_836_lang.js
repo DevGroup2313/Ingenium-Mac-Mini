@@ -32,8 +32,8 @@ async function ready(p) {
   const own = { en: 'English', fr: 'Français', ht: 'Kreyòl' };
   ok(offer.langs.every(([c, n]) => !own[c] || n === own[c]), 'each language is named in its own words', JSON.stringify(offer.langs));
   ok(offer.cur === 'en' && offer.chosen === '' && /^en/.test(offer.html), 'a device in English opens in English, with nothing chosen yet', JSON.stringify(offer));
-  ok(offer.door && offer.door.length === offer.langs.length && offer.door.every(([c, n], i) => c === offer.langs[i][0] && n === offer.langs[i][1]),
-    'the welcome door has its own chooser, each language in its own words', JSON.stringify(offer.door));
+  // 8.39 (her words, 7 December 2026): "remove the language toggle ... from the home page of Ingenium and on the Display panel"
+  ok(offer.door === null, 'the welcome door carries no language chooser (it is chosen in Settings, as in Clavis)', JSON.stringify(offer.door));
 
   await p.evaluate(() => { const k = document.getElementById('introEnter'); if (k) k.click(); });
   await p.waitForTimeout(1500);
@@ -79,6 +79,7 @@ async function ready(p) {
   ok(fr.codeReads === 'Language', 'the code still reads its own English from a line shown in French', fr.codeReads);
   ok(fr.legal.every(x => x === 'shown' || x === 'no card') && fr.legal.some(x => x === 'shown'), 'in French the licence and the terms say the English text is the one that applies', JSON.stringify(fr.legal));
   ok(fr.sels.filter(v => v !== null).every(v => v === 'fr'), 'every chooser shows the language chosen', JSON.stringify(fr.sels));
+  ok(fr.sels[0] === 'fr' && fr.sels[1] === null && fr.sels[2] === null, 'the language is chosen in Settings only: not in the Display panel, not on the door', JSON.stringify(fr.sels));
 
   const frNow = await snap(false), common = both(en0, frNow);
   const changed = common.filter(k => frNow[k] !== en0[k]).length;
@@ -175,7 +176,7 @@ async function ready(p) {
     door: (document.getElementById('introLangSel') || {}).value }));
   ok(dev.cur === 'fr' && dev.chosen === '' && dev.html === 'fr', 'a device in French opens the app in French, with nothing chosen', JSON.stringify(dev));
   ok(dev.enter === null || (dev.enter === dev.want && dev.want !== 'Enter'), 'the welcome door can be read in French', JSON.stringify(dev));
-  ok(dev.door === 'fr', "the door's chooser shows the device's language", String(dev.door));
+  ok(dev.door === undefined, 'the door carries no chooser: the device\'s own language is used until one is chosen in Settings', String(dev.door));
   ok(!errs2.length, 'no errors on a device in French', errs2.slice(0, 3).join(' | '));
   await ctx2.close();
 

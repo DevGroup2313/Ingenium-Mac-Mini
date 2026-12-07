@@ -192,6 +192,40 @@ var g={};an.forEach(function(a){var e=a.effect&&a.effect.target;if(!e)return;var
 return JSON.stringify({running:an.length,groups:Object.keys(g).sort(function(a,b){return g[b]-g[a];}).map(function(k){return g[k]+'x '+k;})});})()"""
 
 
+# The kinds of motion the page uses, each alone (see the stage "kind: ...")
+KCSS = r"""
+@keyframes hkRot{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes hkVar{from{transform:rotate(0deg) translateZ(calc(var(--hk) * 0))}to{transform:rotate(360deg) translateZ(calc(var(--hk) * 0))}}
+@keyframes hkOp{0%,100%{opacity:.2}50%{opacity:1}}
+@keyframes hk3d{0%,100%{transform:rotateY(-18deg) rotateX(5deg)}50%{transform:rotateY(18deg) rotateX(-5deg)}}
+@keyframes hkRing{0%{transform:scale(1);opacity:1}70%{transform:scale(2.2);opacity:0}100%{transform:scale(2.2);opacity:0}}
+#heatk,#heatk *,#heatk *::before,#heatk *::after{animation-play-state:running!important}
+#heatk .hk-after{position:relative;display:block;width:12px;height:12px;border-radius:50%;background:#c9a54a}
+#heatk .hk-after::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #c9a54a;animation:hkRing 2.4s ease-out infinite}
+#heatk i{position:absolute;width:2px;height:2px;border-radius:50%;background:#c9a54a;animation:hkOp 5s ease-in-out infinite}
+"""
+_SQ = '<span style="display:block;width:20px;height:20px;background:#c9a54a;animation:%s"></span>'
+_SVG = '<svg width="40" height="40" viewBox="0 0 40 40"%s><g%s><rect x="10" y="10" width="20" height="20" fill="#c9a54a"/></g></svg>'
+KINDS = [
+    ("a plain turn (a key's glyph, transform)", _SQ % "hkRot 4s linear infinite"),
+    ("a turn with a CSS variable in its keyframes", _SQ.replace("display:block", "--hk:10px;display:block") % "hkVar 4s linear infinite"),
+    ("a turn in steps (steps(60))", _SQ % "hkRot 4s steps(60) infinite"),
+    ("a turn inside an SVG drawing (its g)", _SVG % ("", ' style="transform-origin:20px 20px;animation:hkRot 4s linear infinite"')),
+    ("a breath inside an SVG drawing (a circle's opacity)",
+     '<svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="10" fill="#c9a54a" style="animation:hkOp 4s ease-in-out infinite"/></svg>'),
+    ("the whole SVG drawing turned (the svg element itself)", _SVG % (' style="animation:hkRot 4s linear infinite"', "")),
+    ("an SVG drawing turned by the key round it (span)",
+     '<span style="display:block;width:40px;height:40px;animation:hkRot 4s linear infinite">' + _SVG % ("", "") + "</span>"),
+    ("a 3D sway (preserve-3d)",
+     '<span style="display:block;width:40px;height:40px;perspective:200px"><span style="display:block;width:100%;height:100%;'
+     'transform-style:preserve-3d;animation:hk3d 7s ease-in-out infinite"><span style="display:block;width:20px;height:20px;'
+     'background:#c9a54a;transform:translateZ(5px)"></span></span></span>'),
+    ("a ring on ::after (the status dot's kind)", '<span class="hk-after"></span>'),
+    ("70 twinkling dots (opacity, Home's stars' kind)",
+     "".join('<i style="left:%dpx;top:%dpx;animation-delay:-%.1fs"></i>' % ((k * 37) % 118, (k * 23) % 58, (k * 0.71) % 5) for k in range(70))),
+]
+
+
 def js(code, default=None):
     try:
         return W["w"].evaluate_js(code)
@@ -209,9 +243,13 @@ def wait(cond, secs, step=0.5):
     return False
 
 
-WATCH = """(function(){if(window.__heatOn)return 1;window.__heatOn=1;window.__heat={lag:[],gaps:0,frames:0};
-var last=performance.now();setInterval(function(){var n=performance.now(),d=n-last-100;if(d>60)__heat.lag.push(Math.round(d));last=n;},100);
-var pf=0;function f(t){if(pf){var g=t-pf;__heat.frames++;if(g>50)__heat.gaps++;}pf=t;requestAnimationFrame(f);}requestAnimationFrame(f);return 1;})()"""
+WATCH = """(function(){var H=window.__heat||(window.__heat={lag:[],gaps:0,frames:0});if(H.iv)return 1;
+var last=performance.now();H.iv=setInterval(function(){var n=performance.now(),d=n-last-100;if(d>60)H.lag.push(Math.round(d));last=n;},100);
+var pf=0;H.live=true;function f(t){if(!H.live)return;if(pf){var g=t-pf;H.frames++;if(g>50)H.gaps++;}pf=t;requestAnimationFrame(f);}requestAnimationFrame(f);
+H.stop=function(){H.live=false;clearInterval(H.iv);H.iv=0;};return 1;})()"""
+# the probe's own counter draws a frame each time the screen does: it is stopped while Home and the rest are counted, so only the
+# page's own work is counted there
+UNWATCH = "(function(){var H=window.__heat;if(H&&H.stop)H.stop();return 1;})()"
 
 
 def awake():
@@ -263,6 +301,7 @@ def run():
     say("   the page stalled %d times over 60 ms, %.1f s in all, the longest %d ms" % (len(L), sum(L) / 1000.0, max(L) if L else 0))
     say("   through the app's side: %s" % json.dumps(BRIDGE))
     say("   %s" % json.dumps(share(a, b, dt)))
+    js(UNWATCH)
     time.sleep(4)
     page = js("(function(){var p=[].slice.call(document.querySelectorAll('[id^=\"page-\"]')).filter(function(e){return e.offsetParent});return p.map(function(e){return e.id}).join(',')})()")
     say("2. Home while she is there (kept awake, nothing pressed); page shown: %s" % page)
@@ -294,12 +333,52 @@ def run():
     stage("   only the motion inside Home's drawings (in svg)", 25)
     style(only("#page-home", "#page-home i,#page-home svg *"))
     stage("   only Home's other motion (not its stars or drawings)", 25)
+    # The second probe found the cost in the top bar (WebContent about 23 per cent, WindowServer about 10, as much as the whole
+    # page). The top bar holds the seal (layered in depth, modules/r104.js) and the status lights. Here the seal is taken apart:
+    # each of its motions alone, and two cheaper forms of it, so the fix is chosen by what the Mac counts.
+    def running(sels, extra=""):
+        return "*,*::before,*::after" + P + " " + ",".join(sels) + "{animation-play-state:running!important} " + extra
+    SEAL = "#brandSealBtn"
+    NOTSEAL = ",".join("*:not(%s):not(%s *)%s" % (SEAL, SEAL, x) for x in ("", "::before", "::after")) + P
+    LIFT = "@keyframes heatLift{0%,50%,100%{transform:translateZ(0)}25%,75%{transform:translateZ(2.38px)}}"
+    TURNS = ("@keyframes heatCounter{0%{rotate:0deg}100%{rotate:-360deg}}"
+             "@keyframes heatEngine{0%{rotate:0deg}22%{rotate:90deg}44%{rotate:180deg}66%{rotate:270deg}88%{rotate:360deg}100%{rotate:360deg}}"
+             "@keyframes heatBeat{0%,100%{scale:1}14%{scale:1.18}28%{scale:1.04}42%{scale:1.12}56%{scale:1}}"
+             "@S .seal-counter,@S .seal-spin,@S .seal-heart,@S .s4-breath{animation:none!important}"
+             "@S .isl-ring>svg{animation:heatLift 7s ease-in-out infinite,heatCounter 12.8s linear infinite!important}"
+             "@S .isl-star>svg{animation:heatEngine 13s cubic-bezier(.45,.05,.55,.95) infinite!important}"
+             "@S .isl-heart>svg{animation:heatBeat 5s ease-in-out infinite!important}").replace("@S", SEAL)
+    for label, css in [
+        ("only the seal moving (all its motions)", running([SEAL, SEAL + " *", SEAL + " *::before", SEAL + " *::after"])),
+        ("only the status lights moving", running(["#topTools *", "#topTools *::before", "#topTools *::after"])),
+        ("the seal: its sway alone (no part moving inside)", running([SEAL + " .isl-idle"])),
+        ("the seal: the ring's lift alone (keyframes with var())", running([SEAL + " .isl-ring>svg"])),
+        ("the seal: the ring's lift alone, fixed keyframes", running([SEAL + " .isl-ring>svg"], LIFT + SEAL + " .isl-ring>svg{animation-name:heatLift!important}")),
+        ("the seal: its drawings' own parts alone (in svg)", running([SEAL + " svg *"])),
+        ("the seal: its drawings' parts alone, no shadows", running([SEAL + " svg *"], SEAL + " svg," + SEAL + " svg *{filter:none!important}")),
+        ("the seal: its drawings' parts alone, flat", running([SEAL + " svg *"], SEAL + " *{transform-style:flat!important}" + SEAL + " .isl{perspective:none!important}")),
+        ("the seal whole, lift with fixed keyframes", SEAL + " .isl-ring>svg{animation-name:heatLift!important}" + LIFT + NOTSEAL),
+        ("the seal whole, its parts turned as layers", LIFT + TURNS + NOTSEAL),
+    ]:
+        style(css)
+        stage("   " + label, 25)
+    # Each kind of motion alone, in a small corner of this page, everything else stilled: which kinds a Mac moves by itself (its
+    # drawing layers) and which the page must work out again for each frame. Gold squares, 20 to 40 pixels, invented for the probe.
+    if os.environ.get("HEAT_KINDS", "1") == "1":
+        style("*,*::before,*::after" + P + KCSS)
+        for label, html in KINDS:
+            js("(function(h){var d=document.getElementById('heatk');if(!d){d=document.createElement('div');d.id='heatk';"
+               "d.style.cssText='position:fixed;left:8px;bottom:8px;z-index:2147483646;pointer-events:none;width:120px;height:60px';"
+               "document.body.appendChild(d);}d.innerHTML=h;return 1;})(%s)" % json.dumps(html))
+            stage("   kind: " + label, 20)
+        js("(function(){var d=document.getElementById('heatk');if(d)d.remove();return 1;})()")
     style("")
     counted("   as it is, the timers and frames (awake)", 25)
     # 3. typing in Home's box, as she types
     box = js("(function(){var c=[].slice.call(document.querySelectorAll('#page-home textarea,#page-home input[type=text],textarea')).filter(function(e){return e.offsetParent});if(!c.length)return '';c[0].focus();return c[0].id||c[0].className||'a box'})()")
     if box:
-        js("window.__heat.gaps=0;window.__heat.frames=0;window.__heat.lag=[];1")
+        js("window.__heat=window.__heat||{};window.__heat.gaps=0;window.__heat.frames=0;window.__heat.lag=[];1")
+        js(WATCH)
         a = procs()
         t = time.time()
         word = "the quick brown fox jumps over the lazy dog "
@@ -315,6 +394,7 @@ def run():
         say("3. typing 120 letters in %s: %d frames drawn, %d of them late (over 50 ms); the page stalled %d times over 60 ms; %s"
             % (box, g.get("frames", 0), g.get("gaps", 0), len(g.get("lag", [])), json.dumps(share(a, b, dt))))
         js("(function(){var e=document.activeElement;if(e&&'value' in e)e.value='';if(e)e.blur();return 1})()")
+        js(UNWATCH)
     else:
         say("3. no box to type in was found on Home")
     js("try{IngStill.now()}catch(e){};1")

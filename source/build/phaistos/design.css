@@ -429,8 +429,17 @@ html body .phx-key.gold:focus-visible,html body .btn:focus-visible,html body but
 /* the lines either side of "Local model studio" in gold, as the logo is, on every page (they were the palette's blue) */
 html body .icol-rule i{height:1.5px !important;opacity:1 !important;background:linear-gradient(90deg,rgba(186,158,105,0),var(--px-au) 55%,var(--px-au-deep)) !important}
 html body .icol-rule i:last-child{background:linear-gradient(270deg,rgba(186,158,105,0),var(--px-au) 55%,var(--px-au-deep)) !important}
-html body .icol-rule span{color:var(--px-au-deep) !important}
-html body[data-theme="night"] .icol-rule span{color:var(--px-au-hi) !important}
+/* 3.30: the words between the lines in the palette's own light colour, never gold; only the two thin lines are gold. Her words (7 December
+   2026): "The "Local Model Studio" line at the footer of Phaistos needs to be in light blue/blush, not in gold only the two thin lines are
+   supposed to be in gold please make the fix so that it looks properly and please make sure that this is applied to the night mode looks
+   as well both the deep navy blue and the dark red, this applies to all of my requests for Phaistos". Light blue by day and on the night's
+   navy; blush by day and on Blush's dark red; peach in Peach. */
+html body .icol-rule span{color:#6fa6d8 !important}
+html[data-phx-pal="blush"] body .icol-rule span{color:#de8ea2 !important}
+html[data-phx-pal="peach"] body .icol-rule span{color:#eb9c70 !important}
+html body[data-theme="night"] .icol-rule span{color:#9cc3e6 !important}
+html[data-phx-pal="blush"] body[data-theme="night"] .icol-rule span{color:#eab6c3 !important}
+html[data-phx-pal="peach"] body[data-theme="night"] .icol-rule span{color:#f1bb9a !important}
 /* a conversation in its two colours (her words: "All of the text bubbles in Phaistos ... are the same colours and does not show the
    different blue and white colours"): what she writes in the palette's light colour, light blue in Light blue; each reply white acrylic */
 html body:not([data-theme="night"]) #page-chat .msg.me,html body:not([data-theme="night"]) .msg.me{background:var(--px-desk) !important;

@@ -31,9 +31,11 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: pywebview, as the apps are built with it
+      # Pillow too: the page's build draws the loading page's seal small with it (build_page.py, _small_seal); without it the
+      # loading page carries the large picture and the language step cannot find its script (the third run's candidate failed so)
+      - name: pywebview, as the apps are built with it, and Pillow for the candidate's build
         run: |
-          python -m pip install --disable-pip-version-check pywebview==6.2.1
+          python -m pip install --disable-pip-version-check pywebview==6.2.1 pillow
           sw_vers
           sysctl -n machdep.cpu.brand_string hw.ncpu hw.memsize || true
 
@@ -50,7 +52,7 @@ jobs:
       - name: The candidate, opened as the Mac app opens it (at its own address, so its store starts empty)
         if: steps.cand.outcome == 'success'
         timeout-minutes: 25
-        run: HEAT_LABEL=candidate HEAT_PORT=17954 python source/rig/mac_heat/heat.py "$RUNNER_TEMP/heat" "$RUNNER_TEMP/cand" ingenium.html || true
+        run: HEAT_LABEL=candidate HEAT_PORT=17954 HEAT_KINDS=0 python source/rig/mac_heat/heat.py "$RUNNER_TEMP/heat" "$RUNNER_TEMP/cand" ingenium.html || true
 
       - name: What the Mac counted
         if: always()

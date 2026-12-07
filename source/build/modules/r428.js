@@ -1181,7 +1181,7 @@ function openFrom(u){var s2=safe(u);if(!s2)return false;if(!hostable()){apart(cl
 function seen(){var on=!!(sec&&sec.classList.contains("active"));if(on===VIS)return;VIS=on;
   /* 8.26: the browser covers the window while it is open, and gives the window back to the app when it is left */
   D.documentElement.classList.toggle("wb-full",on);
-  if(on){try{W.scrollTo(0,0);}catch(e){}backTitle();layout();load();hello().then(function(){paint();if(frame())call("tabs_show",active);});paint();if(VIEW==="engine")engOpen("");}
+  if(on){try{W.scrollTo(0,0);}catch(e){}backTitle();layout();load();hello().then(function(){paint();viewBack();});paint();if(VIEW==="engine")engOpen("");}
   else{closeMenu();closeFind();if(NATIVE)call("tabs_show",0);unwatch();ground(false);try{if(ENG&&ENG.away)ENG.away();}catch(e){}}}
 W.addEventListener("resize",function(){if(VIS)layout();});
 W.addEventListener("scroll",function(){if(VIS&&frame())layout();},{passive:true});
@@ -1189,7 +1189,16 @@ try{new MutationObserver(function(){theme();try{if(ENG&&ENG.dress)ENG.dress();}c
 W.addEventListener("pagehide",function(){if(NATIVE&&active)call("tabs_show",0);});
 /* 8.23: while the browser is the page open, its host is asked for as soon as the app is ready (pywebview's api comes a moment after the
    page), and the page drawn again with what it says; elsewhere it waits until the browser opens, as before */
-function ready(){if(NATIVE||!VIS||!hostable())return;hello().then(function(ok){if(!VIS)return;paint();if(ok&&frame())call("tabs_show",active);});}
+function ready(){if(NATIVE||!VIS||!hostable())return;hello().then(function(ok){if(!VIS)return;paint();if(ok)viewBack();});}
+/* 8.39, her words (7 December 2026): "when I first open the web browser on its Home page everything is just stiff and have no animation
+   upon hover ... nothing is animated or responsive to my mouse or even seem clickable until I open another tab and then go back to the
+   home and then movement and animation is suddenly restored". The tab host is set up at the browser's first opening (on the Mac it lifts
+   the app's page out of the window and lays it in a frame of its own, ing_tabs.py _MacTabs._setup), and the page heard the pointer move
+   but no longer which part it was over (source/rig/mac_browser: no mouseover after the set-up). Going to another tab and back to Home
+   made the page ask for its own view again (tabs_show with 0), which gave it back. Now the page asks for it as soon as the host has
+   answered, whenever Home, a New tab or another of the browser's own pages is in view, and once more a moment later. */
+function viewBack(){if(!NATIVE)return;if(frame()){call("tabs_show",active);return;}call("tabs_show",0);
+  setTimeout(function(){if(NATIVE&&VIS&&!frame())call("tabs_show",0);},450);}
 W.addEventListener("pywebviewready",ready);setTimeout(ready,1200);setTimeout(ready,4000);
 W.AppTabs={native:native};
 /* her words (1 December 2026): "I was very clear about wanting all the browsing being kept in-house. Right now the links open on Safari

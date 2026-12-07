@@ -7,14 +7,16 @@
    welcome door, so a person who reads French can choose it before anything else. Unless one is chosen, the app speaks the device's own
    language when it has it. Each language is named in its own words and never translated. The choice also reaches what Ingenium carries:
    the thoughts panel and the support module speak Carpe Diem's own French; Carpe Diem's apps on the Desk open in French; the models are
-   asked to answer in the language chosen; and nothing the person writes, nor a model's reply, nor a file's name, is ever changed. */
-#dpLangRow .lg-sel,#ingLangCard .lg-sel{min-width:180px;max-width:260px}
+   asked to answer in the language chosen; and nothing the person writes, nor a model's reply, nor a file's name, is ever changed.
+   8.39 (her words, 7 December 2026): "I want you to remove the language toggle at this ridiculous location from the home page of
+   Ingenium and on the Display panel it makes no sense there and just ruins the aesthetic of the display. I made the same requests for
+   Phaistos and still has not been done. I want you to use Clavis and Carpe Diem as inspiration to fix this mess." So the language is
+   chosen where Clavis keeps it, in a card of its own in Settings (Everyday's first card here), and nowhere else: the welcome door and
+   the Display panel no longer carry a chooser. Phaistos, made from this page, follows. */
+#ingLangCard .lg-sel{min-width:180px;max-width:260px}
 #ingLangCard .lg-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 4px}
 #ingLangCard .lg-note{margin-top:8px}
 .lg-legal{margin:2px 0 10px;font-style:italic}
-.intro-lang{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0 0;font-size:13px}
-.intro-lang .lg-globe{width:16px;height:16px;flex:0 0 auto;opacity:.78}
-.intro-lang .lg-sel{min-width:150px}
 </style>
 <script>
 (function r434(){"use strict";
@@ -37,16 +39,6 @@ function sel(id){
 function sync(){ALL.forEach(function(s){if(s.value!==L.lang()){s.value=L.lang();try{if(W.IngSelect)IngSelect.refresh(s);}catch(e){}}
   try{var o=W.IngSelect&&IngSelect.of(s);if(o)[o.field,o.list,o.box,o.el].forEach(function(e){if(e&&e.setAttribute)e.setAttribute("translate","no");});}catch(e){}});}
 
-/* the Display panel's first section (the panel may be built again when it opens, so it is looked for each time) */
-function ensureDisplay(){var p=$("displayPanel");if(!p||$("dpLangRow"))return;
-  var head=p.querySelector(".sch-head");
-  var sec=mk("div","dp-sec","Language");sec.id="dpLangSec";
-  var row=mk("div","dp-row");row.id="dpLangRow";
-  row.appendChild(sel("dpLangSel"));
-  var note=mk("div","dp-note","The app's own words. What you write stays as you wrote it.");row.appendChild(note);
-  if(head&&head.parentNode===p){p.insertBefore(row,head.nextSibling);p.insertBefore(sec,row);}else{p.insertBefore(row,p.firstChild);p.insertBefore(sec,row);}
-  sync();}
-
 /* a card of its own at the head of Settings' Everyday room (modules/r173.js places it by its id) */
 function ensureCard(){var pg=$("page-settings");if(!pg||$("ingLangCard"))return;
   var card=mk("div","card");card.id="ingLangCard";
@@ -57,12 +49,6 @@ function ensureCard(){var pg=$("page-settings");if(!pg||$("ingLangCard"))return;
   var first=pg.querySelector(".card");if(first&&first.parentNode)first.parentNode.insertBefore(card,first);else pg.appendChild(card);
   sync();}
 
-/* the welcome door: a small chooser above the maker's line, so the door itself can be read */
-function ensureDoor(){var card=D.querySelector("#introDoor .intro-card");if(!card||$("introLangSel"))return;
-  var p=mk("p","intro-lang");p.innerHTML=GLOBE;p.appendChild(sel("introLangSel"));
-  var cr=card.querySelector(".intro-credit");if(cr)card.insertBefore(p,cr);else card.appendChild(p);
-  sync();}
-
 /* the licence and the terms, read in another language: a note at their head says the English text is the one that applies (the
    translation only helps the reader); in English the note is hidden */
 var LEGAL=["ingPermitCard","termsCard"];
@@ -70,16 +56,15 @@ function ensureLegal(){var other=L.lang()!=="en";LEGAL.forEach(function(id){var 
   if(!n){n=mk("p","small muted lg-legal","This translation is here to help you read it. The English text is the one that applies.");
     var h=c.querySelector("h2,h3");if(h&&h.parentNode===c)c.insertBefore(n,h.nextSibling);else c.insertBefore(n,c.firstChild);}
   n.hidden=!other;});}
-function ensureAll(){try{ensureDisplay();}catch(e){}try{ensureCard();}catch(e){}try{ensureDoor();}catch(e){}try{ensureLegal();}catch(e){}}
+function ensureAll(){try{ensureCard();}catch(e){}try{ensureLegal();}catch(e){}}
 /* the licence and the terms are drawn after this module starts, and drawn again now and then (each tab of the terms, the permissions), so
    the note is put back whenever one of them stands without it */
 (function(){var pg=$("page-settings"),due=0;if(!pg)return;
   try{new MutationObserver(function(){if(due)return;due=1;setTimeout(function(){due=0;try{if(LEGAL.some(function(id){var c=$(id);return c&&!c.querySelector(".lg-legal");}))ensureLegal();}catch(e){}},0);})
     .observe(pg,{childList:true,subtree:true});}catch(e){}})();
 ensureAll();
-D.addEventListener("click",function(e){try{if(e.target&&e.target.closest&&e.target.closest("#displayBtn,#dpKey,.cl-key"))setTimeout(ensureAll,0);}catch(_){}},true);
 W.addEventListener("ing-lang",function(){sync();try{ensureLegal();}catch(e){}});
-var tries=0,iv=setInterval(function(){ensureAll();if(++tries>=20||($("dpLangRow")&&$("ingLangCard")&&$("introLangSel")))clearInterval(iv);},500);
+var tries=0,iv=setInterval(function(){ensureAll();if(++tries>=20||$("ingLangCard"))clearInterval(iv);},500);
 
 /* ---------- the models answer in the language chosen ---------- */
 try{var rl=W.ingRulesLayer;if(typeof rl==="function"&&!rl.__r434){var wrapped=function(){var s=rl.apply(this,arguments),c=L.lang(),o=L.info(c);

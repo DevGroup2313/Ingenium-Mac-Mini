@@ -240,13 +240,19 @@ COUNTERS = r"""(function(){if(window.__probeState)return true;var S={pm:0,mm:0,m
 addEventListener('pointermove',function(e){S.pm++;var t=e.target;S.last=t&&t.nodeType===1?(t.tagName.toLowerCase()+(t.id?'#'+t.id:'')+(typeof t.className==='string'&&t.className?'.'+t.className.split(' ').slice(0,2).join('.'):'')):'';},true);
 addEventListener('mousemove',function(){S.mm++;},true);addEventListener('mouseover',function(){S.mo++;},true);addEventListener('pointerover',function(){S.po++;},true);
 window.__probeReset=function(){S.pm=S.mm=S.mo=S.po=0;S.last="";};
-window.__probeState=function(sel){var e=sel?document.querySelector(sel):null;var h=document.querySelectorAll(':hover');var deep=h.length?h[h.length-1]:null;
+window.__probeState=function(sel){var e=document.querySelector('[data-probe-on]')||(sel?document.querySelector(sel):null);var h=document.querySelectorAll(':hover');var deep=h.length?h[h.length-1]:null;
  return JSON.stringify({pointermove:S.pm,mousemove:S.mm,mouseover:S.mo,pointerover:S.po,lastTarget:S.last,targetHovered:e?e.matches(':hover'):null,
   deepestHovered:deep?(deep.tagName.toLowerCase()+(deep.id?'#'+deep.id:'')):null,hasFocus:document.hasFocus(),visibility:document.visibilityState});};return true;})()"""
 
 
 def target_rect(sel):
-    r = js("(function(){var e=document.querySelector(%s);if(!e)return null;var r=e.getBoundingClientRect();return JSON.stringify([r.left,r.top,r.width,r.height]);})()" % json.dumps(sel))
+    # 7 December 2026: the first element that can be seen (the first in the page's order may be a hidden one, which is why the real
+    # page's phases found "nothing on the page" in the first run), marked so that every later phase moves over the same one
+    r = js("(function(sel){var e=document.querySelector('[data-probe-on]');function seen(x){var r=x.getBoundingClientRect();"
+           "return r.width>=8&&r.height>=8&&getComputedStyle(x).visibility!=='hidden';}"
+           "if(!e||!e.matches(sel)||!seen(e)){[].forEach.call(document.querySelectorAll('[data-probe-on]'),function(x){x.removeAttribute('data-probe-on');});"
+           "e=[].slice.call(document.querySelectorAll(sel)).find(seen)||null;if(e)e.setAttribute('data-probe-on','1');}"
+           "if(!e)return null;var r=e.getBoundingClientRect();return JSON.stringify([r.left,r.top,r.width,r.height]);})(%s)" % json.dumps(sel))
     return json.loads(r) if r else None
 
 
@@ -295,7 +301,26 @@ def fix_hide():
     win.makeFirstResponder_(page)
 
 
-FIXES = {"tracking": fix_tracking, "key": fix_key, "hide": fix_hide}
+def fix_first():
+    win, page = native()
+    win.makeFirstResponder_(None)
+    win.makeFirstResponder_(page)
+
+
+FIXES = {"tracking": fix_tracking, "key": fix_key, "hide": fix_hide, "first": fix_first}
+# the page's own remedy (7 December 2026): what Home asks of the tab host when it is shown again (tabs_show(0)), asked by the page itself
+PAGE_FIXES = {"show0": "window.pywebview.api.tabs_show(0)"}
+
+
+def remedy(name, sel):
+    if FIX in FIXES:
+        on_main(FIXES[FIX])
+    elif FIX in PAGE_FIXES:
+        js(PAGE_FIXES[FIX])
+    else:
+        return
+    time.sleep(1.5)
+    phase("%s, after the remedy '%s'" % (name, FIX), sel)
 
 
 def run():
@@ -360,13 +385,15 @@ def main():
         click_el('.dock .nav-btn[data-page="browser"]')     # the browser opened as she opens it: a real click on its key
         if not until("!!(window.IngBrowser&&IngBrowser.view()==='home'&&document.querySelector('#page-browser .wb-start'))", 30):
             say("the browser's Home did not show")
+        if js("!!(document.getElementById('page-browser')&&document.getElementById('page-browser').classList.contains('active'))") is not True:
+            say("the click on the browser's key did not open it; opened by the page's own go('browser')")
+            js("(function(){try{go('browser');}catch(e){}return true;})()")
         time.sleep(4)
         sel = "#page-browser .wb-start .nh-door, #page-browser .wb-start .nt-tile, #page-browser .wb-start button, #page-browser .wb-start a"
         phase("B. the browser's Home, opened for the first time", sel)
-        if FIX in FIXES:
-            on_main(FIXES[FIX])
-            time.sleep(1)
-            phase("B2. the same, after the remedy '%s'" % FIX, sel)
+        time.sleep(5)
+        phase("B1. the same, five seconds later, nothing done", sel)
+        remedy("B2. the same", sel)
         click_el("#page-browser .wb-new")
         time.sleep(2)
         click_el("#page-browser .wb-home")
@@ -380,10 +407,9 @@ def main():
         say("the tab host did not answer")
     time.sleep(1.5)
     phase("B. the page, after the tab host was set up (the browser's first opening)", "#t")
-    if FIX in FIXES:
-        on_main(FIXES[FIX])
-        time.sleep(1)
-        phase("B2. the same, after the remedy '%s'" % FIX, "#t")
+    time.sleep(5)
+    phase("B1. the same, five seconds later, nothing done", "#t")
+    remedy("B2. the same", "#t")
     js("window.pywebview.api.tabs_show(0)")
     time.sleep(1.5)
     phase("C. after tabs_show(0) (what a New tab, or Home, asks)", "#t")
