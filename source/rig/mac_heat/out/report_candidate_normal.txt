@@ -1,0 +1,119 @@
+[  36.7] the counting script is in place (1 web view)
+[  40.5] macOS 15.8.2, pywebview ?
+[  48.3] ready after 7.6 s
+[  67.7] 1. the first opening: the apps it carries kept after 26.9 s (done)
+[  67.7]    kept: {"states":{"inkwell":"kept","forge":"kept","cd":"kept","lakay":"kept","clavis":"kept","phaistos":"kept","nexus":"kept","ingenium":"kept"},"ms":8945}
+[  67.7]    the page stalled 6 times over 60 ms, 2.2 s in all, the longest 667 ms
+[  67.7]    through the app's side: {"put": 11, "put_chars": 177813, "get": 0, "get_chars": 0}
+[  67.7]    {"GPU (drawing)": "2% (39 MB)", "Networking (storage)": "10% (473 MB)", "WebContent (the page)": "80% (1628 MB)", "WindowServer": "30% (51 MB)", "python (the app's side)": "3% (337 MB)"}
+[  71.8] 2. Home while she is there (kept awake, nothing pressed); page shown: page-home
+[  71.9]    the animations running (135), by name, what they move, where:
+[  71.9]      55x oxTw [opacity] i seen @ page-home / div.shell
+[  71.9]      15x oxTw [opacity] i unseen @ page-home / div.shell
+[  71.9]      7x hxGlitter::before [backgroundSize] span unseen @ page-home / div.shell
+[  71.9]      7x hxSpark [transform] i unseen @ page-home / div.shell
+[  71.9]      6x oxCounter [transform] div unseen @ page-home / div.shell
+[  71.9]      6x oxSway [transform] span seen @ page-home / div.shell
+[  71.9]      6x oxsLift [transform] span seen @ page-home / div.shell
+[  71.9]      6x anim [translate] svg seen @ page-home / div.shell
+[  71.9]      5x anim [rotate] svg seen @ - / div.topbar
+[  71.9]      5x anim [rotate] svg seen @ page-home / div.shell
+[  71.9]      1x islSway [transform] span seen @ - / div.topbar
+[  71.9]      1x islLift [transform] svg seen @ - / div.topbar
+[  71.9]      1x r242Glow::after [opacity] span seen @ - / div.topbar
+[  71.9]      1x r242Ring::after [opacity,transform] span seen @ - / div.topbar
+[  71.9]      1x islSway [transform] span seen @ page-home / div.shell
+[  71.9]      1x islLift [transform] svg seen @ page-home / div.shell
+[  71.9]      1x aura::after [] button unseen @ page-home / div.shell
+[  71.9]      1x oxOrbit [transform] div unseen @ page-home / div.shell
+[  71.9]      1x icSway [transform] span unseen @ page-home / div.shell
+[  71.9]      1x ingBellSoft [transform] span seen @ - / button#fabBell.rail-btn
+[  71.9]      1x forgeBreathe [transform] span seen @ - / button#fabTheme.rail-btn
+[  71.9]      1x cdHourTurn [transform] span seen @ - / button#fabTimer.rail-btn
+[  71.9]      1x cdHourTurn [transform] span seen @ - / button#fabNote.rail-btn
+[  71.9]      1x anim [scale] svg seen @ - / div.topbar
+[  71.9]      1x anim [opacity] svg seen @ - / div.topbar
+[  71.9]      1x anim [scale] svg seen @ page-home / div.shell
+[  71.9]      1x anim [opacity] svg seen @ page-home / div.shell
+[  71.9]    the page's state: {"realReduce":true,"pageReduce":false,"motion":"calm","vendor":"Apple Computer, Inc.","gc":true,"seal":{"on":true,"applied":true,"seals":7,"ring":{"moving":1,"name":"sealCounter","t":28983,"flourish":0},"star":{"moving":4,"name":"sealEngine","t":28983,"flourish":0},"heart":{"moving":1,"name":"sealBeat","t":28983,"flourish":0},"glow":{"moving":1,"name":"s4Breath","t":28983,"flourish":0}},"drifts":[{"on":true,"moving":true,"name":"oxsTurn","t":24036},{"on":true,"moving":true,"name":"oxsTurn","t":24036},{"on":true,"moving":true,"name":"oxsTurn","t":24036},{"on":true,"moving":true,"name":"oxsTurn","t":24036},{"on":true,"moving":true,"name":"oxsTurn","t":24036},{"on":true,"moving":true,"name":"oxsTurn","t":24036}]}
+[  71.9]    every motion running (135): css or js, its name, what it moves, its easing, where:
+[  71.9]      55x css oxTw [opacity] ease-in-out i seen @ page-home / div.shell
+[  71.9]      15x css oxTw [opacity] ease-in-out i unseen @ page-home / div.shell
+[  71.9]      7x css hxGlitter::before [backgroundSize] linear span unseen @ page-home / div.shell
+[  71.9]      7x css hxSpark [transform] linear i unseen @ page-home / div.shell
+[  71.9]      6x css oxCounter [transform] linear div unseen @ page-home / div.shell
+[  71.9]      6x css oxSway [transform] ease-in-out span seen @ page-home / div.shell
+[  71.9]      6x css oxsLift [transform] ease-in-out span seen @ page-home / div.shell
+[  71.9]      6x js  [translate] linear svg seen @ page-home / div.shell
+[  71.9]      5x js  [rotate] linear svg seen @ page-home / div.shell
+[  71.9]      4x js  [rotate] cubic-bezier(0.45, 0.05, 0.55, 0.95) svg seen @ - / div.topbar
+[  71.9]      1x css islSway [transform] ease-in-out span seen @ - / div.topbar
+[  71.9]      1x css islLift [transform] ease-in-out svg seen @ - / div.topbar
+[  71.9]      1x css r242Glow::after [opacity] ease-in-out span seen @ - / div.topbar
+[  71.9]      1x css r242Ring::after [opacity,transform] ease-out span seen @ - / div.topbar
+[  71.9]      1x css islSway [transform] ease-in-out span seen @ page-home / div.shell
+[  71.9]      1x css islLift [transform] ease-in-out svg seen @ page-home / div.shell
+[  71.9]      1x css aura::after [] linear button unseen @ page-home / div.shell
+[  71.9]      1x css oxOrbit [transform] linear div unseen @ page-home / div.shell
+[  71.9]      1x css icSway [transform] ease-in-out span unseen @ page-home / div.shell
+[  71.9]      1x css ingBellSoft [transform] cubic-bezier(0.45, 0.05, 0.35, 0.95) span seen @ - / button#fabBell.rail-btn
+[  71.9]      1x css forgeBreathe [transform] ease-in-out span seen @ - / button#fabTheme.rail-btn
+[  71.9]      1x css cdHourTurn [transform] ease-in-out span seen @ - / button#fabTimer.rail-btn
+[  71.9]      1x css cdHourTurn [transform] ease-in-out span seen @ - / button#fabNote.rail-btn
+[  71.9]      1x js  [rotate] linear svg seen @ - / div.topbar
+[  71.9]      1x js  [scale] ease-in-out svg seen @ - / div.topbar
+[  71.9]      1x js  [opacity] ease-in-out svg seen @ - / div.topbar
+[  71.9]      1x js  [scale] ease-in-out svg seen @ page-home / div.shell
+[  71.9]      1x js  [opacity] ease-in-out svg seen @ page-home / div.shell
+[  99.4]    as it is                                              {"GPU (drawing)": "1% (39 MB)", "Networking (storage)": "0% (473 MB)", "WebContent (the page)": "37% (1629 MB)", "WindowServer": "36% (51 MB)", "python (the app's side)": "1% (337 MB)"}
+[ 127.1]    nothing moving                                        {"GPU (drawing)": "0% (39 MB)", "Networking (storage)": "0% (473 MB)", "WebContent (the page)": "2% (1643 MB)", "WindowServer": "33% (52 MB)", "python (the app's side)": "1% (337 MB)"}  (20 held)
+[ 154.9]    only the top bar moving (its seal, the status dots)   {"GPU (drawing)": "0% (39 MB)", "Networking (storage)": "0% (473 MB)", "WebContent (the page)": "3% (1644 MB)", "WindowServer": "32% (52 MB)", "python (the app's side)": "1% (337 MB)"}  (13 held)
+[ 182.4]    only the seals' parts (on the graphics chip)          {"GPU (drawing)": "0% (39 MB)", "Networking (storage)": "0% (473 MB)", "WebContent (the page)": "2% (1645 MB)", "WindowServer": "33% (54 MB)", "python (the app's side)": "1% (337 MB)"}  (6 held)
+[ 209.9]    only Home's orbs moving (their sway, lift and drift)  {"GPU (drawing)": "0% (39 MB)", "Networking (storage)": "0% (473 MB)", "WebContent (the page)": "3% (1646 MB)", "WindowServer": "32% (57 MB)", "python (the app's side)": "1% (337 MB)"}  (14 held)
+[ 237.1]    only Home's stars moving                              {"GPU (drawing)": "0% (39 MB)", "Networking (storage)": "0% (473 MB)", "WebContent (the page)": "14% (1646 MB)", "WindowServer": "34% (57 MB)", "python (the app's side)": "1% (337 MB)"}  (20 held)
+[ 264.8]    only the side keys moving (bell, look, timer, note)   {"GPU (drawing)": "0% (39 MB)", "Networking (storage)": "0% (473 MB)", "WebContent (the page)": "2% (1648 MB)", "WindowServer": "33% (57 MB)", "python (the app's side)": "1% (337 MB)"}  (20 held)
+[ 292.4]    everything but Home's orbs                            {"GPU (drawing)": "1% (39 MB)", "Networking (storage)": "0% (473 MB)", "WebContent (the page)": "40% (1649 MB)", "WindowServer": "36% (57 MB)", "python (the app's side)": "1% (337 MB)"}  (6 held)
+[ 319.9]    as it is, again                                       {"GPU (drawing)": "1% (39 MB)", "Networking (storage)": "0% (473 MB)", "WebContent (the page)": "38% (1650 MB)", "WindowServer": "36% (57 MB)", "python (the app's side)": "1% (337 MB)"}
+[ 349.0]    as it is, the timers and frames (awake): {"GPU (drawing)": "1% (39 MB)", "Networking (storage)": "0% (473 MB)", "WebContent (the page)": "44% (1652 MB)", "WindowServer": "37% (57 MB)", "python (the app's side)": "1% (337 MB)"}
+[ 349.0]        2.1/s  T450 fr@ingenium.html:63363:169 < flush@ingenium.html:79465:171
+[ 349.0]        2.0/s  I500 paceLoop@ingenium.html:22860:54 < r116Models@ingenium.html:22861:9
+[ 349.0]        2.0/s  I500 ingTips@ingenium.html:4403:16 < @ingenium.html:4405:5
+[ 349.0]        1.4/s  I700 @ingenium.html:13446:14 < global code@ingenium.html:13447:3
+[ 349.0]        1.4/s  I700 @ingenium.html:19509:38 < r108Lector@ingenium.html:19509:183
+[ 349.0]        1.4/s  I700 r367@ingenium.html:77295:12 < global code@ingenium.html:77297:3
+[ 349.0]        1.4/s  I700 boot@ingenium.html:13363:40
+[ 349.0]        1.2/s  T800 watch@ingenium.html:59182:54
+[ 349.0]        1.2/s  T800 boot@ingenium.html:60407:20
+[ 349.0]        1.2/s  T800 boot@ingenium.html:61280:50
+[ 349.0]        1.0/s  I1000 @ingenium.html:33344:12 < global code@ingenium.html:33347:3
+[ 349.0]        1.0/s  I1000 presEnsureTick@ingenium.html:9290:25 < renderPresence@ingenium.html:9296:17
+[ 349.0]        1.0/s  I1000 r235@ingenium.html:52804:12 < global code@ingenium.html:52806:3
+[ 349.0]        1.0/s  I1000 r374@ingenium.html:77698:12 < global code@ingenium.html:77756:3
+[ 349.0]        1.0/s  I1000 r397@ingenium.html:80069:12 < global code@ingenium.html:80073:3
+[ 349.0]        1.0/s  I1000 start@ingenium.html:36190:14 < @ingenium.html:36198:10
+[ 349.0]        0.8/s  I1200 @ingenium.html:25279:16
+[ 349.0]        0.8/s  I1200 r221@ingenium.html:50259:12 < global code@ingenium.html:50268:3
+[ 349.0]        2.1/s  R flush @ingenium.html:79466:105 < vcMove@ingenium.html:63359:32
+[ 377.1] 3. typing 120 letters in chatSys: 805 frames drawn, 4 of them late (over 50 ms); the page stalled 0 times over 60 ms; {"GPU (drawing)": "2% (39 MB)", "Networking (storage)": "0% (473 MB)", "WebContent (the page)": "42% (1654 MB)", "WindowServer": "36% (57 MB)", "python (the app's side)": "1% (337 MB)"}
+[ 410.8] 4. Home at rest, the timers and frames: {"GPU (drawing)": "0% (39 MB)", "Networking (storage)": "0% (473 MB)", "WebContent (the page)": "1% (1658 MB)", "WindowServer": "33% (57 MB)", "python (the app's side)": "0% (337 MB)"}
+[ 410.8]        2.0/s  I500 paceLoop@ingenium.html:22860:54 < r116Models@ingenium.html:22861:9
+[ 410.8]        2.0/s  I500 ingTips@ingenium.html:4403:16 < @ingenium.html:4405:5
+[ 410.8]        1.4/s  I700 @ingenium.html:13446:14 < global code@ingenium.html:13447:3
+[ 410.8]        1.4/s  I700 @ingenium.html:19509:38 < r108Lector@ingenium.html:19509:183
+[ 410.8]        1.4/s  I700 r367@ingenium.html:77295:12 < global code@ingenium.html:77297:3
+[ 410.8]        1.4/s  I700 boot@ingenium.html:13363:40
+[ 410.8]        1.2/s  T800 watch@ingenium.html:59182:54
+[ 410.8]        1.2/s  T800 boot@ingenium.html:60407:20
+[ 410.8]        1.2/s  T800 boot@ingenium.html:61280:50
+[ 410.8]        1.0/s  I1000 @ingenium.html:33344:12 < global code@ingenium.html:33347:3
+[ 410.8]        1.0/s  I1000 presEnsureTick@ingenium.html:9290:25 < renderPresence@ingenium.html:9296:17
+[ 410.8]        1.0/s  I1000 r235@ingenium.html:52804:12 < global code@ingenium.html:52806:3
+[ 410.8]        1.0/s  I1000 r374@ingenium.html:77698:12 < global code@ingenium.html:77756:3
+[ 410.8]        1.0/s  I1000 r397@ingenium.html:80069:12 < global code@ingenium.html:80073:3
+[ 410.8]        1.0/s  I1000 start@ingenium.html:36190:14 < @ingenium.html:36198:10
+[ 410.8]        0.9/s  I1200 @ingenium.html:25279:16
+[ 410.8]        0.9/s  I1200 r221@ingenium.html:50259:12 < global code@ingenium.html:50268:3
+[ 410.8]        0.9/s  I1200 r342@ingenium.html:74779:12 < global code@ingenium.html:74783:3
+[ 426.8] 5. the second opening: 16.0 s; kept: {"inkwell":"same","forge":"same","cd":"same","lakay":"same","clavis":"same","phaistos":"same","nexus":"same","ingenium":"same"}
+[ 426.8]    the page stalled 4 times over 60 ms, 1.3 s in all; through the app's side: {"put": 0, "put_chars": 0, "get": 0, "get_chars": 0}; {"GPU (drawing)": "1% (41 MB)", "Networking (storage)": "1% (511 MB)", "WebContent (the page)": "60% (1858 MB)", "WindowServer": "30% (59 MB)", "python (the app's side)": "1% (337 MB)"}
+[ 426.8] done
