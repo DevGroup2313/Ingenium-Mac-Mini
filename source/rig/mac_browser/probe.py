@@ -238,10 +238,10 @@ def until(code, secs, step=0.5):
 
 COUNTERS = r"""(function(){if(window.__probeState)return true;var S={pm:0,mm:0,mo:0,po:0,last:""};
 addEventListener('pointermove',function(e){S.pm++;var t=e.target;S.last=t&&t.nodeType===1?(t.tagName.toLowerCase()+(t.id?'#'+t.id:'')+(typeof t.className==='string'&&t.className?'.'+t.className.split(' ').slice(0,2).join('.'):'')):'';},true);
-addEventListener('mousemove',function(){S.mm++;},true);addEventListener('mouseover',function(){S.mo++;},true);addEventListener('pointerover',function(){S.po++;},true);
-window.__probeReset=function(){S.pm=S.mm=S.mo=S.po=0;S.last="";};
+addEventListener('mousemove',function(){S.mm++;},true);addEventListener('pointerdown',function(){S.pd=(S.pd||0)+1;},true);addEventListener('mouseover',function(){S.mo++;},true);addEventListener('pointerover',function(){S.po++;},true);
+window.__probeReset=function(){S.pm=S.mm=S.mo=S.po=0;S.pd=0;S.last="";};
 window.__probeState=function(sel){var e=document.querySelector('[data-probe-on]')||(sel?document.querySelector(sel):null);var h=document.querySelectorAll(':hover');var deep=h.length?h[h.length-1]:null;
- return JSON.stringify({pointermove:S.pm,mousemove:S.mm,mouseover:S.mo,pointerover:S.po,lastTarget:S.last,targetHovered:e?e.matches(':hover'):null,
+ return JSON.stringify({pointermove:S.pm,mousemove:S.mm,mouseover:S.mo,pointerover:S.po,pointerdown:S.pd||0,lastTarget:S.last,targetHovered:e?e.matches(':hover'):null,
   deepestHovered:deep?(deep.tagName.toLowerCase()+(deep.id?'#'+deep.id:'')):null,hasFocus:document.hasFocus(),visibility:document.visibilityState});};return true;})()"""
 
 
@@ -256,7 +256,47 @@ def target_rect(sel):
     return json.loads(r) if r else None
 
 
+PROMPT = """(function(){var s=document.getElementById('secAsk');if(!s||s.hidden||!s.getClientRects().length)return 'none';
+var k=document.getElementById('secAskNo')||[].slice.call(s.querySelectorAll('button')).find(function(b){return /not now|later|skip/i.test(b.textContent);});
+if(k){k.click();return 'answered: '+k.textContent.trim().slice(0,30);}s.hidden=true;return 'put aside';})()"""
+
+
+def settle_prompt(secs):
+    """7 December 2026: the first start's protection prompt (#secAsk) rises a while after Home shows; the first run asked for it too
+    early and it stayed over the whole page, under every pointer move. It is answered "Not now", as she would, whenever it is up."""
+    t = time.time()
+    while True:
+        r = js(PROMPT)
+        if r and r != "none":
+            say("the first start's protection prompt: %s" % r)
+            time.sleep(1.2)
+            return True
+        if time.time() - t >= secs:
+            return False
+        time.sleep(1.0)
+
+
+def hit_at(px, py):
+    """which of the window's views a press at this point of the page would reach (the window's own hit test), and whether a mouse
+    button is held, as AppKit sees them"""
+    def f():
+        import AppKit
+        win, page = native()
+        yy = py if page.isFlipped() else page.bounds().size.height - py
+        pw = page.convertPoint_toView_(AppKit.NSMakePoint(px, yy), None)
+        top = win.contentView().superview() or win.contentView()
+        v = top.hitTest_(pw)
+        chain, x = [], v
+        while x is not None and len(chain) < 5:
+            chain.append(x.__class__.__name__)
+            x = x.superview()
+        return {"reaches": " < ".join(chain) if chain else None, "isPage": bool(v is page),
+                "buttonsHeld": int(AppKit.NSEvent.pressedMouseButtons())}
+    return on_main(f)
+
+
 def phase(name, sel):
+    settle_prompt(0)
     rect = target_rect(sel)
     if not rect or rect[2] < 4 or rect[3] < 4:
         say("%s: the target %s is not on the page (%s)" % (name, sel, rect))
@@ -275,7 +315,8 @@ def phase(name, sel):
         time.sleep(0.05)
     time.sleep(0.6)
     st = js("window.__probeState(%s)" % json.dumps(sel))
-    say("%s\n    the page heard: %s\n    under the pointer by the page's own reckoning: %s\n    the window: %s" % (name, st, under, json.dumps(native_state())))
+    say("%s\n    the page heard: %s\n    under the pointer by the page's own reckoning: %s\n    a press there would reach: %s\n    the window: %s"
+        % (name, st, under, json.dumps(hit_at(cx, cy)), json.dumps(native_state())))
 
 
 # ---- remedies to try right after the set-up (PROBE_FIX)
@@ -380,6 +421,8 @@ def main():
         time.sleep(4)
         js("(function(){try{tourEnd();}catch(e){}try{go('home');}catch(e){}return true;})()")
         time.sleep(3)
+        if not settle_prompt(25):
+            say("the first start's protection prompt did not rise within 25 s")
         say("over the middle of the window: %s" % js("(function(){var e=document.elementFromPoint(innerWidth/2,innerHeight/2);return e?(e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(typeof e.className==='string'&&e.className?'.'+e.className.split(' ').slice(0,2).join('.'):'')):null;})()"))
         phase("A. the app's Home, before the browser was ever opened (the Chat key of the side bar)", '.dock .nav-btn[data-page="chat"]')
         click_el('.dock .nav-btn[data-page="browser"]')     # the browser opened as she opens it: a real click on its key
@@ -393,6 +436,20 @@ def main():
         phase("B. the browser's Home, opened for the first time", sel)
         time.sleep(5)
         phase("B1. the same, five seconds later, nothing done", sel)
+        # a real press on the browser Home's own ground (its top left corner, where nothing is a key): does a press reach the page?
+        g = js("(function(){var e=document.querySelector('#page-browser .wb-start');if(!e)return null;var r=e.getBoundingClientRect();"
+               "return JSON.stringify([r.left+8,r.top+8]);})()")
+        if g:
+            gx, gy = json.loads(g)
+            js("window.__probeReset&&window.__probeReset()")
+            sp = page_to_screen(gx, gy)
+            if sp:
+                move_to(*sp)
+                time.sleep(0.15)
+                click_at(*sp)
+                time.sleep(0.8)
+            say("B1c. a real press on the browser Home's ground\n    the page heard: %s\n    a press there would reach: %s"
+                % (js("window.__probeState()"), json.dumps(hit_at(gx, gy))))
         remedy("B2. the same", sel)
         click_el("#page-browser .wb-new")
         time.sleep(2)

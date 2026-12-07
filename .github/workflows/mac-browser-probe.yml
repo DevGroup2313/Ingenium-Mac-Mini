@@ -48,9 +48,9 @@ jobs:
         run: python source/rig/mac_browser/probe.py real "$RUNNER_TEMP/pp" "$GITHUB_WORKSPACE/ingenium.html" || true
 
       - name: The app's own page, remedies tried once the browser is open
-        timeout-minutes: 40
+        timeout-minutes: 20
         run: |
-          for f in show0 first tracking key hide; do PROBE_FIX=$f python source/rig/mac_browser/probe.py real "$RUNNER_TEMP/pp" "$GITHUB_WORKSPACE/ingenium.html" || true; done
+          for f in show0 first; do PROBE_FIX=$f python source/rig/mac_browser/probe.py real "$RUNNER_TEMP/pp" "$GITHUB_WORKSPACE/ingenium.html" || true; done
 
       - name: What the page heard
         if: always()
