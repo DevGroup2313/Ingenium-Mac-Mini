@@ -1,0 +1,20 @@
+[  36.8] macOS 15.8.2, pywebview ?
+[  51.2] ready after 14.3 s
+[  88.9] 1. the first opening: the apps it carries kept after 51.9 s (done)
+[  88.9]    kept: {"states":{"inkwell":"kept","forge":"kept","cd":"kept","lakay":"kept","clavis":"kept","phaistos":"kept","nexus":"kept","ingenium":"kept"},"ms":26731}
+[  88.9]    the page stalled 16 times over 60 ms, 8.9 s in all, the longest 2357 ms
+[  88.9]    through the app's side: {"put": 19, "put_chars": 248058097, "get": 0, "get_chars": 0}
+[  88.9]    {"GPU (drawing)": "3% (18 MB)", "Networking (storage)": "9% (64 MB)", "WebContent (the page)": "59% (1590 MB)", "WindowServer": "7% (38 MB)", "python (the app's side)": "18% (912 MB)"}
+[  92.9] 2. Home while she is there (kept awake, nothing pressed); page shown: page-home
+[ 124.3]    as it is                                      {"GPU (drawing)": "2% (18 MB)", "Networking (storage)": "0% (55 MB)", "WebContent (the page)": "22% (1623 MB)", "WindowServer": "9% (40 MB)", "python (the app's side)": "1% (913 MB)"}
+[ 157.1]    the drawings' inner motion stilled (seals, orbs) {"GPU (drawing)": "2% (18 MB)", "Networking (storage)": "0% (56 MB)", "WebContent (the page)": "23% (1637 MB)", "WindowServer": "10% (40 MB)", "python (the app's side)": "2% (913 MB)"}
+[ 190.0]    the stars stilled                             {"GPU (drawing)": "2% (17 MB)", "Networking (storage)": "0% (49 MB)", "WebContent (the page)": "26% (1431 MB)", "WindowServer": "10% (42 MB)", "python (the app's side)": "2% (827 MB)"}
+[ 223.2]    no blur behind the next-step card             {"GPU (drawing)": "2% (17 MB)", "Networking (storage)": "0% (49 MB)", "WebContent (the page)": "25% (1323 MB)", "WindowServer": "11% (41 MB)", "python (the app's side)": "2% (722 MB)"}
+[ 255.8]    all of Home stilled                           {"GPU (drawing)": "2% (17 MB)", "Networking (storage)": "0% (18 MB)", "WebContent (the page)": "28% (1019 MB)", "WindowServer": "11% (42 MB)", "python (the app's side)": "2% (672 MB)"}
+[ 288.2]    everything stilled                            {"GPU (drawing)": "2% (17 MB)", "Networking (storage)": "0% (18 MB)", "WebContent (the page)": "8% (1021 MB)", "WindowServer": "1% (45 MB)", "python (the app's side)": "1% (672 MB)"}
+[ 320.2]    as it is (again)                              {"GPU (drawing)": "2% (17 MB)", "Networking (storage)": "0% (18 MB)", "WebContent (the page)": "25% (1021 MB)", "WindowServer": "11% (46 MB)", "python (the app's side)": "2% (672 MB)"}
+[ 348.3] 3. typing 120 letters in chatSys: 790 frames drawn, 6 of them late (over 50 ms); the page stalled 1 times over 60 ms; {"GPU (drawing)": "2% (17 MB)", "Networking (storage)": "0% (18 MB)", "WebContent (the page)": "28% (1024 MB)", "WindowServer": "11% (46 MB)", "python (the app's side)": "2% (673 MB)"}
+[ 381.7] 4. Home at rest                                  {"GPU (drawing)": "2% (17 MB)", "Networking (storage)": "0% (18 MB)", "WebContent (the page)": "8% (1025 MB)", "WindowServer": "0% (46 MB)", "python (the app's side)": "1% (676 MB)"}
+[ 399.4] 5. the second opening: 17.5 s; kept: {"inkwell":"same","forge":"same","cd":"same","lakay":"same","clavis":"same","phaistos":"same","nexus":"same","ingenium":"same"}
+[ 399.4]    the page stalled 4 times over 60 ms, 1.5 s in all; through the app's side: {"put": 0, "put_chars": 0, "get": 0, "get_chars": 0}; {"GPU (drawing)": "2% (33 MB)", "Networking (storage)": "3% (92 MB)", "WebContent (the page)": "64% (1345 MB)", "WindowServer": "11% (48 MB)", "python (the app's side)": "3% (680 MB)"}
+[ 399.4] done
