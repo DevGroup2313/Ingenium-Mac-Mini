@@ -8,6 +8,11 @@ writes in words what is there: whether three.js and the tripod's code are presen
 place, what lies over its middle, whether the fire's loop draws it (its frames counted) and whether a frame holds anything (its pixels
 counted in the moment it is drawn, before the screen takes it), the drawing's own errors, and what the web view's 3D drawing is. Then the
 same by night, in the blush palette, after a rest and a touch, after the Guide and back, and on the page's second opening.
+Second form (7 December 2026): GitHub's Mac has Reduce motion on, and under reduced motion the fire stands still by design, so the page
+is served as a Mac with motion on sees it (PHX_MOTION=normal, the default: its words for reduced motion turned into a size no window
+has, as the heat probe does), and the processor's share of Home is counted in use and at rest (her words: "I want you to investigate
+the cause of this issue all over the app and fix it at the root so that Ingenium no longer overheats any of my devices", of Ingenium
+and Phaistos alike).
 Words only: nothing is photographed or published. Invented data; nothing is downloaded.
 
     python probe.py <out folder> <phaistos.html>
@@ -16,6 +21,7 @@ import functools
 import http.server
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -39,7 +45,16 @@ def say(s):
 
 SITE = os.path.join(OUT, "site")
 os.makedirs(SITE, exist_ok=True)
-shutil.copyfile(PAGE, os.path.join(SITE, "phaistos.html"))
+MOTION = os.environ.get("PHX_MOTION", "normal")
+_data = open(PAGE, "rb").read()
+_n = 0
+if MOTION == "normal":
+    for _pat, _rep in [(rb"\(\s*prefers-reduced-motion\s*:\s*reduce\s*\)", b"(min-width: 99999px)"),
+                       (rb"\(\s*prefers-reduced-motion\s*:\s*no-preference\s*\)", b"(min-width: 0px)"),
+                       (rb"\(\s*prefers-reduced-motion\s*\)", b"(min-width: 99999px)")]:
+        _data, _k = re.subn(_pat, _rep, _data)
+        _n += _k
+open(os.path.join(SITE, "phaistos.html"), "wb").write(_data)
 
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -82,6 +97,13 @@ class Api:
         return True
 
 
+MOTION_JS = r"""(function(){try{var mm=window.matchMedia;if(!mm||window.__heatMM)return;window.__heatMM=1;
+window.__heatRealReduce=mm.call(window,'(prefers-reduced-motion: reduce)').matches;
+window.matchMedia=function(q){q=String(q);if(/prefers-reduced-motion/.test(q)){q=q.replace(/\(\s*prefers-reduced-motion\s*:\s*reduce\s*\)/g,'(min-width: 99999px)')
+.replace(/\(\s*prefers-reduced-motion\s*:\s*no-preference\s*\)/g,'(min-width: 0px)').replace(/\(\s*prefers-reduced-motion\s*\)/g,'(min-width: 99999px)');}
+return mm.call(window,q);};}catch(e){}})();"""
+REAL_JS = r"""(function(){try{if(window.__heatRealReduce===undefined)window.__heatRealReduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}})();"""
+
 # given to the web view before the page opens: the page's errors, and each 3D drawing context as it is made (and whether it is lost)
 EARLY = r"""(function(){if(window.__phxProbe)return;var P=window.__phxProbe={errors:[],gl:[]};
 function note(s){if(P.errors.length<80)P.errors.push(String(s).slice(0,320));}
@@ -109,7 +131,7 @@ function vis(e){if(!e)return 'none';var r=e.getBoundingClientRect(),c=getCompute
   (c.display==='none'?' display:none':'')+(c.visibility!=='visible'?' visibility:'+c.visibility:'')+(+c.opacity<1?' opacity:'+c.opacity:'');}
 function nm(e){return e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+([].slice.call(e.classList||[]).slice(0,3).map(function(c){return '.'+c;}).join(''));}
 o.THREE=W.THREE?(W.THREE.REVISION||'yes'):'absent';o.PhxTripod=!!W.PhxTripod;o.PhxPool=!!W.PhxPool;
-o.theme=D.body.getAttribute('data-theme');o.motion=D.body.getAttribute('data-motion');o.reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+o.theme=D.body.getAttribute('data-theme');o.motion=D.body.getAttribute('data-motion');o.reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;o.macReduce=W.__heatRealReduce;
 o.hasFocus=D.hasFocus();o.hidden=D.hidden;o.rest=D.documentElement.classList.contains('phx-rest');try{o.still=!!(W.IngStill&&W.IngStill.on());}catch(e){o.still='?';}
 var pg=D.getElementById('page-home');o.home=pg?vis(pg)+(pg.classList.contains('active')?' active':''):'absent';
 var art=D.querySelector('#page-home .phx-pl-art');o.artBox=art?vis(art):'absent';
@@ -155,6 +177,59 @@ var x=[].slice.call(document.querySelectorAll('button')).find(function(e){return
 HOME = "(function(){try{tourEnd()}catch(e){}try{go('home')}catch(e){}return 1})()"
 
 
+def procs():
+    """processor seconds so far of the web view's processes and of this Python, by kind (as the heat probe counts them)"""
+    out = subprocess.run(["ps", "-axo", "pid=,time=,rss=,command="], capture_output=True, text=True).stdout
+    kinds = {}
+    for line in out.splitlines():
+        parts = line.split(None, 3)
+        if len(parts) < 4:
+            continue
+        pid, tm, rss, cmd = parts
+        if int(pid) == os.getpid():
+            k = "python (the app's side)"
+        elif "com.apple.WebKit.WebContent" in cmd:
+            k = "WebContent (the page)"
+        elif "com.apple.WebKit.GPU" in cmd:
+            k = "GPU (drawing)"
+        elif "com.apple.WebKit.Networking" in cmd:
+            k = "Networking (storage)"
+        elif cmd.rstrip().endswith("WindowServer") or "/WindowServer " in cmd:
+            k = "WindowServer"
+        else:
+            continue
+        d = 0
+        if "-" in tm:
+            d, tm = tm.split("-", 1)
+        bits = [float(x) for x in tm.split(":")]
+        while len(bits) < 3:
+            bits.insert(0, 0.0)
+        a = kinds.setdefault(k, [0.0, 0])
+        a[0] += int(d) * 86400 + bits[0] * 3600 + bits[1] * 60 + bits[2]
+        a[1] = max(a[1], int(rss) // 1024)
+    return kinds
+
+
+def share(a, b, secs):
+    res = {}
+    for k in sorted(set(a) | set(b)):
+        x = b.get(k, [0, 0])[0] - a.get(k, [0, 0])[0]
+        res[k] = "%d%% (%d MB)" % (round(x / secs * 100), b.get(k, [0, 0])[1])
+    return res
+
+
+def cost(label, secs, touch):
+    """the processor's share of each part of the web view while Home is shown, the pointer moving or not"""
+    a = procs()
+    t = time.time()
+    while time.time() - t < secs:
+        if touch:
+            js(TOUCH)
+        time.sleep(0.75)
+    dt = time.time() - t
+    say("   %-46s %s" % (label, json.dumps(share(a, b=procs(), secs=dt))))
+
+
 def js(code, default=None):
     try:
         return W["w"].evaluate_js(code)
@@ -178,7 +253,7 @@ def inject():
         from webview.platforms.cocoa import BrowserView
         for bv in list(BrowserView.instances.values()):
             ucc = bv.webview.configuration().userContentController()
-            ucc.addUserScript_(WebKit.WKUserScript.alloc().initWithSource_injectionTime_forMainFrameOnly_(EARLY, 0, True))
+            ucc.addUserScript_(WebKit.WKUserScript.alloc().initWithSource_injectionTime_forMainFrameOnly_((MOTION_JS if MOTION == "normal" else REAL_JS) + EARLY, 0, True))
         say("the early script is in place")
     except Exception as e:  # noqa: BLE001
         say("the early script could not be put in place: %r" % e)
@@ -217,7 +292,7 @@ def look(label):
     except ValueError:
         say("   (the look could not be read: %s)" % raw[:200])
         return
-    for k in ("THREE", "PhxTripod", "PhxPool", "theme", "motion", "reduced", "hasFocus", "hidden", "rest", "still", "home", "artBox", "inArt",
+    for k in ("THREE", "PhxTripod", "PhxPool", "theme", "motion", "reduced", "macReduce", "hasFocus", "hidden", "rest", "still", "home", "artBox", "inArt",
               "tripod", "canvas", "overItsMiddle", "hiddenBy", "context", "frameNow", "contexts", "errors"):
         if k in o:
             say("   %-14s %s" % (k, json.dumps(o[k], ensure_ascii=False)[:700]))
@@ -263,8 +338,16 @@ def run():
         return
     say("the web view's 3D drawing: %s" % js(GLINFO))
     door()
+    say("the page served with motion on (%s): %d of its words for reduced motion turned aside" % (MOTION, _n))
     look("A. Home on the first opening (by day, the sky palette)")
     frames("while she moves the pointer")
+    say("   what Home costs the Mac (Phaistos):")
+    cost("Home, the pointer moving over it, 25 s", 25, True)
+    js("(function(){try{IngStill.now()}catch(e){}return 1})()")
+    time.sleep(2)
+    cost("Home at rest, nothing touched, 25 s", 25, False)
+    js(TOUCH)
+    time.sleep(1.5)
     say("   the tripod made afresh on a canvas of its own: %s" % js(FRESH))
     js("(function(){try{toggleTheme()}catch(e){}return 1})()")
     time.sleep(3.5)
