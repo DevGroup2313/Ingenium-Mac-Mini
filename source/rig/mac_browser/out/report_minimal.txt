@@ -1,26 +1,31 @@
-[  35.8] macOS 15.8.2, pywebview ?, mode minimal, remedy none
-[  36.1] may post pointer events: True
-[  44.3] A. the page, before the tab host
+[  35.6] macOS 15.8.2, pywebview ?, mode minimal, remedy none
+[  35.8] may post pointer events: True
+[  44.4] A. the page, before the tab host
     the page heard: {"pointermove":25,"mousemove":25,"mouseover":1,"pointerover":1,"lastTarget":"t","targetHovered":true,"deepestHovered":"div#t","hasFocus":true,"visibility":"visible"}
     under the pointer by the page's own reckoning: div#t
+    a press there would reach: {"reaches": "NSKVONotifying_WebKitHost < NSKVONotifying_NSThemeFrame", "isPage": true, "buttonsHeld": 0}
     the window: {"key": true, "main": true, "appActive": true, "firstResponder": "NSKVONotifying_WebKitHost", "firstResponderIsPage": true, "pageInWindow": true, "pageSuper": "NSKVONotifying_NSThemeFrame", "content": "NSKVONotifying_WebKitHost", "pageHidden": false, "siblings": ["NSKVONotifying_WebKitHost", "NSTitlebarContainerView"], "mouseMovedEvents": false, "tracking": ["WKMouseTrackingObserver opts=0x241 rect=1280x820", "WKMouseTrackingObserver opts=0x287 rect=1280x820", "NSKVONotifying_WebKitHost opts=0x228 rect=0x0"], "host": null}
-[  44.3] tabs_hello answered in 0.04 s: ok=True active=0 features={"icons": true, "dark": true, "find": true, "print": true, "zoom": true, "clear": true, "float": true, "downloads": true, "private": true, "trackers": "list"}
-[  49.4] B. the page, after the tab host was set up (the browser's first opening)
+[  44.4] tabs_hello answered in 0.05 s: ok=True active=0 features={"icons": true, "dark": true, "find": true, "print": true, "zoom": true, "clear": true, "float": true, "downloads": true, "private": true, "trackers": "list"}
+[  50.4] B. the page, after the tab host was set up (the browser's first opening)
     the page heard: {"pointermove":25,"mousemove":25,"mouseover":0,"pointerover":0,"lastTarget":"t","targetHovered":true,"deepestHovered":"div#t","hasFocus":true,"visibility":"visible"}
     under the pointer by the page's own reckoning: div#t
+    a press there would reach: {"reaches": "NSKVONotifying_WebKitHost < TabsFrame < NSKVONotifying_NSThemeFrame", "isPage": true, "buttonsHeld": 0}
     the window: {"key": true, "main": true, "appActive": true, "firstResponder": "NSKVONotifying_WebKitHost", "firstResponderIsPage": true, "pageInWindow": true, "pageSuper": "TabsFrame", "content": "TabsFrame", "pageHidden": false, "siblings": ["NSKVONotifying_WebKitHost"], "mouseMovedEvents": false, "tracking": ["WKMouseTrackingObserver opts=0x241 rect=1280x820", "WKMouseTrackingObserver opts=0x287 rect=1280x820", "NSKVONotifying_WebKitHost opts=0x228 rect=0x0"], "host": {"active": 0, "rect": null, "floating": true}}
-[  58.1] B1. the same, five seconds later, nothing done
+[  59.1] B1. the same, five seconds later, nothing done
     the page heard: {"pointermove":25,"mousemove":25,"mouseover":1,"pointerover":1,"lastTarget":"t","targetHovered":true,"deepestHovered":"div#t","hasFocus":true,"visibility":"visible"}
     under the pointer by the page's own reckoning: div#t
+    a press there would reach: {"reaches": "NSKVONotifying_WebKitHost < TabsFrame < NSKVONotifying_NSThemeFrame", "isPage": true, "buttonsHeld": 0}
     the window: {"key": true, "main": true, "appActive": true, "firstResponder": "NSKVONotifying_WebKitHost", "firstResponderIsPage": true, "pageInWindow": true, "pageSuper": "TabsFrame", "content": "TabsFrame", "pageHidden": false, "siblings": ["NSKVONotifying_WebKitHost"], "mouseMovedEvents": false, "tracking": ["WKMouseTrackingObserver opts=0x241 rect=1280x820", "WKMouseTrackingObserver opts=0x287 rect=1280x820", "NSKVONotifying_WebKitHost opts=0x228 rect=0x0"], "host": {"active": 0, "rect": null, "floating": true}}
-[  63.2] C. after tabs_show(0) (what a New tab, or Home, asks)
+[  64.4] C. after tabs_show(0) (what a New tab, or Home, asks)
     the page heard: {"pointermove":25,"mousemove":25,"mouseover":1,"pointerover":1,"lastTarget":"t","targetHovered":true,"deepestHovered":"div#t","hasFocus":true,"visibility":"visible"}
     under the pointer by the page's own reckoning: div#t
+    a press there would reach: {"reaches": "NSKVONotifying_WebKitHost < TabsFrame < NSKVONotifying_NSThemeFrame", "isPage": true, "buttonsHeld": 0}
     the window: {"key": true, "main": true, "appActive": true, "firstResponder": "NSKVONotifying_WebKitHost", "firstResponderIsPage": true, "pageInWindow": true, "pageSuper": "TabsFrame", "content": "TabsFrame", "pageHidden": false, "siblings": ["NSKVONotifying_WebKitHost"], "mouseMovedEvents": false, "tracking": ["WKMouseTrackingObserver opts=0x241 rect=1280x820", "WKMouseTrackingObserver opts=0x287 rect=1280x820", "NSKVONotifying_WebKitHost opts=0x228 rect=0x0"], "host": {"active": 0, "rect": null, "floating": true}}
-[  64.8] tab host's note: tabs: a site's logo could not be fetched (HTTPError)
-[  64.8] tab host's note: tabs: a site named 2 logo links and none could be had
-[  72.5] D. after a site opened in a tab and Home shown again
+[  65.4] tab host's note: tabs: a site's logo could not be fetched (HTTPError)
+[  65.4] tab host's note: tabs: a site named 2 logo links and none could be had
+[  73.7] D. after a site opened in a tab and Home shown again
     the page heard: {"pointermove":25,"mousemove":25,"mouseover":1,"pointerover":1,"lastTarget":"t","targetHovered":true,"deepestHovered":"div#t","hasFocus":true,"visibility":"visible"}
     under the pointer by the page's own reckoning: div#t
+    a press there would reach: {"reaches": "NSKVONotifying_WebKitHost < TabsFrame < NSKVONotifying_NSThemeFrame", "isPage": true, "buttonsHeld": 0}
     the window: {"key": true, "main": true, "appActive": true, "firstResponder": "NSKVONotifying_WebKitHost", "firstResponderIsPage": true, "pageInWindow": true, "pageSuper": "TabsFrame", "content": "TabsFrame", "pageHidden": false, "siblings": ["NSKVONotifying_WKWebView:hidden", "NSKVONotifying_WebKitHost"], "mouseMovedEvents": false, "tracking": ["WKMouseTrackingObserver opts=0x241 rect=1280x820", "WKMouseTrackingObserver opts=0x287 rect=1280x820", "NSKVONotifying_WebKitHost opts=0x228 rect=0x0"], "host": {"active": 0, "rect": null, "floating": true}}
-[  72.5] calls the page made to the tab host: tabs_hello[] | tabs_show[0] | tabs_open["https://example.com/", true] | tabs_show[0]
+[  73.7] calls the page made to the tab host: tabs_hello[] | tabs_show[0] | tabs_open["https://example.com/", true] | tabs_show[0]
