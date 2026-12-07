@@ -1,14 +1,27 @@
-[  35.4] macOS 15.8.2, pywebview ?, mode real, remedy key
-[  35.5] may post pointer events: True
-[  49.9] the first start's protection prompt: none
-[  58.6] over the middle of the window: p
-[  62.3] A. the app's Home, before the browser was ever opened (the Chat key of the side bar)
+[  35.5] macOS 15.8.2, pywebview ?, mode real, remedy key
+[  35.7] may post pointer events: True
+[  53.4] the first start's protection prompt: none
+[  62.2] over the middle of the window: p
+[  65.7] A. the app's Home, before the browser was ever opened (the Chat key of the side bar)
     the page heard: {"pointermove":25,"mousemove":25,"mouseover":1,"pointerover":1,"lastTarget":"div#secAsk","targetHovered":false,"deepestHovered":"div#secAsk","hasFocus":true,"visibility":"visible"}
     under the pointer by the page's own reckoning: div#secAsk
     the window: {"key": true, "main": true, "appActive": true, "firstResponder": "NSKVONotifying_WebKitHost", "firstResponderIsPage": true, "pageInWindow": true, "pageSuper": "NSKVONotifying_NSThemeFrame", "content": "NSKVONotifying_WebKitHost", "pageHidden": false, "siblings": ["NSKVONotifying_WebKitHost", "NSTitlebarContainerView"], "mouseMovedEvents": false, "tracking": ["WKMouseTrackingObserver opts=0x241 rect=1280x820", "WKMouseTrackingObserver opts=0x287 rect=1280x820", "NSKVONotifying_WebKitHost opts=0x228 rect=0x0"], "host": null}
-[  66.8] B. the browser's Home, opened for the first time: the target #page-browser .wb-start .nh-door, #page-browser .wb-start .nt-tile, #page-browser .wb-start button, #page-browser .wb-start a is not on the page ([0, 0, 0, 0])
-[  67.8] B2. the same, after the remedy 'key': the target #page-browser .wb-start .nh-door, #page-browser .wb-start .nt-tile, #page-browser .wb-start button, #page-browser .wb-start a is not on the page ([0, 0, 0, 0])
-[  67.8] nothing to click at #page-browser .wb-new
-[  69.9] nothing to click at #page-browser .wb-home
-[  73.0] C. the browser's Home again, after a New tab and back to Home (real clicks): the target #page-browser .wb-start .nh-door, #page-browser .wb-start .nt-tile, #page-browser .wb-start button, #page-browser .wb-start a is not on the page ([0, 0, 0, 0])
-[  73.0] calls the page made to the tab host: 
+[  66.1] the click on the browser's key did not open it; opened by the page's own go('browser')
+[  66.2] tabs_hello answered in 0.03 s: ok=True active=0 features={"icons": true, "dark": true, "find": true, "print": true, "zoom": true, "clear": true, "float": true, "downloads": true, "private": true, "trackers": "list"}
+[  73.8] B. the browser's Home, opened for the first time
+    the page heard: {"pointermove":0,"mousemove":0,"mouseover":0,"pointerover":0,"lastTarget":"","targetHovered":false,"deepestHovered":"div#secAsk","hasFocus":true,"visibility":"visible"}
+    under the pointer by the page's own reckoning: div#secAsk
+    the window: {"key": true, "main": true, "appActive": true, "firstResponder": "NSKVONotifying_WebKitHost", "firstResponderIsPage": true, "pageInWindow": true, "pageSuper": "TabsFrame", "content": "TabsFrame", "pageHidden": false, "siblings": ["NSKVONotifying_WebKitHost"], "mouseMovedEvents": false, "tracking": ["WKMouseTrackingObserver opts=0x241 rect=1280x820", "WKMouseTrackingObserver opts=0x287 rect=1280x820", "NSKVONotifying_WebKitHost opts=0x228 rect=0x0"], "host": {"active": 0, "rect": null, "floating": true}}
+[  82.3] B1. the same, five seconds later, nothing done
+    the page heard: {"pointermove":0,"mousemove":0,"mouseover":0,"pointerover":0,"lastTarget":"","targetHovered":false,"deepestHovered":"div#secAsk","hasFocus":true,"visibility":"visible"}
+    under the pointer by the page's own reckoning: div#secAsk
+    the window: {"key": true, "main": true, "appActive": true, "firstResponder": "NSKVONotifying_WebKitHost", "firstResponderIsPage": true, "pageInWindow": true, "pageSuper": "TabsFrame", "content": "TabsFrame", "pageHidden": false, "siblings": ["NSKVONotifying_WebKitHost"], "mouseMovedEvents": false, "tracking": ["WKMouseTrackingObserver opts=0x241 rect=1280x820", "WKMouseTrackingObserver opts=0x287 rect=1280x820", "NSKVONotifying_WebKitHost opts=0x228 rect=0x0"], "host": {"active": 0, "rect": null, "floating": true}}
+[  87.5] B2. the same, after the remedy 'key'
+    the page heard: {"pointermove":0,"mousemove":0,"mouseover":0,"pointerover":0,"lastTarget":"","targetHovered":false,"deepestHovered":"div#secAsk","hasFocus":true,"visibility":"visible"}
+    under the pointer by the page's own reckoning: div#secAsk
+    the window: {"key": true, "main": true, "appActive": true, "firstResponder": "NSKVONotifying_WebKitHost", "firstResponderIsPage": true, "pageInWindow": true, "pageSuper": "TabsFrame", "content": "TabsFrame", "pageHidden": false, "siblings": ["NSKVONotifying_WebKitHost"], "mouseMovedEvents": false, "tracking": ["WKMouseTrackingObserver opts=0x241 rect=1280x820", "WKMouseTrackingObserver opts=0x287 rect=1280x820", "NSKVONotifying_WebKitHost opts=0x228 rect=0x0"], "host": {"active": 0, "rect": null, "floating": true}}
+[  96.8] C. the browser's Home again, after a New tab and back to Home (real clicks)
+    the page heard: {"pointermove":0,"mousemove":0,"mouseover":0,"pointerover":0,"lastTarget":"","targetHovered":false,"deepestHovered":null,"hasFocus":true,"visibility":"visible"}
+    under the pointer by the page's own reckoning: div#secAsk
+    the window: {"key": true, "main": true, "appActive": true, "firstResponder": "NSKVONotifying_WebKitHost", "firstResponderIsPage": true, "pageInWindow": true, "pageSuper": "TabsFrame", "content": "TabsFrame", "pageHidden": false, "siblings": ["NSKVONotifying_WebKitHost"], "mouseMovedEvents": false, "tracking": ["WKMouseTrackingObserver opts=0x241 rect=1280x820", "WKMouseTrackingObserver opts=0x287 rect=1280x820", "NSKVONotifying_WebKitHost opts=0x228 rect=0x0"], "host": {"active": 0, "rect": null, "floating": true}}
+[  96.8] calls the page made to the tab host: tabs_hello[] | tabs_theme[{"night": false, "pages": "auto"}]
