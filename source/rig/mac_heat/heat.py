@@ -271,17 +271,29 @@ def run():
     for line in (cz.get("groups") or [])[:40]:
         say("     " + line[:200])
     stage("   as it is", 25)
+    # The first probe stilled one part at a time and nothing changed until all was stilled. So here everything is stilled but one
+    # part: if a single small motion (the bell alone) costs as much as all of them, the cost is the page's own work for each frame,
+    # not any one drawing.
     P = "{animation-play-state:paused!important}"
-    style(".topbar,.topbar *,.topbar *::before,.topbar *::after" + P)
-    stage("   the top bar stilled", 25)
-    style(".rail-btn,.rail-btn *,.rail-btn *::before,.rail-btn *::after" + P)
-    stage("   the side keys stilled (bell, look, timer, note)", 25)
-    style("#page-home,#page-home *,#page-home *::before,#page-home *::after" + P)
-    stage("   all of Home stilled, with its ::before and ::after", 25)
-    style("body > :not(.shell),body > :not(.shell) *,body > :not(.shell) *::before,body > :not(.shell) *::after" + P)
-    stage("   everything outside the app's shell stilled", 25)
+
+    def only(sel, also=""):
+        n = ":not(%s):not(%s *)" % (sel, sel)
+        return "*%s,*%s::before,*%s::after%s %s" % (n, n, n, P, (also + P) if also else "")
+
     style("*,*::before,*::after" + P)
-    stage("   everything stilled", 25)
+    stage("   nothing moving", 25)
+    style(only("#fabBell"))
+    stage("   only the bell moving (one small motion)", 25)
+    style(only(".topbar"))
+    stage("   only the top bar moving (its logo, the status dot)", 25)
+    style(only(".rail-btn"))
+    stage("   only the side keys moving (bell, look, timer, note)", 25)
+    style(only("#page-home i"))
+    stage("   only Home's stars moving", 25)
+    style(only("#page-home svg *"))
+    stage("   only the motion inside Home's drawings (in svg)", 25)
+    style(only("#page-home", "#page-home i,#page-home svg *"))
+    stage("   only Home's other motion (not its stars or drawings)", 25)
     style("")
     counted("   as it is, the timers and frames (awake)", 25)
     # 3. typing in Home's box, as she types
