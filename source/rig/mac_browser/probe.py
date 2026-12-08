@@ -32,6 +32,12 @@ the middle of the screen: the browser Home's seal, where the phases moved the po
 phase A did not. So the third form's finding was the runner's own dialog, not the app. The fifth form (8 December 2026) names any other
 app's window over the page at the start (and reads its words and keys where the Mac lets it), and moves the pointer only over a key of
 the page that no other window covers.
+What the fifth form found (8 December 2026): over a key that no other window covers, the app's page hears every move of the pointer on the
+browser's first opening (B), as it does before the browser is opened (A) and after a New tab and Home again (C), and the key under the
+pointer is in its hover state each time. So the pointer reaches the page; what she sees, a Home that does not move, may lie in what is
+drawn. The sixth form (8 December 2026) measures what is drawn, in numbers only: how many of the window's own pixels change when the
+pointer comes onto the key and while it rests there (the window's image as the Mac composes it, compared and then thrown away, never kept),
+how many frames the page draws in a second, whether its animations move on, and the key's shadow and lift at rest and under the pointer.
 """
 import functools
 import http.server
@@ -485,6 +491,114 @@ def hit_at(px, py):
     return on_main(f)
 
 
+def shot():
+    """8 December 2026 (sixth form): the app's own window as the Mac composes it on the screen, as numbers to compare (never kept as a
+    picture, never written anywhere): its width and height in pixels, the length of a row, the bytes of a pixel, and the bytes"""
+    def f():
+        import Quartz
+        win, page = native()
+        fr = win.frame()
+        img = None
+        how = "CGWindowListCreateImage"
+        try:
+            img = Quartz.CGWindowListCreateImage(Quartz.CGRectNull, Quartz.kCGWindowListOptionIncludingWindow, int(win.windowNumber()),
+                                                 Quartz.kCGWindowImageBoundsIgnoreFraming | Quartz.kCGWindowImageNominalResolution)
+        except Exception as e:  # noqa: BLE001
+            how = "CGWindowListCreateImage failed (%r)" % (e,)
+        if img is None:
+            return {"how": how, "wid": int(win.windowNumber()), "fw": float(fr.size.width), "fh": float(fr.size.height)}
+        data = Quartz.CGDataProviderCopyData(Quartz.CGImageGetDataProvider(img))
+        return {"how": how, "w": int(Quartz.CGImageGetWidth(img)), "h": int(Quartz.CGImageGetHeight(img)), "row": int(Quartz.CGImageGetBytesPerRow(img)),
+                "bpp": max(1, int(Quartz.CGImageGetBitsPerPixel(img)) // 8), "data": bytes(data), "fw": float(fr.size.width), "fh": float(fr.size.height)}
+    r = on_main(f, 20.0)
+    if r and "data" not in r and "wid" in r:
+        # the Mac's own screen capture of that one window, read back at once and deleted (the same numbers, nothing kept)
+        import subprocess
+        import tempfile
+        tmp = os.path.join(tempfile.gettempdir(), "probe_shot_%d.png" % os.getpid())
+        try:
+            subprocess.run(["screencapture", "-x", "-o", "-l%d" % r["wid"], tmp], check=True, timeout=20, capture_output=True)
+            import Quartz
+            src = Quartz.CGImageSourceCreateWithURL(Quartz.CFURLCreateWithFileSystemPath(None, tmp, Quartz.kCFURLPOSIXPathStyle, False), None)
+            img = Quartz.CGImageSourceCreateImageAtIndex(src, 0, None) if src else None
+            if img is not None:
+                data = Quartz.CGDataProviderCopyData(Quartz.CGImageGetDataProvider(img))
+                r.update({"how": r["how"] + "; screencapture", "w": int(Quartz.CGImageGetWidth(img)), "h": int(Quartz.CGImageGetHeight(img)),
+                          "row": int(Quartz.CGImageGetBytesPerRow(img)), "bpp": max(1, int(Quartz.CGImageGetBitsPerPixel(img)) // 8), "data": bytes(data)})
+        except Exception as e:  # noqa: BLE001
+            r["how"] += "; screencapture failed (%r)" % (e,)
+        finally:
+            try:
+                os.remove(tmp)
+            except OSError:
+                pass
+    return r
+
+
+def changed(a, b, box=None):
+    """how many pixels of the window differ between two of its images, in the whole window or in a box given in the window's points
+    (top left origin, title bar included)"""
+    if not a or not b or "data" not in a or "data" not in b:
+        return "not measured (%s)" % ((a or {}).get("how") if not (a and "data" in a) else (b or {}).get("how"))
+    if (a["w"], a["h"], a["row"]) != (b["w"], b["h"], b["row"]):
+        return "not comparable (the window's size changed)"
+    sx = a["w"] / a["fw"] if a["fw"] else 1.0
+    sy = a["h"] / a["fh"] if a["fh"] else 1.0
+    x0, y0, x1, y1 = 0, 0, a["w"], a["h"]
+    if box:
+        x0, y0 = max(0, int(box[0] * sx)), max(0, int(box[1] * sy))
+        x1, y1 = min(a["w"], int((box[0] + box[2]) * sx) + 1), min(a["h"], int((box[1] + box[3]) * sy) + 1)
+    n, k, row, da, db = 0, a["bpp"], a["row"], a["data"], b["data"]
+    for y in range(y0, y1):
+        s0, s1 = y * row + x0 * k, y * row + x1 * k
+        ra, rb = da[s0:s1], db[s0:s1]
+        if ra != rb:
+            n += sum(1 for i in range(0, s1 - s0, k) if ra[i:i + k] != rb[i:i + k])
+    return n
+
+
+def box_in_window(r):
+    """a box of the page (its left, top, width and height) in the window's own points, top left origin, title bar included"""
+    def f():
+        import AppKit
+        win, page = native()
+        H = float(win.frame().size.height)
+
+        def pt(x, y):
+            yy = y if page.isFlipped() else page.bounds().size.height - y
+            q = page.convertPoint_toView_(AppKit.NSMakePoint(x, yy), None)
+            return float(q.x), H - float(q.y)
+        ax, ay = pt(r[0], r[1])
+        bx, by = pt(r[0] + r[2], r[1] + r[3])
+        return [min(ax, bx), min(ay, by), abs(bx - ax), abs(by - ay)]
+    return on_main(f)
+
+
+# the page's own drawing: frames drawn in one second, its running animations (do they move on?), and the key's look
+DRAWN_START = r"""(function(){var n=0,t0=performance.now();window.__probeRafN=null;function f(){n++;if(performance.now()-t0<1000)requestAnimationFrame(f);else window.__probeRafN=n;}
+requestAnimationFrame(f);var an=document.getAnimations?document.getAnimations().filter(function(a){return a.playState==='running';}):[];
+window.__probeAn=an.map(function(a){return [a,a.currentTime];});return true;})()"""
+DRAWN_READ = r"""(function(){var was=window.__probeAn||[],moved=0,still=0;was.forEach(function(p){if(p[0].playState!=='running')return;if(p[0].currentTime!==p[1])moved++;else still++;});
+var now=document.getAnimations?document.getAnimations().filter(function(a){return a.playState==='running';}).length:-1;
+return JSON.stringify({framesInASecond:window.__probeRafN,animationsRunning:now,movedOn:moved,stood:still});})()"""
+LOOK = r"""(function(){var e=document.querySelector('[data-probe-on]');if(!e)return null;var c=getComputedStyle(e);
+return JSON.stringify({transform:c.transform,shadow:c.boxShadow.slice(0,80),hovered:e.matches(':hover'),cursor:c.cursor});})()"""
+
+
+def native_drawing():
+    """what the Mac says of the window's drawing: whether it counts the window as seen (occlusion), and the page's layer"""
+    def f():
+        import AppKit
+        win, page = native()
+        lay = page.layer()
+        return {"windowSeen": bool(int(win.occlusionState()) & int(AppKit.NSWindowOcclusionStateVisible)), "pageHasLayer": lay is not None,
+                "pageLayerHidden": bool(lay.isHidden()) if lay is not None else None,
+                "pageLayerOpacity": round(float(lay.opacity()), 3) if lay is not None else None,
+                "pageLayerSublayers": len(lay.sublayers() or []) if lay is not None else None,
+                "pageVisibleRect": [int(page.visibleRect().size.width), int(page.visibleRect().size.height)]}
+    return on_main(f)
+
+
 def phase(name, sel):
     settle_prompt(0)
     rect = target_rect(sel)
@@ -494,9 +608,14 @@ def phase(name, sel):
     cx, cy = rect[0] + rect[2] / 2, rect[1] + rect[3] / 2
     under = js("(function(){var e=document.elementFromPoint(%f,%f);return e?(e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(typeof e.className==='string'&&e.className?'.'+e.className.split(' ').slice(0,2).join('.'):'')):null;})()" % (cx, cy))
     move_to(4, 4)          # away first, so the pointer comes in
-    time.sleep(0.4)
+    time.sleep(0.8)
     js("window.__probeReset&&window.__probeReset()")
     heard_reset()
+    # 8 December 2026 (sixth form): the window as drawn with the pointer away, the key's look at rest, and the page's drawing over a second
+    kbox = box_in_window(rect)
+    rest_look = js(LOOK)
+    away = shot()
+    js(DRAWN_START)
     for k in range(24):
         px = cx + ((k % 6) - 2.5) * 5
         py = cy + ((k // 6) - 1.5) * 5
@@ -505,6 +624,17 @@ def phase(name, sel):
             move_to(*s)
         time.sleep(0.05)
     time.sleep(0.6)
+    drawn = js(DRAWN_READ)
+    on_key = shot()
+    hover_look = js(LOOK)
+    time.sleep(1.0)
+    on_key2 = shot()
+    say("%s: what is drawn\n    the window's pixels changed when the pointer came onto the key: %s in all, %s in the key's own box (%s by %s points)\n"
+        "    changed while the pointer rested on the key for a second: %s in all\n    the page's drawing: %s\n    the key at rest: %s\n"
+        "    the key under the pointer: %s\n    the Mac's side: %s\n    the window's image taken by: %s"
+        % (name.split(".")[0], changed(away, on_key), changed(away, on_key, kbox), int(kbox[2]) if kbox else "?", int(kbox[3]) if kbox else "?",
+           changed(on_key, on_key2), drawn, rest_look, hover_look, json.dumps(native_drawing()), (away or {}).get("how")))
+    away = on_key = on_key2 = None
     st = js("window.__probeState(%s)" % json.dumps(sel))
     app = dict(MON)
     app.pop("monitor", None)

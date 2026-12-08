@@ -1,4 +1,6 @@
 # The pointer probe (Ingenium 8.39; fifth form, 8 December 2026: the pointer only where no other app's window covers the page): does the app's page still answer the pointer once the browser's tab host is set up on a Mac?
+# Sixth form (8 December 2026): the page hears the pointer on the browser's first opening, so it now measures what is drawn: the window's pixels that
+# change under the pointer (compared as numbers and thrown away), the frames the page draws in a second, and whether its animations move on.
 # If not, where do the pointer's moves stop (the app, the window, the page), and what brings them back?
 # Her words (6 December 2026): the browser's Home is "stiff" on its first opening, with no hover and nothing that seems clickable, until
 # another tab is opened and Home shown again. This opens a page in pywebview 6.2.1 (as the Mac apps open theirs) on GitHub's Mac, sets up
