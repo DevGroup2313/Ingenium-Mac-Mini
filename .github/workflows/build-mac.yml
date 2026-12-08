@@ -255,7 +255,7 @@ jobs:
         run: |
           # the build number: the version, the day and this repository's run number;
           # the app shows it in About (stamped into the page) and macOS in Get Info
-          V="8.41.$(date -u +%Y%m%d).${{ github.run_number }}"
+          V="8.42.$(date -u +%Y%m%d).${{ github.run_number }}"
           echo "INGENIUM_VERSION=$V" >> "$GITHUB_ENV"
           python3 tools/stamp_build.py ingenium.html "$V"
           # 8.34: the page in the repository keeps the apps it carries beside it (carried-*.txt); the app holds it whole (ingenium.spec)
