@@ -281,6 +281,8 @@ function help(){var P=W.IngHelp&&IngHelp.pages;if(!P||typeof P!=="object")return
 
 /* ================= 5. the Guide: what is new, Folders, the Career Studio, the models ================= */
 var NEW=[
+  ["8.40", "Your app library carries Phaistos 3.31: a colour for each kind of key, a sharper Phi in your choice of three golds, rimless medallions on its welcome door and raised cards.", "master"],
+  ["8.40", "The editions you give to others no longer carry, in their translations, lines that name your own devices or the Offline Project's apps.", "master"],
   ["8.39", "In the side bar, Make now lists Opes first, Adamas second and Fabrica third.", "fabrica"],
   ["8.39", "Lector: Phaistos's and Nexus's logos in Your apps now stand in depth and sway as your other apps' logos do: the Phi in twelve layers, its stem standing proud of its bowl, and the knot in six, its sapphire forward of the gold, by day and by night.", "master"],
   ["8.39", "Lector: each logo in Your apps now gives a soft tick under the pointer and a key's sound when pressed, and answers at once with a light press. The rest of the page follows a moment later, and the logos sway on through it.", "master"],

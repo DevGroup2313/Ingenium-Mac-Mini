@@ -24,7 +24,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 LANG = os.path.join(HERE, "lang")
 # names some editions do not carry: a line that names one is left out of an edition whose page does not name it
 WATCH = ["Lector", "Clavis", "Carpe Diem", "The Forge", "Forge", "Inkwell", "Lakay", "Tabula", "Abacus", "Imago", "Scriba", "Fontes",
-         "Vocatio", "Fabrica", "Career Studio", "Author Studio", "Phaistos", "Nexus", "Yannie"]
+         "Vocatio", "Fabrica", "Career Studio", "Author Studio", "Phaistos", "Nexus", "Yannie", "Offline Project"]
+# 8.39 (8 December 2026): and in every edition but the master, no line that names her own devices or her Offline Project's apps, even
+# where the edition's page names them otherwise: until 8.39 the master's lines "Pair your Mac mini (and your other computers) ..." and
+# the like travelled, unseen, in the French and Kreyol of the full, gift and demo editions (editions._HER_DEVICES words them for others)
+OWNER = re.compile(r"\b[Yy]our (?:Mac mini|MacBook|HP laptop|Fire tablet)\b|on the HP laptop|Offline Project's apps")
 PH = re.compile(r"\{(?:[#nsqdtwl]\d*|\d+)\}")
 
 
@@ -72,15 +76,16 @@ def _keep(text, absent):
     return not any(w in text for w in absent)
 
 
-def data_for(code, page):
+def data_for(code, page, edition="master"):
     d = load(code)
     if d is None:
         return None
     check(code, d)
     absent = [w for w in WATCH if w not in _named(page)]
-    out = {"x": {k: v for k, v in (d.get("x") or {}).items() if _keep(k + v, absent)},
-           "g": {k: v for k, v in (d.get("g") or {}).items() if _keep(k + v, absent)},
-           "p": [pr for pr in (d.get("p") or []) if _keep(pr[0] + pr[1], absent)]}
+    mine = edition == "master"
+    out = {"x": {k: v for k, v in (d.get("x") or {}).items() if _keep(k + v, absent) and (mine or not OWNER.search(k))},
+           "g": {k: v for k, v in (d.get("g") or {}).items() if _keep(k + v, absent) and (mine or not OWNER.search(k))},
+           "p": [pr for pr in (d.get("p") or []) if _keep(pr[0] + pr[1], absent) and (mine or not OWNER.search(pr[0]))]}
     for k in ("num", "time", "dates", "pad", "elide", "dnum", "and"):
         if k in d:
             out[k] = d[k]
@@ -98,7 +103,7 @@ def insert(page, edition):
         if L["c"] == "en":
             offer.append(L)
             continue
-        dd = data_for(L["c"], page)
+        dd = data_for(L["c"], page, edition)
         if dd is None:
             continue
         offer.append(L)

@@ -339,6 +339,8 @@
       }
       SH.seenAt = Date.now();
       var st = false; try { st = W.matchMedia("(prefers-reduced-motion: reduce)").matches || D.body.getAttribute("data-motion") === "minimal"; } catch (e) {}
+      /* 3.31: a tripod made again (runtime.js) is followed: its new drawing is the one mirrored in the water */
+      if (kind === "hearth") { var te = host.querySelector(".phx-t3d"), tn = (te && te.__t3d) || null; if (tn !== T3) { T3 = null; tcv = null; dirty = true; } }
       var r = host.getBoundingClientRect(), key = Math.round(r.width) + "x" + Math.round(r.height) + (T3 ? 1 : 0);
       var lk = night() + pal(); if (lk !== look) { look = lk; P.look(night(), pal(), false); dirty = true; }
       if (key !== sizeKey || dirty) { if (layout(P)) { sizeKey = key; } }

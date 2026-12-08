@@ -1020,6 +1020,9 @@ _HER_DEVICES = (
     ("Xcode on your Mac mini", "Xcode on your Mac"),
     ("Pair your Mac mini (and your other computers) in Your devices", "Pair your computers in Your devices"),
     ("on your computers, your Fire tablet, your iPhone and your iPad", "on your computers, tablets and phones"),
+    # 8.39: What is new's line of Scriba's Tidy, whose last words name her Offline Project's apps (the key that adds their names is hers)
+    ("Your words can tidy each new transcript for you (on at first), and a key there adds the names of the Offline Project's apps to the words Scriba listens for.",
+     "Your words can tidy each new transcript for you (on at first)."),
 )
 
 

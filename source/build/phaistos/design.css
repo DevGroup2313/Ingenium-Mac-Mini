@@ -129,6 +129,10 @@ html body[data-motion="minimal"] .phx-glint::before{animation:none}
 .phx-gold.phx-hov .phx-gold-tilt{transform:translateY(calc(var(--g) * -.04)) rotateX(var(--rx)) rotateY(var(--ry))}
 .phx-gold.phx-down .phx-gold-tilt{transform:translateY(calc(var(--g) * .03)) scale(.94);transition-duration:.08s}
 .phx-gold.phx-shine .phx-gold-img{animation:phxShine 1.1s steps(24) 1}
+/* 3.31: the Phi in polished gold, turned in true 3D: a sheet of 41 frames from one side to the other (phi_sleek.py); the frame shown is
+   the one the weighted turn has reached (runtime.js turn3), so it never tilts flat as a picture would */
+.phx-gold.phx-p3 .phx-gold-img{background-size:calc(var(--g) * 21) calc(var(--g) * 2);background-position:calc(var(--g) * var(--fx, 20) * -1) calc(var(--g) * var(--fy, 0) * -1)}
+.phx-gold.phx-p3.phx-shine .phx-gold-img{animation:none}
 @keyframes phxShine{from{background-position:0 0}to{background-position:calc(var(--g) * -24) 0}}
 .phx-gold.phx-fx-hop .phx-gold-tilt{animation:phxHop .8s cubic-bezier(.3,.7,.3,1)}
 .phx-gold.phx-fx-twirl .phx-gold-tilt{animation:phxTwirl .9s cubic-bezier(.45,.05,.35,1)}
@@ -423,6 +427,11 @@ html body[data-theme="night"] .phx-pal button.phx-logo-pick{background-color:#16
 :root{--px-au-glint:#eeda96;--px-au-hi:#d9c48c;--px-au:#ba9e69;--px-au-mid:#a58b5c;--px-au-deep:#927c55;--px-au-ink:#5e4a26;
   --px-au-key:linear-gradient(180deg,#f6ecc9 0%,#e2d09c 46%,#c8b07a 100%);--px-au-edge:#a58b5c;
   --px-au-pop:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1.5px 0 rgba(110,90,54,.18),0 2.5px 0 #a58b5c,0 7px 14px rgba(94,74,38,.16),0 15px 26px rgba(94,74,38,.09)}
+/* 3.31: her three golds (her words, 8 December 2026: "I want all three gold options added into the app for me to choose from"): the thin
+   gold lines, the gold writing and the focus rings follow the gold she chooses in Display, as the Phi does (the ramps of phi_sleek.py) */
+:root[data-phx-metal="royal"]{--px-au-glint:#f6da8c;--px-au-hi:#e8c162;--px-au:#cfa03c;--px-au-mid:#b5872b;--px-au-deep:#9c6f1e;--px-au-ink:#59390a;--px-au-edge:#b5872b}
+:root[data-phx-metal="champagne"]{--px-au-glint:#f1e0b4;--px-au-hi:#e3cb93;--px-au:#cbae72;--px-au-mid:#b4965d;--px-au-deep:#9d7f49;--px-au-ink:#5e481f;--px-au-edge:#b4965d}
+:root[data-phx-metal="antique"]{--px-au-glint:#e8c47a;--px-au-hi:#d4a24a;--px-au:#b47e2a;--px-au-mid:#99661d;--px-au-deep:#815114;--px-au-ink:#452708;--px-au-edge:#99661d}
 :root,:root[data-phx-pal="lemon"]{--px-gold:var(--px-au-key);--px-gold-edge:var(--px-au-edge);--px-gold-ink:var(--px-au-ink);--px-gold-pop:var(--px-au-pop)}
 html body :focus-visible{outline-color:var(--px-au) !important}
 html body .phx-key.gold:focus-visible,html body .btn:focus-visible,html body button:focus-visible{outline:2.5px solid var(--px-au) !important;outline-offset:2px}
@@ -1314,7 +1323,8 @@ html[data-phx-pal="blush"] #ing-boot:not(.ib-night):not(#phx-z):not(#phx-z2){bac
    has a reddish tint on it that almost makes it ineligible") */
 html[data-phx-pal="blush"] body[data-theme="night"] .btn.primary:not(#phx-z):not(#phx-z2),html[data-phx-pal="blush"] body[data-theme="night"] .btn.pri:not(#phx-z):not(#phx-z2),
 html[data-phx-pal="blush"] body[data-theme="night"] button.primary:not(#phx-z):not(#phx-z2){--phx-own:1;background:var(--px-gold) !important;border:1px solid var(--px-gold-edge) !important;
-  color:#3a0a12 !important;-webkit-text-fill-color:#3a0a12 !important;text-shadow:none !important;box-shadow:var(--px-gold-pop) !important}
+  color:var(--px-key-gold) !important;-webkit-text-fill-color:var(--px-key-gold) !important;text-shadow:0 1px 1px rgba(0,0,0,.35) !important;box-shadow:var(--px-gold-pop) !important}
+/* (3.31: these keys are garnet now, her chosen key colours, so their lettering is the gold lettering: no dark letters on the dark red) */
 html[data-phx-pal="blush"] body[data-theme="night"] .btn.primary:not(#phx-z):not(#phx-z2):hover,html[data-phx-pal="blush"] body[data-theme="night"] .btn.pri:not(#phx-z):not(#phx-z2):hover,
 html[data-phx-pal="blush"] body[data-theme="night"] button.primary:not(#phx-z):not(#phx-z2):hover{--phx-own:1;background:var(--px-gold) !important;transform:translateY(-2px);box-shadow:var(--px-gold-hi) !important}
 html[data-phx-pal="blush"] body[data-theme="night"] .btn.primary:not(#phx-z):not(#phx-z2):active,html[data-phx-pal="blush"] body[data-theme="night"] .btn.pri:not(#phx-z):not(#phx-z2):active,
@@ -1370,3 +1380,141 @@ html body[data-motion="minimal"] #healthBox .hl-row:not(#phx-z):not(#phx-z2):hov
    still), so on a Mac they stood over the site and hid it. While the page is clear, its html and body are clear whatever the look: this
    rule is stronger than any ground of Phaistos's own, and it carries no colour, so no palette copies it */
 html.wb-clear:not(#phx-wb):not(#phx-wb2),html.wb-clear:not(#phx-wb):not(#phx-wb2) body:not(#phx-wb):not(#phx-wb2){background:transparent !important;background-image:none !important}
+/* 3.31: Custodia's dial: Phaistos's gold Phi at its heart (runtime.js custodiaMark), never Ingenium's seal, not even for a moment */
+html body #page-custodia .cu-sealbox>:not(.phx-gold-logo){display:none !important}
+html body #page-custodia .cu-sealbox>.phx-gold-logo{position:absolute;inset:0;margin:auto}
+
+/* 3.31: Vesta's and Memoria's chosen card writes in the gold keys' own ink, never white words on gold. Her words (8 December 2026): "the
+   gold and writing on the night mode dark red is ineligible". The card (r235, r290) wears the palette's gold in Phaistos, and kept
+   Ingenium's white words, made for its purple: about 1.4 to 1 against the gold, by day and by night, in both palettes */
+html body #page-focus .fxp-tab[aria-selected="true"]:not(#phx-z),html body #page-memoria .fxp-tab[aria-selected="true"]:not(#phx-z){--phx-own:1;color:var(--px-gold-ink) !important;text-shadow:0 1px 0 rgba(255,246,214,.55) !important}
+html body #page-focus .fxp-tab[aria-selected="true"]:not(#phx-z) .fxp-name,html body #page-memoria .fxp-tab[aria-selected="true"]:not(#phx-z) .fxp-name{color:var(--px-gold-ink) !important}
+html body #page-focus .fxp-tab[aria-selected="true"]:not(#phx-z) .fxp-stat,html body #page-memoria .fxp-tab[aria-selected="true"]:not(#phx-z) .fxp-stat{color:var(--px-gold-ink) !important;opacity:.84}
+html body #page-focus .fxp-tab[aria-selected="true"]:not(#phx-z) .fxp-ico,html body #page-memoria .fxp-tab[aria-selected="true"]:not(#phx-z) .fxp-ico{background:rgba(255,250,235,.38) !important;color:var(--px-gold-ink) !important}
+html body #page-focus .fxp-tab[aria-selected="true"]:not(#phx-z) .fxp-chev,html body #page-memoria .fxp-tab[aria-selected="true"]:not(#phx-z) .fxp-chev{color:var(--px-gold-ink) !important;opacity:.72}
+/* 3.31: by day the chosen card takes the palette's own pastel key, as the main keys do: pink in Blush, pastel blue in Sky; never the
+   dark gold (that came from Ingenium's purple, moved to gold). By night it stays gold. Her words (8 December 2026): "That dark gold shade
+   does not belong on the day/blush mode, I want it to be pink instead to match the light pastel blue/day mode look." */
+html body:not([data-theme="night"]) #page-focus .fxp-tab[aria-selected="true"]:not(#phx-z),html body:not([data-theme="night"]) #page-memoria .fxp-tab[aria-selected="true"]:not(#phx-z){background:var(--px-gold) !important;border-color:var(--px-gold-edge) !important;box-shadow:var(--px-gold-pop) !important}
+html body:not([data-theme="night"]) #page-focus .fxp-tab[aria-selected="true"]:not(#phx-z):hover,html body:not([data-theme="night"]) #page-memoria .fxp-tab[aria-selected="true"]:not(#phx-z):hover{box-shadow:var(--px-gold-hi) !important}
+
+/* 3.31: the introduction door's profile circles as real medallions. Her words (8 December 2026): "Please also refine the gold and
+   overall design of the profile circles from the introduction door for Phaistos, they also look really basic and fake. They need the real
+   3D gold medaillion look and design." Then: "Please remove the rims, they make them look cheap and fake and also the gold looks too
+   yellow and fake on Night mode." So no gold ring: a face of the palette's porcelain by day and of navy or deep red enamel by night, over a
+   faint engine-turned pattern, its lip in the face's own deeper shade; the initial raised in the gold she chooses, deeper and warmer by
+   night (no pale glint). It lifts under the pointer and sinks when pressed. */
+html body #sioStage .sio-ball:not(#phx-z),body.sio-on #profDoor.sio .sio-ball:not(#phx-z){--phx-face:radial-gradient(circle at 38% 30%,#ffffff 0%,#f1f7fd 40%,#d9e8f6 78%,#c4daf0 100%);
+  --phx-lip:#a9c4e0;--phx-cast:31,59,87;
+  background:var(--phx-guil) center/100% 100% no-repeat,var(--phx-face) !important;border:0 !important;
+  box-shadow:0 2.5px 0 var(--phx-lip),0 10px 18px rgba(var(--phx-cast),.20),0 24px 40px rgba(var(--phx-cast),.12) !important;
+  transition:transform .25s cubic-bezier(.34,1.35,.64,1),box-shadow .25s !important}
+html[data-phx-pal="blush"] body #sioStage:not(.night) .sio-ball:not(#phx-z),html[data-phx-pal="blush"] body.sio-on #profDoor.sio:not(.r344-night) .sio-ball:not(#phx-z){
+  --phx-face:radial-gradient(circle at 38% 30%,#ffffff 0%,#fff3f5 40%,#fadfe6 78%,#f1c9d3 100%);--phx-lip:#e3aebb;--phx-cast:120,50,70}
+html body #sioStage.night .sio-ball:not(#phx-z),body.sio-on #profDoor.sio.r344-night .sio-ball:not(#phx-z){--phx-face:radial-gradient(circle at 38% 30%,#2a4a80 0%,#18315e 45%,#0d1c3a 100%);
+  --phx-lip:#060f22;box-shadow:0 2.5px 0 var(--phx-lip),0 12px 22px rgba(0,0,0,.5),0 26px 44px rgba(0,0,0,.35) !important}
+html[data-phx-pal="blush"] body #sioStage.night .sio-ball:not(#phx-z),html[data-phx-pal="blush"] body.sio-on #profDoor.sio.r344-night .sio-ball:not(#phx-z){
+  --phx-face:radial-gradient(circle at 38% 30%,#7a2032 0%,#55101e 45%,#2e060d 100%);--phx-lip:#1a0307}
+html body #sioStage .sio-orb:hover .sio-ball:not(#phx-z),body.sio-on #profDoor.sio .sio-orb:hover .sio-ball:not(#phx-z){transform:translateY(-3px) !important;
+  box-shadow:0 4px 0 var(--phx-lip),0 16px 26px rgba(var(--phx-cast),.22),0 32px 52px rgba(var(--phx-cast),.12) !important}
+html body #sioStage.night .sio-orb:hover .sio-ball:not(#phx-z),body.sio-on #profDoor.sio.r344-night .sio-orb:hover .sio-ball:not(#phx-z){
+  box-shadow:0 4px 0 var(--phx-lip),0 16px 28px rgba(0,0,0,.55),0 32px 52px rgba(0,0,0,.38) !important}
+html body #sioStage .sio-orb:active .sio-ball:not(#phx-z),body.sio-on #profDoor.sio .sio-orb:active .sio-ball:not(#phx-z){transform:translateY(1.5px) !important;
+  box-shadow:0 1px 0 var(--phx-lip),0 4px 8px rgba(var(--phx-cast),.24) !important;transition-duration:.08s !important}
+html body #sioStage .sio-ball b:not(#phx-z),body.sio-on #profDoor.sio .sio-ball b:not(#phx-z){
+  background-image:linear-gradient(180deg,var(--px-au-hi) 0%,var(--px-au) 32%,var(--px-au-deep) 72%,var(--px-au-mid) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent !important;-webkit-text-fill-color:transparent;text-shadow:none !important;padding:0 6px;
+  filter:drop-shadow(0 1px 0 rgba(255,255,255,.9)) drop-shadow(0 1.5px 1.2px rgba(80,50,10,.3))}
+html body #sioStage.night .sio-ball b:not(#phx-z),body.sio-on #profDoor.sio.r344-night .sio-ball b:not(#phx-z){
+  background-image:linear-gradient(180deg,var(--px-au-hi) 0%,var(--px-au) 42%,var(--px-au-deep) 60%,var(--px-au-mid) 100%);filter:drop-shadow(0 1.5px 1px rgba(0,0,0,.6))}
+@media (prefers-reduced-motion:reduce){html body #sioStage .sio-orb:hover .sio-ball:not(#phx-z){transform:none !important}}
+
+/* 3.31: no flat cards. Her words (8 December 2026): "I don't like how flat some cards look, please fix that". Every card the scan found lying
+   flat on the page (a face of its own and almost no shadow) takes the signature lift: its fine rim, a firm lip in the palette's own shade
+   (pastel blue in Sky, pink in Blush, never dark gold by day; deep navy or wine by night) and a soft cast beneath. The small cards rise
+   under the pointer and settle when pressed; the large panels (the chat, the health board, a wide card) keep still and only stand off the page. */
+/* the porcelain cards and tiles (Settings, Guide, Concordia, the health board) keep their own look and take the firmer lift through their
+   own variables, by day; by night they were already raised */
+:root{--px-raise-lip:#c6daee;--px-raise-cast:31,59,87;
+  --px-porc-lift:0 2px 0 var(--px-raise-lip),0 10px 20px rgba(var(--px-raise-cast),.10),0 24px 44px rgba(var(--px-raise-cast),.08);
+  --px-porc-hi:0 3.5px 0 var(--px-raise-lip),0 14px 26px rgba(var(--px-raise-cast),.13),0 30px 52px rgba(var(--px-raise-cast),.10);
+  --px-tile-pop:inset 0 1px 0 #ffffff,0 2px 0 var(--px-raise-lip),0 7px 14px rgba(var(--px-raise-cast),.10),0 16px 28px rgba(var(--px-raise-cast),.07);
+  --px-tile-hi:inset 0 1px 0 #ffffff,0 4px 0 var(--px-raise-lip),0 12px 20px rgba(var(--px-raise-cast),.14),0 22px 36px rgba(var(--px-raise-cast),.09)}
+:root[data-phx-pal="blush"]{--px-raise-lip:#eec6d0;--px-raise-cast:120,50,70}
+html body[data-theme="night"]{--phx-own:1;--px-raise-lip:rgba(2,8,18,.7);--px-raise-cast:2,8,18}
+html[data-phx-pal="blush"] body[data-theme="night"]{--phx-own:1;--px-raise-lip:rgba(20,2,6,.75);--px-raise-cast:14,1,4}
+html body .phx-card:not(#phx-z),html body .wa-hello:not(#phx-z),html body .composer:not(#phx-z),html body .tr-now:not(#phx-z),html body .hl-row:not(#phx-z),
+html body .dropzone:not(#phx-z),html body .tip:not(#phx-z),html body .card.bl-setup:not(#phx-z),html body .card.bl-results:not(#phx-z),html body .card.fx-card:not(#phx-z),
+html body .st-th.st-memk:not(#phx-z),html body .mr-how:not(#phx-z),html body .ins-card:not(#phx-z),html body .gt2-start:not(#phx-z),html body .card.gd-tile:not(#phx-z),
+html body .card.st-tile:not(#phx-z),html body .card.chat-card:not(#phx-z),html body .card.health-card:not(#phx-z),html body .card.gd-feature:not(#phx-z){
+  box-shadow:inset 0 0 0 1px var(--px-card-ring),0 2px 0 var(--px-raise-lip),0 8px 16px rgba(var(--px-raise-cast),.10),0 22px 40px rgba(var(--px-raise-cast),.08) !important}
+html body[data-theme="night"] .phx-card:not(#phx-z),html body[data-theme="night"] .wa-hello:not(#phx-z),html body[data-theme="night"] .composer:not(#phx-z),
+html body[data-theme="night"] .tr-now:not(#phx-z),html body[data-theme="night"] .hl-row:not(#phx-z),html body[data-theme="night"] .dropzone:not(#phx-z),
+html body[data-theme="night"] .tip:not(#phx-z),html body[data-theme="night"] .card.bl-setup:not(#phx-z),html body[data-theme="night"] .card.bl-results:not(#phx-z),
+html body[data-theme="night"] .card.fx-card:not(#phx-z),html body[data-theme="night"] .st-th.st-memk:not(#phx-z),html body[data-theme="night"] .mr-how:not(#phx-z),
+html body[data-theme="night"] .ins-card:not(#phx-z),html body[data-theme="night"] .gt2-start:not(#phx-z),html body[data-theme="night"] .card.gd-tile:not(#phx-z),
+html body[data-theme="night"] .card.st-tile:not(#phx-z),html body[data-theme="night"] .card.chat-card:not(#phx-z),html body[data-theme="night"] .card.health-card:not(#phx-z),
+html body[data-theme="night"] .card.gd-feature:not(#phx-z){
+  box-shadow:inset 0 0 0 1px var(--px-card-ring),0 2px 0 var(--px-raise-lip),0 10px 22px rgba(var(--px-raise-cast),.42),0 26px 48px rgba(var(--px-raise-cast),.34) !important}
+html body .phx-card:not(#phx-z),html body .wa-hello:not(#phx-z),html body .tr-now:not(#phx-z),html body .hl-row:not(#phx-z),html body .dropzone:not(#phx-z),html body .tip:not(#phx-z),
+html body .card.fx-card.sc-card:not(#phx-z),html body .st-th.st-memk:not(#phx-z),html body .mr-how:not(#phx-z),html body .ins-card:not(#phx-z),html body .card.gd-tile:not(#phx-z),
+html body .card.st-tile.rm-shut:not(#phx-z){transition:transform .25s cubic-bezier(.34,1.35,.64,1),box-shadow .25s !important}
+html body .phx-card:hover:not(#phx-z),html body .wa-hello:hover:not(#phx-z),html body .tr-now:hover:not(#phx-z),html body .hl-row:hover:not(#phx-z),html body .dropzone:hover:not(#phx-z),
+html body .tip:hover:not(#phx-z),html body .card.fx-card.sc-card:hover:not(#phx-z),html body .st-th.st-memk:hover:not(#phx-z),html body .mr-how:hover:not(#phx-z),
+html body .ins-card:hover:not(#phx-z),html body .card.gd-tile:hover:not(#phx-z),html body .card.st-tile.rm-shut:hover:not(#phx-z){transform:translateY(-3px) !important;
+  box-shadow:inset 0 0 0 1px var(--px-card-ring),0 3.5px 0 var(--px-raise-lip),0 14px 24px rgba(var(--px-raise-cast),.13),0 30px 52px rgba(var(--px-raise-cast),.10) !important}
+html body[data-theme="night"] .phx-card:hover:not(#phx-z),html body[data-theme="night"] .wa-hello:hover:not(#phx-z),html body[data-theme="night"] .tr-now:hover:not(#phx-z),
+html body[data-theme="night"] .hl-row:hover:not(#phx-z),html body[data-theme="night"] .dropzone:hover:not(#phx-z),html body[data-theme="night"] .tip:hover:not(#phx-z),
+html body[data-theme="night"] .card.fx-card.sc-card:hover:not(#phx-z),html body[data-theme="night"] .st-th.st-memk:hover:not(#phx-z),html body[data-theme="night"] .mr-how:hover:not(#phx-z),
+html body[data-theme="night"] .ins-card:hover:not(#phx-z),html body[data-theme="night"] .card.gd-tile:hover:not(#phx-z),html body[data-theme="night"] .card.st-tile.rm-shut:hover:not(#phx-z){
+  box-shadow:inset 0 0 0 1px var(--px-card-ring),0 3.5px 0 var(--px-raise-lip),0 16px 30px rgba(var(--px-raise-cast),.5),0 32px 58px rgba(var(--px-raise-cast),.4) !important}
+html body .phx-card:active:not(#phx-z),html body .hl-row:active:not(#phx-z),html body .ins-card:active:not(#phx-z),html body .card.gd-tile:active:not(#phx-z),
+html body .card.st-tile.rm-shut:active:not(#phx-z),html body .card.fx-card.sc-card:active:not(#phx-z){transform:translateY(1px) !important;transition-duration:.08s !important}
+@media (prefers-reduced-motion:reduce){html body .phx-card:hover:not(#phx-z),html body .hl-row:hover:not(#phx-z),html body .ins-card:hover:not(#phx-z),html body .card.gd-tile:hover:not(#phx-z),
+  html body .card.st-tile.rm-shut:hover:not(#phx-z),html body .card.fx-card.sc-card:hover:not(#phx-z),html body .tip:hover:not(#phx-z),html body .dropzone:hover:not(#phx-z),
+  html body .wa-hello:hover:not(#phx-z),html body .tr-now:hover:not(#phx-z),html body .st-th.st-memk:hover:not(#phx-z),html body .mr-how:hover:not(#phx-z){transform:none !important}}
+/* (three that keep their own faces: the tour's start card, the engine card and the health board's rows take the same lift beneath) */
+html body:not([data-theme="night"]) #page-guide .gt2-start:not(#phx-z):not(#phx-z2){box-shadow:inset 0 0 0 1px rgba(110,160,210,.26),inset 0 1px 0 #ffffff,
+  0 2px 0 var(--px-raise-lip),0 10px 20px rgba(var(--px-raise-cast),.10),0 24px 44px rgba(var(--px-raise-cast),.08) !important}
+html body:not([data-theme="night"]) #healthBox .hl-row:not(#phx-z):not(#phx-z2){box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 2px 0 rgba(74,125,178,.26),
+  0 8px 16px rgba(31,59,87,.12),0 20px 34px rgba(31,59,87,.08) !important}
+html body:not([data-theme="night"]) #healthBox .hl-row:not(#phx-z):not(#phx-z2):hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 3.5px 0 rgba(74,125,178,.28),
+  0 12px 22px rgba(31,59,87,.14),0 26px 44px rgba(31,59,87,.10) !important}
+html body:not([data-theme="night"]) #page-models .tr-head .tr-now:not(#phx-z):not(#phx-z2){box-shadow:var(--px-tile-pop),0 22px 40px rgba(var(--px-raise-cast),.08) !important}
+
+/* ---------- 3.31: a colour for each kind of key. Her choice (8 December 2026): "For the keys inside of the app, I choose "2. A colour for
+   each kind of key RECOMMENDED"". The palette's own colour stays on every choice and on every other main key; sea glass on the keys that make
+   something new (New note, New chat, New conversation, Build a new AI, Add a fact, Add); apricot on the keys that send, run or go on (Send,
+   Run, Search, Next); the partner colour on her own things (rose in Light blue, light blue in Blush: Memoria's "Waiting for you"); sage on
+   the keys that keep her safe (Make the backup, the restore points, "Give every key a way back", "Protect this copy"). By night: deep teal,
+   ember, garnet (sapphire in Blush) and forest, and the palette's own keys sapphire (garnet in Blush), each with gold lettering in her
+   chosen gold: no gold face, no gold rim. Every key keeps the signature lift: a plain face, a fine rim of its own colour, a firm lip, rising
+   under the pointer and seating when pressed. ---------- */
+:root{--px-key-gold:#d6ba83}:root[data-phx-metal="royal"]{--px-key-gold:#e2b761}:root[data-phx-metal="champagne"]{--px-key-gold:#debf89}:root[data-phx-metal="antique"]{--px-key-gold:#d29e4d}
+html body :is(#addNote,.cc-new,#chatNew,#aiNew,#mmAtlas .mmb-key2.primary,#memRoomCard .mr-primary):not(#phx-z){--k-t:#f1fbf9;--k-m:#d3f0ea;--k-b:#b5e3d9;--k-e:#8fcfc1;--k-i:#10463d;--k-d:#92cdbf;--k-c:20,90,80}
+html body[data-theme="night"] :is(#addNote,.cc-new,#chatNew,#aiNew,#mmAtlas .mmb-key2.primary,#memRoomCard .mr-primary):not(#phx-z){--phx-own:1;--k-t:#22646c;--k-m:#184c53;--k-b:#10393f;--k-e:rgba(140,220,210,.22);--k-d:#06201f}
+html body :is(#chatSend,.phx-ask-send,#runBtn,#fmGo,.rm-next):not(#phx-z){--k-t:#fff8f3;--k-m:#ffe1cf;--k-b:#fbcbb0;--k-e:#eeb08d;--k-i:#5e2c12;--k-d:#eeb393;--k-c:120,60,20}
+html body[data-theme="night"] :is(#chatSend,.phx-ask-send,#runBtn,#fmGo,.rm-next):not(#phx-z){--phx-own:1;--k-t:#8f3a2c;--k-m:#702c22;--k-b:#541f18;--k-e:rgba(245,175,150,.22);--k-d:#260a06}
+html body :is(#bkMake,#rpCard .btn.primary,#cuHead .cu-key.primary,#secCard .sc-key.pri):not(#phx-z){--k-t:#f6fbf3;--k-m:#e0efd8;--k-b:#c9e2bd;--k-e:#a7cc97;--k-i:#2c4a1f;--k-d:#a9cb9a;--k-c:50,90,30}
+html body[data-theme="night"] :is(#bkMake,#rpCard .btn.primary,#cuHead .cu-key.primary,#secCard .sc-key.pri):not(#phx-z){--phx-own:1;--k-t:#2e5a43;--k-m:#224533;--k-b:#183326;--k-e:rgba(170,220,180,.22);--k-d:#0b1d14}
+html:not([data-phx-pal="blush"]) body :is(#knHead .btn.primary):not(#phx-z){--k-t:#fff5f7;--k-m:#f9dbe3;--k-b:#f2c3d0;--k-e:#e3a7b8;--k-i:#5c1e30;--k-d:#e2a9b8;--k-c:120,40,60}
+html[data-phx-pal="blush"] body :is(#knHead .btn.primary):not(#phx-z){--k-t:#f2f8fe;--k-m:#d4e7f9;--k-b:#b9d6f2;--k-e:#93bde5;--k-i:#12385c;--k-d:#94bce3;--k-c:30,70,110}
+html:not([data-phx-pal="blush"]) body[data-theme="night"] :is(#knHead .btn.primary):not(#phx-z){--phx-own:1;--k-t:#802438;--k-m:#62182a;--k-b:#48101f;--k-e:rgba(240,160,175,.25);--k-d:#22060c}
+html[data-phx-pal="blush"] body[data-theme="night"] :is(#knHead .btn.primary):not(#phx-z){--phx-own:1;--k-t:#2c4f86;--k-m:#1f3b69;--k-b:#152c52;--k-e:rgba(150,190,240,.28);--k-d:#0a1730}
+html body:not([data-theme="night"]) :is(#addNote,.cc-new,#chatNew,#aiNew,#mmAtlas .mmb-key2.primary,#memRoomCard .mr-primary,#chatSend,.phx-ask-send,#runBtn,#fmGo,.rm-next,#knHead .btn.primary,#bkMake,#rpCard .btn.primary,#cuHead .cu-key.primary,#secCard .sc-key.pri):not(#phx-z):not(#phx-z2){--phx-own:1;background:linear-gradient(180deg,var(--k-t) 0%,var(--k-m) 48%,var(--k-b) 100%) !important;border:1px solid var(--k-e) !important;color:var(--k-i) !important;-webkit-text-fill-color:var(--k-i) !important;text-shadow:none !important;filter:none !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1.5px 0 rgba(var(--k-c),.14),0 2.5px 0 var(--k-d),0 7px 13px rgba(var(--k-c),.14),0 15px 26px rgba(var(--k-c),.08) !important;transition:transform .16s var(--px-spring),box-shadow .16s ease !important}
+html body:not([data-theme="night"]) :is(#addNote,.cc-new,#chatNew,#aiNew,#mmAtlas .mmb-key2.primary,#memRoomCard .mr-primary,#chatSend,.phx-ask-send,#runBtn,#fmGo,.rm-next,#knHead .btn.primary,#bkMake,#rpCard .btn.primary,#cuHead .cu-key.primary,#secCard .sc-key.pri):not(#phx-z):not(#phx-z2):hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1.5px 0 rgba(var(--k-c),.14),0 4px 0 var(--k-d),0 10px 17px rgba(var(--k-c),.18),0 20px 36px rgba(var(--k-c),.11) !important}
+html body:not([data-theme="night"]) :is(#addNote,.cc-new,#chatNew,#aiNew,#mmAtlas .mmb-key2.primary,#memRoomCard .mr-primary,#chatSend,.phx-ask-send,#runBtn,#fmGo,.rm-next,#knHead .btn.primary,#bkMake,#rpCard .btn.primary,#cuHead .cu-key.primary,#secCard .sc-key.pri):not(#phx-z):not(#phx-z2):active{transform:translateY(1px);transition-duration:.06s !important;box-shadow:inset 0 2px 6px rgba(var(--k-c),.24),0 1px 0 var(--k-d) !important}
+html body[data-theme="night"] :is(#addNote,.cc-new,#chatNew,#aiNew,#mmAtlas .mmb-key2.primary,#memRoomCard .mr-primary,#chatSend,.phx-ask-send,#runBtn,#fmGo,.rm-next,#knHead .btn.primary,#bkMake,#rpCard .btn.primary,#cuHead .cu-key.primary,#secCard .sc-key.pri):not(#phx-z):not(#phx-z2){--phx-own:1;background:linear-gradient(180deg,var(--k-t) 0%,var(--k-m) 48%,var(--k-b) 100%) !important;border:1px solid var(--k-e) !important;color:var(--px-key-gold) !important;-webkit-text-fill-color:var(--px-key-gold) !important;text-shadow:0 1px 1px rgba(0,0,0,.35) !important;filter:none !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -1.5px 0 rgba(0,0,0,.25),0 2px 0 var(--k-d),0 6px 12px rgba(2,8,18,.5),0 12px 22px rgba(2,8,18,.36) !important;transition:transform .16s var(--px-spring),box-shadow .16s ease !important}
+html body[data-theme="night"] :is(#addNote,.cc-new,#chatNew,#aiNew,#mmAtlas .mmb-key2.primary,#memRoomCard .mr-primary,#chatSend,.phx-ask-send,#runBtn,#fmGo,.rm-next,#knHead .btn.primary,#bkMake,#rpCard .btn.primary,#cuHead .cu-key.primary,#secCard .sc-key.pri):not(#phx-z):not(#phx-z2):hover{--phx-own:1;transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -1.5px 0 rgba(0,0,0,.25),0 3.5px 0 var(--k-d),0 9px 16px rgba(2,8,18,.55),0 18px 30px rgba(2,8,18,.4) !important}
+html body[data-theme="night"] :is(#addNote,.cc-new,#chatNew,#aiNew,#mmAtlas .mmb-key2.primary,#memRoomCard .mr-primary,#chatSend,.phx-ask-send,#runBtn,#fmGo,.rm-next,#knHead .btn.primary,#bkMake,#rpCard .btn.primary,#cuHead .cu-key.primary,#secCard .sc-key.pri):not(#phx-z):not(#phx-z2):active{--phx-own:1;transform:translateY(1px);transition-duration:.06s !important;box-shadow:inset 0 2px 5px rgba(0,0,0,.35),0 1px 0 var(--k-d) !important}
+html:not([data-phx-pal="blush"]) body[data-theme="night"] :is(.btn.primary,.btn.pri,button.primary,.ph-keyfix,.phx-key.gold):not(.brand):not(.phx-gold):not(#phx-z){--phx-own:1;--px-gold:linear-gradient(180deg,#2c4f86 0%,#1f3b69 48%,#152c52 100%);--px-gold-edge:rgba(150,190,240,.28);--px-gold-ink:var(--px-key-gold);
+  --px-gold-pop:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -1.5px 0 rgba(0,0,0,.25),0 2px 0 #0a1730,0 6px 12px rgba(2,8,18,.5),0 12px 22px rgba(2,8,18,.36);--px-gold-hi:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -1.5px 0 rgba(0,0,0,.25),0 3.5px 0 #0a1730,0 9px 16px rgba(2,8,18,.55),0 18px 30px rgba(2,8,18,.4);--px-gold-down:inset 0 2px 5px rgba(0,0,0,.35),0 1px 0 #0a1730}
+html:not([data-phx-pal="blush"]) body[data-theme="night"] :is(#displayPanel .seg-btn[aria-pressed="true"],#ihPanel .seg-btn[aria-pressed="true"],#modalBox .seg-btn[aria-pressed="true"],.isc-box .seg-btn[aria-pressed="true"],.pres-menu .seg-btn[aria-pressed="true"],#displayPanel .seg-btn.active,.seg-btn.on,.aib .seg-btn.active,.aib-steps li.on):not(#phx-z){--phx-own:1;--px-sel:linear-gradient(180deg,#2c4f86 0%,#1f3b69 48%,#152c52 100%);--px-sel-edge:rgba(150,190,240,.28);--px-sel-ink:var(--px-key-gold);--px-sel-drop:#0a1730;--px-sel-cast:2,8,18}
+html:not([data-phx-pal="blush"]) body[data-theme="night"] :is(#displayPanel .seg-btn[aria-pressed="true"],#ihPanel .seg-btn[aria-pressed="true"],#modalBox .seg-btn[aria-pressed="true"],.isc-box .seg-btn[aria-pressed="true"],.pres-menu .seg-btn[aria-pressed="true"],#displayPanel .seg-btn.active,.seg-btn.on,.aib .seg-btn.active,.aib-steps li.on):not(#phx-z):not(#phx-z2){--phx-own:1;text-shadow:0 1px 1px rgba(0,0,0,.35) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -1.5px 0 rgba(0,0,0,.25),0 2px 0 #0a1730,0 6px 12px rgba(2,8,18,.5),0 12px 22px rgba(2,8,18,.36) !important}
+html[data-phx-pal="blush"] body[data-theme="night"] :is(.btn.primary,.btn.pri,button.primary,.ph-keyfix,.phx-key.gold):not(.brand):not(.phx-gold):not(#phx-z){--phx-own:1;--px-gold:linear-gradient(180deg,#802438 0%,#62182a 48%,#48101f 100%);--px-gold-edge:rgba(240,160,175,.25);--px-gold-ink:var(--px-key-gold);
+  --px-gold-pop:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -1.5px 0 rgba(0,0,0,.25),0 2px 0 #22060c,0 6px 12px rgba(2,8,18,.5),0 12px 22px rgba(2,8,18,.36);--px-gold-hi:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -1.5px 0 rgba(0,0,0,.25),0 3.5px 0 #22060c,0 9px 16px rgba(2,8,18,.55),0 18px 30px rgba(2,8,18,.4);--px-gold-down:inset 0 2px 5px rgba(0,0,0,.35),0 1px 0 #22060c}
+html[data-phx-pal="blush"] body[data-theme="night"] :is(#displayPanel .seg-btn[aria-pressed="true"],#ihPanel .seg-btn[aria-pressed="true"],#modalBox .seg-btn[aria-pressed="true"],.isc-box .seg-btn[aria-pressed="true"],.pres-menu .seg-btn[aria-pressed="true"],#displayPanel .seg-btn.active,.seg-btn.on,.aib .seg-btn.active,.aib-steps li.on):not(#phx-z){--phx-own:1;--px-sel:linear-gradient(180deg,#802438 0%,#62182a 48%,#48101f 100%);--px-sel-edge:rgba(240,160,175,.25);--px-sel-ink:var(--px-key-gold);--px-sel-drop:#22060c;--px-sel-cast:2,8,18}
+html[data-phx-pal="blush"] body[data-theme="night"] :is(#displayPanel .seg-btn[aria-pressed="true"],#ihPanel .seg-btn[aria-pressed="true"],#modalBox .seg-btn[aria-pressed="true"],.isc-box .seg-btn[aria-pressed="true"],.pres-menu .seg-btn[aria-pressed="true"],#displayPanel .seg-btn.active,.seg-btn.on,.aib .seg-btn.active,.aib-steps li.on):not(#phx-z):not(#phx-z2){--phx-own:1;text-shadow:0 1px 1px rgba(0,0,0,.35) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -1.5px 0 rgba(0,0,0,.25),0 2px 0 #22060c,0 6px 12px rgba(2,8,18,.5),0 12px 22px rgba(2,8,18,.36) !important}
+@media (prefers-reduced-motion:reduce){html body :is(#addNote,.cc-new,#chatNew,#aiNew,#mmAtlas .mmb-key2.primary,#memRoomCard .mr-primary,#chatSend,.phx-ask-send,#runBtn,#fmGo,.rm-next,#knHead .btn.primary,#bkMake,#rpCard .btn.primary,#cuHead .cu-key.primary,#secCard .sc-key.pri):not(#phx-z):not(#phx-z2):hover,html body :is(#addNote,.cc-new,#chatNew,#aiNew,#mmAtlas .mmb-key2.primary,#memRoomCard .mr-primary,#chatSend,.phx-ask-send,#runBtn,#fmGo,.rm-next,#knHead .btn.primary,#bkMake,#rpCard .btn.primary,#cuHead .cu-key.primary,#secCard .sc-key.pri):not(#phx-z):not(#phx-z2):active{transform:none !important}}

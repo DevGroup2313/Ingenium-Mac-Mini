@@ -231,7 +231,8 @@
 
   function make(canvas, opts) {
     opts = opts || {}; if (opts.gold) GOLDC = opts.gold;
-    var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, premultipliedAlpha: true, preserveDrawingBuffer: !!opts.keep, powerPreference: "low-power" });
+    /* 3.31: opts.simple, the simpler form a graphics chip that refuses the full one is given (runtime.js): WebGL 1, no shadows */
+    var renderer = new (opts.simple && THREE.WebGL1Renderer ? THREE.WebGL1Renderer : THREE.WebGLRenderer)({ canvas: canvas, antialias: !opts.simple, alpha: true, premultipliedAlpha: true, preserveDrawingBuffer: !!opts.keep, powerPreference: "low-power" });
     renderer.setPixelRatio(opts.ratio || Math.min(2, W.devicePixelRatio || 1));
     if (!THREE.ShaderChunk.__phxTone) { THREE.ShaderChunk.__phxTone = 1;
       THREE.ShaderChunk.tonemapping_pars_fragment = THREE.ShaderChunk.tonemapping_pars_fragment.replace("vec3 CustomToneMapping( vec3 color ) { return color; }",
@@ -247,7 +248,7 @@
     /* 3.9: a key light from the window's side casts real shadows (the rings on the rim, the rim on the bowl, the legs on each other), and a
        light from behind traces its edges, so it stands in depth, by day and by night (her words: "more depth and definition so that it
        actually looks real and 3D on both Day and Night mode") */
-    renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.enabled = !opts.simple; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     /* 3.10: the shadows are drawn again only when something that casts them moves (the eye, the size, day and night), not at every frame */
     renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true;
     T.traverse(function (o) { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });

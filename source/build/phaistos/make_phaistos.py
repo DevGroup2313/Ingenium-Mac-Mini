@@ -28,7 +28,7 @@ import base64, hashlib, io, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import no_purple as NP  # noqa: E402
-VERSION = "3.30"  # (3.20 withdrawn) the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
+VERSION = "3.31"  # (3.20 withdrawn) the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
 LEDE = "Your quiet place on this device to talk, write code and choose the minds that help you."
 # (the lettering a neutral charcoal: a brown-black turned olive by night on the large dark surfaces it also coloured)
 INK, INK2, INK3, SHADE = "#252525", "#555452", "#868480", "60,50,30"
@@ -512,6 +512,8 @@ WORDS = [("Not sure what to do? Press the large purple key.", "Not sure what to 
          ("the purple key in the message box stops it", "the yellow key in the message box stops it"),
          ('OWN=["Trained in Mentes","Amethyst",', 'OWN=["Trained in Mentes","Onyx",'),
          ('["DeepSeek","Indigo",', '["DeepSeek","Slate",'),
+         # 3.31: Custodia's caption named the lamps by Ingenium's colour; in Phaistos the lamps with a way back are gold
+         ('<b>Violet</b> has a way back; <b>amber</b> has none yet.', '<b>Gold</b> has a way back; <b>amber</b> has none yet.'),
          # 3.7: the name on the loading page, and wherever the page it is made from still wrote its own name in its markup
          ('<h1 class="ib-name">Ingenium</h1>', '<h1 class="ib-name">Phaistos</h1>'),
          ('<div class="intro-word">Ingenium</div>', '<div class="intro-word">Phaistos</div>'),
@@ -903,7 +905,23 @@ def build(gift, out, key="phi", log=print):
         d = {m: uri(fn % m, "image/webp") for m in ("", "_s") if os.path.exists(os.path.join(rd, fn % m))}
         if d:
             frames[nm] = d
-    gold = {"frames": frames, "n": 32, "sweep": 24, "emblems": setof("emblem_%s%s.webp", EMB), "houses": setof("house_%s%s.webp", "VSMFO"),
+    # 3.31: the Phi in polished gold, turned in true 3D, one sheet for each of her three golds (phi_sleek.py: 41 frames from one side to the
+    # other); every one there, or nothing is made
+    phi3 = {}
+    for tone in ("royal", "champagne", "antique"):
+        f3 = "phi3_%s.webp" % tone
+        if not os.path.exists(os.path.join(rd, f3)):
+            sys.exit("make_phaistos.py: the turned Phi is not all there (renders/%s/%s)" % (key, f3))
+        phi3[tone] = uri(f3, "image/webp")
+    phi3.update({"n": 41, "mid": 20, "cols": 21})   # 480-pixel frames, sharp on a Retina screen, in two rows of 21
+    # 3.31: the introduction door's profile circles: the face's engine-turned pattern (no gold rim: she asked for the rims to go)
+    ring = {}
+    for nm in ("guil",):
+        fr = "ring_%s.webp" % nm
+        if not os.path.exists(os.path.join(rd, fr)):
+            sys.exit("make_phaistos.py: the door's medallion is not all there (renders/%s/%s)" % (key, fr))
+        ring[nm] = uri(fr, "image/webp")
+    gold = {"frames": frames, "phi3": phi3, "ring": ring, "n": 32, "sweep": 24, "emblems": setof("emblem_%s%s.webp", EMB), "houses": setof("house_%s%s.webp", "VSMFO"),
             "flame": logos["tripod"]["layers"][2]["svg"] if "tripod" in logos else ""}
     # 3.13: every picture of the gold there, in both metals and every face, or nothing is made (3.12 went out with none: blank doors on Home)
     lack = [nm for nm in ("phi", "tripod") if not all(m in frames.get(nm, {}) for m in ("", "_s"))]
@@ -942,7 +960,7 @@ def build(gift, out, key="phi", log=print):
     # before anything of the page runs: what it is, and that it asks for the second person's tablet
     stops = json.dumps([by_lightness(P, i / 100) for i in range(101)])
     guard = open(os.path.join(HERE, "guard.js"), encoding="utf-8").read().replace("/*PHX_STOPS*/[]", stops)
-    s = in_head(s, '<meta charset="utf-8">', '<meta charset="utf-8">\n<script id="phaistos-boot">window.ING_APP="phaistos";window.PHX_VERSION=' + json.dumps(VERSION) + ';window.ING_ORBIT_ADD=true;(function(h){var g=function(k){try{return localStorage.getItem(k);}catch(e){return null;}};h.setAttribute("data-phx-pal",g("phx-pal")==="blush"?"blush":"sky");h.setAttribute("data-phx-metal",g("phx-metal")==="silver"?"silver":"gold");h.setAttribute("data-phx-logo","phi");})(document.documentElement);\n'
+    s = in_head(s, '<meta charset="utf-8">', '<meta charset="utf-8">\n<script id="phaistos-boot">window.ING_APP="phaistos";window.PHX_VERSION=' + json.dumps(VERSION) + ';window.ING_ORBIT_ADD=true;(function(h){var g=function(k){try{return localStorage.getItem(k);}catch(e){return null;}};h.setAttribute("data-phx-pal",g("phx-pal")==="blush"?"blush":"sky");var m=g("phx-metal");h.setAttribute("data-phx-metal",/^(royal|champagne|antique|silver)$/.test(m||"")?m:"royal");h.setAttribute("data-phx-logo","phi");})(document.documentElement);\n'
                 + guard.replace("</script", "<\\/script") + '</script>', "the page's first line")
     i = s.find("</head>")
     s = s[:i] + '<style id="phaistos-look">' + css + "\n" + look + "\n" + court + "</style>\n" + s[i:]

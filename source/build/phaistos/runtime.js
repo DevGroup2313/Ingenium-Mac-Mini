@@ -52,10 +52,11 @@
      small turns (a hop, a twirl, a wobble, a bow, a spin); at rest the light passes over it now and then. Never a glow at rest. */
   var FX = ["hop", "twirl", "wobble", "bow", "spin"], lastFx = "";
   function still() { try { return W.matchMedia("(prefers-reduced-motion: reduce)").matches || D.body.getAttribute("data-motion") === "minimal"; } catch (e) { return false; } }
-  function shine(el) { if (!el.__sweep || still()) return; el.classList.remove("phx-shine"); void el.offsetWidth; el.classList.add("phx-shine"); clearTimeout(el.__st); el.__st = setTimeout(function () { el.classList.remove("phx-shine"); }, 1250); }
+  function shine(el) { if (!el.__sweep || still()) return; if (el.classList.contains("phx-p3")) { if (!el.classList.contains("phx-hov")) sway3(el, (Math.random() < .5 ? -1 : 1) * 7); return; } el.classList.remove("phx-shine"); void el.offsetWidth; el.classList.add("phx-shine"); clearTimeout(el.__st); el.__st = setTimeout(function () { el.classList.remove("phx-shine"); }, 1250); }
   function flourish(el) {
     if (still()) return;
     var k; do { k = FX[Math.floor(Math.random() * FX.length)]; } while (k === lastFx && FX.length > 1); lastFx = k;
+    if (k === "twirl" && el.classList.contains("phx-p3")) { sway3(el, (Math.random() < .5 ? -1 : 1) * GOLD.phi3.mid, 420); try { if (W.IngSound && typeof W.IngSound.play === "function") W.IngSound.play("keys"); } catch (e) {} return; }
     FX.forEach(function (f) { el.classList.remove("phx-fx-" + f); }); void el.offsetWidth; el.classList.add("phx-fx-" + k);
     clearTimeout(el.__ft); el.__ft = setTimeout(function () { el.classList.remove("phx-fx-" + k); }, 1000);
     try { if (W.IngSound && typeof W.IngSound.play === "function") W.IngSound.play("keys"); } catch (e) {}
@@ -70,16 +71,43 @@
     try { if (W.IngSound && typeof W.IngSound.play === "function") W.IngSound.play("keys"); } catch (e) {}
     shine(el);
   }
+  /* 3.31: the sharp Phi's frames sit in rows (a WebP picture can be at most 16383 pixels wide): its column and row from its number */
+  function setFi(el, fi) { var c = (GOLD.phi3 && GOLD.phi3.cols) || 41; el.style.setProperty("--fi", fi); el.style.setProperty("--fx", fi % c); el.style.setProperty("--fy", Math.floor(fi / c)); }
+  function turn3(el) {
+    if (el.__sp || !GOLD.phi3) return;
+    var n = GOLD.phi3.n, mid = GOLD.phi3.mid, last = 0;
+    if (el.__f == null) el.__f = mid; if (el.__aim == null) el.__aim = mid; el.__v = el.__v || 0;
+    function step(ts) {
+      if (!el.isConnected || D.hidden) { el.__sp = 0; return; }
+      if (last && ts - last < 32) { el.__sp = W.requestAnimationFrame(step); return; }
+      var dt = last ? Math.min(.05, (ts - last) / 1000) : .033; last = ts;
+      el.__v += ((el.__aim - el.__f) * 46 - el.__v * 8.2) * dt; el.__f += el.__v * dt;   /* weighted: it leans, overshoots a little, settles */
+      var fi = Math.max(0, Math.min(n - 1, Math.round(el.__f))); if (fi !== el.__fi) { el.__fi = fi; setFi(el, fi); }
+      if (Math.abs(el.__aim - el.__f) < .25 && Math.abs(el.__v) < .4) { el.__f = el.__aim; el.__v = 0; el.__fi = Math.round(el.__aim); setFi(el, el.__fi); el.__sp = 0; return; }
+      el.__sp = W.requestAnimationFrame(step);
+    }
+    el.__sp = W.requestAnimationFrame(step);
+  }
+  function sway3(el, amt, hold) {
+    if (still() || !GOLD.phi3) return; var mid = GOLD.phi3.mid;
+    el.__aim = mid + amt; turn3(el); clearTimeout(el.__sw);
+    el.__sw = setTimeout(function () { if (!el.classList.contains("phx-hov")) { el.__aim = mid; turn3(el); } }, hold || 360);
+  }
   function wireGold(el) {
     el.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { el.classList.add("phx-hov"); shine(el); } });
     el.addEventListener("pointermove", function (e) {
       if (e.pointerType !== "mouse" || still()) return; var r = el.getBoundingClientRect(); if (!r.width) return;
       if (el.__t3d) { el.__t3d.look(0.32 + ((e.clientX - r.left) / r.width - 0.5) * 0.36, 0.24 - ((e.clientY - r.top) / r.height - 0.5) * 0.12); return; }
+      if (el.classList.contains("phx-p3")) {   /* the cast Phi turns toward her in true 3D, and tips a little */
+        var m3 = GOLD.phi3.mid; clearTimeout(el.__sw); el.__aim = m3 + Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - .5) * 2.2)) * m3 * .9; turn3(el);
+        el.style.setProperty("--ry", "0deg"); el.style.setProperty("--rx", (-((e.clientY - r.top) / r.height - .5) * 12).toFixed(1) + "deg"); return;
+      }
       var k = el.__calm ? .3 : 1;   /* 3.7: a burning tripod only leans a little toward the pointer */
       el.style.setProperty("--ry", (((e.clientX - r.left) / r.width - .5) * 26 * k).toFixed(1) + "deg");
       el.style.setProperty("--rx", (-((e.clientY - r.top) / r.height - .5) * 22 * k).toFixed(1) + "deg");
     });
-    el.addEventListener("pointerleave", function () { el.classList.remove("phx-hov", "phx-down"); el.style.setProperty("--rx", "0deg"); el.style.setProperty("--ry", "0deg"); if (el.__t3d) el.__t3d.look(0.32, 0.24); });
+    el.addEventListener("pointerleave", function () { el.classList.remove("phx-hov", "phx-down"); el.style.setProperty("--rx", "0deg"); el.style.setProperty("--ry", "0deg"); if (el.__t3d) el.__t3d.look(0.32, 0.24);
+      if (el.classList.contains("phx-p3")) { el.__aim = GOLD.phi3.mid; turn3(el); } });
     el.addEventListener("pointerdown", function () { el.classList.add("phx-down"); });
     el.addEventListener("pointerup", function () { el.classList.remove("phx-down"); (el.__calm ? flare : flourish)(el); });
     el.addEventListener("pointercancel", function () { el.classList.remove("phx-down", "phx-hov"); });
@@ -89,13 +117,20 @@
      look built-in as a second option"), Logo (the Carved Phi, and the Golden Tripod: "I want the fire tripod logo added in as a backup option
      and I want the fire inside of the tripod to be made real and 3D and to be animated and look like a real fire") ---------- */
   function opt(name, ok, def) { var v = D.documentElement.getAttribute("data-phx-" + name); return ok.indexOf(v) >= 0 ? v : def; }
-  function metalSuf() { return opt("metal", ["gold", "silver"], "gold") === "silver" ? "_s" : ""; }
+  function metalSuf() { return opt("metal", ["royal", "champagne", "antique", "silver"], "royal") === "silver" ? "_s" : ""; }
+  /* 3.31: which of her three golds, or "" for silver */
+  function goldTone() { var m = opt("metal", ["royal", "champagne", "antique", "silver"], "royal"); return m === "silver" ? "" : m; }
   /* 3.15: by night the medallions' enamel is navy with Light blue and deep red with Blush (her words, 1 December 2026: "Please make the fills
      in of the gold medallions navy blue and red instead of black") */
   function faceSuf() { var b = opt("pal", ["sky", "blush"], "sky") === "blush"; return D.body && D.body.getAttribute("data-theme") === "night" ? (b ? "_bn" : "_n") : (b ? "_b" : ""); }
   function artUrl(kind, k) { var set = GOLD[kind] || {}, m = metalSuf(), f = faceSuf(); return (set[m + f] || set[f] || set[""] || {})[k]; }
   function logoKey() { return "phi"; }   /* 3.8: the Carved Phi alone, wherever the logo stands */
   function logoUrl(k) { var L = GOLD.frames[k || logoKey()] || GOLD.frames.phi; return L[metalSuf()] || L[""]; }
+  /* 3.31: the Phi as a cast antique gold object, turned in true 3D (her words, 8 December 2026: "I want to look like a real antique but real
+     and vibrant weighted gold curved Phi and not some digitally generated stand-in for the real", and "remove the dark stripes on the gold 3D
+     Phaistos logo"): its frames turn it from one side to the other, so under the pointer it turns toward her, and it sways and settles with
+     its weight; in silver it stays the silver Phi */
+  function phi3(k) { var t = goldTone(), P3 = GOLD.phi3; return (k || logoKey()) === "phi" && t && P3 && P3[t] ? P3[t] : ""; }
   function goldLogo(size, label, tag, fixed, calm) {
     /* never a <button>: a page's own rules paint every button (by night, a dark square round the logo); it is a plain element that acts as a key */
     var el = D.createElement("span");
@@ -107,8 +142,9 @@
     el.__sweep = true; wireGold(el); dressLogo(el); return el;
   }
   function dressLogo(el) {
-    var key = el.getAttribute("data-phx-fixed") || logoKey();
-    var im = el.querySelector(".phx-gold-img"), u = "url(" + logoUrl(key) + ")"; if (im && im.style.backgroundImage !== u) im.style.backgroundImage = u;
+    var key = el.getAttribute("data-phx-fixed") || logoKey(), p3 = phi3(key);
+    var im = el.querySelector(".phx-gold-img"), u = "url(" + (p3 || logoUrl(key)) + ")"; if (im && im.style.backgroundImage !== u) im.style.backgroundImage = u;
+    if (el.classList.contains("phx-p3") !== !!p3) { el.classList.toggle("phx-p3", !!p3); if (p3) { el.__f = el.__aim = GOLD.phi3.mid; el.__fi = GOLD.phi3.mid; setFi(el, GOLD.phi3.mid); el.style.setProperty("--ry", "0deg"); } }
     var tilt = el.querySelector(".phx-gold-tilt"), f = tilt && tilt.querySelector(".phx-fire"), want = key === "tripod";
     if (want && !f && tilt) { f = Fire.make(); tilt.insertBefore(f, tilt.firstChild); }
     if (!want && f) { Fire.drop(f); }
@@ -118,16 +154,87 @@
      burns in the bowl and its light falls on the gold. Under the pointer it turns a little toward her; pressed, its fire flares. Her words
      (30 November 2026): "The 3D design of the tripod and fire look very fake and not realistic at all", then, of the model she chose: "Bring
      back this design and commit and push it everywhere. It is the best looking one there" ---------- */
+  /* 3.31: the Golden Tripod never goes missing. Her words (8 December 2026): "The live fire furnace tripod is missing from Phaistos' 3D
+     header from the home page, please fix it", with two pictures from her Mac: Home's water, and no tripod, no fire and no reflection.
+     Found: the tripod had none of the safeguards the water beside it has had since 3.16. It was drawn only by the fire's loop, so while the
+     loop rested (the app untouched, or its window not the one in front) a tripod just made stood as an empty place; a 3D drawing the
+     graphics lost (as a Mac may lose one after sleep, under memory pressure, or when it changes graphics chip) was never made again; and a
+     picture that came out blank (a drawing program the graphics chip refuses) stayed blank, with nothing in its place. Now the tripod draws
+     its first picture as it is made, so it is never an empty place, even at rest; a 3D drawing that is lost is made again on a fresh canvas;
+     a picture that comes out blank is made again in a simpler form (no shadows), and if that is blank too, the flat gold tripod with its live
+     fire stands in its place. About's "What is running" says which (with the fire's loop), so her Mac can tell what its graphics did. */
+  var T3W = { state: "", why: "", remade: 0, simple: false };
+  function t3make(cv, size, simple) {
+    var t3 = null;
+    try { t3 = W.PhxTripod.make(cv, { w: size, h: Math.round(size * 1.07), ratio: Math.min(1.25, W.devicePixelRatio || 1), night: D.body.getAttribute("data-theme") === "night", dist: W.PhxPool ? 8.3 : 7.5, keep: !!W.PhxPool, simple: !!simple }); }
+    catch (e) { T3W.why = "its 3D drawing could not be made (" + String(e && e.message || e).slice(0, 80) + ")"; return null; }
+    if (!t3) return null;
+    /* in the water (pool.js) the tripod's own ground and shadow are hidden, as the pool hides them: here at once, for its first picture */
+    if (W.PhxPool) { t3.__pool = 1; try { t3.scene.traverse(function (o) { if (o.isMesh && o.geometry && o.geometry.type === "PlaneGeometry" && o.material && o.material.isMeshBasicMaterial) o.visible = false; }); } catch (e) {} }
+    return t3;
+  }
+  function t3failed(t3) {
+    try { if (t3.renderer.getContext().isContextLost()) return "its 3D drawing was lost"; } catch (e) {}
+    try { var bad = (t3.renderer.info.programs || []).filter(function (p) { return p.diagnostics && !p.diagnostics.runnable; });
+      if (bad.length) return "the graphics chip refused " + bad.length + " of its drawing programs"; } catch (e) {}
+    return "";
+  }
+  function t3blank(cv) {
+    /* read just after a picture is drawn, while its drawing is whole: does it hold anything? (about a sixth of it does) */
+    try { var c = t3blank.c || (t3blank.c = D.createElement("canvas")); c.width = 24; c.height = 26; var x = c.getContext("2d"); x.clearRect(0, 0, 24, 26); x.drawImage(cv, 0, 0, 24, 26);
+      var d = x.getImageData(0, 0, 24, 26).data, n = 0; for (var i = 3; i < d.length; i += 4) if (d[i] > 24) n++; return n < 6; } catch (e) { return false; }
+  }
+  function t3watch(el, t3, cv, size) {
+    /* its third picture is looked at, once; after that the watch costs nothing */
+    var base = t3.render, n = 0;
+    t3.render = function (t) { base.call(t3, t); n++; if (el.__t3d === t3) el.__t3n = n;
+      if (n === 3 && el.__t3d === t3) { var why = t3failed(t3) || (t3blank(cv) ? "its picture came out blank" : "");
+        if (why) setTimeout(function () { t3again(el, size, why); }, 0); else T3W.state = "live"; } };
+    cv.addEventListener("webglcontextlost", function (e) { try { e.preventDefault(); } catch (x) {} if (el.__t3d !== t3) return;
+      clearTimeout(el.__t3lt); el.__t3lt = setTimeout(function () { t3again(el, size, "its 3D drawing was lost"); }, 1200); }, false);
+    /* given back by the graphics before the fresh one is made: a fresh one all the same (the gold's reflections are not given back) */
+    cv.addEventListener("webglcontextrestored", function () { if (el.__t3d !== t3) return; clearTimeout(el.__t3lt); t3again(el, size, "its 3D drawing was lost"); }, false);
+  }
+  function t3first(el) { var t3 = el && el.__t3d; if (!t3 || el.__t3n) return; try { t3.render((Date.now() % 100000) / 1000); } catch (e) {} }
+  function t3again(el, size, why) {
+    if (el.__t3busy) return; el.__t3busy = 1;
+    var old = el.__t3d, oc = el.querySelector("canvas"), tries = (el.__t3tries || 0) + 1; el.__t3tries = tries;
+    T3W.why = why; T3W.remade++;
+    var simple = tries >= 2 || /blank|refused/.test(why), nt = null, cv = null;
+    if (tries <= 3) { cv = D.createElement("canvas"); cv.width = size; cv.height = Math.round(size * 1.07); nt = t3make(cv, size, simple); }
+    try { if (old) old.renderer.dispose(); } catch (e) {}
+    el.__t3busy = 0;
+    if (!nt) { t3flat(el, why); return; }
+    if (oc) oc.replaceWith(cv); else el.appendChild(cv);
+    el.__t3d = nt; el.__t3n = 0; el.__wide = ""; T3W.simple = simple;
+    t3watch(el, nt, cv, size); Fire.add3d(cv, nt);
+    try { var n0 = D.body.getAttribute("data-theme") === "night"; el.__t3dN = n0; nt.setNight(n0); } catch (e) {}
+    try { wideT3d(el); } catch (e) {}
+    t3first(el); try { Fire.once(); } catch (e) {}
+  }
+  function t3flat(el, why) {
+    var f = goldLogo(210, "The Golden Tripod. Press it, and its fire answers.", null, "tripod", true);
+    try { el.replaceWith(f); } catch (e) {}
+    T3W.state = "shown flat (" + why + ")";
+  }
+  function t3say() {
+    var el = D.querySelector("#page-home .phx-t3d");
+    if (T3W.state === "live") return "drawn live in 3D" + (T3W.simple ? ", in its simpler form (no shadows)" : "") + (T3W.remade ? "; made again " + T3W.remade + (T3W.remade > 1 ? " times" : " time") + " (" + T3W.why + ")" : "");
+    if (T3W.state) return T3W.state;
+    if (!el) return D.querySelector("#page-home .phx-pl-art .phx-gold") ? "shown flat" : "not made yet";
+    return "made; drawn " + (el.__t3n || 0) + ((el.__t3n || 0) === 1 ? " time" : " times") + " so far";
+  }
   function tripod3d(size) {
-    if (!W.THREE || !W.PhxTripod) return null;
+    if (!W.THREE || !W.PhxTripod) { T3W.state = "shown flat (" + (W.THREE ? "its 3D code is missing" : "three.js is missing") + ")"; return null; }
     var el = D.createElement("span"), cv = D.createElement("canvas"), t3;
     el.className = "phx-gold phx-gold-logo phx-calm phx-t3d"; el.setAttribute("role", "button"); el.setAttribute("tabindex", "0");
     el.setAttribute("aria-label", "The Golden Tripod. Press it, and its fire answers."); el.style.setProperty("--g", size + "px");
     cv.width = size; cv.height = Math.round(size * 1.07); el.appendChild(cv);
-    try { t3 = W.PhxTripod.make(cv, { w: size, h: Math.round(size * 1.07), ratio: Math.min(1.25, W.devicePixelRatio || 1), night: D.body.getAttribute("data-theme") === "night", dist: W.PhxPool ? 8.3 : 7.5, keep: !!W.PhxPool }); }
-    catch (e) { return null; }
-    if (!t3) return null;
-    el.__t3d = t3; el.__calm = true; wireGold(el); Fire.add3d(cv, t3); return el;
+    t3 = t3make(cv, size, false);
+    if (!t3) { T3W.state = "shown flat (" + (T3W.why || "its 3D drawing could not be made") + ")"; return null; }
+    el.__t3d = t3; el.__calm = true; wireGold(el); t3watch(el, t3, cv, size); Fire.add3d(cv, t3);
+    setTimeout(function () { t3first(el); }, 0);
+    return el;
   }
   function emblem(k, size) {
     var el = D.createElement("span"); el.className = "phx-gold phx-emb"; el.setAttribute("aria-hidden", "true"); el.style.setProperty("--g", size + "px"); el.setAttribute("data-k", k);
@@ -154,9 +261,12 @@
     t3.frame({ x0: L, y0: T, W0: er.width, H0: er.height });
     setTimeout(daySky, 40);   /* 3.11: the day's land is laid again at the tripod's eye, now that its picture has its room */
   }
-  function dressAll() { dressArt(D); [].forEach.call(D.querySelectorAll(".phx-gold-logo:not(.phx-t3d)"), dressLogo);
+  /* 3.31: the door's medallions take the gold she chooses (design.css paints them from these two pictures) */
+  function ringVars() { var R = GOLD.ring; if (!R) return; var H = D.documentElement, g = "url(" + R.guil + ")";
+    if (H.style.getPropertyValue("--phx-guil") !== g) H.style.setProperty("--phx-guil", g); }
+  function dressAll() { try { ringVars(); } catch (e) {} dressArt(D); [].forEach.call(D.querySelectorAll(".phx-gold-logo:not(.phx-t3d)"), dressLogo);
     var nt = D.body.getAttribute("data-theme") === "night"; [].forEach.call(D.querySelectorAll(".phx-t3d"), function (el) { if (el.__t3d && el.__t3dN !== nt) { el.__t3dN = nt; try { el.__t3d.setNight(nt); } catch (e) {} } try { wideT3d(el); } catch (e) {} });
-    if (dressAll.__nt !== nt) { dressAll.__nt = nt; try { Fire.again(); } catch (e) {} setTimeout(daySky, 60); } }
+    if (dressAll.__nt !== nt) { dressAll.__nt = nt; try { Fire.again(); Fire.once(); } catch (e) {} setTimeout(daySky, 60); } }
   /* 3.9: the starry night behind a 3D drawing (sky.js): behind the tripod on Home and the medallions of the Guide, Settings, Mentes and
      Concordia, by night only */
   var DAYSKY = [];
@@ -243,12 +353,12 @@
     function loop() {
       raf = 0; var now = Date.now();
       live = live.filter(function (x) { return x.cv.isConnected; });
-      if (!live.length) return;
+      if (!live.length) { why = "nothing to draw"; return; }
       var seen = live.some(function (x) { return x.ctx && x.cv.offsetParent; });
       /* 3.16: a head shown again whose one canvas has gone to another head is drawn again (pool.js needs()) */
-      if (still()) { live.forEach(function (x) { if (x.ctx && x.cv.offsetParent && (!x.stillDrawn || (x.sky && x.sky.needs && x.sky.needs()))) { x.stillDrawn = 1; try { draw(x, 1.3); } catch (e) {} } }); return; }
+      if (still()) { why = "still (Reduce motion or Minimal motion): each drawing drawn once"; live.forEach(function (x) { if (x.ctx && x.cv.offsetParent && (!x.stillDrawn || (x.sky && x.sky.needs && x.sky.needs()))) { x.stillDrawn = 1; try { draw(x, 1.3); } catch (e) {} } }); return; }
       var ruled = false; try { ruled = !!(W.IngStill && W.IngStill.on()); } catch (e) {}
-      if (!front() || !seen) {
+      if (!front() || !seen) { why = !seen ? "nothing in view" : "waiting: the window is not the one in front";
         /* hidden, behind another window, or no fire in view: nothing is drawn; a fire out of view is looked for again now and then (one
            look at a time; at rest, none: the first touch looks) */
         if (ruled) W.IngStill.wake(wake);
@@ -263,8 +373,8 @@
       /* and it rests the moment the app's rest rule does (IngStill, carried from Ingenium: 30 seconds without a touch on a computer, 12 on a
          phone or tablet, or the window not in use), so a phone is spared sooner; the first touch wakes both */
       var idle = (now - touched > IDLE || ruled) && !boost();
-      if (idle) { if (ruled) W.IngStill.wake(wake); return; }
-      if (now - last >= 41) { last = now; var t = (now - t0) / 1000;
+      if (idle) { why = "resting (untouched)"; if (ruled) W.IngStill.wake(wake); return; }
+      if (now - last >= 41) { last = now; why = "drawing"; var t = (now - t0) / 1000;
         live.forEach(function (x) { if (x.ctx && x.cv.offsetParent) try { draw(x, t); } catch (e) {} }); }
       raf = requestAnimationFrame(loop);
     }
@@ -281,9 +391,16 @@
        fire rests; under Minimal motion it is drawn once, still, and again when the window's size or the night changes */
     function addSky(sk) { live.push({ cv: sk.cv, ctx: true, sky: sk }); if (!raf) raf = requestAnimationFrame(loop); }
     function again() { live.forEach(function (x) { x.stillDrawn = 0; }); wake(); }
+    /* 3.31: one picture of every drawing in view, now, whatever the loop is doing. Her picture of 8 December showed the day's water behind
+       the night's words: when day turned to night (or the palette changed, or a page was shown) while the loop rested, the heads kept the
+       other mode's last picture until the first touch. Now they follow at once (one picture each; the rest rule is kept) */
+    var onceRaf = 0, why = "";
+    function once() { if (onceRaf) return; onceRaf = requestAnimationFrame(function () { onceRaf = 0; var st = still(), t = st ? 1.3 : (Date.now() - t0) / 1000;
+      live = live.filter(function (x) { return x.cv.isConnected; });
+      live.forEach(function (x) { if (x.ctx && x.cv.offsetParent) { if (st) x.stillDrawn = 1; try { draw(x, t); } catch (e) {} } }); }); }
     W.addEventListener("resize", again);
     W.addEventListener("resize", function () { [].forEach.call(D.querySelectorAll(".phx-t3d"), function (el) { el.__wide = "x"; try { wideT3d(el); } catch (e) {} }); setTimeout(daySky, 80); });
-    return { make: make, drop: drop, flare: flare, add3d: add3d, addSky: addSky, again: again };
+    return { make: make, drop: drop, flare: flare, add3d: add3d, addSky: addSky, again: again, once: once, state: function () { return why; } };
   })();
   /* 3.7 (heat): the whole app rests after 40 seconds without a touch, a key or the pointer, and while its window is hidden or not the one
      in front: Phaistos's own moving parts (the logo's sway and passing light, the medallions, the fire) wait, still, and the first touch
@@ -337,6 +454,16 @@
     while (sl.firstChild) sl.removeChild(sl.firstChild);
     var nm = D.querySelector("#page-browser .wb-brand .wb-bname"), tip = (nm && nm.title) || "Phaistos's browser: its Home";
     sl.appendChild(goldLogo(34, tip));
+  }
+  /* 3.31: Custodia's dial carries Phaistos's own gold Phi at its heart, never Ingenium's seal. Her words (8 December 2026): "Custodia should
+     not have Ingenium's logo on the dial". The dial (r408) sets Ingenium's own seal in its face, drawn by its code (its ring, star and heart),
+     so the pictures make_phaistos.py swaps never reached it; whatever stands there that is not Phaistos's own is put away and the gold Phi
+     laid in its place, within the dial's engraved ring (design.css hides anything else there, so the seal never shows, even for a moment) */
+  function custodiaMark() {
+    var sb = D.querySelector("#page-custodia .cu-sealbox"); if (!sb) return;
+    if (sb.querySelector(".phx-gold-logo") && sb.children.length === 1) return;
+    while (sb.firstChild) sb.removeChild(sb.firstChild);
+    sb.appendChild(goldLogo(Math.round(sb.getBoundingClientRect().width) || 88, "Phaistos"));
   }
   function court() {
     var st = D.getElementById("sioStage"); if (!st) return;
@@ -677,7 +804,10 @@
   /* (29 November: her choice, "I choose the light blue colour but I want the blush colour as backup": Light blue, and Blush beside it) */
   var PALS = [["sky", "Light blue", "linear-gradient(135deg,#dfeefb 50%,#8dbbe4 50%)"], ["blush", "Blush", "linear-gradient(135deg,#fde7ea 50%,#e9a6b6 50%)"]];
   var CHOICE = { pal: { def: "sky", list: PALS, label: "Colour" },
-    metal: { def: "gold", label: "Metal", list: [["gold", "Gold", "radial-gradient(circle at 35% 30%,#fff7e0,#e9cf8e 45%,#b8954a)"], ["silver", "Silver", "radial-gradient(circle at 35% 30%,#ffffff,#e2ddd4 45%,#a9a296)"]] },
+    /* 3.31: her three golds (her words, 8 December 2026: "I want all three gold options added into the app for me to choose from"): Royal,
+       Champagne and Antique, each the polished turned Phi in its own gold and the gold of the lines and writing; Silver stays, her second metal */
+    metal: { def: "royal", label: "Metal", list: [["royal", "Royal gold", "radial-gradient(circle at 35% 30%,#fdedc0,#e8c162 42%,#a87a22)"], ["champagne", "Champagne gold", "radial-gradient(circle at 35% 30%,#f9efd6,#e3cb93 42%,#a88a52)"],
+      ["antique", "Antique gold", "radial-gradient(circle at 35% 30%,#f5e0b0,#d4a24a 42%,#8c5a17)"], ["silver", "Silver", "radial-gradient(circle at 35% 30%,#ffffff,#e2ddd4 45%,#a9a296)"]] },
     logo: { def: "phi", label: "Logo", list: [["phi", "The Carved Phi", "#ffffff"], ["tripod", "The Golden Tripod", "#ffffff"]] } };
   function choose(name, v) { var c = CHOICE[name], ok = c.list.map(function (x) { return x[0]; });
     try { if (v) localStorage.setItem("phx-" + name, v); v = v || localStorage.getItem("phx-" + name) || c.def; } catch (e) { v = v || c.def; }
@@ -806,11 +936,13 @@
           if (m.attributeName === "class" && t.matches && t.matches(KEYSEL)) { if (bare(m.oldValue) !== bare(t.getAttribute("class"))) reKeySoon(t); continue; }
           if (t.matches && t.matches("section.section,.page,.rm-panel,#ihPanel,#displayPanel,#modalRoot,.modal,aside,dialog,[role=dialog],.st-tile")) dressNow(t);
           /* 3.16: a page shown wakes the heads' loop, so its head is drawn at once, under Minimal motion too */
-          if (t.matches && t.matches("section.section") && t.classList.contains("active")) { try { Fire.again(); } catch (e) {} } }
+          if (t.matches && t.matches("section.section") && t.classList.contains("active")) { try { Fire.again(); Fire.once(); } catch (e) {} } }
       }).observe(D.body, { subtree: true, attributes: true, attributeOldValue: true, attributeFilter: ["class", "hidden", "open", "aria-selected", "aria-pressed", "aria-checked", "aria-current"] });
     } catch (e) {}
+    /* 3.31: a new palette (or metal) is drawn at once in every head in view, even at rest */
+    try { new MutationObserver(function () { try { Fire.once(); } catch (e) {} }).observe(D.documentElement, { attributes: true, attributeFilter: ["data-phx-pal", "data-phx-metal"] }); } catch (e) {}
     /* the sign-in's own words change without new nodes now and then (a greeting at a new hour): the head is read again each second */
-    setInterval(function () { try { court(); } catch (e) {} try { browserMark(); } catch (e) {} }, 500);
+    setInterval(function () { try { court(); } catch (e) {} try { browserMark(); } catch (e) {} try { custodiaMark(); } catch (e) {} }, 500);
     W.addEventListener("resize", function () { try { court(); } catch (e) {} });
   }
   if (D.body) start(); else D.addEventListener("DOMContentLoaded", start);
@@ -821,6 +953,7 @@
     var og = W.ingDiagLines; if (typeof og !== "function" || og.__phx) return;
     var ng = function () { var d = og.apply(this, arguments);
       try { if (d && d.parts && W.PhxPool && W.PhxPool.state) { var st = W.PhxPool.state(); d.parts.push("The heads' water: " + (/^live/.test(st) ? "running" : st)); } } catch (e) {}
+      try { if (d && d.parts) { d.parts.push("The golden tripod: " + t3say()); d.parts.push("The fire's loop: " + (Fire.state() || "not started yet")); } } catch (e) {}
       return d; };
     ng.__phx = true; W.ingDiagLines = ng; try { ingDiagLines = ng; } catch (e) {}
   })();
