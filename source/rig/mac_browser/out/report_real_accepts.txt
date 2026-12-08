@@ -1,0 +1,45 @@
+[  35.5] macOS 15.8.2, pywebview ?, mode real, remedy accepts
+[  35.7] may post pointer events: True
+[  52.6] the first start's protection prompt: none
+[  61.4] the first start's protection prompt: answered: Not now
+[  62.6] over the middle of the window: header.hx-head.hx-slab
+[  66.3] A. the app's Home, before the browser was ever opened (the Chat key of the side bar)
+    the page heard: {"pointermove":25,"mousemove":25,"mouseover":1,"pointerover":1,"pointerdown":0,"lastTarget":"button.nav-btn","targetHovered":true,"deepestHovered":"button","hasFocus":true,"visibility":"visible"}
+    the app was handed (moves of the pointer): {"n": 24, "ours": 23, "other": 0, "none": 1}
+    under the pointer by the page's own reckoning: button.nav-btn
+    a press there would reach: {"reaches": "NSKVONotifying_WebKitHost < NSKVONotifying_NSThemeFrame", "isPage": true, "buttonsHeld": 0}
+    the window: {"key": true, "main": true, "appActive": true, "firstResponder": "NSKVONotifying_WebKitHost", "firstResponderIsPage": true, "pageInWindow": true, "pageSuper": "NSKVONotifying_NSThemeFrame", "content": "NSKVONotifying_WebKitHost", "pageHidden": false, "siblings": ["NSKVONotifying_WebKitHost", "NSTitlebarContainerView"], "mouseMovedEvents": false, "tracking": ["WKMouseTrackingObserver opts=0x241 rect=1280x820", "WKMouseTrackingObserver opts=0x287 rect=1280x820", "NSKVONotifying_WebKitHost opts=0x228 rect=0x0"], "host": null}
+    the windows: {"underPointerIsOurs": true, "underPointer": 50, "ours": 50, "windows": ["NSKVONotifying_WindowHost level 0, 1024x681", "TUINSWindow (hidden) level 0, 500x500"]}
+[  66.8] tabs_hello answered in 0.03 s: ok=True active=0 features={"icons": true, "dark": true, "find": true, "print": true, "zoom": true, "clear": true, "float": true, "downloads": true, "private": true, "trackers": "list"}
+[  74.5] B. the browser's Home, opened for the first time
+    the page heard: {"pointermove":0,"mousemove":0,"mouseover":0,"pointerover":0,"pointerdown":0,"lastTarget":"","targetHovered":false,"deepestHovered":"button","hasFocus":true,"visibility":"visible"}
+    the app was handed (moves of the pointer): {"n": 24, "ours": 1, "other": 0, "none": 23}
+    under the pointer by the page's own reckoning: button.r175-seal
+    a press there would reach: {"reaches": "NSKVONotifying_WebKitHost < TabsFrame < NSKVONotifying_NSThemeFrame", "isPage": true, "buttonsHeld": 0}
+    the window: {"key": true, "main": true, "appActive": true, "firstResponder": "NSKVONotifying_WebKitHost", "firstResponderIsPage": true, "pageInWindow": true, "pageSuper": "TabsFrame", "content": "TabsFrame", "pageHidden": false, "siblings": ["NSKVONotifying_WebKitHost"], "mouseMovedEvents": false, "tracking": ["WKMouseTrackingObserver opts=0x241 rect=1280x820", "WKMouseTrackingObserver opts=0x287 rect=1280x820", "NSKVONotifying_WebKitHost opts=0x228 rect=0x0"], "host": {"active": 0, "rect": null, "floating": true}}
+    the windows: {"underPointerIsOurs": false, "underPointer": 23, "ours": 50, "windows": ["NSKVONotifying_WindowHost level 0, 1024x681", "TUINSWindow (hidden) level 0, 500x500"]}
+[  83.4] B1. the same, five seconds later, nothing done
+    the page heard: {"pointermove":0,"mousemove":0,"mouseover":0,"pointerover":0,"pointerdown":0,"lastTarget":"","targetHovered":false,"deepestHovered":"button","hasFocus":true,"visibility":"visible"}
+    the app was handed (moves of the pointer): {"n": 24, "ours": 0, "other": 0, "none": 24}
+    under the pointer by the page's own reckoning: button.r175-seal
+    a press there would reach: {"reaches": "NSKVONotifying_WebKitHost < TabsFrame < NSKVONotifying_NSThemeFrame", "isPage": true, "buttonsHeld": 0}
+    the window: {"key": true, "main": true, "appActive": true, "firstResponder": "NSKVONotifying_WebKitHost", "firstResponderIsPage": true, "pageInWindow": true, "pageSuper": "TabsFrame", "content": "TabsFrame", "pageHidden": false, "siblings": ["NSKVONotifying_WebKitHost"], "mouseMovedEvents": false, "tracking": ["WKMouseTrackingObserver opts=0x241 rect=1280x820", "WKMouseTrackingObserver opts=0x287 rect=1280x820", "NSKVONotifying_WebKitHost opts=0x228 rect=0x0"], "host": {"active": 0, "rect": null, "floating": true}}
+    the windows: {"underPointerIsOurs": false, "underPointer": 23, "ours": 50, "windows": ["NSKVONotifying_WindowHost level 0, 1024x681", "TUINSWindow (hidden) level 0, 500x500"]}
+[  84.7] B1c. a real press on the browser Home's ground
+    the page heard: {"pointermove":2,"mousemove":2,"mouseover":1,"pointerover":1,"pointerdown":1,"lastTarget":"div.wb-start.wb-pages","targetHovered":false,"deepestHovered":"div","hasFocus":true,"visibility":"visible"}
+    a press there would reach: {"reaches": "NSKVONotifying_WebKitHost < TabsFrame < NSKVONotifying_NSThemeFrame", "isPage": true, "buttonsHeld": 0}
+[  89.6] B2. the same, after the remedy 'accepts'
+    the page heard: {"pointermove":0,"mousemove":0,"mouseover":0,"pointerover":0,"pointerdown":0,"lastTarget":"","targetHovered":false,"deepestHovered":null,"hasFocus":true,"visibility":"visible"}
+    the app was handed (moves of the pointer): {"n": 24, "ours": 1, "other": 0, "none": 23}
+    under the pointer by the page's own reckoning: button.r175-seal
+    a press there would reach: {"reaches": "NSKVONotifying_WebKitHost < TabsFrame < NSKVONotifying_NSThemeFrame", "isPage": true, "buttonsHeld": 0}
+    the window: {"key": true, "main": true, "appActive": true, "firstResponder": "NSKVONotifying_WebKitHost", "firstResponderIsPage": true, "pageInWindow": true, "pageSuper": "TabsFrame", "content": "TabsFrame", "pageHidden": false, "siblings": ["NSKVONotifying_WebKitHost"], "mouseMovedEvents": true, "tracking": ["WKMouseTrackingObserver opts=0x241 rect=1280x820", "WKMouseTrackingObserver opts=0x287 rect=1280x820", "NSKVONotifying_WebKitHost opts=0x228 rect=0x0"], "host": {"active": 0, "rect": null, "floating": true}}
+    the windows: {"underPointerIsOurs": false, "underPointer": 23, "ours": 50, "windows": ["NSKVONotifying_WindowHost level 0, 1024x681", "TUINSWindow (hidden) level 0, 500x500"]}
+[  99.0] C. the browser's Home again, after a New tab and back to Home (real clicks)
+    the page heard: {"pointermove":0,"mousemove":0,"mouseover":0,"pointerover":0,"pointerdown":0,"lastTarget":"","targetHovered":false,"deepestHovered":null,"hasFocus":true,"visibility":"visible"}
+    the app was handed (moves of the pointer): {"n": 24, "ours": 1, "other": 0, "none": 23}
+    under the pointer by the page's own reckoning: button.r175-seal
+    a press there would reach: {"reaches": "NSKVONotifying_WebKitHost < TabsFrame < NSKVONotifying_NSThemeFrame", "isPage": true, "buttonsHeld": 0}
+    the window: {"key": true, "main": true, "appActive": true, "firstResponder": "NSKVONotifying_WebKitHost", "firstResponderIsPage": true, "pageInWindow": true, "pageSuper": "TabsFrame", "content": "TabsFrame", "pageHidden": false, "siblings": ["NSKVONotifying_WebKitHost"], "mouseMovedEvents": true, "tracking": ["WKMouseTrackingObserver opts=0x241 rect=1280x820", "WKMouseTrackingObserver opts=0x287 rect=1280x820", "NSKVONotifying_WebKitHost opts=0x228 rect=0x0"], "host": {"active": 0, "rect": null, "floating": true}}
+    the windows: {"underPointerIsOurs": false, "underPointer": 23, "ours": 50, "windows": ["NSKVONotifying_WindowHost level 0, 1024x681", "NSKVONotifying_TUINSWindow (hidden) level 0, 500x500"]}
+[  99.0] calls the page made to the tab host: tabs_hello[] | tabs_theme[{"night": false, "pages": "auto"}] | tabs_show[0] | tabs_show[0] | tabs_show[0] | tabs_show[0]
