@@ -1,0 +1,410 @@
+"""The right press on a sticky note, on a Mac (Ingenium 8.40, 8 December 2026): what the Mac's own web view does with it.
+
+Her words (8 December 2026): "The "copy the entire field" function still does not on Phaistos' and Ingenium's sticky notes' right click
+copy/paste panel, please finally fix it as well, the copy function does not even show up when I select the section that I want to copy
+and paste elses. This is really freaking annoying, please fix it."
+In Chromium both work (a test of the 8.39 page and of Phaistos 3.31: words chosen in a note, the right press, Copy, then Copy the whole
+field, each reaching the clipboard). So what fails is the Mac's own web view (WKWebView, through pywebview 6.2.1, as the apps open
+their page). This opens the app's page in it on GitHub's Mac, writes words in a new sticky note, chooses some of them with the computer's
+own pointer (Quartz events: a real press, drag and release), presses the right button on them, reads the panel (which keys it offers and
+which it greys), presses Copy with the pointer, reads the Mac's own clipboard (NSPasteboard), then does the same with Copy the whole field.
+It writes, in order, every event the page heard and what was chosen at each one. Text only: nothing is photographed or published.
+
+    python right_probe.py <ingenium.html> <out folder>
+RIGHT_FIX names a remedy, a script laid on the page before the presses (see FIXES); "monitor_off" leaves out the app's own watch on
+the right button (ingenium_app.py, _install_right_press_monitor), to see what the web view hands the page by itself.
+"""
+import functools
+import http.server
+import json
+import os
+import shutil
+import sys
+import threading
+import time
+
+import webview
+
+PAGE = sys.argv[1]
+OUT = os.path.abspath(sys.argv[2] if len(sys.argv) > 2 else "out")
+FIX = os.environ.get("RIGHT_FIX", "")
+TITLE = "Ingenium"
+os.makedirs(OUT, exist_ok=True)
+REPORT = open(os.path.join(OUT, "right_%s.txt" % (FIX or "as_is")), "w", encoding="utf-8")
+T0 = time.time()
+
+
+def say(s):
+    line = "[%6.1f] %s" % (time.time() - T0, s)
+    REPORT.write(line + "\n")
+    REPORT.flush()
+    print(line, flush=True)
+
+
+SITE = os.path.join(OUT, "site")
+os.makedirs(SITE, exist_ok=True)
+shutil.copyfile(PAGE, os.path.join(SITE, "page.html"))
+
+
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+
+SERVER = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=SITE))
+PORT = SERVER.server_address[1]
+threading.Thread(target=SERVER.serve_forever, daemon=True).start()
+
+CALLS = []
+
+
+class Api:
+    """The app's own clipboard calls, as ingenium_app.py answers them (_clipboard_write and _clipboard_read), each one noted."""
+
+    def write_clipboard(self, text):
+        text = "" if text is None else str(text)
+        CALLS.append("write_clipboard(%r)" % text[:60])
+        try:
+            from AppKit import NSPasteboard, NSPasteboardTypeString
+            pb = NSPasteboard.generalPasteboard()
+            pb.clearContents()
+            return {"ok": bool(pb.setString_forType_(text, NSPasteboardTypeString))}
+        except Exception as e:  # noqa: BLE001
+            return {"ok": False, "error": str(e)}
+
+    def read_clipboard(self):
+        CALLS.append("read_clipboard()")
+        try:
+            from AppKit import NSPasteboard, NSPasteboardTypeString
+            t = NSPasteboard.generalPasteboard().stringForType_(NSPasteboardTypeString)
+            return {"ok": True, "text": str(t) if t is not None else ""}
+        except Exception as e:  # noqa: BLE001
+            return {"ok": False, "error": str(e)}
+
+
+def board():
+    """what the Mac's clipboard holds now"""
+    try:
+        from AppKit import NSPasteboard, NSPasteboardTypeString
+        t = NSPasteboard.generalPasteboard().stringForType_(NSPasteboardTypeString)
+        return None if t is None else str(t)
+    except Exception as e:  # noqa: BLE001
+        return "(unread: %r)" % e
+
+
+def board_set(t):
+    from AppKit import NSPasteboard, NSPasteboardTypeString
+    pb = NSPasteboard.generalPasteboard()
+    pb.clearContents()
+    pb.setString_forType_(t, NSPasteboardTypeString)
+
+
+def native():
+    from webview.platforms.cocoa import BrowserView
+    inst = BrowserView.instances.get(webview.windows[0].uid)
+    return inst.window, inst.webview
+
+
+def on_main(fn, wait=8.0):
+    from PyObjCTools import AppHelper
+    done, out = threading.Event(), {}
+
+    def run():
+        try:
+            out["v"] = fn()
+        except Exception as e:  # noqa: BLE001
+            out["e"] = repr(e)
+        finally:
+            done.set()
+    AppHelper.callAfter(run)
+    done.wait(wait)
+    if "e" in out:
+        say("on the window's thread: %s" % out["e"])
+    return out.get("v")
+
+
+def js(code, default=None):
+    try:
+        return webview.windows[0].evaluate_js(code)
+    except Exception as e:  # noqa: BLE001
+        say("script failed: %r" % e)
+        return default
+
+
+def until(code, secs, step=0.5):
+    t = time.time()
+    while time.time() - t < secs:
+        if js(code) is True:
+            return True
+        time.sleep(step)
+    return False
+
+
+# ---- the app's own watch on the right button, as ingenium_app.py installs it (_install_right_press_monitor and _open_panel_via_js)
+MON = {"m": None, "seen": 0}
+
+
+def _open_panel_via_js(x, y):
+    code = ("(function(){try{"
+            "if(window.__ingEmRecent&&window.__ingEmRecent()){return 'skip';}"
+            "if(typeof window.__ingEmFromNative==='function'){window.__ingEmFromNative(%r,%r);return 'open';}"
+            "return 'absent';}catch(e){return 'err:'+(e&&e.message);}})()" % (x, y))
+    try:
+        r = webview.windows[0].evaluate_js(code)
+    except BaseException as e:  # noqa: BLE001
+        r = "failed: %r" % e
+    say("    the app's watch asked the page to open its panel at %d,%d: %r" % (x, y, r))
+
+
+def monitor_on():
+    def f():
+        import AppKit
+        mask = getattr(AppKit, "NSEventMaskRightMouseDown", 1 << 3) | getattr(AppKit, "NSEventMaskLeftMouseDown", 1 << 1)
+        t_right = getattr(AppKit, "NSEventTypeRightMouseDown", 3)
+        t_left = getattr(AppKit, "NSEventTypeLeftMouseDown", 1)
+        ctrl = getattr(AppKit, "NSEventModifierFlagControl", 1 << 18)
+
+        def handler(ev):
+            try:
+                t = ev.type()
+                if not ((t == t_right) or (t == t_left and bool(ev.modifierFlags() & ctrl))):
+                    return ev
+                win = ev.window()
+                if win is None or str(win.title() or "") != TITLE:
+                    return ev
+                pt = ev.locationInWindow()
+                ch = float(win.contentView().frame().size.height)
+                cw = float(win.contentView().frame().size.width)
+                x, y = float(pt.x), float(pt.y)
+                if x < 0 or y >= ch or x >= cw or y < 0:
+                    return ev
+                MON["seen"] += 1
+                threading.Thread(target=_open_panel_via_js, args=(x, ch - y), daemon=True).start()
+                return ev
+            except BaseException:
+                return ev
+        MON["m"] = AppKit.NSEvent.addLocalMonitorForEventsMatchingMask_handler_(mask, handler)
+        return MON["m"] is not None
+    return on_main(f)
+
+
+# ---- the computer's own pointer (Quartz)
+def page_to_screen(x, y):
+    def f():
+        import AppKit
+        win, page = native()
+        yy = y if page.isFlipped() else page.bounds().size.height - y
+        p = page.convertPoint_toView_(AppKit.NSMakePoint(x, yy), None)
+        r = win.convertRectToScreen_(AppKit.NSMakeRect(p.x, p.y, 0, 0))
+        sh = AppKit.NSScreen.screens()[0].frame().size.height
+        return (float(r.origin.x), float(sh - r.origin.y))
+    return on_main(f)
+
+
+def post(kind, x, y, button=None, clicks=1):
+    import Quartz
+    b = Quartz.kCGMouseButtonLeft if button is None else button
+    ev = Quartz.CGEventCreateMouseEvent(None, kind, (x, y), b)
+    if clicks != 1:
+        Quartz.CGEventSetIntegerValueField(ev, Quartz.kCGMouseEventClickState, clicks)
+    Quartz.CGEventPost(Quartz.kCGHIDEventTap, ev)
+
+
+def move(x, y):
+    import Quartz
+    post(Quartz.kCGEventMouseMoved, x, y)
+
+
+def click(x, y):
+    import Quartz
+    move(x, y)
+    time.sleep(0.15)
+    post(Quartz.kCGEventLeftMouseDown, x, y)
+    time.sleep(0.07)
+    post(Quartz.kCGEventLeftMouseUp, x, y)
+
+
+def drag(x0, y0, x1, y1, steps=10):
+    import Quartz
+    move(x0, y0)
+    time.sleep(0.15)
+    post(Quartz.kCGEventLeftMouseDown, x0, y0)
+    time.sleep(0.08)
+    for i in range(1, steps + 1):
+        post(Quartz.kCGEventLeftMouseDragged, x0 + (x1 - x0) * i / steps, y0 + (y1 - y0) * i / steps)
+        time.sleep(0.03)
+    time.sleep(0.05)
+    post(Quartz.kCGEventLeftMouseUp, x1, y1)
+
+
+def right(x, y):
+    import Quartz
+    move(x, y)
+    time.sleep(0.15)
+    post(Quartz.kCGEventRightMouseDown, x, y, Quartz.kCGMouseButtonRight)
+    time.sleep(0.09)
+    post(Quartz.kCGEventRightMouseUp, x, y, Quartz.kCGMouseButtonRight)
+
+
+# ---- what the page heard, in order: each event with what was chosen then, which element had the focus, and whether the panel stood
+LOG = r"""(function(){if(window.__rp)return true;window.__rp=[];var t0=performance.now();
+function d(n){try{if(!n)return '';var e=n.nodeType===1?n:n.parentElement;if(!e)return '#text';return e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(typeof e.className==='string'&&e.className?'.'+e.className.split(' ')[0]:'');}catch(x){return '?';}}
+function note(n,e){var s='';try{s=String(getSelection());}catch(x){}var a=document.activeElement;
+ window.__rp.push([Math.round(performance.now()-t0),n,e&&e.button!=null?e.button:'',d(e&&e.target),JSON.stringify(s.slice(0,40)),d(a),!!document.getElementById('cd-em-menu'),e&&e.defaultPrevented?'prevented':'']);}
+['pointerdown','mousedown','contextmenu','auxclick','pointerup','mouseup','click','focusin','focusout','copy','beforeinput'].forEach(function(n){addEventListener(n,function(e){note(n,e);},true);});
+document.addEventListener('selectionchange',function(e){note('selectionchange',e);},true);
+window.__rpTake=function(){var o=window.__rp.slice();window.__rp.length=0;return JSON.stringify(o);};return true;})()"""
+
+PANEL = r"""(function(){var m=document.getElementById('cd-em-menu');var s='';try{s=String(getSelection());}catch(x){}
+ var out={panel:!!m,chosen:s.slice(0,60),focus:document.activeElement?(document.activeElement.className||document.activeElement.tagName):null,
+  seen:window.__ingEmSeen||null,snap:(window.IngRightPress&&IngRightPress.last())||null,lastCopy:window.__ingLastCopy||null};
+ if(m){out.rows=[].slice.call(m.querySelectorAll('.cd-em-row')).map(function(b){var l=b.querySelector('span');var r=b.getBoundingClientRect();
+   return {t:l?l.textContent:'',off:b.getAttribute('aria-disabled')==='true',x:Math.round(r.left+r.width/2),y:Math.round(r.top+r.height/2)};});
+  var r=m.getBoundingClientRect();out.at=[Math.round(r.left),Math.round(r.top)];}
+ return JSON.stringify(out);})()"""
+
+# remedies laid on the page before the presses (none yet: this first form only reads what happens)
+FIXES = {}
+
+
+def heard(label):
+    say("%s\n    the page heard: %s" % (label, js("window.__rpTake?window.__rpTake():'[]'")))
+
+
+def panel(label):
+    p = js(PANEL)
+    say("%s\n    the panel: %s\n    the Mac's clipboard: %r\n    the app was asked: %s" % (label, p, board(), " | ".join(CALLS[-4:]) or "nothing"))
+    try:
+        return json.loads(p) if p else {}
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def press_row(p, name):
+    for r in (p.get("rows") or []):
+        if r.get("t") == name:
+            s = page_to_screen(r["x"], r["y"])
+            if not s:
+                return False
+            say("  pressing %s with the pointer (it is %s)" % (name, "greyed" if r.get("off") else "offered"))
+            click(*s)
+            return True
+    say("  no %s in the panel" % name)
+    return False
+
+
+def main():
+    import platform
+    say("macOS %s, pywebview %s, remedy %s" % (platform.mac_ver()[0], getattr(webview, "__version__", "?"), FIX or "none"))
+    if not until("document.readyState==='complete'", 600):
+        say("the page did not load")
+        return
+
+    def front():
+        import AppKit
+        win, page = native()
+        AppKit.NSApp.activateIgnoringOtherApps_(True)
+        win.makeKeyAndOrderFront_(None)
+        return True
+    on_main(front)
+    time.sleep(1.5)
+    if FIX != "monitor_off":
+        say("the app's watch on the right button: %s" % monitor_on())
+    if not until("window.__ingReady===true", 900, 1.0):
+        say("the app's page did not get ready")
+        return
+    time.sleep(2)
+    js("""(function(){var cb=[].slice.call(document.querySelectorAll('input[type=checkbox]')).find(function(c){return c.offsetParent&&/agree/i.test((c.closest('label')||c.parentNode).innerText||'');});if(cb&&!cb.checked)cb.click();return true;})()""")
+    time.sleep(0.4)
+    js("""(function(){var k=[].slice.call(document.querySelectorAll('button')).find(function(x){return x.offsetParent&&/^\\s*I agree\\s*$/i.test(x.innerText);});if(k)k.click();return true;})()""")
+    time.sleep(3)
+    for _ in range(3):
+        left = js("""(function(){var s=document.getElementById('secAsk');if(!s||s.hidden||!s.getClientRects().length)return 'none';var ks=[].slice.call(s.querySelectorAll('button'));
+          var k=ks.find(function(b){return /not now|later|skip|without|no thanks|continue/i.test(b.textContent);});if(k){var t=k.textContent.trim();k.click();return 'answered: '+t.slice(0,40);}s.hidden=true;return 'hidden';})()""")
+        time.sleep(1.5)
+        if left == "none":
+            break
+    js("""(function(){var o=document.querySelector('.sio-orb[data-p="owner"]');if(o){o.click();return true;}var k=[].slice.call(document.querySelectorAll('button')).find(function(x){return x.textContent.trim()==='Enter'&&x.offsetParent;});if(k)k.click();return true;})()""")
+    time.sleep(4)
+    js("(function(){try{tourEnd();}catch(e){}try{go('guide');}catch(e){}return true;})()")
+    time.sleep(3)
+    # a new sticky note, as she makes one: Schedae's key, New note, the panel put away
+    js("(function(){var k=document.getElementById('fabNote');if(k)k.click();return true;})()")
+    time.sleep(1.5)
+    js("(function(){var k=document.querySelector('#schedaePanel .newnote');if(k)k.click();return true;})()")
+    time.sleep(1.5)
+    js("(function(){document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));return true;})()")
+    time.sleep(1.0)
+    n = js("document.querySelectorAll('#notesLayer .sticky-note .sn-body').length")
+    say("sticky notes on the page: %s" % n)
+    if not n:
+        return
+    # her words in it, written as typing writes them
+    js("""(function(){var b=document.querySelector('#notesLayer .sticky-note .sn-body');b.focus();document.execCommand('insertText',false,'Alpha beta gamma delta');return true;})()""")
+    time.sleep(0.8)
+    w = js("""(function(){var e=document.querySelector('#notesLayer .sticky-note .sn-body');
+      var tn=(function f(n){if(n.nodeType===3&&n.nodeValue.indexOf('beta')>=0)return n;for(var i=0;i<n.childNodes.length;i++){var x=f(n.childNodes[i]);if(x)return x;}return null;})(e);
+      if(!tn)return null;var k=tn.nodeValue.indexOf('beta');var rg=document.createRange();rg.setStart(tn,k);rg.setEnd(tn,k+4);var a=rg.getBoundingClientRect();
+      var r0=document.createRange();r0.setStart(tn,0);r0.setEnd(tn,1);var z=r0.getBoundingClientRect();
+      return JSON.stringify({x0:a.left+1,x1:a.right-1,y:a.top+a.height/2,start:[z.left+1,z.top+z.height/2],text:e.innerText});})()""")
+    say("the note: %s" % w)
+    if not w:
+        return
+    w = json.loads(w)
+    js(LOG)
+    if FIX in FIXES:
+        say("the remedy laid on the page: %s" % js(FIXES[FIX]))
+    board_set("(the clipboard before)")
+    a = page_to_screen(w["x0"], w["y"])
+    b = page_to_screen(w["x1"], w["y"])
+    say("1. 'beta' chosen with the pointer (a real press, drag and release)")
+    drag(a[0], a[1], b[0], b[1])
+    time.sleep(0.8)
+    heard("   after choosing")
+    say("   chosen now: %r" % js("String(getSelection())"))
+    say("2. the right button pressed on 'beta'")
+    mid = page_to_screen((w["x0"] + w["x1"]) / 2, w["y"])
+    right(*mid)
+    time.sleep(1.4)
+    heard("   after the right press")
+    p = panel("   the panel as it stands")
+    if p.get("panel"):
+        press_row(p, "Copy")
+        time.sleep(1.2)
+        heard("   after pressing Copy")
+        panel("   after Copy")
+    js("(function(){document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));return true;})()")
+    time.sleep(0.8)
+    board_set("(the clipboard before)")
+    say("3. the right button pressed at the start of the note, nothing chosen there")
+    s0 = page_to_screen(w["start"][0], w["start"][1])
+    right(*s0)
+    time.sleep(1.4)
+    heard("   after the right press")
+    p = panel("   the panel as it stands")
+    if p.get("panel"):
+        press_row(p, "Copy the whole field")
+        time.sleep(1.2)
+        heard("   after pressing Copy the whole field")
+        panel("   after Copy the whole field")
+    say("the app's watch saw %d right presses" % MON["seen"])
+
+
+def run():
+    try:
+        main()
+    except Exception as e:  # noqa: BLE001
+        import traceback
+        say("the probe stopped: %r\n%s" % (e, traceback.format_exc()))
+    finally:
+        say("calls the page made to the app: " + (" | ".join(CALLS) or "none"))
+        REPORT.close()
+        try:
+            webview.windows[0].destroy()
+        except Exception:  # noqa: BLE001
+            pass
+
+
+if __name__ == "__main__":
+    webview.create_window(TITLE, "http://127.0.0.1:%d/page.html" % PORT, js_api=Api(), width=1280, height=820)
+    webview.start(run)
