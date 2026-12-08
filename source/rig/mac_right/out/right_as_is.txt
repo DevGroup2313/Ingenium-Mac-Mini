@@ -1,0 +1,26 @@
+[  35.6] macOS 15.8.2, pywebview ?, remedy none
+[  54.1] the app's watch on the right button: True
+[  73.8] sticky notes on the page: 1
+[  74.9] the note: {"x0":137.80416870117188,"x1":160.86936950683594,"y":138.68143463134766,"start":[100.80451965332031,138.8777847290039],"text":"Alpha beta gamma delta"}
+[  74.9] 1. 'beta' chosen with the pointer (a real press, drag and release)
+[  77.2]    after choosing
+    the page heard: [[417,"pointerdown",0,"div#secAsk","\"\"","div.sn-body",false,""],[419,"mousedown",0,"div#secAsk","\"\"","div.sn-body",false,""],[426,"focusout","","div.sn-body","\"\"","body",false,""],[432,"selectionchange","","#text","\"\"","body",false,""],[1474,"pointerup",0,"div#secAsk","\"\"","body",false,""],[1474,"mouseup",0,"div#secAsk","\"\"","body",false,""],[1474,"click",0,"div#secAsk","\"\"","body",false,""]]
+[  77.2]    chosen now: ''
+[  77.2] 2. the right button pressed on 'beta'
+[  77.5]     the app's watch asked the page to open its panel at 149,138: 'open'
+[  79.0]    after the right press
+    the page heard: [[2523,"pointerdown",2,"div#secAsk","\"\"","body",false,""],[2523,"mousedown",2,"div#secAsk","\"\"","body",false,""],[2524,"contextmenu",2,"div#secAsk","\"\"","body",false,""],[2681,"pointerup",2,"div#secAsk","\"\"","body",false,""],[2682,"mouseup",2,"div#secAsk","\"\"","body",false,""],[2682,"auxclick",2,"div#secAsk","\"\"","body",false,""]]
+[  79.0]    the panel as it stands
+    the panel: {"panel":false,"chosen":"","focus":"BODY","seen":{"contextmenu":1,"pointerdown":1,"mousedown":1,"auxclick":1,"shell":1},"snap":null,"lastCopy":null}
+    the Mac's clipboard: '(the clipboard before)'
+    the app was asked: nothing
+[  79.9] 3. the right button pressed at the start of the note, nothing chosen there
+[  80.1]     the app's watch asked the page to open its panel at 100,138: 'open'
+[  81.7]    after the right press
+    the page heard: [[5175,"pointerdown",2,"div#secAsk","\"\"","body",false,""],[5175,"mousedown",2,"div#secAsk","\"\"","body",false,""],[5176,"contextmenu",2,"div#secAsk","\"\"","body",false,""],[5360,"pointerup",2,"div#secAsk","\"\"","body",false,""],[5360,"mouseup",2,"div#secAsk","\"\"","body",false,""],[5360,"auxclick",2,"div#secAsk","\"\"","body",false,""]]
+[  81.7]    the panel as it stands
+    the panel: {"panel":false,"chosen":"","focus":"BODY","seen":{"contextmenu":2,"pointerdown":2,"mousedown":2,"auxclick":2,"shell":2},"snap":null,"lastCopy":null}
+    the Mac's clipboard: '(the clipboard before)'
+    the app was asked: nothing
+[  81.7] the app's watch saw 2 right presses
+[  81.7] calls the page made to the app: none

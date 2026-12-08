@@ -1,4 +1,4 @@
-# The pointer probe (Ingenium 8.39, third form): does the app's page still answer the pointer once the browser's tab host is set up on a Mac?
+# The pointer probe (Ingenium 8.39; fifth form, 8 December 2026: the pointer only where no other app's window covers the page): does the app's page still answer the pointer once the browser's tab host is set up on a Mac?
 # If not, where do the pointer's moves stop (the app, the window, the page), and what brings them back?
 # Her words (6 December 2026): the browser's Home is "stiff" on its first opening, with no hover and nothing that seems clickable, until
 # another tab is opened and Home shown again. This opens a page in pywebview 6.2.1 (as the Mac apps open theirs) on GitHub's Mac, sets up
@@ -35,7 +35,7 @@ jobs:
 
       - name: pywebview, as the apps are built with it
         run: |
-          python -m pip install --disable-pip-version-check pywebview==6.2.1 pyobjc-framework-Quartz
+          python -m pip install --disable-pip-version-check pywebview==6.2.1 pyobjc-framework-Quartz pyobjc-framework-ApplicationServices
           sw_vers
 
       - name: A small page, its tab host set up by the page's script, then by a real press on a key of the page
@@ -48,10 +48,6 @@ jobs:
         timeout-minutes: 8
         run: python source/rig/mac_browser/probe.py real "$RUNNER_TEMP/pp" "$GITHUB_WORKSPACE/ingenium.html" || true
 
-      - name: The app's own page, six remedies, each at its own depth, tried once the browser is open
-        timeout-minutes: 40
-        run: |
-          for f in accepts track newview readd nudge site; do PROBE_FIX=$f python source/rig/mac_browser/probe.py real "$RUNNER_TEMP/pp" "$GITHUB_WORKSPACE/ingenium.html" || true; done
 
       - name: What the page heard
         if: always()
