@@ -1,26 +1,45 @@
-[  35.6] macOS 15.8.2, pywebview ?, remedy none
-[  54.1] the app's watch on the right button: True
-[  73.8] sticky notes on the page: 1
-[  74.9] the note: {"x0":137.80416870117188,"x1":160.86936950683594,"y":138.68143463134766,"start":[100.80451965332031,138.8777847290039],"text":"Alpha beta gamma delta"}
-[  74.9] 1. 'beta' chosen with the pointer (a real press, drag and release)
-[  77.2]    after choosing
-    the page heard: [[417,"pointerdown",0,"div#secAsk","\"\"","div.sn-body",false,""],[419,"mousedown",0,"div#secAsk","\"\"","div.sn-body",false,""],[426,"focusout","","div.sn-body","\"\"","body",false,""],[432,"selectionchange","","#text","\"\"","body",false,""],[1474,"pointerup",0,"div#secAsk","\"\"","body",false,""],[1474,"mouseup",0,"div#secAsk","\"\"","body",false,""],[1474,"click",0,"div#secAsk","\"\"","body",false,""]]
-[  77.2]    chosen now: ''
-[  77.2] 2. the right button pressed on 'beta'
-[  77.5]     the app's watch asked the page to open its panel at 149,138: 'open'
-[  79.0]    after the right press
-    the page heard: [[2523,"pointerdown",2,"div#secAsk","\"\"","body",false,""],[2523,"mousedown",2,"div#secAsk","\"\"","body",false,""],[2524,"contextmenu",2,"div#secAsk","\"\"","body",false,""],[2681,"pointerup",2,"div#secAsk","\"\"","body",false,""],[2682,"mouseup",2,"div#secAsk","\"\"","body",false,""],[2682,"auxclick",2,"div#secAsk","\"\"","body",false,""]]
-[  79.0]    the panel as it stands
-    the panel: {"panel":false,"chosen":"","focus":"BODY","seen":{"contextmenu":1,"pointerdown":1,"mousedown":1,"auxclick":1,"shell":1},"snap":null,"lastCopy":null}
+[  35.8] macOS 15.8.2, pywebview ?, remedy none
+[  51.7] other apps' windows over the app's own window (a press under one of them never reaches the page): ['Spotlight (pid 436) layer 25 at [815, 0, 31, 24]', 'Control Center (pid 336) layer 25 at [846, 0, 34, 24]', 'Control Center (pid 336) layer 25 at [880, 0, 144, 24]', 'UserNotificationCenter (pid 1646) layer 8 at [382, 104, 260, 248]']
+[  51.7] the app's watch on the right button: True
+[  65.9]    the first start's card (before the note): answered: Not now
+[  76.5] sticky notes on the page: 1
+[  77.5] the note: {"x0":137.80416870117188,"x1":160.86936950683594,"y":138.68143463134766,"start":[100.80451965332031,138.8777847290039],"text":"Alpha beta gamma delta"}
+[  77.5]    under the pointer where the choosing starts: div.sn-body (in the note)
+[  77.5] 1. 'beta' chosen with the pointer (a real press, drag and release)
+[  79.6]    after choosing
+    the page heard: [[241,"pointerdown",0,"div.sn-body","\"\"","div.sn-body",false,""],[244,"mousedown",0,"div.sn-body","\"\"","div.sn-body",false,""],[245,"selectionchange","","#text","\"\"","div.sn-body",false,""],[437,"selectionchange","","#text","\"b\"","div.sn-body",false,""],[705,"selectionchange","","#text","\"be\"","div.sn-body",false,""],[852,"selectionchange","","#text","\"bet\"","div.sn-body",false,""],[1060,"selectionchange","","#text","\"beta\"","div.sn-body",false,""],[1211,"pointerup",0,"div.sn-body","\"beta\"","div.sn-body",false,""],[1212,"mouseup",0,"div.sn-body","\"beta\"","div.sn-body",false,""],[1212,"click",0,"div.sn-body","\"beta\"","div.sn-body",false,""]]
+[  79.6]    chosen now: 'beta'
+[  79.6] 2. the right button pressed on 'beta'
+[  79.6]    under the pointer: div.sn-body (in the note)
+[  79.8]     the app's watch asked the page to open its panel at 149,138: 'skip'
+[  81.3]    after the right press
+    the page heard: [[2325,"pointerdown",2,"div.sn-body","\"beta\"","div.sn-body",true,"prevented"],[2326,"contextmenu",2,"div.sn-body","\"beta\"","div.sn-body",true,"prevented"],[2393,"pointerup",2,"div.sn-body","\"beta\"","div.sn-body",true,""],[2393,"auxclick",2,"div.sn-body","\"beta\"","div.sn-body",true,""]]
+[  81.3]    the panel as it stands
+    the panel: {"panel":true,"chosen":"beta","focus":"sn-body","seen":{"contextmenu":1,"pointerdown":1,"mousedown":0,"auxclick":1,"shell":0},"snap":{"text":"beta","at":1796749976835},"lastCopy":null,"rows":[{"t":"Undo","off":false,"x":259,"y":166},{"t":"Redo","off":false,"x":259,"y":202},{"t":"Cut","off":false,"x":259,"y":247},{"t":"Copy","off":false,"x":259,"y":283},{"t":"Paste","off":false,"x":259,"y":319},{"t":"Paste as plain text","off":false,"x":259,"y":355},{"t":"Select all","off":false,"x":259,"y":400},{"t":"Copy the whole field","off":false,"x":259,"y":436},{"t":"Clear the field","off":false,"x":259,"y":472}],"at":[149,138]}
     the Mac's clipboard: '(the clipboard before)'
     the app was asked: nothing
-[  79.9] 3. the right button pressed at the start of the note, nothing chosen there
-[  80.1]     the app's watch asked the page to open its panel at 100,138: 'open'
-[  81.7]    after the right press
-    the page heard: [[5175,"pointerdown",2,"div#secAsk","\"\"","body",false,""],[5175,"mousedown",2,"div#secAsk","\"\"","body",false,""],[5176,"contextmenu",2,"div#secAsk","\"\"","body",false,""],[5360,"pointerup",2,"div#secAsk","\"\"","body",false,""],[5360,"mouseup",2,"div#secAsk","\"\"","body",false,""],[5360,"auxclick",2,"div#secAsk","\"\"","body",false,""]]
-[  81.7]    the panel as it stands
-    the panel: {"panel":false,"chosen":"","focus":"BODY","seen":{"contextmenu":2,"pointerdown":2,"mousedown":2,"auxclick":2,"shell":2},"snap":null,"lastCopy":null}
+[  81.3]   pressing Copy with the pointer (it is offered)
+[  82.9]    after pressing Copy
+    the page heard: [[4029,"pointerdown",0,"button.cd-em-row","\"beta\"","div.sn-body",true,""],[4030,"mousedown",0,"button.cd-em-row","\"beta\"","div.sn-body",true,""],[4080,"pointerup",0,"button.cd-em-row","\"beta\"","div.sn-body",true,""],[4080,"mouseup",0,"button.cd-em-row","\"beta\"","div.sn-body",true,""],[4080,"click",0,"button.cd-em-row","\"beta\"","div.sn-body",true,""],[4088,"focusout","","div.sn-body","\"beta\"","body",true,""],[4093,"focusin","","textarea","\"beta\"","textarea",true,""],[4097,"copy","","textarea","\"beta\"","textarea",true,""],[4126,"focusin","","div.sn-body","\"\"","div.sn-body",true,""],[4134,"selectionchange","","#text","\"beta\"","div.sn-body",false,""]]
+[  82.9]    after Copy
+    the panel: {"panel":false,"chosen":"beta","focus":"sn-body","seen":{"contextmenu":1,"pointerdown":1,"mousedown":0,"auxclick":1,"shell":0},"snap":{"text":"beta","at":1796749976835},"lastCopy":{"how":"app","n":4}}
+    the Mac's clipboard: 'beta'
+    the app was asked: write_clipboard('beta')
+[  83.7] 3. the right button pressed at the start of the note, nothing chosen there
+[  83.7]    under the pointer: div.sn-body (in the note)
+[  83.9]     the app's watch asked the page to open its panel at 100,138: 'skip'
+[  85.5]    after the right press
+    the page heard: [[6437,"pointerdown",2,"div.sn-body","\"beta\"","div.sn-body",true,"prevented"],[6439,"contextmenu",2,"div.sn-body","\"Alpha\"","div.sn-body",true,"prevented"],[6440,"selectionchange","","#text","\"Alpha\"","div.sn-body",true,""],[6559,"pointerup",2,"div.sn-body","\"Alpha\"","div.sn-body",true,""],[6559,"auxclick",2,"div.sn-body","\"Alpha\"","div.sn-body",true,""]]
+[  85.5]    the panel as it stands
+    the panel: {"panel":true,"chosen":"Alpha","focus":"sn-body","seen":{"contextmenu":2,"pointerdown":2,"mousedown":0,"auxclick":2,"shell":0},"snap":{"text":"beta","at":1796749980947},"lastCopy":{"how":"app","n":4},"rows":[{"t":"Undo","off":false,"x":210,"y":166},{"t":"Redo","off":false,"x":210,"y":202},{"t":"Cut","off":false,"x":210,"y":247},{"t":"Copy","off":false,"x":210,"y":283},{"t":"Paste","off":false,"x":210,"y":319},{"t":"Paste as plain text","off":false,"x":210,"y":355},{"t":"Select all","off":false,"x":210,"y":400},{"t":"Copy the whole field","off":false,"x":210,"y":436},{"t":"Clear the field","off":false,"x":210,"y":472}],"at":[100,138]}
     the Mac's clipboard: '(the clipboard before)'
-    the app was asked: nothing
-[  81.7] the app's watch saw 2 right presses
-[  81.7] calls the page made to the app: none
+    the app was asked: write_clipboard('beta')
+[  85.5]   pressing Copy the whole field with the pointer (it is offered)
+[  87.1]    after pressing Copy the whole field
+    the page heard: [[8201,"pointerdown",0,"span","\"Alpha\"","div.sn-body",true,""],[8202,"mousedown",0,"span","\"Alpha\"","div.sn-body",true,""],[8327,"pointerup",0,"span","\"Alpha\"","div.sn-body",true,""],[8327,"mouseup",0,"span","\"Alpha\"","div.sn-body",true,""],[8328,"click",0,"span","\"Alpha\"","div.sn-body",true,""],[8339,"focusout","","div.sn-body","\"Alpha\"","body",true,""],[8344,"focusin","","textarea","\"Alpha\"","textarea",true,""],[8344,"copy","","textarea","\"Alpha beta gamma delta\"","textarea",true,""],[8358,"focusin","","div.sn-body","\"\"","div.sn-body",true,""],[8364,"selectionchange","","#text","\"Alpha\"","div.sn-body",false,""]]
+[  87.1]    after Copy the whole field
+    the panel: {"panel":false,"chosen":"Alpha","focus":"sn-body","seen":{"contextmenu":2,"pointerdown":2,"mousedown":0,"auxclick":2,"shell":0},"snap":{"text":"beta","at":1796749980947},"lastCopy":{"how":"app","n":22}}
+    the Mac's clipboard: 'Alpha beta gamma delta'
+    the app was asked: write_clipboard('beta') | write_clipboard('Alpha beta gamma delta')
+[  87.1] the app's watch saw 2 right presses
+[  87.1] calls the page made to the app: write_clipboard('beta') | write_clipboard('Alpha beta gamma delta')
