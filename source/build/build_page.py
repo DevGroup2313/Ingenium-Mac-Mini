@@ -188,6 +188,12 @@ edit('var seals=personal?[]:apps.filter(function(k){return ING_SEALS[k]&&k!=="ma
 edit("seals.map(function(k,i){return lxhImage(k,i,1.2)", "seals.map(function(k,i){return lxhImage(k,i,k===\"master\"?1.55:1.2)", "R107 master size")
 edit('var name=personal?(author||String(heading||title).split(/·/)[0].trim()):(apps.length?apps.map(function(k){return LXH_NAMES[k];}).join(" and "):String(heading||title).split(/·/)[0].trim());',
      'var name=meta.name||(personal?(author||String(heading||title).split(/·/)[0].trim()):(apps.length?apps.map(function(k){return LXH_NAMES[k];}).join(" and "):String(heading||title).split(/·/)[0].trim()));', "R107 set name")
+# ---- 8.39 (7 December 2026): a set with other apps beside her four keeps its crest on the Word cover (modules/r140.js), and each other
+#      app's own logo stands beside it (meta.also, from modules/r108.js). Her words: "It still stacks up my apps together with their
+#      individual logos instead of the unified "The Offline Project" shield logo." ----
+edit('  var seals=personal?[]:((meta.master||apps.length>=4)&&ING_SEALS.master?["master"]:apps.filter(function(k){return ING_SEALS[k]&&k!=="master";}).slice(0,4));',
+     '  var seals=personal?[]:((meta.master||apps.length>=4)&&ING_SEALS.master?["master"]:apps.filter(function(k){return ING_SEALS[k]&&k!=="master";}).slice(0,4))'
+     '.concat((meta.also||[]).filter(function(k){return ING_SEALS[k]&&!LXH_NAMES[k]&&k!=="master";}));', "8.39 the other apps beside the crest")
 
 
 # ---- R108: an app whose copy was lost (a store cleared) is kept again when its file is added again ----

@@ -162,6 +162,12 @@ body.l7-resizing.row,body.l7-resizing.row *{cursor:row-resize !important}
 #lx7 .l-setname.has-crest > :not(.ing-crest){grid-column:2;justify-self:start}
 #lx7 .l-setname.has-crest > span{font-size:12.5px;color:var(--l-ink3)}
 #lx7 .l-setname.has-crest > .l-btn{margin-left:-6px}
+/* 8.39 · the other apps of a set beside the Offline Project's crest, each with its own logo (modules/r108.js, restOf) */
+#lx7 .l-setname.has-crest.has-also{grid-template-columns:auto auto minmax(0,1fr)}
+#lx7 .l-setname.has-crest.has-also > .l-also{grid-column:2;grid-row:1 / span 3;display:flex;gap:6px;align-items:center;justify-self:start}
+#lx7 .l-setname.has-crest.has-also > :not(.ing-crest):not(.l-also){grid-column:3}
+#lx7 .l-setname .l-also img{width:30px;height:30px;object-fit:contain}
+#lx7 .l-mark img.l-mk-also{margin-left:3px}
 #lx7 .l-setname .ing-crest img.ic-l{width:100%;height:100%}
 #lx7 .l-libnote{font-size:12.5px;color:var(--l-ink2);margin:8px 0 0;padding:8px 10px;border-radius:10px;background:var(--l-wellbg);box-shadow:var(--l-well)}
 #lx7 .l-libnote.warn{color:#9a4b14}

@@ -365,13 +365,18 @@ window.IngSeal={apps:ORDER.slice(),norm:norm,kind:kind,names:names,title:title,l
   var crested=function(title,md,meta){var m=meta||{};
     try{var kd=m.kind||(typeof lxhKind==="function"?lxhKind(title,md):"")||"dossier";
       if(kd==="cv"||kd==="cover")return orig.apply(this,arguments);
-      var n=norm(m.apps&&m.apps.length?m.apps:(typeof lxhApps==="function"?lxhApps(title):[]));
+      /* 8.39: a set with other apps beside her four (Lakay, Clavis, Phaistos, Nexus, an app of her own) keeps the crest of her apps in it;
+         the others stand beside it, each with its own logo (meta.also; build_page.py). It lost its crest before, as norm() refuses them. */
+      var all=m.apps&&m.apps.length?m.apps:(typeof lxhApps==="function"?lxhApps(title):[]);if(typeof all==="string")all=all.split(/[\s+,·]+/);
+      var own=[].filter.call(all,function(k){k=String(k==null?"":k).trim().toLowerCase();return k==="master"||!!NAMES[k];});
+      var also=m.also||[].filter.call(all,function(k){return own.indexOf(k)<0;});
+      var n=norm(own);
       var c=n&&n.length>1?(m.crest&&m.crest.b64?m.crest:docCached(n)):null;
       if(!c)return orig.apply(this,arguments);
       var keep=ING_SEALS.master,img=window.lxhImage,inch=c.inches||INCH[kind(n)]||1.55;
       ING_SEALS.master={b64:c.b64,w:c.w,h:c.h};
       window.lxhImage=function(k,i,inches){return img.call(this,k,i,k==="master"?inch:inches);};
-      try{return orig.call(this,title,md,Object.assign({},m,{apps:n,master:true}));}
+      try{return orig.call(this,title,md,Object.assign({},m,{apps:n,master:true,also:also}));}
       finally{if(keep)ING_SEALS.master=keep;else delete ING_SEALS.master;window.lxhImage=img;}}
     catch(e){return orig.apply(this,arguments);}};
   window.lxHouseDocx=crested;if(window.IngHouseDocs)IngHouseDocs.docx=crested;}catch(e){}})();

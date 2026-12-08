@@ -69,6 +69,15 @@ var BASE=ORDER.slice(),FOUR=["cd","forge","ingenium","inkwell"];
 if(window.__ingGuest){ORDER.length=0;BASE.length=0;}
 function four(a){a=a||[];return a.length===4&&FOUR.every(function(k){return a.indexOf(k)>=0;});}
 function ofFour(a){return (a||[]).every(function(k){return FOUR.indexOf(k)>=0;});}
+/* 8.39: the Offline Project's apps in a set, and the apps beside them. Her words (7 December 2026): "I am still having some issues with
+   the Lector page. It still stacks up my apps together with their individual logos instead of the unified "The Offline Project" shield
+   logo." Found: a set with any app beside her four (Lakay, Clavis, Phaistos, Nexus or an app of her own) lost its crest, as the crest
+   (modules/r140.js) is drawn for her four alone, and every app of the set was then shown by its own logo, one beside another: on the
+   brief, the list of documents, the paper, the PDF and the Word file. Now the Offline Project's apps in any set wear their crest (the
+   duo's, the shield of three or the master seal), and each other app stands beside it with its own logo (opOf, restOf). */
+function opOf(a){return sorted(a).filter(function(k){return FOUR.indexOf(k)>=0;});}
+function restOf(a){return sorted(a).filter(function(k){return FOUR.indexOf(k)<0;});}
+function nightSrc(k){var n=ING_SEALS&&ING_SEALS[k+"N"];return n&&n.b64?"data:image/png;base64,"+n.b64:flatSrc(k);}
 function tint(hex,f){try{return window.libShade?libShade(hex,f):hex;}catch(e){return hex;}}
 function hexa(hex,a){var n=parseInt(String(hex).slice(1),16);if(isNaN(n))return hex;return "rgba("+(n>>16&255)+","+(n>>8&255)+","+(n&255)+","+a+")";}
 function themeFor(c){var d=tint(c,-.3),dd=tint(c,-.5),l=tint(c,.9),ll=tint(c,.95),n1=tint(c,.45),n2=tint(c,.62);
@@ -98,9 +107,15 @@ var HOUSE={dossier:"dossier",appendix:"appendix",portfolio:"summary",cover:"cove
 function nm(k){return APPS[k]?APPS[k].name:k;}
 function sorted(a){return ORDER.filter(function(k){return (a||[]).indexOf(k)>=0;});}
 function listNames(ks){var n=ks.map(nm);if(n.length<2)return n[0]||"";if(n.length===2)return n[0]+" and "+n[1];return n.slice(0,-1).join(", ")+" and "+n[n.length-1];}
-function setName(a){a=sorted(a);return four(a)?"The Offline Project":listNames(a);}
+function setName(a){a=sorted(a);if(four(a))return "The Offline Project";
+  /* 8.39: all four with other apps: "The Offline Project and Clavis", "The Offline Project, Clavis and Nexus" */
+  if(opOf(a).length===4){var n=["The Offline Project"].concat(restOf(a).map(nm));return n.slice(0,-1).join(", ")+" and "+n[n.length-1];}
+  return listNames(a);}
 /* 6.1: the owner's words (20 October 2026): "two apps together is a duo, any trios should be presented as a variation of the offline project" */
-function setKind(a){var n=sorted(a).length;if(!ofFour(a))return n===1?"on its own":n?n+" apps together":"";return n===4?"all four":n===3?"a trio of The Offline Project":n===2?"a duo":n===1?"on its own":"";}
+function setKind(a){var n=sorted(a).length,op=opOf(a).length;
+  /* 8.39: the Offline Project's apps under their crest, with other apps beside them */
+  if(op>=2&&op<n)return (op===4?"all four":op===3?"a trio of The Offline Project":"a duo")+", with "+listNames(restOf(a));
+  if(!ofFour(a))return n===1?"on its own":n?n+" apps together":"";return n===4?"all four":n===3?"a trio of The Offline Project":n===2?"a duo":n===1?"on its own":"";}
 function docLabel(kind,a,purpose){var all=four(sorted(a));
   return {dossier:all?"Master project dossier":"Project dossier",appendix:all?"Master appendix":"Appendix",portfolio:"Portfolio piece",
     cover:purpose==="programme"?"Cover letter for the programme":"Cover letter",cv:"CV entry",analysis:"Notes and analysis",functions:all?"Every function, all four apps":"Every function"}[kind]||kind;}
@@ -277,6 +292,9 @@ function paperStyle(){if(document.getElementById("l7PaperCss"))return;var st=doc
 function paperSeal(k,mode){var L=LX7_LAYERS||{};
   if(k==="master"){var src=masterSrc(mode==="night");return '<img class="master'+(mode?" s"+mode.charAt(0):"")+'" src="'+src+'" alt="The master logo of The Offline Project">';}
   if(mode==="night"&&L[k+"N"])return '<span class="sn" role="img" aria-label="'+esc(nm(k))+'\'s logo">'+L[k+"N"].filter(function(x){return !x.side;}).map(function(x){return '<img src="'+x.src+'" alt="">';}).join("")+'</span>';
+  /* 8.39: another app by night (Lakay, Clavis, Phaistos, Nexus): its own night picture, as the night one (it was given the day mark,
+     so a page saved to a file showed it twice by day and not at all by night) */
+  if(mode==="night")return '<img class="sn" src="'+nightSrc(k)+'" alt="'+esc(nm(k))+'\'s logo">';
   return '<img'+(mode?' class="sd"':'')+' src="'+flatSrc(k)+'" alt="'+esc(nm(k))+'\'s logo">';}
 /* 6.1 · the crest of a set on the paper, flat (the paper never moves): the master seal for all four, The Offline Project's
    shield for any three, the pair for two, by day or by night as the page is. A page saved to a file carries both, each
@@ -391,11 +409,11 @@ function masterSrc(n){if(n&&LX7_MASTER&&LX7_MASTER.night)return LX7_MASTER.night
    page and replace the three apps stacked individually template that it gives its documents for the Offline Project and I
    want variations of the shield master seal that reflects my selection of different combination of apps for my documents."
    "" when the set has no crest (one app, or IngSeal missing): then the seals are as they were. */
-function crestKind(apps){try{var k=window.IngSeal&&IngSeal.kind(sorted(apps));return k==="master"||k==="trio"||k==="duo"?k:"";}catch(e){return "";}}
+function crestKind(apps){try{var k=window.IngSeal&&IngSeal.kind(opOf(apps));return k==="master"||k==="trio"||k==="duo"?k:"";}catch(e){return "";}}
 /* the set's crest beside its name in the brief, live; kept while the set stays the same, so it rises only when the set changes */
-function setCrest(apps,ck){var key=sorted(apps).join("+"),c=R7.crest;
-  if(!c||c.key!==key||!c.el){var e=IngSeal.el(sorted(apps),{live:true,size:ck==="duo"?88:ck==="master"?42:46});e.classList.add("l-crest");R7.crest=c={key:key,el:e};}
-  try{IngSeal.prepare(sorted(apps));}catch(e2){}
+function setCrest(apps,ck){var op=opOf(apps),key=op.join("+"),c=R7.crest;
+  if(!c||c.key!==key||!c.el){var e=IngSeal.el(op,{live:true,size:ck==="duo"?88:ck==="master"?42:46});e.classList.add("l-crest");R7.crest=c={key:key,el:e};}
+  try{IngSeal.prepare(op);}catch(e2){}
   return c.el;}
 function crestWords(ck){return {master:"The master logo",trio:"The Offline Project’s logo for these three",duo:"The duo’s logo"}[ck]||"";}
 /* 6.55: her words (7 November 2026): "Clicking on any of the 4 apps inside of the "Your apps" section of the Lector page feels really
@@ -403,6 +421,18 @@ function crestWords(ck){return {master:"The master logo",trio:"The Offline Proje
    each time. A tile's seal is now made once (by day and by night) and moved into the tile drawn again, its pictures already decoded. */
 var SEALC={};
 function sealOnce(k){var key=k+"|"+(night()?"n":"d");return SEALC[key]||(SEALC[key]=sealEl(k));}
+/* 8.39: a tile pressed gives under the finger and springs back, light and quick (never under Minimal motion or reduced motion) */
+function knock(b){try{if(document.body.getAttribute("data-motion")==="minimal"||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)||!b.animate)return;
+  if(b.__kn)b.__kn.cancel();
+  /* in its own translate and scale, so the tile's rise under the pointer and as it is chosen (its transform) moves on unhindered */
+  b.__kn=b.animate([{translate:"0 0",scale:"1"},{offset:.3,translate:"0 2px",scale:".955"},{offset:.68,translate:"0 -5px",scale:"1.02"},{translate:"0 0",scale:"1"}],
+    {duration:300,easing:"cubic-bezier(.3,.7,.3,1)"});}catch(e){}}
+/* 8.39: what follows a press (the rest of the brief, the model, the tabs, the document) is drawn once the press has been: after the next
+   frame, and once for presses in quick succession */
+var PRESS_DUE=null,PRESS_T=0;
+function afterPress(fn){PRESS_DUE=fn;if(PRESS_T)return;PRESS_T=1;
+  var run=function(){PRESS_T=0;var f=PRESS_DUE;PRESS_DUE=null;if(f)f();};
+  if(window.requestAnimationFrame)requestAnimationFrame(function(){setTimeout(run,0);});else setTimeout(run,16);}
 function sealEl(k){var L=LX7_LAYERS||{},key=night()&&L[k+"N"]?k+"N":k,ls=L[key];
   /* 6.42: the Offline Project wears its crest, live, its quarters moving (modules/r140.js): the master seal, or the shield of three */
   if(!ls&&(k==="offline"||k==="offline3")&&window.IngSeal){try{var set=k==="offline"?FOUR.slice():["cd","forge","ingenium"],ar=IngSeal.aspect(set)||1.3333;
@@ -418,7 +448,8 @@ function sealEl(k){var L=LX7_LAYERS||{},key=night()&&L[k+"N"]?k+"N":k,ls=L[key];
   if(!ls){var im=new Image();im.src=flatSrc(k);im.alt="";im.width=56;im.height=56;return im;}
   var root=document.createElement("span");root.className="ls";root.setAttribute("aria-hidden","true");
   var tilt=document.createElement("span");tilt.className="ls-tilt";var idle=document.createElement("span");idle.className="ls-idle";
-  idle.style.animationDelay=(-({cd:0,forge:1.7,ingenium:3.4,inkwell:5.1}[k]||0))+"s";
+  /* 8.39: Nexus and Phaistos, now in planes at depth (apps/more_marks.py), each sway at its own moment */
+  idle.style.animationDelay=(-({cd:0,forge:1.7,ingenium:3.4,inkwell:5.1,nexus:2.55,phaistos:0.85}[k]||0))+"s";
   var cast=document.createElement("i");cast.className="ls-cast";idle.appendChild(cast);
   ls.forEach(function(L1){var im=new Image();im.src=L1.src;im.alt="";im.className="ls-l"+(L1.side?" side":"");im.style.setProperty("--z",String(L1.z));idle.appendChild(im);});
   tilt.appendChild(idle);root.appendChild(tilt);return root;}
@@ -471,7 +502,7 @@ function wireMid(){var m=$("l7Mid");if(!m||m.__w)return;m.__w=1;
 function render(){var root=build();if(!root)return;syncApps();L7();paintBrief();paintSteps();paintMain();paintProgress();paintTabs();paintDoc();if(!R7.built){R7.built=true;paintStream();showSomething();}
   /* 6.1: the crests of the sets kept here are drawn ahead, when the page is quiet, so a Word file made from any of them
      (here, or in a backup) carries its crest */
-  if(!R7.crestsAhead&&window.IngSeal){R7.crestsAhead=true;try{var SS=L7().sets;Object.keys(SS).forEach(function(k){var x=SS[k];if(x&&x.apps&&crestKind(x.apps))IngSeal.prepare(sorted(x.apps));});}catch(e){}}
+  if(!R7.crestsAhead&&window.IngSeal){R7.crestsAhead=true;try{var SS=L7().sets;Object.keys(SS).forEach(function(k){var x=SS[k];if(x&&x.apps&&crestKind(x.apps))IngSeal.prepare(opOf(x.apps));});}catch(e){}}
   layoutSoon();}
 function paintAll(){if(!$("lx7"))return;paintBrief();paintSteps();paintMain();paintProgress();paintTabs();paintDoc();}
 /* 6.1: the compose area follows the document shown (paintDoc is wrapped once, below, by the Ask Lector part) */
@@ -504,13 +535,25 @@ function paintBrief(){var box=$("l7Bf");if(!box)return;syncApps();var S=L7(),B=S
   /* 6.43: a set chosen before keeps only the apps Lector lists (the Offline Project's two tiles of 6.42 are gone) */
   var kept0=B.apps.filter(function(k){return ORDER.indexOf(k)>=0;});if(kept0.length!==B.apps.length){B.apps=kept0;saveSoon();}
   var keepOpen={};[].forEach.call(box.querySelectorAll("details[open]"),function(d){keepOpen[d.getAttribute("data-k")]=1;});
-  var scroll=box.parentNode.scrollTop;box.innerHTML="";
+  var scroll=box.parentNode.scrollTop;
+  /* 8.39: her words (7 December 2026): "clicking on the apps logos on the "Your apps" section on the Lector page have no sound and just
+     feel hollow and heavy". Found: a press drew the whole brief again at once, the tiles with it, so the tile under the pointer was taken
+     away in the middle of its press and a new one put in its place, already settled, and every logo's sway began again from its start.
+     Now the section of her apps stays where it is while the rest of the brief is drawn again: each tile is kept, its words and state made
+     new in place, so a press is seen through to its end and the logos sway on undisturbed. It is made anew only when the apps listed, or
+     the day and the night, change. */
+  var A0=R7.apps,keep=A0&&A0.s1.parentNode===box&&A0.keys===ORDER.join(",")&&A0.night===night()?A0:null;
+  if(keep)[].slice.call(box.childNodes).forEach(function(n){if(n!==keep.s1)box.removeChild(n);});else box.innerHTML="";
   if(!B.apps.length){var first=ORDER.filter(kept)[0];if(first){B.apps=[first];saveSoon();}}
   /* your apps */
-  var s1=sec("Your apps"),grid=h("div","l-apps");
+  var s1,grid;
+  if(keep){s1=keep.s1;grid=keep.grid;[].slice.call(s1.childNodes).forEach(function(n){if(n!==keep.head&&n!==grid)s1.removeChild(n);});}
+  else{s1=sec("Your apps");grid=h("div","l-apps");R7.apps={s1:s1,head:s1.firstChild,grid:grid,keys:ORDER.join(","),night:night(),tiles:{}};}
   ORDER.forEach(function(k){var on=B.apps.indexOf(k)>=0,meta=kept(k),run=runFor(k,B.depth);
-    var b=h("button","l-app"+(meta?"":" none"));b.type="button";b.style.setProperty("--app",APPS[k].color);b.setAttribute("aria-pressed",on?"true":"false");b.setAttribute("data-k",k);
-    b.appendChild(sealOnce(k));b.appendChild(h("span","nm",esc(nm(k))));
+    var b=keep&&keep.tiles[k];
+    if(b){while(b.childNodes.length>2)b.removeChild(b.lastChild);b.classList.toggle("none",!meta);}
+    else{b=h("button","l-app"+(meta?"":" none"));b.type="button";b.setAttribute("data-k",k);b.appendChild(sealOnce(k));b.appendChild(h("span","nm",esc(nm(k))));R7.apps.tiles[k]=b;}
+    b.style.setProperty("--app",APPS[k].color);b.setAttribute("aria-pressed",on?"true":"false");
     var old=meta?staleRun(k,B.depth):null,fresh=old&&!useEarlier(k)?freshFor(k,B.depth):null;
     var st=!meta?"Not added yet":old&&!useEarlier(k)?(fresh?"Read in part: "+(fresh.done||0)+" of "+(fresh.total||0):"Read from "+(old.version||"an earlier copy")):run&&run.status==="done"?"Read "+lxDate(run.finished||run.updated):run?"Read in part: "+(run.done||0)+" of "+(run.total||0):"Not read yet";
     b.appendChild(h("span","st",esc(st+(meta&&meta.version?" · "+meta.version:""))));
@@ -518,15 +561,22 @@ function paintBrief(){var box=$("l7Bf");if(!box)return;syncApps();var S=L7(),B=S
     if(meta&&meta.sig&&window.IngAppSign&&IngAppSign.libChip){var sg=document.createElement("span");sg.innerHTML=IngAppSign.libChip(meta.sig);if(sg.firstChild)b.appendChild(sg.firstChild);}
     b.onclick=function(){if(busy){ingToast("Lector is at work on a set. Pause it to change the brief.");return;}
       if(!kept(k)){ingToast(nm(k)+" is not on this device yet. Add your apps first.");return;}
-      var i=B.apps.indexOf(k);if(i>=0){if(B.apps.length>1)B.apps.splice(i,1);}else B.apps.push(k);B.apps=sorted(B.apps);saveSoon();prepare(k);paintBrief();paintModel();paintTabs();paintDoc();paintMain();};
-    grid.appendChild(b);});
-  s1.appendChild(grid);
+      var i=B.apps.indexOf(k);if(i>=0){if(B.apps.length>1)B.apps.splice(i,1);}else B.apps.push(k);B.apps=sorted(B.apps);saveSoon();
+      /* 8.39: at once, each tile shows whether it is chosen and the one pressed gives under the finger and springs back; the rest of
+         the page follows once that has been drawn */
+      [].forEach.call(grid.querySelectorAll(".l-app"),function(t){t.setAttribute("aria-pressed",B.apps.indexOf(t.getAttribute("data-k"))>=0?"true":"false");});
+      knock(b);prepare(k);afterPress(function(){paintBrief();paintModel();paintTabs();paintDoc();paintMain();});};
+    if(!keep)grid.appendChild(b);});
+  if(!keep)s1.appendChild(grid);
   var sn=h("div","l-setname"),ck=crestKind(B.apps);
-  if(ck){try{sn.appendChild(setCrest(B.apps,ck));sn.classList.add("has-crest");}catch(e){}}
+  if(ck){try{sn.appendChild(setCrest(B.apps,ck));sn.classList.add("has-crest");
+    /* 8.39: each other app of the set beside the crest, with its own logo */
+    var rs=restOf(B.apps);if(rs.length){var al=h("span","l-also");al.setAttribute("aria-hidden","true");
+      rs.forEach(function(k){var i=new Image();i.src=night()?nightSrc(k):flatSrc(k);i.alt="";i.title=nm(k)+"’s logo";al.appendChild(i);});sn.appendChild(al);sn.classList.add("has-also");}}catch(e){}}
   else if(four(B.apps)&&ING_SEALS.master){var mi=new Image();mi.src=masterSrc(night());mi.alt="";sn.appendChild(mi);}
   var sk=setKind(B.apps);sn.appendChild(h("b",null,esc(setName(B.apps)||"Choose at least one app")));
   if(B.apps.length)sn.appendChild(h("span",null,sn.classList.contains("has-crest")?esc(sk.charAt(0).toUpperCase()+sk.slice(1)):"· "+esc(sk)));
-  if(!four(B.apps)&&FOUR.filter(kept).length===4&&!busy)sn.appendChild(btn("quiet","Choose all four",function(){B.apps=FOUR.slice();saveSoon();FOUR.forEach(prepare);paintBrief();paintModel();paintTabs();paintDoc();}));
+  if(opOf(B.apps).length<4&&FOUR.filter(kept).length===4&&!busy)sn.appendChild(btn("quiet","Choose all four",function(){B.apps=FOUR.slice();saveSoon();FOUR.forEach(prepare);paintBrief();paintModel();paintTabs();paintDoc();}));
   s1.appendChild(sn);
   var row=h("div","l-keys");row.appendChild(btn("sm"+(ORDER.filter(kept).length?"":" pri"),"＋ Add your apps",function(){try{libPickFiles();}catch(e){}}));
   if(!kept("ingenium")&&location.protocol!=="file:")row.appendChild(btn("quiet","Keep this copy of Ingenium",function(){try{libKeepSelf();}catch(e){}}));
@@ -540,7 +590,7 @@ function paintBrief(){var box=$("l7Bf");if(!box)return;syncApps();var S=L7(),B=S
   try{if(window.IngBuiltin&&IngBuiltin.lectorLine){var bl=IngBuiltin.lectorLine(busy);if(bl)s1.appendChild(bl);}}catch(e){}
   var ln=h("p","l-libnote"+(LIB&&LIB.warn?" warn":""));ln.id="libNote";ln.setAttribute("aria-live","polite");ln.textContent=(LIB&&(LIB.busy||LIB.note))||"";ln.hidden=!(LIB&&(LIB.busy||LIB.note));s1.appendChild(ln);
   if(!ORDER.filter(kept).length)s1.appendChild(h("p","l-hint","Add your apps from the files you already have: each app's own page (.html), or the zip you install it from. Each is checked and kept on this device; nothing is sent anywhere."));
-  box.appendChild(s1);
+  if(!keep)box.appendChild(s1);  /* 8.39: kept, it is already the first part of the brief */
   /* 6.2: how Lector reads, and with which model, in view at the top of the brief */
   box.appendChild(howCard(busy));
   /* what it is for */
@@ -554,7 +604,7 @@ function paintBrief(){var box=$("l7Bf");if(!box)return;syncApps();var S=L7(),B=S
     c.onchange=function(){B.docs[d[0]]=c.checked;saveSoon();paintTabs();paintDoc();paintModel();};row.appendChild(c);
     var t=h("span","t");t.textContent=docLabel(d[0],B.apps,B.purpose);t.appendChild(h("small",null,esc(d[0]==="cover"&&B.purpose==="portfolio"?"A letter of introduction, for any reader":d[2])));row.appendChild(t);
     row.appendChild(sealMark(d[0],B.apps));dl.appendChild(row);});
-  s3.appendChild(dl);s3.appendChild(h("p","l-hint",(ck==="master"||!ck&&four(B.apps)?"The master logo goes on the master dossier, the master appendix, the portfolio piece and Every function.":ck?crestWords(ck)+" goes on the dossier, the appendix, the portfolio piece and Every function.":"Logos go on dossiers, appendices, portfolio pieces and Every function.")+" Your CV and cover letters stay plain."));
+  s3.appendChild(dl);s3.appendChild(h("p","l-hint",(ck&&restOf(B.apps).length?crestWords(ck)+", with "+(restOf(B.apps).length>1?"the logos of ":"the logo of ")+listNames(restOf(B.apps))+" beside it, goes on the dossier, the appendix, the portfolio piece and Every function.":ck==="master"||!ck&&four(B.apps)?"The master logo goes on the master dossier, the master appendix, the portfolio piece and Every function.":ck?crestWords(ck)+" goes on the dossier, the appendix, the portfolio piece and Every function.":"Logos go on dossiers, appendices, portfolio pieces and Every function.")+" Your CV and cover letters stay plain."));
   box.appendChild(s3);
   /* facts and voice */
   box.appendChild(meCard());
@@ -582,10 +632,12 @@ function paintBrief(){var box=$("l7Bf");if(!box)return;syncApps();var S=L7(),B=S
 function sealMark(kind,apps){var m=h("span","l-mark");if(!sealed(kind)){m.className="l-mark none";m.textContent="No logo";return m;}
   /* 6.1: the set's one picture (its crest, or one app's own seal), by night the night one. The owner's words (20 October
      2026): "The seals on the "Documents" section of the Lector page still have the Light mode look on Dark mode, please fix that." */
-  var a=sorted(apps);
-  if(a.length&&window.IngSeal){try{var ck=IngSeal.kind(a),im=IngSeal.el(a,{live:false,alt:""});if(im){im.classList.add("l-mk");im.title=crestWords(ck)||(nm(a[0])+"’s logo");m.classList.add("k-"+ck);m.appendChild(im);return m;}}catch(e){}}
+  var a=sorted(apps),op=opOf(a),rs=restOf(a);
+  /* 8.39: the Offline Project's apps as their crest (or one of them as its own seal), each other app beside it with its own logo */
+  if(op.length&&window.IngSeal){try{var ck=IngSeal.kind(op),im=IngSeal.el(op,{live:false,alt:""});if(im){im.classList.add("l-mk");im.title=crestWords(ck)||(nm(op[0])+"’s logo");m.classList.add("k-"+ck);m.appendChild(im);
+    rs.forEach(function(k){var i=new Image();i.src=night()?nightSrc(k):flatSrc(k);i.alt="";i.className="l-mk-also";i.title=nm(k)+"’s logo";m.appendChild(i);});return m;}}catch(e){}}
   if(four(sorted(apps))&&ING_SEALS.master){var i=new Image();i.src=flatSrc("master");i.className="ms";i.alt="";i.title="The master logo";m.appendChild(i);return m;}
-  sorted(apps).forEach(function(k){var i=new Image();i.src=flatSrc(k);i.alt="";i.title=nm(k)+"'s logo";m.appendChild(i);});return m;}
+  sorted(apps).forEach(function(k){var i=new Image();i.src=night()?nightSrc(k):flatSrc(k);i.alt="";i.title=nm(k)+"'s logo";m.appendChild(i);});return m;}
 
 /* the posting or the programme */
 function postCard(p){var wrap=h("div");if(p==="portfolio"){wrap.appendChild(h("p","l-hint","For your professional catalogue: written for any reader, with no posting in mind."));return wrap;}
@@ -827,7 +879,9 @@ function paper(kind,md,o){md=unmark(md);var personal=kind==="cover"||kind==="cv"
   function seal(k){return mode==="both"?paperSeal(k,"day")+paperSeal(k,"night"):paperSeal(k,mode==="night"?"night":"");}
   if(!personal&&kind!=="analysis"){var ck=crestKind(a),sh="";
     /* 6.1: two, three or four apps: their crest; one app: its own seal, as before */
-    if(ck){try{sh=crestPaper(a,ck,mode,o);}catch(e){sh="";}}
+    if(ck){try{sh=crestPaper(opOf(a),ck,mode,o);}catch(e){sh="";}
+      /* 8.39: each other app of the set beside the crest, with its own logo */
+      if(sh)sh+=restOf(a).map(seal).join("");}
     if(!sh){var ks=four(a)&&ING_SEALS.master?["master"]:a;sh=ks.map(seal).join("");}
     var T=PT[th]||{};
     out.push('<div class="cv">'+(sh?'<div class="seals">'+sh+'</div>':'')+'<h1>'+esc(o.name||"")+'</h1>'+
@@ -1198,7 +1252,7 @@ function curDoc(){var kind=R7.doc||"analysis";if(kind==="analysis")return analys
   var s=stored(kind);if(!s)return Promise.resolve(null);return IngBig.load(s.ref).then(function(md){return md?{kind:kind,md:unmark(md),chk:s.chk}:null;});}
 /* 6.9.1: the document as a Word file, the same bytes Save gives, for Tabula to open (modules/r194.js, IngOpenIn) */
 function wordFile(d){var apps=sorted(curApps()),j=job(),name=j&&j.doc?(lxRun(j.doc)||{}).name:setName(apps),label=docLabel(d.kind,apps,curPurpose()),title=name+" · "+label,file=lxFileName(title);
-  var meta={kind:HOUSE[d.kind]||"dossier",apps:apps,subtitle:label,name:sealed(d.kind)||d.kind==="analysis"?name:undefined,forText:d.kind==="analysis"?"":forText(curPurpose()),master:four(apps)&&sealed(d.kind)};
+  var meta={kind:HOUSE[d.kind]||"dossier",apps:apps,subtitle:label,name:sealed(d.kind)||d.kind==="analysis"?name:undefined,forText:d.kind==="analysis"?"":forText(curPurpose()),master:four(apps)&&sealed(d.kind),also:sealed(d.kind)?restOf(apps):[]};
   if(d.kind==="cover"||d.kind==="cv")meta.name=undefined;
   if(window.IngDoc&&IngDoc.make){return (IngDoc.ready?IngDoc.ready():Promise.resolve()).then(function(){return crestFor(sealed(d.kind)?crestKind(apps):"",apps,"html");}).then(function(cr){var s0=d.kind==="analysis"?null:stored(d.kind);
       return IngDoc.make("docx",paperPage(d.kind,d.md,{apps:apps,name:name,label:label,forText:meta.forText,title:title,crestPng:cr&&cr.html,made:s0&&s0.made}),paperOpts(d.kind,apps,title));})
@@ -1214,7 +1268,7 @@ function openInTabula(){if(!window.IngOpenIn){ingToast("Tabula cannot be reached
           var d={kind:kind,md:unmark(md)};return wordFile(d).then(function(f){return IngOpenIn.open("tabula",{title:f.title,file:{name:f.name,mime:"application/vnd.openxmlformats-officedocument.wordprocessingml.document",bytes:f.bytes}},o);});});}});});});}catch(e){}return out;}});})();
 function save(){curDoc().then(function(d){if(!d){ingToast("There is nothing to save yet: this document is written after the reading.");return;}
   var apps=sorted(curApps()),j=job(),name=j&&j.doc?(lxRun(j.doc)||{}).name:setName(apps),label=docLabel(d.kind,apps,curPurpose()),title=name+" · "+label,file=lxFileName(title),fmt=L7().brief.fmt||"docx";
-  var meta={kind:HOUSE[d.kind]||"dossier",apps:apps,subtitle:label,name:sealed(d.kind)||d.kind==="analysis"?name:undefined,forText:d.kind==="analysis"?"":forText(curPurpose()),master:four(apps)&&sealed(d.kind)};
+  var meta={kind:HOUSE[d.kind]||"dossier",apps:apps,subtitle:label,name:sealed(d.kind)||d.kind==="analysis"?name:undefined,forText:d.kind==="analysis"?"":forText(curPurpose()),master:four(apps)&&sealed(d.kind),also:sealed(d.kind)?restOf(apps):[]};
   if(d.kind==="cover"||d.kind==="cv")meta.name=undefined;
   /* 6.8.1: a PDF and a Word file are read off the paper itself (r183), as the page shows it: its faces, sizes, colours, spacing,
      seals and crest, at its own measure, its pages breaking where the paper's marks show */
@@ -1231,11 +1285,11 @@ function save(){curDoc().then(function(d){if(!d){ingToast("There is nothing to s
   else if(fmt==="md"){lxSaveMd(title,d.md);}
   else if(fmt==="html"){saveFileNative(file+".html","text/html",htmlDoc(d.kind,d.md,{apps:apps,name:name,label:label,forText:meta.forText,title:title,crestPng:cr&&cr.html}));}
   else if(fmt==="pdf"){if(window.LxPdf&&typeof LxPdf.make==="function"){LxPdf.make(title,d.md,{kind:meta.kind,apps:apps,name:sealed(d.kind)?name:(d.kind==="analysis"?name:""),subtitle:label,forText:meta.forText,author:author(),month:month(),
-      seals:sealed(d.kind)?(cr&&cr.doc?[{key:"master",src:cr.doc.src}]:four(apps)&&ING_SEALS.master?[{key:"master",src:flatSrc("master")}]:apps.map(function(k){return {key:k,src:flatSrc(k)};})):[]}).then(function(u8){saveFileNative(file+".pdf","application/pdf",u8);},function(e){ingToast("The PDF could not be made: "+(e&&e.message||e));});}
+      seals:sealed(d.kind)?(cr&&cr.doc?[{key:"master",src:cr.doc.src}].concat(restOf(apps).map(function(k){return {key:k,src:flatSrc(k)};})):four(apps)&&ING_SEALS.master?[{key:"master",src:flatSrc("master")}]:apps.map(function(k){return {key:k,src:flatSrc(k)};})):[]}).then(function(u8){saveFileNative(file+".pdf","application/pdf",u8);},function(e){ingToast("The PDF could not be made: "+(e&&e.message||e));});}
     else ingToast("PDF is not available in this copy of Ingenium. Save it as Word, and open it in Pages or Word to keep a PDF.");}});});}
 /* the crest for a file: for Word and PDF the day picture at a printer's size (the PDF sets it as tall as the master seal);
    for a web page a picture by day and one by night. If it cannot be drawn here, the file carries each app's own seal, and says so */
-function crestFor(ck,apps,fmt){if(!ck||!window.IngSeal||fmt==="md")return Promise.resolve(null);
+function crestFor(ck,apps,fmt){if(!ck||!window.IngSeal||fmt==="md")return Promise.resolve(null);apps=opOf(apps);  /* 8.39: the crest is the Offline Project's apps' */
   var p=fmt==="html"?Promise.all([IngSeal.png(apps,{night:false,width:ck==="duo"?520:300}),IngSeal.png(apps,{night:true,width:ck==="duo"?520:300})]).then(function(x){return {html:{day:x[0],night:x[1]}};})
     :IngSeal.docPicture(apps).then(function(dp){return dp?{doc:dp}:null;});
   return p.catch(function(e){ingToast("The set’s logo could not be drawn on this device, so the document carries each app’s own logo. "+(e&&e.message||""));return null;});}
