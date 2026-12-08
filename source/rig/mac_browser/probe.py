@@ -20,6 +20,12 @@ window's side looked the same in both (the same tracking areas, the page the fir
 The third form (7 December 2026) listens at two more depths, so the place where the moves stop is known: the app itself (every move the
 window server hands it, and for which window: MON), and which window the computer finds under the pointer. It tries six more remedies, each
 at a different depth (accepts, readd, nudge, newview, track, site), and whether a press that sets the host up is what matters (minclick).
+What the third form found (8 December 2026): the window the computer finds under the pointer once the browser is open is the same in
+every run (23), while the app's own window changes number from run to run, so it is a window the computer keeps, not one of the app's.
+The fourth form (8 December 2026) names that window (its owner, its name, its layer, its bounds), says how the app's window is made at
+each step (opaque or not, its background's alpha, the page's own background), and tries four remedies about what the window shows where
+the page is clear: the page's own background drawn again (opaque), the window made opaque (winopaque), the tab host's frame given a
+solid ground of its own (frame), and the page's own ground made solid by the page (ground).
 """
 import functools
 import http.server
@@ -241,7 +247,38 @@ def windows_at(px, py):
         p = page.convertPoint_toView_(AppKit.NSMakePoint(px, yy), None)
         sp = win.convertRectToScreen_(AppKit.NSMakeRect(p.x, p.y, 0, 0)).origin
         n = int(AppKit.NSWindow.windowNumberAtPoint_belowWindowWithWindowNumber_(sp, 0))
-        return {"underPointerIsOurs": bool(n == int(win.windowNumber())), "underPointer": n, "ours": int(win.windowNumber()), "windows": out}
+        res = {"underPointerIsOurs": bool(n == int(win.windowNumber())), "underPointer": n, "ours": int(win.windowNumber()), "windows": out}
+        # 8 December 2026: whose window that is, and every window the computer has at that point, front to back
+        try:
+            import Quartz
+            sh = AppKit.NSScreen.screens()[0].frame().size.height
+            gx, gy = float(sp.x), float(sh - sp.y)
+            info = Quartz.CGWindowListCopyWindowInfo(Quartz.kCGWindowListOptionOnScreenOnly, Quartz.kCGNullWindowID) or []
+            at = []
+            for w in info:
+                b = w.get("kCGWindowBounds") or {}
+                x0, y0, ww, hh = float(b.get("X", 0)), float(b.get("Y", 0)), float(b.get("Width", 0)), float(b.get("Height", 0))
+                num = int(w.get("kCGWindowNumber", -1))
+                line = "#%d %s (pid %s) name %r layer %s alpha %s %dx%d at %d,%d" % (
+                    num, w.get("kCGWindowOwnerName"), w.get("kCGWindowOwnerPID"), w.get("kCGWindowName"), w.get("kCGWindowLayer"),
+                    w.get("kCGWindowAlpha"), ww, hh, x0, y0)
+                if num == n:
+                    res["underOwner"] = line
+                if x0 <= gx < x0 + ww and y0 <= gy < y0 + hh:
+                    at.append(line)
+            res["atThePoint"] = at[:8]
+        except Exception as e:  # noqa: BLE001
+            res["underOwner"] = "unknown (%r)" % (e,)
+        try:
+            bg = win.backgroundColor()
+            box = win.contentView()
+            dv = page.valueForKey_("drawsBackground")
+            res["ourWindow"] = {"opaque": bool(win.isOpaque()), "bgAlpha": round(float(bg.alphaComponent()), 3) if bg is not None else None,
+                                "content": box.__class__.__name__, "contentLayer": bool(box.wantsLayer()), "pageLayer": bool(page.wantsLayer()),
+                                "pageDrawsBackground": None if dv is None else bool(dv), "ignoresMouse": bool(win.ignoresMouseEvents())}
+        except Exception as e:  # noqa: BLE001
+            res["ourWindow"] = "unknown (%r)" % (e,)
+        return res
     return on_main(f)
 
 
@@ -478,10 +515,46 @@ def fix_track():
     KEEP["tracker"], KEEP["area"] = t, area
 
 
+def fix_opaque():
+    """8 December 2026: the page draws its own background again, so it is solid where it was clear over the tabs"""
+    win, page = native()
+    for key, val in (("drawsBackground", True), ("drawsTransparentBackground", False)):
+        try:
+            page.setValue_forKey_(val, key)
+            break
+        except Exception:  # noqa: BLE001
+            continue
+
+
+def fix_winopaque():
+    """8 December 2026: the window itself made opaque, its background solid"""
+    import AppKit
+    win, page = native()
+    win.setOpaque_(True)
+    win.setBackgroundColor_(AppKit.NSColor.windowBackgroundColor())
+    win.invalidateShadow()
+    win.display()
+
+
+def fix_frame():
+    """8 December 2026: the tab host's frame (the window's content since the set-up) given a solid ground of its own, under the page"""
+    import AppKit
+    import Quartz
+    win, page = native()
+    box = page.superview()
+    box.setWantsLayer_(True)
+    box.layer().setBackgroundColor_(Quartz.CGColorCreateGenericRGB(0.97, 0.97, 0.99, 1.0))
+    box.layer().setOpaque_(True)
+    win.display()
+
+
 FIXES = {"tracking": fix_tracking, "key": fix_key, "hide": fix_hide, "first": fix_first,
-         "accepts": fix_accepts, "readd": fix_readd, "nudge": fix_nudge, "newview": fix_newview, "track": fix_track}
-# the page's own remedy (7 December 2026): what Home asks of the tab host when it is shown again (tabs_show(0)), asked by the page itself
-PAGE_FIXES = {"show0": "window.pywebview.api.tabs_show(0)"}
+         "accepts": fix_accepts, "readd": fix_readd, "nudge": fix_nudge, "newview": fix_newview, "track": fix_track,
+         "opaque": fix_opaque, "winopaque": fix_winopaque, "frame": fix_frame}
+# the page's own remedy (7 December 2026): what Home asks of the tab host when it is shown again (tabs_show(0)), asked by the page itself;
+# 8 December 2026: the page's own ground made solid (ground)
+PAGE_FIXES = {"show0": "window.pywebview.api.tabs_show(0)",
+              "ground": "(function(){var h=document.documentElement;h.classList.remove('wb-clear');h.style.background='#f7f8fb';document.body.style.background='#f7f8fb';return true;})()"}
 
 
 def fix_site():

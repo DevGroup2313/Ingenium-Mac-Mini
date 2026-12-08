@@ -48,10 +48,10 @@ jobs:
         timeout-minutes: 8
         run: python source/rig/mac_browser/probe.py real "$RUNNER_TEMP/pp" "$GITHUB_WORKSPACE/ingenium.html" || true
 
-      - name: The app's own page, six remedies, each at its own depth, tried once the browser is open
-        timeout-minutes: 40
+      - name: The app's own page, four remedies about what the window shows where the page is clear (8 December 2026)
+        timeout-minutes: 30
         run: |
-          for f in accepts track newview readd nudge site; do PROBE_FIX=$f python source/rig/mac_browser/probe.py real "$RUNNER_TEMP/pp" "$GITHUB_WORKSPACE/ingenium.html" || true; done
+          for f in opaque winopaque frame ground; do PROBE_FIX=$f python source/rig/mac_browser/probe.py real "$RUNNER_TEMP/pp" "$GITHUB_WORKSPACE/ingenium.html" || true; done
 
       - name: What the page heard
         if: always()
