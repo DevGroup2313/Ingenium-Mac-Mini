@@ -1,23 +1,42 @@
-[  35.5] macOS 15.8.2, pywebview ?, remedy monitor_off
-[  68.2] sticky notes on the page: 1
-[  69.2] the note: {"x0":137.80416870117188,"x1":160.86936950683594,"y":138.68143463134766,"start":[100.80451965332031,138.8777847290039],"text":"Alpha beta gamma delta"}
-[  69.2] 1. 'beta' chosen with the pointer (a real press, drag and release)
-[  71.6]    after choosing
-    the page heard: [[393,"pointerdown",0,"div#secAsk","\"\"","div.sn-body",false,""],[395,"mousedown",0,"div#secAsk","\"\"","div.sn-body",false,""],[405,"focusout","","div.sn-body","\"\"","body",false,""],[413,"selectionchange","","#text","\"\"","body",false,""],[1532,"pointerup",0,"div#secAsk","\"\"","body",false,""],[1532,"mouseup",0,"div#secAsk","\"\"","body",false,""],[1532,"click",0,"div#secAsk","\"\"","body",false,""]]
-[  71.6]    chosen now: ''
-[  71.6] 2. the right button pressed on 'beta'
-[  73.3]    after the right press
-    the page heard: [[2532,"pointerdown",2,"div#secAsk","\"\"","body",false,""],[2532,"mousedown",2,"div#secAsk","\"\"","body",false,""],[2533,"contextmenu",2,"div#secAsk","\"\"","body",false,""],[2691,"pointerup",2,"div#secAsk","\"\"","body",false,""],[2691,"mouseup",2,"div#secAsk","\"\"","body",false,""],[2691,"auxclick",2,"div#secAsk","\"\"","body",false,""]]
-[  73.3]    the panel as it stands
-    the panel: {"panel":false,"chosen":"","focus":"BODY","seen":{"contextmenu":1,"pointerdown":1,"mousedown":1,"auxclick":1,"shell":0},"snap":null,"lastCopy":null}
+[  35.6] macOS 15.8.2, pywebview ?, remedy monitor_off
+[  49.8] other apps' windows over the app's own window (a press under one of them never reaches the page): ['Spotlight (pid 436) layer 25 at [815, 0, 31, 24]', 'Control Center (pid 336) layer 25 at [846, 0, 34, 24]', 'Control Center (pid 336) layer 25 at [880, 0, 144, 24]', 'UserNotificationCenter (pid 1646) layer 8 at [382, 104, 260, 248]']
+[  63.9]    the first start's card (before the note): answered: Not now
+[  74.4] sticky notes on the page: 1
+[  75.3] the note: {"x0":137.80416870117188,"x1":160.86936950683594,"y":138.68143463134766,"start":[100.80451965332031,138.8777847290039],"text":"Alpha beta gamma delta"}
+[  75.3]    under the pointer where the choosing starts: div.sn-body (in the note)
+[  75.3] 1. 'beta' chosen with the pointer (a real press, drag and release)
+[  77.3]    after choosing
+    the page heard: [[251,"pointerdown",0,"div.sn-body","\"\"","div.sn-body",false,""],[254,"mousedown",0,"div.sn-body","\"\"","div.sn-body",false,""],[256,"selectionchange","","#text","\"\"","div.sn-body",false,""],[430,"selectionchange","","#text","\"b\"","div.sn-body",false,""],[733,"selectionchange","","#text","\"be\"","div.sn-body",false,""],[880,"selectionchange","","#text","\"bet\"","div.sn-body",false,""],[1136,"selectionchange","","#text","\"beta\"","div.sn-body",false,""],[1245,"pointerup",0,"div.sn-body","\"beta\"","div.sn-body",false,""],[1245,"mouseup",0,"div.sn-body","\"beta\"","div.sn-body",false,""],[1245,"click",0,"div.sn-body","\"beta\"","div.sn-body",false,""]]
+[  77.3]    chosen now: 'beta'
+[  77.3] 2. the right button pressed on 'beta'
+[  77.3]    under the pointer: div.sn-body (in the note)
+[  79.1]    after the right press
+    the page heard: [[2254,"pointerdown",2,"div.sn-body","\"beta\"","div.sn-body",true,"prevented"],[2255,"contextmenu",2,"div.sn-body","\"beta\"","div.sn-body",true,"prevented"],[2380,"pointerup",2,"div.sn-body","\"beta\"","div.sn-body",true,""],[2380,"auxclick",2,"div.sn-body","\"beta\"","div.sn-body",true,""]]
+[  79.2]    the panel as it stands
+    the panel: {"panel":true,"chosen":"beta","focus":"sn-body","seen":{"contextmenu":1,"pointerdown":1,"mousedown":0,"auxclick":1,"shell":0},"snap":{"text":"beta","at":1796750062576},"lastCopy":null,"rows":[{"t":"Undo","off":false,"x":259,"y":166},{"t":"Redo","off":false,"x":259,"y":202},{"t":"Cut","off":false,"x":259,"y":247},{"t":"Copy","off":false,"x":259,"y":283},{"t":"Paste","off":false,"x":259,"y":319},{"t":"Paste as plain text","off":false,"x":259,"y":355},{"t":"Select all","off":false,"x":259,"y":400},{"t":"Copy the whole field","off":false,"x":259,"y":436},{"t":"Clear the field","off":false,"x":259,"y":472}],"at":[149,138]}
     the Mac's clipboard: '(the clipboard before)'
     the app was asked: nothing
-[  74.2] 3. the right button pressed at the start of the note, nothing chosen there
-[  75.9]    after the right press
-    the page heard: [[5165,"pointerdown",2,"div#secAsk","\"\"","body",false,""],[5166,"mousedown",2,"div#secAsk","\"\"","body",false,""],[5172,"contextmenu",2,"div#secAsk","\"\"","body",false,""],[5289,"pointerup",2,"div#secAsk","\"\"","body",false,""],[5289,"mouseup",2,"div#secAsk","\"\"","body",false,""],[5289,"auxclick",2,"div#secAsk","\"\"","body",false,""]]
-[  75.9]    the panel as it stands
-    the panel: {"panel":false,"chosen":"","focus":"BODY","seen":{"contextmenu":2,"pointerdown":2,"mousedown":2,"auxclick":2,"shell":0},"snap":null,"lastCopy":null}
+[  79.2]   pressing Copy with the pointer (it is offered)
+[  80.7]    after pressing Copy
+    the page heard: [[4057,"pointerdown",0,"button.cd-em-row","\"beta\"","div.sn-body",true,""],[4058,"mousedown",0,"button.cd-em-row","\"beta\"","div.sn-body",true,""],[4182,"pointerup",0,"button.cd-em-row","\"beta\"","div.sn-body",true,""],[4182,"mouseup",0,"button.cd-em-row","\"beta\"","div.sn-body",true,""],[4182,"click",0,"button.cd-em-row","\"beta\"","div.sn-body",true,""],[4187,"focusout","","div.sn-body","\"beta\"","body",true,""],[4191,"focusin","","textarea","\"beta\"","textarea",true,""],[4191,"copy","","textarea","\"beta\"","textarea",true,""],[4201,"focusin","","div.sn-body","\"\"","div.sn-body",true,""],[4206,"selectionchange","","#text","\"beta\"","div.sn-body",false,""]]
+[  80.7]    after Copy
+    the panel: {"panel":false,"chosen":"beta","focus":"sn-body","seen":{"contextmenu":1,"pointerdown":1,"mousedown":0,"auxclick":1,"shell":0},"snap":{"text":"beta","at":1796750062576},"lastCopy":{"how":"app","n":4}}
+    the Mac's clipboard: 'beta'
+    the app was asked: write_clipboard('beta')
+[  81.5] 3. the right button pressed at the start of the note, nothing chosen there
+[  81.5]    under the pointer: div.sn-body (in the note)
+[  83.2]    after the right press
+    the page heard: [[6402,"pointerdown",2,"div.sn-body","\"beta\"","div.sn-body",true,"prevented"],[6404,"contextmenu",2,"div.sn-body","\"Alpha\"","div.sn-body",true,"prevented"],[6404,"selectionchange","","#text","\"Alpha\"","div.sn-body",true,""],[6508,"pointerup",2,"div.sn-body","\"Alpha\"","div.sn-body",true,""],[6508,"auxclick",2,"div.sn-body","\"Alpha\"","div.sn-body",true,""]]
+[  83.2]    the panel as it stands
+    the panel: {"panel":true,"chosen":"Alpha","focus":"sn-body","seen":{"contextmenu":2,"pointerdown":2,"mousedown":0,"auxclick":2,"shell":0},"snap":{"text":"beta","at":1796750066724},"lastCopy":{"how":"app","n":4},"rows":[{"t":"Undo","off":false,"x":210,"y":166},{"t":"Redo","off":false,"x":210,"y":202},{"t":"Cut","off":false,"x":210,"y":247},{"t":"Copy","off":false,"x":210,"y":283},{"t":"Paste","off":false,"x":210,"y":319},{"t":"Paste as plain text","off":false,"x":210,"y":355},{"t":"Select all","off":false,"x":210,"y":400},{"t":"Copy the whole field","off":false,"x":210,"y":436},{"t":"Clear the field","off":false,"x":210,"y":472}],"at":[100,138]}
     the Mac's clipboard: '(the clipboard before)'
-    the app was asked: nothing
-[  75.9] the app's watch saw 0 right presses
-[  75.9] calls the page made to the app: none
+    the app was asked: write_clipboard('beta')
+[  83.2]   pressing Copy the whole field with the pointer (it is offered)
+[  84.8]    after pressing Copy the whole field
+    the page heard: [[8127,"pointerdown",0,"span","\"Alpha\"","div.sn-body",true,""],[8128,"mousedown",0,"span","\"Alpha\"","div.sn-body",true,""],[8265,"pointerup",0,"span","\"Alpha\"","div.sn-body",true,""],[8265,"mouseup",0,"span","\"Alpha\"","div.sn-body",true,""],[8265,"click",0,"span","\"Alpha\"","div.sn-body",true,""],[8270,"focusout","","div.sn-body","\"Alpha\"","body",true,""],[8274,"focusin","","textarea","\"Alpha\"","textarea",true,""],[8274,"copy","","textarea","\"Alpha beta gamma delta\"","textarea",true,""],[8282,"focusin","","div.sn-body","\"\"","div.sn-body",true,""],[8285,"selectionchange","","#text","\"Alpha\"","div.sn-body",false,""]]
+[  84.8]    after Copy the whole field
+    the panel: {"panel":false,"chosen":"Alpha","focus":"sn-body","seen":{"contextmenu":2,"pointerdown":2,"mousedown":0,"auxclick":2,"shell":0},"snap":{"text":"beta","at":1796750066724},"lastCopy":{"how":"app","n":22}}
+    the Mac's clipboard: 'Alpha beta gamma delta'
+    the app was asked: write_clipboard('beta') | write_clipboard('Alpha beta gamma delta')
+[  84.8] the app's watch saw 0 right presses
+[  84.8] calls the page made to the app: write_clipboard('beta') | write_clipboard('Alpha beta gamma delta')
