@@ -11,7 +11,8 @@
 "use strict";
 var W=window,D=document;if(W.__r440)return;W.__r440=1;
 function phx(){return !!D.getElementById("phaistos-run")||!!W.__phaistos;}
-var ORDER=["instrumenta","build","fabrica"];
+/* 8.40: Opes stands first in the Council (modules/r437.js); the Workshop keeps Adamas, then Fabrica */
+var ORDER=["build","fabrica"];
 function dock(){return D.querySelector(".dock");}
 function makeLabel(d){var ls=d.querySelectorAll(".grp-label");
   for(var i=0;i<ls.length;i++){var t=(ls[i].getAttribute("data-r431")||ls[i].textContent||"").trim();if(/^make\b/i.test(t))return ls[i];}return null;}

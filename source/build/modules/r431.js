@@ -38,6 +38,14 @@ var W=window,D=document;
 function S6(){try{if(!state.v6||typeof state.v6!=="object")state.v6={};return state.v6;}catch(e){W.__r431=W.__r431||{};return W.__r431;}}
 function keep(){try{saveState();}catch(e){}}
 function phx(){return !!D.getElementById("phaistos-run")||!!W.__phaistos;}
+/* 8.40, her words (8 December 2026): "Please improve and change the "Keep, Minds, Work and Make" to better reflect the pages that they
+   cover and better match the rest of Ingenium. Right now the titles as they stand are very plain and basic"; and, the same day, "While I
+   like the new Latin names but I think that the new section names should be in English instead of Latin to make navigating the app
+   easier." Each group keeps its key (data-r431, its fold kept under the same name) and shows the English of the Latin names she liked:
+   Archive (Ingenia and Memoria: what is kept), Council (Opes, Mentes and Concordia: the minds consulted, their means and their
+   agreement), Writing Room (Lector and Vocatio: where the papers are written) and Workshop (Adamas and Fabrica). They are read in the
+   language chosen (lang/*.json). modules/r437.js makes the first three. */
+var SHOWN={Keep:"Archive",Minds:"Council",Work:"Writing Room",Make:"Workshop"};
 var GROUPS=[{name:"Make",re:/^\s*make\s*$/i,key:"makeFolded",ing:true},
   {name:"Learn",re:/^\s*learn\s*$/i,key:"learnFolded",ing:true},
   {name:"Your models",re:/^\s*your models\s*$/i,key:"modelsFolded",box:"dockModels"}];
@@ -58,9 +66,9 @@ function tint(dots,g){var b=D.getElementById(g.box);if(!b)return;var sws=b.query
     var c=cs.backgroundImage&&cs.backgroundImage!=="none"?cs.backgroundImage:cs.backgroundColor;if(!c||c==="rgba(0, 0, 0, 0)"){dt.classList.remove("mc");return;}
     if(dt.style.getPropertyValue("--dc")!==c)dt.style.setProperty("--dc",c);dt.classList.add("mc");});}
 function wire(g){if(g.ing&&phx())return;var lab=labelOf(g);if(!lab||lab.classList.contains("ing-fold2"))return;
-  var name=lab.textContent.trim();lab.setAttribute("data-r431",name);lab.classList.add("ing-fold2");lab.setAttribute("role","button");lab.tabIndex=0;
-  lab.title="Fold "+name+" away, or show it again";
-  lab.innerHTML="";var t=D.createElement("span");t.textContent=name;lab.appendChild(t);var c=D.createElement("span");c.className="chev";c.textContent="▾";lab.appendChild(c);
+  var name=(lab.getAttribute("data-r431")||lab.textContent).trim(),shown=(!phx()&&SHOWN[name])||name;lab.setAttribute("data-r431",name);lab.classList.add("ing-fold2");lab.setAttribute("role","button");lab.tabIndex=0;
+  lab.title="Fold "+shown+" away, or show it again";
+  lab.innerHTML="";var t=D.createElement("span");t.textContent=shown;lab.appendChild(t);var c=D.createElement("span");c.className="chev";c.textContent="▾";lab.appendChild(c);
   var dt=D.createElement("span");dt.className="ing-f2-dots";dt.setAttribute("aria-hidden","true");lab.appendChild(dt);
   function toggle(){S6()[g.key]=!S6()[g.key];keep();paint(g,true);}
   lab.addEventListener("click",toggle);lab.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle();}});paint(g,false);}
@@ -77,6 +85,6 @@ function start(){all();setTimeout(all,400);setTimeout(all,1500);setTimeout(all,4
       if(lab&&S6()[g.key]&&!g.box&&items(lab,g).some(function(b){return b.getAttribute("data-page")===p;})){S6()[g.key]=false;keep();paint(g,true);}});}catch(e){}return r;};
     ng.__r431=true;W.go=ng;try{go=ng;}catch(e){}}}catch(e){}}
 if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",function(){setTimeout(start,0);});else setTimeout(start,0);
-W.IngFold2={all:all,groups:GROUPS};
+W.IngFold2={all:all,groups:GROUPS,shown:SHOWN};
 })();
 </script>

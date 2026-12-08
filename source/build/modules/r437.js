@@ -12,16 +12,19 @@
 "use strict";
 var W=window,D=document;if(W.__r437)return;W.__r437=1;
 function phx(){return !!D.getElementById("phaistos-run")||!!W.__phaistos;}
-var SETS=[{name:"Keep",key:"keepFolded",pages:["folders","memoria"]},
-  {name:"Minds",key:"mindsFolded",pages:["models","blend"]},
-  {name:"Work",key:"workFolded",pages:["lector","career"]}];
+/* 8.40 (her words, 8 December 2026): the groups' new names, in English (modules/r431.js, SHOWN), each kept under its key; and "move the
+   Opes page on top of the "Minds" section in Ingenium and place Mentes in the second place and keep Concordia in the third place": Opes
+   leaves the Workshop (Make) for the Council (Minds), first, before Mentes and Concordia (modules/r440.js no longer places it). */
+var SETS=[{name:"Keep",shown:"Archive",key:"keepFolded",pages:["folders","memoria"]},
+  {name:"Minds",shown:"Council",key:"mindsFolded",pages:["instrumenta","models","blend"]},
+  {name:"Work",shown:"Writing Room",key:"workFolded",pages:["lector","career"]}];
 function dock(){return D.querySelector(".dock");}
 function key(d,p){return d.querySelector('.nav-btn[data-page="'+p+'"]');}
 function shown(b){return !!b&&b.style.display!=="none"&&!b.hidden;}
 function studio(d){var ls=d.querySelectorAll(".grp-label");for(var i=0;i<ls.length;i++){var t=ls[i].getAttribute("data-r431")||ls[i].textContent;
   if(/^\s*studio\s*$/i.test(t)||ls[i].getAttribute("data-r437-studio")==="1")return ls[i];}return null;}
 function label(d,s){var l=d.querySelector('.grp-label[data-r437="'+s.name+'"]');if(l)return l;
-  l=D.createElement("div");l.className="grp-label";l.setAttribute("data-r437",s.name);l.setAttribute("data-r431",s.name);l.textContent=s.name;return l;}
+  l=D.createElement("div");l.className="grp-label";l.setAttribute("data-r437",s.name);l.setAttribute("data-r431",s.name);l.textContent=s.shown||s.name;return l;}
 function put(x,after){if(after.nextElementSibling!==x)after.parentNode.insertBefore(x,after.nextSibling);return x;}
 /* Studio's own pages first (Vesta after the Browser), then each pair under its label */
 function arrange(){var d=dock();if(!d||phx())return false;var st=studio(d);if(!st)return false;st.setAttribute("data-r437-studio","1");

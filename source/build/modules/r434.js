@@ -12,7 +12,11 @@
    Ingenium and on the Display panel it makes no sense there and just ruins the aesthetic of the display. I made the same requests for
    Phaistos and still has not been done. I want you to use Clavis and Carpe Diem as inspiration to fix this mess." So the language is
    chosen where Clavis keeps it, in a card of its own in Settings (Everyday's first card here), and nowhere else: the welcome door and
-   the Display panel no longer carry a chooser. Phaistos, made from this page, follows. */
+   the Display panel no longer carry a chooser. Phaistos, made from this page, follows.
+   8.40 (her words, 8 December 2026): "The language chooser for both Ingenium and Phaistos need to be moved to the top bar under the little
+   flag emoji the same way it is done on Carpe Diem or some mixture of how it is done on Clavis but with room to grow". The chooser has
+   moved to the top bar (modules/r441.js): Settings no longer carries its card. This module keeps the rest: the note on the licence and
+   the terms, the models answering in the language chosen, and the parts carried from Carpe Diem speaking its French. */
 #ingLangCard .lg-sel{min-width:180px;max-width:260px}
 #ingLangCard .lg-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 4px}
 #ingLangCard .lg-note{margin-top:8px}
@@ -56,7 +60,7 @@ function ensureLegal(){var other=L.lang()!=="en";LEGAL.forEach(function(id){var 
   if(!n){n=mk("p","small muted lg-legal","This translation is here to help you read it. The English text is the one that applies.");
     var h=c.querySelector("h2,h3");if(h&&h.parentNode===c)c.insertBefore(n,h.nextSibling);else c.insertBefore(n,c.firstChild);}
   n.hidden=!other;});}
-function ensureAll(){try{ensureCard();}catch(e){}try{ensureLegal();}catch(e){}}
+function ensureAll(){try{var c=$("ingLangCard");if(c&&c.parentNode)c.parentNode.removeChild(c);}catch(e){}try{ensureLegal();}catch(e){}}   /* 8.40: no card (modules/r441.js) */
 /* the licence and the terms are drawn after this module starts, and drawn again now and then (each tab of the terms, the permissions), so
    the note is put back whenever one of them stands without it */
 (function(){var pg=$("page-settings"),due=0;if(!pg)return;
@@ -64,7 +68,7 @@ function ensureAll(){try{ensureCard();}catch(e){}try{ensureLegal();}catch(e){}}
     .observe(pg,{childList:true,subtree:true});}catch(e){}})();
 ensureAll();
 W.addEventListener("ing-lang",function(){sync();try{ensureLegal();}catch(e){}});
-var tries=0,iv=setInterval(function(){ensureAll();if(++tries>=20||$("ingLangCard"))clearInterval(iv);},500);
+var tries=0,iv=setInterval(function(){ensureAll();if(++tries>=20)clearInterval(iv);},500);
 
 /* ---------- the models answer in the language chosen ---------- */
 try{var rl=W.ingRulesLayer;if(typeof rl==="function"&&!rl.__r434){var wrapped=function(){var s=rl.apply(this,arguments),c=L.lang(),o=L.info(c);

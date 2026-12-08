@@ -281,6 +281,9 @@ function help(){var P=W.IngHelp&&IngHelp.pages;if(!P||typeof P!=="object")return
 
 /* ================= 5. the Guide: what is new, Folders, the Career Studio, the models ================= */
 var NEW=[
+  ["8.41", "The language key now stands at the end of the top bar and shows the flag of the language in use. Press it to choose another language from a small panel with room for many more. It is the one place to choose: the language card in Settings is gone."],
+  ["8.41", "The side bar's groups have English names that say what each holds: Archive (Ingenia and Memoria), Council (Opes, Mentes and Concordia), Writing Room (Lector and Vocatio) and Workshop (Adamas and Fabrica). A group shows only the pages this edition carries."],
+  ["8.41", "In the Council, Opes now stands first, Mentes second and Concordia third."],
   ["8.40", "Your app library carries Phaistos 3.31: a colour for each kind of key, a sharper Phi in your choice of three golds, rimless medallions on its welcome door and raised cards.", "master"],
   ["8.40", "The editions you give to others no longer carry, in their translations, lines that name your own devices or the Offline Project's apps.", "master"],
   ["8.39", "In the side bar, Make now lists Opes first, Adamas second and Fabrica third.", "fabrica"],

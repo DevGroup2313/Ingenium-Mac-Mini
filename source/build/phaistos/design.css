@@ -1518,3 +1518,44 @@ html[data-phx-pal="blush"] body[data-theme="night"] :is(.btn.primary,.btn.pri,bu
 html[data-phx-pal="blush"] body[data-theme="night"] :is(#displayPanel .seg-btn[aria-pressed="true"],#ihPanel .seg-btn[aria-pressed="true"],#modalBox .seg-btn[aria-pressed="true"],.isc-box .seg-btn[aria-pressed="true"],.pres-menu .seg-btn[aria-pressed="true"],#displayPanel .seg-btn.active,.seg-btn.on,.aib .seg-btn.active,.aib-steps li.on):not(#phx-z){--phx-own:1;--px-sel:linear-gradient(180deg,#802438 0%,#62182a 48%,#48101f 100%);--px-sel-edge:rgba(240,160,175,.25);--px-sel-ink:var(--px-key-gold);--px-sel-drop:#22060c;--px-sel-cast:2,8,18}
 html[data-phx-pal="blush"] body[data-theme="night"] :is(#displayPanel .seg-btn[aria-pressed="true"],#ihPanel .seg-btn[aria-pressed="true"],#modalBox .seg-btn[aria-pressed="true"],.isc-box .seg-btn[aria-pressed="true"],.pres-menu .seg-btn[aria-pressed="true"],#displayPanel .seg-btn.active,.seg-btn.on,.aib .seg-btn.active,.aib-steps li.on):not(#phx-z):not(#phx-z2){--phx-own:1;text-shadow:0 1px 1px rgba(0,0,0,.35) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -1.5px 0 rgba(0,0,0,.25),0 2px 0 #22060c,0 6px 12px rgba(2,8,18,.5),0 12px 22px rgba(2,8,18,.36) !important}
 @media (prefers-reduced-motion:reduce){html body :is(#addNote,.cc-new,#chatNew,#aiNew,#mmAtlas .mmb-key2.primary,#memRoomCard .mr-primary,#chatSend,.phx-ask-send,#runBtn,#fmGo,.rm-next,#knHead .btn.primary,#bkMake,#rpCard .btn.primary,#cuHead .cu-key.primary,#secCard .sc-key.pri):not(#phx-z):not(#phx-z2):hover,html body :is(#addNote,.cc-new,#chatNew,#aiNew,#mmAtlas .mmb-key2.primary,#memRoomCard .mr-primary,#chatSend,.phx-ask-send,#runBtn,#fmGo,.rm-next,#knHead .btn.primary,#bkMake,#rpCard .btn.primary,#cuHead .cu-key.primary,#secCard .sc-key.pri):not(#phx-z):not(#phx-z2):active{transform:none !important}}
+
+/* ================= 3.32 (8 December 2026): the send key on Home, the name in the Phi's gold, the footer's two lines =================
+   Every colour here is a metal variable or a palette colour already in the page; no purple. Each rule says what it answers. */
+
+/* 1. The send key of Home's welcome box, in the logo's own gold. Her words (8 December 2026): "I also really don't like this awful peach
+   colour and dark bronze colour of the send button on the little chatbox on the Home page's 3D header card. Please change it to the same
+   gold as the logo and title." The key keeps the shape, the lift, the rise under the pointer and the press every main key has (3.31's kinds
+   of keys read --k-t, --k-m, --k-b for its face, --k-e for its rim, --k-d for its lip and --k-i for its arrow); only those colours change,
+   to the metal chosen in Display, the very gold of the Phi (Royal, Champagne, Antique or Silver), by day and by night. Night painted the
+   arrow in the gold of the lettering (--px-key-gold), which would vanish on a gold face: it is the metal's own dark ink, as by day.
+   The other Send keys keep their apricot. */
+html body .phx-atrium .phx-ask-send:not(#phx-z):not(#phx-z2):not(#phx-z3),
+html body[data-theme="night"] .phx-atrium .phx-ask-send:not(#phx-z):not(#phx-z2):not(#phx-z3),
+html[data-phx-pal="blush"] body[data-theme="night"] .phx-atrium .phx-ask-send:not(#phx-z):not(#phx-z2):not(#phx-z3){
+  --k-t:var(--px-au-hi,#e8c162);--k-m:var(--px-au,#cfa03c);--k-b:var(--px-au-mid,#b5872b);--k-e:var(--px-au-deep,#9c6f1e);
+  --k-d:var(--px-au-deep,#9c6f1e);--k-i:var(--px-au-ink,#59390a);--k-c:89,57,10;
+  color:var(--px-au-ink,#59390a) !important;-webkit-text-fill-color:var(--px-au-ink,#59390a) !important;text-shadow:0 1px 0 rgba(255,244,214,.45) !important}
+
+/* 2. PHAISTOS in the Phi's own gold. Her words (8 December 2026): "Also, the logo and title text colour for Phaistos look inconsistent, I
+   want you to fix that as well." The name beside the Phi (the top bar, the welcome door, the lockups, the name under the Phi at the foot
+   of each page) was navy, wine, cream or dark grey while the Phi is gold. It is now written in the Phi's gold, as the door already writes the names of its profiles (the same gold writing: the metal's
+   light at the top, its deep band below the middle), in the metal chosen in Display. By day a fine white light under the letters and a
+   soft shadow keep them clear on the pale bar; by night a dark shadow lifts them off the navy or the wine. */
+html body .phx-brandname:not(#phx-z),html body #sioStage .phx-mark .phx-word:not(#phx-z),html body .phx-lockup-word:not(#phx-z),
+html body #ingColophon .icol-word:not(#phx-z){
+  background-image:linear-gradient(180deg,var(--px-au-hi,#e8c162) 0%,var(--px-au,#cfa03c) 32%,var(--px-au-deep,#9c6f1e) 72%,var(--px-au-mid,#b5872b) 100%) !important;
+  -webkit-background-clip:text !important;background-clip:text !important;color:transparent !important;-webkit-text-fill-color:transparent !important;
+  text-shadow:none !important;filter:drop-shadow(0 1px 0 rgba(255,255,255,.9)) drop-shadow(0 1.5px 1.2px rgba(80,50,10,.3))}
+html body[data-theme="night"] .phx-brandname:not(#phx-z),html body #sioStage.night .phx-mark .phx-word:not(#phx-z),html body[data-theme="night"] .phx-lockup-word:not(#phx-z),
+html body[data-theme="night"] #ingColophon .icol-word:not(#phx-z){
+  background-image:linear-gradient(180deg,var(--px-au-hi,#e8c162) 0%,var(--px-au,#cfa03c) 42%,var(--px-au-deep,#9c6f1e) 60%,var(--px-au-mid,#b5872b) 100%) !important;
+  filter:drop-shadow(0 1.5px 1px rgba(5,14,31,.6))}
+html[data-phx-pal="blush"] body[data-theme="night"] .phx-brandname:not(#phx-z),html[data-phx-pal="blush"] body #sioStage.night .phx-mark .phx-word:not(#phx-z),
+html[data-phx-pal="blush"] body[data-theme="night"] .phx-lockup-word:not(#phx-z),html[data-phx-pal="blush"] body[data-theme="night"] #ingColophon .icol-word:not(#phx-z){filter:drop-shadow(0 1.5px 1px rgba(18,2,3,.6))}
+
+/* 3. The footer's Local model studio: both thin lines gold in all four looks, the words in the palette's light colour (3.30 at her word).
+   By day the left line was still pale: the colour guard (runtime.js) reads its gold as mustard and dresses it in the palette's pale tint
+   (phx-acc-bg), and the rule that made it gold was weaker than that tint. Both lines are drawn here past it. */
+html body #ingColophon .icol-rule i:not(#phx-z){background:linear-gradient(90deg,rgba(186,158,105,0),var(--px-au,#cfa03c) 55%,var(--px-au-deep,#9c6f1e)) !important;
+  opacity:1 !important;height:1.5px !important;border:0 !important}
+html body #ingColophon .icol-rule i:last-child:not(#phx-z){background:linear-gradient(270deg,rgba(186,158,105,0),var(--px-au,#cfa03c) 55%,var(--px-au-deep,#9c6f1e)) !important}

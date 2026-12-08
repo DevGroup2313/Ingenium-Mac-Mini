@@ -3178,7 +3178,21 @@
 "Nothing needs downloading: each version of Ingenium brings the builds of its sister apps that it was made with.": "Rien à télécharger : chaque version d’Ingenium apporte les versions de ses apps sœurs avec lesquelles elle a été faite.",
 "Ingenia has a folder for Phaistos and Nexus now.": "Ingenia a désormais un dossier pour Phaistos et Nexus.",
 "Ingenia has a folder for Phaistos now.": "Ingenia a désormais un dossier pour Phaistos.",
-"Ingenia has a folder for Nexus now.": "Ingenia a désormais un dossier pour Nexus."
+"Ingenia has a folder for Nexus now.": "Ingenia a désormais un dossier pour Nexus.",
+"Archive": "Archives",
+"Council": "Conseil",
+"Writing Room": "Salle d’écriture",
+"Workshop": "Chantier",
+"Council · your tools": "Conseil · vos outils",
+"Guidance": "Orientation",
+"English": "Anglais",
+"French": "Français",
+"Haitian Creole": "Créole haïtien",
+"Spanish": "Espagnol",
+"Portuguese": "Portugais",
+"Italian": "Italien",
+"Dutch": "Néerlandais",
+"German": "Allemand"
 },
 "g": {
 "Status: {1}. The app needs its engine once before models can run.": "Statut : {1}. L’app a besoin de son moteur une fois avant que les modèles puissent fonctionner.",

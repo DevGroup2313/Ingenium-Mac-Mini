@@ -3186,7 +3186,21 @@
 "Nothing needs downloading: each version of Ingenium brings the builds of its sister apps that it was made with.": "Pa gen anyen pou telechaje: chak vèsyon Ingenium pote vèsyon aplikasyon sè li yo li te fèt avèk yo.",
 "Ingenia has a folder for Phaistos and Nexus now.": "Ingenia gen yon dosye pou Phaistos ak Nexus kounye a.",
 "Ingenia has a folder for Phaistos now.": "Ingenia gen yon dosye pou Phaistos kounye a.",
-"Ingenia has a folder for Nexus now.": "Ingenia gen yon dosye pou Nexus kounye a."
+"Ingenia has a folder for Nexus now.": "Ingenia gen yon dosye pou Nexus kounye a.",
+"Archive": "Achiv",
+"Council": "Konsèy",
+"Writing Room": "Sal ekriti",
+"Workshop": "Chantye",
+"Council · your tools": "Konsèy · zouti ou yo",
+"Guidance": "Oryantasyon",
+"English": "Angle",
+"French": "Fransè",
+"Haitian Creole": "Kreyòl ayisyen",
+"Spanish": "Panyòl",
+"Portuguese": "Pòtigè",
+"Italian": "Italyen",
+"Dutch": "Olandè",
+"German": "Alman"
 },
 "g": {
 "Status: {1}. The app needs its engine once before models can run.": "Estati: {1}. Aplikasyon an bezwen motè li yon fwa anvan modèl yo ka mache.",

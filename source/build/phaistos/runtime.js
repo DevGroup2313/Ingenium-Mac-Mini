@@ -716,25 +716,30 @@
     });
   }
   function heads() {
-    var tm = D.querySelector("#page-models .tr-head"); if (tm) { art(tm, "models", 236); eyebrow(D.querySelector("#page-models .tr-words"), "Minds"); sky(tm, "summit", 51); }
-    var tb = D.querySelector("#page-blend .bx-head"); if (tb) { art(tb, "blend", 236); eyebrow(D.querySelector("#page-blend .bx-words"), "Minds"); sky(tb, "ridge2", 67); }
+    var tm = D.querySelector("#page-models .tr-head"); if (tm) { art(tm, "models", 236); eyebrow(D.querySelector("#page-models .tr-words"), "Council"); sky(tm, "summit", 51); }
+    var tb = D.querySelector("#page-blend .bx-head"); if (tb) { art(tb, "blend", 236); eyebrow(D.querySelector("#page-blend .bx-words"), "Council"); sky(tb, "ridge2", 67); }
     [].forEach.call(D.querySelectorAll("#page-blend .bx-steps li *"), function (e) { if (e.children.length) return; var n = ROMAN[(e.textContent || "").trim()]; if (n) e.textContent = n; });
-    plaque("guide", "guide", "Help"); plaque("settings", "settings", "Help");
+    plaque("guide", "guide", "Guidance"); plaque("settings", "settings", "Guidance");
     /* (the chat box keeps its own small star: no gold drawing in it, at her word) */
   }
   function welcome() {
     var c = D.querySelector("#introDoor .intro-card"); if (!c) return;
     var l = c.querySelector(".intro-lede"); if (l && LEDE && l.textContent !== LEDE) l.textContent = LEDE;
   }
+  /* 3.32, her words (8 December 2026): "I want you to rename the sections for Phaistos' side navigation's bar section as well."
+     Then, the same day: "While I like the new Latin names but I think that the new section names should be in English instead of
+     Latin to make navigating the app easier." The groups take the English names Ingenium's take: Studio (Chat, Code and the Browser,
+     the name this group has in Ingenium; it read Talk), Council (Mentes, Concordia and Opes, as in Ingenium; it read Minds) and Guidance
+     (the Guide and Settings; it read Help). The headings that name a group (heads() below) say the same. */
   function groups() {
     var dock = D.querySelector(".dock"); if (!dock) return;
     [].forEach.call(dock.querySelectorAll(".nav-btn[data-page]"), function (b) { var v = KEEP[b.getAttribute("data-page")] ? "" : "none"; if (b.style.display !== v) b.style.display = v; });
-    [].forEach.call(dock.querySelectorAll(".grp-label"), function (l) { var t = l.textContent.trim(); if (t === "Studio") l.textContent = "Talk"; else if (t === "Learn") l.textContent = "Help"; });
+    [].forEach.call(dock.querySelectorAll(".grp-label"), function (l) { var t = l.textContent.trim(); if (t === "Talk") l.textContent = "Studio"; else if (t === "Learn" || t === "Help") l.textContent = "Guidance"; });
     /* Home stands first, above the groups */
     var hm = dock.querySelector('.nav-btn[data-page="home"]'), fl = dock.querySelector(".grp-label");
     if (hm && fl && hm.compareDocumentPosition(fl) & Node.DOCUMENT_POSITION_PRECEDING) fl.parentNode.insertBefore(hm, fl);
     var m = dock.querySelector('.nav-btn[data-page="models"]');
-    if (m && !dock.querySelector(".ph-minds")) { var lab = D.createElement("div"); lab.className = "grp-label ph-minds"; lab.textContent = "Minds"; m.parentNode.insertBefore(lab, m); }
+    if (m && !dock.querySelector(".ph-minds")) { var lab = D.createElement("div"); lab.className = "grp-label ph-minds"; lab.textContent = "Council"; m.parentNode.insertBefore(lab, m); }
     [].forEach.call(dock.querySelectorAll(".grp-label"), function (l) {
       var e = l.nextElementSibling, seen = false;
       while (e && !e.classList.contains("grp-label")) { if (e.style.display !== "none" && e.classList.contains("nav-btn") && e.getAttribute("data-page")) seen = true; e = e.nextElementSibling; }
