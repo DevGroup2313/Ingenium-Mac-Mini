@@ -293,6 +293,27 @@ def press_row(p, name):
     return False
 
 
+def answer_asks(label):
+    """The first start's card ("Protect your work first", #secAsk) rises over the whole page a while after Home shows, once the door
+    and the tour are gone (8 December 2026: the first run of this probe pressed that card, not the note). Answer it with Not now."""
+    said = []
+    for _ in range(4):
+        left = js("""(function(){var s=document.getElementById('secAsk');if(!s||s.hidden||!s.getClientRects().length)return 'none';var ks=[].slice.call(s.querySelectorAll('button'));
+          var k=ks.find(function(b){return /not now|later|skip|without|no thanks|continue/i.test(b.textContent);});if(k){var t=k.textContent.trim();k.click();return 'answered: '+t.slice(0,40);}s.hidden=true;return 'hidden';})()""")
+        if left in (None, "none"):
+            break
+        said.append(left)
+        time.sleep(1.2)
+    if said:
+        say("   the first start's card (%s): %s" % (label, "; ".join(said)))
+
+
+def under(x, y):
+    """What the page has at a point (the topmost element there), to be sure a press lands on the note."""
+    return js("""(function(){var e=document.elementFromPoint(%f,%f);if(!e)return 'nothing';var c=e.closest('.sticky-note');
+      return e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(e.className&&typeof e.className==='string'?'.'+e.className.trim().split(/\\s+/).join('.'):'')+(c?' (in the note)':' (NOT in the note)');})()""" % (x, y))
+
+
 def main():
     import platform
     say("macOS %s, pywebview %s, remedy %s" % (platform.mac_ver()[0], getattr(webview, "__version__", "?"), FIX or "none"))
@@ -327,16 +348,16 @@ def main():
     time.sleep(0.4)
     js("""(function(){var k=[].slice.call(document.querySelectorAll('button')).find(function(x){return x.offsetParent&&/^\\s*I agree\\s*$/i.test(x.innerText);});if(k)k.click();return true;})()""")
     time.sleep(3)
-    for _ in range(3):
-        left = js("""(function(){var s=document.getElementById('secAsk');if(!s||s.hidden||!s.getClientRects().length)return 'none';var ks=[].slice.call(s.querySelectorAll('button'));
-          var k=ks.find(function(b){return /not now|later|skip|without|no thanks|continue/i.test(b.textContent);});if(k){var t=k.textContent.trim();k.click();return 'answered: '+t.slice(0,40);}s.hidden=true;return 'hidden';})()""")
-        time.sleep(1.5)
-        if left == "none":
-            break
+    answer_asks("after the agreement")
     js("""(function(){var o=document.querySelector('.sio-orb[data-p="owner"]');if(o){o.click();return true;}var k=[].slice.call(document.querySelectorAll('button')).find(function(x){return x.textContent.trim()==='Enter'&&x.offsetParent;});if(k)k.click();return true;})()""")
     time.sleep(4)
     js("(function(){try{tourEnd();}catch(e){}try{go('guide');}catch(e){}return true;})()")
     time.sleep(3)
+    for _ in range(6):
+        if js("!!document.getElementById('secAsk')") or js("document.body.classList.contains('intro-open')||document.body.classList.contains('touring')"):
+            answer_asks("before the note")
+        time.sleep(1.0)
+    answer_asks("before the note")
     # a new sticky note, as she makes one: Schedae's key, New note, the panel put away
     js("(function(){var k=document.getElementById('fabNote');if(k)k.click();return true;})()")
     time.sleep(1.5)
@@ -363,6 +384,8 @@ def main():
     js(LOG)
     if FIX in FIXES:
         say("the remedy laid on the page: %s" % js(FIXES[FIX]))
+    answer_asks("before choosing words")
+    say("   under the pointer where the choosing starts: %s" % under(w["x0"], w["y"]))
     board_set("(the clipboard before)")
     a = page_to_screen(w["x0"], w["y"])
     b = page_to_screen(w["x1"], w["y"])
@@ -372,6 +395,8 @@ def main():
     heard("   after choosing")
     say("   chosen now: %r" % js("String(getSelection())"))
     say("2. the right button pressed on 'beta'")
+    answer_asks("before the right press")
+    say("   under the pointer: %s" % under((w["x0"] + w["x1"]) / 2, w["y"]))
     mid = page_to_screen((w["x0"] + w["x1"]) / 2, w["y"])
     right(*mid)
     time.sleep(1.4)
@@ -386,6 +411,8 @@ def main():
     time.sleep(0.8)
     board_set("(the clipboard before)")
     say("3. the right button pressed at the start of the note, nothing chosen there")
+    answer_asks("before the second right press")
+    say("   under the pointer: %s" % under(w["start"][0], w["start"][1]))
     s0 = page_to_screen(w["start"][0], w["start"][1])
     right(*s0)
     time.sleep(1.4)
