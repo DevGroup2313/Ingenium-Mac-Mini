@@ -1559,3 +1559,14 @@ html[data-phx-pal="blush"] body[data-theme="night"] .phx-lockup-word:not(#phx-z)
 html body #ingColophon .icol-rule i:not(#phx-z){background:linear-gradient(90deg,rgba(186,158,105,0),var(--px-au,#cfa03c) 55%,var(--px-au-deep,#9c6f1e)) !important;
   opacity:1 !important;height:1.5px !important;border:0 !important}
 html body #ingColophon .icol-rule i:last-child:not(#phx-z){background:linear-gradient(270deg,rgba(186,158,105,0),var(--px-au,#cfa03c) 55%,var(--px-au-deep,#9c6f1e)) !important}
+
+/* 3.33: the welcome door by night. Her words (8 December 2026): "Phaistos also has a lot of bugs on Night mode, please make fix". The
+   door's greeting and the line under it kept their day inks by night, a deep blue on the night door (about 1.5 to 1, in both palettes):
+   they could not be read. By night they take the night's own inks, as the greeting on Home does */
+html body #sioStage.night .phx-hello:not(#phx-z){--phx-own:1;color:var(--ink-1) !important}
+html body #sioStage.night .phx-sub:not(#phx-z){--phx-own:1;color:var(--ink-2) !important}
+/* 3.33: a ring shows round a key only while the keyboard is in use (Tab), never with the pointer or a finger (runtime.js sets
+   data-phx-kb). Her rule: no rings round a key in use */
+html:not([data-phx-kb]) body :focus-visible:not(input):not(textarea):not(select):not([contenteditable="true"]){outline:0 !important}
+/* 3.33: Opes's steps (the page once named Instrumenta) by night in Light blue: their small words a little lighter (about 4.2 to 1 before, about 5 to 1 now) */
+html:not([data-phx-pal="blush"]) body[data-theme="night"] .sks-step small:not(#phx-z){--phx-own:1;color:#9db1cb !important}

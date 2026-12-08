@@ -949,6 +949,12 @@
     /* the sign-in's own words change without new nodes now and then (a greeting at a new hour): the head is read again each second */
     setInterval(function () { try { court(); } catch (e) {} try { browserMark(); } catch (e) {} try { custodiaMark(); } catch (e) {} }, 500);
     W.addEventListener("resize", function () { try { court(); } catch (e) {} });
+    /* 3.33: a ring round a key only while the keyboard is in use: Tab turns the rings on, the pointer or a finger turns them off
+       (design.css). Her rule: no rings round a key in use. The terms sheet put its chosen tab in focus as it opened, and the browser
+       drew a gold ring round it */
+    var H = D.documentElement;
+    D.addEventListener("keydown", function (e) { if (e.key === "Tab" && !H.hasAttribute("data-phx-kb")) H.setAttribute("data-phx-kb", ""); }, true);
+    D.addEventListener("pointerdown", function () { if (H.hasAttribute("data-phx-kb")) H.removeAttribute("data-phx-kb"); }, true);
   }
   if (D.body) start(); else D.addEventListener("DOMContentLoaded", start);
   W.PhxLogoKey = function (size, label) { return goldLogo(size || 34, label || "Phaistos"); };   /* 3.14: the browser's head (r428) */

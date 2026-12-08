@@ -281,6 +281,12 @@ function help(){var P=W.IngHelp&&IngHelp.pages;if(!P||typeof P!=="object")return
 
 /* ================= 5. the Guide: what is new, Folders, the Career Studio, the models ================= */
 var NEW=[
+  ["8.42", "The panels that open from the chat box (the + menu, the model menu, Effort and Context) now pop out of the box as they open, and the row under the pointer rises with the signature lift on a face of light lavender, no longer plain white. By Night it keeps the night's raised face."],
+  ["8.42", "Tabula: the Comments panel and each document's Header and Footer now take the night's colours by Night, and the comment cards rise under the pointer as the sticky notes' menu does.", "desk"],
+  ["8.42", "Tabula no longer shows an empty Header and Footer on a document opened from your device. A Header or Footer with words or a picture in it stays.", "desk"],
+  ["8.42", "Tabula: a key at the right end of the bar of Write, Documents, Daily and Conversations folds the bar away, and Show bar, at the right of the ribbon's tabs, brings it back. The grey strip at the top of Tabula is gone.", "desk"],
+  ["8.42", "Clavis's Desk now takes Tabula from the same list of fixes as Ingenium, so a Tabula fix made once reaches both.", "master"],
+  ["8.42", "Your app library carries Clavis 192, whose Desk now carries Tabula with every fix, and Phaistos 3.33: its welcome door's greeting readable by Night, no ring left round a key pressed with the pointer, and the chat box's panels raised in its own pastel.", "master"],
   ["8.41", "The language key now stands at the end of the top bar and shows the flag of the language in use. Press it to choose another language from a small panel with room for many more. It is the one place to choose: the language card in Settings is gone."],
   ["8.41", "The side bar's groups have English names that say what each holds: Archive (Ingenia and Memoria), Council (Opes, Mentes and Concordia), Writing Room (Lector and Vocatio) and Workshop (Adamas and Fabrica). A group shows only the pages this edition carries."],
   ["8.41", "In the Council, Opes now stands first, Mentes second and Concordia third."],

@@ -1881,41 +1881,18 @@ _apps = ""
 # 6.27: only the editions with the five apps carry them (the master and full editions; editions.carries_desk)
 for _name in (("tabula", "abacus", "slides", "scriba", "fontes") if editions.carries_desk(ED) else ()):  # R123: Imago (slides), Scriba and Fontes too
     _html = open(os.path.join(HERE, "apps", _name + ".html"), encoding="utf-8").read()
-    if _name == "tabula":  # R124: Tabula keeps every part of a document when it autosaves or moves (apps/tabula_patch.py)
+    if _name == "tabula":  # R124 to 6.8.1, and 8.42: every fix Tabula has had, in order, in one list (apps/tabula_chain.py):
+        # R124 every part of a document kept; R127 a thesis of 100,000 words; R128 paragraphs that run on across pages; R129 the
+        # raised pages; R130 footnotes at each page's foot; R132 the larger store; 6.8.1 no "Header" and "Footer" words in its
+        # files, and a ribbon that works at the first press; 8.42 the Comments and the Header and Footer by night, raised comment
+        # cards, no empty Header or Footer on a file opened from the device, the bar of Write, Documents, Daily and Conversations
+        # folding away, and no grey strip at the top. Her words (8 December 2026): "I want the Tabula fixes to be applied to all
+        # of my apps and editions that carry Tabula across the board, not just limited to Ingenium's Tabula." Clavis takes its
+        # Desk's Tabula from the same list (its tools/tabula_from_ingenium.py), so a fix made once reaches every Tabula.
         import importlib.util as _ilu
-        _tp = _ilu.spec_from_file_location("tabula_patch", os.path.join(HERE, "apps", "tabula_patch.py"))
-        _tpm = _ilu.module_from_spec(_tp); _tp.loader.exec_module(_tpm)
-        _html = _tpm.patch(_html)
-        # R127: and holds a thesis of 100,000 words, by Inkwell 7.44's recipe (apps/tabula_big_patch.py)
-        _tb = _ilu.spec_from_file_location("tabula_big_patch", os.path.join(HERE, "apps", "tabula_big_patch.py"))
-        _tbm = _ilu.module_from_spec(_tb); _tb.loader.exec_module(_tbm)
-        _html = _tbm.patch(_html)
-        # R128: its paragraphs run on across pages, and a note no longer lays out the whole thesis, by Inkwell 7.45's recipe
-        # (apps/tabula_flow_patch.py)
-        _tf = _ilu.spec_from_file_location("tabula_flow_patch", os.path.join(HERE, "apps", "tabula_flow_patch.py"))
-        _tfm = _ilu.module_from_spec(_tf); _tf.loader.exec_module(_tfm)
-        _html = _tfm.patch(_html)
-        # R129: and keeps its raised pages and 3D notes key when it stands alone (apps/tabula_look_patch.py)
-        _tl = _ilu.spec_from_file_location("tabula_look_patch", os.path.join(HERE, "apps", "tabula_look_patch.py"))
-        _tlm = _ilu.module_from_spec(_tl); _tl.loader.exec_module(_tlm)
-        _html = _tlm.patch(_html)
-        # R130: its footnotes as Word sets them, at each page's foot, by Inkwell 7.48's recipe (apps/tabula_notes_patch.py)
-        _tn = _ilu.spec_from_file_location("tabula_notes_patch", os.path.join(HERE, "apps", "tabula_notes_patch.py"))
-        _tnm = _ilu.module_from_spec(_tn); _tn.loader.exec_module(_tnm)
-        _html = _tnm.patch(_html)
-        # R132: room to grow: autosave up to 256 MB in the larger store, the small store left to the desk (apps/tabula_room_patch.py)
-        _tr = _ilu.spec_from_file_location("tabula_room_patch", os.path.join(HERE, "apps", "tabula_room_patch.py"))
-        _trm = _ilu.module_from_spec(_tr); _tr.loader.exec_module(_trm)
-        _html = _trm.patch(_html)
-        # 6.8.1: its PDF and Word files carry no "Header" and "Footer" labels (apps/tabula_hf_patch.py)
-        _th = _ilu.spec_from_file_location("tabula_hf_patch", os.path.join(HERE, "apps", "tabula_hf_patch.py"))
-        _thm = _ilu.module_from_spec(_th); _th.loader.exec_module(_thm)
-        _html = _thm.patch(_html)
-        # 6.8.1: its colours, sizes and Grow and Shrink land at the first press, on selected words and on the words typed
-        # next (apps/tabula_ribbon_patch.py)
-        _tr2 = _ilu.spec_from_file_location("tabula_ribbon_patch", os.path.join(HERE, "apps", "tabula_ribbon_patch.py"))
-        _tr2m = _ilu.module_from_spec(_tr2); _tr2.loader.exec_module(_tr2m)
-        _html = _tr2m.patch(_html)
+        _tc = _ilu.spec_from_file_location("tabula_chain", os.path.join(HERE, "apps", "tabula_chain.py"))
+        _tcm = _ilu.module_from_spec(_tc); _tc.loader.exec_module(_tcm)
+        _html = _tcm.patch_all(_html)
     if _name == "slides":  # 6.8.1: Imago's size list sets the size chosen, on selected words and on those typed next (apps/imago_ribbon_patch.py)
         import importlib.util as _ilu
         _ir = _ilu.spec_from_file_location("imago_ribbon_patch", os.path.join(HERE, "apps", "imago_ribbon_patch.py"))
