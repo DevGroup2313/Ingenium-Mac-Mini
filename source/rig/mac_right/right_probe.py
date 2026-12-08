@@ -308,6 +308,15 @@ def main():
         return True
     on_main(front)
     time.sleep(1.5)
+
+    def others():
+        import Quartz
+        win, page = native()
+        info = Quartz.CGWindowListCopyWindowInfo(Quartz.kCGWindowListOptionOnScreenAboveWindow, int(win.windowNumber())) or []
+        return ["%s (pid %s) layer %s at %s" % (w.get("kCGWindowOwnerName"), w.get("kCGWindowOwnerPID"), w.get("kCGWindowLayer"),
+                                                 [int((w.get("kCGWindowBounds") or {}).get(k, 0)) for k in ("X", "Y", "Width", "Height")])
+                for w in info if not (int(w.get("kCGWindowLayer", 0)) >= 20 and float((w.get("kCGWindowBounds") or {}).get("Width", 0)) >= 1000)]
+    say("other apps' windows over the app's own window (a press under one of them never reaches the page): %s" % on_main(others))
     if FIX != "monitor_off":
         say("the app's watch on the right button: %s" % monitor_on())
     if not until("window.__ingReady===true", 900, 1.0):

@@ -26,6 +26,12 @@ The fourth form (8 December 2026) names that window (its owner, its name, its la
 each step (opaque or not, its background's alpha, the page's own background), and tries four remedies about what the window shows where
 the page is clear: the page's own background drawn again (opaque), the window made opaque (winopaque), the tab host's frame given a
 solid ground of its own (frame), and the page's own ground made solid by the page (ground).
+What the fourth form found (8 December 2026): window 23 is not the app's, nor made by the browser's opening. It belongs to the Mac's
+UserNotificationCenter (a system dialog, 260 by 248 points, layer 8) and stood on the runner's screen from the first run of the day, over
+the middle of the screen: the browser Home's seal, where the phases moved the pointer, lay under it, while the side bar's Chat key of
+phase A did not. So the third form's finding was the runner's own dialog, not the app. The fifth form (8 December 2026) names any other
+app's window over the page at the start (and reads its words and keys where the Mac lets it), and moves the pointer only over a key of
+the page that no other window covers.
 """
 import functools
 import http.server
@@ -348,15 +354,96 @@ window.__probeState=function(sel){var e=document.querySelector('[data-probe-on]'
   deepestHovered:deep?(deep.tagName.toLowerCase()+(deep.id?'#'+deep.id:'')):null,hasFocus:document.hasFocus(),visibility:document.visibilityState});};return true;})()"""
 
 
+def free_at(px, py):
+    """8 December 2026: whether the computer finds the app's own window at this point of the page (no other app's window over it)"""
+    def f():
+        import AppKit
+        win, page = native()
+        yy = py if page.isFlipped() else page.bounds().size.height - py
+        p = page.convertPoint_toView_(AppKit.NSMakePoint(px, yy), None)
+        sp = win.convertRectToScreen_(AppKit.NSMakeRect(p.x, p.y, 0, 0)).origin
+        return int(AppKit.NSWindow.windowNumberAtPoint_belowWindowWithWindowNumber_(sp, 0)) == int(win.windowNumber())
+    return bool(on_main(f))
+
+
 def target_rect(sel):
     # 7 December 2026: the first element that can be seen (the first in the page's order may be a hidden one, which is why the real
-    # page's phases found "nothing on the page" in the first run), marked so that every later phase moves over the same one
-    r = js("(function(sel){var e=document.querySelector('[data-probe-on]');function seen(x){var r=x.getBoundingClientRect();"
-           "return r.width>=8&&r.height>=8&&getComputedStyle(x).visibility!=='hidden';}"
-           "if(!e||!e.matches(sel)||!seen(e)){[].forEach.call(document.querySelectorAll('[data-probe-on]'),function(x){x.removeAttribute('data-probe-on');});"
-           "e=[].slice.call(document.querySelectorAll(sel)).find(seen)||null;if(e)e.setAttribute('data-probe-on','1');}"
-           "if(!e)return null;var r=e.getBoundingClientRect();return JSON.stringify([r.left,r.top,r.width,r.height]);})(%s)" % json.dumps(sel))
-    return json.loads(r) if r else None
+    # page's phases found "nothing on the page" in the first run), marked so that every later phase moves over the same one.
+    # 8 December 2026: and one that no other app's window covers (the pointer moves 12.5 points either side of its middle, and 7.5
+    # above and below), since a window of the Mac's own over the page takes every move made under it
+    r = js("(function(sel){function seen(x){var r=x.getBoundingClientRect();"
+           "return r.width>=8&&r.height>=8&&r.bottom>0&&r.right>0&&r.top<innerHeight&&r.left<innerWidth&&getComputedStyle(x).visibility!=='hidden';}"
+           "var all=[].slice.call(document.querySelectorAll(sel)).filter(seen).slice(0,40);var on=document.querySelector('[data-probe-on]');"
+           "return JSON.stringify(all.map(function(x){var r=x.getBoundingClientRect();return [r.left,r.top,r.width,r.height,x===on?1:0];}));})(%s)" % json.dumps(sel))
+    rects = json.loads(r) if r else []
+    if not rects:
+        return None
+    def clear(q):
+        cx, cy = q[0] + q[2] / 2, q[1] + q[3] / 2
+        return all(free_at(cx + dx, cy + dy) for dx, dy in ((0, 0), (-12.5, -7.5), (12.5, -7.5), (-12.5, 7.5), (12.5, 7.5)))
+    order = sorted(range(len(rects)), key=lambda i: -rects[i][4])      # the one already marked first, then in the page's order
+    pick = next((i for i in order if clear(rects[i])), None)
+    if pick is None:
+        say("    every %s on the page lies under another app's window; the first is used" % sel)
+        pick = order[0]
+    js("(function(sel,i){[].forEach.call(document.querySelectorAll('[data-probe-on]'),function(x){x.removeAttribute('data-probe-on');});"
+       "function seen(x){var r=x.getBoundingClientRect();return r.width>=8&&r.height>=8&&r.bottom>0&&r.right>0&&r.top<innerHeight&&r.left<innerWidth&&getComputedStyle(x).visibility!=='hidden';}"
+       "var e=[].slice.call(document.querySelectorAll(sel)).filter(seen)[i];if(e)e.setAttribute('data-probe-on','1');return true;})(%s,%d)" % (json.dumps(sel), pick))
+    return rects[pick][:4]
+
+
+def others_over():
+    """8 December 2026: every window of another app that stands over the app's own window (its owner, layer and bounds), and, where the Mac
+    lets the probe read it, its words and its keys"""
+    def f():
+        import AppKit
+        import Quartz
+        win, page = native()
+        ours = int(win.windowNumber())
+        info = Quartz.CGWindowListCopyWindowInfo(Quartz.kCGWindowListOptionOnScreenAboveWindow, ours) or []
+        out = []
+        for w in info:
+            b = w.get("kCGWindowBounds") or {}
+            if int(w.get("kCGWindowLayer", 0)) >= 20 and float(b.get("Width", 0)) >= 1000:
+                continue          # the Dock's and the menu bar's own layers, across the whole screen
+            out.append({"n": int(w.get("kCGWindowNumber", -1)), "owner": w.get("kCGWindowOwnerName"), "pid": int(w.get("kCGWindowOwnerPID", 0)),
+                        "layer": int(w.get("kCGWindowLayer", 0)), "at": [int(b.get("X", 0)), int(b.get("Y", 0)), int(b.get("Width", 0)), int(b.get("Height", 0))]})
+        return out
+    ws = on_main(f) or []
+    for w in ws:
+        w["words"] = ax_words(w["pid"])
+    return ws
+
+
+def ax_words(pid):
+    """the words and keys of another app's windows, read through the Mac's accessibility interface (none if the Mac does not allow it)"""
+    try:
+        import ApplicationServices as AS
+    except Exception as e:  # noqa: BLE001
+        return "unread (%s)" % e.__class__.__name__
+    words = []
+
+    def walk(el, depth):
+        if depth > 6 or len(words) > 30:
+            return
+        for attr in ("AXTitle", "AXValue", "AXDescription"):
+            err, v = AS.AXUIElementCopyAttributeValue(el, attr, None)
+            if err == 0 and v and isinstance(v, str) and v.strip():
+                words.append(v.strip()[:120])
+        err, kids = AS.AXUIElementCopyAttributeValue(el, "AXChildren", None)
+        if err == 0 and kids:
+            for k in kids:
+                walk(k, depth + 1)
+    try:
+        app = AS.AXUIElementCreateApplication(pid)
+        err, wins = AS.AXUIElementCopyAttributeValue(app, "AXWindows", None)
+        if err != 0:
+            return "unread (accessibility error %s)" % err
+        for w in wins or []:
+            walk(w, 0)
+    except Exception as e:  # noqa: BLE001
+        return "unread (%r)" % e
+    return words
 
 
 PROMPT = """(function(){var s=document.getElementById('secAsk');if(!s||s.hidden||!s.getClientRects().length)return 'none';
@@ -614,6 +701,7 @@ def main():
         return True
     on_main(front)
     time.sleep(1.5)
+    say("other apps' windows over the app's own window: %s" % json.dumps(others_over()))
     monitor_on()
     if MODE == "real":
         if not until("window.__ingReady===true", 900, 1.0):
