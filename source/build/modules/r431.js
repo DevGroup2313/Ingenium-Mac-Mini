@@ -45,9 +45,14 @@ function phx(){return !!D.getElementById("phaistos-run")||!!W.__phaistos;}
    Archive (Ingenia and Memoria: what is kept), Council (Opes, Mentes and Concordia: the minds consulted, their means and their
    agreement), Writing Room (Lector and Vocatio: where the papers are written) and Workshop (Adamas and Fabrica). They are read in the
    language chosen (lang/*.json). modules/r437.js makes the first three. */
-var SHOWN={Keep:"Archive",Minds:"Council",Work:"Writing Room",Make:"Workshop"};
+/* 8.43, her words (8 December 2026): "Please provide me with different recommendations for the "Council" names for the section on both
+   Ingenium's and Phaistos side navigation bar. The current one is a bit boring. I also want different recommendations for the "Writing
+   Room" and "Workshop" sections as well." She chose The Observatory (Opes, Mentes and Concordia), The Study (Lector and Vocatio) and The
+   Forge (Adamas and Fabrica). Phaistos shows the same names: its Minds group is The Observatory, and its Learn folds as Ingenium's does
+   (her words: "I also want the "Guidance" section renamed and made foldable to match Ingenium"). */
+var SHOWN={Keep:"Archive",Minds:"The Observatory",Work:"The Study",Make:"The Forge"};
 var GROUPS=[{name:"Make",re:/^\s*make\s*$/i,key:"makeFolded",ing:true},
-  {name:"Learn",re:/^\s*learn\s*$/i,key:"learnFolded",ing:true},
+  {name:"Learn",re:/^\s*learn\s*$/i,key:"learnFolded"},
   {name:"Your models",re:/^\s*your models\s*$/i,key:"modelsFolded",box:"dockModels"}];
 function dock(){return D.querySelector(".dock");}
 function labelOf(g){var d=dock();if(!d)return null;if(g.box){var l=D.getElementById("modelsGroupLabel");if(l)return l;}
@@ -66,14 +71,14 @@ function tint(dots,g){var b=D.getElementById(g.box);if(!b)return;var sws=b.query
     var c=cs.backgroundImage&&cs.backgroundImage!=="none"?cs.backgroundImage:cs.backgroundColor;if(!c||c==="rgba(0, 0, 0, 0)"){dt.classList.remove("mc");return;}
     if(dt.style.getPropertyValue("--dc")!==c)dt.style.setProperty("--dc",c);dt.classList.add("mc");});}
 function wire(g){if(g.ing&&phx())return;var lab=labelOf(g);if(!lab||lab.classList.contains("ing-fold2"))return;
-  var name=(lab.getAttribute("data-r431")||lab.textContent).trim(),shown=(!phx()&&SHOWN[name])||name;lab.setAttribute("data-r431",name);lab.classList.add("ing-fold2");lab.setAttribute("role","button");lab.tabIndex=0;
+  var name=(lab.getAttribute("data-r431")||lab.textContent).trim(),shown=SHOWN[name]||name;lab.setAttribute("data-r431",name);lab.classList.add("ing-fold2");lab.setAttribute("role","button");lab.tabIndex=0;
   lab.title="Fold "+shown+" away, or show it again";
   lab.innerHTML="";var t=D.createElement("span");t.textContent=shown;lab.appendChild(t);var c=D.createElement("span");c.className="chev";c.textContent="▾";lab.appendChild(c);
   var dt=D.createElement("span");dt.className="ing-f2-dots";dt.setAttribute("aria-hidden","true");lab.appendChild(dt);
   function toggle(){S6()[g.key]=!S6()[g.key];keep();paint(g,true);}
   lab.addEventListener("click",toggle);lab.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle();}});paint(g,false);}
 /* Learn: Custodia first, the Guide in the middle, Settings last */
-function order(){if(phx())return;var lab=labelOf(GROUPS[1]);if(!lab)return;var d=dock(),after=lab;
+function order(){var lab=labelOf(GROUPS[1]);if(!lab)return;var d=dock(),after=lab;
   ["custodia","guide","settings"].forEach(function(p){var b=d.querySelector('.nav-btn[data-page="'+p+'"]');if(!b)return;
     if(after.nextElementSibling!==b)after.parentNode.insertBefore(b,after.nextSibling);after=b;});}
 function all(){try{order();GROUPS.forEach(function(g){wire(g);paint(g,false);});}catch(e){}}

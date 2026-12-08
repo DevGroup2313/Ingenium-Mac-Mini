@@ -716,10 +716,10 @@
     });
   }
   function heads() {
-    var tm = D.querySelector("#page-models .tr-head"); if (tm) { art(tm, "models", 236); eyebrow(D.querySelector("#page-models .tr-words"), "Council"); sky(tm, "summit", 51); }
-    var tb = D.querySelector("#page-blend .bx-head"); if (tb) { art(tb, "blend", 236); eyebrow(D.querySelector("#page-blend .bx-words"), "Council"); sky(tb, "ridge2", 67); }
+    var tm = D.querySelector("#page-models .tr-head"); if (tm) { art(tm, "models", 236); eyebrow(D.querySelector("#page-models .tr-words"), "The Observatory"); sky(tm, "summit", 51); }
+    var tb = D.querySelector("#page-blend .bx-head"); if (tb) { art(tb, "blend", 236); eyebrow(D.querySelector("#page-blend .bx-words"), "The Observatory"); sky(tb, "ridge2", 67); }
     [].forEach.call(D.querySelectorAll("#page-blend .bx-steps li *"), function (e) { if (e.children.length) return; var n = ROMAN[(e.textContent || "").trim()]; if (n) e.textContent = n; });
-    plaque("guide", "guide", "Guidance"); plaque("settings", "settings", "Guidance");
+    plaque("guide", "guide", "Learn"); plaque("settings", "settings", "Learn");
     /* (the chat box keeps its own small star: no gold drawing in it, at her word) */
   }
   function welcome() {
@@ -731,15 +731,42 @@
      Latin to make navigating the app easier." The groups take the English names Ingenium's take: Studio (Chat, Code and the Browser,
      the name this group has in Ingenium; it read Talk), Council (Mentes, Concordia and Opes, as in Ingenium; it read Minds) and Guidance
      (the Guide and Settings; it read Help). The headings that name a group (heads() below) say the same. */
+  /* 3.34, her words (8 December 2026): "I want you to rename the "Council" section from Phaistos' side navigation bar ... I also want you to
+     make it foldable from view the same way that it is Ingenium and also reorder it to match Ingenium's order as well with Opes moved to
+     the top and the others going down by one ... I also want the "Guidance" section renamed and made foldable to match Ingenium." Of the
+     names offered she chose The Observatory, for Ingenium's group too (modules/r431.js). The group holds Opes, then Mentes, then
+     Concordia, as Ingenium's does; Guidance takes Ingenium's name, Learn. Both fold as Ingenium's groups do (modules/r431.js: a key with its
+     chevron, a gold dot for each page folded away, the choice kept, the page in hand never hidden). */
+  var MINDS = ["instrumenta", "models", "blend"];
   function groups() {
     var dock = D.querySelector(".dock"); if (!dock) return;
     [].forEach.call(dock.querySelectorAll(".nav-btn[data-page]"), function (b) { var v = KEEP[b.getAttribute("data-page")] ? "" : "none"; if (b.style.display !== v) b.style.display = v; });
-    [].forEach.call(dock.querySelectorAll(".grp-label"), function (l) { var t = l.textContent.trim(); if (t === "Talk") l.textContent = "Studio"; else if (t === "Learn" || t === "Help") l.textContent = "Guidance"; });
+    [].forEach.call(dock.querySelectorAll(".grp-label"), function (l) {
+      if (l.classList.contains("ing-fold2")) return;
+      var t = (l.getAttribute("data-r431") || l.textContent).trim();
+      if (t === "Talk") l.textContent = "Studio";
+      else if (t === "Help" || t === "Guidance") { l.textContent = "Learn"; l.setAttribute("data-r431", "Learn"); }
+    });
     /* Home stands first, above the groups */
     var hm = dock.querySelector('.nav-btn[data-page="home"]'), fl = dock.querySelector(".grp-label");
     if (hm && fl && hm.compareDocumentPosition(fl) & Node.DOCUMENT_POSITION_PRECEDING) fl.parentNode.insertBefore(hm, fl);
-    var m = dock.querySelector('.nav-btn[data-page="models"]');
-    if (m && !dock.querySelector(".ph-minds")) { var lab = D.createElement("div"); lab.className = "grp-label ph-minds"; lab.textContent = "Council"; m.parentNode.insertBefore(lab, m); }
+    var keys = MINDS.map(function (p) { return dock.querySelector('.nav-btn[data-page="' + p + '"]'); }).filter(Boolean), lab = dock.querySelector(".ph-minds");
+    if (keys.length && !lab) {
+      lab = D.createElement("div"); lab.className = "grp-label ph-minds"; lab.setAttribute("data-r431", "Minds"); lab.textContent = "The Observatory";
+      keys[0].parentNode.insertBefore(lab, keys[0]);
+    }
+    if (lab && keys.length) {
+      var first = keys.reduce(function (a, k) { return a.compareDocumentPosition(k) & Node.DOCUMENT_POSITION_PRECEDING ? k : a; }, keys[0]);
+      if (lab.nextElementSibling !== first && (lab.compareDocumentPosition(first) & Node.DOCUMENT_POSITION_PRECEDING || lab.parentNode !== first.parentNode)) first.parentNode.insertBefore(lab, first);
+      var after = lab;
+      keys.forEach(function (k) { if (k.parentNode !== lab.parentNode) return; if (after.nextElementSibling !== k) lab.parentNode.insertBefore(k, after.nextSibling); after = k; });
+    }
+    /* the fold, Ingenium's own (modules/r431.js), told of this group once */
+    var F = W.IngFold2;
+    if (F && F.groups && !F.groups.some(function (g) { return g.key === "mindsFolded"; })) {
+      F.groups.push({ name: "Minds", re: /^\s*minds\s*$/i, key: "mindsFolded" });
+      try { F.all(); } catch (e) {}
+    }
     [].forEach.call(dock.querySelectorAll(".grp-label"), function (l) {
       var e = l.nextElementSibling, seen = false;
       while (e && !e.classList.contains("grp-label")) { if (e.style.display !== "none" && e.classList.contains("nav-btn") && e.getAttribute("data-page")) seen = true; e = e.nextElementSibling; }

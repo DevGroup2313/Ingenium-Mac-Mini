@@ -2,6 +2,18 @@
   "_about": "Phaistos's own What is new, newest first, in Phaistos's own words (it names no other app). make_phaistos.py puts it in place of the list the page it is made from carries, and makes nothing when the version it makes has no line here, or a line names a later version.",
   "lines": [
     [
+      "3.34",
+      "The side bar's groups have new names. Opes, Mentes and Concordia now sit together under The Observatory, with Opes first, and the Guide and Settings sit under Learn. The headings of these pages say the same."
+    ],
+    [
+      "3.34",
+      "The Observatory and Learn now fold away. Press a group's name to fold it, and press it again to open it. A folded group shows a small gold dot for each page it holds, and it opens by itself when you go to one of its pages."
+    ],
+    [
+      "3.34",
+      "Phaistos's name, on the top bar, on the welcome door and at the foot of each page, is now written in exactly the gold of the Phi, in each of the four metals in Display, by day and by night. With Silver, the name is silver too."
+    ],
+    [
       "3.33",
       "By night, the welcome door's greeting and the line beneath it now take the night's own colours, so you can read them in every palette."
     ],

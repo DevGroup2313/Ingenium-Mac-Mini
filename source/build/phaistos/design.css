@@ -1570,3 +1570,38 @@ html body #sioStage.night .phx-sub:not(#phx-z){--phx-own:1;color:var(--ink-2) !i
 html:not([data-phx-kb]) body :focus-visible:not(input):not(textarea):not(select):not([contenteditable="true"]){outline:0 !important}
 /* 3.33: Opes's steps (the page once named Instrumenta) by night in Light blue: their small words a little lighter (about 4.2 to 1 before, about 5 to 1 now) */
 html:not([data-phx-pal="blush"]) body[data-theme="night"] .sks-step small:not(#phx-z){--phx-own:1;color:#9db1cb !important}
+
+/* 3.34: the side bar's folding groups, The Observatory (Opes, Mentes, Concordia) and Learn (the Guide, Settings), fold as Ingenium's do
+   (modules/r431.js). A dot for each page folded away: Ingenium's are amethyst, Phaistos's are its own gold, in the metal chosen in Display.
+   By day a pale gold with a fine warm edge on the light bar; by night a deeper gold with a dark edge, lifted off the navy or the wine. A
+   model's dot keeps that model's own colour (i.mc). */
+html body .dock .grp-label.ing-fold2 .ing-f2-dots i:not(.mc):not(#phx-z){background:radial-gradient(circle at 35% 30%,#fffbea 0%,var(--px-au-hi,#e8c162) 45%,var(--px-au,#cfa03c) 100%) !important;
+  box-shadow:0 0 0 .6px rgba(156,111,30,.55),0 1px 1.5px rgba(80,50,10,.22) !important}
+html body[data-theme="night"] .dock .grp-label.ing-fold2 .ing-f2-dots i:not(.mc):not(#phx-z){background:radial-gradient(circle at 35% 30%,var(--px-au-glint,#f6da8c) 0%,var(--px-au,#cfa03c) 55%,var(--px-au-deep,#9c6f1e) 100%) !important;
+  box-shadow:0 0 0 .6px rgba(0,0,0,.45),0 1px 1.5px rgba(0,0,0,.35) !important}
+
+/* 3.34: PHAISTOS in exactly the Phi's gold. Her words (8 December 2026): "To make it worse the gold of the Phaistos logo does not match the
+   title's text colour, what is this???? Nothing looks cohesive and consistent in this app, I want you to fix that please."
+   Found: the name's gold ran from the metal's light at the top to its deep band (Royal #9c6f1e) below the middle, darker and browner than
+   any part of the Phi, which is a polished render whose face stays bright from its crown to its foot. The name now takes its colours from
+   the Phi itself, measured on the Phi's own picture in each metal (the light at its crown, its face, its shaded edge and its foot), so the
+   two read as one piece of metal: Royal, Champagne and Antique gold, and Silver when Silver is chosen (the name stayed gold beside a silver
+   Phi). Its shadow is the Phi's own: by day a faint shadow in the palette's tint, by night the same dark shadow lifting both off the navy or
+   the wine. A hair of the Phi's shaded edge round each letter keeps the thin serifs clear on the pale bar. */
+:root{--phx-n-hi:#dcb865;--phx-n-face:#d3a543;--phx-n-edge:#c69c3c;--phx-n-foot:#bd9033}
+:root[data-phx-metal="champagne"]{--phx-n-hi:#d9c291;--phx-n-face:#ceb378;--phx-n-edge:#c4a870;--phx-n-foot:#bfa168}
+:root[data-phx-metal="antique"]{--phx-n-hi:#c69b50;--phx-n-face:#b98530;--phx-n-edge:#ab792a;--phx-n-foot:#a56e23}
+:root[data-phx-metal="silver"]{--phx-n-hi:#d3c3a5;--phx-n-face:#a89b88;--phx-n-edge:#928575;--phx-n-foot:#8a7e6f}
+html body .phx-brandname:not(#phx-z):not(#phx-y),html body #sioStage .phx-mark .phx-word:not(#phx-z):not(#phx-y),html body .phx-lockup-word:not(#phx-z):not(#phx-y),
+html body #ingColophon .icol-word:not(#phx-z):not(#phx-y){
+  background-image:linear-gradient(180deg,var(--phx-n-hi) 0%,var(--phx-n-face) 34%,var(--phx-n-face) 72%,var(--phx-n-edge) 88%,var(--phx-n-foot) 100%) !important;
+  -webkit-background-clip:text !important;background-clip:text !important;color:transparent !important;-webkit-text-fill-color:transparent !important;
+  -webkit-text-stroke:.3px var(--phx-n-edge);text-shadow:none !important;filter:drop-shadow(0 1px 1.2px rgba(176,132,40,.16)) !important}
+html[data-phx-pal="sky"] body:not([data-theme="night"]) .phx-brandname:not(#phx-z):not(#phx-y),html[data-phx-pal="sky"] body #sioStage:not(.night) .phx-mark .phx-word:not(#phx-z):not(#phx-y),
+html[data-phx-pal="sky"] body:not([data-theme="night"]) .phx-lockup-word:not(#phx-z):not(#phx-y),html[data-phx-pal="sky"] body:not([data-theme="night"]) #ingColophon .icol-word:not(#phx-z):not(#phx-y){filter:drop-shadow(0 1px 1.2px rgba(40,80,130,.16)) !important}
+html[data-phx-pal="blush"] body:not([data-theme="night"]) .phx-brandname:not(#phx-z):not(#phx-y),html[data-phx-pal="blush"] body #sioStage:not(.night) .phx-mark .phx-word:not(#phx-z):not(#phx-y),
+html[data-phx-pal="blush"] body:not([data-theme="night"]) .phx-lockup-word:not(#phx-z):not(#phx-y),html[data-phx-pal="blush"] body:not([data-theme="night"]) #ingColophon .icol-word:not(#phx-z):not(#phx-y){filter:drop-shadow(0 1px 1.2px rgba(140,60,80,.14)) !important}
+html body[data-theme="night"] .phx-brandname:not(#phx-z):not(#phx-y),html body #sioStage.night .phx-mark .phx-word:not(#phx-z):not(#phx-y),
+html body[data-theme="night"] .phx-lockup-word:not(#phx-z):not(#phx-y),html body[data-theme="night"] #ingColophon .icol-word:not(#phx-z):not(#phx-y){-webkit-text-stroke:0;filter:drop-shadow(0 1px 1.4px rgba(2,8,18,.6)) !important}
+html[data-phx-pal="blush"] body[data-theme="night"] .phx-brandname:not(#phx-z):not(#phx-y),html[data-phx-pal="blush"] body #sioStage.night .phx-mark .phx-word:not(#phx-z):not(#phx-y),
+html[data-phx-pal="blush"] body[data-theme="night"] .phx-lockup-word:not(#phx-z):not(#phx-y),html[data-phx-pal="blush"] body[data-theme="night"] #ingColophon .icol-word:not(#phx-z):not(#phx-y){filter:drop-shadow(0 1px 1.4px rgba(18,2,3,.6)) !important}

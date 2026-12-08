@@ -16,8 +16,8 @@ function phx(){return !!D.getElementById("phaistos-run")||!!W.__phaistos;}
    Opes page on top of the "Minds" section in Ingenium and place Mentes in the second place and keep Concordia in the third place": Opes
    leaves the Workshop (Make) for the Council (Minds), first, before Mentes and Concordia (modules/r440.js no longer places it). */
 var SETS=[{name:"Keep",shown:"Archive",key:"keepFolded",pages:["folders","memoria"]},
-  {name:"Minds",shown:"Council",key:"mindsFolded",pages:["instrumenta","models","blend"]},
-  {name:"Work",shown:"Writing Room",key:"workFolded",pages:["lector","career"]}];
+  {name:"Minds",shown:"The Observatory",key:"mindsFolded",pages:["instrumenta","models","blend"]},
+  {name:"Work",shown:"The Study",key:"workFolded",pages:["lector","career"]}];
 function dock(){return D.querySelector(".dock");}
 function key(d,p){return d.querySelector('.nav-btn[data-page="'+p+'"]');}
 function shown(b){return !!b&&b.style.display!=="none"&&!b.hidden;}

@@ -281,6 +281,8 @@ function help(){var P=W.IngHelp&&IngHelp.pages;if(!P||typeof P!=="object")return
 
 /* ================= 5. the Guide: what is new, Folders, the Career Studio, the models ================= */
 var NEW=[
+  ["8.43", "The side bar's groups have new names: The Observatory (Opes, Mentes and Concordia), The Study (Lector and Vocatio) and The Forge (Adamas and Fabrica). Archive and Learn keep theirs. The heading on Opes now reads The Observatory."],
+  ["8.43", "Your app library carries Phaistos 3.34: its side bar now groups Opes, Mentes and Concordia under The Observatory, with Opes first, and the Guide and Settings under Learn, and both groups fold away as Ingenium's do. Its name is now written in exactly the gold of its Phi, in each of its four metals, by day and by night.", "master"],
   ["8.42", "The panels that open from the chat box (the + menu, the model menu, Effort and Context) now pop out of the box as they open, and the row under the pointer rises with the signature lift on a face of light lavender, no longer plain white. By Night it keeps the night's raised face."],
   ["8.42", "Tabula: the Comments panel and each document's Header and Footer now take the night's colours by Night, and the comment cards rise under the pointer as the sticky notes' menu does.", "desk"],
   ["8.42", "Tabula no longer shows an empty Header and Footer on a document opened from your device. A Header or Footer with words or a picture in it stays.", "desk"],

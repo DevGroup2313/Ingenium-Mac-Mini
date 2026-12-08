@@ -351,7 +351,7 @@ function section(){if(sec&&sec.isConnected)return sec;sec=$("page-instrumenta");
   try{if(W.PAGES&&W.PAGES.indexOf("instrumenta")<0)W.PAGES.push("instrumenta");}catch(e){}return sec;}
 function build(){if(built&&sec&&sec.isConnected&&HD&&HD.el.isConnected)return true;var s=section(),K=KIT();if(!s||!K)return false;s.innerHTML="";s.classList.add("sk-on");
   var wd=words();
-  HD=K.hero({title:"Opes",eyebrow:phx()?"Your tools":"Council · your tools",lede:wd.lede,
+  HD=K.hero({title:"Opes",eyebrow:"The Observatory · your tools",lede:wd.lede,
     keys:[{pri:true,ico:I.get,txt:"Get a tool",id:"insGet",fn:function(){S.tab="prog";var f=PROGS.filter(function(t){return !kept(t);})[0];S.sel=f?f.id:"blender";shelf();detail();pulse($("insTool"));}},
           {ico:I.render,txt:phx()?"Make a picture":"Render a scene",id:"insRender",fn:function(){S.tab="prog";S.sel="blender";shelf();detail();setTimeout(function(){pulse($("insRenderCard"));},80);}}],
     says:" ",hint:wd.hint});
