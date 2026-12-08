@@ -30,7 +30,8 @@ OUT = os.path.abspath(sys.argv[2] if len(sys.argv) > 2 else "out")
 FIX = os.environ.get("RIGHT_FIX", "")
 TITLE = "Ingenium"
 os.makedirs(OUT, exist_ok=True)
-REPORT = open(os.path.join(OUT, "right_%s.txt" % (FIX or "as_is")), "w", encoding="utf-8")
+TAG = os.environ.get("PAGE_TAG", "")   # "phaistos_" when the page is Phaistos's (the workflow runs both)
+REPORT = open(os.path.join(OUT, "right_%s%s.txt" % (TAG, FIX or "as_is")), "w", encoding="utf-8")
 T0 = time.time()
 
 
@@ -237,6 +238,30 @@ def drag(x0, y0, x1, y1, steps=10):
     post(Quartz.kCGEventLeftMouseUp, x1, y1)
 
 
+def multi_click(x, y, n):
+    """n presses in quick succession at one place, each with its own click count: a double or a triple click, as the Mac counts them"""
+    import Quartz
+    move(x, y)
+    time.sleep(0.15)
+    for k in range(1, n + 1):
+        post(Quartz.kCGEventLeftMouseDown, x, y, None, k)
+        time.sleep(0.03)
+        post(Quartz.kCGEventLeftMouseUp, x, y, None, k)
+        time.sleep(0.06)
+
+
+def ctrl_click(x, y):
+    """the Mac's other right press: the left button with Control held"""
+    import Quartz
+    move(x, y)
+    time.sleep(0.15)
+    for kind in (Quartz.kCGEventLeftMouseDown, Quartz.kCGEventLeftMouseUp):
+        ev = Quartz.CGEventCreateMouseEvent(None, kind, (x, y), Quartz.kCGMouseButtonLeft)
+        Quartz.CGEventSetFlags(ev, Quartz.kCGEventFlagMaskControl)
+        Quartz.CGEventPost(Quartz.kCGHIDEventTap, ev)
+        time.sleep(0.09)
+
+
 def right(x, y):
     import Quartz
     move(x, y)
@@ -349,7 +374,7 @@ def main():
     js("""(function(){var k=[].slice.call(document.querySelectorAll('button')).find(function(x){return x.offsetParent&&/^\\s*I agree\\s*$/i.test(x.innerText);});if(k)k.click();return true;})()""")
     time.sleep(3)
     answer_asks("after the agreement")
-    js("""(function(){var o=document.querySelector('.sio-orb[data-p="owner"]');if(o){o.click();return true;}var k=[].slice.call(document.querySelectorAll('button')).find(function(x){return x.textContent.trim()==='Enter'&&x.offsetParent;});if(k)k.click();return true;})()""")
+    js("""(function(){var o=document.querySelector('.sio-orb[data-p="owner"]')||document.querySelector('#sioStage .sio-orb');if(o){o.click();return true;}var k=[].slice.call(document.querySelectorAll('button')).find(function(x){return x.textContent.trim()==='Enter'&&x.offsetParent;});if(k)k.click();return true;})()""")
     time.sleep(4)
     js("(function(){try{tourEnd();}catch(e){}try{go('guide');}catch(e){}return true;})()")
     time.sleep(3)
@@ -423,7 +448,74 @@ def main():
         time.sleep(1.2)
         heard("   after pressing Copy the whole field")
         panel("   after Copy the whole field")
+    js("(function(){document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));return true;})()")
+    time.sleep(0.8)
+    more()
     say("the app's watch saw %d right presses" % MON["seen"])
+
+
+WHERE = r"""(function(){var b=document.querySelector('#notesLayer .sticky-note .sn-body');if(!b)return null;
+  function at(word,k){var w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT,null),n;while((n=w.nextNode())){var i=n.nodeValue.indexOf(word);
+    if(i>=0){var r=document.createRange();r.setStart(n,i);r.setEnd(n,i+word.length);var q=r.getBoundingClientRect();return [q.left+q.width*(k==null?0.5:k),q.top+q.height/2];}}return null;}
+  var br=b.getBoundingClientRect();var t3=at('Third line',1);
+  return JSON.stringify({several:at('several'),words:at('words'),first:at('First',0.05),third:at('Third line',0.9),line:at('with'),
+    blank:t3?[Math.min(br.right-8,t3[0]+40),t3[1]]:null,box:[br.left,br.top,br.right,br.bottom],html:b.innerHTML.slice(0,200)});})()"""
+
+
+def scene(label, choose, press, row):
+    """one way she might do it: choose words (or not), press for the panel, read it, press a key in it, read the clipboard"""
+    say(label)
+    answer_asks("before " + label[:30])
+    board_set("(the clipboard before)")
+    js("window.__rpTake&&window.__rpTake()")
+    choose()
+    time.sleep(0.8)
+    say("   chosen now: %r" % js("String(getSelection())"))
+    press()
+    time.sleep(1.4)
+    heard("   after the press for the panel")
+    p = panel("   the panel as it stands")
+    if p.get("panel"):
+        press_row(p, row)
+        time.sleep(1.2)
+        heard("   after pressing " + row)
+        panel("   after " + row)
+    js("(function(){document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));return true;})()")
+    time.sleep(0.8)
+
+
+def more():
+    """8 December 2026, the second form: a note of three lines, as she writes one, and the other ways a person chooses words and asks
+    for the panel on a Mac: a triple click (a whole line), a double click (a word), a drag across lines, the Control-click, and a right
+    press on the blank part of the note with nothing chosen"""
+    say("4. a note of three lines")
+    js("""(function(){var b=document.querySelector('#notesLayer .sticky-note .sn-body');b.focus();
+      var r=document.createRange();r.selectNodeContents(b);var s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('delete');
+      document.execCommand('insertText',false,'First line of the note');document.execCommand('insertParagraph');
+      document.execCommand('insertText',false,'Second line with several words');document.execCommand('insertParagraph');
+      document.execCommand('insertText',false,'Third line');return true;})()""")
+    time.sleep(0.8)
+    w = js(WHERE)
+    say("   the note now: %s" % w)
+    if not w:
+        return
+    w = json.loads(w)
+    if not (w.get("several") and w.get("words") and w.get("first") and w.get("third") and w.get("blank")):
+        say("   some words were not found; the further ways are passed over")
+        return
+    S = lambda pt: page_to_screen(pt[0], pt[1])
+    say("   under 'several': %s; under the blank part: %s" % (under(*w["several"]), under(*w["blank"])))
+    scene("5. a triple click on the second line, then the right button on it, then Copy",
+          lambda: multi_click(*(S(w["several"]) + (3,))), lambda: right(*S(w["several"])), "Copy")
+    scene("6. a double click on 'words', then the Control-click on it, then Copy",
+          lambda: multi_click(*(S(w["words"]) + (2,))), lambda: ctrl_click(*S(w["words"])), "Copy")
+    a, b = S(w["first"]), S(w["third"])
+    scene("7. a drag from the first line to the third, then the right button on 'with', then Copy",
+          lambda: drag(a[0], a[1], b[0], b[1], 14), lambda: right(*S(w["line"])), "Copy")
+    scene("8. a click at the end of the note (nothing chosen), then the right button on its blank part, then Copy the whole field",
+          lambda: click(*S(w["third"])), lambda: right(*S(w["blank"])), "Copy the whole field")
+    scene("9. the same with the Control-click",
+          lambda: click(*S(w["third"])), lambda: ctrl_click(*S(w["blank"])), "Copy the whole field")
 
 
 def run():

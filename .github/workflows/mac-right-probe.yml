@@ -3,6 +3,8 @@
 # function does not even show up when I select the section that I want to copy". In Chromium both work; this opens the app's page in
 # pywebview 6.2.1 (as the Mac apps open theirs) on GitHub's Mac, chooses words in a sticky note with the computer's own pointer, presses
 # the right button, presses Copy and then Copy the whole field, and reads the Mac's own clipboard (source/rig/mac_right/right_probe.py).
+# Its second form (8 December 2026) adds a note of three lines, a triple and a double click, a drag across lines, the Control-click and
+# a press on the note's blank part, and runs Phaistos's released page too.
 # It keeps what it found, in words only (source/rig/mac_right/out/). Nothing is photographed or published.
 name: The right press on a Mac (the copy probe)
 
@@ -45,6 +47,18 @@ jobs:
       - name: The same without the app's watch (what the web view hands the page by itself)
         timeout-minutes: 10
         run: RIGHT_FIX=monitor_off python source/rig/mac_right/right_probe.py "$GITHUB_WORKSPACE/ingenium.html" "$RUNNER_TEMP/rp" || true
+
+      # 8 December 2026: Phaistos's own released page too (its repository is public), as its Mac app opens it
+      - uses: actions/checkout@v5
+        with:
+          repository: DevGroup2313/Phaistos-Mac
+          path: phaistos-mac
+          sparse-checkout: phaistos.html
+          sparse-checkout-cone-mode: false
+
+      - name: Phaistos's page, as it is, with the app's own watch on the right button
+        timeout-minutes: 12
+        run: PAGE_TAG=phaistos_ python source/rig/mac_right/right_probe.py "$GITHUB_WORKSPACE/phaistos-mac/phaistos.html" "$RUNNER_TEMP/rp" || true
 
       - name: What the page heard
         if: always()
