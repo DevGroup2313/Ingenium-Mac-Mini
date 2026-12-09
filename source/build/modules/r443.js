@@ -1021,11 +1021,19 @@ function head(HD, o) {
   function draw(moving) { if (!api || me.dead) return; try { api.sharp(moving && pace ? pace.ratio(ratioRest()) : ratioRest()); api.render(now()); if (pace) pace.drew(); } catch (e) { fail(e); } }
   function wake(ms) { if (!api || me.dead) return; wakeUntil = Math.max(wakeUntil, performance.now() + (ms || (TOUCH ? 12000 : 30000))); if (!running) start(); }
   function start() { if (!live()) return; running = true; cancelAnimationFrame(raf); raf = requestAnimationFrame(loop); }
+  /* 8.45 (heat, found by the rest check of 8.44: Opes drew on at the rest, a whole core in a browser that draws on the processor):
+     in Ingenium the astrolabe also holds still the moment the app rests (IngStill, modules/r324.js: 30 seconds without a touch, 12 on a
+     phone, or the window put aside), even inside its own thirty seconds, as the other scenes do (modules/r392.js); the app's first touch
+     wakes it where it was. Phaistos keeps its own rule: its heads move while they are seen (3.36, her answer: "Never rest") */
+  function resting() { try { return !!(W.IngStill && W.IngStill.on()); } catch (e) { return false; } }
+  function back() { if (!me.dead && api && shown()) wake(); }
   function loop(t) {
     if (!running) return; if (!live()) { pause(); return; }
-    if (t - lastDraw >= 1000 / 30 - 2) { lastDraw = t; draw(true); if (pace) pace.tick(t); placeLabel(); }
-    /* Phaistos: its heads move while they are seen (3.36); Ingenium: still after thirty seconds untouched; both still under Minimal */
+    /* Phaistos: its heads move while they are seen (3.36); Ingenium: still after thirty seconds untouched, or at the app's rest; both
+       still under Minimal */
     var keep = isPhx && MOT !== "minimal";
+    if (!keep && resting() && api && !api.busy()) { rest(); try { W.IngStill.wake(back); } catch (e) {} return; }
+    if (t - lastDraw >= 1000 / 30 - 2) { lastDraw = t; draw(true); if (pace) pace.tick(t); placeLabel(); }
     if (!keep && t > wakeUntil && api && !api.busy()) { rest(); return; }
     raf = requestAnimationFrame(loop);
   }

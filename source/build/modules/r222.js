@@ -281,6 +281,11 @@ function help(){var P=W.IngHelp&&IngHelp.pages;if(!P||typeof P!=="object")return
 
 /* ================= 5. the Guide: what is new, Folders, the Career Studio, the models ================= */
 var NEW=[
+  ["8.45", "The welcome door has a flag beside the lock. Each press turns the flag and moves the whole app to the next language: English, Français, Kreyòl, and round again. On a first opening, the flag stands at the top of the terms."],
+  ["8.45", "A press on the welcome door's empty sky no longer opens the page hidden behind the door."],
+  ["8.45", "Opes's astrolabe now rests with the rest of Ingenium: it holds still the moment Ingenium rests (after 30 seconds untouched, or when you turn to another window) and moves again at your first touch."],
+  ["8.45", "A moving picture can no longer freeze for good: a frame the screen does not give within half a second is given by a timer, and a frame cancelled by mistake can no longer stop another scene."],
+  ["8.45", "Your app library carries Phaistos 3.38: the picture at the top of its Home moves again on a Mac, and its welcome door has the flag key.", "master"],
   ["8.44", "Opes now opens with a golden astrolabe drawn in 3D. Point at a planet to see the name of its tool, and press it to open the tool's card. Drag to turn the astrolabe: it clicks through its notches as you turn it, and each part sinks and springs back like the keys, with the app's own sounds. Press the seal at its heart for Ingenium's own flourish."],
   ["8.44", "The astrolabe has its own look by day and by night. It is drawn at the full sharpness of your screen, and eases only while the computer is struggling. Its night sky is calm, with fine stars, few bright ones, and none behind the words. Where a computer cannot draw in 3D, Opes keeps the astrolabe it had before."],
   ["8.44", "Your app library carries Phaistos 3.37: its Opes opens with the same astrolabe in 3D, in Phaistos's own colours, with the Phi at its heart.", "master"],

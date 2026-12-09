@@ -11,7 +11,8 @@
    under it, its name in the language in use). The list grows by itself as languages are added (lang/languages.json): one column for up to
    four, two from five, three from ten. The flags are flat drawings carried in the page, not the system's emoji, so they look the same on a
    Mac, on Windows (which draws no flags of its own) and on a tablet. The chosen language is the seated key, filled as a chosen key is
-   (Ingenium's amethyst, Phaistos's gold), with a tick. The Settings card that held the chooser since 8.39 (modules/r434.js) is gone. */
+   (Ingenium's amethyst, Phaistos's gold), with a tick. The Settings card that held the chooser since 8.39 (modules/r434.js) is gone.
+   8.45: the flags are lent to the door's own flag key (modules/r444.js), so a language looks the same at the door and in the app. */
 #topTools .cl-key.ing-lk{padding:0 7px;gap:0;min-width:0}
 #topTools .cl-key.ing-lk .ing-flag{width:19px;height:13px;border-radius:2.5px}
 .ing-flag{display:inline-block;flex:0 0 auto;width:22px;height:15px;border-radius:3px;overflow:hidden;vertical-align:middle;
@@ -166,6 +167,6 @@ W.addEventListener("ing-lang",function(){dress();if(isOpen())rows();});
 function start(){keep();var n=0,iv=setInterval(function(){keep();if(++n>=24)clearInterval(iv);},500);
   try{var bar=D.getElementById("topTools");if(bar)new MutationObserver(function(){var k=D.getElementById("ingLangKey");if(!k||k.parentNode!==bar||bar.lastElementChild!==k)keep();}).observe(bar,{childList:true});}catch(e){}}
 if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",start);else start();
-W.IngLangKey={open:open,close:close,choose:choose,flags:function(){return Object.keys(F);}};
+W.IngLangKey={open:open,close:close,choose:choose,flags:function(){return Object.keys(F);},flag:flag};
 })();
 </script>

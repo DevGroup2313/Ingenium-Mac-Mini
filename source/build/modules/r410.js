@@ -101,6 +101,10 @@ body.sio-on #profDoor.sio.r344-night .r331-said,body.sio-on #profDoor.sio.r344-n
    place among the layers (just above the desk), so anything that opens over the welcome opens over it as before; nothing about how the
    welcome works changes. */
 #sioStage.welcome{z-index:401}
+/* 8.45: the welcome's sky takes the presses that land on it, so none reaches the app hidden beneath (found on 9 December 2026: a press on
+   the sky at the left opened Vesta behind the door). Its keys, the door's card above it and anything opened over it are as they were;
+   while it fades, and while the guided tour runs, presses pass as before. */
+body:not(.touring) #sioStage.welcome:not(.going){pointer-events:auto}
 #sioStage .sio-orbit{position:absolute;inset:0;z-index:4;pointer-events:none;perspective:2600px;perspective-origin:50% 50%;--sio-r:360px;--sio-tilt:68.8deg;--sio-t:96s}
 #sioStage.nar .sio-orbit{--sio-r:200px;--sio-tilt:50deg}
 #sioStage.nar.welcome .sio-ring.r2{width:400px;height:257px}

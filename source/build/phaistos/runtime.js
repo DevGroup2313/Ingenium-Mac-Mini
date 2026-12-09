@@ -349,12 +349,34 @@
     function front() { try { return !D.hidden && (typeof D.hasFocus !== "function" || D.hasFocus()); } catch (e) { return true; } }
     /* a head on the screen: some part of its canvas inside the window */
     function inView(cv) { try { var r = cv.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.right > 0 && r.top < (W.innerHeight || 1e5) && r.left < (W.innerWidth || 1e5); } catch (e) { return true; } }
-    function wake() { touched = Date.now(); if (!raf && live.length) raf = requestAnimationFrame(loop); }
+    function wake() { touched = Date.now(); if (!raf && live.length) ask(); }
+    /* 3.38 (her words, 9 December 2026: "The home page header card is motionless and does not look 3D AT ALL. THE PICTURE DOES NOT MOVE";
+       her Mac's About said: "The fire's loop: not started yet"). This loop asked for its first frame, that frame never came, and every
+       later ask was skipped while it waited for it (raf stayed set), so the water, the sky, the tripod and the fire were each drawn once
+       and held. Now every ask goes through ask(), which keeps the time it asked: a frame that has not come within a second while the
+       window is shown is asked for again, and after two such the loop is given its frames by a timer (at its own 24 a second) until the
+       screen answers again (it is asked every five seconds). About says which (state) */
+    var askedAt = 0, missed = 0, missRun = 0, byTimer = false, tmr = 0, probe = 0;
+    function ask() {
+      if (raf) return; askedAt = Date.now();
+      if (byTimer) { raf = -1; tmr = setTimeout(function () { tmr = 0; if (raf === -1) { raf = 0; loop(); } }, 41);
+        if (Date.now() - probe > 5000) { probe = Date.now(); try { requestAnimationFrame(function () { byTimer = false; missRun = 0; }); } catch (e) {} } return; }
+      raf = requestAnimationFrame(function () { missRun = 0; loop(); });
+    }
+    /* a look that itself came late found the page busy, not the screen silent: it waits for the next look */
+    var lookedAt = Date.now();
+    setInterval(function () {
+      var n = Date.now(), lag = n - lookedAt - 1000; lookedAt = n;
+      if (!raf || D.hidden || n - askedAt < 1000 || lag > 300) return;
+      missed++; if (++missRun >= 2) byTimer = true;
+      if (raf === -1) { clearTimeout(tmr); tmr = 0; } else { try { cancelAnimationFrame(raf); } catch (e) {} }
+      raf = 0; ask();
+    }, 1000);
     ["pointerdown", "pointermove", "keydown", "wheel", "touchstart", "focus"].forEach(function (ev) { W.addEventListener(ev, wake, { passive: true, capture: true }); });
     D.addEventListener("visibilitychange", function () { if (!D.hidden) wake(); });
     function loop() {
       raf = 0; var now = Date.now();
-      live = live.filter(function (x) { return x.cv.isConnected; });
+      live = live.filter(function (x) { return x && x.cv && x.cv.isConnected; });
       if (!live.length) { why = "nothing to draw"; return; }
       /* 3.36: the heads never rest (her answer, 9 December 2026: "Never rest"): a head is drawn for as long as it can be seen, untouched or
          not; nothing is drawn while the window is hidden or no head is on the screen (scrolled away, or on another page) */
@@ -364,7 +386,7 @@
       if (D.hidden || !seen) { why = !seen ? "nothing in view" : "waiting: the window is hidden";
         /* hidden, behind another window, or no fire in view: nothing is drawn; a fire out of view is looked for again now and then (one
            look at a time; at rest, none: the first touch looks) */
-        if (!seen && !D.hidden && !look) look = setTimeout(function () { look = 0; if (!raf) raf = requestAnimationFrame(loop); }, 1500);
+        if (!seen && !D.hidden && !look) look = setTimeout(function () { look = 0; if (!raf) ask(); }, 1500);
         return;
       }
       /* 3.7: while she is at the app it burns at 24 frames a second. 3.22 (heat, at its root): after 40 seconds without a touch it no
@@ -378,20 +400,20 @@
          burn at 24 frames a second (under her ceiling of 30), each only while on the screen */
       if (now - last >= 41) { last = now; why = "drawing"; var t = (now - t0) / 1000;
         live.forEach(function (x) { if (x.ctx && x.cv.offsetParent && inView(x.cv)) try { draw(x, t); } catch (e) {} }); }
-      raf = requestAnimationFrame(loop);
+      ask();
     }
     function make() {
       var wrap = D.createElement("span"); wrap.className = "phx-fire"; var cv = D.createElement("canvas"); wrap.appendChild(cv);
       var ctx = gl(cv);
       if (!ctx) { wrap.innerHTML = GOLD.flame || ""; wrap.classList.add("phx-fire-drawn"); return wrap; }
-      live.push({ cv: cv, ctx: ctx }); if (!raf) raf = requestAnimationFrame(loop); return wrap;
+      live.push({ cv: cv, ctx: ctx }); if (!raf) ask(); return wrap;
     }
     function drop(wrap) { var cv = wrap.querySelector("canvas"); live = live.filter(function (x) { return x.cv !== cv; }); try { var c = cv && cv.getContext("webgl"); var e = c && c.getExtension("WEBGL_lose_context"); if (e) e.loseContext(); } catch (e) {} wrap.remove(); }
     /* 3.8: the Golden Tripod in 3D (tripod3d.js) burns in the same loop, at the same pace, resting as the fire rests */
-    function add3d(cv, t3d) { live.push({ cv: cv, ctx: true, t3d: t3d }); if (!raf) raf = requestAnimationFrame(loop); }
+    function add3d(cv, t3d) { live.push({ cv: cv, ctx: true, t3d: t3d }); if (!raf) ask(); }
     /* 3.9: the starry night (sky.js) is drawn in the same loop: only while it can be seen (by night, on the page in view), resting as the
        fire rests; under Minimal motion it is drawn once, still, and again when the window's size or the night changes */
-    function addSky(sk) { live.push({ cv: sk.cv, ctx: true, sky: sk }); if (!raf) raf = requestAnimationFrame(loop); }
+    function addSky(sk) { live.push({ cv: sk.cv, ctx: true, sky: sk }); if (!raf) ask(); }
     function again() { live.forEach(function (x) { x.stillDrawn = 0; }); wake(); }
     /* 3.31: one picture of every drawing in view, now, whatever the loop is doing. Her picture of 8 December showed the day's water behind
        the night's words: when day turned to night (or the palette changed, or a page was shown) while the loop rested, the heads kept the
@@ -402,7 +424,9 @@
       live.forEach(function (x) { if (x.ctx && x.cv.offsetParent) { if (st) x.stillDrawn = 1; try { draw(x, t); } catch (e) {} } }); }); }
     W.addEventListener("resize", again);
     W.addEventListener("resize", function () { [].forEach.call(D.querySelectorAll(".phx-t3d"), function (el) { el.__wide = "x"; try { wideT3d(el); } catch (e) {} }); setTimeout(daySky, 80); });
-    return { make: make, drop: drop, flare: flare, add3d: add3d, addSky: addSky, again: again, once: once, state: function () { return why; } };
+    return { make: make, drop: drop, flare: flare, add3d: add3d, addSky: addSky, again: again, once: once, state: function () { var s = why || (raf ? "asked for its first frame, which has not come yet" : "");
+      if (s && byTimer) s += " (its frames given by a timer: the screen stopped giving them)";
+      if (s && missed) s += " (a frame that never came was asked for again " + missed + (missed === 1 ? " time)" : " times)"); return s; } };
   })();
   /* 3.7 (heat): the whole app rests after 40 seconds without a touch, a key or the pointer, and while its window is hidden or not the one
      in front: Phaistos's own moving parts (the logo's sway and passing light, the medallions, the fire) wait, still, and the first touch
@@ -1008,7 +1032,16 @@
     var og = W.ingDiagLines; if (typeof og !== "function" || og.__phx) return;
     var ng = function () { var d = og.apply(this, arguments);
       try { if (d && d.parts && W.PhxPool && W.PhxPool.state) { var st = W.PhxPool.state(); d.parts.push("The heads' water: " + (/^live/.test(st) ? "running" : st)); } } catch (e) {}
-      try { if (d && d.parts) { d.parts.push("The golden tripod: " + t3say()); d.parts.push("The fire's loop: " + (Fire.state() || "not started yet")); } } catch (e) {}
+      /* 3.38: a line is shown in red unless it ends "running" (her list of 9 December showed the tripod, drawn live, in red beside the fault);
+         a part that works says "running", with what it does in brackets, and only a fault is red. And the frames: from the screen, or given
+         by a timer where the screen stopped giving them (modules/r391.js) */
+      try { if (d && d.parts) {
+        var ts = t3say(); d.parts.push(/^drawn live/.test(ts) ? "The golden tripod (" + ts + "): running" : "The golden tripod: " + ts);
+        var fs = Fire.state() || "not started yet";
+        d.parts.push(/^(drawing|nothing in view|nothing to draw|waiting: the window is hidden)/.test(fs) ? "The fire's loop (" + fs + "): running" : "The fire's loop: " + fs);
+        if (W.IngCool && IngCool.frames) { var fr = IngCool.frames();
+          d.parts.push("The frames (" + (fr.mode === "timer" ? "given by a timer: the screen stopped giving them" : "from the screen") + (fr.late ? "; " + fr.late + " came late and were given by a timer" : "") + "): running"); }
+      } } catch (e) {}
       return d; };
     ng.__phx = true; W.ingDiagLines = ng; try { ingDiagLines = ng; } catch (e) {}
   })();
