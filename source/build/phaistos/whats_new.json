@@ -2,6 +2,18 @@
   "_about": "Phaistos's own What is new, newest first, in Phaistos's own words (it names no other app). make_phaistos.py puts it in place of the list the page it is made from carries, and makes nothing when the version it makes has no line here, or a line names a later version.",
   "lines": [
     [
+      "3.37",
+      "Opes now opens with a golden astrolabe drawn in 3D, in place of the golden disc. Point at a planet to see the name of its tool, and press it to open the tool's card. Drag to turn the astrolabe: it clicks through its notches as you turn it, and it springs back like the keys. Press the Phi at its heart for a flourish."
+    ],
+    [
+      "3.37",
+      "The astrolabe has its own look by day and by night, in Light blue and in Blush, and it takes the metal you chose in Settings. It is drawn at the full sharpness of your screen, and eases only while the computer is struggling."
+    ],
+    [
+      "3.37",
+      "Where a computer cannot draw in 3D, Opes keeps its golden disc as before."
+    ],
+    [
       "3.36",
       "The list of your models in the side bar now folds away, as The Observatory and Learn do. Press Your models to fold the list away or to show it again. While it is folded, a small dot in each model's own colour stands for each model."
     ],

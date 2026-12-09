@@ -28,7 +28,7 @@ import base64, hashlib, io, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import no_purple as NP  # noqa: E402
-VERSION = "3.36"  # (3.20 withdrawn) the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
+VERSION = "3.37"  # (3.20 withdrawn) the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
 LEDE = "Your quiet place on this device to talk, write code and choose the minds that help you."
 # (the lettering a neutral charcoal: a brown-black turned olive by night on the large dark surfaces it also coloured)
 INK, INK2, INK3, SHADE = "#252525", "#555452", "#868480", "60,50,30"
@@ -820,6 +820,20 @@ def build(gift, out, key="phi", log=print):
     if lang_codes:
         s = once(s, 'var APP0 = "Ingenium";', 'var APP0 = "Phaistos";', "the language layer's name for the app")
     log("  the languages set aside, to be written again in Phaistos's words: %s" % (", ".join(lang_codes) or "none (a Gift edition older than 8.36)"))
+    # 3.37 (9 December 2026): Opes's astrolabe in 3D (Ingenium's modules/r443.js) carries Phaistos's Phi on the seal of its drum, and not
+    # Ingenium's seal: the seal's two pictures leave the page and the Phi (opes/phi.png, the Carved Phi's gold, 320 pixels) takes their place
+    mo_ = re.search(r"/\*ING_OPES_PICS\*/(\{.*?\})/\*END_OPES_PICS\*/", s, re.S)
+    if mo_:
+        op_ = json.loads(mo_.group(1))
+        op_.pop("sealDay", None); op_.pop("sealNight", None)
+        phb = open(os.path.join(os.path.dirname(HERE), "opes", "phi.png"), "rb").read()
+        if len(phb) < 4000 or phb[:8] != b"\x89PNG\r\n\x1a\n":
+            sys.exit("make_phaistos.py: opes/phi.png is missing or not a PNG picture")
+        op_["phi"] = "data:image/png;base64," + base64.b64encode(phb).decode("ascii")
+        s = s[:mo_.start(1)] + json.dumps(op_, separators=(",", ":")) + s[mo_.end(1):]
+        log("  Opes's astrolabe: the Phi on its seal, %d KB" % (len(phb) // 1024))
+    else:
+        print("make_phaistos.py: this Gift edition (%s) is older than 8.44: Opes keeps its golden disc" % v)
     # 3.26 (5 December 2026): from Ingenium 8.34 the Gift edition names Clavis nowhere, not even in its code (editions._no_clavis): the
     # stores a backup leaves out, the reason it gives for each, and the browser's private tab. Phaistos carries Clavis at her word (r430,
     # below), so these three come back as the editions that carry Clavis have them, and what Clavis keeps stays on the device, out of
@@ -1013,7 +1027,14 @@ def build(gift, out, key="phi", log=print):
         cplanes[n] = "data:image/webp;base64," + base64.b64encode(b).decode("ascii")
     skyjs = "window.PHX_CITY=" + json.dumps({"meta": cmeta, "planes": cplanes}, separators=(",", ":")) + ";\n" + skyjs
     log("  Babylon across the water: %d KB" % (sum(len(v) for v in cplanes.values()) * 3 // 4 // 1024))
-    s = (s[:i] + '<script id="phaistos-three">' + three.replace("</script", "<\\/script") + '</script>\n<script id="phaistos-tripod">' + t3d.replace("</script", "<\\/script") + '</script>\n'
+    # 3.37: from Ingenium 8.44 the page carries three.js once already, just before Opes's astrolabe (r443, <script id="ing-three">, the same
+    # r128 file); the tripod and the pool draw with that copy, and none is added here
+    if s.count('<script id="ing-three">') == 1:
+        three_tag = ""
+        log("  three.js: the page's own copy, before Opes's astrolabe (one copy, r128)")
+    else:
+        three_tag = '<script id="phaistos-three">' + three.replace("</script", "<\\/script") + '</script>\n'
+    s = (s[:i] + three_tag + '<script id="phaistos-tripod">' + t3d.replace("</script", "<\\/script") + '</script>\n'
          + '<script id="phaistos-sky">' + skyjs.replace("</script", "<\\/script") + '</script>\n' + s[i:])
     i = s.rfind("</body>")
     # 3.14, her words (1 December 2026): "I also want for Clavis' search engine to be wired into both apps and their web browsers so that

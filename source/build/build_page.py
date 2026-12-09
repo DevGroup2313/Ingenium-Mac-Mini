@@ -2188,11 +2188,35 @@ def _modtext(m):
             sys.exit("modules/r423.js: its place for the recording is not there once")
         if os.environ.get("ING_LEAN") != "1":  # the lean copy The Forge carries goes without it
             t = t.replace('/*ING_CAMBRIDGE*/""', _nature_rec_js("cambridge"), 1)
+    if os.path.basename(m) == "r443.js":  # R443 (8.44): Opes's astrolabe in 3D, its pictures, and three.js r128 (MIT) before it, the page's one copy
+        if t.count("/*ING_OPES_PICS*/{}/*END_OPES_PICS*/") != 1:
+            sys.exit("modules/r443.js: its place for the astrolabe's pictures is not there once")
+        t = t.replace("/*ING_OPES_PICS*/{}/*END_OPES_PICS*/", "/*ING_OPES_PICS*/" + _opes_pics_js() + "/*END_OPES_PICS*/", 1)
+        t = _three_block() + "\n" + t
     if os.path.basename(m) == "r357.js":  # R357 (7.68): the public halves of her reading keys this build carries
         if t.count("/*ING_READING_KEYS*/[]") != 1:
             sys.exit("modules/r357.js: its place for the reading keys is not there once")
         t = t.replace("/*ING_READING_KEYS*/[]", _reading_keys_js(), 1)
     return t
+# ---- R443 (Ingenium 8.44, 9 December 2026): Opes's astrolabe in 3D. three.js r128 (MIT licence, kept whole with its notice) is the copy
+#      Phaistos has carried since its 3.8 (phaistos/vendor/three.min.js); the page carries it once, just before r443, and make_phaistos.py
+#      no longer adds a second. The astrolabe's pictures: the globe's lands (opes/land.png, Natural Earth 1:110m land, public domain) and
+#      Ingenium's seal by day and by night (its own icons, icons/apple_touch_*.png); Phaistos puts its Phi in place of the seal ----
+def _three_block():
+    three = open(os.path.join(HERE, "phaistos", "vendor", "three.min.js"), encoding="utf-8").read()
+    if "SPDX-License-Identifier: MIT" not in three[:400] or 'const e="128"' not in three[:3000]:
+        sys.exit("phaistos/vendor/three.min.js: not three.js r128 with its licence notice")
+    return '<script id="ing-three">' + three.replace("</script", "<\\/script") + "</script>"
+def _opes_pics_js():
+    import base64 as _b64
+    out = {}
+    for k, f in (("land", os.path.join(HERE, "opes", "land.png")), ("sealDay", os.path.join(HERE, "icons", "apple_touch_day.png")),
+                 ("sealNight", os.path.join(HERE, "icons", "apple_touch_night.png"))):
+        b = open(f, "rb").read()
+        if len(b) < 2000 or b[:8] != b"\x89PNG\r\n\x1a\n":
+            sys.exit("%s: missing, too small, or not a PNG picture" % f)
+        out[k] = "data:image/png;base64," + _b64.b64encode(b).decode("ascii")
+    return json.dumps(out, separators=(",", ":"))
 # ---- R358 (Ingenium 7.69, 22 November 2026): the stage kit (stagekit/stage_kit.min.js: stagekit/kit.js with fake-indexeddb 6.2.8,
 #      Apache-2.0, bundled by stagekit/make_kit.js), checked against stagekit/stage_kit.json and carried as a string in r358.js,
 #      which puts it first in every page Ingenium runs in a sandboxed frame ----

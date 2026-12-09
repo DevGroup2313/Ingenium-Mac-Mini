@@ -281,6 +281,9 @@ function help(){var P=W.IngHelp&&IngHelp.pages;if(!P||typeof P!=="object")return
 
 /* ================= 5. the Guide: what is new, Folders, the Career Studio, the models ================= */
 var NEW=[
+  ["8.44", "Opes now opens with a golden astrolabe drawn in 3D. Point at a planet to see the name of its tool, and press it to open the tool's card. Drag to turn the astrolabe: it clicks through its notches as you turn it, and each part sinks and springs back like the keys, with the app's own sounds. Press the seal at its heart for Ingenium's own flourish."],
+  ["8.44", "The astrolabe has its own look by day and by night. It is drawn at the full sharpness of your screen, and eases only while the computer is struggling. Its night sky is calm, with fine stars, few bright ones, and none behind the words. Where a computer cannot draw in 3D, Opes keeps the astrolabe it had before."],
+  ["8.44", "Your app library carries Phaistos 3.37: its Opes opens with the same astrolabe in 3D, in Phaistos's own colours, with the Phi at its heart.", "master"],
   ["8.43", "The side bar's groups have new names: The Observatory (Opes, Mentes and Concordia), The Study (Lector and Vocatio) and The Forge (Adamas and Fabrica). Archive and Learn keep theirs. The heading on Opes now reads The Observatory."],
   ["8.43", "Your app library carries Phaistos 3.34: its side bar now groups Opes, Mentes and Concordia under The Observatory, with Opes first, and the Guide and Settings under Learn, and both groups fold away as Ingenium's do. Its name is now written in exactly the gold of its Phi, in each of its four metals, by day and by night.", "master"],
   ["8.42", "The panels that open from the chat box (the + menu, the model menu, Effort and Context) now pop out of the box as they open, and the row under the pointer rises with the signature lift on a face of light lavender, no longer plain white. By Night it keeps the night's raised face."],

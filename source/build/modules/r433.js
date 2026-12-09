@@ -330,13 +330,15 @@ function words(){var p=phx();return {
   lede:p?"Programs kept on your computers, pictures made for you while you wait, and connections that let the model reach your files and the web. Each one checked; each one with your yes."
         :"The tools of your studio: programs kept on your computers, renders made in the background, and connectors that let a model reach your files, the web and your other apps. Each one checked; each one with your yes.",
   hint:p?"Drag the disc to turn it; point at a sign to name its tool; press it to open it.":"Point at the astrolabe to still it; press a setting to open its tool, and the seal at its heart for Ingenium's own flourish.",
+  /* 8.44 (Phaistos 3.37): the words under the astrolabe drawn in 3D (modules/r443.js) */
+  hint3:p?"Point at a planet to name its tool, and press it to open it. Drag to turn the astrolabe. Press the Phi for a flourish.":"Point at a planet to name its tool, and press it to open it. Drag to turn the astrolabe. Press the seal for Ingenium's own flourish.",
   seg:p?["Programs","In Phaistos","Connections","Libraries"]:["Programs","In the app","Connectors","Libraries"],model:p?"The model":"A model",conn:p?"connections":"connectors"};}
 function toast(m){try{if(W.toast){W.toast(m);return;}}catch(e){}var t=$("insToast");if(!t){t=mk("div","");t.id="insToast";t.style.cssText="position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;padding:10px 16px;border-radius:14px;background:var(--sk-hi,#fff);box-shadow:var(--sk-keyhi);font-size:13px;color:var(--sk-ink1);transition:transform .35s cubic-bezier(.34,1.35,.64,1),opacity .3s;z-index:400;pointer-events:none";D.body.appendChild(t);}
   t.textContent=m;t.style.opacity="1";t.style.transform="translate(-50%,0)";clearTimeout(t.__k);t.__k=setTimeout(function(){t.style.opacity="0";t.style.transform="translate(-50%,30px)";},2800);}
 function pulse(e){if(!e)return;e.classList.remove("ins-pulse");void e.offsetWidth;e.classList.add("ins-pulse");try{e.scrollIntoView({block:"nearest",behavior:still()?"auto":"smooth"});}catch(x){}}
 
 /* ---------------- the page and its key ---------------- */
-var sec=null,HD=null,built=false;
+var sec=null,HD=null,built=false,A3=null;   /* A3: the astrolabe in 3D (modules/r443.js, 8.44), where it can be drawn */
 function navKey(){var b=D.querySelector('.nav-btn[data-page="instrumenta"]');if(b)return b;var d=D.querySelector(".dock")||D.querySelector("nav");if(!d)return null;
   b=mk("button","nav-btn");b.type="button";b.setAttribute("data-page","instrumenta");b.setAttribute("onclick","go('instrumenta')");b.title="Opes: your tools";b.innerHTML=I.tools+"Opes";
   var labs=[].slice.call(d.querySelectorAll(".grp-label")),make=null,learn=null;labs.forEach(function(l){var t=(l.getAttribute("data-r431")||l.textContent||"").trim().toLowerCase();if(t.indexOf("make")===0)make=l;if(t.indexOf("learn")===0)learn=l;});
@@ -356,7 +358,14 @@ function build(){if(built&&sec&&sec.isConnected&&HD&&HD.el.isConnected)return tr
           {ico:I.render,txt:phx()?"Make a picture":"Render a scene",id:"insRender",fn:function(){S.tab="prog";S.sel="blender";shelf();detail();setTimeout(function(){pulse($("insRenderCard"));},80);}}],
     says:" ",hint:wd.hint});
   s.appendChild(HD.el);
-  if(phx())PH.mount(HD);else AS.mount(HD,K);
+  /* 8.44 (Phaistos 3.37): the floating astrolabe in 3D across the whole head, in both apps (modules/r443.js); where it cannot be drawn,
+     the head of 8.28 (Ingenium's astrolabe in CSS, Phaistos's golden disc over its pool) */
+  A3=null;
+  try{if(W.OpesAstroHead)A3=W.OpesAstroHead.mount(HD,{phx:phx(),shown:shown,
+    info:function(id){var t=byId(id);return t?{name:t.name,status:kept(t)?"Kept on this computer":"Press to see how to get it"}:null;},
+    open:function(id){if(!byId(id))return;S.tab="prog";S.sel=id;shelf();detail();pulse($("insTool"));},
+    fallback:function(){A3=null;if(!HD||!HD.el.isConnected)return;if(phx())PH.mount(HD);else AS.mount(HD,K);if(HD.hint)HD.hint.textContent=wd.hint;wake();}});}catch(e){A3=null;}
+  if(A3){if(HD.hint)HD.hint.textContent=wd.hint3;}else if(phx())PH.mount(HD);else AS.mount(HD,K);
   var stepsRow=K.steps([{name:"Get",sub:"From the makers' own address"},{name:"Check",sub:"Against their fingerprint"},{name:"Keep",sub:"In the app's own folder"},{name:"Use",sub:"Open, render, connect"}],function(i){
     var t=byId(S.sel);if(!t||t.kind==="conn"||t.kind==="lib"){S.tab="prog";S.sel="blender";shelf();detail();}
     var id=["insPcs","insSha","insKeep","insActs"][i];setTimeout(function(){var e=$(id);pulse(e);if(i===1){var k=e&&e.querySelector(".ins-tick");if(k){k.classList.remove("on");setTimeout(function(){k.classList.add("on");},220);}}},60);});
@@ -381,7 +390,7 @@ function shelf(){var wd=words(),sg=$("insSeg"),L=$("insList");if(!sg||!L)return;
   L.innerHTML="";TOOLS.filter(function(t){return t.kind===S.tab;}).forEach(function(t,i){var on=t.kind==="conn"?connOn(t):t.kind==="lib"?true:kept(t),
       sub=t.kind==="lib"?"Free · CC0 · "+t.src:t.kind==="conn"?(on?"On · "+connPages(t).join(", "):"Off"):on?"Kept on "+(APP.state&&APP.state.computer||"this computer"):APP.busy[t.id]?"Coming…":"Not here yet";
     var r=mk("button","ins-row",'<span class="ins-medal">'+I[t.g]+'</span><span><b>'+t.name+'</b><small>'+sub+'</small></span><span class="ins-jewel'+(on?"":" off")+'"></span>');
-    r.type="button";r.style.animationDelay=(i*0.04)+"s";r.setAttribute("aria-pressed",S.sel===t.id?"true":"false");r.onclick=function(){S.sel=t.id;shelf();detail();AS.focus(t.id);};L.appendChild(r);});}
+    r.type="button";r.style.animationDelay=(i*0.04)+"s";r.setAttribute("aria-pressed",S.sel===t.id?"true":"false");r.onclick=function(){S.sel=t.id;shelf();detail();(A3||AS).focus(t.id);};L.appendChild(r);});}
 /* ---------------- the tool ---------------- */
 function detail(){var t=byId(S.sel),d=$("insDet");if(!t||!d)return;$("insToolName").textContent=t.name;d.innerHTML="";var box=mk("div","ins-det");d.appendChild(box);var inf=info(t);
   box.appendChild(mk("div","ins-top",'<span class="ins-medal big">'+I[t.g]+'</span><div><h2>'+t.name+'</h2><div class="sub">'+(t.kind==="prog"?(inf.version?inf.version+" · ":"")+t.lic+" licence":t.kind==="lib"?"Free for any use · CC0 licence":t.kind==="web"?"Opens in a tab · "+t.lic+" licence":(connOn(t)?"On":"Off"))+'</div></div>'));
@@ -505,7 +514,7 @@ function renderCard(box){var c=mk("div","ins-card","");c.id="insRenderCard";c.st
   c.querySelector("#insGo").onclick=function(){call("tools_render",{tool:"blender",quality:RUN.q}).then(function(r){if(!r||!r.ok){if(r&&r.why!=="cancelled")toast("No render began"+(r&&r.why?": "+r.why:"."));return;}RUN.job=r.job;watchRender();});};
   box.appendChild(c);ring();}
 function ring(){var p=RUN.N?RUN.n/RUN.N:0;[].forEach.call(D.querySelectorAll("#page-instrumenta .ins-ring .fg"),function(x){x.setAttribute("stroke-dashoffset",String(138.2*(1-p)));});}
-function watchRender(){if(!RUN.job)return;AS.flourish();var iv=setInterval(function(){call("tools_job",RUN.job).then(function(j){if(!j)return;RUN.n=j.n||0;RUN.N=j.N||0;RUN.line=j.line||"";ring();
+function watchRender(){if(!RUN.job)return;(A3||AS).flourish();var iv=setInterval(function(){call("tools_job",RUN.job).then(function(j){if(!j)return;RUN.n=j.n||0;RUN.N=j.N||0;RUN.line=j.line||"";ring();
   [].forEach.call(D.querySelectorAll("#insLine,#insFeedLine"),function(l){l.textContent=RUN.line;});if(j.done){clearInterval(iv);RUN.job=null;toast(j.ok?"The render is done: "+(j.out||""):"The render stopped: "+(j.why||""));refresh();}});},900);}
 function connDetail(t,box){var on=connOn(t);var c=mk("div","ins-card",'<h4 style="justify-content:space-between">'+(on?"On":"Off")+'<button class="ins-sw" role="switch" aria-checked="'+(on?"true":"false")+'" aria-label="'+t.name+'"></button></h4>'+
     '<div class="line">Your choice is kept now. A model reaches '+(phx()?"its connections":"its connectors")+' from a later build, and each thing it does will ask you first.</div>');
@@ -537,7 +546,7 @@ function promises(){var p=$("insPromises");if(!p)return;p.innerHTML="";
 var LOOP={raf:0,last:0,tAt:0,t:0,lastIn:Date.now(),inView:false};
 ["pointerdown","pointermove","keydown","wheel","touchstart"].forEach(function(ev){W.addEventListener(ev,function(){LOOP.lastIn=Date.now();if(shown())wake();},{passive:true,capture:true});});
 function shown(){return !!(sec&&sec.classList.contains("active")&&!D.hidden);}
-function wake(){if(!LOOP.raf&&shown()){LOOP.tAt=performance.now();LOOP.raf=requestAnimationFrame(tick);}}
+function wake(){if(A3){if(shown())A3.wake();return;}if(!LOOP.raf&&shown()){LOOP.tAt=performance.now();LOOP.raf=requestAnimationFrame(tick);}}
 function tick(now){LOOP.raf=0;if(!shown())return;var idle=Date.now()-LOOP.lastIn>30000&&!AS.busy()&&!PH.busy();
   if(now-LOOP.last>=33){var dt=Math.min(0.1,(now-(LOOP.tAt||now))/1000);LOOP.tAt=now;if(!still())LOOP.t+=dt;LOOP.last=now;try{if(phx())PH.draw(LOOP.t);else AS.draw(LOOP.t);}catch(e){}}
   if(idle||still())return;LOOP.raf=requestAnimationFrame(tick);}
@@ -678,7 +687,7 @@ var PH=(function(){var host=null,slot=null,dcv=null,pcv=null,PL=null,gl=null,pr=
 
 /* ---------------- shown, hidden ---------------- */
 function seen(){if(!sec)return;if(sec.classList.contains("active")){if(!built)build();refresh();wake();}}
-function start(){if(!(W.IngStudios&&IngStudios.kit)&&!phx()&&(start.n=(start.n||0)+1)<25){setTimeout(start,400);return;}navKey();section();
+function start(){if(!(W.IngStudios&&IngStudios.kit)&&!phx()&&W.__ingParts&&("p290" in W.__ingParts)&&(start.n=(start.n||0)+1)<25){setTimeout(start,400);return;}  /* 8.44: wait for the studios kit only where its module is in the page (the Gift edition leaves it out, and its Opes key came 10 s late) */navKey();section();
   try{new MutationObserver(seen).observe(section(),{attributes:true,attributeFilter:["class"]});}catch(e){}
   try{var d=D.querySelector(".dock");if(d)new MutationObserver(function(){if(!D.querySelector('.nav-btn[data-page="instrumenta"]'))navKey();}).observe(d,{childList:true});}catch(e){}
   seen();}

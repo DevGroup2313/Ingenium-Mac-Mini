@@ -51,6 +51,7 @@ def sections(src):
         "citeproc": "17. citeproc-js, by Frank Bennett",
         "csl": "18. The Citation Style Language styles and locales",
         "clavis": "19. Clavis, the search engine and browser",
+        "after": "20. three.js, release r128",   # 8.44: ends Clavis's part (three.js is Phaistos's own number 6)
     }
     at = {}
     for k, s in starts.items():
