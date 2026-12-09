@@ -2,6 +2,18 @@
   "_about": "Phaistos's own What is new, newest first, in Phaistos's own words (it names no other app). make_phaistos.py puts it in place of the list the page it is made from carries, and makes nothing when the version it makes has no line here, or a line names a later version.",
   "lines": [
     [
+      "3.39",
+      "The Quiet Screen has its own Day look. In the Day theme, the city across the water stands in the sun under a blue sky, with white clouds whose shadows drift over it, and the keys and the list of cities are pale and lit. At night it keeps its stars, its lights and its moon."
+    ],
+    [
+      "3.39",
+      "The Quiet Screen answers every press, even while motion is held still (Minimal motion, Calm, or your computer's Reduce motion): a press on the water spreads rings, a press on the lantern rocks it, and the scene moves for a few seconds before it rests again. Moving the pointer over the water leaves a faint wake."
+    ],
+    [
+      "3.39",
+      "By day, a press on the Quiet Screen's sky sends a flight of birds across it. At night, a press there still brings a falling star."
+    ],
+    [
       "3.38",
       "The moving picture at the top of Home stood still on a Mac: the water, the sky, the golden tripod and its fire were each drawn once, then held. The picture's first frame was lost, and it waited for that frame for ever. Now a frame that does not come within a second is asked for again, and where the screen stops giving frames, a timer gives them. The pictures at the top of the other pages move again too."
     ],
