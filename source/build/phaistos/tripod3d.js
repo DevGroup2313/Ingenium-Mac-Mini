@@ -333,7 +333,10 @@
     /* by night the eye stands a little lower, nearer the terrace, as one stands beside a fire */
     /* 3.11: one eye by day and by night, a person's standing by the tripod, a little above its rim; the land behind is laid at this eye's
        own horizon and scale (sky.js), so the tripod and the land are seen from one place, never two pictures put together */
-    function place() { var d = opts.dist || 8.6, p = pitch - 0.17; camera.position.set(Math.sin(yaw) * d * Math.cos(p), -0.3 + Math.sin(p) * d, Math.cos(yaw) * d * Math.cos(p)); camera.lookAt(0, -0.2, 0); gview.value.set(Math.sin(yaw), Math.cos(yaw)); sunAt(); renderer.shadowMap.needsUpdate = true; }
+    /* 3.35: orb, how far the eye has walked round the tripod (radians, to the left) as she looks along the city on Home (pool.js); the sun
+       stays where it stood (sunAt keeps the eye's first bearing), so the tripod, the water and the city share it as she walks */
+    var orb = 0;
+    function place() { var d = opts.dist || 8.6, p = pitch - 0.17, a = yaw + orb; camera.position.set(Math.sin(a) * d * Math.cos(p), -0.3 + Math.sin(p) * d, Math.cos(a) * d * Math.cos(p)); camera.lookAt(0, -0.2, 0); gview.value.set(Math.sin(a), Math.cos(a)); sunAt(); renderer.shadowMap.needsUpdate = true; }
     place();
     /* 3.10: the drawing may be given more room round it (by night, for the terrace): the tripod keeps its own size and place in its box, and
        the picture widens round it */
@@ -382,9 +385,10 @@
       frame: function (o) { fr = o || null; resize(canvas.clientWidth || opts.w || 400, canvas.clientHeight || opts.h || 400); },
       /* 3.11: under the pointer the tripod itself turns a little toward her, and the eye stays where it is, so the ground and the land
          behind never move (her words: "the landscape's floor moves on the Welcome card and its throwing me off ... please stop the movement") */
-      look: function (y, p) { T.rotation.y = -(y - yaw) * 0.9; renderer.shadowMap.needsUpdate = true; }, flare: function (t) { flareT = t; },   /* (about its own upright: its feet never leave the ground) */
+      look: function (y, p) { T.rotation.y = -(y - yaw) * 0.9; renderer.shadowMap.needsUpdate = true; }, flare: function (t) { flareT = t; },
+      orbit: function (a) { a = +a || 0; if (a === orb) return; orb = a; place(); },   /* 3.35: the eye walked round the tripod */   /* (about its own upright: its feet never leave the ground) */
       /* where this eye's horizon crosses the picture (CSS pixels from its top), and how many pixels a degree is, for the land behind */
-      horizonPx: function () { var v = new THREE.Vector3(-Math.sin(yaw) * 1e4, camera.position.y, -Math.cos(yaw) * 1e4); camera.updateMatrixWorld(); v.project(camera);
+      horizonPx: function () { var v = new THREE.Vector3(-Math.sin(yaw + orb) * 1e4, camera.position.y, -Math.cos(yaw + orb) * 1e4); camera.updateMatrixWorld(); v.project(camera);
         return (1 - v.y) / 2 * (canvas.clientHeight || 1); },
       pxPerDeg: function () { var hh = fr ? fr.H0 : (canvas.clientHeight || 1); return (hh / 2) / Math.tan(baseFov * Math.PI / 360) * Math.tan(Math.PI / 180); } };
   }

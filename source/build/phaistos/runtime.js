@@ -347,6 +347,8 @@
     function flick(t) { return Math.max(.35, Math.min(1, .72 + .12 * Math.sin(t * 6.1) + .08 * Math.sin(t * 13.7 + 1.3) + .06 * Math.sin(t * 23.3 + .4) + .35 * boost())); }
     function flare() { flareAt = Date.now(); live.forEach(function (x) { if (x.t3d) try { x.t3d.flare((flareAt - t0) / 1000); } catch (e) {} }); wake(); }
     function front() { try { return !D.hidden && (typeof D.hasFocus !== "function" || D.hasFocus()); } catch (e) { return true; } }
+    /* a head on the screen: some part of its canvas inside the window */
+    function inView(cv) { try { var r = cv.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.right > 0 && r.top < (W.innerHeight || 1e5) && r.left < (W.innerWidth || 1e5); } catch (e) { return true; } }
     function wake() { touched = Date.now(); if (!raf && live.length) raf = requestAnimationFrame(loop); }
     ["pointerdown", "pointermove", "keydown", "wheel", "touchstart", "focus"].forEach(function (ev) { W.addEventListener(ev, wake, { passive: true, capture: true }); });
     D.addEventListener("visibilitychange", function () { if (!D.hidden) wake(); });
@@ -354,15 +356,15 @@
       raf = 0; var now = Date.now();
       live = live.filter(function (x) { return x.cv.isConnected; });
       if (!live.length) { why = "nothing to draw"; return; }
-      var seen = live.some(function (x) { return x.ctx && x.cv.offsetParent; });
+      /* 3.36: the heads never rest (her answer, 9 December 2026: "Never rest"): a head is drawn for as long as it can be seen, untouched or
+         not; nothing is drawn while the window is hidden or no head is on the screen (scrolled away, or on another page) */
+      var seen = live.some(function (x) { return x.ctx && x.cv.offsetParent && inView(x.cv); });
       /* 3.16: a head shown again whose one canvas has gone to another head is drawn again (pool.js needs()) */
       if (still()) { why = "still (Reduce motion or Minimal motion): each drawing drawn once"; live.forEach(function (x) { if (x.ctx && x.cv.offsetParent && (!x.stillDrawn || (x.sky && x.sky.needs && x.sky.needs()))) { x.stillDrawn = 1; try { draw(x, 1.3); } catch (e) {} } }); return; }
-      var ruled = false; try { ruled = !!(W.IngStill && W.IngStill.on()); } catch (e) {}
-      if (!front() || !seen) { why = !seen ? "nothing in view" : "waiting: the window is not the one in front";
+      if (D.hidden || !seen) { why = !seen ? "nothing in view" : "waiting: the window is hidden";
         /* hidden, behind another window, or no fire in view: nothing is drawn; a fire out of view is looked for again now and then (one
            look at a time; at rest, none: the first touch looks) */
-        if (ruled) W.IngStill.wake(wake);
-        else if (!seen && front() && !look) look = setTimeout(function () { look = 0; if (!raf) raf = requestAnimationFrame(loop); }, 1500);
+        if (!seen && !D.hidden && !look) look = setTimeout(function () { look = 0; if (!raf) raf = requestAnimationFrame(loop); }, 1500);
         return;
       }
       /* 3.7: while she is at the app it burns at 24 frames a second. 3.22 (heat, at its root): after 40 seconds without a touch it no
@@ -372,10 +374,10 @@
          it where it was (wake) */
       /* and it rests the moment the app's rest rule does (IngStill, carried from Ingenium: 30 seconds without a touch on a computer, 12 on a
          phone or tablet, or the window not in use), so a phone is spared sooner; the first touch wakes both */
-      var idle = (now - touched > IDLE || ruled) && !boost();
-      if (idle) { why = "resting (untouched)"; if (ruled) W.IngStill.wake(wake); return; }
+      /* 3.36: no rest after 40 seconds untouched any more, nor with the app's rest rule (IngStill): she asked that the heads never rest. They
+         burn at 24 frames a second (under her ceiling of 30), each only while on the screen */
       if (now - last >= 41) { last = now; why = "drawing"; var t = (now - t0) / 1000;
-        live.forEach(function (x) { if (x.ctx && x.cv.offsetParent) try { draw(x, t); } catch (e) {} }); }
+        live.forEach(function (x) { if (x.ctx && x.cv.offsetParent && inView(x.cv)) try { draw(x, t); } catch (e) {} }); }
       raf = requestAnimationFrame(loop);
     }
     function make() {
@@ -567,8 +569,8 @@
       box.innerHTML = '<div class="phx-plaque phx-hero phx-hearth"><i class="phx-hearth-light" aria-hidden="true"></i><div class="phx-pl-words"><div class="phx-eyebrow"></div><h1 class="phx-title"></h1>' +
         '<div class="phx-ask"><textarea class="phx-ask-in" rows="2" placeholder="What shall we work on?" aria-label="Write to a mind: Enter sends it to Chat"></textarea>' +
         '<div class="phx-ask-bar"><span class="phx-chips"></span><button type="button" class="btn primary phx-ask-send" title="Send it to Chat" aria-label="Send it to Chat">↑</button></div></div>' +
-        '<div class="phx-keys"></div><p class="phx-hint">Press the golden tripod, and its fire answers.</p></div>' +
-        '<div class="phx-pl-art"></div></div>' +
+        '<div class="phx-keys"></div></div>' +
+        '<div class="phx-pl-art"></div><p class="phx-hint phx-hint-foot">Press the golden tripod, and its fire answers.<span class="phx-hint-city"> Drag to look along Babylon.</span></p></div>' +
         '<div class="phx-cols"><div class="phx-card phx-left"><h2 class="phx-card-t">Where you left off</h2><ul></ul></div><div class="phx-card phx-minds"><h2 class="phx-card-t">Your minds</h2><ul></ul></div></div>' +
         '<div class="phx-rooms" role="list"></div>';
       box.querySelector(".phx-pl-art").appendChild(tripod3d(360) || goldLogo(210, "The Golden Tripod. Press it, and its fire answers.", null, "tripod", true));
@@ -610,7 +612,9 @@
     setText(box, ".phx-title", hello || greet());
     /* the next step is the page's own (it changes as a model is fetched): its keys, mirrored here */
     var nx = hx.querySelector(".hx-next"), keys = box.querySelector(".phx-keys");
-    var src = nx ? [].filter.call(nx.querySelectorAll("button"), function (b) { return !b.hidden && b.style.display !== "none" && b.textContent.trim(); }) : [];
+    /* 3.35: the short guide is not among them, as on Ingenium's Home. Her words (8 December 2026): "Please match Ingenium's home page remove
+       the Short guide button from the home page's header card of Phaistos" (the guide is still in the side bar and in the next step below) */
+    var src = nx ? [].filter.call(nx.querySelectorAll("button"), function (b) { return !b.hidden && b.style.display !== "none" && b.id !== "hxGuide" && b.textContent.trim(); }) : [];
     var sig = src.map(function (b) { return b.textContent.trim(); }).join("|");
     if (keys.__sig !== sig) {
       keys.__sig = sig; keys.innerHTML = "";
@@ -768,6 +772,10 @@
       try { F.all(); } catch (e) {}
     }
     [].forEach.call(dock.querySelectorAll(".grp-label"), function (l) {
+      /* 3.36: the models list folds away (her words, 9 December 2026: "I want the models list on Phaistos side navigation bar to be foldable
+         from view"). Its label, Your models, holds Ingenium's own fold (modules/r431.js: the key, its chevron, a dot in each model's own
+         colour while folded, the choice kept); it was hidden here with the empty groups, as no page key stands under it */
+      if (l.id === "modelsGroupLabel") { var dm = D.getElementById("dockModels"), vm = dm && dm.querySelector(".model-pill,[data-model],button") ? "" : "none"; if (l.style.display !== vm) l.style.display = vm; return; }
       var e = l.nextElementSibling, seen = false;
       while (e && !e.classList.contains("grp-label")) { if (e.style.display !== "none" && e.classList.contains("nav-btn") && e.getAttribute("data-page")) seen = true; e = e.nextElementSibling; }
       var v = seen ? "" : "none"; if (l.style.display !== v) l.style.display = v;
@@ -816,7 +824,7 @@
     var list = root ? [].slice.call(root.querySelectorAll ? root.querySelectorAll("button,[role=button],a.btn,.chip,.rm-tab,.rm-step") : []) : D.querySelectorAll("button,[role=button],a.btn,.chip,.rm-tab,.rm-step");
     if (root && root.matches && root.matches("button,[role=button],a.btn,.chip,.rm-step")) list = [root].concat(list);
     [].forEach.call(list, function (e) {
-      if (!e.offsetParent || e.classList.contains("ph-keyfix") || e.classList.contains("rm-tab") || e.closest(".sio-orb,.phl,#sioStage,.brand,.phx-gold,.sticky-note,.tc-el,.rail-btn,.chat-grip,.phx-slide")) return;   /* 3.8: never the logo, a note, the thought bubble's bar or a side key */
+      if (!e.offsetParent || e.classList.contains("ph-keyfix") || e.classList.contains("rm-tab") || e.closest(".sio-orb,.phl,#sioStage,.brand,.phx-gold,.sticky-note,.tc-el,.rail-btn,.chat-grip,.phx-slide,.phx-atrium .phx-chips,.phx-atrium .phx-keys,.phx-pal")) return;   /* 3.8: never the logo, a note, the thought bubble's bar or a side key */
       var cs = getComputedStyle(e);
       if (cs.backgroundColor === A || (cs.backgroundImage || "").indexOf(A) >= 0 || cs.color === "rgb(255, 255, 255)") e.classList.add("ph-keyfix");
     });
@@ -840,7 +848,16 @@
        Champagne and Antique, each the polished turned Phi in its own gold and the gold of the lines and writing; Silver stays, her second metal */
     metal: { def: "royal", label: "Metal", list: [["royal", "Royal gold", "radial-gradient(circle at 35% 30%,#fdedc0,#e8c162 42%,#a87a22)"], ["champagne", "Champagne gold", "radial-gradient(circle at 35% 30%,#f9efd6,#e3cb93 42%,#a88a52)"],
       ["antique", "Antique gold", "radial-gradient(circle at 35% 30%,#f5e0b0,#d4a24a 42%,#8c5a17)"], ["silver", "Silver", "radial-gradient(circle at 35% 30%,#ffffff,#e2ddd4 45%,#a9a296)"]] },
-    logo: { def: "phi", label: "Logo", list: [["phi", "The Carved Phi", "#ffffff"], ["tripod", "The Golden Tripod", "#ffffff"]] } };
+    logo: { def: "phi", label: "Logo", list: [["phi", "The Carved Phi", "#ffffff"], ["tripod", "The Golden Tripod", "#ffffff"]] },
+    /* 3.35: the Home head's keys, each its own colour (her words, 8 December 2026: "I don't like how all of the buttons below at the textbox
+       are all the same colours, please fix it"); of the two schemes she was shown she chose both, Fresco first and Garden beside it, chosen
+       here (design.css, html[data-phx-keys]; each swatch shows its scheme's colours, by day and by night) */
+    keys: { def: "fresco", label: "Home keys", list: [["fresco", "Fresco", "var(--phx-keys-fresco)"], ["garden", "Garden", "var(--phx-keys-garden)"]] },
+    /* 3.36: the side bar's dots (one for each page folded away under The Observatory and Learn). Her words (9 December 2026): "I want the
+       little dots on the sections such as "The Observatory" to be made light blue instead of that weird cream colour ... I also want you to
+       provide me with the gold colour of the send button as an option for me to choose from." Light blue first; the send key's own gold
+       beside it (design.css, html[data-phx-dots]; each swatch in its look's own colours, by day and by night) */
+    dots: { def: "blue", label: "Side bar dots", list: [["blue", "Light blue", "var(--phx-dots-blue)"], ["gold", "Gold, as the send key", "var(--phx-dots-gold)"]] } };
   function choose(name, v) { var c = CHOICE[name], ok = c.list.map(function (x) { return x[0]; });
     try { if (v) localStorage.setItem("phx-" + name, v); v = v || localStorage.getItem("phx-" + name) || c.def; } catch (e) { v = v || c.def; }
     if (ok.indexOf(v) < 0) v = c.def;
@@ -851,7 +868,7 @@
   W.__phaistosPalette = pal; W.__phaistosChoose = choose;
   function chooser() {
     var t = D.getElementById("dpTheme"); if (!t || D.getElementById("phxPal")) return; var row = t.closest(".dp-row"); if (!row) return; var at = row;
-    ["pal", "metal"].forEach(function (name) { var c = CHOICE[name];   /* 3.8: no Logo choice; the Carved Phi alone (the tripod burns on Home) */
+    ["pal", "metal", "keys", "dots"].forEach(function (name) { var c = CHOICE[name];   /* 3.8: no Logo choice; the Carved Phi alone (the tripod burns on Home) */
       var r = D.createElement("div"); r.className = "dp-row"; r.innerHTML = '<div class="dp-label"></div><div class="phx-pal" role="group"></div>';
       r.querySelector(".dp-label").textContent = c.label; var g = r.querySelector(".phx-pal"); g.setAttribute("data-c", name); g.setAttribute("aria-label", "Phaistos's " + c.label.toLowerCase()); if (name === "pal") g.id = "phxPal";
       c.list.forEach(function (p) { var b = D.createElement("button"); b.type = "button"; b.setAttribute("data-v", p[0]); b.title = p[1]; b.setAttribute("aria-label", p[1]);
@@ -875,7 +892,7 @@
     var w = D.createTreeWalker(root, NodeFilter.SHOW_ELEMENT, null), e = root, n = 0, lim = most || 4000;
     do {
       if (GSEEN.has(e)) continue; var tg = e.tagName; if (tg === "SCRIPT" || tg === "STYLE" || tg === "IMG" || tg === "CANVAS" || tg === "svg" || tg === "path" || tg === "INPUT" || tg === "TEXTAREA") continue;
-      if (e.closest && e.closest(".phx-gold,.phx-plaque .phx-pl-art,#sioStage,.sticky-note,.tc-el,.brand")) continue;   /* 3.8: a note's ink and the thought bubble's bar are their own */
+      if (e.closest && e.closest(".phx-gold,.phx-plaque .phx-pl-art,#sioStage,.sticky-note,.tc-el,.brand,.phx-atrium .phx-chips,.phx-atrium .phx-keys,.phx-pal")) continue;   /* 3.8: a note's ink and the thought bubble's bar are their own; 3.35: and the Home head's keys, each its own colour (its saffron and lemon are not a cream to move), and the Display panel's swatches: each shows its own colours (found 9 December 2026: the Metal swatches, golds, were painted as palette keys, and the Home keys swatches as the palette's light colour) */
       /* 3.8: a status's own colour is never moved (the engine's dot green or amber, a model's swatch): it is its meaning, not a purple */
       if (/(^|\s)(dot|swatch|sw|sch-dot|ld|led|st-dot)(\s|$)/.test(String(e.className || "")) || (e.offsetWidth <= 14 && e.offsetHeight <= 14)) continue;
       if (!e.offsetParent && e !== D.body) continue; GSEEN.add(e); if (++n > lim) break;

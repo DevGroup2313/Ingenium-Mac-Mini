@@ -415,7 +415,7 @@ html body[data-motion="minimal"] .phx-fire .phl-t-flame{animation:none}
 @media (prefers-reduced-motion:reduce){.phx-fire .phl-t-flame{animation:none}}
 /* 3.7 (heat): at rest (runtime.js: 40 seconds without a touch, or the window hidden or not in front) Phaistos's own endless motion waits,
    where it is; the first touch takes it on from there */
-html.phx-rest .phx-glint::before,html.phx-rest .phx-fire .phl-t-flame{animation-play-state:paused}
+html.phx-rest .phx-glint::before{animation-play-state:paused}
 /* the Logo choice in Display shows each logo itself, at rest */
 .phx-pal button.phx-logo-pick{width:34px;height:34px;border-radius:10px;background-color:#ffffff;background-repeat:no-repeat;background-size:calc(30px * 32) 30px;background-position:2px 2px}
 html body[data-theme="night"] .phx-pal button.phx-logo-pick{background-color:#161616}
@@ -1605,3 +1605,155 @@ html body[data-theme="night"] .phx-brandname:not(#phx-z):not(#phx-y),html body #
 html body[data-theme="night"] .phx-lockup-word:not(#phx-z):not(#phx-y),html body[data-theme="night"] #ingColophon .icol-word:not(#phx-z):not(#phx-y){-webkit-text-stroke:0;filter:drop-shadow(0 1px 1.4px rgba(2,8,18,.6)) !important}
 html[data-phx-pal="blush"] body[data-theme="night"] .phx-brandname:not(#phx-z):not(#phx-y),html[data-phx-pal="blush"] body #sioStage.night .phx-mark .phx-word:not(#phx-z):not(#phx-y),
 html[data-phx-pal="blush"] body[data-theme="night"] .phx-lockup-word:not(#phx-z):not(#phx-y),html[data-phx-pal="blush"] body[data-theme="night"] #ingColophon .icol-word:not(#phx-z):not(#phx-y){filter:drop-shadow(0 1px 1.4px rgba(18,2,3,.6)) !important}
+/* ================= 3.35 (8 December 2026): Babylon across the water on Home (pool.js). Her words: "please prioritise the Ingenium and most
+   importantly Phaistos 3D headers landscapes of the ancient cities and their navigable landscapes FINALLY added to the Phaistos app". Dragged
+   across the water (or the tripod) the eye walks round the tripod and looks along the city; the words keep their own pointer; a finger's
+   up and down still scrolls the page. The hint's second sentence shows only while the city is drawn. ================= */
+html body .phx-plaque.phx-hearth.phx-city{cursor:grab;touch-action:pan-y}
+html body .phx-plaque.phx-hearth.phx-city>.phx-pl-words{cursor:auto}
+html body .phx-plaque.phx-hearth.phx-city.phx-turning,html body .phx-plaque.phx-hearth.phx-city.phx-turning *{cursor:grabbing !important;-webkit-user-select:none;user-select:none}
+.phx-hint-city{display:none}
+html body .phx-plaque.phx-city .phx-hint-city{display:inline}
+
+/* ================= 3.35 (8 December 2026): the head card's hint at its foot, and the send key in the golden tripod's own metal ================= */
+
+/* 1. The hint at the foot of the head card. Her words (8 December 2026): "Please move the "Press the golden tripod, and its fire answers. Drag
+   to look along Babylon" to the bottom of the 3D header card, it looks off being so close to the buttons." It stands alone along the card's
+   foot, under the words and clear of the tripod; a drag that starts on it still turns the view (it lets the pointer through). By day its dark
+   ink keeps the light halo of 3.11; by night it takes the night's second ink with a soft dark halo, so it reads over the water's lights. */
+html body .phx-atrium .phx-hero>.phx-hint-foot:not(#phx-z){position:absolute;left:44px;right:calc(clamp(200px,26vw,400px) + 60px);bottom:19px;z-index:2;
+  margin:0;padding:0;max-width:none;pointer-events:none;font:italic 500 15.5px/1.35 var(--px-serif)}
+@media (max-width:1100px){html body .phx-atrium .phx-hero>.phx-hint-foot:not(#phx-z){left:28px;right:calc(clamp(200px,26vw,400px) + 44px);bottom:16px}}
+/* The words stand higher, with open space beneath them. Her words (8 December 2026): "Please move the latin date and the Good evening text
+   and the textbox and the buttons slightly higher on the page but keep the "Press the golden tripod, ...." line at the foot of the card. I want
+   some space on the card, why do you insist on compressing everything together?" The words were centred in the card, so the hint at its foot
+   met the keys. Now the date, the greeting, the box and the keys start from the top of the card, and the words keep a clear band of space
+   above the hint (their own padding below, more where the hint may take two lines; the card grows rather than close it). In one column (a narrow window, a phone) the hint follows the keys in the card's own flow, with the same open space. */
+@media (min-width:861px){html body .phx-atrium .phx-hero>.phx-pl-words:not(#phx-z){justify-content:flex-start;padding-top:8px;padding-bottom:84px;box-sizing:border-box}}
+@media (min-width:861px) and (max-width:1240px){html body .phx-atrium .phx-hero>.phx-pl-words:not(#phx-z){padding-bottom:98px}}
+/* the box a little lower, nearer the card's middle. Her words (8 December 2026): "also lower the textbox a little bit on Phaistos home page's
+   card so that it looks more central" (the date and the greeting stay where they stand) */
+@media (min-width:861px){html body #page-home .phx-hero .phx-ask:not(#phx-z):not(#phx-z2){margin-top:48px !important}}
+@media (max-width:860px){html body .phx-atrium .phx-hero>.phx-hint-foot:not(#phx-z){position:static;grid-column:1 / -1;margin:44px 0 0;left:auto;right:auto;bottom:auto}}
+html body[data-theme="night"] .phx-atrium .phx-hero>.phx-hint-foot:not(#phx-z){--phx-own:1;color:var(--ink-2) !important;
+  text-shadow:0 0 8px rgba(0,0,0,.8),0 0 2px rgba(0,0,0,.65) !important}
+
+/* 2. The send key in the golden tripod's metal. Her words (8 December 2026): she asked for the send key in "a real metallic gold" matching the
+   golden tripod. Its colours are measured from the tripod's own picture (tripod3d.js), not from Display's metal: by day the tripod's lit
+   gold (#f8e68b at the light, #c89953 and #b38748 in its body, #8e6935 and #6d4e26 in its shade); by night its fire-lit bronze (#d08030 and
+   #c66e27 at the light, #522e12 in its body). The face is a coin's: a brushed sheen turning round its middle, a soft light from above, a
+   bevelled rim lit at the top and shaded below, and the arrow cut into it (dark, with a light lower lip). Every key keeps the lift, the rise
+   under the pointer and the press of 3.31. Her standing rule of matte keys gives way here to her own word "metallic". */
+html body .phx-atrium .phx-ask-send:not(#phx-z):not(#phx-z2):not(#phx-z3):not(#phx-z4){--phx-own:1;
+  background:radial-gradient(circle at 50% 24%,rgba(255,251,228,.62) 0%,rgba(255,251,228,.18) 34%,rgba(255,251,228,0) 58%),
+    conic-gradient(from 205deg at 50% 52%,#e4c272,#f8e68b 11%,#c89953 25%,#e0bb6a 39%,#f6e09a 51%,#c69954 64%,#b38748 75%,#d9b264 88%,#e4c272) !important;
+  border:1px solid #8e6935 !important;color:#3b2709 !important;-webkit-text-fill-color:#3b2709 !important;
+  text-shadow:0 1px 0 rgba(255,242,196,.85),0 -1px 0 rgba(78,52,12,.28) !important;filter:none !important;
+  box-shadow:inset 0 1px 0 rgba(255,249,222,.95),inset 0 -1.5px 0 rgba(109,78,38,.5),inset 0 0 0 2px rgba(255,236,170,.32),
+    0 2.5px 0 #6d4e26,0 6px 12px rgba(70,48,14,.26),0 13px 22px rgba(70,48,14,.12) !important}
+html body .phx-atrium .phx-ask-send:not(#phx-z):not(#phx-z2):not(#phx-z3):not(#phx-z4):hover{transform:translateY(-2px);
+  box-shadow:inset 0 1px 0 rgba(255,249,222,.95),inset 0 -1.5px 0 rgba(109,78,38,.5),inset 0 0 0 2px rgba(255,236,170,.4),
+    0 4px 0 #6d4e26,0 10px 17px rgba(70,48,14,.3),0 20px 34px rgba(70,48,14,.15) !important}
+html body .phx-atrium .phx-ask-send:not(#phx-z):not(#phx-z2):not(#phx-z3):not(#phx-z4):active{transform:translateY(1px);
+  box-shadow:inset 0 2px 5px rgba(70,48,14,.42),inset 0 0 0 2px rgba(255,236,170,.2),0 1px 0 #6d4e26 !important}
+/* by night: the tripod's fire-lit bronze gold; the shadows take the night's own dark (--sk-sh: navy, or the dark red's in Blush) */
+html body[data-theme="night"] .phx-atrium .phx-ask-send:not(#phx-z):not(#phx-z2):not(#phx-z3):not(#phx-z4){--phx-own:1;--sk-sh:2,8,18;--sk-lip:#1e1006;
+  background:radial-gradient(circle at 50% 22%,rgba(254,240,170,.5) 0%,rgba(254,240,170,.14) 34%,rgba(254,240,170,0) 58%),
+    conic-gradient(from 205deg at 50% 52%,#c98a3a,#f0b65c 11%,#a8652a 25%,#d0903f 39%,#f4c16a 51%,#b0702c 64%,#9a5a20 75%,#c4823a 88%,#c98a3a) !important;
+  border:1px solid #2e1708 !important;color:#1e0e03 !important;-webkit-text-fill-color:#1e0e03 !important;
+  text-shadow:0 1px 0 rgba(255,214,150,.6),0 -1px 0 rgba(30,14,4,.3) !important;
+  box-shadow:inset 0 1px 0 rgba(255,222,160,.7),inset 0 -1.5px 0 rgba(40,18,4,.6),inset 0 0 0 2px rgba(240,176,90,.2),
+    0 2px 0 var(--sk-lip),0 6px 12px rgba(var(--sk-sh),.55),0 12px 22px rgba(var(--sk-sh),.38) !important}
+html[data-phx-pal="blush"] body[data-theme="night"] .phx-atrium .phx-ask-send:not(#phx-z):not(#phx-z2):not(#phx-z3):not(#phx-z4){--phx-own:1;--sk-sh:18,2,3;--sk-lip:#1e0806}
+html body[data-theme="night"] .phx-atrium .phx-ask-send:not(#phx-z):not(#phx-z2):not(#phx-z3):not(#phx-z4):hover{--phx-own:1;transform:translateY(-2px);
+  box-shadow:inset 0 1px 0 rgba(255,222,160,.75),inset 0 -1.5px 0 rgba(40,18,4,.6),inset 0 0 0 2px rgba(240,176,90,.28),
+    0 3.5px 0 var(--sk-lip),0 9px 16px rgba(var(--sk-sh),.6),0 18px 30px rgba(var(--sk-sh),.42) !important}
+html body[data-theme="night"] .phx-atrium .phx-ask-send:not(#phx-z):not(#phx-z2):not(#phx-z3):not(#phx-z4):active{--phx-own:1;transform:translateY(1px);
+  box-shadow:inset 0 2px 5px rgba(20,8,2,.55),0 1px 0 var(--sk-lip) !important}
+@media (prefers-reduced-motion:reduce){html body .phx-atrium .phx-ask-send:not(#phx-z):not(#phx-z2):not(#phx-z3):not(#phx-z4):is(:hover,:active){transform:none !important}}
+
+/* ================= 3.35 (8 December 2026): the Home head's keys, each its own colour =================
+   Her words (8 December 2026): "I don't like how all of the buttons below at the textbox are all the same colours, please fix it." Shown
+   as a live preview with two schemes, she approved it ("I approve of the previews") and chose both: Fresco first, and a choice between
+   Fresco and Garden in Settings, under Display (runtime.js, CHOICE.keys: html[data-phx-keys]). Write, Explain, Code and Plan in the box,
+   and the next step's keys beneath it, each a raised matte key of its own colour: by day a pastel with a deep ink of its own hue, by
+   night a deep tone of the same hue with a light ink (each at least 5.8 to 1). Fresco: saffron, sea blue, olive, red ochre, then teal,
+   rose (and sand for a third key). Garden: peach, mint, sky, lemon, then coral, aqua (and rose). No colour in purple's hues. The
+   shadows take each palette's own dark (--hk-cast). Each key keeps its lift, its rise under the pointer and its press. Every rule here is
+   marked --phx-keep: the builder's palette converters (make_phaistos.py) leave its colours as they are, so the sea blue and the sky stay
+   blue under Blush and the night's keys are not taken to navy or to wine red. */
+html body #page-home .phx-atrium .phx-chips>.phx-chip:nth-child(1){--phx-own:1;--phx-keep:1;--hk-a:#fdf5dc;--hk-b:#f8e7b8;--hk-c:#f1d898;--hk-rim:#d4ae5c;--hk-lip:#c9a352;--hk-ink:#5a400a}
+html body #page-home .phx-atrium .phx-chips>.phx-chip:nth-child(2){--phx-own:1;--phx-keep:1;--hk-a:#eaf5fb;--hk-b:#d3e9f6;--hk-c:#bedcf0;--hk-rim:#84b3d6;--hk-lip:#77a8ce;--hk-ink:#123f5f}
+html body #page-home .phx-atrium .phx-chips>.phx-chip:nth-child(3){--phx-own:1;--phx-keep:1;--hk-a:#f0f5e4;--hk-b:#e0ebcc;--hk-c:#cfdfb4;--hk-rim:#a2bd7a;--hk-lip:#96b26e;--hk-ink:#34491b}
+html body #page-home .phx-atrium .phx-chips>.phx-chip:nth-child(4){--phx-own:1;--phx-keep:1;--hk-a:#fcede6;--hk-b:#f6d9cc;--hk-c:#eec4b0;--hk-rim:#d69a7e;--hk-lip:#cb8f72;--hk-ink:#6e2912}
+html body #page-home .phx-atrium .phx-keys>.phx-key:nth-child(1){--phx-own:1;--phx-keep:1;--hk-a:#e6f6f3;--hk-b:#cdebe6;--hk-c:#b5ded8;--hk-rim:#76bdb3;--hk-lip:#69b2a8;--hk-ink:#0f4a44}
+html body #page-home .phx-atrium .phx-keys>.phx-key:nth-child(2){--phx-own:1;--phx-keep:1;--hk-a:#fcecef;--hk-b:#f6d7de;--hk-c:#eec1cb;--hk-rim:#d48e9e;--hk-lip:#c98293;--hk-ink:#6e2233}
+html body #page-home .phx-atrium .phx-keys>.phx-key:nth-child(3){--phx-own:1;--phx-keep:1;--hk-a:#faf1e2;--hk-b:#f1e0c3;--hk-c:#e6cea6;--hk-rim:#c4a576;--hk-lip:#b8996a;--hk-ink:#503a1a}
+html body[data-theme="night"] #page-home .phx-atrium .phx-chips>.phx-chip:nth-child(1){--phx-own:1;--phx-keep:1;--hk-a:#725318;--hk-b:#5f4412;--hk-c:#4d370e;--hk-rim:rgba(245,205,125,.34);--hk-lip:#2b1d05;--hk-ink:#fbe8bb}
+html body[data-theme="night"] #page-home .phx-atrium .phx-chips>.phx-chip:nth-child(2){--phx-own:1;--phx-keep:1;--hk-a:#20577c;--hk-b:#1a4767;--hk-c:#143a54;--hk-rim:rgba(150,200,235,.32);--hk-lip:#08192a;--hk-ink:#e2f0fa}
+html body[data-theme="night"] #page-home .phx-atrium .phx-chips>.phx-chip:nth-child(3){--phx-own:1;--phx-keep:1;--hk-a:#4a6030;--hk-b:#3d5027;--hk-c:#31411f;--hk-rim:rgba(190,215,150,.32);--hk-lip:#151d0b;--hk-ink:#edf4da}
+html body[data-theme="night"] #page-home .phx-atrium .phx-chips>.phx-chip:nth-child(4){--phx-own:1;--phx-keep:1;--hk-a:#753320;--hk-b:#622a1a;--hk-c:#502214;--hk-rim:rgba(240,170,140,.32);--hk-lip:#270d05;--hk-ink:#fbe3d8}
+html body[data-theme="night"] #page-home .phx-atrium .phx-keys>.phx-key:nth-child(1){--phx-own:1;--phx-keep:1;--hk-a:#1a5a54;--hk-b:#154b46;--hk-c:#113e3a;--hk-rim:rgba(140,215,205,.32);--hk-lip:#051c1a;--hk-ink:#dcf4f0}
+html body[data-theme="night"] #page-home .phx-atrium .phx-keys>.phx-key:nth-child(2){--phx-own:1;--phx-keep:1;--hk-a:#702d3e;--hk-b:#5e2534;--hk-c:#4d1e2a;--hk-rim:rgba(240,170,190,.32);--hk-lip:#260a12;--hk-ink:#fbe2e8}
+html body[data-theme="night"] #page-home .phx-atrium .phx-keys>.phx-key:nth-child(3){--phx-own:1;--phx-keep:1;--hk-a:#5f4a2c;--hk-b:#503e25;--hk-c:#42331e;--hk-rim:rgba(230,200,150,.32);--hk-lip:#20170b;--hk-ink:#f6e9d0}
+html[data-phx-keys="garden"] body #page-home .phx-atrium .phx-chips>.phx-chip:nth-child(1){--phx-own:1;--phx-keep:1;--hk-a:#fff1e6;--hk-b:#fedcc4;--hk-c:#fbc7a3;--hk-rim:#eba27a;--hk-lip:#e2966c;--hk-ink:#6d2e0c}
+html[data-phx-keys="garden"] body #page-home .phx-atrium .phx-chips>.phx-chip:nth-child(2){--phx-own:1;--phx-keep:1;--hk-a:#ebf9f1;--hk-b:#d1f0df;--hk-c:#b8e6cc;--hk-rim:#7ccaa0;--hk-lip:#6fbf94;--hk-ink:#144d31}
+html[data-phx-keys="garden"] body #page-home .phx-atrium .phx-chips>.phx-chip:nth-child(3){--phx-own:1;--phx-keep:1;--hk-a:#eaf4ff;--hk-b:#d2e7fd;--hk-c:#badaf9;--hk-rim:#7fb1e6;--hk-lip:#72a6dd;--hk-ink:#133f6b}
+html[data-phx-keys="garden"] body #page-home .phx-atrium .phx-chips>.phx-chip:nth-child(4){--phx-own:1;--phx-keep:1;--hk-a:#fffbe0;--hk-b:#fdf1b4;--hk-c:#f8e48a;--hk-rim:#d9c256;--hk-lip:#cdb64a;--hk-ink:#574a06}
+html[data-phx-keys="garden"] body #page-home .phx-atrium .phx-keys>.phx-key:nth-child(1){--phx-own:1;--phx-keep:1;--hk-a:#ffece8;--hk-b:#fdd3ca;--hk-c:#f8b9ab;--hk-rim:#e48d7b;--hk-lip:#d9816f;--hk-ink:#6f2014}
+html[data-phx-keys="garden"] body #page-home .phx-atrium .phx-keys>.phx-key:nth-child(2){--phx-own:1;--phx-keep:1;--hk-a:#e5f9fb;--hk-b:#c9f0f4;--hk-c:#ace4eb;--hk-rim:#68c3cf;--hk-lip:#5cb7c4;--hk-ink:#0d4a53}
+html[data-phx-keys="garden"] body #page-home .phx-atrium .phx-keys>.phx-key:nth-child(3){--phx-own:1;--phx-keep:1;--hk-a:#fdebf0;--hk-b:#fad3de;--hk-c:#f4bccc;--hk-rim:#e08aa2;--hk-lip:#d57e97;--hk-ink:#6d1d35}
+html[data-phx-keys="garden"] body[data-theme="night"] #page-home .phx-atrium .phx-chips>.phx-chip:nth-child(1){--phx-own:1;--phx-keep:1;--hk-a:#7a3d1c;--hk-b:#663217;--hk-c:#532812;--hk-rim:rgba(250,180,140,.32);--hk-lip:#2c1206;--hk-ink:#ffe5d3}
+html[data-phx-keys="garden"] body[data-theme="night"] #page-home .phx-atrium .phx-chips>.phx-chip:nth-child(2){--phx-own:1;--phx-keep:1;--hk-a:#1d5c3d;--hk-b:#184d33;--hk-c:#133f2a;--hk-rim:rgba(150,225,185,.32);--hk-lip:#062014;--hk-ink:#dff6e9}
+html[data-phx-keys="garden"] body[data-theme="night"] #page-home .phx-atrium .phx-chips>.phx-chip:nth-child(3){--phx-own:1;--phx-keep:1;--hk-a:#1f4f80;--hk-b:#19426c;--hk-c:#143658;--hk-rim:rgba(150,195,240,.32);--hk-lip:#07182c;--hk-ink:#e2effc}
+html[data-phx-keys="garden"] body[data-theme="night"] #page-home .phx-atrium .phx-chips>.phx-chip:nth-child(4){--phx-own:1;--phx-keep:1;--hk-a:#6c5d14;--hk-b:#5a4d10;--hk-c:#493f0d;--hk-rim:rgba(240,225,130,.32);--hk-lip:#221d04;--hk-ink:#fbf3c6}
+html[data-phx-keys="garden"] body[data-theme="night"] #page-home .phx-atrium .phx-keys>.phx-key:nth-child(1){--phx-own:1;--phx-keep:1;--hk-a:#7a2e22;--hk-b:#66261c;--hk-c:#531f17;--hk-rim:rgba(245,170,155,.32);--hk-lip:#2a0c07;--hk-ink:#ffe2dc}
+html[data-phx-keys="garden"] body[data-theme="night"] #page-home .phx-atrium .phx-keys>.phx-key:nth-child(2){--phx-own:1;--phx-keep:1;--hk-a:#14575f;--hk-b:#11494f;--hk-c:#0d3c42;--hk-rim:rgba(130,215,225,.32);--hk-lip:#041b1e;--hk-ink:#dcf5f8}
+html[data-phx-keys="garden"] body[data-theme="night"] #page-home .phx-atrium .phx-keys>.phx-key:nth-child(3){--phx-own:1;--phx-keep:1;--hk-a:#74283f;--hk-b:#612135;--hk-c:#4f1b2b;--hk-rim:rgba(240,165,190,.32);--hk-lip:#280912;--hk-ink:#ffe1ea}
+html body .phx-atrium{--phx-keep:1;--hk-cast:31,59,87}html[data-phx-pal="blush"] body .phx-atrium{--phx-keep:1;--hk-cast:87,40,52}
+html body[data-theme="night"] .phx-atrium{--phx-own:1;--phx-keep:1;--hk-cast:2,8,18}html[data-phx-pal="blush"] body[data-theme="night"] .phx-atrium{--phx-own:1;--phx-keep:1;--hk-cast:18,2,3}
+html body #page-home .phx-atrium :is(.phx-chips>.phx-chip,.phx-keys>.phx-key):not(#phx-z):not(#phx-z2){--phx-own:1;--phx-keep:1;background:linear-gradient(180deg,var(--hk-a) 0%,var(--hk-b) 55%,var(--hk-c) 100%) !important;
+  border:1px solid var(--hk-rim) !important;color:var(--hk-ink) !important;-webkit-text-fill-color:var(--hk-ink) !important;text-shadow:none !important;filter:none !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1.5px 0 rgba(0,0,0,.05),0 2.5px 0 var(--hk-lip),0 6px 11px rgba(var(--hk-cast),.13),0 13px 22px rgba(var(--hk-cast),.08) !important}
+html body #page-home .phx-atrium :is(.phx-chips>.phx-chip,.phx-keys>.phx-key):not(#phx-z):not(#phx-z2):hover{--phx-own:1;--phx-keep:1;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1.5px 0 rgba(0,0,0,.05),0 5px 0 var(--hk-lip),0 11px 18px rgba(var(--hk-cast),.17),0 22px 34px rgba(var(--hk-cast),.1) !important}
+html body #page-home .phx-atrium :is(.phx-chips>.phx-chip,.phx-keys>.phx-key):not(#phx-z):not(#phx-z2):active{--phx-own:1;--phx-keep:1;box-shadow:inset 0 2px 5px rgba(var(--hk-cast),.22),0 1px 0 var(--hk-lip) !important}
+html body[data-theme="night"] #page-home .phx-atrium :is(.phx-chips>.phx-chip,.phx-keys>.phx-key):not(#phx-z):not(#phx-z2){--phx-own:1;--phx-keep:1;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1.5px 0 rgba(0,0,0,.3),0 2.5px 0 var(--hk-lip),0 6px 12px rgba(var(--hk-cast),.5),0 13px 22px rgba(var(--hk-cast),.32) !important}
+html body[data-theme="night"] #page-home .phx-atrium :is(.phx-chips>.phx-chip,.phx-keys>.phx-key):not(#phx-z):not(#phx-z2):hover{--phx-own:1;--phx-keep:1;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1.5px 0 rgba(0,0,0,.3),0 5px 0 var(--hk-lip),0 12px 20px rgba(var(--hk-cast),.55),0 22px 34px rgba(var(--hk-cast),.36) !important}
+html body[data-theme="night"] #page-home .phx-atrium :is(.phx-chips>.phx-chip,.phx-keys>.phx-key):not(#phx-z):not(#phx-z2):active{--phx-own:1;--phx-keep:1;box-shadow:inset 0 2px 5px rgba(0,0,0,.5),0 1px 0 var(--hk-lip) !important}
+/* the choice's two swatches (Settings, Display): each scheme's colours round a disc, its day colours by day, its night colours by night */
+html body{--phx-own:1;--phx-keep:1;--phx-keys-fresco:conic-gradient(from -30deg,#f8e7b8 0% 17%,#d3e9f6 17% 33%,#e0ebcc 33% 50%,#f6d9cc 50% 67%,#cdebe6 67% 83%,#f6d7de 83% 100%);--phx-keys-garden:conic-gradient(from -30deg,#fedcc4 0% 17%,#d1f0df 17% 33%,#d2e7fd 33% 50%,#fdf1b4 50% 67%,#fdd3ca 67% 83%,#c9f0f4 83% 100%)}
+html body[data-theme="night"]{--phx-own:1;--phx-keep:1;--phx-keys-fresco:conic-gradient(from -30deg,#5f4412 0% 17%,#1a4767 17% 33%,#3d5027 33% 50%,#622a1a 50% 67%,#154b46 67% 83%,#5e2534 83% 100%);--phx-keys-garden:conic-gradient(from -30deg,#663217 0% 17%,#184d33 17% 33%,#19426c 33% 50%,#5a4d10 50% 67%,#66261c 67% 83%,#11494f 83% 100%)}
+
+/* 3.35: the words over the city. By day the date and the greeting stand on Babylon (its houses, its palms and the Ishtar Gate's blue), so
+   each keeps a soft halo of the day's white round its letters, and reads clearly in Light blue and in Blush; by night a soft dark halo of
+   the night's own depth (navy, and wine red in Blush) does the same over the lit windows. Only while the city is drawn (.phx-city). */
+html body:not([data-theme="night"]) #page-home .phx-hero.phx-city .phx-title:not(#phx-z){text-shadow:0 0 18px rgba(255,255,255,.95),0 0 6px rgba(255,255,255,.9),0 0 2px rgba(255,255,255,.85)}
+html body:not([data-theme="night"]) #page-home .phx-hero.phx-city .phx-eyebrow:not(#phx-z){text-shadow:0 0 10px rgba(255,255,255,.95),0 0 3px rgba(255,255,255,.9) !important}
+html body[data-theme="night"] #page-home .phx-hero.phx-city .phx-title:not(#phx-z),html body[data-theme="night"] #page-home .phx-hero.phx-city .phx-eyebrow:not(#phx-z){--phx-own:1;text-shadow:0 0 16px rgba(2,8,18,.8),0 0 5px rgba(2,8,18,.65) !important}
+
+/* ================= 3.36 (9 December 2026): the side bar's dots in light blue, or in the send key's gold =================
+   Her words: "I want the little dots on the sections such as "The Observatory" to be made light blue instead of that weird cream colour,
+   please change it. I also want you to provide me with the gold colour of the send button as an option for me to choose from." The dots
+   (one for each page folded away under The Observatory and Learn) are light blue by default; Gold, the send key's own metal (its colours
+   from the golden tripod, 3.35), is chosen in Display under Side bar dots (runtime.js, html[data-phx-dots]). Each look has its own: by day
+   a pearl of light blue with a fine blue edge on the pale bar (in Blush its shadow takes the rose's tint); by night an ice blue lit from
+   within, lifted off the navy by a dark edge and a faint glow (fainter on the wine, where a blue glow would muddy). A model's dot keeps
+   that model's own colour (i.mc). */
+html body{--phx-dots-blue:radial-gradient(circle at 35% 30%,#ffffff 0%,#d3e8f9 36%,#97c5eb 76%,#74a9da 100%);
+  --phx-dots-gold:radial-gradient(circle at 35% 30%,#fffbe4 0%,#f8e68b 30%,#c89953 70%,#8e6935 100%)}
+html body[data-theme="night"]{--phx-dots-blue:radial-gradient(circle at 35% 30%,#f4faff 0%,#c2e1fa 38%,#86b9e6 78%,#5b91c6 100%);
+  --phx-dots-gold:radial-gradient(circle at 35% 30%,#fde6ae 0%,#f0b65c 32%,#a8652a 76%,#522e12 100%)}
+html[data-phx-dots] body .dock .grp-label.ing-fold2 .ing-f2-dots i:not(.mc):not(#phx-z):not(#phx-y){background:var(--phx-dots-blue) !important;
+  box-shadow:0 0 0 .6px rgba(52,102,154,.55),0 1px 1.5px rgba(28,58,98,.22) !important}
+html[data-phx-pal="blush"][data-phx-dots] body:not([data-theme="night"]) .dock .grp-label.ing-fold2 .ing-f2-dots i:not(.mc):not(#phx-z):not(#phx-y){
+  box-shadow:0 0 0 .6px rgba(52,102,154,.6),0 1px 1.5px rgba(112,48,70,.2) !important}
+html[data-phx-dots] body[data-theme="night"] .dock .grp-label.ing-fold2 .ing-f2-dots i:not(.mc):not(#phx-z):not(#phx-y){
+  box-shadow:0 0 0 .6px rgba(0,0,0,.5),0 0 4px rgba(150,200,245,.34),0 1px 1.5px rgba(0,0,0,.35) !important}
+html[data-phx-pal="blush"][data-phx-dots] body[data-theme="night"] .dock .grp-label.ing-fold2 .ing-f2-dots i:not(.mc):not(#phx-z):not(#phx-y){
+  box-shadow:0 0 0 .6px rgba(0,0,0,.55),0 0 3px rgba(176,212,245,.2),0 1px 1.5px rgba(0,0,0,.4) !important}
+html[data-phx-dots="gold"] body .dock .grp-label.ing-fold2 .ing-f2-dots i:not(.mc):not(#phx-z):not(#phx-y){background:var(--phx-dots-gold) !important;
+  box-shadow:0 0 0 .6px rgba(142,105,53,.72),0 1px 1.5px rgba(70,48,14,.26) !important}
+html[data-phx-dots="gold"] body[data-theme="night"] .dock .grp-label.ing-fold2 .ing-f2-dots i:not(.mc):not(#phx-z):not(#phx-y){
+  box-shadow:0 0 0 .6px rgba(0,0,0,.5),0 0 3px rgba(240,182,92,.26),0 1px 1.5px rgba(0,0,0,.4) !important}
+html[data-phx-pal="blush"][data-phx-dots="gold"] body[data-theme="night"] .dock .grp-label.ing-fold2 .ing-f2-dots i:not(.mc):not(#phx-z):not(#phx-y){
+  box-shadow:0 0 0 .6px rgba(0,0,0,.55),0 0 3px rgba(240,182,92,.2),0 1px 1.5px rgba(0,0,0,.42) !important}
