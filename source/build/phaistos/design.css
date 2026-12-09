@@ -415,7 +415,7 @@ html body[data-motion="minimal"] .phx-fire .phl-t-flame{animation:none}
 @media (prefers-reduced-motion:reduce){.phx-fire .phl-t-flame{animation:none}}
 /* 3.7 (heat): at rest (runtime.js: 40 seconds without a touch, or the window hidden or not in front) Phaistos's own endless motion waits,
    where it is; the first touch takes it on from there */
-html.phx-rest .phx-glint::before,html.phx-rest .phx-fire .phl-t-flame{animation-play-state:paused}
+html.phx-rest .phx-glint::before{animation-play-state:paused}
 /* the Logo choice in Display shows each logo itself, at rest */
 .phx-pal button.phx-logo-pick{width:34px;height:34px;border-radius:10px;background-color:#ffffff;background-repeat:no-repeat;background-size:calc(30px * 32) 30px;background-position:2px 2px}
 html body[data-theme="night"] .phx-pal button.phx-logo-pick{background-color:#161616}
@@ -1730,3 +1730,30 @@ html body[data-theme="night"]{--phx-own:1;--phx-keep:1;--phx-keys-fresco:conic-g
 html body:not([data-theme="night"]) #page-home .phx-hero.phx-city .phx-title:not(#phx-z){text-shadow:0 0 18px rgba(255,255,255,.95),0 0 6px rgba(255,255,255,.9),0 0 2px rgba(255,255,255,.85)}
 html body:not([data-theme="night"]) #page-home .phx-hero.phx-city .phx-eyebrow:not(#phx-z){text-shadow:0 0 10px rgba(255,255,255,.95),0 0 3px rgba(255,255,255,.9) !important}
 html body[data-theme="night"] #page-home .phx-hero.phx-city .phx-title:not(#phx-z),html body[data-theme="night"] #page-home .phx-hero.phx-city .phx-eyebrow:not(#phx-z){--phx-own:1;text-shadow:0 0 16px rgba(2,8,18,.8),0 0 5px rgba(2,8,18,.65) !important}
+
+/* ================= 3.36 (9 December 2026): the side bar's dots in light blue, or in the send key's gold =================
+   Her words: "I want the little dots on the sections such as "The Observatory" to be made light blue instead of that weird cream colour,
+   please change it. I also want you to provide me with the gold colour of the send button as an option for me to choose from." The dots
+   (one for each page folded away under The Observatory and Learn) are light blue by default; Gold, the send key's own metal (its colours
+   from the golden tripod, 3.35), is chosen in Display under Side bar dots (runtime.js, html[data-phx-dots]). Each look has its own: by day
+   a pearl of light blue with a fine blue edge on the pale bar (in Blush its shadow takes the rose's tint); by night an ice blue lit from
+   within, lifted off the navy by a dark edge and a faint glow (fainter on the wine, where a blue glow would muddy). A model's dot keeps
+   that model's own colour (i.mc). */
+html body{--phx-dots-blue:radial-gradient(circle at 35% 30%,#ffffff 0%,#d3e8f9 36%,#97c5eb 76%,#74a9da 100%);
+  --phx-dots-gold:radial-gradient(circle at 35% 30%,#fffbe4 0%,#f8e68b 30%,#c89953 70%,#8e6935 100%)}
+html body[data-theme="night"]{--phx-dots-blue:radial-gradient(circle at 35% 30%,#f4faff 0%,#c2e1fa 38%,#86b9e6 78%,#5b91c6 100%);
+  --phx-dots-gold:radial-gradient(circle at 35% 30%,#fde6ae 0%,#f0b65c 32%,#a8652a 76%,#522e12 100%)}
+html[data-phx-dots] body .dock .grp-label.ing-fold2 .ing-f2-dots i:not(.mc):not(#phx-z):not(#phx-y){background:var(--phx-dots-blue) !important;
+  box-shadow:0 0 0 .6px rgba(52,102,154,.55),0 1px 1.5px rgba(28,58,98,.22) !important}
+html[data-phx-pal="blush"][data-phx-dots] body:not([data-theme="night"]) .dock .grp-label.ing-fold2 .ing-f2-dots i:not(.mc):not(#phx-z):not(#phx-y){
+  box-shadow:0 0 0 .6px rgba(52,102,154,.6),0 1px 1.5px rgba(112,48,70,.2) !important}
+html[data-phx-dots] body[data-theme="night"] .dock .grp-label.ing-fold2 .ing-f2-dots i:not(.mc):not(#phx-z):not(#phx-y){
+  box-shadow:0 0 0 .6px rgba(0,0,0,.5),0 0 4px rgba(150,200,245,.34),0 1px 1.5px rgba(0,0,0,.35) !important}
+html[data-phx-pal="blush"][data-phx-dots] body[data-theme="night"] .dock .grp-label.ing-fold2 .ing-f2-dots i:not(.mc):not(#phx-z):not(#phx-y){
+  box-shadow:0 0 0 .6px rgba(0,0,0,.55),0 0 3px rgba(176,212,245,.2),0 1px 1.5px rgba(0,0,0,.4) !important}
+html[data-phx-dots="gold"] body .dock .grp-label.ing-fold2 .ing-f2-dots i:not(.mc):not(#phx-z):not(#phx-y){background:var(--phx-dots-gold) !important;
+  box-shadow:0 0 0 .6px rgba(142,105,53,.72),0 1px 1.5px rgba(70,48,14,.26) !important}
+html[data-phx-dots="gold"] body[data-theme="night"] .dock .grp-label.ing-fold2 .ing-f2-dots i:not(.mc):not(#phx-z):not(#phx-y){
+  box-shadow:0 0 0 .6px rgba(0,0,0,.5),0 0 3px rgba(240,182,92,.26),0 1px 1.5px rgba(0,0,0,.4) !important}
+html[data-phx-pal="blush"][data-phx-dots="gold"] body[data-theme="night"] .dock .grp-label.ing-fold2 .ing-f2-dots i:not(.mc):not(#phx-z):not(#phx-y){
+  box-shadow:0 0 0 .6px rgba(0,0,0,.55),0 0 3px rgba(240,182,92,.2),0 1px 1.5px rgba(0,0,0,.42) !important}

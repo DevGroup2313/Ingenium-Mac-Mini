@@ -683,6 +683,15 @@ for name, src in (("palm", PALMS), ("olive", OLIVE), ("cypress", CYP), ("bush", 
         L.instancer("inst_" + name, pts, src, COLL, coll_mode=True)
         print("INSTANCES", name, len(pts))
 
+if os.environ.get("NOTREES"):
+    # 3.36: the plants unseen by the eye, their shadows kept (the city as it stands behind them), for the live 3D model: there the
+    # trees and palms stand as cards of their own, and the city behind them must hold its own walls, not the trees' picture
+    for name in ("palm", "olive", "cypress", "bush"):
+        ob = bpy.data.objects.get("inst_" + name)
+        if ob: ob.visible_camera = False
+    for c in (PALMS, OLIVE, CYP, BUSH):
+        for o in c.objects: o.visible_camera = False
+    print("NOTREES: the plants hidden from the eye, their shadows kept")
 tick("plants")
 # ------------------------------------------------------------------ light
 world = bpy.data.worlds.new("world"); SC.world = world; world.use_nodes = True; wn = world.node_tree; wn.nodes.clear()

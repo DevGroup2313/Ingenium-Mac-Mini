@@ -38,9 +38,13 @@
     blush_day: { skyA: [1.0, 0.984, 0.98], skyB: [0.94, 0.80, 0.835], glow: [1.0, 0.93, 0.89], hillA: [0.93, 0.84, 0.8625], hillN: [0.86, 0.74, 0.77],
       deep: [0.88, 0.76, 0.79], mist: [1.0, 0.982, 0.984], stone: [0.97, 0.92, 0.90], amb: [0.55, 0.49, 0.505], sun: [1.0, 0.97, 0.95], rim: [1.0, 0.95, 0.96],
       snow: [1.0, 0.99, 0.99], star: [1.0, 1.0, 1.0], way: [0.99, 0.90, 0.925], cloudA: [0.99, 0.945, 0.955], cloudB: [1.0, 1.0, 1.0] },
-    blush_night: { skyA: [0.30, 0.055, 0.095], skyB: [0.045, 0.008, 0.018], glow: [0.50, 0.12, 0.20], hillA: [0.17, 0.04, 0.07], hillN: [0.11, 0.025, 0.045],
-      deep: [0.04, 0.008, 0.016], mist: [0.42, 0.14, 0.22], stone: [0.80, 0.68, 0.70], amb: [0.22, 0.10, 0.13], sun: [1.0, 0.86, 0.88], rim: [1.0, 0.62, 0.72],
-      snow: [0.86, 0.70, 0.76], star: [1.0, 0.95, 0.92], way: [0.96, 0.74, 0.80], cloudA: [0.22, 0.05, 0.09], cloudB: [0.46, 0.16, 0.24] }
+    /* 3.36: Dark red by night calmed (her words, 9 December 2026: "The red tint on the water is really intense and looks a bit scary, please
+       fix it"). The sky had been a strong crimson (#56131f at the horizon, a rose glow #7f273e) and the water took it whole. Now a deep wine
+       dusk: rosewood at the horizon (#482e30), near black above, a warm lamp-lit glow low down (#62403a), and dark water (#110a0b); every
+       colour about a quarter as saturated, its hue kept clear of the purples (between 350 and 10 degrees) */
+    blush_night: { skyA: [0.2404, 0.1442, 0.1511], skyB: [0.0592, 0.0349, 0.0409], glow: [0.3515, 0.2094, 0.187], hillA: [0.1373, 0.0843, 0.0907], hillN: [0.0907, 0.0561, 0.0623],
+      deep: [0.05, 0.029, 0.032], mist: [0.2896, 0.187, 0.1944], stone: [0.78, 0.71, 0.71], amb: [0.17, 0.12, 0.13], sun: [1.0, 0.90, 0.90], rim: [0.96, 0.76, 0.78],
+      snow: [0.84, 0.76, 0.78], star: [1.0, 0.95, 0.92], way: [0.92, 0.80, 0.82], cloudA: [0.1236, 0.0779, 0.0843], cloudB: [0.2981, 0.1944, 0.2019] }
   };
 
   var VS = "attribute vec2 p;varying vec2 v;void main(){v=p*0.5+0.5;gl_Position=vec4(p,0.0,1.0);}";
@@ -333,7 +337,7 @@
     return CIMG;
   }
   /* the city's colour in each look: as rendered by Light blue's day and night, a touch warmer with Blush */
-  var CTINT = { sky_day: [1, 1, 1], blush_day: [1.03, 0.985, 0.985], sky_night: [1, 1, 1], blush_night: [1.05, 0.93, 0.95] };
+  var CTINT = { sky_day: [1, 1, 1], blush_day: [1.03, 0.985, 0.985], sky_night: [1, 1, 1], blush_night: [1.02, 0.975, 0.975] };
   function rotY(v, b) { var c = Math.cos(b), s = Math.sin(b); return [c * v[0] + s * v[2], v[1], -s * v[0] + c * v[2]]; }
   function turned(c, b) { var o = {}; for (var k in c) o[k] = c[k]; o.p = rotY(c.p, b); o.f = rotY(c.f, b); o.r = rotY(c.r, b); o.u = rotY(c.u, b); return o; }
   ["pointerdown", "pointermove", "keydown", "wheel", "touchstart"].forEach(function (ev) { W.addEventListener(ev, function () { lastIn = Date.now(); }, { passive: true, capture: true }); });
@@ -484,8 +488,9 @@
       if (!shored) shored = shore(P);
       if (!CAM || !shored) return;
       /* still after 30 seconds untouched (her rule), and under Minimal motion: drawn once, again only when something changes */
-      var idle = Date.now() - lastIn > 30000;
-      if ((st || idle) && !dirty && drawnAt) return;
+      /* 3.36: never at rest while seen (her answer, 9 December 2026); still only under Reduce motion or Minimal motion, drawn once, and again
+         when something changes */
+      if (st && !dirty && drawnAt) return;
       var tt = st ? 12 : t;
       if (!st && tt - lastRing > 7) { lastRing = tt; P.ring(foot[0], foot[1], 0.009, tt); }   /* a ring every seven seconds, Home's clock */
       if (kind === "hearth" && T3 && tcv) {

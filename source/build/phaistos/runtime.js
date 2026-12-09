@@ -347,6 +347,8 @@
     function flick(t) { return Math.max(.35, Math.min(1, .72 + .12 * Math.sin(t * 6.1) + .08 * Math.sin(t * 13.7 + 1.3) + .06 * Math.sin(t * 23.3 + .4) + .35 * boost())); }
     function flare() { flareAt = Date.now(); live.forEach(function (x) { if (x.t3d) try { x.t3d.flare((flareAt - t0) / 1000); } catch (e) {} }); wake(); }
     function front() { try { return !D.hidden && (typeof D.hasFocus !== "function" || D.hasFocus()); } catch (e) { return true; } }
+    /* a head on the screen: some part of its canvas inside the window */
+    function inView(cv) { try { var r = cv.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.right > 0 && r.top < (W.innerHeight || 1e5) && r.left < (W.innerWidth || 1e5); } catch (e) { return true; } }
     function wake() { touched = Date.now(); if (!raf && live.length) raf = requestAnimationFrame(loop); }
     ["pointerdown", "pointermove", "keydown", "wheel", "touchstart", "focus"].forEach(function (ev) { W.addEventListener(ev, wake, { passive: true, capture: true }); });
     D.addEventListener("visibilitychange", function () { if (!D.hidden) wake(); });
@@ -354,15 +356,15 @@
       raf = 0; var now = Date.now();
       live = live.filter(function (x) { return x.cv.isConnected; });
       if (!live.length) { why = "nothing to draw"; return; }
-      var seen = live.some(function (x) { return x.ctx && x.cv.offsetParent; });
+      /* 3.36: the heads never rest (her answer, 9 December 2026: "Never rest"): a head is drawn for as long as it can be seen, untouched or
+         not; nothing is drawn while the window is hidden or no head is on the screen (scrolled away, or on another page) */
+      var seen = live.some(function (x) { return x.ctx && x.cv.offsetParent && inView(x.cv); });
       /* 3.16: a head shown again whose one canvas has gone to another head is drawn again (pool.js needs()) */
       if (still()) { why = "still (Reduce motion or Minimal motion): each drawing drawn once"; live.forEach(function (x) { if (x.ctx && x.cv.offsetParent && (!x.stillDrawn || (x.sky && x.sky.needs && x.sky.needs()))) { x.stillDrawn = 1; try { draw(x, 1.3); } catch (e) {} } }); return; }
-      var ruled = false; try { ruled = !!(W.IngStill && W.IngStill.on()); } catch (e) {}
-      if (!front() || !seen) { why = !seen ? "nothing in view" : "waiting: the window is not the one in front";
+      if (D.hidden || !seen) { why = !seen ? "nothing in view" : "waiting: the window is hidden";
         /* hidden, behind another window, or no fire in view: nothing is drawn; a fire out of view is looked for again now and then (one
            look at a time; at rest, none: the first touch looks) */
-        if (ruled) W.IngStill.wake(wake);
-        else if (!seen && front() && !look) look = setTimeout(function () { look = 0; if (!raf) raf = requestAnimationFrame(loop); }, 1500);
+        if (!seen && !D.hidden && !look) look = setTimeout(function () { look = 0; if (!raf) raf = requestAnimationFrame(loop); }, 1500);
         return;
       }
       /* 3.7: while she is at the app it burns at 24 frames a second. 3.22 (heat, at its root): after 40 seconds without a touch it no
@@ -372,10 +374,10 @@
          it where it was (wake) */
       /* and it rests the moment the app's rest rule does (IngStill, carried from Ingenium: 30 seconds without a touch on a computer, 12 on a
          phone or tablet, or the window not in use), so a phone is spared sooner; the first touch wakes both */
-      var idle = (now - touched > IDLE || ruled) && !boost();
-      if (idle) { why = "resting (untouched)"; if (ruled) W.IngStill.wake(wake); return; }
+      /* 3.36: no rest after 40 seconds untouched any more, nor with the app's rest rule (IngStill): she asked that the heads never rest. They
+         burn at 24 frames a second (under her ceiling of 30), each only while on the screen */
       if (now - last >= 41) { last = now; why = "drawing"; var t = (now - t0) / 1000;
-        live.forEach(function (x) { if (x.ctx && x.cv.offsetParent) try { draw(x, t); } catch (e) {} }); }
+        live.forEach(function (x) { if (x.ctx && x.cv.offsetParent && inView(x.cv)) try { draw(x, t); } catch (e) {} }); }
       raf = requestAnimationFrame(loop);
     }
     function make() {
@@ -770,6 +772,10 @@
       try { F.all(); } catch (e) {}
     }
     [].forEach.call(dock.querySelectorAll(".grp-label"), function (l) {
+      /* 3.36: the models list folds away (her words, 9 December 2026: "I want the models list on Phaistos side navigation bar to be foldable
+         from view"). Its label, Your models, holds Ingenium's own fold (modules/r431.js: the key, its chevron, a dot in each model's own
+         colour while folded, the choice kept); it was hidden here with the empty groups, as no page key stands under it */
+      if (l.id === "modelsGroupLabel") { var dm = D.getElementById("dockModels"), vm = dm && dm.querySelector(".model-pill,[data-model],button") ? "" : "none"; if (l.style.display !== vm) l.style.display = vm; return; }
       var e = l.nextElementSibling, seen = false;
       while (e && !e.classList.contains("grp-label")) { if (e.style.display !== "none" && e.classList.contains("nav-btn") && e.getAttribute("data-page")) seen = true; e = e.nextElementSibling; }
       var v = seen ? "" : "none"; if (l.style.display !== v) l.style.display = v;
@@ -846,7 +852,12 @@
     /* 3.35: the Home head's keys, each its own colour (her words, 8 December 2026: "I don't like how all of the buttons below at the textbox
        are all the same colours, please fix it"); of the two schemes she was shown she chose both, Fresco first and Garden beside it, chosen
        here (design.css, html[data-phx-keys]; each swatch shows its scheme's colours, by day and by night) */
-    keys: { def: "fresco", label: "Home keys", list: [["fresco", "Fresco", "var(--phx-keys-fresco)"], ["garden", "Garden", "var(--phx-keys-garden)"]] } };
+    keys: { def: "fresco", label: "Home keys", list: [["fresco", "Fresco", "var(--phx-keys-fresco)"], ["garden", "Garden", "var(--phx-keys-garden)"]] },
+    /* 3.36: the side bar's dots (one for each page folded away under The Observatory and Learn). Her words (9 December 2026): "I want the
+       little dots on the sections such as "The Observatory" to be made light blue instead of that weird cream colour ... I also want you to
+       provide me with the gold colour of the send button as an option for me to choose from." Light blue first; the send key's own gold
+       beside it (design.css, html[data-phx-dots]; each swatch in its look's own colours, by day and by night) */
+    dots: { def: "blue", label: "Side bar dots", list: [["blue", "Light blue", "var(--phx-dots-blue)"], ["gold", "Gold, as the send key", "var(--phx-dots-gold)"]] } };
   function choose(name, v) { var c = CHOICE[name], ok = c.list.map(function (x) { return x[0]; });
     try { if (v) localStorage.setItem("phx-" + name, v); v = v || localStorage.getItem("phx-" + name) || c.def; } catch (e) { v = v || c.def; }
     if (ok.indexOf(v) < 0) v = c.def;
@@ -857,7 +868,7 @@
   W.__phaistosPalette = pal; W.__phaistosChoose = choose;
   function chooser() {
     var t = D.getElementById("dpTheme"); if (!t || D.getElementById("phxPal")) return; var row = t.closest(".dp-row"); if (!row) return; var at = row;
-    ["pal", "metal", "keys"].forEach(function (name) { var c = CHOICE[name];   /* 3.8: no Logo choice; the Carved Phi alone (the tripod burns on Home) */
+    ["pal", "metal", "keys", "dots"].forEach(function (name) { var c = CHOICE[name];   /* 3.8: no Logo choice; the Carved Phi alone (the tripod burns on Home) */
       var r = D.createElement("div"); r.className = "dp-row"; r.innerHTML = '<div class="dp-label"></div><div class="phx-pal" role="group"></div>';
       r.querySelector(".dp-label").textContent = c.label; var g = r.querySelector(".phx-pal"); g.setAttribute("data-c", name); g.setAttribute("aria-label", "Phaistos's " + c.label.toLowerCase()); if (name === "pal") g.id = "phxPal";
       c.list.forEach(function (p) { var b = D.createElement("button"); b.type = "button"; b.setAttribute("data-v", p[0]); b.title = p[1]; b.setAttribute("aria-label", p[1]);

@@ -28,7 +28,7 @@ import base64, hashlib, io, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import no_purple as NP  # noqa: E402
-VERSION = "3.35"  # (3.20 withdrawn) the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
+VERSION = "3.36"  # (3.20 withdrawn) the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
 LEDE = "Your quiet place on this device to talk, write code and choose the minds that help you."
 # (the lettering a neutral charcoal: a brown-black turned olive by night on the large dark surfaces it also coloured)
 INK, INK2, INK3, SHADE = "#252525", "#555452", "#868480", "60,50,30"
@@ -960,7 +960,7 @@ def build(gift, out, key="phi", log=print):
     # before anything of the page runs: what it is, and that it asks for the second person's tablet
     stops = json.dumps([by_lightness(P, i / 100) for i in range(101)])
     guard = open(os.path.join(HERE, "guard.js"), encoding="utf-8").read().replace("/*PHX_STOPS*/[]", stops)
-    s = in_head(s, '<meta charset="utf-8">', '<meta charset="utf-8">\n<script id="phaistos-boot">window.ING_APP="phaistos";window.PHX_VERSION=' + json.dumps(VERSION) + ';window.ING_ORBIT_ADD=true;(function(h){var g=function(k){try{return localStorage.getItem(k);}catch(e){return null;}};h.setAttribute("data-phx-pal",g("phx-pal")==="blush"?"blush":"sky");var m=g("phx-metal");h.setAttribute("data-phx-metal",/^(royal|champagne|antique|silver)$/.test(m||"")?m:"royal");h.setAttribute("data-phx-keys",g("phx-keys")==="garden"?"garden":"fresco");h.setAttribute("data-phx-logo","phi");})(document.documentElement);\n'
+    s = in_head(s, '<meta charset="utf-8">', '<meta charset="utf-8">\n<script id="phaistos-boot">window.ING_APP="phaistos";window.PHX_VERSION=' + json.dumps(VERSION) + ';window.ING_ORBIT_ADD=true;(function(h){var g=function(k){try{return localStorage.getItem(k);}catch(e){return null;}};h.setAttribute("data-phx-pal",g("phx-pal")==="blush"?"blush":"sky");var m=g("phx-metal");h.setAttribute("data-phx-metal",/^(royal|champagne|antique|silver)$/.test(m||"")?m:"royal");h.setAttribute("data-phx-keys",g("phx-keys")==="garden"?"garden":"fresco");h.setAttribute("data-phx-dots",g("phx-dots")==="gold"?"gold":"blue");h.setAttribute("data-phx-logo","phi");})(document.documentElement);\n'
                 + guard.replace("</script", "<\\/script") + '</script>', "the page's first line")
     i = s.find("</head>")
     s = s[:i] + '<style id="phaistos-look">' + css + "\n" + look + "\n" + court + "</style>\n" + s[i:]
