@@ -1757,3 +1757,38 @@ html[data-phx-dots="gold"] body[data-theme="night"] .dock .grp-label.ing-fold2 .
   box-shadow:0 0 0 .6px rgba(0,0,0,.5),0 0 3px rgba(240,182,92,.26),0 1px 1.5px rgba(0,0,0,.4) !important}
 html[data-phx-pal="blush"][data-phx-dots="gold"] body[data-theme="night"] .dock .grp-label.ing-fold2 .ing-f2-dots i:not(.mc):not(#phx-z):not(#phx-y){
   box-shadow:0 0 0 .6px rgba(0,0,0,.55),0 0 3px rgba(240,182,92,.2),0 1px 1.5px rgba(0,0,0,.42) !important}
+
+/* ================= 3.36 (9 December 2026): the chat's send key in the Home key's gold =================
+   Her words (9 December 2026): "The gold send button for the chat and coding pages do not match the new gold colour from the textbox on the
+   Home page, they still have the darker bronze colour, please change them and give them the same colour as the one from the Home page".
+   The chat and Code's sessions share one send key (#chatSend: a coding session is the chat page with data-chatmode="code"). It still wore
+   3.31's apricot by day and its ember bronze by night. It now takes the Home key's face of 3.35, line for line: by day the golden tripod's
+   lit gold, by night its fire-lit bronze gold, the shadows in the night's own dark (navy, or the dark red's in Blush). The rise under the
+   pointer and the press are the Home key's too. Its size and its place in the box stay as they were, and while a model writes the same key
+   shows the square that stops it, in the same gold. Every other send, run and next key keeps its own colour, as she asked for these two. */
+html body #chatSend:not(#phx-z):not(#phx-z2):not(#phx-z3):not(#phx-z4){--phx-own:1;
+  background:radial-gradient(circle at 50% 24%,rgba(255,251,228,.62) 0%,rgba(255,251,228,.18) 34%,rgba(255,251,228,0) 58%),
+    conic-gradient(from 205deg at 50% 52%,#e4c272,#f8e68b 11%,#c89953 25%,#e0bb6a 39%,#f6e09a 51%,#c69954 64%,#b38748 75%,#d9b264 88%,#e4c272) !important;
+  border:1px solid #8e6935 !important;color:#3b2709 !important;-webkit-text-fill-color:#3b2709 !important;
+  text-shadow:0 1px 0 rgba(255,242,196,.85),0 -1px 0 rgba(78,52,12,.28) !important;filter:none !important;
+  box-shadow:inset 0 1px 0 rgba(255,249,222,.95),inset 0 -1.5px 0 rgba(109,78,38,.5),inset 0 0 0 2px rgba(255,236,170,.32),
+    0 2.5px 0 #6d4e26,0 6px 12px rgba(70,48,14,.26),0 13px 22px rgba(70,48,14,.12) !important}
+html body #chatSend:not(#phx-z):not(#phx-z2):not(#phx-z3):not(#phx-z4):hover{transform:translateY(-2px);
+  box-shadow:inset 0 1px 0 rgba(255,249,222,.95),inset 0 -1.5px 0 rgba(109,78,38,.5),inset 0 0 0 2px rgba(255,236,170,.4),
+    0 4px 0 #6d4e26,0 10px 17px rgba(70,48,14,.3),0 20px 34px rgba(70,48,14,.15) !important}
+html body #chatSend:not(#phx-z):not(#phx-z2):not(#phx-z3):not(#phx-z4):active{transform:translateY(1px);
+  box-shadow:inset 0 2px 5px rgba(70,48,14,.42),inset 0 0 0 2px rgba(255,236,170,.2),0 1px 0 #6d4e26 !important}
+html body[data-theme="night"] #chatSend:not(#phx-z):not(#phx-z2):not(#phx-z3):not(#phx-z4){--phx-own:1;--sk-sh:2,8,18;--sk-lip:#1e1006;
+  background:radial-gradient(circle at 50% 22%,rgba(254,240,170,.5) 0%,rgba(254,240,170,.14) 34%,rgba(254,240,170,0) 58%),
+    conic-gradient(from 205deg at 50% 52%,#c98a3a,#f0b65c 11%,#a8652a 25%,#d0903f 39%,#f4c16a 51%,#b0702c 64%,#9a5a20 75%,#c4823a 88%,#c98a3a) !important;
+  border:1px solid #2e1708 !important;color:#1e0e03 !important;-webkit-text-fill-color:#1e0e03 !important;
+  text-shadow:0 1px 0 rgba(255,214,150,.6),0 -1px 0 rgba(30,14,4,.3) !important;
+  box-shadow:inset 0 1px 0 rgba(255,222,160,.7),inset 0 -1.5px 0 rgba(40,18,4,.6),inset 0 0 0 2px rgba(240,176,90,.2),
+    0 2px 0 var(--sk-lip),0 6px 12px rgba(var(--sk-sh),.55),0 12px 22px rgba(var(--sk-sh),.38) !important}
+html[data-phx-pal="blush"] body[data-theme="night"] #chatSend:not(#phx-z):not(#phx-z2):not(#phx-z3):not(#phx-z4){--phx-own:1;--sk-sh:18,2,3;--sk-lip:#1e0806}
+html body[data-theme="night"] #chatSend:not(#phx-z):not(#phx-z2):not(#phx-z3):not(#phx-z4):hover{--phx-own:1;transform:translateY(-2px);
+  box-shadow:inset 0 1px 0 rgba(255,222,160,.75),inset 0 -1.5px 0 rgba(40,18,4,.6),inset 0 0 0 2px rgba(240,176,90,.28),
+    0 3.5px 0 var(--sk-lip),0 9px 16px rgba(var(--sk-sh),.6),0 18px 30px rgba(var(--sk-sh),.42) !important}
+html body[data-theme="night"] #chatSend:not(#phx-z):not(#phx-z2):not(#phx-z3):not(#phx-z4):active{--phx-own:1;transform:translateY(1px);
+  box-shadow:inset 0 2px 5px rgba(20,8,2,.55),0 1px 0 var(--sk-lip) !important}
+@media (prefers-reduced-motion:reduce){html body #chatSend:not(#phx-z):not(#phx-z2):not(#phx-z3):not(#phx-z4):is(:hover,:active){transform:none !important}}
