@@ -107,20 +107,20 @@ ENG = (function (W) {
      ocean: the globe's sea; stone: the fifth planet. Phaistos carries no purple (no hue from 230 to 332 degrees). */
   var LOOK = {
     ing: {
-      day: { top: "#e4daf6", mid: "#efe8fb", low: "#faf7ff", glow: "#ffffff", arc: "#ffffff", arcA: 0.85, line: "#9c86d6", lineA: 0.5, node: "#ffffff",
-        plate: "#e0d5f6", band: "#a597e2", drum: "#9a8bdc", ocean: "#6585e0", stone: "#7d4ccf", hemiT: "#f6f1ff", hemiB: "#e9e2f4", rimC: "#ffffff" },
+      day: { top: "#cbbbef", mid: "#ddd2f7", low: "#f1ecfd", glow: "#ffffff", arc: "#7d68c8", arcA: 0.5, line: "#6a52bd", lineA: 0.72, node: "#ffffff",
+        plate: "#cdbff1", band: "#9a8ade", drum: "#8f7fd8", ocean: "#6585e0", stone: "#7d4ccf", hemiT: "#f6f1ff", hemiB: "#e9e2f4", rimC: "#ffffff" },
       night: { top: "#0f0b22", mid: "#1b1440", low: "#2c2064", glow: "#5a46b0", arc: "#b4a2ff", arcA: 0.3, line: "#d9b866", lineA: 0.55, node: "#fff1c8",
         plate: "#1f1944", band: "#2d226c", drum: "#271d60", ocean: "#2c52c4", stone: "#9a6ae0", hemiT: "#3a2d78", hemiB: "#120d26", rimC: "#b6a6ff" }
     },
     sky: {
-      day: { top: "#d6e8f8", mid: "#e6f1fb", low: "#f6fbff", glow: "#ffffff", arc: "#ffffff", arcA: 0.85, line: "#7fa9d6", lineA: 0.5, node: "#ffffff",
-        plate: "#d7e7f7", band: "#8fb6e2", drum: "#86acd9", ocean: "#5d90d8", stone: "#55aebd", hemiT: "#eef6ff", hemiB: "#e3edf6", rimC: "#ffffff" },
+      day: { top: "#bcd8f3", mid: "#d5e7f8", low: "#eef6fe", glow: "#ffffff", arc: "#5f8fc4", arcA: 0.5, line: "#4f7fb8", lineA: 0.72, node: "#ffffff",
+        plate: "#c4dbf3", band: "#81aadc", drum: "#779fd2", ocean: "#5d90d8", stone: "#55aebd", hemiT: "#eef6ff", hemiB: "#e3edf6", rimC: "#ffffff" },
       night: { top: "#08111f", mid: "#0f1d35", low: "#1a2f52", glow: "#2f5a92", arc: "#a6c6ee", arcA: 0.28, line: "#d9b866", lineA: 0.55, node: "#fff1c8",
         plate: "#12213c", band: "#183262", drum: "#152b55", ocean: "#2459b4", stone: "#7cc7d2", hemiT: "#2a4a78", hemiB: "#070e1a", rimC: "#a9c8f0" }
     },
     blush: {
-      day: { top: "#f6dde3", mid: "#fbeaee", low: "#fff8f9", glow: "#ffffff", arc: "#ffffff", arcA: 0.85, line: "#d895a6", lineA: 0.5, node: "#ffffff",
-        plate: "#f4dae2", band: "#e2a4b2", drum: "#d998a8", ocean: "#c97b92", stone: "#de7f98", hemiT: "#fff2f5", hemiB: "#f5e6ea", rimC: "#ffffff" },
+      day: { top: "#efc9d3", mid: "#f6dde4", low: "#fdf2f5", glow: "#ffffff", arc: "#c4788d", arcA: 0.5, line: "#b8627b", lineA: 0.72, node: "#ffffff",
+        plate: "#efccd7", band: "#d995a6", drum: "#d08a9c", ocean: "#c97b92", stone: "#de7f98", hemiT: "#fff2f5", hemiB: "#f5e6ea", rimC: "#ffffff" },
       night: { top: "#1c0810", mid: "#2b0e18", low: "#481a2a", glow: "#8a3550", arc: "#f1b4c3", arcA: 0.26, line: "#d9b866", lineA: 0.55, node: "#fff1c8",
         plate: "#2a0f19", band: "#561a2b", drum: "#4a1626", ocean: "#7a2840", stone: "#f0b0c0", hemiT: "#5a2335", hemiB: "#14050a", rimC: "#f2b8c6" }
     }
@@ -496,6 +496,8 @@ ENG = (function (W) {
     var gl = null; try { gl = renderer.getContext(); } catch (e) { gl = null; }
     var STEPS = [1, 1.25, 1.5, 1.75, 2], top = Math.min(2, dpr || 1), lvl = STEPS.length - 1, fellAt = {}, gaps = [], lastT = 0, at = 0, good = 0, bad = 0, ms = 0, iv = 0, atD = 0, wait = false, probed = 0;
     while (lvl > 0 && STEPS[lvl] > top + 0.001) lvl--;
+    /* 8.46: on a sharp screen it never draws below one and a half pixels to each point, however slow the frames */
+    var floor = top >= 1.75 ? 2 : 0;
     function drew() {
       var now = performance.now(); if (atD) { var d = Math.min(1000, now - atD); iv = iv ? iv * 0.8 + d * 0.2 : d; } atD = now;
       if (!gl || !gl.fenceSync || wait || now - probed < 500) return;
@@ -510,10 +512,16 @@ ENG = (function (W) {
       if (gaps.length < 24) return;
       var a = 0, mn = 1e9, late = 0, i; for (i = 0; i < gaps.length; i++) { a += gaps[i]; mn = Math.min(mn, gaps[i]); } a /= gaps.length;
       for (i = 0; i < gaps.length; i++) if (gaps[i] > mn * 1.6) late++;
-      gaps = []; var ld = load(), worse = a > 40 || ld > 0.33 || late > 3, much = a > 55 || ld > 0.5;
-      if (worse) { good = 0; bad++; if ((much || bad >= 2) && lvl > 0 && now - at > 1000) { fellAt[lvl] = now; lvl--; at = now; bad = 0; } }
+      /* 8.46, her words (9 December 2026): "The Opes page's 3D header cards' drawing still looks blurry and does not look sharp enough on
+         Day mode". Found: it stepped down at frames that came unevenly, or at the chip's time as a fence reported it, and on a Mac
+         both happen while the chip has room (the screen gives frames unevenly, and Safari's engine can report a fence late), so it
+         drew at one pixel to each point on a screen of two, and the picture was stretched to twice its size: the blur, plainest by
+         Day, on the pale sky. Now only frames that truly come slowly (below 25 a second, at two looks in a row, or below 17 at one)
+         make it draw less sharply, never below one and a half on a sharp screen */
+      gaps = []; var ld = load(), worse = a > 42, much = a > 60;
+      if (worse) { good = 0; bad++; if ((much || bad >= 2) && lvl > floor && now - at > 1000) { fellAt[lvl] = now; lvl--; at = now; bad = 0; } }
       else { bad = 0;
-        if (late === 0 && a < 38 && ld < 0.16 && lvl < STEPS.length - 1 && STEPS[lvl + 1] <= top + 0.001 && (!fellAt[lvl + 1] || now - fellAt[lvl + 1] > 60000)) {
+        if (a < 38 && lvl < STEPS.length - 1 && STEPS[lvl + 1] <= top + 0.001 && (!fellAt[lvl + 1] || now - fellAt[lvl + 1] > 60000)) {
           if (++good >= 2 && now - at > 2000) { lvl++; at = now; good = 0; } }
         else good = 0; }
     }
@@ -773,7 +781,7 @@ ENG = (function (W) {
       var L = lookOf(look), env = envFor(), G = METAL[look.app === "ing" ? "royal" : (look.metal || "royal")] || METAL.royal, gc = new THREE.Color(G[0], G[1], G[2]);
       allEnv.forEach(function (m) { m.envMap = env; m.needsUpdate = true; });
       gold.color.copy(gc); goldSoft.color.copy(gc).multiplyScalar(0.96); goldDeep.color.setRGB(G[0] * 0.8, G[1] * 0.78, G[2] * 0.74); sunM.color.copy(gc);
-      allMask.forEach(function (m) { m.userData.u.cGold.value.copy(gc); m.userData.u.kAmt.value = look.night ? 0.26 : 0.44; });
+      allMask.forEach(function (m) { m.userData.u.cGold.value.copy(gc); m.userData.u.kAmt.value = look.night ? 0.26 : 0.6; });
       bandM.userData.u.gSpec.value = drumM.userData.u.gSpec.value = look.night ? 1 : 0.55;
       renderer.toneMappingExposure = look.night ? 1.0 : 0.95;
       plateM.userData.u.cEnamel.value.set(L.plate); bandM.userData.u.cEnamel.value.set(L.band); drumM.userData.u.cEnamel.value.set(L.drum); globeM.userData.u.cEnamel.value.set(L.ocean);
