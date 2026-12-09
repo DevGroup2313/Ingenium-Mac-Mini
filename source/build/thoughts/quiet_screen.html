@@ -85,6 +85,7 @@
 .qsc-screen[data-qsc-gl="1"] .qsc-cv{opacity:1}
 /* the rendered land (when the app has one), drawn sharp over the band of the screen it is in */
 .qsc-ov{position:absolute;left:0;top:0;width:100%;display:block;opacity:0;transition:opacity .9s ease}
+.qsc-birds{position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible;fill:#12141c}
 .qsc-screen[data-qsc-gl="1"] .qsc-ov{opacity:1}
 .qsc-paint{position:absolute;top:0;right:0;bottom:0;left:0;
   background:linear-gradient(var(--qsc-dim,rgba(0,0,0,0)),var(--qsc-dim,rgba(0,0,0,0))),
@@ -530,10 +531,11 @@ var FS=[
 "    if(refl<0.5){vec2 q=v*2.0-1.0;float o=max(max(uW.x-q.x,q.x-uW.z),max(uW.y-q.y,q.y-uW.w));cl*=1.0-0.80*(1.0-smoothstep(0.0,0.25,o));}",
 "    c=mix(c,cc,cl*0.88);}",
 "  return c;}",
-/* by day, a flight of birds, set off by a press on the sky: the day's answer to the falling star (3.4). uBd: the
-   leader's bearing and height, its half span, how much the flight shows; uBe: which way it flies (+1 or -1), the time
-   of the wing beats. Five birds in a loose V, each beating its wings, now and then gliding; thinned behind the words;
-   fainter in the water, where they are mirrored */
+/* by day, a flight of birds, set off by a press on the sky: the day's answer to the falling star (3.4). The birds
+   themselves fly nearer than the far shore, so they are drawn over the land, in the page (birdsDraw); here, only their
+   mirror image in the water. uBd: the leader's bearing and height, its half span, how much the flight shows; uBe: which
+   way it flies (+1 or -1), the time of the wing beats. Five birds in a loose V, each beating its wings, now and then
+   gliding */
 "vec3 birds(vec3 c,float az,float el,float refl){vec2 r=vec2(az-uBd.x,el-uBd.y);",
 "  if(abs(r.x)>uBd.z*9.0||abs(r.y)>uBd.z*4.5)return c;float a=0.0,aa=uB.z*1.2/uBd.z;",
 "  for(int i=0;i<5;i++){float fi=float(i),sd=fi<0.5?0.0:(mod(fi,2.0)<0.5?1.0:-1.0),rk=ceil(fi*0.5);",
@@ -542,8 +544,7 @@ var FS=[
 "      float y=0.42*sin(min(u,1.0)*2.6)*(0.55+0.45*fl)+(0.10+0.38*fl)*u-0.06;",
 "      float d=abs(p.y-y)-(0.14*(1.0-0.60*min(u,1.0))+0.03);",
 "      a=max(a,smoothstep(aa,0.0,d)*smoothstep(1.12,0.95,u));}}",
-"  if(refl<0.5){vec2 q=v*2.0-1.0;float o=max(max(uW.x-q.x,q.x-uW.z),max(uW.y-q.y,q.y-uW.w));a*=1.0-0.85*(1.0-smoothstep(0.0,0.20,o));}",
-"  return mix(c,vec3(0.07,0.08,0.11),a*uBd.w*(refl>0.5?0.50:0.92));}",
+"  return mix(c,vec3(0.07,0.08,0.11),a*uBd.w*0.50);}",
 /* the sky in a direction w (refl: seen in the water) */
 "vec3 sky(vec3 w,float refl){float az=atan(w.x,-w.z),el=asin(clamp(w.y,-1.0,1.0)),up=max(el,0.0),N=uA.z,E=uB.y;",
 "  vec3 c=mix(cLo,cHi,pow(clamp(up/0.36,0.000001,1.0),0.62));",
@@ -553,7 +554,7 @@ var FS=[
 "  float lu=(az-uLd.x)/(uLd.y-uLd.x),wB=smoothstep(0.0,0.025,lu)*smoothstep(1.0,0.975,lu);",
 "  c=mix(c,cHz,exp(-up*13.0)*mix(0.40,0.34,N));",
 "  c=scr(c,cCt*s.w*exp(-up*24.0)*0.14*(1.0-wB)*(1.0-uC.y));",
-"  if(uC.y>0.5){c=daysky(c,az,up,refl);if(uBd.w>0.0)c=birds(c,az,el,refl);}else if(E<0.5){float d=(el-(uRv.x+uRv.y*az))/uRv.z;float band=exp(-d*d);",
+"  if(uC.y>0.5){c=daysky(c,az,up,refl);if(uBd.w>0.0&&refl>0.5)c=birds(c,az,el,refl);}else if(E<0.5){float d=(el-(uRv.x+uRv.y*az))/uRv.z;float band=exp(-d*d);",
 "    if(band>0.003){vec4 nz=texture2D(tN,vec2(az*0.42,el*1.6)+uOg.xy);",
 "      float cl=band*(0.32+0.88*nz.r)*(1.0-0.62*smoothstep(0.50,0.80,nz.g)*exp(-d*d*2.5));",
 "      vec3 rc=mix(cAa,cAb,clamp(0.5+0.35*d+0.7*(nz.b-0.5),0.0,1.0));",
@@ -1258,13 +1259,33 @@ function Scene(root,stage,H){
     if(d[1]<-0.004){var s=CAMH/(-d[1]);if(s<80){rings[ri]=[d[0]*s,d[2]*s,T,0.022];ri=(ri+1)%3;return "water";}}
     if(dayOn()){birdsUp(d,T);if(still)burstTo=Math.max(burstTo,tn+flock.dur*1000+400);return "birds";}
     if(!star.on)star.next=T;return "sky";}
-  /* by day, a press on the sky sends up a flight of birds from where it was pressed, away from the middle (and so
-     away from the words) and out of sight, climbing a little and growing smaller as it goes; it stays above the hills
-     and the city */
+  /* by day, a press on the sky (or on the far shore) sends up a flight of birds from where it was pressed, away from
+     the middle (and so away from the words) and out of sight, climbing a little and growing smaller as it goes; the
+     birds fly nearer than the hills and the city, so they pass in front of them, a little above the water's far edge
+     at the lowest */
   function birdsUp(d,T){var az=Math.atan2(d[0],-d[2]),el=Math.asin(Math.max(-1,Math.min(1,d[1])));
-    var hx=Math.atan(ASP*TANY),lo=(WD.topMax||WD.HF)+0.045,hi=pitch+Math.atan(TANY)-0.05;el=Math.max(lo,Math.min(Math.max(lo,hi),el));
+    var hx=Math.atan(ASP*TANY),lo=0.05,hi=pitch+Math.atan(TANY)-0.05;el=Math.max(lo,Math.min(Math.max(lo,hi),el));
     var h=az<0?-1:1,dur=still?5.6:9.0;
-    flock={on:true,at:T,dur:dur,az0:az,az1:az+h*hx*1.3,el0:el,el1:Math.min(Math.max(lo,hi),el+0.035),h:h,s:0.030*TANY};}
+    flock={on:true,at:T,dur:dur,az0:az,az1:az+h*hx*1.3,el0:el,el1:Math.min(Math.max(lo,hi),el+0.035),h:h,s:0.034*TANY};}
+  /* the birds themselves (3.4): five shapes in a layer over the land and under the words, placed each frame where the
+     scene's camera sees them, the same shapes and the same wing beats as their mirror image in the water */
+  var bsvg=null,bpath=[];
+  function birdPath(cx,cy,s,fl){var up=[],dn=[],n=8;
+    for(var j=-n;j<=n;j++){var u=j/n,a=Math.abs(u),y=0.42*Math.sin(Math.min(a,1)*2.6)*(0.55+0.45*fl)+(0.10+0.38*fl)*a-0.06,
+      w=(0.14*(1-0.6*a)+0.03)*(1-0.8*Math.max(0,Math.min(1,(a-0.85)/0.15))),x=(cx+u*s).toFixed(1);
+      up.push(x+","+(cy-(y+w)*s).toFixed(1));dn.unshift(x+","+(cy-(y-w)*s).toFixed(1));}
+    return "M"+up.join("L")+"L"+dn.join("L")+"Z";}
+  function birdsDraw(fb,B){if(!(fb[3]>0)||!W0){if(bsvg&&bsvg.style.display!=="none")bsvg.style.display="none";return;}
+    if(!bsvg){var NS="http://www.w3.org/2000/svg";bsvg=document.createElementNS(NS,"svg");bsvg.setAttribute("class","qsc-birds");bsvg.setAttribute("aria-hidden","true");
+      bsvg.setAttribute("focusable","false");for(var i=0;i<5;i++){var p=document.createElementNS(NS,"path");bsvg.appendChild(p);bpath.push(p);}stage.appendChild(bsvg);}
+    bsvg.style.display="";bsvg.style.opacity=(fb[3]*0.92).toFixed(3);
+    var s=fb[2],h=fb[4],tt=fb[5],sp=s/TANY*H0*0.5;
+    for(i=0;i<5;i++){var sd=i===0?0:(i%2===0?1:-1),rk=Math.ceil(i/2),ox=-h*rk*2.5,oy=sd*rk*0.95+0.22*Math.sin(tt*1.3+i*1.9);
+      var d=dirOf(fb[0]+ox*s,fb[1]+oy*s),z=d[0]*B.F[0]+d[1]*B.F[1]+d[2]*B.F[2];
+      if(z<=0.01){bpath[i].setAttribute("d","");continue;}
+      var px=((d[0]*B.R[0]+d[1]*B.R[1]+d[2]*B.R[2])/(z*ASP*TANY)+1)*0.5*W0,py=(1-(d[0]*B.U[0]+d[1]*B.U[1]+d[2]*B.U[2])/(z*TANY))*0.5*H0;
+      var g=Math.max(0,Math.min(1,(Math.sin(tt*0.8+i*0.7)+0.2)/0.6)),fl=0.50+(Math.sin(tt*7.5+i*1.3)-0.50)*g*g*(3-2*g);
+      bpath[i].setAttribute("d",birdPath(px,py,sp,fl));}}
   function flight(T,dy){if(!flock.on||!dy)return [0,0,1,0,1,0];var f=(T-flock.at)/flock.dur;if(f>=1||f<0){if(f>=1)flock.on=false;return [0,0,1,0,1,0];}
     var e=f+0.10*f*(1-f);
     return [flock.az0+(flock.az1-flock.az0)*e,flock.el0+(flock.el1-flock.el0)*e,flock.s*(1-0.28*f),Math.min(1,f/0.07)*Math.min(1,(1-f)/0.16),flock.h,(T-flock.at)];}
@@ -1336,6 +1357,7 @@ function Scene(root,stage,H){
       gl.drawElements(gl.TRIANGLES,nIdx,gl.UNSIGNED_SHORT,0);gl.disable(gl.BLEND);}
     /* the land, sharp, over the band of the screen it is in */
     if(LM)ovDraw(N,k,lf,T,E,cp,ly,R0,t);
+    birdsDraw(fb,B);
     frames++;drawnAt=t;cpuMs=now()-c0;}
   /* without the graphics chip: the painted scene, and the lantern breathing by the same clock */
   function paintOrb(){if(orb)orb.style.setProperty("--qsc-b",(0.78+0.22*(breathNow()-0.72)/0.28).toFixed(4));}
