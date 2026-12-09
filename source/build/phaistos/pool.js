@@ -9,7 +9,17 @@
    Home the Golden Tripod standing on a stone in the water, on the other pages the medallion mirrored in the water.
    PhxPool.make(canvas, opts) -> {draw(t), resize(), look(night, pal, aurora), camera(c), stone(s), medal(m), ring(x, z, amp, t), dispose()}
    PhxPool.head(host, kind) -> {cv, draw(t)}: a page's head: the pool behind its words, its instrument mirrored in it (runtime.js)
-   WebGL 1 and GLSL ES 1.0, so older devices draw it too. */
+   WebGL 1 and GLSL ES 1.0, so older devices draw it too.
+   3.35 (8 December 2026): Babylon across the water on Home. Her words: "please prioritise the Ingenium and most importantly Phaistos 3D
+   headers landscapes of the ancient cities and their navigable landscapes FINALLY added to the Phaistos app", and of the city's preview:
+   "continue to refine Babylon with richer houses, moving the gardens and creating the night version of this beautiful sapphire city".
+   The city is a real 3D model rendered in Blender (cities/babylon6.py) as a panorama seen from across the river, carried as grey planes
+   (W.PHX_CITY, pack_city.py: brightness, colour differences, coverage and nearness), and drawn here on the far shore of Home's own water:
+   the head's sky above it, its own water before it mirroring it (each point of the mirror found from the nearness, as the eye stands),
+   the hills of Crete laid down to a flat plain behind it, the head's own haze in each of the four looks. Dragged across the water it is
+   looked along (the eye walks round the tripod, the city and the sun stay where they are); it never moves on its own or under a passing
+   pointer (her words, of an earlier head: "the landscape's floor moves on the Welcome card and its throwing me off"). By night: its lamps,
+   glowing stars, a shooting star now and then, and faint northern lights in green, teal and rose (never purple). */
 (function (W) {
   "use strict";
   var D = W.document;
@@ -37,7 +47,7 @@
   var FS = [
     "precision highp float;varying vec2 v;",
     "uniform float uT,uN,uAur,uWS,uSc,uAz0;uniform vec2 uRes,uC;uniform vec3 uCP,uF,uR,uU;uniform vec4 uSt,uSt2;uniform vec4 uRp[6];uniform vec4 uMed,uMed2;uniform vec4 uFire;uniform vec2 uFt[3];uniform float uFtOn;",
-    "uniform sampler2D uProf,uMedT;",
+    "uniform sampler2D uProf,uMedT,uCY,uCC,uCA,uCD;uniform vec4 uCB,uCX,uCZ;uniform vec3 uCT;",
     "uniform vec3 cSkyA,cSkyB,cGlow,cHillA,cHillN,cDeep,cMist,cStone,cAmb,cSun,cRim,cSnow,cStar,cWay,cCloudA,cCloudB;uniform vec3 uL,uMoon,uMw;",
     "float h1(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}",
     "float vn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);",
@@ -48,8 +58,31 @@
     /* the far shore: the real outline of the land from where the eye stands (its far range, and its nearer hills), from the grid of heights */
     "float dec(vec2 g){return (g.x*65280.0+g.y*255.0)/65535.0*0.34-0.03;}",
     "vec3 shore(float az){float u=fract((az+uAz0)/6.2831853);vec4 a=texture2D(uProf,vec2(u,0.25));vec4 b=texture2D(uProf,vec2(u,0.75));return vec3(dec(a.rg),dec(b.rg),a.b);}",
+    /* 3.35: the city across the water. uCB: the band's half width, its lowest and highest elevation, the bearing of its middle (radians);
+       uCX: on, the eye's height over the water (metres, as rendered), the nearness's scale, the haze's distance; uCZ: the shore's nearness
+       at the middle, shooting stars, glowing stars. The bearing from the city's middle, and the band fading over its last 7 degrees. */
+    "float cityD(float az){return mod(az+uAz0-uCB.w+3.14159265,6.2831853)-3.14159265;}",
+    "float cityF(float d){return uCX.x*smoothstep(uCB.x,uCB.x-0.12,abs(d));}",
+    "vec2 cityUV(float d,float el){return vec2(d/(2.0*uCB.x)+0.5,(uCB.z-el)/(uCB.z-uCB.y));}",
+    /* its colour rebuilt from the grey planes (JPEG's own formulas), multiplied by its coverage */
+    "vec4 cityRGBA(vec2 uv){float a=texture2D(uCA,uv).r;float Y=texture2D(uCY,uv).r;float vy=clamp(uv.y,0.004,0.996)*0.5;",
+    "  float cb=texture2D(uCC,vec2(uv.x,vy)).r-0.5,cr=texture2D(uCC,vec2(uv.x,0.5+vy)).r-0.5;",
+    "  return vec4(max(vec3(Y+1.402*cr,Y-0.344136*cb-0.714136*cr,Y+1.772*cb),0.0),a);}",
+    /* 3.35: no pixel of a head in purple's hues (230 to 332 degrees), whatever mixes into it: moved to the nearest edge of them */
+    "vec3 noPurple(vec3 c){float mx=max(c.r,max(c.g,c.b)),mn=min(c.r,min(c.g,c.b)),ch=mx-mn;if(ch<0.006)return c;float h;",
+    "  if(mx==c.r)h=mod((c.g-c.b)/ch,6.0);else if(mx==c.g)h=(c.b-c.r)/ch+2.0;else h=(c.r-c.g)/ch+4.0;h*=60.0;",
+    "  if(h<229.0||h>333.0)return c;if(h<281.0)return vec3(mn,mn+ch*0.2333,mx);return vec3(mx,mn,mn+ch*0.3667);}",
     "float stars(vec3 w){vec2 p=vec2(atan(w.x,-w.z)*70.0,asin(clamp(w.y,-1.0,1.0))*70.0);vec2 c=floor(p);vec2 f=fract(p)-0.5;float h=hn(c);if(h<0.84)return 0.0;",
-    "  vec2 o=vec2(hn(c+3.1),hn(c+7.7))-0.5;float d=length(f-o*0.7);float tw=0.55+0.45*sin(uT*(0.8+h*3.0)+h*40.0);return smoothstep(0.10,0.0,d)*tw*(0.35+0.65*(h-0.84)/0.16);}",
+    "  vec2 o=vec2(hn(c+3.1),hn(c+7.7))-0.5;float d=length(f-o*0.7);float tw=0.55+0.45*sin(uT*(0.8+h*3.0)+h*40.0);",
+    "  return smoothstep(0.10,0.0,d)*tw*(0.35+0.65*(h-0.84)/0.16)+uCZ.z*step(0.955,h)*smoothstep(0.42,0.0,d)*0.16*tw;}",
+    /* 3.35: a shooting star now and then over the city by night (two, every 17 and 29 seconds, each seen for under a second) */
+    "float meteor(vec3 w){float d0=cityD(atan(w.x,-w.z)),el=asin(clamp(w.y,-1.0,1.0));float s=0.0;",
+    "  for(int i=0;i<2;i++){float fi=float(i);float P=17.0+fi*12.0;float tt=uT+fi*5.3;float k=floor(tt/P);float t=tt-k*P;if(t>0.85)continue;",
+    "    float sg=hn(vec2(k,fi+4.0))<0.5?-1.0:1.0;float an=0.45+0.5*hn(vec2(k+7.0,fi));vec2 dir=vec2(sg*cos(an),-sin(an));",
+    "    vec2 hd=vec2((hn(vec2(k+1.3,fi))-0.5)*1.1-sg*0.12,0.20+0.22*hn(vec2(k+2.9,fi)))+dir*t*0.30;vec2 q=vec2(d0,el)-hd;",
+    "    float along=-dot(q,dir);float across=abs(q.x*dir.y-q.y*dir.x);float L=0.10*smoothstep(0.0,0.25,t);",
+    "    s+=smoothstep(0.0022,0.0,across)*step(0.0,along)*(1.0-smoothstep(0.0,L+0.0001,along))*(1.0-smoothstep(0.55,0.85,t))*(0.7+0.3*hn(vec2(k,fi)));}",
+    "  return s;}",
     /* Vesta's northern lights, its full spectrum (her choice for Vesta, 7.01): offered here as a choice; by default Phaistos's night is the Milky Way */
     "vec3 auroraSky(vec3 w){float az=atan(w.x,-w.z);float el=asin(clamp(w.y,-1.0,1.0));vec3 col=vec3(0.0);",
     "  for(int L=0;L<3;L++){float fl=float(L);float x=az*(1.3+fl*0.35)+fl*3.1;",
@@ -57,15 +90,28 @@
     "    float dy=el-base;float ry=vn2(vec2(x*16.0+uT*(0.20+fl*0.07),fl*7.0+uT*0.05));ry=pow(ry,1.6);",
     "    float wave=0.5+0.5*sin(x*2.2-uT*0.55+fl*1.7);wave=0.45+0.55*wave*wave;",
     "    float edge=smoothstep(-0.010,0.003,dy)*exp(-max(dy,0.0)/(0.075+0.03*fl));float a=edge*(0.30+0.70*ry)*wave*(0.66-fl*0.14);",
-    "    float hh=0.33+0.42*smoothstep(0.010,0.200,dy)+0.09*sin(x*0.35+uT*0.03+fl*2.1);vec3 c=0.58+0.42*cos(6.2831853*(vec3(hh)-vec3(0.0,0.3333,0.6667)));",
-    "    c=mix(vec3(1.0,0.50,0.86),c,smoothstep(0.0,0.014,dy));col+=c*a;}",
+    "    vec3 c=mix(vec3(0.22,1.0,0.55),vec3(0.24,0.92,0.86),smoothstep(0.02,0.15,dy)+0.15*sin(x*0.35+uT*0.03+fl*2.1));",
+    "    c=mix(c,vec3(1.0,0.56,0.62),smoothstep(0.11,0.26,dy)*0.45);c=mix(vec3(1.0,0.52,0.60),c,smoothstep(0.0,0.014,dy));col+=c*a;}",
     "  return col;}",
     "vec3 skyBase(float up){vec3 c;if(uN>0.5){c=mix(cSkyA,cSkyB,pow(max(up,0.0),0.40));c+=cGlow*exp(-max(up,0.0)*12.0)*0.55;}",
     "  else{c=mix(cSkyA,cSkyB,smoothstep(0.0,0.24,max(up,0.0)))*1.28;c+=mix(cGlow,vec3(1.0),0.3)*exp(-max(up,0.0)*14.0)*0.18;}return c;}",
     "vec3 fogC(){return skyBase(0.07);}",
+    "vec3 untm(vec3 c){return -log(max(1.0-c,vec3(0.004)))/mix(1.75,1.38,uN);}",
+    /* the picture is already in the screen's light; taken back into the head's own light (the inverse of its tone curve), so after the
+       curve it shows as rendered, then hazed by its own distance in the look's haze */
+    "vec4 cityAt(float el,float d){vec2 uv=cityUV(d,el);if(uv.x<0.0||uv.x>1.0||uv.y<0.0||uv.y>1.0)return vec4(0.0);",
+    "  vec4 c=cityRGBA(uv);float a=c.a*cityF(d);if(a<0.003)return vec4(0.0);vec3 rgb=untm(min(c.rgb/max(c.a,0.02),vec3(0.996)))*uCT;",
+    "  float q=texture2D(uCD,uv).r*uCX.z;float r=uCX.y/max(q,0.0005)/max(cos(el),0.3);float hz=1.0-exp(-r*r/(uCX.w*uCX.w));",
+    "  return vec4(mix(rgb,fogC(),hz)*a,a);}",
+    /* its mirror in the water: the point whose image lies under this one, found by walking out to it (three steps from the shore) */
+    "vec4 cityRefl(vec3 r){float d=cityD(atan(r.x,-r.z));if(abs(d)>uCB.x)return vec4(0.0);float T=max(r.y,0.0)/max(length(r.xz),0.0001);",
+    "  float u0=d/(2.0*uCB.x)+0.5,disp=uCZ.x*cos(d),dp=disp;",
+    "  for(int i=0;i<3;i++){float vv=(uCB.z-atan(T-2.0*disp))/(uCB.z-uCB.y);if(vv<0.0||vv>1.0)return vec4(0.0);vec2 uv=vec2(u0,vv);",
+    "    if(texture2D(uCA,uv).r<0.5)return vec4(0.0);dp=disp;disp=texture2D(uCD,uv).r*uCX.z;}",
+    "  float ok=1.0-smoothstep(0.004,0.02,abs(2.0*(disp-dp)));return cityAt(atan(T-2.0*disp),d)*ok;}",
     "vec3 sky(vec3 w){float up=w.y;float el=asin(clamp(up,-1.0,1.0));float az=atan(w.x,-w.z);vec3 c=skyBase(up);",
     "  if(uN>0.5){",
-    "    c+=auroraSky(w)*1.65*uAur;c+=cStar*stars(w)*smoothstep(0.035,0.12,up)*1.6;",
+    "    c+=auroraSky(w)*1.65*uAur;c+=cStar*stars(w)*smoothstep(0.035,0.12,up)*1.6;if(uCZ.y>0.5)c+=cStar*meteor(w)*smoothstep(0.03,0.10,up)*2.2;",
     /* Phaistos's own night: the Milky Way across the sky, and the young moon */
     "    float mwd=dot(w,uMw);float band=exp(-mwd*mwd/0.028);vec2 mq=vec2(az*5.0,up*9.0);float lanes=smoothstep(0.48,0.78,fbm(mq*1.6+3.0));",
     "    c+=cWay*band*(0.12+0.20*fbm(mq*2.3))*(1.0-0.7*lanes)*smoothstep(0.0,0.14,up)*(1.0-0.75*uAur);",
@@ -78,7 +124,7 @@
     "  if(uN>0.5&&up>0.0){vec2 cp=w.xz/(up+0.10)*0.85+vec2(uT*0.005,0.0);float cl=fbm(cp*0.9+3.0);float m=smoothstep(0.55,0.75,cl)*smoothstep(0.0,0.08,up);",
     "    c=mix(c,mix(cCloudA,cCloudB,smoothstep(0.55,0.8,cl)),m*0.55);}",
     /* the far shore: Ida's real outline, hazed, its snow at the crest; the nearer hills darker before it */
-    "  vec3 S=shore(az);float hf=S.x,hn3=S.y;",
+    "  vec3 S=shore(az);float hf=S.x,hn3=S.y;if(uCX.x>0.5){float cf=cityF(cityD(az));hf=mix(hf,-0.03,cf);hn3=mix(hn3,-0.03,cf);}",
     "  if(el<hf&&el>-0.03){float k=clamp(el/max(hf,0.001),0.0,1.0);vec3 hc=uN>0.5?mix(cHillA,cHillN,0.35*k):mix(skyBase(0.0)*0.97,cHillA*1.18,0.30+0.40*k);",
     "    float sn=smoothstep(0.072,0.10,hf)*smoothstep(hf-mix(0.014,0.008,uN),hf-0.0015,el)*(0.6+0.4*vn2(vec2(az*240.0,el*300.0)));hc=mix(hc,cSnow*mix(1.08,0.8,uN),sn*mix(0.55,0.28,uN));",
     "    float hz=smoothstep(hf,hf-0.0035,el);c=mix(c,hc,(uN>0.5?0.94:0.86)*hz);}",
@@ -115,10 +161,14 @@
     "vec3 tm(vec3 c){return 1.0-exp(-c*mix(1.75,1.38,uN));}",
     "void main(){vec2 px=vec2(v.x*uRes.x,(1.0-v.y)*uRes.y);vec3 rd=normalize(uF+uR*(px.x-uC.x)*uSc+uU*(uC.y-px.y)*uSc),ro=uCP;",
     "  vec3 n,pl;float ts=hitS(ro,rd,n,pl);float tw=rd.y<0.0?-ro.y/rd.y:1e9;vec3 col;",
+    "  vec4 CC=vec4(0.0);float cfd=0.0;if(uCX.x>0.5&&ts>=tw){float d0=cityD(atan(rd.x,-rd.z));cfd=cityF(d0);CC=cityAt(asin(clamp(rd.y,-1.0,1.0)),d0);}",
     "  if(ts<tw){vec3 p=ro+rd*ts;col=shadeStone(p,n,pl,rd,1.0);float dist=ts/uWS;col=mix(col,mistC(),mist(p)*mix(0.03,0.16,smoothstep(1.0,5.0,dist)));col=mix(col,fogC(),1.0-exp(-max(0.0,dist-5.0)*0.10));}",
-    "  else if(tw<1e8){vec3 p=ro+rd*tw;float e=0.012*uWS;float hx=wh(p.xz+vec2(e,0.0))-wh(p.xz-vec2(e,0.0)),hz=wh(p.xz+vec2(0.0,e))-wh(p.xz-vec2(0.0,e));",
+    "  else if(tw<1e8){col=vec3(0.0);if(CC.a<0.998){vec3 p=ro+rd*tw;float e=0.012*uWS;float hx=wh(p.xz+vec2(e,0.0))-wh(p.xz-vec2(e,0.0)),hz=wh(p.xz+vec2(0.0,e))-wh(p.xz-vec2(0.0,e));",
     "    vec3 wn=normalize(vec3(-hx/(2.0*e),1.0,-hz/(2.0*e)));vec3 r=reflect(rd,wn);",
     "    vec3 n2,pl2;float t2=hitS(p+wn*0.002,r,n2,pl2);vec3 rc=t2<1e8?shadeStone(p+r*t2,n2,pl2,r,0.9):min(sky(r),vec3(mix(1.6,0.7,uN)));",
+    /* the city's mirror from a calmer surface: the swell's full tilt (a few degrees) would throw copies of its walls far into the near
+       water, where a lake this size shows only the sky */
+    "    if(uCX.x>0.5&&t2>=1e8){vec4 RC=cityRefl(reflect(rd,normalize(vec3(wn.x*0.15,1.0,wn.z*0.15))));rc=rc*(1.0-RC.a)+RC.rgb*0.9;}",
     "    float uw=uN*(1.0-smoothstep(0.30,0.50,v.x))*(1.0-smoothstep(0.50,0.72,v.y));rc*=1.0-0.5*uw;",
     /* the medallion mirrored in the water, the mirror stirred by the water's own swell */
     "    vec4 inst=vec4(0.0);if(uMed.z>0.0){vec2 q=vec2(px.x,2.0*uMed2.x-px.y)+wn.xz*vec2(uMed2.y,uMed2.y*0.6);vec2 tq=(q-uMed.xy)/(2.0*vec2(uMed.z,uMed2.z))+0.5;",
@@ -133,9 +183,10 @@
     "    col+=sp*sg*mix(1.4,0.46,uN)*mix(vec3(1.0),cRim,uN)*(1.0-0.8*uw);",
     /* by night the fire's light on the water round the stone, a warm path toward the eye */
     "    if(uFire.w>0.0){vec2 dd=p.xz-uFire.xy;float fd=length(dd);col+=vec3(1.0,0.60,0.26)*uFire.w*0.22/(1.0+fd*fd/(uWS*uWS)*1.2)*(0.7+0.3*sin(p.x*9.0/uWS+uT*2.0));}",
-    "    float dist=tw/uWS;col=mix(col,mistC(),mist(p)*mix(0.03,0.16,smoothstep(1.0,5.0,dist)));float fog=1.0-exp(-max(0.0,dist-3.0)*0.085);col=mix(col,fogC(),fog);}",
-    "  else{col=sky(rd);}",
-    "  col=tm(col);gl_FragColor=vec4(col,1.0);}"
+    "    float dist=tw/uWS;col=mix(col,mistC(),mist(p)*mix(0.03,0.16,smoothstep(1.0,5.0,dist)));float fog=(1.0-exp(-max(0.0,dist-3.0)*0.085))*(1.0-0.8*cfd);col=mix(col,fogC(),fog);}",
+    "    col=col*(1.0-CC.a)+CC.rgb;}",
+    "  else{col=sky(rd);col=col*(1.0-CC.a)+CC.rgb;}",
+    "  col=noPurple(tm(col));gl_FragColor=vec4(col,1.0);}"
   ].join("\n");
 
   /* the far shore from the grid of heights: for each bearing, the highest angle the land rises to (its far range beyond 6 km, and its
@@ -189,6 +240,20 @@
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); return t; }
     texP = tex(0); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); texM = tex(1);
     gl.uniform1i(u("uProf"), 0); gl.uniform1i(u("uMedT"), 1);
+    /* 3.35: the city's grey planes (brightness, colour differences, coverage, nearness), each on its own unit */
+    var texC = [tex(2), tex(3), tex(4), tex(5)], CITY = null;
+    gl.uniform1i(u("uCY"), 2); gl.uniform1i(u("uCC"), 3); gl.uniform1i(u("uCA"), 4); gl.uniform1i(u("uCD"), 5);
+    function setPlane(k, img) {   /* k: 0 Y, 1 C, 2 A, 3 D; grey pictures, as one channel each, smoothed into smaller sizes where they can be */
+      gl.activeTexture(gl.TEXTURE2 + k); gl.bindTexture(gl.TEXTURE_2D, texC[k]);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+      try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, gl.LUMINANCE, gl.UNSIGNED_BYTE, img); } catch (e) { return false; }
+      var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height, pot = w > 0 && h > 0 && !(w & (w - 1)) && !(h & (h - 1));
+      if (pot) { gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); }
+      else gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      return !gl.getError();
+    }
     var W0 = 0, H0 = 0, BUDGET = opts.budget || 900000;
     function resize() {
       var r = cv.getBoundingClientRect(), w = Math.max(2, Math.round(r.width)), h = Math.max(2, Math.round(r.height));
@@ -228,16 +293,24 @@
       gl.uniform4fv(u("uRp[0]"), new Float32Array(r));
       if (MED) { gl.uniform4f(u("uMed"), MED.cx, MED.cy, MED.r, MED.a == null ? 0.85 : MED.a); gl.uniform4f(u("uMed2"), MED.wy, MED.k || 26, MED.rh || MED.r, 0); } else gl.uniform4f(u("uMed"), 0, 0, 0, 0);
       gl.uniform4fv(u("uFire"), FIRE); gl.uniform1f(u("uFtOn"), FEET ? 1 : 0); if (FEET) gl.uniform2fv(u("uFt[0]"), new Float32Array(FEET));
+      if (CITY) {   /* 3.35: the city across the water */
+        var C = CITY, tn = C.tint && C.tint[look] || [1, 1, 1];
+        gl.uniform4f(u("uCB"), C.lon, C.latMin, C.latMax, C.az); gl.uniform4f(u("uCX"), 1, C.H, C.disp, C.haze);
+        gl.uniform4f(u("uCZ"), C.shore, night && C.meteors ? 1 : 0, night && C.glow ? 1 : 0, 0); gl.uniform3fv(u("uCT"), tn);
+      } else { gl.uniform4f(u("uCX"), 0, 1, 1, 1); gl.uniform4f(u("uCZ"), 0, 0, 0, 0); }
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     }
     resize();
     return {
       draw: draw, resize: resize, setShore: setShore, setMedal: setMedal,
-      look: function (night, pal, aurora) { look = (pal === "blush" ? "blush" : "sky") + (night ? "_night" : "_day"); aur = aurora ? 1 : 0; },
+      look: function (night, pal, aurora) { look = (pal === "blush" ? "blush" : "sky") + (night ? "_night" : "_day"); aur = typeof aurora === "number" ? aurora : (aurora ? 1 : 0); },
+      /* 3.35: the city's planes (any of Y, C, A, D: grey pictures, loaded) and its settings, or null to draw none */
+      setPlanes: function (o) { var ok = true; ["Y", "C", "A", "D"].forEach(function (k, i) { if (o[k]) ok = setPlane(i, o[k]) && ok; }); return ok; },
+      city: function (c) { CITY = c || null; },
       camera: function (c) { CAM = c; }, stone: function (a, b2) { ST = a; ST2 = b2; }, medal: function (m) { MED = m; },
       fire: function (f) { FIRE = f; }, feet: function (a) { FEET = a; },
       ring: function (x, z, amp, t) { RIPS.push([x, z, t, amp]); if (RIPS.length > 6) RIPS.shift(); },
-      clear: function () { RIPS = []; FEET = null; FIRE = [0, 0, 0, 0]; MED = null; CAM = null; },
+      clear: function () { RIPS = []; FEET = null; FIRE = [0, 0, 0, 0]; MED = null; CAM = null; CITY = null; },
       lost: function () { try { return gl.isContextLost(); } catch (e) { return true; } },
       size: function () { return [W0, H0]; },
       dispose: function () { alive = false; try { var x = gl.getExtension("WEBGL_lose_context"); if (x) x.loseContext(); } catch (e) {} }
@@ -251,6 +324,18 @@
      only while its card can be seen and the window is in front, at most 24 frames a second, and still after 30 seconds untouched. */
   var VIEWS = { hearth: { head: 356 }, summit: { head: 333 }, ridge2: { head: 92 }, sea: { head: 236 }, ridge: { head: 162 } };
   var HIMG = null, PROF = {}, lastIn = Date.now();
+  /* 3.35: Babylon's grey planes (W.PHX_CITY: its settings and six pictures), loaded once for the page, the first time Home is drawn */
+  var CIMG = null, D2R = Math.PI / 180, TLIM = 1.05;
+  function cityImgs() {
+    if (CIMG) return CIMG; var C = W.PHX_CITY; if (!C || !C.planes || !C.meta) return null;
+    CIMG = { n: 0, all: 0, bad: 0, im: {} };
+    Object.keys(C.planes).forEach(function (k) { var im = new Image(); CIMG.all++; im.onload = function () { CIMG.n++; }; im.onerror = function () { CIMG.bad = 1; }; im.src = C.planes[k]; CIMG.im[k] = im; });
+    return CIMG;
+  }
+  /* the city's colour in each look: as rendered by Light blue's day and night, a touch warmer with Blush */
+  var CTINT = { sky_day: [1, 1, 1], blush_day: [1.03, 0.985, 0.985], sky_night: [1, 1, 1], blush_night: [1.05, 0.93, 0.95] };
+  function rotY(v, b) { var c = Math.cos(b), s = Math.sin(b); return [c * v[0] + s * v[2], v[1], -s * v[0] + c * v[2]]; }
+  function turned(c, b) { var o = {}; for (var k in c) o[k] = c[k]; o.p = rotY(c.p, b); o.f = rotY(c.f, b); o.r = rotY(c.r, b); o.u = rotY(c.u, b); return o; }
   ["pointerdown", "pointermove", "keydown", "wheel", "touchstart"].forEach(function (ev) { W.addEventListener(ev, function () { lastIn = Date.now(); }, { passive: true, capture: true }); });
   function sub(a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; } function dot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
   function nrm(a) { var l = Math.sqrt(dot(a, a)) || 1; return [a[0] / l, a[1] / l, a[2] / l]; } function crs(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
@@ -295,6 +380,9 @@
     host.insertBefore(slot, host.firstChild);
     var V = VIEWS[kind] || VIEWS.ridge, look = "", CAM = null, sizeKey = "", medSrc = "", foot = [0.4, 0], lastRing = 0, drawnAt = 0, dirty = true, T3 = null, tcv = null, WATER = -1.372;
     var me = { slot: slot }, gen = -1, shored = false;
+    /* 3.35: Home's city: shown once its planes are loaded; TURN: how far the eye has walked round the tripod (radians, to the left), where it is
+       going, and the drag that moves it */
+    var CITYON = false, cup = { gen: -1, look: "" }, TURN = { a: 0, to: 0, at: 0, t3: null, drag: null };
     if (!HIMG) { HIMG = new Image(); HIMG.onload = function () { HIMG.ok = 1; }; HIMG.src = W.PHX_HEIGHTS; }
     function night() { return D.body.getAttribute("data-theme") === "night"; }
     function pal() { return D.documentElement.getAttribute("data-phx-pal") === "blush" ? "blush" : "sky"; }
@@ -308,13 +396,20 @@
       P.resize(); var sz = P.size(), w = sz[0], h = sz[1], cr = host.getBoundingClientRect(); if (w < 40 || h < 40) return false;
       if (kind === "hearth" && tripod() && tcv) {
         var cam = T3.camera; cam.updateMatrixWorld(); var m = cam.matrixWorld.elements, br = tcv.getBoundingClientRect(); if (br.height < 20) return false;
-        CAM = finish({ p: [cam.position.x, cam.position.y - WATER, cam.position.z], f: [-m[8], -m[9], -m[10]], r: [m[0], m[1], m[2]], u: [m[4], m[5], m[6]],
-          s: Math.tan(cam.fov * Math.PI / 360) / (br.height / 2), cx: br.left - cr.left + br.width / 2, cy: br.top - cr.top + br.height / 2, ws: 2.6 }, w, h, V, night());
+        var c0 = { p: [cam.position.x, cam.position.y - WATER, cam.position.z], f: [-m[8], -m[9], -m[10]], r: [m[0], m[1], m[2]], u: [m[4], m[5], m[6]],
+          s: Math.tan(cam.fov * Math.PI / 360) / (br.height / 2), cx: br.left - cr.left + br.width / 2, cy: br.top - cr.top + br.height / 2, ws: 2.6 };
+        /* 3.35: the bearings, the sun, the moon and the Milky Way are those of the eye before it walked round the tripod, so they stay where they
+           are while she looks along the city; by day the sun is the city's own (rendered behind the eye on the left) */
+        var b = TURN.at ? turned(c0, -TURN.at) : c0; finish(b, w, h, V, night());
+        if (CITYON && !night()) { var sn = W.PHX_CITY.meta.sun || [142, 34], mid = rayAt(b, w / 2, h / 2), fr = nrm([mid[0], 0, mid[2]]), lf = [fr[2], 0, -fr[0]];
+          var ph = sn[0] * D2R, el = sn[1] * D2R; b.light = nrm(add(add([0, Math.sin(el), 0], fr, Math.cos(el) * Math.cos(ph)), lf, Math.cos(el) * Math.sin(ph))); }
+        c0.az0 = b.az0; c0.light = b.light; c0.moon = b.moon; c0.mw = b.mw; CAM = c0;
         foot = [0, 0];
       } else {
         var art = host.querySelector(".phx-pl-art"), ab = art ? art.getBoundingClientRect() : null;
         var cx = ab && ab.width ? ab.left - cr.left + ab.width / 2 : w * 0.72, cy = ab && ab.height ? ab.top - cr.top + ab.height / 2 : h / 2;
-        var CP = [0.12, 1.12, 5.7], TG = [0.32, 0.55, -1.0], F = nrm(sub(TG, CP)), R = nrm(crs(F, [0, 1, 0])), U = crs(R, F);
+        /* 3.35: on Home with the city, the eye looks level over the water, so Babylon stands whole in the frame (Etemenanki's top was cut) */
+        var CP = [0.12, 1.12, 5.7], TG = [0.32, kind === "hearth" && CITYON ? 1.0 : 0.55, -1.0], F = nrm(sub(TG, CP)), R = nrm(crs(F, [0, 1, 0])), U = crs(R, F);
         CAM = finish({ p: CP, f: F, r: R, u: U, s: 2 * Math.tan(31 * Math.PI / 360) / h, cx: cx, cy: h / 2 - h * 0.06, ws: 1 }, w, h, V, night());
         var rr = rayAt(CAM, cx, cy), M = add(CAM.p, rr, 4.4 / dot(rr, CAM.f)); foot = [M[0], M[2]]; CAM.medFoot = [M[0], 0, M[2]];
       }
@@ -325,6 +420,42 @@
     function mine() { return SH.P && SH.owner === me && gen === SH.gen ? SH.P : null; }
     function press() { var P = mine(); if (!P) return; P.ring(foot[0], foot[1], 0.013, tnow()); setTimeout(function () { var Q = mine(); if (Q) Q.ring(foot[0], foot[1], 0.008, tnow()); }, 360); lastIn = Date.now(); }
     still();   /* 3.16: its still picture beneath it from the start, before anything is drawn */
+    /* 3.35: dragged across the water (or across the tripod, once the pointer has moved more than a press would), the eye walks round the
+       tripod and looks along the city; the text, the compose card and its keys keep their own pointer. Never on a passing pointer. */
+    function ownPointer(t) { if (!t || !t.closest) return true; if (t.closest(".phx-t3d")) return false;
+      if (t.closest("button,a,input,textarea,select,label,summary,[contenteditable],[role=textbox],[role=button],.phx-ask,.phx-keys")) return true;
+      var wd = t.closest(".phx-pl-words"); return !!(wd && t !== wd); }
+    host.addEventListener("pointerdown", function (e) {
+      if (kind !== "hearth" || !CITYON || e.button !== 0 || e.isPrimary === false || ownPointer(e.target)) return;
+      TURN.drag = { id: e.pointerId, x: e.clientX, y: e.clientY, a: TURN.to, on: false };
+    }, true);
+    host.addEventListener("pointermove", function (e) {
+      var g = TURN.drag; if (!g || e.pointerId !== g.id) return;
+      var dx = e.clientX - g.x, dy = e.clientY - g.y;
+      if (!g.on) { if (Math.abs(dx) < 7 || Math.abs(dx) < Math.abs(dy)) return;
+        g.on = true; g.x = e.clientX; g.a = TURN.to; dx = 0; try { host.setPointerCapture(g.id); } catch (x) {}
+        host.classList.add("phx-turning"); [].forEach.call(host.querySelectorAll(".phx-down,.phx-hov"), function (el) { el.classList.remove("phx-down", "phx-hov"); }); }
+      TURN.to = Math.max(-TLIM, Math.min(TLIM, g.a + dx * (CAM && CAM.s ? CAM.s : 0.0015))); dirty = true; lastIn = Date.now(); e.stopPropagation();
+    }, true);
+    function endTurn(e) { var g = TURN.drag; if (!g || (e && e.pointerId !== g.id)) return; TURN.drag = null;
+      if (g.on) { host.classList.remove("phx-turning"); try { host.releasePointerCapture(g.id); } catch (x) {} if (e) e.stopPropagation(); } }
+    host.addEventListener("pointerup", endTurn, true); host.addEventListener("pointercancel", endTurn, true);
+    host.addEventListener("keydown", function (e) {   /* on the tripod, the arrow keys look along the city, ten degrees a press; Home looks back */
+      if (kind !== "hearth" || !CITYON || !e.target || !e.target.closest || !e.target.closest(".phx-t3d")) return;
+      var k = e.key === "ArrowLeft" ? 1 : e.key === "ArrowRight" ? -1 : 0; if (!k && e.key !== "Home") return;
+      TURN.to = k ? Math.max(-TLIM, Math.min(TLIM, TURN.to + k * 0.1745)) : 0; dirty = true; lastIn = Date.now(); e.preventDefault();
+    });
+    /* the city's planes on the canvas (once for each graphics context; the day's or the night's colours as the look changes) */
+    function cityOn(P) {
+      var ci = kind === "hearth" ? cityImgs() : null, ok = !!(ci && !ci.bad && ci.n === ci.all && ci.all > 0);
+      if (ok !== CITYON) { CITYON = ok; dirty = true; try { host.classList.toggle("phx-city", ok); } catch (e) {} }
+      if (!ok) { P.city(null); return; }
+      var M = W.PHX_CITY.meta, lk = night() ? "night" : "day";
+      if (cup.gen !== SH.gen) { cup.gen = SH.gen; cup.look = ""; if (!P.setPlanes({ A: ci.im.A, D: ci.im.D })) { ci.bad = 1; CITYON = false; host.classList.remove("phx-city"); P.city(null); return; } }
+      if (cup.look !== lk) { cup.look = lk; P.setPlanes({ Y: ci.im["Y_" + lk], C: ci.im["C_" + lk] }); }
+      P.city({ lon: M.lon * D2R, latMin: M.latMin * D2R, latMax: M.latMax * D2R, az: V.head * D2R, H: M.H, disp: M.disp, haze: M.haze || 9000, shore: M.shore,
+        meteors: 1, glow: 1, tint: CTINT });
+    }
     host.addEventListener("pointerup", function (e) { if (e.target && e.target.closest && e.target.closest(".phx-pl-art .phx-gold,.phx-t3d")) press(); });
     host.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && e.target && e.target.closest && e.target.closest(".phx-pl-art .phx-gold,.phx-t3d")) press(); });
     function draw(t) {
@@ -342,7 +473,13 @@
       /* 3.31: a tripod made again (runtime.js) is followed: its new drawing is the one mirrored in the water */
       if (kind === "hearth") { var te = host.querySelector(".phx-t3d"), tn = (te && te.__t3d) || null; if (tn !== T3) { T3 = null; tcv = null; dirty = true; } }
       var r = host.getBoundingClientRect(), key = Math.round(r.width) + "x" + Math.round(r.height) + (T3 ? 1 : 0);
-      var lk = night() + pal(); if (lk !== look) { look = lk; P.look(night(), pal(), false); dirty = true; }
+      if (kind === "hearth") cityOn(P);
+      var lk = night() + pal() + CITYON; if (lk !== look) { look = lk; P.look(night(), pal(), CITYON ? 0.35 : false); dirty = true; }
+      if (kind === "hearth" && T3 && T3.orbit) {   /* 3.35: the eye walking round the tripod, eased toward where she drags it */
+        if (TURN.t3 !== T3) { TURN.t3 = T3; TURN.at = 0; }
+        var dd = TURN.to - TURN.a; TURN.a = st || Math.abs(dd) < 0.0004 ? TURN.to : TURN.a + dd * (TURN.drag ? 0.55 : 0.25);
+        if (TURN.a !== TURN.at) { try { T3.orbit(TURN.a); TURN.at = TURN.a; } catch (e) {} dirty = true; }
+      }
       if (key !== sizeKey || dirty) { if (layout(P)) { sizeKey = key; } }
       if (!shored) shored = shore(P);
       if (!CAM || !shored) return;

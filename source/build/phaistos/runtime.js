@@ -567,8 +567,8 @@
       box.innerHTML = '<div class="phx-plaque phx-hero phx-hearth"><i class="phx-hearth-light" aria-hidden="true"></i><div class="phx-pl-words"><div class="phx-eyebrow"></div><h1 class="phx-title"></h1>' +
         '<div class="phx-ask"><textarea class="phx-ask-in" rows="2" placeholder="What shall we work on?" aria-label="Write to a mind: Enter sends it to Chat"></textarea>' +
         '<div class="phx-ask-bar"><span class="phx-chips"></span><button type="button" class="btn primary phx-ask-send" title="Send it to Chat" aria-label="Send it to Chat">↑</button></div></div>' +
-        '<div class="phx-keys"></div><p class="phx-hint">Press the golden tripod, and its fire answers.</p></div>' +
-        '<div class="phx-pl-art"></div></div>' +
+        '<div class="phx-keys"></div></div>' +
+        '<div class="phx-pl-art"></div><p class="phx-hint phx-hint-foot">Press the golden tripod, and its fire answers.<span class="phx-hint-city"> Drag to look along Babylon.</span></p></div>' +
         '<div class="phx-cols"><div class="phx-card phx-left"><h2 class="phx-card-t">Where you left off</h2><ul></ul></div><div class="phx-card phx-minds"><h2 class="phx-card-t">Your minds</h2><ul></ul></div></div>' +
         '<div class="phx-rooms" role="list"></div>';
       box.querySelector(".phx-pl-art").appendChild(tripod3d(360) || goldLogo(210, "The Golden Tripod. Press it, and its fire answers.", null, "tripod", true));
@@ -610,7 +610,9 @@
     setText(box, ".phx-title", hello || greet());
     /* the next step is the page's own (it changes as a model is fetched): its keys, mirrored here */
     var nx = hx.querySelector(".hx-next"), keys = box.querySelector(".phx-keys");
-    var src = nx ? [].filter.call(nx.querySelectorAll("button"), function (b) { return !b.hidden && b.style.display !== "none" && b.textContent.trim(); }) : [];
+    /* 3.35: the short guide is not among them, as on Ingenium's Home. Her words (8 December 2026): "Please match Ingenium's home page remove
+       the Short guide button from the home page's header card of Phaistos" (the guide is still in the side bar and in the next step below) */
+    var src = nx ? [].filter.call(nx.querySelectorAll("button"), function (b) { return !b.hidden && b.style.display !== "none" && b.id !== "hxGuide" && b.textContent.trim(); }) : [];
     var sig = src.map(function (b) { return b.textContent.trim(); }).join("|");
     if (keys.__sig !== sig) {
       keys.__sig = sig; keys.innerHTML = "";
@@ -816,7 +818,7 @@
     var list = root ? [].slice.call(root.querySelectorAll ? root.querySelectorAll("button,[role=button],a.btn,.chip,.rm-tab,.rm-step") : []) : D.querySelectorAll("button,[role=button],a.btn,.chip,.rm-tab,.rm-step");
     if (root && root.matches && root.matches("button,[role=button],a.btn,.chip,.rm-step")) list = [root].concat(list);
     [].forEach.call(list, function (e) {
-      if (!e.offsetParent || e.classList.contains("ph-keyfix") || e.classList.contains("rm-tab") || e.closest(".sio-orb,.phl,#sioStage,.brand,.phx-gold,.sticky-note,.tc-el,.rail-btn,.chat-grip,.phx-slide")) return;   /* 3.8: never the logo, a note, the thought bubble's bar or a side key */
+      if (!e.offsetParent || e.classList.contains("ph-keyfix") || e.classList.contains("rm-tab") || e.closest(".sio-orb,.phl,#sioStage,.brand,.phx-gold,.sticky-note,.tc-el,.rail-btn,.chat-grip,.phx-slide,.phx-atrium .phx-chips,.phx-atrium .phx-keys,.phx-pal")) return;   /* 3.8: never the logo, a note, the thought bubble's bar or a side key */
       var cs = getComputedStyle(e);
       if (cs.backgroundColor === A || (cs.backgroundImage || "").indexOf(A) >= 0 || cs.color === "rgb(255, 255, 255)") e.classList.add("ph-keyfix");
     });
@@ -840,7 +842,11 @@
        Champagne and Antique, each the polished turned Phi in its own gold and the gold of the lines and writing; Silver stays, her second metal */
     metal: { def: "royal", label: "Metal", list: [["royal", "Royal gold", "radial-gradient(circle at 35% 30%,#fdedc0,#e8c162 42%,#a87a22)"], ["champagne", "Champagne gold", "radial-gradient(circle at 35% 30%,#f9efd6,#e3cb93 42%,#a88a52)"],
       ["antique", "Antique gold", "radial-gradient(circle at 35% 30%,#f5e0b0,#d4a24a 42%,#8c5a17)"], ["silver", "Silver", "radial-gradient(circle at 35% 30%,#ffffff,#e2ddd4 45%,#a9a296)"]] },
-    logo: { def: "phi", label: "Logo", list: [["phi", "The Carved Phi", "#ffffff"], ["tripod", "The Golden Tripod", "#ffffff"]] } };
+    logo: { def: "phi", label: "Logo", list: [["phi", "The Carved Phi", "#ffffff"], ["tripod", "The Golden Tripod", "#ffffff"]] },
+    /* 3.35: the Home head's keys, each its own colour (her words, 8 December 2026: "I don't like how all of the buttons below at the textbox
+       are all the same colours, please fix it"); of the two schemes she was shown she chose both, Fresco first and Garden beside it, chosen
+       here (design.css, html[data-phx-keys]; each swatch shows its scheme's colours, by day and by night) */
+    keys: { def: "fresco", label: "Home keys", list: [["fresco", "Fresco", "var(--phx-keys-fresco)"], ["garden", "Garden", "var(--phx-keys-garden)"]] } };
   function choose(name, v) { var c = CHOICE[name], ok = c.list.map(function (x) { return x[0]; });
     try { if (v) localStorage.setItem("phx-" + name, v); v = v || localStorage.getItem("phx-" + name) || c.def; } catch (e) { v = v || c.def; }
     if (ok.indexOf(v) < 0) v = c.def;
@@ -851,7 +857,7 @@
   W.__phaistosPalette = pal; W.__phaistosChoose = choose;
   function chooser() {
     var t = D.getElementById("dpTheme"); if (!t || D.getElementById("phxPal")) return; var row = t.closest(".dp-row"); if (!row) return; var at = row;
-    ["pal", "metal"].forEach(function (name) { var c = CHOICE[name];   /* 3.8: no Logo choice; the Carved Phi alone (the tripod burns on Home) */
+    ["pal", "metal", "keys"].forEach(function (name) { var c = CHOICE[name];   /* 3.8: no Logo choice; the Carved Phi alone (the tripod burns on Home) */
       var r = D.createElement("div"); r.className = "dp-row"; r.innerHTML = '<div class="dp-label"></div><div class="phx-pal" role="group"></div>';
       r.querySelector(".dp-label").textContent = c.label; var g = r.querySelector(".phx-pal"); g.setAttribute("data-c", name); g.setAttribute("aria-label", "Phaistos's " + c.label.toLowerCase()); if (name === "pal") g.id = "phxPal";
       c.list.forEach(function (p) { var b = D.createElement("button"); b.type = "button"; b.setAttribute("data-v", p[0]); b.title = p[1]; b.setAttribute("aria-label", p[1]);
@@ -875,7 +881,7 @@
     var w = D.createTreeWalker(root, NodeFilter.SHOW_ELEMENT, null), e = root, n = 0, lim = most || 4000;
     do {
       if (GSEEN.has(e)) continue; var tg = e.tagName; if (tg === "SCRIPT" || tg === "STYLE" || tg === "IMG" || tg === "CANVAS" || tg === "svg" || tg === "path" || tg === "INPUT" || tg === "TEXTAREA") continue;
-      if (e.closest && e.closest(".phx-gold,.phx-plaque .phx-pl-art,#sioStage,.sticky-note,.tc-el,.brand")) continue;   /* 3.8: a note's ink and the thought bubble's bar are their own */
+      if (e.closest && e.closest(".phx-gold,.phx-plaque .phx-pl-art,#sioStage,.sticky-note,.tc-el,.brand,.phx-atrium .phx-chips,.phx-atrium .phx-keys,.phx-pal")) continue;   /* 3.8: a note's ink and the thought bubble's bar are their own; 3.35: and the Home head's keys, each its own colour (its saffron and lemon are not a cream to move), and the Display panel's swatches: each shows its own colours (found 9 December 2026: the Metal swatches, golds, were painted as palette keys, and the Home keys swatches as the palette's light colour) */
       /* 3.8: a status's own colour is never moved (the engine's dot green or amber, a model's swatch): it is its meaning, not a purple */
       if (/(^|\s)(dot|swatch|sw|sch-dot|ld|led|st-dot)(\s|$)/.test(String(e.className || "")) || (e.offsetWidth <= 14 && e.offsetHeight <= 14)) continue;
       if (!e.offsetParent && e !== D.body) continue; GSEEN.add(e); if (++n > lim) break;

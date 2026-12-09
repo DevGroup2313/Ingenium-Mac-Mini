@@ -28,7 +28,7 @@ import base64, hashlib, io, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import no_purple as NP  # noqa: E402
-VERSION = "3.34"  # (3.20 withdrawn) the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
+VERSION = "3.35"  # (3.20 withdrawn) the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
 LEDE = "Your quiet place on this device to talk, write code and choose the minds that help you."
 # (the lettering a neutral charcoal: a brown-black turned olive by night on the large dark surfaces it also coloured)
 INK, INK2, INK3, SHADE = "#252525", "#555452", "#868480", "60,50,30"
@@ -119,8 +119,8 @@ def navy_deep(css):
         if sel.lstrip().startswith("@"):
             return m.group(0)
         bare = re.sub(r':not\(\[data-theme="?night"?\]\)', "", sel)
-        if "sticky-note" in sel or "data-sn-col" in sel or "data-paper-dot" in sel or "data-sn-paper" in sel:
-            return m.group(0)
+        if "sticky-note" in sel or "data-sn-col" in sel or "data-paper-dot" in sel or "data-sn-paper" in sel or "--phx-keep" in body:
+            return m.group(0)   # 3.35: a rule marked --phx-keep (the Home head's keys, each its own colour) keeps its colours in every look
         if not re.search(r'data-theme="night"|data-theme=night|\.night\b|ib-night|ild-night|night="1"|-night\b|-dark\b', bare):
             return m.group(0)
         body = re.sub(r"#[0-9a-fA-F]{6}(?![0-9a-fA-F])|#[0-9a-fA-F]{3}(?![0-9a-fA-F])", hx, body)
@@ -196,8 +196,8 @@ def blush_night(css):
         if sel.lstrip().startswith("@") or "data-phx-pal" in sel:
             return m.group(0)
         bare = re.sub(r':not\([^()]*night[^()]*\)', "", sel)
-        if "sticky-note" in sel or "data-sn-col" in sel or "data-paper-dot" in sel or "data-sn-paper" in sel:
-            return m.group(0)
+        if "sticky-note" in sel or "data-sn-col" in sel or "data-paper-dot" in sel or "data-sn-paper" in sel or "--phx-keep" in body:
+            return m.group(0)   # 3.35: and a rule marked --phx-keep has no wine red twin (the Home head's keys keep their own colours)
         # 3.16: the night is named in other ways too, and each was left navy in Blush: the Thoughts' cards and popups (data-tc-night, her
         # words, 2 December 2026: "The "Thoughts" panels and popups only have a navy blue night mode look and still show up as navy blue
         # when the app is set to the blush's dark red night mode look"), the sky page's steps (data-sc-night), the lock and profile doors
@@ -281,8 +281,8 @@ def blush_day(css):
         sel, body = m.group(1), m.group(2)
         if sel.lstrip().startswith("@") or "data-phx-pal" in sel or ".phx-pal" in sel:
             return m.group(0)
-        if "sticky-note" in sel or "data-sn-col" in sel or "data-paper-dot" in sel or "data-sn-paper" in sel:
-            return m.group(0)
+        if "sticky-note" in sel or "data-sn-col" in sel or "data-paper-dot" in sel or "data-sn-paper" in sel or "--phx-keep" in body:
+            return m.group(0)   # 3.35: and a rule marked --phx-keep has no rose twin (the sea blue and sky keys stay blue under Blush)
         bare = re.sub(r':not\([^()]*night[^()]*\)', "", sel)
         if NIGHT.search(bare):
             return m.group(0)
@@ -960,7 +960,7 @@ def build(gift, out, key="phi", log=print):
     # before anything of the page runs: what it is, and that it asks for the second person's tablet
     stops = json.dumps([by_lightness(P, i / 100) for i in range(101)])
     guard = open(os.path.join(HERE, "guard.js"), encoding="utf-8").read().replace("/*PHX_STOPS*/[]", stops)
-    s = in_head(s, '<meta charset="utf-8">', '<meta charset="utf-8">\n<script id="phaistos-boot">window.ING_APP="phaistos";window.PHX_VERSION=' + json.dumps(VERSION) + ';window.ING_ORBIT_ADD=true;(function(h){var g=function(k){try{return localStorage.getItem(k);}catch(e){return null;}};h.setAttribute("data-phx-pal",g("phx-pal")==="blush"?"blush":"sky");var m=g("phx-metal");h.setAttribute("data-phx-metal",/^(royal|champagne|antique|silver)$/.test(m||"")?m:"royal");h.setAttribute("data-phx-logo","phi");})(document.documentElement);\n'
+    s = in_head(s, '<meta charset="utf-8">', '<meta charset="utf-8">\n<script id="phaistos-boot">window.ING_APP="phaistos";window.PHX_VERSION=' + json.dumps(VERSION) + ';window.ING_ORBIT_ADD=true;(function(h){var g=function(k){try{return localStorage.getItem(k);}catch(e){return null;}};h.setAttribute("data-phx-pal",g("phx-pal")==="blush"?"blush":"sky");var m=g("phx-metal");h.setAttribute("data-phx-metal",/^(royal|champagne|antique|silver)$/.test(m||"")?m:"royal");h.setAttribute("data-phx-keys",g("phx-keys")==="garden"?"garden":"fresco");h.setAttribute("data-phx-logo","phi");})(document.documentElement);\n'
                 + guard.replace("</script", "<\\/script") + '</script>', "the page's first line")
     i = s.find("</head>")
     s = s[:i] + '<style id="phaistos-look">' + css + "\n" + look + "\n" + court + "</style>\n" + s[i:]
@@ -999,6 +999,20 @@ def build(gift, out, key="phi", log=print):
     stills = pool_stills()
     skyjs = "window.PHX_POOL_STILLS=" + json.dumps(stills, separators=(",", ":")) + ";\n" + skyjs
     log("  the pool's still pictures: %d, %d KB" % (len(stills), sum(len(v) for v in stills.values()) * 3 // 4 // 1024))
+    # 3.35: Babylon across the water (her words, 7 December 2026, her first request: the heads with the ancient cities' navigable landscapes;
+    # and "real depth and real buildings"). The city is rendered in Blender (tools/babylon/babylon7.py) by day and by night, and packed by
+    # pack_city.py into renders/city: its lightness by day and by night (Y), its colour by day and by night (C), its edge against the sky (A)
+    # and its depth (D), each a grey picture; pool.js draws it behind the water and the tripod, and moves it only when she drags it.
+    cdir = os.path.join(HERE, "renders", "city")
+    cmeta = json.load(open(os.path.join(cdir, "city.json"), encoding="utf-8"))
+    cplanes = {}
+    for n in ("Y_day", "C_day", "Y_night", "C_night", "A", "D"):
+        b = open(os.path.join(cdir, "city_%s.webp" % n), "rb").read()
+        if len(b) < 4000:
+            sys.exit("make_phaistos.py: renders/city/city_%s.webp is missing or too small" % n)
+        cplanes[n] = "data:image/webp;base64," + base64.b64encode(b).decode("ascii")
+    skyjs = "window.PHX_CITY=" + json.dumps({"meta": cmeta, "planes": cplanes}, separators=(",", ":")) + ";\n" + skyjs
+    log("  Babylon across the water: %d KB" % (sum(len(v) for v in cplanes.values()) * 3 // 4 // 1024))
     s = (s[:i] + '<script id="phaistos-three">' + three.replace("</script", "<\\/script") + '</script>\n<script id="phaistos-tripod">' + t3d.replace("</script", "<\\/script") + '</script>\n'
          + '<script id="phaistos-sky">' + skyjs.replace("</script", "<\\/script") + '</script>\n' + s[i:])
     i = s.rfind("</body>")
