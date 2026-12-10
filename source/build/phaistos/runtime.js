@@ -848,7 +848,7 @@
     var list = root ? [].slice.call(root.querySelectorAll ? root.querySelectorAll("button,[role=button],a.btn,.chip,.rm-tab,.rm-step") : []) : D.querySelectorAll("button,[role=button],a.btn,.chip,.rm-tab,.rm-step");
     if (root && root.matches && root.matches("button,[role=button],a.btn,.chip,.rm-step")) list = [root].concat(list);
     [].forEach.call(list, function (e) {
-      if (!e.offsetParent || e.classList.contains("ph-keyfix") || e.classList.contains("rm-tab") || e.closest(".sio-orb,.phl,#sioStage,.brand,.phx-gold,.sticky-note,.tc-el,.rail-btn,.chat-grip,.phx-slide,.phx-atrium .phx-chips,.phx-atrium .phx-keys,.phx-pal")) return;   /* 3.8: never the logo, a note, the thought bubble's bar or a side key */
+      if (!e.offsetParent || e.classList.contains("ph-keyfix") || e.classList.contains("rm-tab") || e.closest(".sio-orb,.phl,#sioStage,.brand,.phx-gold,.sticky-note,.tc-el,.rail-btn,.chat-grip,.phx-slide,.phx-atrium .phx-chips,.phx-atrium .phx-keys,.phx-pal,.qsc-screen")) return;   /* 3.8: never the logo, a note, the thought bubble's bar or a side key; 3.40: nor the Quiet Screen, which wears Phaistos's own look already (its corner key, white by day, had been painted as a raised pale key, and its panel's switches by night, where her words, 10 December 2026, asked for the key "blended into the landscape and not stick out") */
       var cs = getComputedStyle(e);
       if (cs.backgroundColor === A || (cs.backgroundImage || "").indexOf(A) >= 0 || cs.color === "rgb(255, 255, 255)") e.classList.add("ph-keyfix");
     });
@@ -916,7 +916,7 @@
     var w = D.createTreeWalker(root, NodeFilter.SHOW_ELEMENT, null), e = root, n = 0, lim = most || 4000;
     do {
       if (GSEEN.has(e)) continue; var tg = e.tagName; if (tg === "SCRIPT" || tg === "STYLE" || tg === "IMG" || tg === "CANVAS" || tg === "svg" || tg === "path" || tg === "INPUT" || tg === "TEXTAREA") continue;
-      if (e.closest && e.closest(".phx-gold,.phx-plaque .phx-pl-art,#sioStage,.sticky-note,.tc-el,.brand,.phx-atrium .phx-chips,.phx-atrium .phx-keys,.phx-pal")) continue;   /* 3.8: a note's ink and the thought bubble's bar are their own; 3.35: and the Home head's keys, each its own colour (its saffron and lemon are not a cream to move), and the Display panel's swatches: each shows its own colours (found 9 December 2026: the Metal swatches, golds, were painted as palette keys, and the Home keys swatches as the palette's light colour) */
+      if (e.closest && e.closest(".phx-gold,.phx-plaque .phx-pl-art,#sioStage,.sticky-note,.tc-el,.brand,.phx-atrium .phx-chips,.phx-atrium .phx-keys,.phx-pal,.qsc-screen")) continue;   /* 3.40: and the Quiet Screen (above) */   /* 3.8: a note's ink and the thought bubble's bar are their own; 3.35: and the Home head's keys, each its own colour (its saffron and lemon are not a cream to move), and the Display panel's swatches: each shows its own colours (found 9 December 2026: the Metal swatches, golds, were painted as palette keys, and the Home keys swatches as the palette's light colour) */
       /* 3.8: a status's own colour is never moved (the engine's dot green or amber, a model's swatch): it is its meaning, not a purple */
       if (/(^|\s)(dot|swatch|sw|sch-dot|ld|led|st-dot)(\s|$)/.test(String(e.className || "")) || (e.offsetWidth <= 14 && e.offsetHeight <= 14)) continue;
       if (!e.offsetParent && e !== D.body) continue; GSEEN.add(e); if (++n > lim) break;
