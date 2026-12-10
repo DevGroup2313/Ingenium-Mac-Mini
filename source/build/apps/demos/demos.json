@@ -11,32 +11,32 @@
   "name": "carpe_diem_public_sample.html",
   "from": "DevGroup2313/Carpe-DIem-Demo, index.html at commit ea7a567d5e1a3502753b18760f2a38bace992f79 (28 November 2026, the branch claude/festive-einstein-sjyhuk)",
   "base": {
-   "size": 55666094,
-   "sha256": "15a5736d0f98d25759ad55c8282f4fdbfa18f7abca989fda8d5d4696c28269cf",
-   "version": "1096"
+   "size": 58804449,
+   "sha256": "01eba14be83e5d13b6248101a247efdbfd5903ecf601a7b81c15ccd353539a4b",
+   "version": "1098"
   },
   "recipe": {
-   "size": 8682966,
-   "sha256": "350ea1836d0380412c4579cafb9d358d540fd5c76750b6e802671b7bcfe7f048"
+   "size": 8681389,
+   "sha256": "c290d06b169bbe5d8e2e3bd3356175984b24d48f12aa7b2b2e76aeea7cddd758"
   }
  },
  "forge": {
   "key": "forge",
   "title": "The Forge",
-  "version": "659",
-  "build": "9s91",
-  "date": "2026-12-04",
+  "version": "661",
+  "build": "9s93",
+  "date": "2026-12-09",
   "edition": "Demo",
   "base": {
-   "size": 17570180,
-   "sha256": "1cf9c468562616e3ae0b0479540fbda62cbd4edf3a33da873d5489d2f597d192"
+   "size": 19219528,
+   "sha256": "e959ff469cdacdac754bc16d370b6886e8eff31cd4d942ed67f83b1861c9ae2b"
   },
-  "size": 336557,
-  "sha256": "ed77477d481d9d2c46c0d64518c077fc468e33b0705f659e18b9e7165c32ee8f",
+  "size": 333292,
+  "sha256": "7eeb70697ca05e7041aaf5be194ceb2ee30bf32f0ffdcdcf121e3bb4385fe622",
   "pages": {
    "4": {
-    "size": 17351559,
-    "sha256": "be443fc05052846a84ac71d42b905867530f085cd16e4c9fb357028f3b63de8f",
+    "size": 19000907,
+    "sha256": "6a592c37ec2cba0aac91bcc318a81595a0666c8cf07df9364ad23274674710dd",
     "carry": [
      "ingenium",
      "cd",
@@ -45,8 +45,8 @@
     ]
    },
    "3": {
-    "size": 17348620,
-    "sha256": "c0c16d99154a14a06fe201c6e88a26bfdeec5b250afbc5b63f3e4c1abbf4b5e6",
+    "size": 18997968,
+    "sha256": "7f40f4e5231af51c636b2acbb2ce92857a968822321fb5f0afcecc8e53165275",
     "carry": [
      "ingenium",
      "cd",
@@ -54,8 +54,8 @@
     ]
    },
    "2": {
-    "size": 17345327,
-    "sha256": "47e469e4e74e33182ac42673c8cef3f9d98281bc058311ff29f5215520e0f2c3",
+    "size": 18994675,
+    "sha256": "d0d1c194742e5c893d26cc656b7cc59afc5b22b68b79d6b3bf89b620db5eb4ce",
     "carry": [
      "cd",
      "forge"

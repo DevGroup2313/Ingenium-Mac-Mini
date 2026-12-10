@@ -287,6 +287,8 @@ var NEW=[
   ["8.46", "By day the birds over the Quiet Screen are white, and the clouds drift fast enough to be seen, their shadows moving over the city the same way. When motion is held still, the screen truly rests, and a press is still answered with a few seconds of motion."],
   ["8.46", "Clavis, the search engine and browser Ingenium carries, is now its build 197, with the Quiet Screen that can be explored.", "master"],
   ["8.46", "Your app library carries Phaistos 3.40, with the Quiet Screen that can be explored, and Clavis 197 inside it.", "master"],
+  ["8.46", "Your app library carries Carpe Diem 1098 and The Forge 661, each with the Quiet Screen that can be explored.", "master"],
+  ["8.46", "The Offline Project's demonstration of The Forge is made again from The Forge 661.", "master"],
   ["8.45", "The welcome door has a flag beside the lock. Each press turns the flag and moves the whole app to the next language: English, Français, Kreyòl, and round again. On a first opening, the flag stands at the top of the terms."],
   ["8.45", "A press on the welcome door's empty sky no longer opens the page hidden behind the door."],
   ["8.45", "Opes's astrolabe now rests with the rest of Ingenium: it holds still the moment Ingenium rests (after 30 seconds untouched, or when you turn to another window) and moves again at your first touch."],
