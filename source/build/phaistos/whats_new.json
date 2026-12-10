@@ -2,6 +2,26 @@
   "_about": "Phaistos's own What is new, newest first, in Phaistos's own words (it names no other app). make_phaistos.py puts it in place of the list the page it is made from carries, and makes nothing when the version it makes has no line here, or a line names a later version.",
   "lines": [
     [
+      "3.40",
+      "The Quiet Screen can now be explored. Drag to look along the city, scroll or pinch to come closer, and press twice quickly to come closer still; the arrow keys, + and − do the same, and 0 brings back the whole view. Every part answers a press: the land, the water, the sky and the lantern. By night the city's lights brighten where you press; by day its windows catch the sun and birds rise."
+    ],
+    [
+      "3.40",
+      "A small key at the top right of the Quiet Screen opens Explore: a sign of hills under the sun by day and under the moon by night, on clear glass that lets the scene show through. Its panel has its own Day look and Night look. There you choose the light: by the hour, or dawn, morning, noon, afternoon, golden hour or dusk by day, and moonrise, moonlight or deep night by night. You can also come closer or go back to the whole view, choose the city, how the clouds drift, whether birds or falling stars pass, whether the words stay on the screen, whether the scene keeps moving, and how loud its soft sound is. Your choices are kept."
+    ],
+    [
+      "3.40",
+      "On the Quiet Screen, the lantern on the water is drawn as sharp as your screen. The pointer turns into a hand over it; under the pointer it brightens and its glow widens, and when you press it, it flares, dips into the water and rocks while two rings spread from it."
+    ],
+    [
+      "3.40",
+      "By day the birds over the Quiet Screen are white, and the clouds drift fast enough to be seen, their shadows moving over the city the same way. When motion is held still, the screen truly rests, and a press is still answered with a few seconds of motion."
+    ],
+    [
+      "3.40",
+      "Clavis, the search engine and browser inside Phaistos, is now its build 196, with the same Quiet Screen."
+    ],
+    [
       "3.39",
       "The Quiet Screen has its own Day look. In the Day theme, the city across the water stands in the sun under a blue sky, with white clouds whose shadows drift over it, and the keys and the list of cities are pale and lit. At night it keeps its stars, its lights and its moon."
     ],
