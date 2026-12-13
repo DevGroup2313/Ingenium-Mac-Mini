@@ -176,7 +176,7 @@ function guardDoor(){D.addEventListener("submit",function(e){var f=e.target;if(!
     /* the answer: a wrong password shows the door's error; the right one opens the page */
     var before=(D.querySelector("#ingLockDoor .ild-err")||{}).textContent||"";
     setTimeout(function(){var d=$("ingLockDoor"),er=d&&d.querySelector(".ild-err");var shown=er&&!er.hidden&&er.offsetParent!==null&&/not right|wrong|incorrect|does not open/i.test(er.textContent||"");
-      if(lockOn()){lsPut(FAILS,{n:0,until:0,at:[]});return;}
+      if(lockOn()){flushLog();return;}
       if(shown){var s2=fails();s2.n++;s2.at=(s2.at||[]).concat([Date.now()]).slice(-50);s2.until=Date.now()+waitFor(s2.n);lsPut(FAILS,s2);}},1500);},true);}
 
 /* ================= 4. Clear a copied secret ================= */
@@ -192,8 +192,12 @@ var PEND=[];
 function addLog(kind,at){var item={at:at||Date.now(),kind:kind,device:devName()};if(!cfg().log)return;
   if(lockActive()&&!lockOn()){PEND.push(item);return;}
   try{if(!W.state)return;var lg=state.secLog=Array.isArray(state.secLog)?state.secLog:[];lg.push(item);if(lg.length>200)lg.splice(0,lg.length-200);if(typeof W.saveState==="function")saveState();}catch(e){}}
-function flushLog(){if(!PEND.length||(lockActive()&&!lockOn()))return;var p=PEND.splice(0);
-  var f=fails();(f.at||[]).forEach(function(t){p.push({at:t,kind:"wrong password",device:devName()});});
+/* 8.48: the wrong passwords typed at the door go into the record at the sign-in, whichever notices it first (the door's own check
+   below, or the watch started when the page opened locked), and after a lock for sleep as well; each is taken once, and the
+   count of wrong passwords starts again (rig/t_736_security found them left out when the door's check ran first) */
+function takeFails(){var a=(fails().at||[]).slice();lsPut(FAILS,{n:0,until:0,at:[]});return a;}
+function flushLog(){if(lockActive()&&!lockOn())return;var p=PEND.splice(0),w=takeFails();if(!cfg().log)return;
+  w.forEach(function(t){p.push({at:t,kind:"wrong password",device:devName()});});if(!p.length)return;
   try{var lg=state.secLog=Array.isArray(state.secLog)?state.secLog:[];p.sort(function(a,b){return a.at-b.at;}).forEach(function(x){lg.push(x);});if(lg.length>200)lg.splice(0,lg.length-200);if(typeof W.saveState==="function")saveState();}catch(e){}}
 
 /* ================= 6. the room's card ================= */
