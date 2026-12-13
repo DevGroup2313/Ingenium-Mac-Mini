@@ -1,7 +1,7 @@
 """Ingenium 8.47 (Phaistos 3.41): Opes, the computer app's own side (the page is modules/r433.js, Opes; its 3D astrolabe is r443.js).
 
 Her words (2 December 2026): "build into Ingenium and Phaistos the ability to download tools and resources from the web ... Blender
-rendering built into Ingenium"; then (13 December 2026): "Please also add and build all of the tools that you are using to create the
+rendering built into Ingenium"; then (11 December 2026): "Please also add and build all of the tools that you are using to create the
 real 3D word and real people and everything else into both Ingenium and Phaistos's Opes page and wire it everywhere."
 
 Opes has shown its shelf since 8.28 with the computer's side missing: its Get it key said "comes to this computer app in a coming build".
