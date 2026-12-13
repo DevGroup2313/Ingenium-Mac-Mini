@@ -2,6 +2,30 @@
   "_about": "Phaistos's own What is new, newest first, in Phaistos's own words (it names no other app). make_phaistos.py puts it in place of the list the page it is made from carries, and makes nothing when the version it makes has no line here, or a line names a later version.",
   "lines": [
     [
+      "3.41",
+      "Opes can now get Blender and keep it on this computer. It comes only from download.blender.org, and its fingerprint must match the list Blender's makers publish, or nothing is kept. It lives in Phaistos's own folder, apart from everything else, and a Blender you already have keeps its own settings. Open starts it; Remove takes it away and leaves nothing behind. A Mac with an Intel processor gets Blender 4.5.9, the last made for it."
+    ],
+    [
+      "3.41",
+      "While a program is got, Opes shows each stage and how far it has come, and Stop ends it."
+    ],
+    [
+      "3.41",
+      "Make a picture: choose a scene of yours (a .blend file) and A quick look or Final, and Blender draws it in the background, at a lower priority so the rest of the computer stays quick. The key shows how much of the light has been traced, Stop the render ends it, and Show the picture finds the picture, kept beside the scene."
+    ],
+    [
+      "3.41",
+      "MPFB joins Opes: MakeHuman's people in Blender, to make a person, shape the face and the body, then dress and pose them. Once Blender is kept, MPFB is got from extensions.blender.org, checked the same way, and added to that Blender, in its side panel (press N)."
+    ],
+    [
+      "3.41",
+      "Sketchfab joins Opes's libraries, beside Poly Haven and ambientCG: look in it for models and scans that their makers share under CC BY or CC0. Each piece shows its maker and its licence; only the words you search for are sent, and a piece opens on its own Sketchfab page. CC BY asks that the maker be named wherever the piece is used."
+    ],
+    [
+      "3.41",
+      "By Night, Opes's switches (A quick look or Final; CC BY or CC0) keep their track, as they do by Day."
+    ],
+    [
       "3.40",
       "The Quiet Screen can now be explored. Drag to look along the city, scroll or pinch to come closer, and press twice quickly to come closer still; the arrow keys, + and − do the same, and 0 brings back the whole view. Every part answers a press: the land, the water, the sky and the lantern. By night the city's lights brighten where you press; by day its windows catch the sun and birds rise."
     ],

@@ -410,7 +410,7 @@ ENG = (function (W) {
   /* ================= the instrument ================= */
   var R_OUT = 1.6, R_PLATE = 1.1;
   var RAILS = [0.42, 0.55, 0.68, 0.81, 0.94];
-  /* the five programs (PROGS in Opes): each a planet on its own rail, its pin's height, its size, its pace (seconds a turn), where it starts.
+  /* the five programs (HEADS in Opes, 8.47: MPFB rides with Blender, so it is not a planet): each a planet on its own rail, its pin's height, its size, its pace (seconds a turn), where it starts.
      The planets ride just above the plate; they pass one another, spin, and some carry a moon or a ring */
   var BODIES = [
     { id: "blender", kind: "sun", rail: 2, h: 0.034, r: 0.084, per: 29, a0: 3.75, spin: 0.55, tilt: 0.3 },
