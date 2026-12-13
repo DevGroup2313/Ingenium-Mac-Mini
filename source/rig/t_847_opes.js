@@ -51,6 +51,10 @@ const SF = { results: [
   await p.waitForTimeout(3000);
   await p.evaluate(() => { const k = document.getElementById('introEnter'); if (k) k.click(); try { tourEnd(); } catch (e) {} });
   await p.waitForTimeout(600);
+  // the editions other than the master show their terms first (r326; Phaistos too): agree, as t_626_guide does, so the pictures show Opes
+  await p.evaluate(() => { const tick = [...document.querySelectorAll('.tg-veil input[type=checkbox], #tgTick')].find((c) => !c.checked);
+    if (tick) tick.click(); const g = [...document.querySelectorAll('button')].find((b) => /^I agree$/.test(b.textContent.trim()) && b.offsetParent); if (g) g.click(); });
+  await p.waitForTimeout(600);
   await p.evaluate(() => { window.IngInstrumenta.open(); });
   await p.waitForFunction(() => window.IngInstrumenta.state().built, null, { timeout: 30000 });
   await p.waitForTimeout(1500);
@@ -85,7 +89,8 @@ const SF = { results: [
   ok(await kept('blender'), 'Blender kept once its stages are done');
   await p.waitForTimeout(400);
   const k2 = await keys();
-  ok(k2[0] === 'Open' && k2.includes('Render a scene') && k2.includes('Remove'), 'kept: Open, Render a scene, Remove', JSON.stringify(k2));
+  const RK = PHX ? 'Make a picture' : 'Render a scene';   // Phaistos says it in its own words (whats_new.json 3.41)
+  ok(k2[0] === 'Open' && k2.includes(RK) && k2.includes('Remove'), 'kept: Open, ' + RK + ', Remove', JSON.stringify(k2));
   // a render: Stop while it works, then Show the picture
   await p.evaluate(() => document.getElementById('insGo').click());
   await p.waitForTimeout(400);
@@ -102,7 +107,7 @@ const SF = { results: [
   ok(await kept('mpfb'), 'MPFB kept once its stages are done');
   await p.waitForTimeout(400);
   const k3 = await keys();
-  ok(k3[0] === 'Open' && !k3.includes('Render a scene') && !(await p.$('#insRenderCard')), 'MPFB kept: Open and Remove, no render of its own', JSON.stringify(k3));
+  ok(k3[0] === 'Open' && !k3.includes(RK) && !(await p.$('#insRenderCard')), 'MPFB kept: Open and Remove, no render of its own', JSON.stringify(k3));
   await key('Open'); await p.waitForTimeout(300);
   ok((await calls()).includes('open mpfb'), 'Open asks the app to open Blender, with MPFB inside');
   // Sketchfab
