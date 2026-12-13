@@ -283,6 +283,7 @@ function help(){var P=W.IngHelp&&IngHelp.pages;if(!P||typeof P!=="object")return
 var NEW=[
   ["8.48", "Two builds were released as 8.47 on the same day: one drew the birds over the Quiet Screen anew, as real gulls and egrets; the other gave Opes its tools (Blender, Render a scene, MPFB and Sketchfab). 8.48 brings the two together, so this Ingenium has both."],
   ["8.48", "A record of every opening keeps each wrong password typed at the sign-in door, after a lock for sleep as well as at the start; before, a quick sign-in could leave them out."],
+  ["8.48", "Clavis, the search engine and browser Ingenium carries, is now its build 198, with the Quiet Screen's real gulls and egrets.", "master"],
   ["8.48", "Your app library carries Phaistos 3.42, with both.", "master"],
   ["8.47", "Opes can now get Blender and keep it on this computer. It comes only from download.blender.org, and its fingerprint must match the list Blender's makers publish, or nothing is kept. It lives in Ingenium's own folder, apart from everything else, and a Blender you already have keeps its own settings. Open starts it; Remove takes it away and leaves nothing behind. A Mac with an Intel processor gets Blender 4.5.9, the last made for it."],
   ["8.47", "While a program is got, Opes shows each stage and how far it has come, and Stop ends it."],
