@@ -671,7 +671,7 @@ var AS=(function(){var root=null,a=null,rete=null,sets=[],rule=null,K=null,obj=n
       s.addEventListener("pointerenter",function(){hi=i;mark();});s.addEventListener("pointerleave",function(){if(hi===i){hi=-1;mark();}});
       s.addEventListener("click",function(){open(i);});s.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();open(i);}});a.appendChild(s);sets.push(s);});
     rule=mk("div","ins-rule",ruleSvg(nt));a.appendChild(rule);
-    var heart=mk("div","ins-heart");try{heart.appendChild(K.sealKey("ins-seal","Ingenium's seal: press it",80));}catch(e){}a.appendChild(heart);
+    var heart=mk("div","ins-heart");try{heart.appendChild(K.sealKey("ins-seal",phx()?"The Phi: press it":"Ingenium's seal: press it",80));/* 8.48: Phaistos names its own Phi, as r443 does */}catch(e){}a.appendChild(heart);
     place();}
   function open(i){var t=HEADS[i];S.tab="prog";S.sel=t.id;shelf();detail();pulse($("insTool"));flourish();}
   function mark(){sets.forEach(function(s,i){s.classList.toggle("on",i===hi);});if(hi>=0){var t=HEADS[hi];lab.querySelector("b").textContent=t.name;lab.querySelector("small").textContent=kept(t)?"Kept on this computer":"Press to see how to get it";lab.style.opacity="1";}
