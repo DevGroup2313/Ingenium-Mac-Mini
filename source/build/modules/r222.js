@@ -281,6 +281,12 @@ function help(){var P=W.IngHelp&&IngHelp.pages;if(!P||typeof P!=="object")return
 
 /* ================= 5. the Guide: what is new, Folders, the Career Studio, the models ================= */
 var NEW=[
+  ["8.50", "The sign-in can no longer lock you out. Before, an earlier sign-in kept inside an older sealed desk could take the place of the newest one, and then the right password, the right ten words and the right recovery key file were all refused. Now each way back in tries every sign-in set up on this device, the newest first. Nothing is ever wiped."],
+  ["8.50", "Your recovery key file can be chosen again on a Mac: the file picker no longer greys it out. You can also drop the file on the sign-in, or paste what it holds."],
+  ["8.50", "The ten recovery words are checked one at a time. A word that is not on the list is named by its place, with the nearest word that is. Capital letters, commas and numbers between the words do not matter."],
+  ["8.50", "Caps Lock is told beside the password while you type it."],
+  ["8.50", "If a password opens an earlier sign-in while your newest desk is sealed under a later one, Ingenium asks you first. The newest desk is then kept aside, sealed as it is."],
+  ["8.50", "Find earlier desks (Settings, Data on this device, in the Mac and Windows apps) now tells which desks are sealed, and with which sign-in: that sign-in's password, its ten words or its recovery key file open it."],
   ["8.48", "Two builds were released as 8.47 on the same day: one drew the birds over the Quiet Screen anew, as real gulls and egrets; the other gave Opes its tools (Blender, Render a scene, MPFB and Sketchfab). 8.48 brings the two together, so this Ingenium has both."],
   ["8.48", "A record of every opening keeps each wrong password typed at the sign-in door, after a lock for sleep as well as at the start; before, a quick sign-in could leave them out."],
   ["8.48", "Clavis, the search engine and browser Ingenium carries, is now its build 198, with the Quiet Screen's real gulls and egrets.", "master"],

@@ -110,6 +110,35 @@ body[data-motion="minimal"] #introDoor.ild-card-away .intro-card{transition:none
 #ingLockDoor details.ild-fine summary{cursor:pointer;padding:2px 0}
 #ingLockDoor details.ild-fine p{margin:6px 0 0;font-size:12.5px}
 @media (max-width:480px){#ingLockDoor .ild-way{flex-wrap:wrap}#ingLockDoor .ild-way .ild-key{margin-left:36px}}
+/* 8.50 (14 December 2026): Caps Lock told beside the password; the key file's own place to choose or drop it, and its text pasted.
+   Day and Night each their own: by day a pale raised well with a violet rim under the pointer, by night a deep plum well with a lilac rim */
+#ingLockDoor .ild-caps{margin:-6px 0 12px;padding:7px 11px;border-radius:10px;font-size:13px;line-height:1.45;color:#6b4708;background:rgba(214,160,40,.16)}
+#ingLockDoor.ild-night .ild-caps{color:#f3d58f;background:rgba(240,196,96,.13)}
+#ingLockDoor .ild-drop{display:flex;flex-direction:column;align-items:center;gap:3px;width:100%;box-sizing:border-box;margin:2px 0 14px;padding:18px 14px;border-radius:16px;cursor:pointer;font:inherit;color:var(--ild-ink);
+  border:1.5px dashed rgba(91,70,144,.42);background:linear-gradient(180deg,#ffffff,#f6f3fa);box-shadow:inset 0 1px 0 #ffffff,0 1px 0 rgba(var(--ild-fam),.10),0 3px 8px rgba(var(--ild-fam),.08);
+  transition:transform .22s cubic-bezier(.34,1.35,.64,1),box-shadow .22s ease,border-color .15s ease,background .15s ease}
+#ingLockDoor .ild-drop b{font-size:15px;font-weight:600;color:var(--ild-ink)}
+#ingLockDoor .ild-drop small{font-size:12.5px;color:var(--ild-soft)}
+#ingLockDoor .ild-drop:hover:not(:disabled),#ingLockDoor .ild-drop.ild-over{transform:translateY(-2px);border-color:var(--ild-acc);box-shadow:inset 0 1px 0 #ffffff,0 2px 0 rgba(var(--ild-fam),.12),0 8px 16px rgba(var(--ild-fam),.14)}
+#ingLockDoor .ild-drop.ild-over{background:linear-gradient(180deg,#f7f2ff,#efe7fb)}
+#ingLockDoor .ild-drop:active:not(:disabled){transform:translateY(1px);box-shadow:inset 0 2px 4px rgba(var(--ild-fam),.14);transition-duration:.06s}
+#ingLockDoor .ild-drop:disabled{opacity:.6;cursor:default}
+#ingLockDoor .ild-drop:focus{outline:0}
+#ingLockDoor .ild-drop:focus-visible{outline:2px solid var(--ild-acc);outline-offset:2px}
+#ingLockDoor.ild-night .ild-drop{border-color:rgba(201,184,238,.40);background:linear-gradient(180deg,#30273f,#272033);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 2px 0 rgba(0,0,0,.45),0 4px 10px rgba(0,0,0,.32)}
+#ingLockDoor.ild-night .ild-drop:hover:not(:disabled),#ingLockDoor.ild-night .ild-drop.ild-over{border-color:var(--ild-acc);box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 3px 0 rgba(0,0,0,.5),0 10px 18px rgba(0,0,0,.4)}
+#ingLockDoor.ild-night .ild-drop.ild-over{background:linear-gradient(180deg,#3a2f4f,#2e2540)}
+#ingLockDoor.ild-night .ild-drop:active:not(:disabled){box-shadow:inset 0 2px 5px rgba(0,0,0,.5)}
+#ingLockDoor textarea{display:block;width:100%;box-sizing:border-box;font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:10px 12px;margin:0 0 10px;border-radius:12px;border:1px solid var(--ild-line);
+  background:var(--ild-field);color:var(--ild-ink);box-shadow:inset 0 1px 3px rgba(0,0,0,.08);resize:vertical;min-height:84px;scrollbar-width:none}
+#ingLockDoor textarea::-webkit-scrollbar{display:none}
+#ingLockDoor textarea:focus{outline:0}
+#ingLockDoor textarea:focus-visible{outline:2px solid var(--ild-acc);outline-offset:1px}
+#ingLockDoor.ild-night textarea{box-shadow:inset 0 1px 3px rgba(0,0,0,.4)}
+#ingLockDoor details.ild-paste{margin:0 0 12px}
+body[data-motion="minimal"] #ingLockDoor .ild-drop{transition:none}
+body[data-motion="minimal"] #ingLockDoor .ild-drop:hover:not(:disabled),body[data-motion="minimal"] #ingLockDoor .ild-drop.ild-over{transform:none}
+@media (prefers-reduced-motion:reduce){#ingLockDoor .ild-drop{transition:none}#ingLockDoor .ild-drop:hover:not(:disabled),#ingLockDoor .ild-drop.ild-over{transform:none}}
 </style>
 <script>try{(window.__ingParts=window.__ingParts||{})["p197"]="started";}catch(_){}
 /* R197 · the sign-in and the seal: see the note at the top of its styles. window.IngLock is its door for the other parts:
@@ -194,15 +223,32 @@ function normPhrase(s){return String(s||"").normalize("NFC").toLowerCase().repla
 var K={raw:null,key:null,js:null},OFF=false,READY=[],REC=null;
 function okRec(o){return !!(o&&o.v===1&&o.dek&&o.kdf&&o.check);}
 function readRec(){try{var r=localStorage.getItem(LSK);if(!r)return null;var o=JSON.parse(r);return okRec(o)?o:null;}catch(e){return null;}}
-function writeRec(r){if(W_.__ingResetting)return false;try{localStorage.setItem(LSK,JSON.stringify(r));REC=r;return true;}catch(e){warn(e);return false;}}
+function writeRec(r){if(W_.__ingResetting)return false;try{localStorage.setItem(LSK,JSON.stringify(r));REC=r;ringAdd(r);return true;}catch(e){warn(e);return false;}}
+/* 8.50 (14 December 2026): every sign-in set up on this device is kept in a ring, the newest form of each (its password, its words, its
+   key file and the computer's own sign-in as they are now), so that no record can ever be lost by being replaced. A record opens nothing
+   without one of those, so keeping it adds no risk; an older form of a record (an earlier password, a replaced key file) is not kept. */
+var RING="ingenium_lock_ring";
+function newerRec(a,b){if(!okRec(a))return false;if(!okRec(b))return true;var am=+a.made||0,bm=+b.made||0;if(am!==bm)return am>bm;return (+a.changed||0)>(+b.changed||0);}
+function ringRead(){try{var o=JSON.parse(localStorage.getItem(RING)||"null");return o&&Array.isArray(o.list)?o.list.filter(okRec):[];}catch(e){return [];}}
+function ringAdd(r){if(!okRec(r)||W_.__ingResetting)return;try{var L=ringRead(),hit=-1;for(var i=0;i<L.length;i++)if(+L[i].made===+r.made){hit=i;break;}
+    if(hit>=0){if(newerRec(L[hit],r)||JSON.stringify(L[hit])===JSON.stringify(r))return;L[hit]=r;}else L.push(r);
+    L.sort(function(a,b){return (+b.made||0)-(+a.made||0);});localStorage.setItem(RING,JSON.stringify({v:1,list:L.slice(0,12)}));}catch(e){warn(e);}}
 /* a change to the record starts from the newest one kept (another window may have changed the password since) */
-function patchRec(fn){var cur=readRec();if(!cur||!REC||cur.made!==REC.made)cur=REC;if(!cur)return null;var r=JSON.parse(JSON.stringify(cur));fn(r);return writeRec(r)?r:null;}
+function patchRec(fn){var st=readRec(),cur=REC;if(!cur)return null;
+  if(st&&+st.made===+cur.made){if((+st.changed||0)>=(+cur.changed||0))cur=st;}
+  /* 8.50: a newer sign-in, set up in another window of this copy, is never written over with this window's older one */
+  else if(st&&newerRec(st,cur)){ringAdd(cur);ringAdd(st);return null;}
+  var r=JSON.parse(JSON.stringify(cur));fn(r);return writeRec(r)?r:null;}
 /* the sealed desk carries its own lock record in its clear header (the record opens nothing without the password or the phrase),
    so a desk whose browser store was lost (the computer apps' web view at a new address, a store cleared by hand) still opens */
 function headLock(raw){try{var h=raw?deskHead(raw):null,l=h&&h.lock;return okRec(l)?l:null;}catch(e){return null;}}
-function pickRec(mine,its){if(!its)return mine;if(!mine)return its;if(mine.made!==its.made)return its;return (its.changed||0)>(mine.changed||0)?its:mine;}
-function takeHeadLock(raw){var l=headLock(raw);if(!l)return;var p=pickRec(REC,l);if(p!==REC){REC=p;writeRec(p);}}
-REC=readRec();takeHeadLock(W_.__ingLockedRaw);
+/* 8.50: of two records, the newer is kept (a sign-in set up later, or the same one changed later), and both stay in the ring; until 8.49 a
+   record found in any sealed desk took the place of the one kept here whenever the two differed, even when it was the older, and then
+   the right password, the right words and the right key file were all refused */
+function pickRec(mine,its){if(its)ringAdd(its);if(mine)ringAdd(mine);if(!its)return mine;if(!mine)return its;return newerRec(its,mine)?its:mine;}
+function takeHeadLock(raw){var l=headLock(raw);if(!l)return;var p=pickRec(REC,l);if(p!==REC){REC=p;writeRec(p);
+    try{var pw=CARD&&doorOpen()&&CARD.querySelector("#ildSign #ildPw");if(pw&&!pw.value&&!K.key)setTimeout(function(){var q=CARD&&CARD.querySelector("#ildSign #ildPw");if(q&&!q.value&&!K.key)signIn();},0);}catch(e){warn(e);}}}
+REC=readRec();if(REC)ringAdd(REC);takeHeadLock(W_.__ingLockedRaw);
 function active(){return !!REC;}
 function on(){return !!K.key&&!OFF;}
 function canOpen(){return !!K.key;}
@@ -466,7 +512,7 @@ function door(over){if(!DOOR){DOOR=D.createElement("div");DOOR.id="ingLockDoor";
   if(ic){if(!CARD.style.width){var w=ic.getBoundingClientRect().width;if(w>0)CARD.style.width=Math.round(Math.max(440,Math.min(w,640)))+"px";}}else CARD.style.width="";
   DOOR.hidden=false;return CARD;}
 function introCard(){var d=$("introDoor");if(!d||d.hidden)return null;var c=d.querySelector(".intro-card");return c&&c.getClientRects().length?c:null;}
-function view(html,over){var c=door(over);c.innerHTML=html;c.scrollTop=0;setTimeout(function(){var ins=[].slice.call(c.querySelectorAll("input:not([type=hidden])")),f=null;
+function view(html,over){var c=door(over);c.innerHTML=html;c.scrollTop=0;try{capsWatch(c);}catch(e){warn(e);}setTimeout(function(){var ins=[].slice.call(c.querySelectorAll("input:not([type=hidden])")),f=null;
     for(var i=0;i<ins.length;i++)if(!ins[i].value){f=ins[i];break;}f=f||ins[0]||c.querySelector("button.ild-key");if(f){try{f.focus();}catch(e){}}},40);return c;}
 function closeDoor(){if(DOOR){DOOR.hidden=true;CARD.innerHTML="";CARD.style.width="";DOOR.classList.remove("ild-indoor");}var dd=$("introDoor");if(dd)dd.classList.remove("ild-card-away");}
 function doorOpen(){return !!(DOOR&&!DOOR.hidden);}
@@ -487,6 +533,122 @@ function wordsHtml(w){return '<div class="ild-words" aria-label="Your recovery p
 /* ten different words out of 512 (nine bits each, no bias: 65,536 is a multiple of 512), so no word is written down twice */
 function makePhrase(){var w=[],seen={};while(w.length<N_WORDS){var u=new Uint16Array(8);(W_.crypto||W_.msCrypto).getRandomValues(u);for(var i=0;i<u.length&&w.length<N_WORDS;i++){var x=WORDS[u[i]&511];if(!seen[x]){seen[x]=1;w.push(x);}}}return w;}
 
+/* ---------- 8.50 (14 December 2026): every way back in tries every lock record this device holds ----------
+   What she found (14 December 2026): her right password, her right ten words and her recovery key file were all refused, and she had
+   to start again from a new copy. Her words: "a sign-in/sign-out that entirely locks me out of my own is absolutely UNACCEPTABLE."
+   What was wrong. The recovery key file could not even be chosen on a Mac: the file picker was told to show only some kinds of file, and
+   it greyed hers out. And every way back in was checked against one lock record only: a record written inside an older sealed desk
+   (one in another of the device's stores, the computer app's copy on disk, or a store the window kept at an earlier address) could take
+   the place of the newer one, and then the right password, the right words and the right file were all refused.
+   Now each way back in tries every record found, the newest sign-in first: the one in hand, the page's store, the ring of every sign-in
+   set up here, and the clear header of every sealed desk on the device (the page's store and its earlier moments, the larger store, the
+   computer app's copy on disk, the copies it keeps, the stores of the window's earlier addresses, and every desk set aside). The record
+   the secret opens is used, the newest desk sealed under it is opened and taken, and that record is written back. A newer desk sealed
+   under another sign-in is never written over: it is kept aside, sealed as it is, and named. Nothing is ever wiped. */
+function headOnly(raw){if(typeof raw!=="string"||!isDeskEnv(raw))return null;var cut=raw.indexOf(',"body":"');
+  try{var h=JSON.parse(cut>0?raw.slice(0,cut)+"}":raw);return h&&h.ing==="locked"?h:null;}catch(e){return null;}}
+function idbDesks(){return new Promise(function(res){var out=[];try{var rq=indexedDB.open("ingenium_desk",1);
+    rq.onupgradeneeded=function(){try{rq.result.createObjectStore("d");}catch(e){}};
+    rq.onsuccess=function(){var d=rq.result;try{var t=d.transaction("d","readonly"),cr=t.objectStore("d").openCursor();
+        cr.onsuccess=function(){var c=cr.result;if(!c)return;var v=c.value;if(v&&typeof v.raw==="string")out.push({raw:v.raw,where:"larger "+String(c.key)});c.continue();};
+        t.oncomplete=t.onerror=t.onabort=function(){try{d.close();}catch(e){}res(out);};}catch(e){try{d.close();}catch(_){}res(out);}};
+    rq.onerror=rq.onblocked=function(){res(out);};}catch(e){res(out);}});}
+function idbPut(key,val){return new Promise(function(res){try{var rq=indexedDB.open("ingenium_desk",1);rq.onupgradeneeded=function(){try{rq.result.createObjectStore("d");}catch(e){}};
+    rq.onsuccess=function(){var d=rq.result;try{var t=d.transaction("d","readwrite");t.objectStore("d").put(val,key);t.oncomplete=t.onerror=t.onabort=function(){try{d.close();}catch(e){}res();};}catch(e){try{d.close();}catch(_){}res();}};
+    rq.onerror=rq.onblocked=function(){res();};}catch(e){res();}});}
+/* the copies the computer app keeps, and the stores of the window's earlier addresses: read once a session, their headers only kept */
+var KEPT=null;
+function keptDesks(){var a=api0();if(!a||typeof a.desk_list!=="function"||typeof a.desk_read!=="function")return Promise.resolve([]);
+  if(KEPT)return KEPT;
+  KEPT=Promise.resolve().then(function(){return a.desk_list();}).then(function(L){var got=[];L=(Array.isArray(L)?L:[]).filter(function(x){return x&&x.id&&!(x.size>48*1024*1024);}).slice(0,24);
+      return seq(L,function(x){return Promise.resolve().then(function(){return a.desk_read(x.id);}).then(function(t){var h=headOnly(t);if(h)got.push({h:h,id:x.id,len:(t||"").length});},function(){});}).then(function(){return got;});},
+    function(){return [];});
+  return KEPT;}
+/* every sealed desk found, newest first: each with when it was saved, the lock record in its header, and where it lies */
+function deskList(deep){var out=[],seen={};
+  function put(h,where,raw,get,len){if(!h)return;var lk=okRec(h.lock)?h.lock:null,key=(+h.__deskAt||0)+":"+(lk?+lk.made:0)+":"+(len||0);if(seen[key])return;seen[key]=1;
+    out.push({at:+h.__deskAt||0,lock:lk,where:where,raw:raw||null,get:get||null,n:h.n||null});}
+  function add(raw,where){if(typeof raw!=="string")return;put(headOnly(raw),where,raw,null,raw.length);}
+  add(W_.__ingLockedRaw,"boot");
+  try{add(localStorage.getItem(W_.KEY),"store");}catch(e){}
+  try{(typeof W_.ingSnapshots==="function"?W_.ingSnapshots():[]).forEach(function(x){add(x.raw,"shelf");});}catch(e){}
+  try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&(k.indexOf(W_.KEY+".sealed-")===0||k.indexOf(W_.KEY+".broken-")===0))add(localStorage.getItem(k),"aside");}}catch(e){}
+  var a=api0(),ps=[idbDesks().then(function(L){L.forEach(function(x){add(x.raw,x.where);});},function(){})];
+  if(a&&typeof a.load_state==="function")ps.push(Promise.resolve().then(function(){return a.load_state();}).then(function(t){add(typeof t==="string"?t:"","disk");},function(){}));
+  if(deep)ps.push(keptDesks().then(function(L){L.forEach(function(x){put(x.h,"kept",null,function(){return Promise.resolve(a.desk_read(x.id));},x.len);});},function(){}));
+  return Promise.all(ps).then(function(){out.sort(function(x,y){return y.at-x.at;});return out;});}
+/* every lock record found: the one in hand, the page's store, the ring, the records set aside, and those in the desks' headers; the newest
+   form of each sign-in, the newest sign-in first */
+function recList(desks){var by={};function add(r){if(!okRec(r))return;var k=String(+r.made||0);if(!by[k]||newerRec(r,by[k]))by[k]=r;}
+  add(REC);add(readRec());ringRead().forEach(add);
+  try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(LSK+".sealed-")===0){try{add(JSON.parse(localStorage.getItem(k)));}catch(e){}}}}catch(e){}
+  (desks||[]).forEach(function(d){add(d.lock);});
+  return Object.keys(by).map(function(k){return by[k];}).sort(function(a,b){return (+b.made||0)-(+a.made||0);});}
+/* the secret tried on each record in turn; the first that opens is the answer */
+function openAny(recs,fn){var i=0,last=null;function next(){if(i>=recs.length){var z=new Error("none");z.last=last;return Promise.reject(z);}var r=recs[i++];
+    return Promise.resolve().then(function(){return fn(r);}).then(function(k){return {rec:r,dekRaw:k.dekRaw,dek:k.dek};},
+      function(e){if(e&&(e.message==="nosubtle"||e.cancelled||e.nohelper))throw e;last=e;return next();});}
+  return next();}
+/* a way back in: first the records found at once (in hand, in the page's stores, on the computer app's disk); if none opens, also those
+   in the copies the computer app keeps and in the window's earlier stores */
+function viaAny(fn,fits){return deskList(false).then(function(desks){var recs=recList(desks).filter(fits),tried={};recs.forEach(function(r){tried[+r.made]=+r.changed||0;});
+    return openAny(recs,fn).then(function(k){return {k:k,desks:desks};},function(e){if(e&&(e.message==="nosubtle"||e.cancelled||e.nohelper))throw e;
+      return deskList(true).then(function(all){var more=recList(all).filter(function(r){return fits(r)&&!(tried.hasOwnProperty(+r.made)&&tried[+r.made]>=(+r.changed||0));});
+        if(!more.length)throw e;return openAny(more,fn).then(function(k){return {k:k,desks:all};});});});});}
+function rawOf(d){return d.raw!=null?Promise.resolve(d.raw):Promise.resolve().then(d.get);}
+/* a newer desk sealed under another sign-in is kept aside, sealed as it is (in the larger store, and by the computer app among the copies
+   it keeps), before anything can be written where it lies */
+function keepAside(list){return seq(list,function(d){if(!/^(boot|store|shelf|disk|larger desk)$/.test(d.where))return;
+  return rawOf(d).then(function(raw){if(!isDeskEnv(raw))return;var ts=d.at||Date.now(),a=api0();
+    return Promise.all([idbPut("desk.sealed-"+ts,{lsOk:false,raw:raw,at:ts}),
+      (a&&typeof a.desk_keep_text==="function")?Promise.resolve().then(function(){return a.desk_keep_text(raw,"sealed-aside");}).catch(function(){}):null]);}).catch(warn);});}
+/* the keys in hand: the newest desk sealed under that sign-in is opened and taken, and its record written back. Asked first (force) when
+   the secret opened an earlier sign-in while a newer desk is sealed under a later one. */
+function enter(got,force){var k=got.k,desks=got.desks,made=+k.rec.made;
+  var mine=desks.filter(function(d){return d.lock&&+d.lock.made===made;}),top=desks.filter(function(d){return d.lock;})[0]||null;
+  if(!force&&top&&+top.lock.made>made&&(!mine.length||top.at>mine[0].at)){var e0=new Error("earlier");e0.got=got;e0.top=top;e0.mine=mine[0]||null;return Promise.reject(e0);}
+  holdKeys(k);
+  var i=0;function next(){if(i>=mine.length)return Promise.resolve(null);var d=mine[i++];
+    return rawOf(d).then(function(raw){return openDesk(raw).then(function(plain){return {d:d,plain:plain};});}).catch(function(e){warn(e);return next();});}
+  return next().then(function(x){
+    if(!x){var bootPlain=typeof W_.__ingLockedRaw==="string"&&!isDeskEnv(W_.__ingLockedRaw);
+      if(mine.length){dropKeys();throw new Error("desk");}
+      if(top&&!bootPlain){dropKeys();var e1=new Error("other");e1.top=top;throw e1;}
+      return takeDesk();}
+    var newer=desks.filter(function(d){return d.lock&&+d.lock.made!==made&&d.at>x.d.at;});
+    return keepAside(newer).then(function(){adoptPlain(x.plain);return afterOpen();});})
+    .then(function(){var r=k.rec,cur=readRec();if(cur&&+cur.made===made&&!newerRec(r,cur))REC=cur;else writeRec(r);});}
+/* the words of the answer when a way back in did not open the desk */
+function otherSay(x){var t=x&&x.top;return "That is right, but the desk on this device was sealed with another sign-in"+(t&&t.lock?", set up on "+day(t.lock.made)+(t.lock.user?" ("+t.lock.user+")":""):"")+": its password, its ten words or its key file open it. Nothing was changed.";}
+/* asked first: the secret opened an earlier sign-in, and a newer desk is sealed under a later one */
+function earlierView(x,back,done){var g=x.got,rec=g.k.rec,top=x.top;
+  var c=view('<h2>A sign-in from before</h2><p>That opens a sign-in set up on this device on '+esc(day(rec.made))+(rec.user?' ('+esc(rec.user)+')':'')+(x.mine?', and the desk saved under it on '+esc(day(x.mine.at)):'')+'.</p>'
+    +'<p>Your newest desk, saved on '+esc(day(top.at))+', is sealed with the sign-in set up on '+esc(day(top.lock.made))+(top.lock.user?' ('+esc(top.lock.user)+')':'')+'. Its password, its ten words or its key file open it.</p>'
+    +'<p>If you open the earlier desk instead, the newest one is kept aside on this device, sealed as it is. Nothing is deleted.</p>'
+    +'<div class="ild-keys"><button type="button" class="ild-link" id="ildBack">Back</button><button type="button" class="ild-key" id="ildEarlier">Open the earlier desk</button></div>',false);
+  c.querySelector("#ildBack").onclick=function(){back();};
+  c.querySelector("#ildEarlier").onclick=function(){busyKeys(c,true);err(c,"");enter(g,true).then(function(){done();},function(y){busyKeys(c,false);dropKeys();err(c,y&&y.message==="other"?otherSay(y):"The earlier desk could not be opened. Nothing was changed.");});};}
+/* what any record found holds: for the list of ways back in */
+function anyRec(fn){var L=[REC,readRec()].concat(ringRead());for(var i=0;i<L.length;i++)if(okRec(L[i])&&fn(L[i]))return L[i];return null;}
+/* the app's own name, for the key file and the words shown (Phaistos is built from this page and never names Ingenium) */
+var APPN=W_.ING_APP==="phaistos"?"Phaistos":"Ingenium";
+/* ---------- the ten words: each checked against the 512, a word in its British spelling taken as the list's, a word not on it named ---------- */
+var WSET=null,UKUS={armour:"armor",harbour:"harbor",arbour:"arbor",yoghurt:"yogurt"};
+function wordSet(){if(!WSET){WSET={};WORDS.forEach(function(w){WSET[w]=1;});}return WSET;}
+function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;var p=[],i,j;for(j=0;j<=b.length;j++)p[j]=j;
+  for(i=1;i<=a.length;i++){var q=[i];for(j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a.charAt(i-1)===b.charAt(j-1)?0:1));p=q;}return p[b.length];}
+function checkWords(raw){var ws=normPhrase(raw).split(" ").filter(Boolean),out=[],bad=[],S_=wordSet();
+  ws.forEach(function(w,i){if(S_[w]){out.push(w);return;}var v=UKUS[w];if(v&&S_[v]){out.push(v);return;}
+    var best=null,bd=9;WORDS.forEach(function(x){var d=lev(w,x);if(d<bd){bd=d;best=x;}});bad.push({n:i+1,w:w,near:bd<=2?best:null});out.push(w);});
+  return {words:out,bad:bad};}
+function badSay(bad){return bad.map(function(b){return "Word "+b.n+", “"+b.w+"”, is not one of the words "+APPN+" gives"+(b.near?" (did you mean “"+b.near+"”?)":"")+".";}).join(" ");}
+/* ---------- Caps Lock, told beside every password field ---------- */
+function capsWatch(c){var ins=c.querySelectorAll('input[type="password"]');if(!ins.length)return;var note=c.querySelector(".ild-caps");
+  if(!note){note=D.createElement("p");note.className="ild-caps";note.hidden=true;note.setAttribute("role","status");note.textContent="Caps Lock is on. A password is told apart by its capital letters.";
+    var last=ins[ins.length-1],lab=(last.closest&&last.closest("label"))||last;lab.parentNode.insertBefore(note,lab.nextSibling);}
+  function f(e){try{if(e&&typeof e.getModifierState==="function")note.hidden=!e.getModifierState("CapsLock");}catch(_){}}
+  [].forEach.call(ins,function(i){i.addEventListener("keydown",f);i.addEventListener("keyup",f);i.addEventListener("pointerdown",f);});}
+
 /* ---------- the sign-in ---------- */
 /* the user name is the one kept with the lock, filled in already (a sign-in names who signs in); it is not a secret, so it is told
    apart in plain words, but only the password opens anything */
@@ -501,18 +663,24 @@ function signIn(msg){var name=REC&&REC.user?REC.user:"";
   c.querySelector("#ildForgot").onclick=function(){ways();};
   devOffer(c);
   c.querySelector("#ildSign").onsubmit=function(e){e.preventDefault();var pw=c.querySelector("#ildPw").value,nm=c.querySelector("#ildName").value;
-    if(name&&!sameName(nm,name)){err(c,"That user name and password do not open this copy. Nothing was changed.");var q=c.querySelector("#ildName");if(q){try{q.focus();q.select();}catch(_){}}return;}
+    var names=[REC,readRec()].concat(ringRead()).filter(okRec).map(function(r){return r.user||"";});
+    if(name&&!names.some(function(n){return !n||sameName(nm,n);})){err(c,"That user name and password do not open this copy. Nothing was changed.");var q=c.querySelector("#ildName");if(q){try{q.focus();q.select();}catch(_){}}return;}
     if(!pw){err(c,"Type your password.");return;}
     err(c,"");busyKeys(c,true);unlock(pw).then(null,function(x){busyKeys(c,false);var m=x&&x.message;
-      err(c,m==="nosubtle"?CANT:(m==="desk"?"The password is right, but the sealed desk could not be opened; it may have been changed by hand. Nothing was changed.":"That password does not open this copy. Nothing was changed."+(REC&&REC.hint?" Your hint: "+String(REC.hint):"")+" Can\u2019t sign in? Every way back in is listed there."));
+      if(m==="earlier"){earlierView(x,function(){signIn();},function(){afterUnlock();});return;}
+      err(c,m==="nosubtle"?CANT:m==="other"?otherSay(x):(m==="desk"?"The password is right, but the sealed desk could not be opened; it may have been changed by hand. Nothing was changed.":"That password does not open this copy. Nothing was changed."+(REC&&REC.hint?" Your hint: "+String(REC.hint):"")+" Can\u2019t sign in? Every way back in is listed there."));
       var i=c.querySelector("#ildPw");if(i){i.value="";try{i.focus();}catch(_){}}});};}
 function forgot(){var c=view('<h2>Forgot your password?</h2><p>Type the ten words of your recovery phrase, in their order, with spaces between them. Capital letters do not matter.</p>'
     +'<form id="ildFg" autocomplete="off"><label><span>Your recovery phrase</span><input type="text" id="ildPhrase" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ten words"></label>'
     +'<div class="ild-keys"><button type="button" class="ild-link" id="ildBack">Other ways back in</button><button type="submit" class="ild-key">Open with the phrase</button></div></form>',false);
   c.querySelector("#ildBack").onclick=function(){ways();};
-  c.querySelector("#ildFg").onsubmit=function(e){e.preventDefault();var ph=normPhrase(c.querySelector("#ildPhrase").value);if(ph.split(" ").length<N_WORDS){err(c,"That is not the whole phrase: it has ten words.");return;}
-    busyKeys(c,true);err(c,"");openWith(REC,ph,"rec").then(function(r){holdKeys(r);return takeDesk().then(function(){newPassword(function(){afterUnlock();toast("Opened with your recovery phrase. The new password is kept.");},"Your recovery words opened this copy.");});},
-      function(x){busyKeys(c,false);dropKeys();err(c,x&&x.message==="desk"?"The phrase is right, but the sealed desk could not be opened; it may have been changed by hand.":"Those words do not open this copy. Check each word and their order; nothing was changed.");});};}
+  c.querySelector("#ildFg").onsubmit=function(e){e.preventDefault();var cw=checkWords(c.querySelector("#ildPhrase").value),n=cw.words.length;
+    if(n!==N_WORDS){err(c,(n?"That is "+(n===1?"one word":n+" words"):"Type the words")+": the phrase has ten."+(cw.bad.length?" "+badSay(cw.bad):""));return;}
+    var ph=cw.words.join(" "),done=function(){newPassword(function(){afterUnlock();toast("Opened with your recovery phrase. The new password is kept.");},"Your recovery words opened this copy.");};
+    busyKeys(c,true);err(c,"");viaAny(function(r){return openWith(r,ph,"rec");},function(r){return !!(r.rec&&r.rec.salt&&r.rec.ct);}).then(function(g){return enter(g);}).then(done,
+      function(x){busyKeys(c,false);dropKeys();var m=x&&x.message;if(m==="earlier"){earlierView(x,function(){forgot();},done);return;}
+        err(c,m==="other"?otherSay(x):m==="desk"?"The phrase is right, but the sealed desk could not be opened; it may have been changed by hand.":m==="nosubtle"?CANT:
+          (cw.bad.length?badSay(cw.bad)+" Nothing was changed.":"Those words do not open this copy. Check each word and their order; nothing was changed."));});};}
 function neither(){var c=view('<h2>Start again with an empty desk?</h2><p>Without the password, the recovery words or the recovery key file, what is sealed on this device cannot be opened: not by you, and not by anyone else. Before you choose this, look once more for the words and the file: in a drawer, on a memory stick, on another drive. Ingenium can start again here with an empty desk and no sign-in.</p>'
     +'<p>The sealed desk is kept aside on this device, unopened. It cannot be read without the password or the phrase.</p>'
     +'<div class="ild-keys"><button type="button" class="ild-key ild-ghost" id="ildBack">Back</button><button type="button" class="ild-key ild-danger" id="ildFresh">Start again with an empty desk</button></div>',false);
@@ -528,21 +696,26 @@ function newest(){var raw=W_.__ingLockedRaw||null,p=Promise.resolve(null);
 function takeDesk(){return newest().then(function(raw){if(!raw)return;
   if(!isDeskEnv(raw)){try{adoptPlain(raw);}catch(e){warn(e);dropKeys();throw new Error("desk");}return;}
   return openDesk(raw).then(function(plain){adoptPlain(plain);},function(e){warn(e);dropKeys();throw new Error("desk");});})
-    /* 7.54 (r344): what was sealed when Ingenium locked or she signed out is opened again before the door opens, so no part reads it sealed */
-    .then(function(){return typeof W_.__ingAfterOpen==="function"?Promise.resolve(W_.__ingAfterOpen()).catch(warn):null;});}
+    .then(afterOpen);}
+/* 7.54 (r344): what was sealed when Ingenium locked or she signed out is opened again before the door opens, so no part reads it sealed
+   (8.50: after every way in, the desk opened by enter() as well as by takeDesk()) */
+function afterOpen(){return typeof W_.__ingAfterOpen==="function"?Promise.resolve(W_.__ingAfterOpen()).catch(warn):null;}
 /* adopted as R132 and deskAdopt adopt: the desk's keys replaced in place, then the whole desk painted again */
 function adoptPlain(plain){var incoming=JSON.parse(plain),migrated=W_.migrateFrom(incoming),st=W_.state;
   Object.keys(st).forEach(function(k){delete st[k];});Object.keys(migrated).forEach(function(k){st[k]=migrated[k];});
   try{if(W_.HAS_LS&&localStorage.getItem("ingenium_intro_seen")==="1")st.introSeen=true;}catch(e){}
   W_.__ingLocked=false;W_.__ingLockedRaw=null;
   try{W_.repaintDesk();}catch(e){warn(e);try{W_.saveState();}catch(_){}}}
-function unlock(pw){return openWith(REC,pw,"dek").then(function(r){holdKeys(r);return takeDesk().then(function(){afterUnlock();});});}
+function unlock(pw){return viaAny(function(r){return openWith(r,pw,"dek");},function(r){return !!(r.dek&&r.kdf);}).then(function(g){return enter(g);}).then(function(){afterUnlock();});}
 function afterUnlock(){W_.__ingLocked=false;W_.__ingLockedRaw=null;closeDoor();try{if(W_.__ingBoot)W_.__ingBoot.done();}catch(e){}
   try{var st=W_.state,ci=$("chatInput");if(st&&st.__lockDraft){if(ci&&!ci.value){ci.value=st.__lockDraft;try{ci.dispatchEvent(new Event("input",{bubbles:true}));}catch(e){}}delete st.__lockDraft;W_.saveState();}}catch(e){warn(e);}
   wrapShell();paintCard();startIdle();ACT=Date.now();gcLater();remindSoon();
   if(migrating())setTimeout(function(){migrate(null,null).then(function(n){if(n)toast("What was left on this device is now sealed too.");paintCard();},warn);},1500);}
 /* a sealed desk arrives after boot (from the larger store, or the computer app's disk) */
 function adoptRaw(raw){if(!isDeskEnv(raw))return false;
+  /* 8.50: a desk sealed under an earlier sign-in than the one in hand never takes the place of the newer desk: it stays where it lies, and
+     the sign-in keeps it aside, sealed as it is (enter, keepAside) */
+  var l0=headLock(raw);if(l0&&REC&&+l0.made!==+REC.made&&newerRec(REC,l0)){ringAdd(l0);return false;}
   if(canOpen()){openDesk(raw).then(function(plain){adoptPlain(plain);toast("Your newest desk came back from this device's larger store.");},warn);return true;}
   takeHeadLock(raw);W_.__ingLockedRaw=raw;W_.__ingLocked=true;
   if(REC&&S()&&!doorOpen()){try{if(W_.__ingBoot)W_.__ingBoot.again("Sign in to open your desk.");}catch(e){}signIn();}
@@ -675,34 +848,62 @@ function saveKeyFile(){if(!K.raw||!REC)return Promise.reject(new Error("Sign in 
     var slot={v:1,id:id,made:Date.now(),iv:b64e(iv),ct:b64e(ct)};
     if(!patchRec(function(r){r.file=slot;r.changed=Date.now();}))throw new Error("This browser's store refused the change.");
     try{W_.saveState();}catch(e){}
-    var f={kind:"ingenium-recovery-key",v:1,user:REC.user||"",made:new Date().toISOString().slice(0,10),lock:REC.made,id:id,key:b64e(key),
-      about:"This file opens Ingenium on the device where it was made, if its password is forgotten: at the sign-in, choose Can't sign in?, then Your recovery key file. Keep it on a memory stick or another drive, away from that device. Whoever has this file and that device can open the work on it, so keep it as you would a key to your home. A newer key file, once saved, replaces this one."};
-    var name="Ingenium recovery key"+(REC.user?" ("+String(REC.user).replace(/[\\\/:*?"<>|]+/g,"").slice(0,40)+")":"")+".ingenium-key";
+    var f={kind:APPN.toLowerCase()+"-recovery-key",v:1,user:REC.user||"",made:new Date().toISOString().slice(0,10),lock:REC.made,id:id,key:b64e(key),
+      about:"This file opens "+APPN+" on the device where it was made, if its password is forgotten: at the sign-in, choose Can't sign in?, then Your recovery key file. Keep it on a memory stick or another drive, away from that device. Whoever has this file and that device can open the work on it, so keep it as you would a key to your home. A newer key file, once saved, replaces this one."};
+    var name=APPN+" recovery key"+(REC.user?" ("+String(REC.user).replace(/[\\\/:*?"<>|]+/g,"").slice(0,40)+")":"")+"."+APPN.toLowerCase()+"-key";
     return Promise.resolve(typeof W_.saveFileNative==="function"?W_.saveFileNative(name,"application/json",TE.encode(JSON.stringify(f,null,1))):null).then(function(){toast("Your recovery key file is saved: "+name+". Keep it away from this device.");paintCard();return name;});});}
 /* the data key from a recovery key file: refused, in plain words, when the file is not one, belongs to another lock, or is an older one */
-function openWithFile(rec,f){if(!S())return Promise.reject(new Error("nosubtle"));if(!f||f.kind!=="ingenium-recovery-key"||typeof f.key!=="string")return Promise.reject(new Error("notkey"));
+function openWithFile(rec,f){if(!S())return Promise.reject(new Error("nosubtle"));if(!f||!/^(ingenium|phaistos)-recovery-key$/.test(String(f.kind||""))||typeof f.key!=="string")return Promise.reject(new Error("notkey"));
   if(!rec||!rec.file)return Promise.reject(new Error("nofile"));if(f.lock!==rec.made)return Promise.reject(new Error("otherlock"));if(f.id!==rec.file.id)return Promise.reject(new Error("older"));
   return importDek(b64d(f.key)).then(function(k){return dec(k,b64d(rec.file.iv),FILE_AAD,b64d(rec.file.ct));})
     .then(function(dekRaw){return importDek(dekRaw).then(function(dek){return dec(dek,b64d(rec.check.iv),"ingenium-lock check",b64d(rec.check.ct)).then(function(c){if(TD.decode(c)!==CHECK)throw new Error("check");return {dekRaw:dekRaw,dek:dek};});});});}
-function useFileText(t){var f=null;try{f=JSON.parse(String(t||""));}catch(e){}return openWithFile(REC,f).then(function(r){holdKeys(r);return takeDesk().then(function(){return r;});});}
-function useFile(){var c=view('<h2>Open with your recovery key file</h2><p>Choose the file you saved: its name begins with \u201cIngenium recovery key\u201d and ends in .ingenium-key. It may be on a memory stick or another drive.'
-    +(hasFile()?' The newest was saved on '+esc(day(REC.file.made))+'.':'')+'</p>'
-    +'<div class="ild-keys"><button type="button" class="ild-link" id="ildBack">Other ways back in</button><button type="button" class="ild-key" id="ildPick">Choose the file</button></div>',false);
+function useFileText(t){var f=null;try{f=JSON.parse(String(t||"").replace(/^\uFEFF/,"").trim());}catch(e){}
+  if(!f||!/^(ingenium|phaistos)-recovery-key$/.test(String(f.kind||""))||typeof f.key!=="string"||typeof f.id!=="string")return Promise.reject(new Error("notkey"));
+  var seen=false,slotAt=0;
+  return viaAny(function(r){return openWithFile(r,f);},function(r){if(+r.made!==+f.lock)return false;seen=true;if(r.file&&r.file.made)slotAt=Math.max(slotAt,+r.file.made);return !!(r.file&&r.file.id===f.id);})
+    .then(function(g){return enter(g);},function(e){if(e&&e.message==="none"){var x=new Error(!seen?"otherlock":slotAt?"older":"nofile");x.slotAt=slotAt;throw x;}throw e;});}
+function fileRec(){return anyRec(function(r){return !!(r.file&&r.file.ct);});}
+function devRec(){return anyRec(function(r){return !!(r.dev&&r.dev.ct&&r.dev.id);});}
+/* 8.50: the file is chosen with no filter (on a Mac a filter greyed hers out), dropped anywhere on the door, or its text pasted */
+function useFile(){var fr=fileRec();
+  var c=view('<h2>Open with your recovery key file</h2><p>Choose the file you saved, or drop it here. It is the small file saved when the sign-in was set up, and its name has “recovery key” in it. It may be on a memory stick or another drive.'
+      +(fr?' The newest was saved on '+esc(day(fr.file.made))+'.':'')+'</p>'
+    +'<button type="button" class="ild-drop" id="ildDrop"><b>Choose the file</b><small>or drop it here</small></button>'
+    +'<details class="ild-fine ild-paste"><summary>Or paste what the file holds</summary><p>Open the file in a text editor, copy all of it, and paste it here.</p>'
+    +'<textarea id="ildKeyText" rows="4" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="What the recovery key file holds"></textarea>'
+    +'<div class="ild-keys"><button type="button" class="ild-key" id="ildPasteGo">Open with this</button></div></details>'
+    +'<div class="ild-keys"><button type="button" class="ild-link" id="ildBack">Other ways back in</button></div>',false);
+  var drop=c.querySelector("#ildDrop");
+  function busy(on_){busyKeys(c,on_);drop.disabled=!!on_;}
+  function done(){newPassword(function(){afterUnlock();toast("Opened with your recovery key file. The new password is kept.");},"Your recovery key file opened this copy.");}
+  function go(t){busy(true);err(c,"");useFileText(t).then(done,function(x){busy(false);dropKeys();var m=x&&x.message;
+      if(m==="earlier"){earlierView(x,function(){useFile();},done);return;}
+      err(c,m==="notkey"?"That file is not a recovery key file. A recovery key file has “recovery key” in its name, and it holds a few lines of text.":
+        m==="nofile"?"No recovery key file was ever saved for the sign-in this file belongs to: try your recovery words.":
+        m==="otherlock"?"That key file belongs to a sign-in that is not on this device: one made on another device, or one whose records are gone from here. Try your password or your recovery words.":
+        m==="older"?"That is an older recovery key file: a newer one was saved on "+day(x.slotAt)+", and only the newest opens this copy (a replaced file stops working, so a lost one cannot open your work).":
+        m==="other"?otherSay(x):m==="desk"?"The key is right, but the sealed desk could not be opened; it may have been changed by hand.":m==="nosubtle"?CANT:"That file does not open this copy. Nothing was changed.");});}
+  function readFile(fl){if(!fl)return;if(fl.size>256*1024){err(c,"That file is not a recovery key file: it is far larger than one.");return;}
+    (fl.text?fl.text():new Response(fl).text()).then(go,function(){err(c,"That file could not be read. Try choosing it again, or paste what it holds.");});}
   c.querySelector("#ildBack").onclick=function(){ways();};
-  c.querySelector("#ildPick").onclick=function(){var i=D.createElement("input");i.type="file";i.accept=".ingenium-key,.json,application/json";i.style.display="none";(D.body||D.documentElement).appendChild(i);
-    i.onchange=function(){var fl=i.files&&i.files[0];try{i.remove();}catch(e){}if(!fl)return;busyKeys(c,true);err(c,"");
-      (fl.text?fl.text():new Response(fl).text()).then(useFileText).then(function(){newPassword(function(){afterUnlock();toast("Opened with your recovery key file. The new password is kept.");},"Your recovery key file opened this copy.");},
-        function(x){busyKeys(c,false);dropKeys();var m=x&&x.message;
-          err(c,m==="notkey"?"That file is not an Ingenium recovery key file.":m==="nofile"?"No recovery key file was ever saved for this copy: try your recovery words.":m==="otherlock"?"That key file belongs to another lock: one made on another device, or before the sign-in was turned off and on again.":
-            m==="older"?"That is an older recovery key file: a newer one was saved on "+day(REC.file.made)+", and only the newest opens this copy.":m==="desk"?"The key is right, but the sealed desk could not be opened; it may have been changed by hand.":m==="nosubtle"?CANT:"That file does not open this copy. Nothing was changed.");});};
-    i.click();};}
+  drop.onclick=function(){var i=D.createElement("input");i.type="file";i.style.display="none";(D.body||D.documentElement).appendChild(i);
+    i.onchange=function(){var fl=i.files&&i.files[0];try{i.remove();}catch(e){}readFile(fl);};i.click();};
+  c.querySelector("#ildPasteGo").onclick=function(){var t=c.querySelector("#ildKeyText").value;if(!String(t).trim()){err(c,"Paste what the file holds first.");return;}go(t);};
+  /* dropped anywhere on the door while this card shows (the door covers the window, so a file is never opened by the window itself) */
+  DOOR.__keyFile=readFile;DOOR.__keyText=go;
+  if(!DOOR.__keyDrop){DOOR.__keyDrop=1;var here=function(){return !!(CARD&&CARD.querySelector("#ildDrop"));};
+    DOOR.addEventListener("dragover",function(e){if(!here())return;e.preventDefault();try{e.dataTransfer.dropEffect="copy";}catch(_){}var d=CARD.querySelector("#ildDrop");if(d)d.classList.add("ild-over");});
+    DOOR.addEventListener("dragleave",function(e){if(!here())return;if(!DOOR.contains(e.relatedTarget)){var d=CARD.querySelector("#ildDrop");if(d)d.classList.remove("ild-over");}});
+    DOOR.addEventListener("drop",function(e){if(!here())return;e.preventDefault();var d=CARD.querySelector("#ildDrop");if(d){d.classList.remove("ild-over");if(d.disabled)return;}
+      var fl=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(fl){if(DOOR.__keyFile)DOOR.__keyFile(fl);return;}
+      var t="";try{t=e.dataTransfer.getData("text");}catch(_){}if(t&&DOOR.__keyText)DOOR.__keyText(t);});}}
 /* Can't sign in? Every way back in, each on its own */
 function ways(){var hint=REC&&REC.hint?String(REC.hint):"";
   var c=view('<h2>Ways back in</h2><p>Each of these opens this copy on its own. Choose one you have; then you choose a new password.</p>'
     +(hint?'<p class="ild-hint"><b>Your hint:</b> '+esc(hint)+'</p>':'')
     +'<div class="ild-ways"><button type="button" class="ild-way" id="ildWayWords"><i>1</i><div><b>Your ten recovery words</b><small>The words you wrote down when you turned the sign-in on'+(REC&&REC.recMade?' (renewed on '+esc(day(REC.recMade))+')':'')+'.</small></div></button>'
-    +(hasFile()?'<button type="button" class="ild-way" id="ildWayFile"><i>2</i><div><b>Your recovery key file</b><small>Saved on '+esc(day(REC.file.made))+'. Its name ends in .ingenium-key.</small></div></button>':'')
-    +(hasDev()&&W_.pywebview?'<button type="button" class="ild-way" id="ildWayDev"><i>'+(hasFile()?3:2)+'</i><div><b>'+esc(cap1(devLabel()))+'</b><small>This computer\'s own sign-in opens Ingenium here, since '+esc(day(REC.dev.made))+'.</small></div></button>':'')+'</div>'
+    +'<button type="button" class="ild-way" id="ildWayFile"><i>2</i><div><b>Your recovery key file</b><small>'+(fileRec()?'Saved on '+esc(day(fileRec().file.made))+'. ':'If you saved one. ')+'Its name has “recovery key” in it.</small></div></button>'
+    +(devRec()&&W_.pywebview?'<button type="button" class="ild-way" id="ildWayDev"><i>3</i><div><b>'+esc(cap1(devLabel()))+'</b><small>This computer\'s own sign-in opens Ingenium here, since '+esc(day(devRec().dev.made))+'.</small></div></button>':'')+'</div>'
     +'<div class="ild-keys"><button type="button" class="ild-link" id="ildBack">Back to the sign-in</button></div>'
     +'<p class="ild-note"><button type="button" class="ild-link" id="ildNeither">I have none of these</button></p>',false);
   c.querySelector("#ildWayWords").onclick=function(){forgot();};var wf=c.querySelector("#ildWayFile");if(wf)wf.onclick=function(){useFile();};
@@ -777,8 +978,11 @@ function openWithDevice(rec){var a=devApi();if(!a)return Promise.reject(new Erro
       return importDek(b64d(r.key));}).then(function(k){return dec(k,b64d(rec.dev.iv),DEV_AAD,b64d(rec.dev.ct));})
     .then(function(dekRaw){return importDek(dekRaw).then(function(dek){return dec(dek,b64d(rec.check.iv),"ingenium-lock check",b64d(rec.check.ct)).then(function(c){if(TD.decode(c)!==CHECK)throw new Error("check");return {dekRaw:dekRaw,dek:dek};});});});}
 function devUnlock(c,auto){if(DEVBUSY)return;DEVBUSY=true;var b=c&&c.querySelector("#ildDev");if(b)b.disabled=true;
-  openWithDevice(REC).then(function(r){holdKeys(r);K.via="device";return takeDesk().then(function(){DEVBUSY=false;afterUnlock();toast("Opened with "+devLabel()+".");});},
+  viaAny(function(r){return openWithDevice(r);},function(r){return !!(r.dev&&r.dev.ct&&r.dev.id);}).then(function(g){return enter(g);}).then(function(){K.via="device";DEVBUSY=false;afterUnlock();toast("Opened with "+devLabel()+".");},
     function(x){DEVBUSY=false;dropKeys();if(b)b.disabled=false;if(!c||!doorOpen())return;
+      if(x&&x.message==="earlier"){earlierView(x,function(){signIn();},function(){K.via="device";afterUnlock();});return;}
+      if(x&&x.message==="other"){err(c,otherSay(x));return;}
+      if(x&&x.message==="none"&&x.last)x=x.last;
       if(x&&x.cancelled){if(!auto)err(c,"Not confirmed. Try again, or sign in with your password.");return;}
       err(c,x&&x.missing?"This computer holds no key for this copy of Ingenium: sign in with your password, or another way back in.":x&&x.nohelper?"This copy of the app cannot ask the computer itself: sign in with your password.":x&&x.message==="desk"?"The computer confirmed it is you, but the sealed desk could not be opened; it may have been changed by hand.":"Your computer's own sign-in did not open this copy ("+String(x&&x.message||"").slice(0,120)+"). Sign in with your password, or another way back in.");});}
 /* at the sign-in: the key, and the computer asked at once (once a session), when this computer holds the key; the app's bridge may come a moment later */
@@ -869,7 +1073,9 @@ function boot(){if(!W_.__ingLocked&&!REC)return;
   /* a lock record that cannot be read, and no sealed desk to open: what was found is a plain desk (or none), so it is taken as it is */
   if(W_.__ingLocked&&!REC&&!(W_.__ingLockedRaw&&isDeskEnv(W_.__ingLockedRaw))){var pr=W_.__ingLockedRaw;try{if(pr)adoptPlain(pr);else{W_.__ingLocked=false;W_.__ingLockedRaw=null;}}catch(e){warn(e);try{if(pr)localStorage.setItem(W_.KEY+".broken-"+Date.now(),pr);}catch(_){}W_.__ingLocked=false;W_.__ingLockedRaw=null;}return;}
   try{if(W_.__ingBoot)W_.__ingBoot.again("Sign in to open your desk.");}catch(e){}
-  if(W_.__ingLocked&&!REC){noRecord();return;}
+  if(W_.__ingLocked&&!REC){var rr=ringRead();if(rr.length){REC=rr[0];signIn();return;}
+    view('<h1>'+APPN+'</h1><p class="ild-sub">Looking for this copy\'s lock on this device\u2026</p>',false);
+    deskList(true).then(function(ds){var L=recList(ds);if(L.length){REC=L[0];writeRec(L[0]);signIn();}else noRecord();},function(){noRecord();});return;}
   if(!S()){cantHere();return;}
   signIn();}
 function selfTest(){if(!S())return Promise.resolve(false);var raw=rnd(32),js=jsGcm(raw),iv=rnd(12),aad="self-test",pt=TE.encode("The quick brown fox jumps over the lazy dog. ".repeat(700)+"end");
@@ -902,7 +1108,11 @@ W_.addEventListener("storage",function(e){if(!e||e.key!==LSK)return;
   if(W_.__ingLocked&&!K.key){if(!GOING){GOING=true;setTimeout(function(){try{location.reload();}catch(_){}},200);}return;}
   if(e.newValue==null){if(REC&&K.key){OFF=true;REC=null;try{paintCard();}catch(_){}}return;}
   if(!REC&&!K.key&&e.newValue&&!W_.__ingLocked){GOING=true;W_.__ingLocked=true;setTimeout(function(){try{location.reload();}catch(_){}},200);return;}
-  var r=readRec();if(r&&REC&&r.made===REC.made){REC=r;try{paintCard();}catch(_){}}});
+  var r=readRec();if(r&&REC&&+r.made===+REC.made){if(!newerRec(REC,r))REC=r;else{try{localStorage.setItem(LSK,JSON.stringify(REC));}catch(_){}}try{paintCard();}catch(_){}return;}
+  /* 8.50: another window wrote another sign-in's record. An older one is put back as the newer; a newer one (a sign-in set up there)
+     makes this window start again, writing nothing first, since what it holds is sealed under the earlier one */
+  if(r&&REC){ringAdd(r);ringAdd(REC);if(newerRec(REC,r)){try{localStorage.setItem(LSK,JSON.stringify(REC));}catch(_){}return;}
+    if(!GOING){GOING=true;W_.__ingResetting=true;setTimeout(function(){try{location.reload();}catch(_){}},200);}}});
 try{var og=W_.go;if(typeof og==="function"){W_.go=function(p){var r=og.apply(this,arguments);try{if(p==="settings")ensureCard();}catch(e){}return r;};}}catch(e){}
 setTimeout(function(){try{ensureCard();}catch(e){}},600);
 try{doorKey();}catch(e){warn(e);}

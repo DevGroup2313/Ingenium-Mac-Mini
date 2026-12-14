@@ -1000,6 +1000,23 @@ edit('  function cold(id,text){text=String(text==null?"":text);delete mem[id];re
 edit('    try{if(HAS_LS){localStorage.removeItem(KEY);OLDKEYS.forEach(function(k){localStorage.removeItem(k);});}else delete memStore[KEY];}catch(e){}',
      '    try{if(HAS_LS){localStorage.removeItem(KEY);localStorage.removeItem("ingenium_lock");OLDKEYS.forEach(function(k){localStorage.removeItem(k);});}else delete memStore[KEY];}catch(e){}',
      "R197 Reset everything removes the lock")
+# 7. (Ingenium 8.50, 14 December 2026) the computer app's desk on disk, newer by its saving time but sealed under an EARLIER sign-in than
+#    the one kept here, is never taken in the place of the desk sealed under the newer one: until 8.49 it was written over this store's
+#    desk and the page started again, so the newest desk was lost from the store and only the earlier sign-in could open what was left.
+#    It stays where it is; the sign-in keeps it aside, sealed as it is (modules/r197.js), before anything is written to the disk. Her
+#    words: "a sign-in/sign-out that entirely locks me out of my own is absolutely UNACCEPTABLE."
+edit('function deskAdopt(api){\n',
+     '/* R850: is the arriving desk sealed under an earlier sign-in than the one kept here (the record in the store, or the header of the desk here)? */\n'
+     'function deskEarlierSeal(inc,lsRaw){try{var a=+(((inc&&inc.lock)||{}).made)||0,b=0;if(!a||!HAS_LS)return false;\n'
+     '  try{var r=JSON.parse(localStorage.getItem("ingenium_lock")||"null");b=+((r||{}).made)||0;}catch(e){}\n'
+     '  try{if(lsRaw&&lsRaw.lastIndexOf(\'{"ing":"locked"\',0)===0){var h=JSON.parse(lsRaw);b=Math.max(b,+((h.lock||{}).made)||0);}}catch(e){}\n'
+     '  return b>a;}catch(e){return false;}}\n'
+     'function deskAdopt(api){\n',
+     "R850 a desk sealed under an earlier sign-in is known")
+edit('    if(window.name==="desk-adopted"&&lsRaw===raw){deskChecked();return;}\n',
+     '    if(window.name==="desk-adopted"&&lsRaw===raw){deskChecked();return;}\n'
+     '    if(incoming.ing==="locked"&&deskEarlierSeal(incoming,lsRaw)){deskChecked();return;}  /* R850: never in the place of the newer sign-in\'s desk */\n',
+     "R850 a desk sealed under an earlier sign-in never takes the newer one's place")
 
 # ---- R205 (Ingenium 6.9.3, 1 November 2026): models lent between her devices (modules/r205.js has the rest; the computer apps' side is
 #      desktop/app_lend_693.py). The owner's words (31 October 2026): "I have two 16 GB RAM HP laptops, I want to be able to use it as a
@@ -1185,6 +1202,17 @@ edit(r"""      if(!confirm("Restore the desk from "+(new Date(x.when||0)).toLoca
 edit(r"""        Promise.resolve().then(function(){return a.save_state(raw);}).then(function(){window.name="desk-adopted";location.reload();});});};});},""",
      r"""        Promise.resolve().then(function(){return a.save_state(raw);}).then(function(){window.name="desk-adopted";location.reload();});});},{yes:"Restore it",danger:false});};});},""",
      "6.11.1 the restore's end, inside its question")
+# ---- R850 (Ingenium 8.50, 14 December 2026): a sealed desk among the earlier desks is told as one. It used to show as "0 conversations,
+#      0 messages" with no titles (its body is sealed), so a desk sealed under an earlier sign-in could not be recognised there. The
+#      computer app now reads its clear header (its counts, and the sign-in it is sealed with: ingenium_app.py, _desk_sealed_head), and
+#      restoring one says that the sign-in opens it. ----
+edit("""      return '<div class="desk-item"><div><b>'+esc(when)+'</b> <span class="small muted">'+esc(kind)+'</span><br>""",
+     """      if(x.sealed){var lmd=new Date(+x.lockMade||0);kind+=", sealed with the sign-in "+(x.lockUser?"of "+x.lockUser+" ":"")+"set up on "+(isNaN(lmd)||!x.lockMade?"an earlier day":lmd.toLocaleDateString(undefined,{day:"numeric",month:"long",year:"numeric"}))+": that sign-in\u2019s password, its ten words or its recovery key file open it";}\n"""
+     """      return '<div class="desk-item"><div><b>'+esc(when)+'</b> <span class="small muted">'+esc(kind)+'</span><br>""",
+     "R850 a sealed earlier desk is told as one, with its sign-in")
+edit(r"""      ingConfirm("Restore the desk from "+(new Date(x.when||0)).toLocaleString()+" ("+x.chats+" conversations)? Your current desk is kept as a copy first.",function(){""",
+     r"""      ingConfirm((x.sealed?"Restore the sealed desk from ":"Restore the desk from ")+(new Date(x.when||0)).toLocaleString()+" ("+x.chats+" conversations)?"+(x.sealed?" Ingenium starts again at its sign-in: that sign-in’s password, its ten words or its recovery key file open it.":"")+" Your current desk is kept as a copy first.",function(){""",
+     "R850 restoring a sealed earlier desk says the sign-in opens it")
 
 # ---- 6.11.2: one rule for keeping her place in a conversation. While a reply is written, the newest words are followed when she is
 #      within 80 points of the end; a full redraw used 240, so between the two the view could be pulled down by one and left by the

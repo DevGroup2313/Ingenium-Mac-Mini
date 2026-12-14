@@ -2,6 +2,30 @@
   "_about": "Phaistos's own What is new, newest first, in Phaistos's own words (it names no other app). make_phaistos.py puts it in place of the list the page it is made from carries, and makes nothing when the version it makes has no line here, or a line names a later version.",
   "lines": [
     [
+      "3.44",
+      "The sign-in can no longer lock you out. Before, an earlier sign-in kept inside an older sealed desk could take the place of the newest one, and then the right password, the right ten words and the right recovery key file were all refused. Now each way back in tries every sign-in set up on this device, the newest first. Nothing is ever wiped."
+    ],
+    [
+      "3.44",
+      "Your recovery key file can be chosen again on a Mac: the file picker no longer greys it out. You can also drop the file on the sign-in, or paste what it holds. A key file saved from now on is named “Phaistos recovery key”."
+    ],
+    [
+      "3.44",
+      "The ten recovery words are checked one at a time. A word that is not on the list is named by its place, with the nearest word that is. Capital letters, commas and numbers between the words do not matter."
+    ],
+    [
+      "3.44",
+      "Caps Lock is told beside the password while you type it."
+    ],
+    [
+      "3.44",
+      "If a password opens an earlier sign-in while your newest desk is sealed under a later one, Phaistos asks you first. The newest desk is then kept aside, sealed as it is."
+    ],
+    [
+      "3.44",
+      "Find earlier desks (Settings, Data on this device, in the Mac and Windows apps) now tells which desks are sealed, and with which sign-in: that sign-in's password, its ten words or its recovery key file open it."
+    ],
+    [
       "3.42",
       "Two builds were released as 3.41 on the same day: one drew the birds over the Quiet Screen anew, as real gulls and egrets; the other gave Opes its tools (Blender, Make a picture, MPFB and Sketchfab). 3.42 brings the two together, so this Phaistos has both."
     ],

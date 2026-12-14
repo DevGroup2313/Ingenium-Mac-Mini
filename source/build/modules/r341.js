@@ -26,7 +26,7 @@ function head(data,n){try{
   if(data&&ArrayBuffer.isView(data))return Promise.resolve(dec(new Uint8Array(data.buffer,data.byteOffset,Math.min(n,data.byteLength))));}catch(e){}
   return Promise.resolve("");}
 function dec(u){var s="";for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return s;}
-function sealed(data){return head(data,200).then(function(h){return h.indexOf(HEAD)===0||/^\s*\{\s*"kind"\s*:\s*"ingenium-recovery-key"/.test(h);});}
+function sealed(data){return head(data,200).then(function(h){return h.indexOf(HEAD)===0||/^\s*\{\s*"kind"\s*:\s*"(?:ingenium|phaistos)-recovery-key"/.test(h);});}
 var PEND=null;
 function ask(name){if(PEND)return PEND;
   PEND=W.IngLock.confirm("Export a plain copy","“"+String(name||"This file").slice(0,120)+"” leaves Ingenium unsealed: whoever has the file can read it. Your password first.","Export it")
