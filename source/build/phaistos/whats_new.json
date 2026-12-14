@@ -2,6 +2,18 @@
   "_about": "Phaistos's own What is new, newest first, in Phaistos's own words (it names no other app). make_phaistos.py puts it in place of the list the page it is made from carries, and makes nothing when the version it makes has no line here, or a line names a later version.",
   "lines": [
     [
+      "3.43",
+      "The Quiet Screen's sky now moves: the northern lights rise and fall, their rays slide and shimmer and light runs along them; by day the clouds drift and change their shape, and by night the elven valley's clouds and its band of stars drift slowly across."
+    ],
+    [
+      "3.43",
+      "The waterfalls of the elven valley are now real water: a film of a real waterfall (by David Nind, given to the public domain) falls down each of the six falls, each at its own point of the film, and the grey shading the old falls left on the cliff is gone. Still mode keeps the water still."
+    ],
+    [
+      "3.43",
+      "The gulls over the Quiet Screen are drawn from pictures of a real gull model, \"Seagull\" by Dayvable, shared under CC BY 4.0."
+    ],
+    [
       "3.42",
       "Two builds were released as 3.41 on the same day: one drew the birds over the Quiet Screen anew, as real gulls and egrets; the other gave Opes its tools (Blender, Make a picture, MPFB and Sketchfab). 3.42 brings the two together, so this Phaistos has both."
     ],

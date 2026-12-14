@@ -281,6 +281,10 @@ function help(){var P=W.IngHelp&&IngHelp.pages;if(!P||typeof P!=="object")return
 
 /* ================= 5. the Guide: what is new, Folders, the Career Studio, the models ================= */
 var NEW=[
+  ["8.49", "The Quiet Screen's sky now moves: the northern lights rise and fall, their rays slide and shimmer and light runs along them; by day the clouds drift and change their shape, and by night the elven valley's clouds and its band of stars drift slowly across."],
+  ["8.49", "The waterfalls of the elven valley are now real water: a film of a real waterfall (by David Nind, given to the public domain) falls down each of the six falls, each at its own point of the film, and the grey shading the old falls left on the cliff is gone. Still mode keeps the water still."],
+  ["8.49", "The gulls over the Quiet Screen are drawn from pictures of a real gull model, \"Seagull\" by Dayvable, shared under CC BY 4.0."],
+  ["8.49", "Your app library carries Phaistos 3.43, with the same Quiet Screen.", "master"],
   ["8.48", "Two builds were released as 8.47 on the same day: one drew the birds over the Quiet Screen anew, as real gulls and egrets; the other gave Opes its tools (Blender, Render a scene, MPFB and Sketchfab). 8.48 brings the two together, so this Ingenium has both."],
   ["8.48", "A record of every opening keeps each wrong password typed at the sign-in door, after a lock for sleep as well as at the start; before, a quick sign-in could leave them out."],
   ["8.48", "Clavis, the search engine and browser Ingenium carries, is now its build 198, with the Quiet Screen's real gulls and egrets.", "master"],
