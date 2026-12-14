@@ -64,13 +64,13 @@
  },
  "nexus": {
   "key": "nexus",
-  "title": "Nexus",
-  "version": "0.9",
+  "title": "Lares",
+  "version": "0.11",
   "build": "",
-  "date": "2026-12-06",
+  "date": "2026-12-14",
   "color": "#2d4cab",
-  "size": 989306,
-  "sha256": "ef2085bdd1d0a8aca1dacd3eed7d49adff40eabbb6c4315a2203a77a085b725d",
-  "name": "nexus.html"
+  "size": 993540,
+  "sha256": "5fef56f722c9ba65d182227b0970d1110f22a22f69bf1df14992638f6ea89688",
+  "name": "lares.html"
  }
 }
