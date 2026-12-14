@@ -1,0 +1,47 @@
+{
+  "title": "Mt Nimrod Scenic Reserve - Waterfall on Nimrod Stream (video).webm",
+  "page": "https://commons.wikimedia.org/wiki/File:Mt_Nimrod_Scenic_Reserve_-_Waterfall_on_Nimrod_Stream_(video).webm",
+  "author": "David Nind",
+  "licence": "CC0 1.0 (public domain dedication)",
+  "made": "2025-08-24",
+  "used": "the 1080p copy of Wikimedia Commons (608 by 1080, 60 frames a second)",
+  "size": [
+    608,
+    1080
+  ],
+  "fps": 30,
+  "steady": {
+    "first": 0,
+    "last": 120,
+    "leave_out": [
+      230,
+      300,
+      470,
+      900
+    ],
+    "rows": [
+      250,
+      860
+    ]
+  },
+  "column": {
+    "top": 385,
+    "foot": 868,
+    "centre_top": 307,
+    "centre_foot": 375
+  },
+  "loop": {
+    "first": 6,
+    "step": 1,
+    "frames": 64,
+    "join": 12
+  },
+  "cell": {
+    "across": 96,
+    "down": 256,
+    "half_width": 90.0
+  },
+  "atlas_columns": 8,
+  "fall_per_frame": 0.0165,
+  "webp_quality": 80
+}
