@@ -182,6 +182,9 @@ def land(pre):
         if dm.get("size") != meta["size"] or dm.get("el") != meta["el"]:
             raise SystemExit("places: %s by day is not the size or place of its night" % pre)
         out.update(day=data("_day_land.jpg", "image/jpeg"), dayMeta=dict(sun=dm.get("sun")))
+    if os.path.exists(pre + "_sway.png"):
+        # Quiet Screen 4.4: how much each point bends in the wind (grey, half size), for the trees that move
+        out.update(sway=data("_sway.png", "image/png"))
     return out
 
 
