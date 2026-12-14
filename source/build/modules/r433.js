@@ -13,7 +13,7 @@
    pointed at, and Ingenium's seal at its heart (pressed, it plays Home's flourishes). In Phaistos the head is Phaistos's own pool
    (phaistos/pool.js) with a golden disc for its instrument, mirrored in the water. Below: the four steps (Get, Check, Keep, Use) and three
    panels (the shelf, the tool, at work), every surface raised and answering the pointer. The programs are got, checked, kept, opened and
-   rendered with by the computer app (desktop/app_tools_828.py); a phone, a tablet or a web browser says so and shows what it can.
+   rendered with by the computer app (desktop/app_tools_847.py, from Ingenium 8.47 and Phaistos 3.41); a phone, a tablet or a web browser says so and shows what it can.
    Ingenium 8.31 and Phaistos 3.23 (4 December 2026), the Libraries. Her words: "please download and install into Ingenium and Phaistos the
    following tools to best help you with making the 3D designs and animation graphics. Please dowload and use Poly Haven and ambientCG and also
    build it into Ingenium and Phaistos' Opes page to join Blender". So the shelf has a fourth group, Libraries: Poly Haven and ambientCG, two
@@ -25,7 +25,17 @@
    terms (read 4 December 2026) ask that each request name the app and that what is shown be credited: on a Mac or PC the request's
    referrer is the app's own address with /Ingenium-Opes or /Phaistos-Opes, and the window says From Poly Haven. ambientCG's list cannot be
    read by another page (it sends no Access-Control-Allow-Origin), so its keys open its own lists (ambientcg.com/list) in the app's browser.
-   Nothing of hers is sent to either. */
+   Nothing of hers is sent to either.
+   Ingenium 8.47 and Phaistos 3.41 (13 December 2026), the computer's side and the tools of the 3D cities and their people. Her words: "Please
+   also add and build all of the tools that you are using to create the real 3D word and real people and everything else into both Ingenium and
+   Phaistos's Opes page and wire it everywhere". So the computer app gets, checks, keeps, opens and renders with Blender at last
+   (desktop/app_tools_847.py: its makers' own build for the computer, its SHA-256 checked against their list, their signature checked on a Mac;
+   Cycles and Open Image Denoise come inside it). MPFB joins the Programs: MakeHuman's people in Blender (GPL 3.0 or later, from
+   extensions.blender.org), added to the Blender kept here; it rides with Blender, so the heads keep their five programs (HEADS). Sketchfab joins
+   the Libraries: models and scans shared by their makers, each under its own Creative Commons licence; its search answers the app's own
+   address, so it is looked inside here, on her press only, with only the words she searches for, for CC BY or CC0 pieces, each tile naming its
+   maker and licence (CC BY asks that the maker be named wherever the piece is used). A getting and a render each have a Stop key now, and a
+   finished render a key that shows the picture where it is kept. */
 /* the kit's colours, as the studio pages have them (r290: #page-career, #page-lector, #page-focus, #page-fabrica), copied for this page; and in Phaistos its own */
 #page-instrumenta.sk-on{--sk-ink1:#221a2e;--sk-ink2:#4a4358;--sk-ink3:#6c6579;--sk-hair:rgba(34,26,46,.10);--sk-hair2:rgba(34,26,46,.06);--sk-acc:#6a3fb5;
   --sk-hi:#ffffff;--sk-lo:#faf8fc;--sk-keyA:#ffffff;--sk-keyB:#f6f2fb;--sk-pa:#7a50c6;--sk-pb:#5d37a1;--sk-pedge:#3a2070;
@@ -111,6 +121,8 @@ html[data-phx-pal] #page-instrumenta{--ins-gem:radial-gradient(circle at 35% 30%
 #page-instrumenta .ins-chip[aria-pressed="true"]{transform:translateY(1px);box-shadow:var(--sk-press);color:var(--sk-ink1)}
 #page-instrumenta .ins-chip .dot{width:7px;height:7px;border-radius:50%;background:#2f7d5b}#page-instrumenta .ins-chip .dot.no{background:var(--sk-ink3);opacity:.5}
 body[data-theme="night"] #page-instrumenta .ins-chip .dot{background:#7fd1a8}
+/* 8.47: the switch keeps its track by Night (the page's own Night track, as .ak-seg) */
+body[data-theme="night"] #page-instrumenta .ins-seg{background:rgba(255,255,255,.05);box-shadow:inset 0 1px 1px rgba(255,255,255,.06)}
 #page-instrumenta .ins-det{animation:insUp .4s cubic-bezier(.34,1.35,.64,1)}
 @keyframes insUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 #page-instrumenta .ins-top{display:flex;gap:16px;align-items:center;margin:4px 2px 12px}
@@ -283,6 +295,8 @@ var I={
   render:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5l3 6.5M20.5 12l-7 .6M16.2 19.4l-4.2-5.8M7.8 19.4l3-6.4M3.5 12l7-.6M7.8 4.6l4.2 5.8"/></svg>',
   sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></svg>',
   layers:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 4l8.5 4.5L12 13 3.5 8.5z"/><path d="M3.5 12.5L12 17l8.5-4.5M3.5 16.5L12 21l8.5-4.5"/></svg>',
+  person:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><path d="M5.5 20.5c.6-4.4 3.1-7 6.5-7s5.9 2.6 6.5 7"/><path d="M9.5 16.5l-1.2 4M14.5 16.5l1.2 4"/></svg>',
+  scan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5.5A1.5 1.5 0 015.5 4H8M16 4h2.5A1.5 1.5 0 0120 5.5V8M20 16v2.5a1.5 1.5 0 01-1.5 1.5H16M8 20H5.5A1.5 1.5 0 014 18.5V16"/><path d="M12 7.5l4 2.2v4.6L12 16.5l-4-2.2V9.7z"/><path d="M8 9.7l4 2.2 4-2.2M12 11.9v4.6"/></svg>',
   tools:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3M6 6l2.1 2.1M15.9 15.9L18 18"/></svg>'
 };
 
@@ -292,11 +306,15 @@ function load(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")||{};}catc
 function keep(){try{localStorage.setItem(KEY,JSON.stringify(ST));}catch(e){}}
 var ST=load();ST.conn=ST.conn||{};
 var TOOLS=[
-  {id:"blender",kind:"prog",name:"Blender",g:"cube",what:"3D models, scenes and renders, traced by Cycles. Your 3D heads are made with it.",whatP:"3D models, scenes and pictures, traced by Cycles. The cities on the far shore are made with it.",lic:"GPL",src:"download.blender.org",app:true},
+  {id:"blender",kind:"prog",name:"Blender",g:"cube",what:"3D models, scenes and renders, traced by Cycles, with Open Image Denoise inside to clear the grain. Your 3D heads are made with it.",whatP:"3D models, scenes and pictures, traced by Cycles, with Open Image Denoise inside to clear the grain. The cities on the far shore are made with it.",lic:"GPL",src:"download.blender.org",app:true},
   {id:"inkscape",kind:"prog",name:"Inkscape",g:"pen",what:"Vector drawing: seals, logos and diagrams that stay sharp at any size.",lic:"GPL",src:"inkscape.org"},
   {id:"gimp",kind:"prog",name:"GIMP",g:"pic",what:"Photographs and pictures: retouching, layers and colour.",lic:"GPL",src:"gimp.org"},
   {id:"krita",kind:"prog",name:"Krita",g:"brush",what:"Painting and drawing, with brushes made for it.",lic:"GPL",src:"krita.org"},
   {id:"ffmpeg",kind:"prog",name:"FFmpeg",g:"film",what:"Video and sound converted, trimmed and joined in the background.",lic:"LGPL or GPL",src:"ffmpeg.org"},
+  /* 8.47: MPFB, MakeHuman's people in Blender, added to the Blender kept here (it rides with Blender, so it is not one of the heads' five) */
+  {id:"mpfb",kind:"prog",name:"MPFB",g:"person",rides:"blender",lic:"GPL",src:"extensions.blender.org",app:true,
+    what:"MakeHuman's people in Blender: make a person, shape the face and the body, then dress, pose and light them. It is added to the Blender kept here, in its side panel.",
+    whatP:"MakeHuman's people in Blender: make a person, shape the face and the body, then dress and pose them. It is added to the Blender kept here, in its side panel."},
   {id:"svgedit",kind:"web",name:"A vector editor",g:"shape",what:"Draw and edit SVG pictures in a tab of the app (SVG-Edit).",lic:"MIT",src:"SVG-Edit's own releases"},
   {id:"minipaint",kind:"web",name:"An image editor",g:"pic",what:"Crop, resize and touch up pictures in a tab (miniPaint).",lic:"MIT",src:"miniPaint's own releases"},
   {id:"editor3d",kind:"web",name:"A 3D editor",g:"cube",what:"Arrange 3D scenes in a tab (three.js's editor).",lic:"MIT",src:"three.js's own releases"},
@@ -315,16 +333,24 @@ var TOOLS=[
     what:"Materials for 3D scenes, all free: each with its own maps (its colour, roughness and relief, and its metal where it is metal), with light (HDRIs) and models too. Its lists open on its own site, in a tab of the browser.",
     whatP:"Materials for 3D pictures, all free: each with its own colour, roughness and relief, with light and models too. Its lists open on its own site, in a tab of the browser.",
     blend:"In Blender, an ambientCG material's maps make one material for a model, and its HDRIs light a scene as Poly Haven's do. Press to see Blender.",
-    blendP:"In Blender, an ambientCG material dresses a model, and its light lights a picture as Poly Haven's does. Press to see Blender."}];
-var PROGS=TOOLS.filter(function(t){return t.kind==="prog";}),LIBS=TOOLS.filter(function(t){return t.kind==="lib";});
+    blendP:"In Blender, an ambientCG material dresses a model, and its light lights a picture as Poly Haven's does. Press to see Blender."},
+  /* 8.47: Sketchfab, models and scans shared by their makers; looked inside here for CC BY or CC0 pieces, each with its maker and licence */
+  {id:"sketchfab",kind:"lib",name:"Sketchfab",g:"scan",live:"sf",lic:"CC BY",src:"sketchfab.com",
+    what:"Models and scans of real things, shared by their makers to download for free. Search it here for pieces under CC BY or CC0; each shows its maker and its licence, and CC BY asks that the maker be named wherever the piece is used.",
+    whatP:"Models and scans of real things, shared by their makers to download for free. Look in it here for pieces under CC BY or CC0; each shows its maker and its licence, and CC BY asks that the maker be named wherever it is used.",
+    blend:"In Blender, a model from Sketchfab comes in through File, Import, glTF 2.0. Name its maker wherever you use it, as CC BY asks. Press to see Blender.",
+    blendP:"In Blender, a model from Sketchfab comes in through File, Import, glTF 2.0. Name its maker wherever you use it, as CC BY asks. Press to see Blender."}];
+var PROGS=TOOLS.filter(function(t){return t.kind==="prog";}),LIBS=TOOLS.filter(function(t){return t.kind==="lib";}),
+  HEADS=PROGS.filter(function(t){return !t.rides;});   /* 8.47: the heads keep their five programs; MPFB rides with Blender */
 function byId(id){for(var i=0;i<TOOLS.length;i++)if(TOOLS[i].id===id)return TOOLS[i];return null;}
 function connOn(t){var c=ST.conn[t.id];return c?!!c.on:false;}
 function connPages(t){var c=ST.conn[t.id];return c&&c.pages?c.pages:t.pages.slice();}
-/* what the computer app says it keeps (desktop/app_tools_828.py): {platform, computer, tools:{blender:{kept, version, sha, size, path}}, jobs:[...]} */
+/* what the computer app says it keeps (desktop/app_tools_847.py): {platform, computer, tools:{blender:{kept, version, offered, size, sha, path, needs, getting}}, jobs:[...]} */
 var APP={state:null,busy:{},jobs:[]};
 function kept(t){var s=APP.state&&APP.state.tools&&APP.state.tools[t.id];return !!(s&&s.kept);}
 function info(t){return APP.state&&APP.state.tools&&APP.state.tools[t.id]||{};}
-function refresh(){if(!hasApp())return Promise.resolve(null);return call("tools_state").then(function(s){if(s&&s.ok){APP.state=s;APP.jobs=s.jobs||[];}paintAll();return s;});}
+function refresh(){if(!hasApp())return Promise.resolve(null);return call("tools_state").then(function(s){if(s&&s.ok){APP.state=s;APP.jobs=s.jobs||[];
+    TOOLS.forEach(function(t){var x=s.tools&&s.tools[t.id];if(x&&x.getting&&!APP.busy[t.id])watchGet(t);});}paintAll();return s;});}
 var S={tab:"prog",sel:"blender"};
 function words(){var p=phx();return {
   lede:p?"Programs kept on your computers, pictures made for you while you wait, and connections that let the model reach your files and the web. Each one checked; each one with your yes."
@@ -388,12 +414,12 @@ function shelf(){var wd=words(),sg=$("insSeg"),L=$("insList");if(!sg||!L)return;
   [["prog",wd.seg[0]],["web",wd.seg[1]],["conn",wd.seg[2]],["lib",wd.seg[3]]].forEach(function(x){var b=mk("button","",x[1]);b.type="button";b.setAttribute("aria-pressed",S.tab===x[0]?"true":"false");
     b.onclick=function(){S.tab=x[0];var f=TOOLS.filter(function(t){return t.kind===x[0];})[0];S.sel=f.id;shelf();detail();};sg.appendChild(b);});
   L.innerHTML="";TOOLS.filter(function(t){return t.kind===S.tab;}).forEach(function(t,i){var on=t.kind==="conn"?connOn(t):t.kind==="lib"?true:kept(t),
-      sub=t.kind==="lib"?"Free · CC0 · "+t.src:t.kind==="conn"?(on?"On · "+connPages(t).join(", "):"Off"):on?"Kept on "+(APP.state&&APP.state.computer||"this computer"):APP.busy[t.id]?"Coming…":"Not here yet";
+      sub=t.kind==="lib"?"Free · "+t.lic+" · "+t.src:t.kind==="conn"?(on?"On · "+connPages(t).join(", "):"Off"):on?"Kept on "+(APP.state&&APP.state.computer||"this computer"):APP.busy[t.id]?"Coming…":t.rides&&!kept(byId(t.rides))?"Needs "+byId(t.rides).name+" first":"Not here yet";
     var r=mk("button","ins-row",'<span class="ins-medal">'+I[t.g]+'</span><span><b>'+t.name+'</b><small>'+sub+'</small></span><span class="ins-jewel'+(on?"":" off")+'"></span>');
     r.type="button";r.style.animationDelay=(i*0.04)+"s";r.setAttribute("aria-pressed",S.sel===t.id?"true":"false");r.onclick=function(){S.sel=t.id;shelf();detail();(A3||AS).focus(t.id);};L.appendChild(r);});}
 /* ---------------- the tool ---------------- */
 function detail(){var t=byId(S.sel),d=$("insDet");if(!t||!d)return;$("insToolName").textContent=t.name;d.innerHTML="";var box=mk("div","ins-det");d.appendChild(box);var inf=info(t);
-  box.appendChild(mk("div","ins-top",'<span class="ins-medal big">'+I[t.g]+'</span><div><h2>'+t.name+'</h2><div class="sub">'+(t.kind==="prog"?(inf.version?inf.version+" · ":"")+t.lic+" licence":t.kind==="lib"?"Free for any use · CC0 licence":t.kind==="web"?"Opens in a tab · "+t.lic+" licence":(connOn(t)?"On":"Off"))+'</div></div>'));
+  box.appendChild(mk("div","ins-top",'<span class="ins-medal big">'+I[t.g]+'</span><div><h2>'+t.name+'</h2><div class="sub">'+(t.kind==="prog"?((inf.version||inf.offered)?(inf.version||inf.offered)+" · ":"")+t.lic+" licence":t.kind==="lib"?(t.lic==="CC0"?"Free for any use · CC0 licence":"Free to download · "+t.lic+" or CC0, piece by piece"):t.kind==="web"?"Opens in a tab · "+t.lic+" licence":(connOn(t)?"On":"Off"))+'</div></div>'));
   box.appendChild(mk("p","ins-what",phx()&&t.whatP?t.whatP:t.what));
   if(t.kind==="conn")return connDetail(t,box);
   if(t.kind==="lib")return libDetail(t,box);
@@ -413,14 +439,16 @@ function detail(){var t=byId(S.sel),d=$("insDet");if(!t||!d)return;$("insToolNam
   if(t.id==="blender")box.appendChild(libsFor());
   var acts=mk("div","ins-acts");acts.id="insActs";
   function key(txt,pri,fn,dis){var b=mk("button","ins-k"+(pri?" pri":""),txt);b.type="button";b.onclick=fn;if(dis)b.disabled=true;acts.appendChild(b);return b;}
-  if(!t.app){key("Get it",true,function(){toast(t.name+" comes to Opes in a later build: Blender is the first.");});}
+  if(!t.app){key("Get it",true,function(){toast(t.name+" comes to Opes in a later build: Blender and MPFB are the first.");});}
   else if(!hasApp()){key("Get it",true,function(){toast(api()?"Getting "+t.name+" comes to this computer app in a coming build.":phx()?"Open Phaistos on your Mac or PC to get "+t.name+".":"Open Ingenium on your Mac or PC to get "+t.name+".");});}
-  else if(k){key("Open",true,function(){call("tools_open",t.id).then(function(r){toast(r&&r.ok?t.name+" opens in its own window.":"It could not be opened"+(r&&r.why?": "+r.why:"."));});});
-    key(phx()?"Make a picture":"Render a scene",false,function(){pulse($("insRenderCard"));});
+  else if(t.rides&&!k&&!kept(byId(t.rides))){key("Get "+byId(t.rides).name+" first",true,function(){S.sel=t.rides;shelf();detail();pulse($("insTool"));});}
+  else if(k){key("Open",true,function(){call("tools_open",t.id).then(function(r){toast(r&&r.ok?(t.rides?byId(t.rides).name+" opens, with "+t.name+" in its side panel (press N).":t.name+" opens in its own window."):"It could not be opened"+(r&&r.why?": "+r.why:"."));});});
+    if(!t.rides)key(phx()?"Make a picture":"Render a scene",false,function(){pulse($("insRenderCard"));});
     key("Remove",false,function(){if(!confirm("Remove "+t.name+" from this computer? Its folder goes with it."))return;call("tools_remove",t.id).then(function(){refresh();toast(t.name+" was removed.");});});}
-  else key(APP.busy[t.id]?"Getting it…":"Get it",true,function(){getIt(t);},!!APP.busy[t.id]);
+  else{key(APP.busy[t.id]?"Getting it…":"Get it",true,function(){getIt(t);},!!APP.busy[t.id]);
+    if(APP.busy[t.id])key("Stop",false,function(){call("tools_cancel",t.id);});}
   box.appendChild(acts);
-  if(t.app&&k)renderCard(box);}
+  if(t.app&&k&&!t.rides)renderCard(box);}
 /* ---------------- a library (8.31): Poly Haven or ambientCG, joined to Blender ---------------- */
 var LIB={kind:"hdris",q:"",list:null,busy:false,n:12,pick:null,why:""},LIBCACHE={};
 var PH_PIC=/^https:\/\/cdn\.polyhaven\.com\//;   /* Poly Haven's pictures come only from its own address */
@@ -428,13 +456,14 @@ function openSite(u){try{if(W.IngBrowser&&typeof W.IngBrowser.open==="function")
 function toBlender(){S.tab="prog";S.sel="blender";shelf();detail();pulse($("insTool"));}
 function libDetail(t,box){var p=phx(),bl=p&&t.blendP?t.blendP:t.blend;
   var ch=mk("div","ins-chips");
-  [["CC0 licence","Free for any use, even in work that is sold, with no credit needed: CC0 1.0, as "+t.src+" states it."],
-   ["From "+t.src,"Opes asks only "+t.src+(t.live?" and its own picture address":"")+", and only when you press; it sends nothing of yours."],
+  [t.lic==="CC0"?["CC0 licence","Free for any use, even in work that is sold, with no credit needed: CC0 1.0, as "+t.src+" states it."]
+     :["CC BY or CC0","Each piece carries its own licence, shown with it: CC BY (free for any use, its maker named wherever it is used) or CC0 (free for any use, with no credit needed). Opes looks only for those two."],
+   ["From "+t.src,"Opes asks only "+t.src+(t.live?" and its own picture address":"")+(t.live==="sf"?", and only when you press; it sends only the words you search for.":", and only when you press; it sends nothing of yours.")],
    [p?"With Blender":"Joined to Blender",bl]].forEach(function(c){var b=mk("button","ins-chip",c[0]);b.type="button";b.onclick=function(){toast(c[1]);};ch.appendChild(b);});
   box.appendChild(ch);
   var bj=mk("div","ins-card",'<h4><span class="ico">'+I.cube+'</span>'+(p?"With Blender":"Joined to Blender")+'</h4><div class="line"></div>');bj.querySelector(".line").textContent=bl;
   bj.onclick=toBlender;box.appendChild(bj);
-  if(t.live)lookInside(t,box);else acgKeys(t,box);}
+  if(t.live==="sf")lookSF(t,box);else if(t.live)lookInside(t,box);else acgKeys(t,box);}
 /* Poly Haven: its list, asked for on her press only, searched here, its pictures as raised tiles; a piece opens on its own page */
 function lookInside(t,box){var p=phx(),c=mk("div","ins-card","");c.id="insLib";c.style.cursor="default";
   c.innerHTML='<h4><span class="ico">'+I.sun+'</span>'+(p?"Look inside":"Look inside Poly Haven")+'</h4><div class="line" id="insLibLine"></div><div class="ins-seg" id="insLibKind" style="margin:10px 0 0"></div>'+
@@ -483,6 +512,55 @@ function paintPick(){var d=$("insLibPick");if(!d)return;d.innerHTML="";var x=LIB
   var o=mk("button","ins-k pri","Open its page");o.type="button";o.onclick=function(){openSite("https://polyhaven.com/a/"+encodeURIComponent(x.id));toast(p?"Its page opens in the browser; its Download key is there.":"Its page opens in the browser, with its Download key: choose the size there.");};ks.appendChild(o);
   var k2=mk("button","ins-k",p?"With Blender":"Joined to Blender");k2.type="button";k2.onclick=toBlender;ks.appendChild(k2);
   w.appendChild(ks);d.appendChild(w);}
+/* 8.47: Sketchfab. Its search answers the app's own address, so it is asked here, on her press only, with only her words, for downloadable
+   pieces under CC BY or CC0; its pictures come only from its own picture address; a piece opens on its own page, where it is downloaded */
+var SF={q:"",lic:"by",list:null,next:null,busy:false,why:"",pick:null};
+var SF_PIC=/^https:\/\/media\.sketchfab\.com\//,SF_PAGE=/^https:\/\/sketchfab\.com\/3d-models\/[a-z0-9-]*[0-9a-f]{32}$/;
+function lookSF(t,box){var p=phx(),c=mk("div","ins-card","");c.id="insSf";c.style.cursor="default";
+  c.innerHTML='<h4><span class="ico">'+I.scan+'</span>'+(p?"Look inside":"Look inside Sketchfab")+'</h4><div class="line" id="insSfLine"></div><div class="ins-seg" id="insSfLic" style="margin:10px 0 0"></div>'+
+    '<div class="ins-lib-q"><input id="insSfQ" type="search" autocomplete="off" spellcheck="false" aria-label="Search Sketchfab"></div><div class="ins-lib-grid" id="insSfGrid" role="list" aria-label="Sketchfab"></div>'+
+    '<div id="insSfPick"></div><div class="ins-credit">From Sketchfab (sketchfab.com). Each piece keeps its maker and its licence.</div>';
+  box.appendChild(c);
+  var q=c.querySelector("#insSfQ");q.placeholder=p?"Look for a column, a jar, a carved stone…":"Search Sketchfab: column, jar, carved stone…";q.value=SF.q;
+  q.addEventListener("keydown",function(e){if(e.key==="Enter"){SF.q=q.value.trim();fetchSF(false);}});
+  var sg=c.querySelector("#insSfLic");[["by","CC BY"],["cc0","CC0"]].forEach(function(x){var b=mk("button","",x[1]);b.type="button";b.setAttribute("aria-pressed",SF.lic===x[0]?"true":"false");
+    b.onclick=function(){if(SF.lic===x[0])return;SF.lic=x[0];[].forEach.call(sg.children,function(y){y.setAttribute("aria-pressed",y===b?"true":"false");});if(SF.list)fetchSF(false);else paintSF();};sg.appendChild(b);});
+  paintSF();}
+function fetchSF(more){if(SF.busy)return;var u=more&&SF.next?SF.next:"https://api.sketchfab.com/v3/search?type=models&downloadable=true&license="+SF.lic+"&count=24"+(SF.q?"&q="+encodeURIComponent(SF.q):"");
+  if(u.indexOf("https://api.sketchfab.com/v3/search?")!==0)return;
+  SF.busy=true;SF.why="";if(!more){SF.list=null;SF.next=null;SF.pick=null;}paintSF();
+  fetch(u,{credentials:"omit"}).then(function(r){if(!r.ok)throw new Error("it answered "+r.status);return r.json();}).then(function(j){
+    var a=(j&&j.results||[]).map(function(x){var th=((x.thumbnails||{}).images||[]).filter(function(i){return SF_PIC.test(String(i.url||""));})
+        .sort(function(m,n){return Math.abs((m.width||0)-256)-Math.abs((n.width||0)-256);})[0],us=x.user||{},lc=x.license||{};
+      return {id:String(x.uid||""),name:String(x.name||"A model"),by:String(us.displayName||us.username||""),lic:String(lc.label||""),faces:+x.faceCount||0,
+        pic:th?String(th.url):"",page:SF_PAGE.test(String(x.viewerUrl||""))?String(x.viewerUrl):""};}).filter(function(x){return /^[0-9a-f]{32}$/.test(x.id);});
+    var had={};(more&&SF.list?SF.list:[]).forEach(function(x){had[x.id]=1;});
+    SF.list=(more&&SF.list?SF.list:[]).concat(a.filter(function(x){if(had[x.id])return false;had[x.id]=1;return true;}));SF.next=j&&typeof j.next==="string"?j.next:null;})
+  .catch(function(e){SF.why=(e&&e.message)||"no answer";}).then(function(){SF.busy=false;paintSF();});}
+function paintSF(){var g=$("insSfGrid"),ln=$("insSfLine");if(!g)return;g.innerHTML="";
+  if(!SF.list){
+    if(ln)ln.textContent=SF.busy?"Asking Sketchfab…":SF.why?"Sketchfab did not answer ("+SF.why+"). Press to ask again.":"Opes asks Sketchfab only when you press, with only the words you search for.";
+    if(!SF.busy){var k=mk("button","ins-k pri",I.get+(SF.why?"Ask again":"Look inside"));k.type="button";k.style.gridColumn="1/-1";k.style.justifySelf="start";
+      k.onclick=function(){var q=$("insSfQ");SF.q=q?q.value.trim():"";fetchSF(false);};g.appendChild(k);}
+    paintSFPick();return;}
+  if(ln)ln.textContent=SF.list.length+(SF.list.length===1?" piece":" pieces")+(SF.q?" for “"+SF.q+"”":"")+", each free to download under "+(SF.lic==="cc0"?"CC0":"CC BY")+". Press one to see it.";
+  SF.list.forEach(function(x,i){var b=mk("button","ins-tile");b.type="button";b.setAttribute("role","listitem");b.style.animationDelay=Math.min(i,12)*0.03+"s";
+    b.setAttribute("aria-pressed",SF.pick&&SF.pick.id===x.id?"true":"false");
+    if(x.pic){var im=D.createElement("img");im.alt="";im.loading="lazy";im.decoding="async";im.referrerPolicy="no-referrer";im.src=x.pic;b.appendChild(im);}
+    var nm=D.createElement("span");nm.textContent=x.name;b.appendChild(nm);
+    b.onclick=function(){SF.pick=x;[].forEach.call(g.querySelectorAll(".ins-tile"),function(y){y.setAttribute("aria-pressed",y===b?"true":"false");});paintSFPick();};g.appendChild(b);});
+  if(!SF.list.length){var nf=mk("div","ins-credit","Nothing found: try other words, such as column, jar or stone.");nf.style.gridColumn="1/-1";g.appendChild(nf);}
+  if(SF.next){var m=mk("button","ins-k sm",SF.busy?"Asking…":"Show more");m.type="button";m.style.gridColumn="1/-1";m.style.justifySelf="start";m.onclick=function(){fetchSF(true);};g.appendChild(m);}
+  paintSFPick();}
+function paintSFPick(){var d=$("insSfPick");if(!d)return;d.innerHTML="";var x=SF.pick;if(!x||!SF.list)return;var p=phx();
+  var w=mk("div","ins-lib-pick"),b=D.createElement("b"),sm=D.createElement("small");b.textContent=x.name;
+  sm.textContent=(x.by?"By "+x.by:"")+(x.lic?(x.by?" · ":"")+x.lic:"")+(x.faces?" · "+(x.faces>=1e6?(x.faces/1e6).toFixed(1)+" million":Math.max(1,Math.round(x.faces/1000))+" thousand")+" faces":"");
+  w.appendChild(b);w.appendChild(sm);
+  var ks=mk("div","ins-acts");ks.style.margin="0";
+  var o=mk("button","ins-k pri","Open its page");o.type="button";o.onclick=function(){openSite(x.page||"https://sketchfab.com/models/"+x.id);
+    toast("Its page opens in the browser, with its Download key. Name "+(x.by||"its maker")+" wherever you use it.");};ks.appendChild(o);
+  var k2=mk("button","ins-k",p?"With Blender":"Joined to Blender");k2.type="button";k2.onclick=toBlender;ks.appendChild(k2);
+  w.appendChild(ks);d.appendChild(w);}
 /* ambientCG: another page cannot read its list, so its keys open its own lists, with her words, in the app's browser */
 function acgKeys(t,box){var p=phx(),c=mk("div","ins-card","");c.style.cursor="default";
   c.innerHTML='<h4><span class="ico">'+I.layers+'</span>'+(p?"Look inside":"Look inside ambientCG")+'</h4><div class="line">ambientCG shows its lists on its own site: each key opens one in a tab of the browser, with your words.</div>'+
@@ -494,28 +572,40 @@ function acgKeys(t,box){var p=phx(),c=mk("div","ins-card","");c.style.cursor="de
     b.onclick=function(){go(x[1]);};ks.appendChild(b);});
   q.addEventListener("keydown",function(e){if(e.key==="Enter")go("material,atlas,decal");});}
 /* Blender's card: the libraries that dress its scenes */
-function libsFor(){var p=phx(),c=mk("div","ins-card",'<h4><span class="ico">'+I.sun+'</span>'+(p?"Light and surfaces for it":"Libraries for Blender")+'</h4><div class="line">'+
-    (p?"Free light, surfaces and models to dress its pictures, from two libraries:":"Free light (HDRIs), surfaces and models to dress its scenes, under CC0, from two libraries:")+'</div><div class="ins-chips" style="margin:8px 0 0"></div>');
+/* 8.47: the count and the licences are read from LIBS, so the line stays true when a library joins */
+function libsFor(){var p=phx(),W=["no","one","two","three","four","five","six"],n=function(k){return W[k]||String(k);},
+    c0=LIBS.filter(function(t){return t.lic==="CC0";}),own=LIBS.filter(function(t){return t.lic!=="CC0";}).map(function(t){return t.name;}),
+    c=mk("div","ins-card",'<h4><span class="ico">'+I.sun+'</span>'+(p?"Light and surfaces for it":"Libraries for Blender")+'</h4><div class="line">'+
+    (p?"Free light, surfaces and models to dress its pictures, from "+n(LIBS.length)+" libraries:"
+      :"Free light (HDRIs), surfaces and models to dress its scenes, from "+n(LIBS.length)+" libraries: "+
+       (own.length?n(c0.length)+" under CC0, and "+own.join(" and ")+", where each piece has its own licence:":"all under CC0:"))+'</div><div class="ins-chips" style="margin:8px 0 0"></div>');
   var w=c.querySelector(".ins-chips");LIBS.forEach(function(t){var b=mk("button","ins-chip",t.name);b.type="button";b.onclick=function(e){e.stopPropagation();S.tab="lib";S.sel=t.id;shelf();detail();pulse($("insTool"));};w.appendChild(b);});
   c.onclick=function(){pulse(c);};return c;}
 function getIt(t){if(!hasApp()){toast(phx()?"Open Phaistos on your Mac or PC to get it.":"Open Ingenium on your Mac or PC to get it.");return;}if(APP.busy[t.id])return;
   APP.busy[t.id]={pct:0};detail();shelf();toast("Getting "+t.name+" from "+t.src+"…");
-  call("tools_get",t.id).then(function(r){if(!r||!r.ok){delete APP.busy[t.id];detail();shelf();toast("It could not be got"+(r&&r.why?": "+r.why:"."));return;}
-    var iv=setInterval(function(){call("tools_progress",t.id).then(function(p){if(!p)return;APP.busy[t.id]={pct:p.pct||0};var c=D.querySelector("#insPcs .ins-chip");if(c)c.innerHTML='<span class="dot no"></span>'+(p.stage||"")+" · "+(p.pct||0)+"%";
-      if(p.done){clearInterval(iv);delete APP.busy[t.id];refresh().then(function(){toast(p.ok?t.name+" is kept here, checked against its makers' fingerprint.":"It was not kept: "+(p.why||"the fingerprint did not match"));});}});},700);});}
+  call("tools_get",t.id).then(function(r){if(!r||!r.ok){delete APP.busy[t.id];detail();shelf();toast("It could not be got"+(r&&r.why?": "+r.why:"."));return;}watchGet(t);});}
+/* 8.47: a getting is watched until it ends, and found again after a reload (tools_state names it) */
+function watchGet(t){var b=APP.busy[t.id]=APP.busy[t.id]||{pct:0};if(b.iv)return;
+  b.iv=setInterval(function(){call("tools_progress",t.id).then(function(p){if(!p)return;b.pct=p.pct||0;var c=S.sel===t.id&&D.querySelector("#insPcs .ins-chip");
+      if(c)c.innerHTML='<span class="dot no"></span>'+(p.stage||"")+" · "+(p.pct||0)+"%";
+      if(p.done){clearInterval(b.iv);delete APP.busy[t.id];refresh().then(function(){toast(p.ok?t.name+" is kept here, checked against its makers' fingerprint."
+        :p.why==="stopped"?t.name+" was stopped; Get it carries on from where it stopped.":"It was not kept: "+(p.why||"the fingerprint did not match"));});}});},700);}
 /* the render: a .blend file of hers, on this computer, in the background */
-var RUN={job:null,n:0,N:0,line:""};
+var RUN={job:null,n:0,N:0,line:"",out:""};
 function renderCard(box){var c=mk("div","ins-card","");c.id="insRenderCard";c.style.cursor="default";
   c.innerHTML='<h4>'+(phx()?"A picture of a scene":"Render a scene")+'</h4><div class="line" style="margin-bottom:8px">A scene of yours (a .blend file), drawn by Cycles in the background; the picture is kept beside it.</div>'+
     '<div class="ins-seg" id="insQ"></div><div class="ins-ringwrap"><svg class="ins-ring" viewBox="0 0 54 54"><circle class="bg" cx="27" cy="27" r="22"/><circle class="fg" cx="27" cy="27" r="22" stroke-dasharray="138.2" stroke-dashoffset="138.2"/></svg>'+
-    '<div style="flex:1"><button class="ins-k pri" id="insGo" type="button">'+I.render+' Choose a scene and render</button><div class="line" id="insLine" style="margin-top:6px">'+(RUN.line||"Nothing rendering.")+'</div></div></div>';
+    '<div style="flex:1"><button class="ins-k pri" id="insGo" type="button"></button> <button class="ins-k sm" id="insShow" type="button" style="display:none">Show the picture</button><div class="line" id="insLine" style="margin-top:6px">'+(RUN.line||"Nothing rendering.")+'</div></div></div>';
   var q=c.querySelector("#insQ");RUN.q=RUN.q||"final";[["look","A quick look"],["final","Final"]].forEach(function(o){var b=mk("button","",o[1]);b.type="button";b.setAttribute("aria-pressed",RUN.q===o[0]?"true":"false");
     b.onclick=function(){RUN.q=o[0];[].forEach.call(q.children,function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});};q.appendChild(b);});
-  c.querySelector("#insGo").onclick=function(){call("tools_render",{tool:"blender",quality:RUN.q}).then(function(r){if(!r||!r.ok){if(r&&r.why!=="cancelled")toast("No render began"+(r&&r.why?": "+r.why:"."));return;}RUN.job=r.job;watchRender();});};
-  box.appendChild(c);ring();}
+  c.querySelector("#insGo").onclick=function(){if(RUN.job){call("tools_job_stop",RUN.job);return;}
+    call("tools_render",{tool:"blender",quality:RUN.q}).then(function(r){if(!r||!r.ok){if(r&&r.why!=="cancelled")toast("No render began"+(r&&r.why?": "+r.why:"."));return;}RUN.job=r.job;RUN.out="";paintGo();watchRender();});};
+  c.querySelector("#insShow").onclick=function(){if(RUN.out)call("tools_show",RUN.out).then(function(r){if(!r||!r.ok)toast("It could not be shown"+(r&&r.why?": "+r.why:"."));});};
+  box.appendChild(c);paintGo();ring();}
+function paintGo(){var g=$("insGo"),s=$("insShow");if(g)g.innerHTML=I.render+(RUN.job?" Stop the render":" Choose a scene and render");if(s)s.style.display=RUN.out&&!RUN.job?"":"none";}
 function ring(){var p=RUN.N?RUN.n/RUN.N:0;[].forEach.call(D.querySelectorAll("#page-instrumenta .ins-ring .fg"),function(x){x.setAttribute("stroke-dashoffset",String(138.2*(1-p)));});}
 function watchRender(){if(!RUN.job)return;(A3||AS).flourish();var iv=setInterval(function(){call("tools_job",RUN.job).then(function(j){if(!j)return;RUN.n=j.n||0;RUN.N=j.N||0;RUN.line=j.line||"";ring();
-  [].forEach.call(D.querySelectorAll("#insLine,#insFeedLine"),function(l){l.textContent=RUN.line;});if(j.done){clearInterval(iv);RUN.job=null;toast(j.ok?"The render is done: "+(j.out||""):"The render stopped: "+(j.why||""));refresh();}});},900);}
+  [].forEach.call(D.querySelectorAll("#insLine,#insFeedLine"),function(l){l.textContent=RUN.line;});if(j.done){clearInterval(iv);RUN.job=null;RUN.out=j.ok?j.out||"":"";paintGo();toast(j.ok?"The render is done: "+(j.out||""):"The render stopped: "+(j.why||""));refresh();}});},900);}
 function connDetail(t,box){var on=connOn(t);var c=mk("div","ins-card",'<h4 style="justify-content:space-between">'+(on?"On":"Off")+'<button class="ins-sw" role="switch" aria-checked="'+(on?"true":"false")+'" aria-label="'+t.name+'"></button></h4>'+
     '<div class="line">Your choice is kept now. A model reaches '+(phx()?"its connections":"its connectors")+' from a later build, and each thing it does will ask you first.</div>');
   var sw=c.querySelector(".ins-sw");sw.onclick=function(e){e.stopPropagation();var x=ST.conn[t.id]=ST.conn[t.id]||{};x.on=!on;keep();shelf();detail();says();toast(t.name+(x.on?" is on.":" is off."));};
@@ -576,15 +666,15 @@ var AS=(function(){var root=null,a=null,rete=null,sets=[],rule=null,K=null,obj=n
     var pl=mk("img","ins-plate");pl.alt="";pl.src=K.plateUrl(372);a.appendChild(pl);
     var dl=mk("div","ins-dial");try{var dd=K.dial(nt);var im=mk("img","");im.alt="";im.src=dd.url;dl.appendChild(im);dl.appendChild(dd.rings);}catch(e){}a.appendChild(dl);
     rete=mk("div","ins-rete",reteSvg(nt));a.appendChild(rete);
-    var col=K.collarUrl(62);PROGS.forEach(function(t,i){var s=mk("div","ins-set");s.setAttribute("role","button");s.tabIndex=0;s.setAttribute("aria-label",t.name);
+    var col=K.collarUrl(62);HEADS.forEach(function(t,i){var s=mk("div","ins-set");s.setAttribute("role","button");s.tabIndex=0;s.setAttribute("aria-label",t.name);
       var im=mk("img","");im.alt="";im.src=col;s.appendChild(im);s.appendChild(mk("i","",I[t.g]));var j=mk("b",kept(t)?"":"off");s.appendChild(j);
       s.addEventListener("pointerenter",function(){hi=i;mark();});s.addEventListener("pointerleave",function(){if(hi===i){hi=-1;mark();}});
       s.addEventListener("click",function(){open(i);});s.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();open(i);}});a.appendChild(s);sets.push(s);});
     rule=mk("div","ins-rule",ruleSvg(nt));a.appendChild(rule);
-    var heart=mk("div","ins-heart");try{heart.appendChild(K.sealKey("ins-seal","Ingenium's seal: press it",80));}catch(e){}a.appendChild(heart);
+    var heart=mk("div","ins-heart");try{heart.appendChild(K.sealKey("ins-seal",phx()?"The Phi: press it":"Ingenium's seal: press it",80));/* 8.48: Phaistos names its own Phi, as r443 does */}catch(e){}a.appendChild(heart);
     place();}
-  function open(i){var t=PROGS[i];S.tab="prog";S.sel=t.id;shelf();detail();pulse($("insTool"));flourish();}
-  function mark(){sets.forEach(function(s,i){s.classList.toggle("on",i===hi);});if(hi>=0){var t=PROGS[hi];lab.querySelector("b").textContent=t.name;lab.querySelector("small").textContent=kept(t)?"Kept on this computer":"Press to see how to get it";lab.style.opacity="1";}
+  function open(i){var t=HEADS[i];S.tab="prog";S.sel=t.id;shelf();detail();pulse($("insTool"));flourish();}
+  function mark(){sets.forEach(function(s,i){s.classList.toggle("on",i===hi);});if(hi>=0){var t=HEADS[hi];lab.querySelector("b").textContent=t.name;lab.querySelector("small").textContent=kept(t)?"Kept on this computer":"Press to see how to get it";lab.style.opacity="1";}
     else lab.style.opacity="0";place();}
   function place(){if(!sets.length)return;var n=sets.length,R=132;sets.forEach(function(s,i){var an=phase+i*2*Math.PI/n-Math.PI/2,x=Math.cos(an)*R,y=Math.sin(an)*R,lift=i===hi?14:0,sc=i===hi?1.1:1;
       s.style.transform="translate("+x.toFixed(1)+"px,"+y.toFixed(1)+"px) translateZ("+(24+lift)+"px) scale("+sc+")";
@@ -592,7 +682,7 @@ var AS=(function(){var root=null,a=null,rete=null,sets=[],rule=null,K=null,obj=n
     rete.style.transform="translateZ(15px) rotate("+(phase*180/Math.PI).toFixed(2)+"deg)";}
   function draw(t){if(!a)return;var sp=over||hi>=0?0.012:0.07;phase+=sp*0.033*(flourishT>0?6:1);if(flourishT>0)flourishT-=0.033;place();}
   function flourish(){flourishT=1.2;var k=a&&a.querySelector(".r175-seal");if(k&&k.animate&&!still())k.animate([{transform:"scale(1)"},{transform:"scale(1.08)",offset:.35},{transform:"scale(1)"}],{duration:700,easing:"ease-in-out"});wake();}
-  return {mount:mount,draw:draw,busy:function(){return flourishT>0||over;},focus:function(id){var i=PROGS.map(function(t){return t.id;}).indexOf(id);if(i>=0){hi=i;mark();setTimeout(function(){if(!over){hi=-1;mark();}},1600);}},flourish:flourish,repaint:function(){painted="";paint();}};})();
+  return {mount:mount,draw:draw,busy:function(){return flourishT>0||over;},focus:function(id){var i=HEADS.map(function(t){return t.id;}).indexOf(id);if(i>=0){hi=i;mark();setTimeout(function(){if(!over){hi=-1;mark();}},1600);}},flourish:flourish,repaint:function(){painted="";paint();}};})();
 
 /* ================= Phaistos: the golden disc over its pool ================= */
 var PH=(function(){var host=null,slot=null,dcv=null,pcv=null,PL=null,gl=null,pr=null,U={},tex=null,spin=0,spinV=0.12,hi=-1,press=0,drag=null,over=false,STAMPS=[],HIMG=null,shored=false,CAM=null,foot=[0,0],lastRing=-99,lookKey="",T=0,F=null,lab=null;
@@ -669,7 +759,7 @@ var PH=(function(){var host=null,slot=null,dcv=null,pcv=null,PL=null,gl=null,pr=
     dcv.addEventListener("pointerenter",function(){over=true;});dcv.addEventListener("pointerleave",function(){over=false;hi=-1;});
     dcv.addEventListener("pointermove",function(e){if(drag){var r=dcv.getBoundingClientRect(),an=Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2),da=an-drag.a;if(da>Math.PI)da-=2*Math.PI;if(da<-Math.PI)da+=2*Math.PI;spin-=da;drag.v=-da/0.033;drag.a=an;drag.moved=true;return;}hi=pick(e);});
     dcv.addEventListener("pointerdown",function(e){var r=dcv.getBoundingClientRect();drag={a:Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2),moved:false,v:0};try{dcv.setPointerCapture(e.pointerId);}catch(x){}});
-    dcv.addEventListener("pointerup",function(e){var d2=drag;drag=null;if(d2&&d2.moved){spinV=Math.max(-3,Math.min(3,d2.v));return;}var i=pick(e);press=1;ringNow();if(i>=0){S.tab="prog";S.sel=PROGS[i].id;shelf();detail();pulse($("insTool"));}});}
+    dcv.addEventListener("pointerup",function(e){var d2=drag;drag=null;if(d2&&d2.moved){spinV=Math.max(-3,Math.min(3,d2.v));return;}var i=pick(e);press=1;ringNow();if(i>=0){S.tab="prog";S.sel=HEADS[i].id;shelf();detail();pulse($("insTool"));}});}
   function pick(e){if(!F)return -1;var r=dcv.getBoundingClientRect(),l=toLocal(F,e.clientX-r.left,e.clientY-r.top,r.width,r.height);if(!l)return -1;var best=-1,bd=0.09;STAMPS.forEach(function(s){if(s.tool<0)return;var dd=Math.hypot(s.x-l[0],s.y-l[1]);if(dd<bd){bd=dd;best=s.tool;}});return best;}
   function ringNow(){if(PL&&CAM){PL.ring(foot[0],foot[1],0.013,T);setTimeout(function(){if(PL)PL.ring(foot[0],foot[1],0.008,T+0.36);},360);}}
   function draw(t){if(!dcv)return;if(!gl&&!init())return;var dt=t-T;T=t;if(dt<0||dt>0.2)dt=0.033;if(!drag){spinV+=((over?0.02:0.12)-spinV)*0.05;spin+=spinV*dt;}press*=0.9;
@@ -680,7 +770,7 @@ var PH=(function(){var host=null,slot=null,dcv=null,pcv=null,PL=null,gl=null,pr=
     if(PL){if(lookKey!==key){lookKey=key;PL.look(night(),pal(),night());}if(!shored&&HIMG&&HIMG.ok){PL.setShore(HIMG,{x:0,z:0,eyeUp:9,near0:900});shored=true;}
       layout();if(CAM&&shored){PL.setMedal(dcv);var hr=host.getBoundingClientRect(),w2=projectP(CAM,CAM.medFoot);PL.medal({cx:r.left-hr.left+r.width/2,cy:r.top-hr.top+r.height/2,r:r.width/2,rh:r.height/2,wy:w2[1],k:22,a:night()?0.7:0.6});
         if(!still()&&t-lastRing>7){lastRing=t;PL.ring(foot[0],foot[1],0.009,t);}PL.draw(t);}}
-    if(hi>=0){var st=STAMPS.filter(function(s){return s.tool===hi;})[0];if(st){var q=toScreen(F,st.x,st.y,r.width,r.height),ob=dcv.parentNode.parentNode.getBoundingClientRect(),tl=PROGS[hi];
+    if(hi>=0){var st=STAMPS.filter(function(s){return s.tool===hi;})[0];if(st){var q=toScreen(F,st.x,st.y,r.width,r.height),ob=dcv.parentNode.parentNode.getBoundingClientRect(),tl=HEADS[hi];
       lab.querySelector("b").textContent=tl.name;lab.querySelector("small").textContent=kept(tl)?"Kept on this computer":"Press to see how to get it";lab.style.left=(r.left-ob.left+q[0])+"px";lab.style.top=(r.top-ob.top+q[1]-36)+"px";lab.style.opacity="1";}}
     else if(lab)lab.style.opacity="0";}
   return {mount:mount,draw:draw,busy:function(){return press>0.02||!!drag||Math.abs(spinV)>0.5;}};})();

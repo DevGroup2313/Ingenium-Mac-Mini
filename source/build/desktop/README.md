@@ -126,3 +126,15 @@ copied too. The check: refs, every object, each pack's own SHA-1 and its index's
 again next time. A scheduler thread looks a minute after the first call and every half hour. Also a fix for 6.86 and 6.87: a repository
 held open has its packed-refs read again when the file changes (dulwich 0.22.8 reads it once). Test: `python3 -I rig/t_688_copy.py
 <Mac ingenium_app.py> <Windows ingenium_app.py>` (29 checks); with it applied, t_686_disk_engine.py 33/33 and t_687_disk_write.py 41/41.
+
+8.47, `app_tools_847.py` (Mac and Windows): Opes, the tools kept on this computer (modules/r433.js). Blender (5.3.1 on an Apple-silicon Mac,
+Windows and Linux; 4.5.9, its last build for an Intel Mac) and MPFB 2.0.18 (MakeHuman's people in Blender, added to that Blender) are
+got from their makers' own addresses only, their SHA-256 checked against the list the makers publish (or the one written here when that
+list cannot be read), kept in the app's own folder (`tools/`), started, used to render a scene in the background, and removed with
+nothing left behind. Calls: `tools_state`, `tools_get(id)`, `tools_progress(id)`, `tools_cancel(id)`, `tools_open(id)`,
+`tools_remove(id)`, `tools_render(opts)`, `tools_job`, `tools_job_stop`, `tools_show(path)` (only a picture a render made). A getting
+resumes after a cut; a redirect to another host, a wrong fingerprint, a zip or tar entry outside its folder, and a disk without room are
+refused. Blender runs with `BLENDER_USER_RESOURCES` in the app's folder, so its own settings and the person's are never touched.
+Test: `python3 -I rig/t_847_tools.py` (24 checks, offline, against stand-ins); `python3 -I rig/t_847_tools.py --real` (33 checks on
+Linux: gets Blender 5.3.1 and MPFB for real, renders, removes both). The page: `node rig/t_847_opes.js <page url> <shots> [--phx]`
+(27 checks against a stand-in app, with Day and Night pictures).
