@@ -104,7 +104,7 @@ function famKey(name){var n=String(name||"").toLowerCase();
   if(/offline[-_ ]?(pro|project)/.test(n))return "master";  /* 7.23: first, since its name may hold an app's (without Inkwell) */
   if(/carpe[-_ ]?diem/.test(n))return "cd";if(/(^|[^a-z])forge([^a-z]|$)/.test(n))return "forge";if(/(^|[^a-z])ingenium([^a-z]|$)/.test(n))return "ingenium";if(/(^|[^a-z])(ink[-_ ]?well|inwell)([^a-z]|$)/.test(n))return "inkwell";  /* 7.23: whole words (a repository named forget-me-not is not The Forge) */
   if(/lakay/.test(n))return "lakay";if(/(^|[^a-z])clavis([^a-z]|$)/.test(n))return "clavis";  /* 7.65: Clavis-Mac, Clavis-Window, Clavis-IOS-Android */
-  if(/(^|[^a-z])phaistos([^a-z]|$)/.test(n))return "phaistos";if(/(^|[^a-z])nexus([^a-z]|$)/.test(n))return "nexus";  /* 8.36: Phaistos and Nexus, in each of their repositories */
+  if(/(^|[^a-z])phaistos([^a-z]|$)/.test(n))return "phaistos";if(/(^|[^a-z])(nexus|lares)([^a-z]|$)/.test(n))return "nexus";  /* 8.36: Phaistos and Nexus, in each of their repositories; 8.51: Lares, the name Nexus has had since its 0.11 (Lares-Mac, Lares-Windows, Lares-IOS, Lares-Fire-Tablet), and its old name still */
   if(/offline[-_ ]?(pro|project)/.test(n))return "master";return null;}
 function flat(k){try{var s=W.ING_SEALS&&ING_SEALS[k];return s&&s.b64?"data:image/png;base64,"+s.b64:"";}catch(e){return "";}}
 function logo(r,size){size=size||28;var k=famKey(r&&(r.name||r.full)),src="";

@@ -1688,6 +1688,16 @@ edit('  if(/^Clavis\\b/i.test(t)&&/CLAVIS\\s*\\|\\s*Copyright/.test(head.slice(0
      '  if(/<meta name="phaistos-build" content="[\\d.]+"/i.test(head)||/^Phaistos$/i.test(t))return "phaistos";\n'
      '  if(/^Nexus$/i.test(t)&&/<meta name="version" content="[\\d.]+"/i.test(head.slice(0,40000)))return "nexus";\n',
      "8.36 the library's later reading knows Phaistos and Nexus")
+# ---- 8.51 (14 December 2026): Nexus is now called Lares, at her word: "I want you to rename the Nexus app to "Lares" instead and
+#      remove the rename options from the display panel. Lares needs to replace the Nexus app name everywhere." Every place that shows
+#      the app's name reads it from LIB_NAMES (the app library, Lector, Fabrica, Home and Ingenia's folders), so the name changes there
+#      once. Its key stays nexus, the key her app library, Ingenia's folders and the logos keep it under, so that her kept copies and
+#      folders stay where they are. A page of the app is known by its new title and by its old one, so a copy kept from before Lares
+#      0.11 is still known as hers. The other editions take these lines back with the 8.36 ones (editions.py, _no_phaistos_nexus) ----
+edit('phaistos:"Phaistos",nexus:"Nexus"};', 'phaistos:"Phaistos",nexus:"Lares"};', "8.51 Nexus is now called Lares in the app library's list")
+edit('  if(/<title>\\s*Nexus\\s*<\\/title>/i.test(head.slice(0,40000))&&',
+     '  if(/<title>\\s*(?:Lares|Nexus)\\s*<\\/title>/i.test(head.slice(0,40000))&&', "8.51 a Lares page known by its new title and its old one")
+edit('  if(/^Nexus$/i.test(t)&&', '  if(/^(?:Lares|Nexus)$/i.test(t)&&', "8.51 the library's later reading knows Lares by either title")
 # 7.65: the chat's Your apps card counted four apps; with Lakay (6.55) and Clavis it is six in the master edition, and in another edition only
 # what the person adds, so it counts none
 edit("<b>Your apps</b><span>The latest builds of your four apps, carried in this copy of Ingenium.</span>",

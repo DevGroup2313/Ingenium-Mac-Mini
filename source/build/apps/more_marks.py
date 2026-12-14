@@ -35,7 +35,7 @@ for flag in ("--out", "--phi-depth", "--sapphire-z", "--phi-edge"):  # the last 
         opts[flag] = args[i + 1]
         del args[i:i + 2]
 if len(args) != 1:
-    sys.exit("usage: python3 -I more_marks.py path/to/a/Nexus/repository [--out a/folder]")
+    sys.exit("usage: python3 -I more_marks.py path/to/a/Lares/repository (Nexus until 8.51) [--out a/folder]")
 nexus_repo, out_dir = args[0], opts["--out"]
 PHI_DEPTH = float(opts.get("--phi-depth", PHI_DEPTH))
 SAPPHIRE_Z = float(opts.get("--sapphire-z", SAPPHIRE_Z))

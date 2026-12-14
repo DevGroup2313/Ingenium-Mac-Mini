@@ -96,7 +96,7 @@ function watch(){if(mo||!D.body)return;sweep(D.body);
   mo.observe(D.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTRS});}
 if(D.body)watch();else D.addEventListener("DOMContentLoaded",watch);
 /* What is new (r222) asks this of each line, in that profile only */
-var HERS=/\b(Carpe Diem|The Forge|the Forge|Inkwell|Lakay|Clavis|Phaistos|Nexus|Offline Project)\b/;  /* 8.36: and Phaistos and Nexus */
+var HERS=/\b(Carpe Diem|The Forge|the Forge|Inkwell|Lakay|Clavis|Phaistos|Lares|Nexus|Offline Project)\b/;  /* 8.36: and Phaistos and Nexus; 8.51: and Lares, the name Nexus has had since its 0.11 */
 W.IngNotHers={say:say,sweep:sweep,hers:function(t){return HERS.test(String(t||""));}};
 })();
 ;try{window.__ingParts["p336"]="running";}catch(_){}

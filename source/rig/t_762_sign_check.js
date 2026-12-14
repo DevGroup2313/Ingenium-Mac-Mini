@@ -102,6 +102,9 @@ setTimeout(() => { console.log('FAIL the test did not finish in 12 minutes'); pr
   if (MASTER) {
     await p.evaluate(() => { go('fabrica'); try { fbHubHost.S.home = true; fbHubHost.paint(); } catch (e) {} }); await sleep(1500);
     const repos = () => p.evaluate(() => fbHubHost.C.repos.length);
+    // 8.51: Fabrica fills its list from the app library a moment after it opens (under 1 second alone, longer when other checks run
+    // beside this one); count only once the list has held still for 1.5 seconds, or the count is taken before the list is whole
+    { let last = -1, still = 0; for (let i = 0; i < 60 && still < 3; i++) { const n = await repos(); still = n === last ? still + 1 : 0; last = n; await sleep(500); } }
     const bring = async (name, html) => { const ch = p.waitForEvent('filechooser', { timeout: 30000 });
       await p.evaluate(() => { const k = [...document.querySelectorAll('#fb button')].find((x) => x.textContent.trim() === 'Bring one in' && x.offsetParent); k.click(); }); await sleep(600);
       await p.evaluate(() => { const o = [...document.querySelectorAll('#fb .f-opt')].find((x) => /A page or a zip/.test(x.textContent)); o.click(); });
