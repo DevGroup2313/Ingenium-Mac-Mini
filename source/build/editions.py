@@ -731,7 +731,10 @@ def _no_phaistos_nexus(ed):
         ('   - Phaistos and Nexus (8.36): Phaistos\'s golden Phi and Nexus\'s gold knot round its sapphire, by day and by night (apps/phaistos_mark.json\n'
          '     and nexus_mark.json, carried as ING_SEALS.phaistos, phaistosN, nexus and nexusN);\n', "",
          "app logos: the note on Phaistos and Nexus", 1),
-        ('  if(n==="phaistos")return "phaistos";if(n==="nexus")return "nexus";\n', "", "app logos without Phaistos's and Nexus's names", 1),
+        # 8.53: the line names Lares too (a folder named Lares wears Lares's logo), with the note above it; both go in these editions
+        ('  /* 8.53: Lares is Nexus\'s name since 8.51 (her words, 14 December 2026: "Lares needs to replace the Nexus app name everywhere"); a folder\n'
+         '     named Lares had no logo of its own until now. Its pictures keep their hidden name, nexus */\n'
+         '  if(n==="phaistos")return "phaistos";if(n==="nexus"||n==="lares")return "nexus";\n', "", "app logos without Phaistos's and Nexus's names", 1),
         ('var MORE={phaistos:1,nexus:1};function moreSrc(k){return flat(night()&&W.ING_SEALS&&ING_SEALS[k+"N"]?k+"N":k);}  /* 8.36: Phaistos and Nexus, by day and by night */\n', "",
          "app logos without Phaistos's and Nexus's pictures", 1),
         ('if(MORE[k]&&moreSrc(k))return moreSrc(k);', "", "app logos: an app's own logo, kept, without Phaistos and Nexus", 1),
