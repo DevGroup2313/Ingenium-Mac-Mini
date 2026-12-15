@@ -281,7 +281,7 @@ function help(){var P=W.IngHelp&&IngHelp.pages;if(!P||typeof P!=="object")return
 
 /* ================= 5. the Guide: what is new, Folders, the Career Studio, the models ================= */
 var NEW=[
-  ["8.52", "The New chat key at the head of your conversations (New session on the Code page) is now only as wide as its words. It no longer stretches across the list."],
+  ["8.52", "The New chat key at the head of your conversations (New session on the Code page) is now raised like the app's other keys: it lifts under the pointer and sinks when you press it, by day and by night. It is also only as wide as its words, instead of stretching across the list."],
   ["8.51", "Nexus is now called Lares, everywhere Ingenium names it: the app library, Lector, Fabrica, Home and Ingenia. Lares 0.11 is the copy carried. Your kept copies of it, and its folder in Ingenia, stay where they are.", "master"],
   ["8.51", "A page of Lares is known by its new name and by its old one, so a copy you kept from before still counts as one of your apps. In Fabrica, its repositories are known by either name too.", "master"],
   ["8.50", "The sign-in can no longer lock you out. Before, an earlier sign-in kept inside an older sealed desk could take the place of the newest one, and then the right password, the right ten words and the right recovery key file were all refused. Now each way back in tries every sign-in set up on this device, the newest first. Nothing is ever wiped."],
