@@ -2,6 +2,10 @@
   "_about": "Phaistos's own What is new, newest first, in Phaistos's own words (it names no other app). make_phaistos.py puts it in place of the list the page it is made from carries, and makes nothing when the version it makes has no line here, or a line names a later version.",
   "lines": [
     [
+      "3.45",
+      "The New chat key at the head of your conversations (New session on the Code page) now wears the Send key’s gold, by day and by night, and it is only as wide as its words."
+    ],
+    [
       "3.44",
       "The sign-in can no longer lock you out. Before, an earlier sign-in kept inside an older sealed desk could take the place of the newest one, and then the right password, the right ten words and the right recovery key file were all refused. Now each way back in tries every sign-in set up on this device, the newest first. Nothing is ever wiped."
     ],
