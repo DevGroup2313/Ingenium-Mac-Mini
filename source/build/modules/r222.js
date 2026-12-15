@@ -281,6 +281,8 @@ function help(){var P=W.IngHelp&&IngHelp.pages;if(!P||typeof P!=="object")return
 
 /* ================= 5. the Guide: what is new, Folders, the Career Studio, the models ================= */
 var NEW=[
+  ["8.53", "The plain sign-in and profile doors no longer flash into view before the Sign-in Orbit. At each start, after Lock now and after Sign out, they could show for about a second. They now wait out of sight beneath the opening screen until the Orbit has dressed them. If the Orbit were ever slow to come, the plain door would show after a few seconds, so a sign-in is never hidden."],
+  ["8.53", "A folder named Lares in Ingenia now shows Lares's own logo."],
   ["8.52", "The New chat key at the head of your conversations (New session on the Code page) now wears Ingenium's purple, raised like the app's main keys: it lifts under the pointer and sinks when you press it, by day and by night. It is only as wide as its words, instead of stretching across the list. The small arrow beside it, which hides the list, now rises as a raised key under the pointer, with no shading. Your conversations (Chat), and the sessions and files (Code), now rise under the pointer too, with the Code page's app chooser, its ＋ beside Files and every row's ⋯ key; the open conversation stays raised. By day and by night."],
   ["8.51", "Nexus is now called Lares, everywhere Ingenium names it: the app library, Lector, Fabrica, Home and Ingenia. Lares 0.11 is the copy carried. Your kept copies of it, and its folder in Ingenia, stay where they are.", "master"],
   ["8.51", "A page of Lares is known by its new name and by its old one, so a copy you kept from before still counts as one of your apps. In Fabrica, its repositories are known by either name too.", "master"],

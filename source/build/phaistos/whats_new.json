@@ -2,6 +2,10 @@
   "_about": "Phaistos's own What is new, newest first, in Phaistos's own words (it names no other app). make_phaistos.py puts it in place of the list the page it is made from carries, and makes nothing when the version it makes has no line here, or a line names a later version.",
   "lines": [
     [
+      "3.46",
+      "The plain sign-in door and the profile door no longer flash into view before the welcome door. At each start, after Lock now and after Sign out, they could show for about a second. They now wait out of sight beneath the loading door until the welcome door is ready. If it were ever slow to come, the plain door would show after a few seconds, so a sign-in is never hidden."
+    ],
+    [
       "3.45",
       "The New chat key at the head of your conversations (New session on the Code page) now wears the Send key’s gold, by day and by night, and it is only as wide as its words. The small arrow beside it, which hides the list, now rises as a raised key under the pointer. Your conversations (Chat), and the sessions and files (Code), now rise under the pointer too, with the Code page’s app chooser, its ＋ beside Files and every row’s ⋯ key; the open conversation stays raised. All in your palette’s own colours, by day and by night."
     ],
