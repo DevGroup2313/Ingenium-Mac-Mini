@@ -73,7 +73,8 @@ def _names(ident, n):
 
 
 def _carried_ids(page):
-    ids = list(dict.fromkeys(re.findall(r'<script\b[^>]*\sid="(ing-builtin-[a-z0-9-]+)"', page)))
+    # 8.54: and every ing-scene-<key> block, a place to walk in that the Quiet Screen opens (the street of Babylon, modules/r447.js)
+    ids = list(dict.fromkeys(re.findall(r'<script\b[^>]*\sid="(ing-(?:builtin|scene)-[a-z0-9-]+)"', page)))
     return ids + [d for d in DEMOS if re.search(r'<script\b[^>]*\sid="%s"' % re.escape(d), page)]
 
 
@@ -183,9 +184,13 @@ def whole(page, files):
     for a, b in zip(found, found[1:]):
         if a.end() != b.start():
             raise SystemExit("carried: the blocks at the end of the page are not together; nothing was made")
-    if found and found[-1].end() != stop:
-        raise SystemExit("carried: the blocks at the end of the page do not end at </body>; nothing was made")
+    if found and found[-1].end() > stop:
+        raise SystemExit("carried: the blocks at the end of the page come after </body>; nothing was made")
+    # 8.55 (Phaistos 3.47): a page may keep scripts of its own after these blocks (Phaistos keeps its own after the Gift edition's);
+    # they stay where they are, after the blocks, and the blocks given back join the others there. A page whose blocks end at
+    # </body>, as every Ingenium page's do, is made exactly as before.
     at = found[0].start() if found else stop
+    upto = found[-1].end() if found else stop
     placed = sorted(e for e in ends if e[0] is not None)
     seq = [None] * (len(found) + len(placed))
     for i, ident, rest, text in placed:
@@ -195,7 +200,7 @@ def whole(page, files):
     kept = iter(m.group(0) for m in found)
     seq = [s if s is not None else next(kept) for s in seq]
     seq += ['<script id="%s"%s>%s</script>\n' % (TAIL + ident, rest, text) for i, ident, rest, text in ends if i is None]
-    return page[:at] + "".join(seq) + page[stop:]
+    return page[:at] + "".join(seq) + page[upto:]
 
 
 def names(page):

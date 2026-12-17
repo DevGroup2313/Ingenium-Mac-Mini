@@ -842,7 +842,7 @@
   /* 3.10: a root (what was just added, or a page just shown) is marked at once, before the screen is drawn, so no key is ever seen in its old
      colours first (her words: "The buttons on Phaistos also flashes briefly to their olf colour designs on the screen ... find the cause and
      fix it at the root"); the whole page is looked over again only now and then */
-  /* 3.47: nor a paper dot (a note's menu, the Schedae list): each wears its own paper, never a key's dress. Before, by night an empty dot
+  /* 3.48: nor a paper dot (a note's menu, the Schedae list): each wears its own paper, never a key's dress. Before, by night an empty dot
      took the menu's white lettering, so it was marked as a key: it wore a key's edge and raised shadow (its own colour held only by its
      inline style), and if the menu was still open when Day came, every dot turned the palette's blue or pink */
   function keys(root) {

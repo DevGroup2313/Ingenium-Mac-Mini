@@ -1,0 +1,9 @@
+{
+ "_about": "The street of Babylon, live, as Phaistos carries it: its own copy, graded so that it shows no purple (its last pass moves every colour in purple's hues to navy or to warm earth, and its stills and portraits were graded the same way). make_phaistos.py checks the file against this line and puts it beside the page as carried-ing-scene-babylon.txt.",
+ "size": 16371919,
+ "sha256": "64d3d829f6cd014137d05ba1905468f27aa0211ce391dcffd958263fe23ec0cc",
+ "gz": 11706470,
+ "gz_sha256": "7f2925a609353af1a4ba5f2ef6c8246217230b02420e220a1a5a228ad47f6344",
+ "grade": "nopurple",
+ "date": "2026-12-17"
+}

@@ -2,16 +2,24 @@
   "_about": "Phaistos's own What is new, newest first, in Phaistos's own words (it names no other app). make_phaistos.py puts it in place of the list the page it is made from carries, and makes nothing when the version it makes has no line here, or a line names a later version.",
   "lines": [
     [
-      "3.47",
+      "3.48",
       "Four new papers for your notes: White, Light grey, Dark grey and Black. Choose them from a note’s menu (⋯). By day each wears its own shade. By night each turns to its own dark twin, as every other paper does: White becomes Moonstone, Light grey becomes Pewter, Dark grey becomes Graphite, and Black stays black. White is a true white and Black a true black, with no tint in the paper or in the writing."
     ],
     [
-      "3.47",
+      "3.48",
       "The paper dots in a note’s menu keep their own look by night. Before, they were dressed as keys, and they all turned your palette’s blue or pink if Day came while the menu was open."
     ],
     [
-      "3.47",
+      "3.48",
       "The New note key in Schedae is now a jewel: a cut gold stone with bevelled facets, a fine gold rim, white letters and star glints that come and go. It rises under the pointer and seats when pressed. By night it catches less light and casts deeper shadows, so it sits calmly on the dark panel."
+    ],
+    [
+      "3.47",
+      "The Quiet Screen now opens onto a street of Babylon, live, in 3D. Walk in Babylon sits beside the sound key. Drag to look round, walk with W A S D or the arrow keys, or click the street to go there. Two men stand in it, Nebuchadnezzar II and Berossus, and each has a card: who he was, how sure we can be, and what was made for the street. Its light was worked out in Blender, by Day and by Night, and the street follows your look at once: by Night it is lit in navy moonlight and lamplight gold. Swifts fly by day and bats by night, smoke rises from a cooking fire, and the two men breathe. Townspeople and a donkey come in a later update. The back key, or Esc, returns you to the Quiet Screen."
+    ],
+    [
+      "3.47",
+      "The street follows Robert Koldewey’s report of his digging at Babylon, where he worked for years in the Merkes quarter. He found mud walls in the private houses of the town, and wrote of windows that “None have ever been found”. The pale wash on the walls was chosen for the picture. The street is read only the first time you open it, and checked against its fingerprint before it is shown. Its own words are in English for now."
     ],
     [
       "3.46",

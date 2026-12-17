@@ -1861,7 +1861,7 @@ edit("""    '230,239,226': { p:'#213328', e:'#15221a', n:'Moss' }
     '236,232,238': { p:'#2c2830', e:'#1c1920', n:'Dusk' }
   };""", "8.20 the four papers' night faces when the night comes")
 
-# ---- 8.54 (17 December 2026): four new papers, White, Light grey, Dark grey and Black. Her words of 14 December: "I want you to add a
+# ---- 8.56 (17 December 2026): four new papers, White, Light grey, Dark grey and Black. Her words of 14 December: "I want you to add a
 #      white, light grey, dark grey, and black colour shades to the sticky notes colour shades on all of my apps's Schedae panel. I have
 #      made this request many times and I really want to see it done. I want those colour shades shown on both Day and Night mode inside
 #      of my apps." On the preview she first chose B (each paper keeps its day shade by night). On 17 December she asked instead: "please
@@ -1877,33 +1877,33 @@ edit('  {id:"heather", name:"Heather", night:"Dusk", bg:"linear-gradient(180deg,
      '  {id:"lightgrey", name:"Light grey", night:"Pewter", bg:"linear-gradient(180deg, #e3e5e8, #d4d7dc)"},\n'
      '  {id:"darkgrey", name:"Dark grey", night:"Graphite", bg:"linear-gradient(180deg, #4b4f56, #3e4249)"},\n'
      '  {id:"black", name:"Black", night:"Black", bg:"linear-gradient(180deg, #0d0d0d, #000000)"}];',
-     "8.54 four new papers: White, Light grey, Dark grey and Black")
+     "8.56 four new papers: White, Light grey, Dark grey and Black")
 edit('wisteria:"#ebe2f5",hydrangea:"#e3e5f8",orchid:"#f5e2f0",heather:"#ece8ee"};',
      'wisteria:"#ebe2f5",hydrangea:"#e3e5f8",orchid:"#f5e2f0",heather:"#ece8ee",white:"#ffffff",lightgrey:"#e3e5e8",darkgrey:"#4b4f56",black:"#0d0d0d"};',
-     "8.54 the four new papers' flat faces")
+     "8.56 the four new papers' flat faces")
 edit('wisteria:1,hydrangea:1,orchid:1,heather:1};',
      'wisteria:1,hydrangea:1,orchid:1,heather:1,white:1,lightgrey:1,darkgrey:1,black:1};',
-     "8.54 a note keeps its new paper when the app opens again")
+     "8.56 a note keeps its new paper when the app opens again")
 edit(' body[data-theme="night"] [data-sn-col="heather"],body[data-theme="night"] [data-paper-dot="heather"]{background:#2c2830 !important}',
      ' body[data-theme="night"] [data-sn-col="heather"],body[data-theme="night"] [data-paper-dot="heather"]{background:#2c2830 !important}'
      ' body[data-theme="night"] [data-sn-col="white"],body[data-theme="night"] [data-paper-dot="white"]{background:#464646 !important}'
      ' body[data-theme="night"] [data-sn-col="lightgrey"],body[data-theme="night"] [data-paper-dot="lightgrey"]{background:#34373d !important}'
      ' body[data-theme="night"] [data-sn-col="darkgrey"],body[data-theme="night"] [data-paper-dot="darkgrey"]{background:#27292e !important}'
      ' body[data-theme="night"] [data-sn-col="black"],body[data-theme="night"] [data-paper-dot="black"]{background:#0d0d0d !important}',
-     "8.54 the four new papers' dots by night in their dark twins")
+     "8.56 the four new papers' dots by night in their dark twins")
 edit("""    '236,232,238': { p:'#2c2830', e:'#1c1920', n:'Dusk' }
   };""", """    '236,232,238': { p:'#2c2830', e:'#1c1920', n:'Dusk' },
     '255,255,255': { p:'#464646', e:'#2d2d2d', n:'Moonstone', k:1, l:1 },
     '227,229,232': { p:'#34373d', e:'#212327', n:'Pewter', k:1 },
     '75,79,86': { p:'#27292e', e:'#18191c', n:'Graphite', k:1 },
     '13,13,13': { p:'#0d0d0d', e:'#000000', n:'Black', k:1, l:1, g:'radial-gradient(circle at 34% 28%,rgba(255,255,255,.12) 0%,rgba(255,255,255,.04) 38%,rgba(255,255,255,0) 58%,rgba(0,0,0,.3) 100%)' }
-  };""", "8.54 the four new papers by night: each its own dark twin, Black a true black")
+  };""", "8.56 the four new papers by night: each its own dark twin, Black a true black")
 edit("""          var n = nightOf(st, true);
           if (!n) continue;""",
      """          var n = nightOf(st, true);
           if (!n) continue;
           if (n.k && !(els[i].hasAttribute('data-sn-col') || els[i].hasAttribute('data-paper-dot'))) continue;""",
-     "8.54 the new papers' night twins go on paper dots only, never on another white or grey gradient in a menu or panel")
+     "8.56 the new papers' night twins go on paper dots only, never on another white or grey gradient in a menu or panel")
 edit("""    return 'inset 0 2px 0 rgba(255,255,255,0.72), ' +
            'inset 2px 0 0 rgba(255,255,255,0.42), ' +""",
      """    var lm = /(\\d+),(\\d+),(\\d+)/.exec(darken(face, 1) || ''),
@@ -1912,8 +1912,8 @@ edit("""    return 'inset 0 2px 0 rgba(255,255,255,0.72), ' +
     return (nb ? 'inset 0 2px 0 rgba(255,255,255,0.12), inset 2px 0 0 rgba(255,255,255,0.06), '
           : dk ? 'inset 0 2px 0 rgba(255,246,228,0.16), inset 2px 0 0 rgba(255,246,228,0.08), '
                : 'inset 0 2px 0 rgba(255,255,255,0.72), inset 2px 0 0 rgba(255,255,255,0.42), ') +""",
-     "8.54 a dark paper by day keeps a faint lit edge (neutral on Black)")
-# 8.54, the same day: White truly white and Black truly black, with no tint. Her words (17 December 2026): "The white sticky notes do not
+     "8.56 a dark paper by day keeps a faint lit edge (neutral on Black)")
+# 8.56, the same day: White truly white and Black truly black, with no tint. Her words (17 December 2026): "The white sticky notes do not
 #      look white at all.", "Neither does the black sticky notes." and "These colours do not look right, the white and black colours look
 #      tinted and off. I want them fixed on all of the apps please." White's face was pure white, but its edges were a mid grey (the face
 #      taken down by a third), its head a blue-grey and its dot shaded grey; Black was a charcoal (#202124) with warm lit edges. Now White's
@@ -1921,13 +1921,13 @@ edit("""    return 'inset 0 2px 0 rgba(255,255,255,0.72), ' +
 #      take a neutral lit edge by night. (Their writing, heads and dots are set in modules/r448.js.)
 edit("""    var w2 = darken(face, 0.66);""",
      """    var w2 = darken(face, 1) === 'rgb(255,255,255)' ? 'rgb(224,224,224)' : darken(face, 0.66);""",
-     "8.54 White's edges a pale grey, so the paper reads as white")
+     "8.56 White's edges a pale grey, so the paper reads as white")
 edit("""          els[i].style.setProperty('background', 'radial-gradient(circle at 34% 28%,rgba(255,255,255,.34) 0%,rgba(255,255,255,.10) 38%,rgba(255,255,255,0) 58%,rgba(0,0,0,.22) 100%),' + n.p, 'important');""",
      """          els[i].style.setProperty('background', (n.g || 'radial-gradient(circle at 34% 28%,rgba(255,255,255,.34) 0%,rgba(255,255,255,.10) 38%,rgba(255,255,255,0) 58%,rgba(0,0,0,.22) 100%)') + ',' + n.p, 'important');""",
-     "8.54 Black's dot by night keeps its own faint light")
+     "8.56 Black's dot by night keeps its own faint light")
 edit("""        'inset 0 2px 0 ' + LIT_TOP + ', inset 2px 0 0 ' + LIT_SIDE + ', ' +""",
      """        'inset 0 2px 0 ' + (night.l ? 'rgba(255,255,255,0.10)' : LIT_TOP) + ', inset 2px 0 0 ' + (night.l ? 'rgba(255,255,255,0.05)' : LIT_SIDE) + ', ' +""",
-     "8.54 Moonstone and Black by night take a neutral lit edge")
+     "8.56 Moonstone and Black by night take a neutral lit edge")
 
 for old, new, label, times in EDITS:
     n = out.count(old)
@@ -2079,6 +2079,24 @@ for _k in [k for k in _bi if k not in ("forge", "inkwell", "cd", "lakay", "clavi
     _raw = None
     _apps += '<script type="text/plain" id="ing-builtin-%s" data-carried-from="%s.html.gz"></script>\n' % (_k, _k)
     print("built-in %s is carried beside the page (carried.py)" % _k)
+# ---- 8.54 (17 December 2026): the street of Babylon, live, opened from the Quiet Screen (modules/r447.js). Her words (14 December 2026):
+#      "finally push the live interactive 3D rendition of Babylon and everything else from your latest previews into the app". Like Phaistos
+#      it never rides inside the page: it is named here with nothing in it, and carried.py makes its file beside the page
+#      (carried-ing-scene-babylon.txt) from apps/builtin/scene_babylon.html.gz; the page reads it only when the street is first opened, and
+#      checks it then against the size and SHA-256 named here (apps/builtin/scene_babylon.json). Only where her apps ride (the master
+#      edition), so the other editions and Phaistos carry neither the street nor its key. ----
+if _bi:
+    _sm = json.load(open(os.path.join(HERE, "apps", "builtin", "scene_babylon.json")))
+    _sp = os.path.join(HERE, "apps", "builtin", "scene_babylon.html.gz")
+    if not os.path.exists(_sp):
+        sys.exit("the street of Babylon: apps/builtin/scene_babylon.json names it, and apps/builtin/scene_babylon.html.gz is not there")
+    _raw = _gz.decompress(open(_sp, "rb").read())
+    if len(_raw) != _sm["size"] or _hl.sha256(_raw).hexdigest() != _sm["sha256"]:
+        sys.exit("the street of Babylon: its size or fingerprint does not match apps/builtin/scene_babylon.json")
+    _raw = None
+    _apps += ('<script type="text/plain" id="ing-scene-babylon" data-size="%d" data-sha256="%s" data-carried-from="scene_babylon.html.gz"></script>\n'
+              % (_sm["size"], _sm["sha256"]))
+    print("the street of Babylon is carried beside the page (carried.py), %.1f MB, for the Quiet Screen" % (_sm["size"] / 1e6))
 if _self_carried:  # the code that puts a copy back (pako's deflate and self_copy.js), read by modules/r275.js
     import self_copy as _sc
     _apps += '<script type="text/plain" id="ing-self-copy-src">' + _sc.source() + '</script>\n'

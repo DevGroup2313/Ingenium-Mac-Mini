@@ -23,12 +23,12 @@ either. What this adds, at build time and nothing more:
 
     python3 make_phaistos.py <ingenium_gift.html> <phaistos.html> [logo key, default tripod]
 """
-import base64, hashlib, io, json, os, re, sys
+import base64, gzip, hashlib, io, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import no_purple as NP  # noqa: E402
-VERSION = "3.47"  # (3.20 withdrawn) the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
+VERSION = "3.48"  # (3.20 withdrawn) the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
 LEDE = "Your quiet place on this device to talk, write code and choose the minds that help you."
 # (the lettering a neutral charcoal: a brown-black turned olive by night on the large dark surfaces it also coloured)
 INK, INK2, INK3, SHADE = "#252525", "#555452", "#868480", "60,50,30"
@@ -549,7 +549,7 @@ PAPERS = [  # id, day name, night name, day top, day foot, night face, night edg
     ("wisteria", "Wisteria", "Aubergine", "#ebe2f5", "#dccdee", "#34203b", "#221527"),
     ("hydrangea", "Hydrangea", "Twilight", "#e3e5f8", "#d2d5f1", "#222845", "#151a2e"),
     ("orchid", "Orchid", "Mulberry", "#f5e2f0", "#eacfe4", "#3b1e37", "#271324"),
-    # 3.47: four plain shades (her words, 14 December 2026: "I want you to add a white, light grey, dark grey, and black colour shades to the
+    # 3.48: four plain shades (her words, 14 December 2026: "I want you to add a white, light grey, dark grey, and black colour shades to the
     # sticky notes colour shades on all of my apps's Schedae panel ... I want those colour shades shown on both Day and Night mode inside of
     # my apps"). She first chose B on the preview (each keeps its day shade by night); on 17 December she asked instead: "please only
     # show the dark colour shades of the sticky notes on Night mode and keep the light ones on Day mode." So by night each turns to its
@@ -562,12 +562,12 @@ PAPERS = [  # id, day name, night name, day top, day foot, night face, night edg
     ("lightgrey", "Light grey", "Pewter", "#e3e5e8", "#d4d7dc", "#34373d", "#212327"),
     ("darkgrey", "Dark grey", "Graphite", "#4b4f56", "#3e4249", "#27292e", "#18191c"),
     ("black", "Black", "Black", "#0d0d0d", "#000000", "#0d0d0d", "#000000")]
-# 3.47: the four's night twins go only on a note or a paper dot, never on another white or grey gradient in a menu or panel (k:1)
+# 3.48: the four's night twins go only on a note or a paper dot, never on another white or grey gradient in a menu or panel (k:1)
 KEEP_SHADE = ("white", "lightgrey", "darkgrey", "black")
-# 3.47: Moonstone and Black by night take a neutral lit edge, with no warm cast (l:1; the note dress reads it, build_page.py 8.54)
+# 3.48: Moonstone and Black by night take a neutral lit edge, with no warm cast (l:1; the note dress reads it, build_page.py 8.56)
 NEUTRAL_LIT = ("white", "black")
-# 3.47: the light a paper dot catches by night, where it is not the night papers' own: Black's keeps only a faint gleam (as Ingenium's
-# build_page.py 8.54)
+# 3.48: the light a paper dot catches by night, where it is not the night papers' own: Black's keeps only a faint gleam (as Ingenium's
+# build_page.py 8.56)
 GLEAM = {"black": "radial-gradient(circle at 34% 28%,rgba(255,255,255,.12) 0%,rgba(255,255,255,.04) 38%,rgba(255,255,255,0) 58%,rgba(0,0,0,.3) 100%)"}
 PURPLE_OK = ("lavender", "wisteria", "hydrangea", "orchid")   # the papers she asked for in purple's hues, by name
 
@@ -579,7 +579,7 @@ def papers(s, log):
     s, n1 = re.subn(r"var STICKY_COLORS=\[[\s\S]*?\];", lambda m: cols, s, count=1)
     flat = "var STICKY_FLAT={" + ",".join('%s:"%s"' % (i, t) for i, _, _, t, _, _, _ in PAPERS) + "};"
     s, n2 = re.subn(r"var STICKY_FLAT=\{[^}]*\};", lambda m: flat, s, count=1)
-    # 3.47: the four plain shades are marked (k:1), so the night dress takes their twins only on a note or a paper dot
+    # 3.48: the four plain shades are marked (k:1), so the night dress takes their twins only on a note or a paper dot
     day = "var DAY = {\n" + ",\n".join("    '%s': { p:'%s', e:'%s', n:'%s'%s%s%s }" % (rgbt(t), p_, e, b, ", k:1" if i in KEEP_SHADE else "",
                                                                                   ", l:1" if i in NEUTRAL_LIT else "",
                                                                                   ", g:'%s'" % GLEAM[i] if i in GLEAM else "")
@@ -826,6 +826,44 @@ def whats_new(s, log):
         sys.exit("make_phaistos.py: What is new (var NEW=[...]) was not found in the page")
     log("  What is new: Phaistos's own, %d lines (%d for %s), in %d place(s)" % (len(L), vs.count(VERSION), VERSION, n))
     return "".join(out)
+
+
+# 3.47 (17 December 2026): the street of Babylon, live, opened from the Quiet Screen. Her words (14 December): "finally push the live
+# interactive 3D rendition of Babylon and everything else from your latest previews into the app, I am tired of waiting and want it
+# built into the app as you continue to work and refine it for my apps". The Gift edition carries the key (modules/r447.js), which does
+# nothing until the page names the street. Phaistos carries its own copy (scenes/babylon.html.gz, checked against scenes/babylon.json):
+# graded so that it shows no purple, by Day and by Night (its last pass moves each colour in purple's hues to navy or to warm earth, and
+# its stills and portraits were graded the same way), and naming no other app. The page names it here, just before the module that reads
+# it; the copy itself goes beside phaistos.html as carried-ing-scene-babylon.txt (carried.py, at the end of build()), since the page and
+# the street together would pass GitHub's limit for one file, and every build of Phaistos puts it back (the Mac and Windows specs, and
+# tools/app_page.py in the iPhone and Fire apps).
+def street(s, log):
+    d = os.path.join(HERE, "scenes")
+    sj = json.load(open(os.path.join(d, "babylon.json"), encoding="utf-8"))
+    raw = gzip.decompress(open(os.path.join(d, "babylon.html.gz"), "rb").read())
+    if len(raw) != sj["size"] or hashlib.sha256(raw).hexdigest() != sj["sha256"]:
+        sys.exit("make_phaistos.py: scenes/babylon.html.gz is not the street scenes/babylon.json names")
+    t = raw.decode("utf-8")
+    if 'window.STREET_GRADE="nopurple"' not in t[:4000]:
+        sys.exit("make_phaistos.py: the street is not Phaistos's own copy (it does not ask for its grade)")
+    if re.search(r"(?i)ingenium", re.sub(r"[A-Za-z0-9+/]{100,}={0,2}", "", t)):
+        sys.exit("make_phaistos.py: the street names the other app")
+    left = NP.check(t)
+    if left:
+        for what, at in left[:20]:
+            log("  purple left in the street: %s at %d: %s" % (what, at, re.sub(B64, "<b64>", t[max(0, at - 80):at + 60]).replace("\n", " ")[:200]))
+        sys.exit("make_phaistos.py: %d purples left in the street; Phaistos is not written" % len(left))
+    css = '<style id="r447-css">'
+    if s.count(css) != 1:
+        sys.exit("make_phaistos.py: the street's key (modules/r447.js) is not in the Gift edition once")
+    if 'id="ing-scene-babylon"' in s:
+        sys.exit("make_phaistos.py: the Gift edition names a street already")
+    i = s.find(css)
+    place = ('<script type="text/plain" id="ing-scene-babylon" data-size="%d" data-sha256="%s" data-carried-from="babylon.html.gz"></script>\n'
+             % (sj["size"], sj["sha256"]))
+    log("  the street of Babylon: Phaistos's own copy (%d KB, %d KB compressed), no purple in it by Day or by Night, named before its key"
+        % (len(raw) // 1024, len(open(os.path.join(d, "babylon.html.gz"), "rb").read()) // 1024))
+    return s[:i] + place + s[i:]
 
 
 def build(gift, out, key="phi", log=print):
@@ -1111,6 +1149,7 @@ def build(gift, out, key="phi", log=print):
         if hit:
             sys.exit("make_phaistos.py: %s is named in the app (%r); Phaistos carries nothing of hers"
                      % (w, src[max(0, hit.start() - 60):hit.start() + 40]))
+    s = street(s, log)
     gl = quiet_check(s)
     if gl:
         for what, at in gl[:20]:
@@ -1122,9 +1161,21 @@ def build(gift, out, key="phi", log=print):
             log("  purple left: %s at %d: %s" % (what, at, re.sub(B64, "<b64>", s[max(0, at - 80):at + 60]).replace("\n", " ")[:200]))
         sys.exit("make_phaistos.py: %d purples left; Phaistos is not written" % len(left))
     log("no purple left: every colour written and every picture read again")
-    open(out, "w", encoding="utf-8").write(s)
-    h = hashlib.sha256(s.encode("utf-8")).hexdigest()
-    print("Phaistos %s from the Gift edition of Ingenium %s: %s, %d bytes, sha256 %s, logo %s" % (VERSION, v, out, len(s.encode("utf-8")), h, L["name"]))
+    # 3.47: the page in the repositories' form, the street beside it (carried.py); the page the apps carry is the two made whole again,
+    # and that is the page whose fingerprint is printed (BUILD_INFO's), as every Phaistos build before 3.47 printed its one page's
+    import carried as CR   # noqa: E402  (source/build/carried.py: the same code as tools/carried.py in each Phaistos repository, whose words name no other app)
+    rep, files = CR.split(s, base=os.path.join(HERE, "scenes"))
+    if [n for n, _ in files] != ["carried-ing-scene-babylon.txt"]:
+        sys.exit("make_phaistos.py: the page would carry beside it %s, not the street alone" % [n for n, _ in files])
+    if len(rep.encode("utf-8")) > 100 * 1000 * 1000:
+        sys.exit("make_phaistos.py: the page alone is %d bytes, too near GitHub's limit for one file" % len(rep.encode("utf-8")))
+    whole = CR.whole(rep, dict(files))
+    open(out, "w", encoding="utf-8").write(rep)
+    CR.write(os.path.dirname(os.path.abspath(out)), files)
+    h = hashlib.sha256(whole.encode("utf-8")).hexdigest()
+    log("  the page %d bytes, with the street beside it (%s, %d bytes); made whole, %d bytes"
+        % (len(rep.encode("utf-8")), files[0][0], len(files[0][1]), len(whole.encode("utf-8"))))
+    print("Phaistos %s from the Gift edition of Ingenium %s: %s, %d bytes whole, sha256 %s, logo %s" % (VERSION, v, out, len(whole.encode("utf-8")), h, L["name"]))
     return h
 
 

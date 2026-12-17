@@ -1,4 +1,4 @@
-// Ingenium 8.54 and Phaistos 3.47 (17 December 2026): four new papers, White, Light grey, Dark grey and Black. Her words (14 December
+// Ingenium 8.56 and Phaistos 3.48 (17 December 2026; written for 8.54 and 3.47, numbers another session took first): four new papers, White, Light grey, Dark grey and Black. Her words (14 December
 // 2026): "I want you to add a white, light grey, dark grey, and black colour shades to the sticky notes colour shades on all of my apps's
 // Schedae panel ... I want those colour shades shown on both Day and Night mode inside of my apps". On 17 December she asked: "please only
 // show the dark colour shades of the sticky notes on Night mode and keep the light ones on Day mode." So by day each paper wears its own
@@ -58,7 +58,14 @@ async function open(b, pal) {
   if (pal) await ctx.addInitScript(v => { try { localStorage.setItem('phx-pal', v); } catch (e) {} }, pal);
   await p.goto(URL_, { timeout: 600000 }); await p.waitForFunction(() => window.__ingReady === true, null, { timeout: 600000 }); await sleep(1500);
   await p.evaluate(() => { const k = [...document.querySelectorAll('button')].find(x => x.textContent.trim() === 'Enter' && x.offsetParent); if (k) k.click(); try { tourEnd(); } catch (e) {} try { go('home'); } catch (e) {} });
-  await sleep(800); await p.evaluate(MEASURE);
+  await sleep(800);
+  // a new person's copy (Phaistos, or an Ingenium that is not the owner's) asks for the terms first; agree as she would (t_759 does the same)
+  if (await p.evaluate(() => !!document.querySelector('.tg-veil'))) {
+    await p.evaluate(() => { const t = document.getElementById('tgTick'); if (t && !t.checked) t.click(); }); await sleep(200);
+    await p.evaluate(() => { const a = document.getElementById('tgAgree'); if (a) a.click(); }); await sleep(900);
+  }
+  ok(await p.evaluate(() => !document.querySelector('.tg-veil')), 'the terms are agreed and nothing covers the page');
+  await p.evaluate(MEASURE);
   return { ctx, p, errs };
 }
 async function theme(p, t) { await p.evaluate(t => { state.theme = t; saveState(); applyTheme(); }, t); await sleep(500); }

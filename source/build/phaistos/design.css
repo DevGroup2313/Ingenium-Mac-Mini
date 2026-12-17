@@ -636,7 +636,7 @@ html body:not([data-theme="night"]) .sticky-note.sticky-note:not(#phx-z) .sn-hea
 html body:not([data-theme="night"]) .sticky-note.sticky-note:not(#phx-z) .sn-tool{--phx-own:1;color:#3d3d3d !important;-webkit-text-fill-color:#3d3d3d !important}
 html body:not([data-theme="night"]) .sticky-note.sticky-note:not(#phx-z) .sn-iconbtn:hover,html body:not([data-theme="night"]) .sticky-note.sticky-note:not(#phx-z) .sn-tool:hover{--phx-own:1;color:#000000 !important;-webkit-text-fill-color:#000000 !important}
 html body:not([data-theme="night"]) .sticky-note.sticky-note:not(#phx-z) .sn-body:empty:before{--phx-own:1;color:rgba(20,20,20,.42) !important;-webkit-text-fill-color:rgba(20,20,20,.42) !important}
-/* 3.47: four plain papers. By day each wears its own shade; by night each turns to its own dark twin (make_phaistos.py PAPERS): White
+/* 3.48: four plain papers. By day each wears its own shade; by night each turns to its own dark twin (make_phaistos.py PAPERS): White
    becomes Moonstone, Light grey Pewter and Dark grey Graphite, and Black stays a true black. Her words (17 December 2026): "please only
    show the dark colour shades of the sticky notes on Night mode and keep the light ones on Day mode." By day White and Light grey keep
    Phaistos's own black writing (its day rules above); by night Pewter and Graphite take Phaistos's own night writing, as every other

@@ -1,12 +1,12 @@
 <style id="r448-css">
-/* ============ R448 · FOUR NEW PAPERS: WHITE, LIGHT GREY, DARK GREY AND BLACK (Ingenium 8.54, 17 December 2026) ============
+/* ============ R448 · FOUR NEW PAPERS: WHITE, LIGHT GREY, DARK GREY AND BLACK (Ingenium 8.56, 17 December 2026) ============
    Her words (14 December 2026): "I want you to add a white, light grey, dark grey, and black colour shades to the sticky notes colour
    shades on all of my apps's Schedae panel. I have made this request many times and I really want to see it done. I want those colour
    shades shown on both Day and Night mode inside of my apps." On the preview she first chose B (each paper keeps its day shade by
    night). On 17 December she asked instead: "please only show the dark colour shades of the sticky notes on Night mode and keep the
    light ones on Day mode." So by night each paper turns to its own dark twin, as every other paper already does: White becomes
    Moonstone, Light grey becomes Pewter and Dark grey becomes Graphite, and Black stays a true black.
-   The papers themselves (their faces, dots, names and night map) are set in build_page.py (8.54). These rules give each its writing:
+   The papers themselves (their faces, dots, names and night map) are set in build_page.py (8.56). These rules give each its writing:
    - by day, Dark grey carries light writing and light keys (the night notes' own cream ink);
    - by night, Pewter and Graphite carry the night notes' own writing, as every other paper does;
    - White and Black by day, and Moonstone and Black by night, are neutral throughout, with no tint at all: White carries black writing

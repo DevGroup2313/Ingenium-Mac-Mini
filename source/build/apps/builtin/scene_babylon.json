@@ -1,0 +1,9 @@
+{
+ "key": "babylon",
+ "title": "A street of Babylon, live",
+ "made": "2026-12-17",
+ "note": "the live street of the 13 December preview (three.js, Cycles light baked by Day and by Night), packed for an app by pack_page.py --mode app; carried beside the master page as ing-scene-babylon and opened from the Quiet Screen (modules/r447.js); 8.55: the Night light set from the start (a street opened while the app showed Night came out too bright), and each picture kept once (pack_page.py)",
+ "size": 14477778,
+ "sha256": "0afd0a07bef4e6f6932dbf40d75bc4a606f2e585281a47a355adc145db45e290",
+ "gz": 10271952
+}
