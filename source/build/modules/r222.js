@@ -282,6 +282,7 @@ function help(){var P=W.IngHelp&&IngHelp.pages;if(!P||typeof P!=="object")return
 /* ================= 5. the Guide: what is new, Folders, the Career Studio, the models ================= */
 var NEW=[
   ["8.56", "Four new papers for your notes: White, Light grey, Dark grey and Black. Choose them from a note's menu (⋯). By day each wears its own shade. By night each turns to its own dark twin, as every other paper does: White becomes Moonstone, Light grey becomes Pewter, Dark grey becomes Graphite, and Black stays black. White is a true white and Black a true black, with no tint in the paper or in the writing."],
+  ["8.56", "Your app library carries Phaistos 3.48 and Clavis 201, each with the same four new papers for its notes.", "master"],
   ["8.55", "The street of Babylon, opened while Ingenium shows Night, is no longer too bright: it now takes the same night light from the start as when the look turns to Night while you walk in it.", "master"],
   ["8.55", "Your app library carries Phaistos 3.47, with its own street of Babylon on its Quiet Screen.", "master"],
   ["8.55", "A record of every opening now lists each opening, wrong password and sign-in in the order they happened, the newest first. Before, a sign-in after a lock could be listed below the opening and the wrong passwords that came before it."],
