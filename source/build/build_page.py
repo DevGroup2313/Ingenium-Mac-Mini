@@ -2011,6 +2011,24 @@ for _k in [k for k in _bi if k not in ("forge", "inkwell", "cd", "lakay", "clavi
     _raw = None
     _apps += '<script type="text/plain" id="ing-builtin-%s" data-carried-from="%s.html.gz"></script>\n' % (_k, _k)
     print("built-in %s is carried beside the page (carried.py)" % _k)
+# ---- 8.54 (17 December 2026): the street of Babylon, live, opened from the Quiet Screen (modules/r447.js). Her words (14 December 2026):
+#      "finally push the live interactive 3D rendition of Babylon and everything else from your latest previews into the app". Like Phaistos
+#      it never rides inside the page: it is named here with nothing in it, and carried.py makes its file beside the page
+#      (carried-ing-scene-babylon.txt) from apps/builtin/scene_babylon.html.gz; the page reads it only when the street is first opened, and
+#      checks it then against the size and SHA-256 named here (apps/builtin/scene_babylon.json). Only where her apps ride (the master
+#      edition), so the other editions and Phaistos carry neither the street nor its key. ----
+if _bi:
+    _sm = json.load(open(os.path.join(HERE, "apps", "builtin", "scene_babylon.json")))
+    _sp = os.path.join(HERE, "apps", "builtin", "scene_babylon.html.gz")
+    if not os.path.exists(_sp):
+        sys.exit("the street of Babylon: apps/builtin/scene_babylon.json names it, and apps/builtin/scene_babylon.html.gz is not there")
+    _raw = _gz.decompress(open(_sp, "rb").read())
+    if len(_raw) != _sm["size"] or _hl.sha256(_raw).hexdigest() != _sm["sha256"]:
+        sys.exit("the street of Babylon: its size or fingerprint does not match apps/builtin/scene_babylon.json")
+    _raw = None
+    _apps += ('<script type="text/plain" id="ing-scene-babylon" data-size="%d" data-sha256="%s" data-carried-from="scene_babylon.html.gz"></script>\n'
+              % (_sm["size"], _sm["sha256"]))
+    print("the street of Babylon is carried beside the page (carried.py), %.1f MB, for the Quiet Screen" % (_sm["size"] / 1e6))
 if _self_carried:  # the code that puts a copy back (pako's deflate and self_copy.js), read by modules/r275.js
     import self_copy as _sc
     _apps += '<script type="text/plain" id="ing-self-copy-src">' + _sc.source() + '</script>\n'
