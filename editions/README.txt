@@ -1,4 +1,4 @@
-Ingenium 8.54 (17 December 2026): the other editions
+Ingenium 8.56 (17 December 2026): the other editions
 ====================================================
 
 Each file is the whole app in one page: open it in a browser, or give it to Fabrica, Build or a kit to make
@@ -21,6 +21,6 @@ ingenium_demo.html   Home, Chat, Code, Folders, Memoria, Focus, Models, Blend, B
 Every edition keeps the copyright line and the licence (LICENCE.txt).
 
 Fingerprints (SHA-256). A copy whose fingerprint differs is not the owner's release:
-  941a389e76a38fc486afcdd349b0ef0ad02b3880b96598f97195da09b8e695ca  ingenium_full.html (68053263 bytes)
-  40cd6d4d100942b1609d4592e48387335a4a7b0eb5a92b3825df46c0b0c4f093  ingenium_gift.html (50174472 bytes)
-  400210c503ab59786d54233a35ad82876b6383d27ddc91dde793be32cd024269  ingenium_demo.html (50174472 bytes)
+  bf42faf27003dae2e347f385a87add01a6a5e83118d7d9c93d674ee5bb4adcca  ingenium_full.html (68081487 bytes)
+  54efede352075abb1610ea8a19f707bcee590e354541774430d7def251927e71  ingenium_gift.html (50191348 bytes)
+  6f9ef8045b61071df3cdcbe28be8f982f82a39d766b7ff99399dbf7b6ba044ff  ingenium_demo.html (50191348 bytes)
