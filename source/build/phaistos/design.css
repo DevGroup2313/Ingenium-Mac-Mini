@@ -643,6 +643,9 @@ html body:not([data-theme="night"]) .sticky-note.sticky-note:not(#phx-z) .sn-bod
    paper does. */
 /* Light grey by day: the hint in an empty note a touch deeper, so it reads as the hint does on Phaistos's own papers */
 html[data-phx-pal] body:not([data-theme="night"]) .sticky-note.sticky-note:not(#phx-z)[data-sn-paper="lightgrey"] .sn-body:empty::before{--phx-own:1;color:rgba(20,20,20,.46) !important;-webkit-text-fill-color:rgba(20,20,20,.46) !important}
+/* 3.49: Dark grey by day: the hint in an empty note a touch brighter (2.39 to 1 in 3.48; now 2.67 to 1, as the hint reads on Phaistos's
+   own first paper), in Sky and in Blush */
+html[data-phx-pal] body:not([data-theme="night"]) .sticky-note.sticky-note:not(#phx-z)[data-sn-paper="darkgrey"] .sn-body:empty::before{--phx-own:1;color:rgba(232,220,192,.48) !important;-webkit-text-fill-color:rgba(232,220,192,.48) !important}
 /* White truly white and Black truly black, with no tint. Her words (17 December 2026): "The white sticky notes do not look white at
    all.", "Neither does the black sticky notes." and "These colours do not look right, the white and black colours look tinted and off.
    I want them fixed on all of the apps please." White by day: a head that is a whisper of grey (not a blue-grey), its rule and corner
@@ -794,9 +797,12 @@ html body #schedaePanel .gem-go.newnote:not(#phx-z),html body .gem-go.newnote:no
   text-shadow:0 1px 0 rgba(0,0,0,.55),0 -1px 0 rgba(255,255,255,.14),0 2px 3px rgba(0,0,0,.4) !important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 1px 0 rgba(12,18,26,.55),0 3px 4px rgba(12,18,26,.4),0 7px 11px rgba(12,18,26,.28),
     0 13px 20px rgba(12,18,26,.2),0 22px 34px rgba(12,18,26,.12) !important;
-  transition:transform .09s cubic-bezier(.34,1.3,.64,1),box-shadow .09s ease,filter .12s ease !important;transform:none}
+  transition:transform .09s cubic-bezier(.34,1.3,.64,1),box-shadow .09s ease,filter .12s ease !important}
 html body[data-theme="night"] #schedaePanel .gem-go.newnote:not(#phx-z),html body[data-theme="night"] .gem-go.newnote:not(#phx-z){--phx-own:1;background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgNjQiIHByZXNlcnZlQXNwZWN0UmF0aW89Im5vbmUiIHNoYXBlLXJlbmRlcmluZz0iY3Jpc3BFZGdlcyI+PHJlY3QgeD0iMTMiIHk9IjgiIHdpZHRoPSIyMTQiIGhlaWdodD0iNDgiIGZpbGw9IiM5MDZiMjciLz48cG9seWdvbiBwb2ludHM9IjAuMCwwLjAgODQuMywwLjAgODQuMyw4LjAgMTMuMCw4LjAiIGZpbGw9IiNkNmMxOTMiLz48cG9seWdvbiBwb2ludHM9IjAuMCw2NC4wIDg0LjMsNjQuMCA4NC4zLDU2LjAgMTMuMCw1Ni4wIiBmaWxsPSIjMzIyNTBkIi8+PHBvbHlnb24gcG9pbnRzPSI4NC4zLDAuMCAxNTUuNywwLjAgMTU1LjcsOC4wIDg0LjMsOC4wIiBmaWxsPSIjYzlhZjdmIi8+PHBvbHlnb24gcG9pbnRzPSI4NC4zLDY0LjAgMTU1LjcsNjQuMCAxNTUuNyw1Ni4wIDg0LjMsNTYuMCIgZmlsbD0iIzQwMmYxMSIvPjxwb2x5Z29uIHBvaW50cz0iMTU1LjcsMC4wIDI0MC4wLDAuMCAyMjcuMCw4LjAgMTU1LjcsOC4wIiBmaWxsPSIjZGZjZGEzIi8+PHBvbHlnb24gcG9pbnRzPSIxNTUuNyw2NC4wIDI0MC4wLDY0LjAgMjI3LjAsNTYuMCAxNTUuNyw1Ni4wIiBmaWxsPSIjMzYyODBlIi8+PHBvbHlnb24gcG9pbnRzPSIwLjAsMC4wIDEzLjAsOC4wIDEzLjAsNTYuMCAwLjAsNjQuMCIgZmlsbD0iI2I2OTQ1NSIvPjxwb2x5Z29uIHBvaW50cz0iMjQwLjAsMC4wIDIyNy4wLDguMCAyMjcuMCw1Ni4wIDI0MC4wLDY0LjAiIGZpbGw9IiMzYzJkMTAiLz48cmVjdCB4PSIxMyIgeT0iOCIgd2lkdGg9IjIxNCIgaGVpZ2h0PSI0OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmNmQ4IiBzdHJva2Utd2lkdGg9IjEiIG9wYWNpdHk9Ii4zMCIvPjxwb2x5Z29uIHBvaW50cz0iMC4wLDAuMCA0MC4wLDAuMCAzNy4wLDguMCAxMy4wLDguMCIgZmlsbD0iI2U4Yzc4NSIgb3BhY2l0eT0iMC4zMCIvPjxwb2x5Z29uIHBvaW50cz0iMjAwLjAsNjQuMCAyNDAuMCw2NC4wIDIyNy4wLDU2LjAgMjAzLjAsNTYuMCIgZmlsbD0iI2M5YTE1YSIgb3BhY2l0eT0iMC4yNiIvPjxwb2x5Z29uIHBvaW50cz0iMC4wLDAuMCAyNi4wLDAuMCAyMy4wLDguMCAxMy4wLDguMCIgZmlsbD0iI2ZmZjZkOCIgb3BhY2l0eT0iMC40MCIvPjxyZWN0IHdpZHRoPSIyNDAiIGhlaWdodD0iNjQiIGZpbGw9IiNjOThhM2EiIG9wYWNpdHk9Ii4wNTUiLz48L3N2Zz4=") !important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 1px 0 rgba(0,0,0,.7),0 2px 3px rgba(0,0,0,.55),0 5px 8px rgba(0,0,0,.45),0 10px 16px rgba(0,0,0,.32) !important}
+/* 3.49: at rest it sits on the panel. This rule carries no colour, so the Blush day twin that make_phaistos.py writes for the rule above
+   (its shadows have a blue-black tint) never holds the key down under the pointer, as it did in Blush by day in 3.48 */
+html body #schedaePanel .gem-go.newnote:not(#phx-z),html body .gem-go.newnote:not(#phx-z){transform:none}
 html body #schedaePanel .gem-go.newnote:not(#phx-z):hover,html body .gem-go.newnote:not(#phx-z):hover{--phx-own:1;transform:translateY(-4px);filter:brightness(1.08)}
 html body[data-theme="night"] #schedaePanel .gem-go.newnote:not(#phx-z):hover,html body[data-theme="night"] .gem-go.newnote:not(#phx-z):hover{--phx-own:1;filter:brightness(1.12)}
 html body #schedaePanel .gem-go.newnote:not(#phx-z):active,html body .gem-go.newnote:not(#phx-z):active{--phx-own:1;transform:translateY(0);transition-duration:.04s !important;
@@ -810,9 +816,11 @@ html body #schedaePanel .gem-go.newnote:not(#phx-z)::before,html body .gem-go.ne
   filter:drop-shadow(0 0 2px rgba(255,255,255,1)) drop-shadow(0 0 6px rgba(255,255,255,.95)) drop-shadow(0 0 12px rgba(255,250,232,.8)) drop-shadow(0 0 24px rgba(226,190,112,.7));
   opacity:1;animation:gemGlint 9.6s linear 4.2s infinite}
 html body[data-theme="night"] #schedaePanel .gem-go.newnote:not(#phx-z)::before,html body[data-theme="night"] .gem-go.newnote:not(#phx-z)::before{opacity:.8}
-body[data-motion="calm"] .gem-go.newnote:not(#phx-z)::before{opacity:.55;animation-duration:15s}
-body[data-motion="minimal"] .gem-go.newnote:not(#phx-z)::before{animation:none;background-size:0 0;opacity:0}
-body[data-motion="minimal"] .gem-go.newnote:not(#phx-z):hover{transform:none}
+/* 3.49: Calm and Minimal motion, written at a rank above the key's own rules (in 3.48 they ranked below them, so the glints and the
+   rise stayed as they are in full motion) */
+html body[data-motion="calm"] #schedaePanel .gem-go.newnote:not(#phx-z)::before,html body[data-motion="calm"] .gem-go.newnote:not(#phx-z)::before{opacity:.55;animation-duration:15s}
+html body[data-motion="minimal"] #schedaePanel .gem-go.newnote:not(#phx-z)::before,html body[data-motion="minimal"] .gem-go.newnote:not(#phx-z)::before{animation:none;background-size:0 0;opacity:0}
+html body[data-motion="minimal"] #schedaePanel .gem-go.newnote:not(#phx-z):hover,html body[data-motion="minimal"] .gem-go.newnote:not(#phx-z):hover{transform:none}
 html body #schedaePanel .gem-go.newnote:not(#phx-z)::after,html body .gem-go.newnote:not(#phx-z)::after{display:none !important}
 /* the Guide's and Settings's heads: the medallion shrinks with the card, never over the words (her words: "The 3D header of the Guide page
    is distorted, the 3D drawing is covering the paragraph on the header card, its the same for the Settings page") */

@@ -2,6 +2,14 @@
   "_about": "Phaistos's own What is new, newest first, in Phaistos's own words (it names no other app). make_phaistos.py puts it in place of the list the page it is made from carries, and makes nothing when the version it makes has no line here, or a line names a later version.",
   "lines": [
     [
+      "3.49",
+      "The New note key in Schedae now rises under the pointer in Blush by day too, as it does in Light blue and by night. When motion is set to Calm its star glints come more gently, and when it is set to Minimal the key keeps still."
+    ],
+    [
+      "3.49",
+      "In an empty Dark grey note by day, the faint hint that shows where to write reads a touch brighter, as the hint does on Phaistos’s other papers."
+    ],
+    [
       "3.48",
       "Four new papers for your notes: White, Light grey, Dark grey and Black. Choose them from a note’s menu (⋯). By day each wears its own shade. By night each turns to its own dark twin, as every other paper does: White becomes Moonstone, Light grey becomes Pewter, Dark grey becomes Graphite, and Black stays black. White is a true white and Black a true black, with no tint in the paper or in the writing."
     ],
