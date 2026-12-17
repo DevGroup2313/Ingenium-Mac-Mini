@@ -57,14 +57,23 @@ async function open(b, pal) {
   const errs = []; p.on('pageerror', e => errs.push(e.message.slice(0, 200)));
   if (pal) await ctx.addInitScript(v => { try { localStorage.setItem('phx-pal', v); } catch (e) {} }, pal);
   await p.goto(URL_, { timeout: 600000 }); await p.waitForFunction(() => window.__ingReady === true, null, { timeout: 600000 }); await sleep(1500);
-  await p.evaluate(() => { const k = [...document.querySelectorAll('button')].find(x => x.textContent.trim() === 'Enter' && x.offsetParent); if (k) k.click(); try { tourEnd(); } catch (e) {} try { go('home'); } catch (e) {} });
-  await sleep(800);
+  // the way in: the welcome's Enter key (#introEnter, as t_847 presses it) where it shows, else the orbit's own orb ("You: Opens straight
+  // away. Press to enter."), which is the way in on Phaistos's welcome, where the Enter key is not shown
+  const enter = () => p.evaluate(() => { const seen = e => { if (!e) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+    const k = [document.getElementById('introEnter'), ...document.querySelectorAll('button')].find(x => seen(x) && (x.id === 'introEnter' || /^(Enter|Come in)$/.test(x.textContent.trim())))
+      || [...document.querySelectorAll('#sioStage .sio-orb:not(.dim)')].find(seen);
+    if (k) k.click(); try { tourEnd(); } catch (e) {} try { go('home'); } catch (e) {} });
+  await enter(); await sleep(800);
   // a new person's copy (Phaistos, or an Ingenium that is not the owner's) asks for the terms first; agree as she would (t_759 does the same)
   if (await p.evaluate(() => !!document.querySelector('.tg-veil'))) {
     await p.evaluate(() => { const t = document.getElementById('tgTick'); if (t && !t.checked) t.click(); }); await sleep(200);
     await p.evaluate(() => { const a = document.getElementById('tgAgree'); if (a) a.click(); }); await sleep(900);
   }
-  ok(await p.evaluate(() => !document.querySelector('.tg-veil')), 'the terms are agreed and nothing covers the page');
+  // the welcome may still stand once the terms are agreed: Enter again
+  const covered = () => p.evaluate(() => { const st = document.getElementById('sioStage');
+    return !!document.querySelector('.tg-veil') || !!(st && document.body.classList.contains('sio-on') && getComputedStyle(st).display !== 'none' && getComputedStyle(st).visibility !== 'hidden'); });
+  for (let i = 0; i < 3 && await covered(); i++) { await enter(); await sleep(1200); }
+  ok(!(await covered()), 'the terms are agreed, the welcome is passed, and nothing covers the page');
   await p.evaluate(MEASURE);
   return { ctx, p, errs };
 }
