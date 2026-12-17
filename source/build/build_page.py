@@ -1870,13 +1870,13 @@ edit("""    '230,239,226': { p:'#213328', e:'#15221a', n:'Moss' }
 #      the menu or the Schedae panel. A dark paper by day keeps a faint warm lit edge, in place of the bright one a light paper has. ----
 edit('  {id:"heather", name:"Heather", night:"Dusk", bg:"linear-gradient(180deg, #ece8ee, #ddd7e1)"}];',
      '  {id:"heather", name:"Heather", night:"Dusk", bg:"linear-gradient(180deg, #ece8ee, #ddd7e1)"},\n'
-     '  {id:"white", name:"White", night:"White", bg:"linear-gradient(180deg, #ffffff, #eef0f2)"},\n'
+     '  {id:"white", name:"White", night:"White", bg:"linear-gradient(180deg, #ffffff, #fafafa)"},\n'
      '  {id:"lightgrey", name:"Light grey", night:"Light grey", bg:"linear-gradient(180deg, #e3e5e8, #d4d7dc)"},\n'
      '  {id:"darkgrey", name:"Dark grey", night:"Dark grey", bg:"linear-gradient(180deg, #4b4f56, #3e4249)"},\n'
-     '  {id:"black", name:"Black", night:"Black", bg:"linear-gradient(180deg, #202124, #151618)"}];',
+     '  {id:"black", name:"Black", night:"Black", bg:"linear-gradient(180deg, #0d0d0d, #000000)"}];',
      "8.54 four new papers: White, Light grey, Dark grey and Black")
 edit('wisteria:"#ebe2f5",hydrangea:"#e3e5f8",orchid:"#f5e2f0",heather:"#ece8ee"};',
-     'wisteria:"#ebe2f5",hydrangea:"#e3e5f8",orchid:"#f5e2f0",heather:"#ece8ee",white:"#ffffff",lightgrey:"#e3e5e8",darkgrey:"#4b4f56",black:"#202124"};',
+     'wisteria:"#ebe2f5",hydrangea:"#e3e5f8",orchid:"#f5e2f0",heather:"#ece8ee",white:"#ffffff",lightgrey:"#e3e5e8",darkgrey:"#4b4f56",black:"#0d0d0d"};',
      "8.54 the four new papers' flat faces")
 edit('wisteria:1,hydrangea:1,orchid:1,heather:1};',
      'wisteria:1,hydrangea:1,orchid:1,heather:1,white:1,lightgrey:1,darkgrey:1,black:1};',
@@ -1886,14 +1886,14 @@ edit(' body[data-theme="night"] [data-sn-col="heather"],body[data-theme="night"]
      ' body[data-theme="night"] [data-sn-col="white"],body[data-theme="night"] [data-paper-dot="white"]{background:#ffffff !important}'
      ' body[data-theme="night"] [data-sn-col="lightgrey"],body[data-theme="night"] [data-paper-dot="lightgrey"]{background:#e3e5e8 !important}'
      ' body[data-theme="night"] [data-sn-col="darkgrey"],body[data-theme="night"] [data-paper-dot="darkgrey"]{background:#4b4f56 !important}'
-     ' body[data-theme="night"] [data-sn-col="black"],body[data-theme="night"] [data-paper-dot="black"]{background:#202124 !important}',
+     ' body[data-theme="night"] [data-sn-col="black"],body[data-theme="night"] [data-paper-dot="black"]{background:#0d0d0d !important}',
      "8.54 the four new papers' dots by night keep their day shade")
 edit("""    '236,232,238': { p:'#2c2830', e:'#1c1920', n:'Dusk' }
   };""", """    '236,232,238': { p:'#2c2830', e:'#1c1920', n:'Dusk' },
-    '255,255,255': { p:'#ffffff', e:'#a8a8a8', n:'White', k:1 },
+    '255,255,255': { p:'#ffffff', e:'#e0e0e0', n:'White', k:1, g:'radial-gradient(circle at 34% 28%,rgba(255,255,255,1) 0%,rgba(255,255,255,0) 60%,rgba(0,0,0,.06) 100%)' },
     '227,229,232': { p:'#e3e5e8', e:'#969799', n:'Light grey', k:1 },
     '75,79,86': { p:'#4b4f56', e:'#323439', n:'Dark grey', k:1 },
-    '32,33,36': { p:'#202124', e:'#151618', n:'Black', k:1 }
+    '13,13,13': { p:'#0d0d0d', e:'#000000', n:'Black', k:1, g:'radial-gradient(circle at 34% 28%,rgba(255,255,255,.12) 0%,rgba(255,255,255,.04) 38%,rgba(255,255,255,0) 58%,rgba(0,0,0,.3) 100%)' }
   };""", "8.54 the four new papers keep their day shade by night")
 edit("""          var n = nightOf(st, true);
           if (!n) continue;""",
@@ -1908,6 +1908,17 @@ edit("""    return 'inset 0 2px 0 rgba(255,255,255,0.72), ' +
     return (dk ? 'inset 0 2px 0 rgba(255,246,228,0.16), inset 2px 0 0 rgba(255,246,228,0.08), '
                : 'inset 0 2px 0 rgba(255,255,255,0.72), inset 2px 0 0 rgba(255,255,255,0.42), ') +""",
      "8.54 a dark paper by day keeps a faint warm lit edge")
+# 8.54, the same day: White truly white and Black truly black. Her words (17 December 2026): "The white sticky notes do not look white at
+#      all." and "Neither does the black sticky notes." White's face was pure white, but its edges were a mid grey (the face taken down by
+#      a third), its head a blue-grey and its dot shaded grey; Black was a charcoal (#202124). Now White's edges are a pale grey and its
+#      dot stays white by night, and Black is a true black (#0d0d0d) whose dot keeps only a faint light. (Its head and its dot by day are
+#      set in modules/r448.js.)
+edit("""    var w2 = darken(face, 0.66);""",
+     """    var w2 = darken(face, 1) === 'rgb(255,255,255)' ? 'rgb(224,224,224)' : darken(face, 0.66);""",
+     "8.54 White's edges a pale grey, so the paper reads as white")
+edit("""          els[i].style.setProperty('background', 'radial-gradient(circle at 34% 28%,rgba(255,255,255,.34) 0%,rgba(255,255,255,.10) 38%,rgba(255,255,255,0) 58%,rgba(0,0,0,.22) 100%),' + n.p, 'important');""",
+     """          els[i].style.setProperty('background', (n.g || 'radial-gradient(circle at 34% 28%,rgba(255,255,255,.34) 0%,rgba(255,255,255,.10) 38%,rgba(255,255,255,0) 58%,rgba(0,0,0,.22) 100%)') + ',' + n.p, 'important');""",
+     "8.54 White's and Black's dots by night keep their own light")
 
 for old, new, label, times in EDITS:
     n = out.count(old)

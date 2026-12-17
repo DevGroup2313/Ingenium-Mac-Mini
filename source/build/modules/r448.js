@@ -89,4 +89,33 @@ html body[data-theme="night"] .sticky-note.sticky-note:not(#sn-z)[data-sn-paper=
    (Phaistos sets its own) */
 html:not([data-phx-pal]) body:not([data-theme="night"]) .sticky-note.sticky-note:not(#sn-z)[data-sn-paper="lightgrey"] .sn-body:empty::before,
 html:not([data-phx-pal]) body[data-theme="night"] .sticky-note.sticky-note:not(#sn-z)[data-sn-paper="lightgrey"] .sn-body:empty::before{color:rgba(74,63,30,.5) !important;-webkit-text-fill-color:rgba(74,63,30,.5) !important}
+/* White truly white and Black truly black, by day and by night. Her words (17 December 2026): "The white sticky notes do not look white
+   at all." and "Neither does the black sticky notes." White's face was pure white, but its head was a blue-grey, its edges a mid grey
+   and its dot shaded grey; Black was a charcoal. Now White's head is a whisper of grey, its rule and corner pale and its dot white with
+   a fine ring; Black (build_page.py: #0d0d0d) has a head with only a whisper of light, and its dot only a faint gleam. */
+html body:not([data-theme="night"]) .sticky-note.sticky-note:not(#sn-z)[data-sn-paper="white"] .sn-head,
+html body[data-theme="night"] .sticky-note.sticky-note:not(#sn-z)[data-sn-paper="white"] .sn-head{background:rgba(0,0,0,.025) !important}
+html body:not([data-theme="night"]) .sticky-note.sticky-note:not(#sn-z)[data-sn-paper="white"] .sn-tools,
+html body[data-theme="night"] .sticky-note.sticky-note:not(#sn-z)[data-sn-paper="white"] .sn-tools{border-top-color:rgba(0,0,0,.08) !important}
+html body:not([data-theme="night"]) .sticky-note.sticky-note:not(#sn-z)[data-sn-paper="white"] .sn-resize,
+html body[data-theme="night"] .sticky-note.sticky-note:not(#sn-z)[data-sn-paper="white"] .sn-resize{background:linear-gradient(135deg,transparent 50%,rgba(0,0,0,.14) 50%) !important}
+html body:not([data-theme="night"]) .sticky-note.sticky-note:not(#sn-z)[data-sn-paper="black"] .sn-head,
+html body[data-theme="night"] .sticky-note.sticky-note:not(#sn-z)[data-sn-paper="black"] .sn-head{background:rgba(255,255,255,.035) !important}
+/* the dots: White by day, at rest and under the pointer */
+html body:not([data-theme="night"]) .sn-dot[data-sn-col="white"]:not(:active),
+html body:not([data-theme="night"]) #schedaePanel .sch-dot[data-paper-dot="white"]{box-shadow:inset 0 0 0 1px rgba(0,0,0,.13),inset 0 -1.5px 1.5px rgba(0,0,0,.05),0 2px 0 rgba(40,20,70,.14),0 3px 6px rgba(40,20,70,.11)}
+html body:not([data-theme="night"]) .sn-dot[data-sn-col="white"]:hover:not(:active){box-shadow:inset 0 0 0 1px rgba(0,0,0,.13),inset 0 -1.5px 1.5px rgba(0,0,0,.05),0 3.5px 0 rgba(40,20,70,.14),0 6px 10px rgba(40,20,70,.13)}
+/* White by night: its ring and shading pale, so the dot stays white; the chosen dot keeps its lilac ring */
+html body[data-theme="night"] .sn-dot[data-sn-col="white"]:not(.sel):not(:active),
+html body[data-theme="night"] #schedaePanel .sch-dot[data-paper-dot="white"]{box-shadow:inset 0 0 0 1px rgba(0,0,0,.10),inset 0 -1.5px 1.5px rgba(0,0,0,.06),0 2px 0 rgba(0,0,0,.45),0 3px 6px rgba(0,0,0,.3)}
+html body[data-theme="night"] .sn-dot[data-sn-col="white"]:hover:not(.sel):not(:active){box-shadow:inset 0 0 0 1px rgba(0,0,0,.10),inset 0 -1.5px 1.5px rgba(0,0,0,.06),0 3.5px 0 rgba(0,0,0,.42),0 6px 10px rgba(0,0,0,.32)}
+html body[data-theme="night"] .sn-menu .sn-dot.sel[data-sn-col="white"]{box-shadow:0 0 0 2px #a98be0,inset 0 -1.5px 1.5px rgba(0,0,0,.06),0 2px 0 rgba(0,0,0,.62),0 4px 8px rgba(0,0,0,.5)}
+/* Black by day: only a faint gleam along its top, so the dot reads as black */
+html body:not([data-theme="night"]) .sn-dot[data-sn-col="black"]:not(:active),
+html body:not([data-theme="night"]) #schedaePanel .sch-dot[data-paper-dot="black"]{box-shadow:inset 0 1px 1px rgba(255,255,255,.16),inset 0 -2px 2px rgba(0,0,0,.4),0 2px 0 rgba(40,20,70,.16),0 3px 6px rgba(40,20,70,.12)}
+html body:not([data-theme="night"]) .sn-dot[data-sn-col="black"]:hover:not(:active){box-shadow:inset 0 1px 1px rgba(255,255,255,.18),inset 0 -2px 2px rgba(0,0,0,.4),0 3.5px 0 rgba(40,20,70,.15),0 6px 10px rgba(40,20,70,.14)}
+/* Black by night: its fine light ring kept, so it shows on the dark menu, with a fainter gleam */
+html body[data-theme="night"] .sn-dot[data-sn-col="black"]:not(.sel):not(:active),
+html body[data-theme="night"] #schedaePanel .sch-dot[data-paper-dot="black"]{box-shadow:inset 0 0 0 1px rgba(255,246,228,.30),inset 0 1px 1px rgba(255,255,255,.10),inset 0 -2px 2px rgba(0,0,0,.35),0 2px 0 rgba(0,0,0,.45),0 3px 6px rgba(0,0,0,.3)}
+html body[data-theme="night"] .sn-menu .sn-dot.sel[data-sn-col="black"]{box-shadow:0 0 0 2px #a98be0,inset 0 1px 1px rgba(255,255,255,.12),inset 0 -2px 3px rgba(0,0,0,.45),0 2px 0 rgba(0,0,0,.62),0 4px 8px rgba(0,0,0,.5)}
 </style>

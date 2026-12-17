@@ -4,12 +4,14 @@
 // paper keeps its day shade by night. A note is made on each paper (one with writing, one empty), by day and by night (Phaistos: in Sky
 // and in Blush), and what she sees is measured: the paper, its writing, its keys (at rest and under the pointer), the hint in an empty
 // note, the paper dots in the note's menu and in the Schedae list, the way back from Night to Day, and the paper kept after a reload.
+// The same day she wrote: "The white sticky notes do not look white at all." and "Neither does the black sticky notes." So White's head
+// and edges are checked to be white or nearly so, and its dot by night free of the grey rim; Black's face, head and dot to be black.
 //   node rig/t_854_papers.js <page url> <out folder> [ing|phx]
 const pw = require('/opt/node-tools/node_modules/playwright'); const fs = require('fs');
 const [URL_, OUT, KIT = 'ing'] = process.argv.slice(2); fs.mkdirSync(OUT, { recursive: true });
 let pass = 0, fail = 0; const ok = (c, m, d) => { console.log((c ? 'PASS ' : 'FAIL ') + m + (c || d === undefined ? '' : '  ' + JSON.stringify(d).slice(0, 700))); c ? pass++ : fail++; };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const NEW = [['white', '#ffffff', 'White'], ['lightgrey', '#e3e5e8', 'Light grey'], ['darkgrey', '#4b4f56', 'Dark grey'], ['black', '#202124', 'Black']];
+const NEW = [['white', '#ffffff', 'White'], ['lightgrey', '#e3e5e8', 'Light grey'], ['darkgrey', '#4b4f56', 'Dark grey'], ['black', '#0d0d0d', 'Black']];
 const hexRgb = h => 'rgb(' + [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)).join(', ') + ')';
 
 // the page's side of the measuring: colours as she sees them, laid over the paper they sit on
@@ -31,7 +33,8 @@ const MEASURE = () => {
       ink: getComputedStyle(body).webkitTextFillColor, inkR: ratio(ink(body), face), boldR: b ? ratio(ink(b), face) : null,
       key: getComputedStyle(btn).webkitTextFillColor, keyR: ratio(ink(btn), over(btnBg, headFace)),
       tool: getComputedStyle(tool).webkitTextFillColor, toolR: ratio(ink(tool), over(parse(getComputedStyle(tool).backgroundColor) || [0, 0, 0, 0], face)),
-      hint: body.textContent ? null : (ph ? ratio(over(ph, face), face) : null), empty: !body.textContent
+      hint: body.textContent ? null : (ph ? ratio(over(ph, face), face) : null), empty: !body.textContent,
+      headRgb: headFace.slice(0, 3).map(Math.round)
     };
   };
   window.__pkey = function (el, card) {   // a key under the pointer: its lettering over its own lit face, over the head, over the paper
@@ -83,6 +86,15 @@ async function look(p, look, tag) {
     ok(night ? sh.includes('rgba(255,246,228,0.1)') && sh.includes('rgba(0,0,0,0.55)')
              : (dark ? sh.includes('rgba(255,246,228,0.16)') && !sh.includes('rgba(255,255,255,0.72)') : sh.includes('rgba(255,255,255,0.72)')),
        `${tag}: ${name}: its edges are the ${night ? "night's seat" : (dark ? "faint warm lit edge of a dark paper" : "bright lit edge of a light paper")}`, w.shadow);
+    // White truly white and Black truly black: White's head a whisper of grey and its edges pale; Black's face and head black
+    if (id === 'white') {
+      const hd = w.headRgb, pale = /rgb\(224,224,224\)|#e0e0e0/i.test(sh);
+      ok(Math.min(...hd) >= 245 && Math.max(...hd) - Math.min(...hd) <= 3 && pale, `${tag}: White looks white: its head ${JSON.stringify(hd)} and its edges pale`, { hd, sh });
+    }
+    if (id === 'black') {
+      const hd = w.headRgb;
+      ok(w.face === 'rgb(13, 13, 13)' && Math.max(...hd) <= 24, `${tag}: Black looks black: its face ${w.face}, its head ${JSON.stringify(hd)}`, { hd, face: w.face });
+    }
     // a key under the pointer
     const sel = '.sticky-note[data-sn-id="t854-w-' + id + '"] .sn-iconbtn';
     await p.hover(sel); await sleep(250);
@@ -105,6 +117,11 @@ async function dots(p, look, tag) {
     const d = all.find(x => x.id === id) || {};
     ok(d.title === name && (night ? (d.bg === hexRgb(top) && /radial-gradient/.test(d.img)) : d.img.indexOf(hexRgb(top)) >= 0),
        `${tag}: ${name}'s dot shows its own shade${night ? ', lit from above' : ''}, named "${name}"`, d);
+  }
+  if (night) {   // White's dot keeps no grey rim by night, and Black's gleam is faint
+    const wd = all.find(x => x.id === 'white') || {}, bd = all.find(x => x.id === 'black') || {};
+    ok(!/rgba\(0, 0, 0, 0\.22\)/.test(wd.img || '') && /rgb\(255, 255, 255\) 0%/.test(wd.img || ''), `${tag}: White's dot stays white by night`, wd.img);
+    ok(/rgba\(255, 255, 255, 0\.12\) 0%/.test(bd.img || ''), `${tag}: Black's dot keeps only a faint gleam by night`, bd.img);
   }
   if (!night) {
     const lost = all.filter(d => d.fix || d.img.indexOf(hexRgb(d.top)) < 0);

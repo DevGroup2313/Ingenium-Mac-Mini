@@ -554,11 +554,17 @@ PAPERS = [  # id, day name, night name, day top, day foot, night face, night edg
     # my apps"). Her choice on the preview, B: each keeps its day shade by night, so its night name is its day name, and its night edge is
     # its own face taken down, as the page's note dress takes it by day. The writing on each is set by the page it is made from (White and
     # Light grey dark, Dark grey and Black light), and by night White and Light grey take Phaistos's own black writing (design.css)
-    ("white", "White", "White", "#ffffff", "#eef0f2", "#ffffff", "#a8a8a8"),
+    # (the same day, her words: "The white sticky notes do not look white at all." and "Neither does the black sticky notes." White's foot
+    # and edge are now pale and neutral, not a blue-grey and a mid grey; Black is a true black, #0d0d0d, not a charcoal)
+    ("white", "White", "White", "#ffffff", "#fafafa", "#ffffff", "#e0e0e0"),
     ("lightgrey", "Light grey", "Light grey", "#e3e5e8", "#d4d7dc", "#e3e5e8", "#969799"),
     ("darkgrey", "Dark grey", "Dark grey", "#4b4f56", "#3e4249", "#4b4f56", "#323439"),
-    ("black", "Black", "Black", "#202124", "#151618", "#202124", "#151618")]
+    ("black", "Black", "Black", "#0d0d0d", "#000000", "#0d0d0d", "#000000")]
 KEEP_SHADE = ("white", "lightgrey", "darkgrey", "black")   # 3.47: the papers that keep their day shade by night (k:1 in the night map)
+# 3.47: the light a paper dot catches by night, where it is not the night papers' own: White's dot stays white (no grey rim), Black's
+# keeps only a faint gleam (as Ingenium's build_page.py 8.54)
+GLEAM = {"white": "radial-gradient(circle at 34% 28%,rgba(255,255,255,1) 0%,rgba(255,255,255,0) 60%,rgba(0,0,0,.06) 100%)",
+         "black": "radial-gradient(circle at 34% 28%,rgba(255,255,255,.12) 0%,rgba(255,255,255,.04) 38%,rgba(255,255,255,0) 58%,rgba(0,0,0,.3) 100%)"}
 PURPLE_OK = ("lavender", "wisteria", "hydrangea", "orchid")   # the papers she asked for in purple's hues, by name
 
 
@@ -570,7 +576,8 @@ def papers(s, log):
     flat = "var STICKY_FLAT={" + ",".join('%s:"%s"' % (i, t) for i, _, _, t, _, _, _ in PAPERS) + "};"
     s, n2 = re.subn(r"var STICKY_FLAT=\{[^}]*\};", lambda m: flat, s, count=1)
     # 3.47: a paper that keeps its day shade is marked (k:1), so the night dress takes it only on a note or a paper dot
-    day = "var DAY = {\n" + ",\n".join("    '%s': { p:'%s', e:'%s', n:'%s'%s }" % (rgbt(t), p_, e, b, ", k:1" if i in KEEP_SHADE else "")
+    day = "var DAY = {\n" + ",\n".join("    '%s': { p:'%s', e:'%s', n:'%s'%s%s }" % (rgbt(t), p_, e, b, ", k:1" if i in KEEP_SHADE else "",
+                                                                                ", g:'%s'" % GLEAM[i] if i in GLEAM else "")
                                         for i, a, b, t, f, p_, e in PAPERS) + "\n  };"
     s, n3 = re.subn(r"var DAY = \{\n    '[0-9,]+': \{ p:[\s\S]*?\n  \};", lambda m: day, s, count=1)
     night = {i: p_ for i, _, _, _, _, p_, _ in PAPERS}
