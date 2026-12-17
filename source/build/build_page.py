@@ -1861,6 +1861,54 @@ edit("""    '230,239,226': { p:'#213328', e:'#15221a', n:'Moss' }
     '236,232,238': { p:'#2c2830', e:'#1c1920', n:'Dusk' }
   };""", "8.20 the four papers' night faces when the night comes")
 
+# ---- 8.54 (17 December 2026): four new papers, White, Light grey, Dark grey and Black. Her words of 14 December: "I want you to add a
+#      white, light grey, dark grey, and black colour shades to the sticky notes colour shades on all of my apps's Schedae panel. I have
+#      made this request many times and I really want to see it done. I want those colour shades shown on both Day and Night mode inside
+#      of my apps." Her choice on the preview, B: each paper keeps its day shade by night, so its night name is its day name. White and
+#      Light grey keep dark writing in both looks; Dark grey and Black carry light writing in both looks (modules/r448.js). The night map
+#      marks the four (k:1), so the night dress takes them only on a note or a paper dot, and never on another white or grey gradient in
+#      the menu or the Schedae panel. A dark paper by day keeps a faint warm lit edge, in place of the bright one a light paper has. ----
+edit('  {id:"heather", name:"Heather", night:"Dusk", bg:"linear-gradient(180deg, #ece8ee, #ddd7e1)"}];',
+     '  {id:"heather", name:"Heather", night:"Dusk", bg:"linear-gradient(180deg, #ece8ee, #ddd7e1)"},\n'
+     '  {id:"white", name:"White", night:"White", bg:"linear-gradient(180deg, #ffffff, #eef0f2)"},\n'
+     '  {id:"lightgrey", name:"Light grey", night:"Light grey", bg:"linear-gradient(180deg, #e3e5e8, #d4d7dc)"},\n'
+     '  {id:"darkgrey", name:"Dark grey", night:"Dark grey", bg:"linear-gradient(180deg, #4b4f56, #3e4249)"},\n'
+     '  {id:"black", name:"Black", night:"Black", bg:"linear-gradient(180deg, #202124, #151618)"}];',
+     "8.54 four new papers: White, Light grey, Dark grey and Black")
+edit('wisteria:"#ebe2f5",hydrangea:"#e3e5f8",orchid:"#f5e2f0",heather:"#ece8ee"};',
+     'wisteria:"#ebe2f5",hydrangea:"#e3e5f8",orchid:"#f5e2f0",heather:"#ece8ee",white:"#ffffff",lightgrey:"#e3e5e8",darkgrey:"#4b4f56",black:"#202124"};',
+     "8.54 the four new papers' flat faces")
+edit('wisteria:1,hydrangea:1,orchid:1,heather:1};',
+     'wisteria:1,hydrangea:1,orchid:1,heather:1,white:1,lightgrey:1,darkgrey:1,black:1};',
+     "8.54 a note keeps its new paper when the app opens again")
+edit(' body[data-theme="night"] [data-sn-col="heather"],body[data-theme="night"] [data-paper-dot="heather"]{background:#2c2830 !important}',
+     ' body[data-theme="night"] [data-sn-col="heather"],body[data-theme="night"] [data-paper-dot="heather"]{background:#2c2830 !important}'
+     ' body[data-theme="night"] [data-sn-col="white"],body[data-theme="night"] [data-paper-dot="white"]{background:#ffffff !important}'
+     ' body[data-theme="night"] [data-sn-col="lightgrey"],body[data-theme="night"] [data-paper-dot="lightgrey"]{background:#e3e5e8 !important}'
+     ' body[data-theme="night"] [data-sn-col="darkgrey"],body[data-theme="night"] [data-paper-dot="darkgrey"]{background:#4b4f56 !important}'
+     ' body[data-theme="night"] [data-sn-col="black"],body[data-theme="night"] [data-paper-dot="black"]{background:#202124 !important}',
+     "8.54 the four new papers' dots by night keep their day shade")
+edit("""    '236,232,238': { p:'#2c2830', e:'#1c1920', n:'Dusk' }
+  };""", """    '236,232,238': { p:'#2c2830', e:'#1c1920', n:'Dusk' },
+    '255,255,255': { p:'#ffffff', e:'#a8a8a8', n:'White', k:1 },
+    '227,229,232': { p:'#e3e5e8', e:'#969799', n:'Light grey', k:1 },
+    '75,79,86': { p:'#4b4f56', e:'#323439', n:'Dark grey', k:1 },
+    '32,33,36': { p:'#202124', e:'#151618', n:'Black', k:1 }
+  };""", "8.54 the four new papers keep their day shade by night")
+edit("""          var n = nightOf(st, true);
+          if (!n) continue;""",
+     """          var n = nightOf(st, true);
+          if (!n) continue;
+          if (n.k && !(els[i].hasAttribute('data-sn-col') || els[i].hasAttribute('data-paper-dot'))) continue;""",
+     "8.54 the new papers' night faces go on paper dots only")
+edit("""    return 'inset 0 2px 0 rgba(255,255,255,0.72), ' +
+           'inset 2px 0 0 rgba(255,255,255,0.42), ' +""",
+     """    var lm = /(\\d+),(\\d+),(\\d+)/.exec(darken(face, 1) || ''),
+        dk = lm && (0.2126 * lm[1] + 0.7152 * lm[2] + 0.0722 * lm[3]) < 128;
+    return (dk ? 'inset 0 2px 0 rgba(255,246,228,0.16), inset 2px 0 0 rgba(255,246,228,0.08), '
+               : 'inset 0 2px 0 rgba(255,255,255,0.72), inset 2px 0 0 rgba(255,255,255,0.42), ') +""",
+     "8.54 a dark paper by day keeps a faint warm lit edge")
+
 for old, new, label, times in EDITS:
     n = out.count(old)
     if n != times:

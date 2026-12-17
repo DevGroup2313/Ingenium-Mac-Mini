@@ -28,7 +28,7 @@ import base64, hashlib, io, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import no_purple as NP  # noqa: E402
-VERSION = "3.46"  # (3.20 withdrawn) the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
+VERSION = "3.47"  # (3.20 withdrawn) the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
 LEDE = "Your quiet place on this device to talk, write code and choose the minds that help you."
 # (the lettering a neutral charcoal: a brown-black turned olive by night on the large dark surfaces it also coloured)
 INK, INK2, INK3, SHADE = "#252525", "#555452", "#868480", "60,50,30"
@@ -548,7 +548,17 @@ PAPERS = [  # id, day name, night name, day top, day foot, night face, night edg
     ("lavender", "Lavender", "Amethyst", "#eee6fa", "#e1d5f5", "#2f2545", "#1f182e"),
     ("wisteria", "Wisteria", "Aubergine", "#ebe2f5", "#dccdee", "#34203b", "#221527"),
     ("hydrangea", "Hydrangea", "Twilight", "#e3e5f8", "#d2d5f1", "#222845", "#151a2e"),
-    ("orchid", "Orchid", "Mulberry", "#f5e2f0", "#eacfe4", "#3b1e37", "#271324")]
+    ("orchid", "Orchid", "Mulberry", "#f5e2f0", "#eacfe4", "#3b1e37", "#271324"),
+    # 3.47: four plain shades (her words, 14 December 2026: "I want you to add a white, light grey, dark grey, and black colour shades to the
+    # sticky notes colour shades on all of my apps's Schedae panel ... I want those colour shades shown on both Day and Night mode inside of
+    # my apps"). Her choice on the preview, B: each keeps its day shade by night, so its night name is its day name, and its night edge is
+    # its own face taken down, as the page's note dress takes it by day. The writing on each is set by the page it is made from (White and
+    # Light grey dark, Dark grey and Black light), and by night White and Light grey take Phaistos's own black writing (design.css)
+    ("white", "White", "White", "#ffffff", "#eef0f2", "#ffffff", "#a8a8a8"),
+    ("lightgrey", "Light grey", "Light grey", "#e3e5e8", "#d4d7dc", "#e3e5e8", "#969799"),
+    ("darkgrey", "Dark grey", "Dark grey", "#4b4f56", "#3e4249", "#4b4f56", "#323439"),
+    ("black", "Black", "Black", "#202124", "#151618", "#202124", "#151618")]
+KEEP_SHADE = ("white", "lightgrey", "darkgrey", "black")   # 3.47: the papers that keep their day shade by night (k:1 in the night map)
 PURPLE_OK = ("lavender", "wisteria", "hydrangea", "orchid")   # the papers she asked for in purple's hues, by name
 
 
@@ -559,7 +569,9 @@ def papers(s, log):
     s, n1 = re.subn(r"var STICKY_COLORS=\[[\s\S]*?\];", lambda m: cols, s, count=1)
     flat = "var STICKY_FLAT={" + ",".join('%s:"%s"' % (i, t) for i, _, _, t, _, _, _ in PAPERS) + "};"
     s, n2 = re.subn(r"var STICKY_FLAT=\{[^}]*\};", lambda m: flat, s, count=1)
-    day = "var DAY = {\n" + ",\n".join("    '%s': { p:'%s', e:'%s', n:'%s' }" % (rgbt(t), p_, e, b) for i, a, b, t, f, p_, e in PAPERS) + "\n  };"
+    # 3.47: a paper that keeps its day shade is marked (k:1), so the night dress takes it only on a note or a paper dot
+    day = "var DAY = {\n" + ",\n".join("    '%s': { p:'%s', e:'%s', n:'%s'%s }" % (rgbt(t), p_, e, b, ", k:1" if i in KEEP_SHADE else "")
+                                        for i, a, b, t, f, p_, e in PAPERS) + "\n  };"
     s, n3 = re.subn(r"var DAY = \{\n    '[0-9,]+': \{ p:[\s\S]*?\n  \};", lambda m: day, s, count=1)
     night = {i: p_ for i, _, _, _, _, p_, _ in PAPERS}
     found = set()
@@ -586,7 +598,7 @@ def papers(s, log):
     s = s[:k] + '<style id="phaistos-papers">' + extra + "</style>\n" + s[k:]
     if (n1, n2, n3, n5) != (1, 1, 1, 1) or n4 < 6 or not {"violet", "ivory", "gold", "sky", "rose", "sage"} <= found:
         sys.exit("make_phaistos.py: Schedae's papers were not all found (%d %d %d %d %d)" % (n1, n2, n3, n4, n5))
-    log("  Schedae's papers: Phaistos's own six and four from her other apps (%d in all), named by day and by night" % len(PAPERS))
+    log("  Schedae's papers: Phaistos's own six, four from her other apps and four plain shades (%d in all), named by day and by night" % len(PAPERS))
     return s
 # colours chosen one by one, where moving by lightness alone would lose a difference that matters
 CHOSEN = [('color:"#708"', 'color:"#1e3a8a"'),                     # the code's keywords: navy (CodeMirror's own were purple)

@@ -2,6 +2,14 @@
   "_about": "Phaistos's own What is new, newest first, in Phaistos's own words (it names no other app). make_phaistos.py puts it in place of the list the page it is made from carries, and makes nothing when the version it makes has no line here, or a line names a later version.",
   "lines": [
     [
+      "3.47",
+      "Four new papers for your notes: White, Light grey, Dark grey and Black. Choose them from a note’s menu (⋯). Each keeps its own shade by night. White and Light grey keep dark writing, and Dark grey and Black carry light writing, by day and by night."
+    ],
+    [
+      "3.47",
+      "The paper dots in a note’s menu keep their own look by night. Before, they were dressed as keys, and they all turned your palette’s blue or pink if Day came while the menu was open."
+    ],
+    [
       "3.46",
       "The plain sign-in door and the profile door no longer flash into view before the welcome door. At each start, after Lock now and after Sign out, they could show for about a second. They now wait out of sight beneath the loading door until the welcome door is ready. If it were ever slow to come, the plain door would show after a few seconds, so a sign-in is never hidden."
     ],
