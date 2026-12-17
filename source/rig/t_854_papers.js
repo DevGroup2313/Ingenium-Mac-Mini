@@ -10,9 +10,9 @@
 // and edges are checked to be white or nearly so, and Black's face, head and dot to be black. She then wrote: "These colours do not look
 // right, the white and black colours look tinted and off." So the writing and keys on White, Moonstone and Black are checked to be
 // neutral (no tint), and their lit edges too.
-//   node rig/t_854_papers.js <page url> <out folder> [ing|phx]
+//   node rig/t_854_papers.js <page url> <out folder> [ing|phx] [sky|blush]   (Phaistos: both colours unless one is named)
 const pw = require('/opt/node-tools/node_modules/playwright'); const fs = require('fs');
-const [URL_, OUT, KIT = 'ing'] = process.argv.slice(2); fs.mkdirSync(OUT, { recursive: true });
+const [URL_, OUT, KIT = 'ing', ONLY = ''] = process.argv.slice(2); fs.mkdirSync(OUT, { recursive: true });
 let pass = 0, fail = 0; const ok = (c, m, d) => { console.log((c ? 'PASS ' : 'FAIL ') + m + (c || d === undefined ? '' : '  ' + JSON.stringify(d).slice(0, 700))); c ? pass++ : fail++; };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 // id, day face, day name, night face (its dark twin), night name
@@ -74,6 +74,9 @@ async function open(b, pal) {
     return !!document.querySelector('.tg-veil') || !!(st && document.body.classList.contains('sio-on') && getComputedStyle(st).display !== 'none' && getComputedStyle(st).visibility !== 'hidden'); });
   for (let i = 0; i < 3 && await covered(); i++) { await enter(); await sleep(1200); }
   ok(!(await covered()), 'the terms are agreed, the welcome is passed, and nothing covers the page');
+  // Phaistos's colour chosen as she chooses it, by the Display panel's own chooser (a colour left in the browser's store before the first
+  // start does not hold through a new copy's first start, so the Blush run once measured Sky again)
+  if (pal) { await p.evaluate(v => { try { window.__phaistosPalette(v); } catch (e) {} }, pal); await sleep(700); }
   await p.evaluate(MEASURE);
   return { ctx, p, errs };
 }
@@ -193,7 +196,7 @@ async function dots(p, look, tag) {
 
 (async () => {
   const b = await pw.chromium.launch();
-  const pals = KIT === 'phx' ? ['sky', 'blush'] : [null];
+  const pals = KIT === 'phx' ? (ONLY ? [ONLY] : ['sky', 'blush']) : [null];
   for (const pal of pals) {
     const { ctx, p, errs } = await open(b, pal); dayRef = null;
     const P = pal ? ' (' + pal + ')' : '';
