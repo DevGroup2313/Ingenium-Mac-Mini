@@ -1864,15 +1864,18 @@ edit("""    '230,239,226': { p:'#213328', e:'#15221a', n:'Moss' }
 # ---- 8.54 (17 December 2026): four new papers, White, Light grey, Dark grey and Black. Her words of 14 December: "I want you to add a
 #      white, light grey, dark grey, and black colour shades to the sticky notes colour shades on all of my apps's Schedae panel. I have
 #      made this request many times and I really want to see it done. I want those colour shades shown on both Day and Night mode inside
-#      of my apps." Her choice on the preview, B: each paper keeps its day shade by night, so its night name is its day name. White and
-#      Light grey keep dark writing in both looks; Dark grey and Black carry light writing in both looks (modules/r448.js). The night map
-#      marks the four (k:1), so the night dress takes them only on a note or a paper dot, and never on another white or grey gradient in
-#      the menu or the Schedae panel. A dark paper by day keeps a faint warm lit edge, in place of the bright one a light paper has. ----
+#      of my apps." On the preview she first chose B (each paper keeps its day shade by night). On 17 December she asked instead: "please
+#      only show the dark colour shades of the sticky notes on Night mode and keep the light ones on Day mode." So by day the four keep
+#      their own shades, and by night each turns to its own dark twin, as every other paper already does (the preview's choice A): White
+#      becomes Moonstone, Light grey becomes Pewter and Dark grey becomes Graphite, and Black stays a true black. By day White and Light
+#      grey carry dark writing and Dark grey and Black light writing; by night all four carry light writing (modules/r448.js). A dark
+#      paper by day keeps a faint lit edge in place of the bright one a light paper has (warm on Dark grey, neutral on Black). The night
+#      map marks the four (k:1), so their twins go only on a note or a paper dot, never on another white or grey gradient. ----
 edit('  {id:"heather", name:"Heather", night:"Dusk", bg:"linear-gradient(180deg, #ece8ee, #ddd7e1)"}];',
      '  {id:"heather", name:"Heather", night:"Dusk", bg:"linear-gradient(180deg, #ece8ee, #ddd7e1)"},\n'
-     '  {id:"white", name:"White", night:"White", bg:"linear-gradient(180deg, #ffffff, #fafafa)"},\n'
-     '  {id:"lightgrey", name:"Light grey", night:"Light grey", bg:"linear-gradient(180deg, #e3e5e8, #d4d7dc)"},\n'
-     '  {id:"darkgrey", name:"Dark grey", night:"Dark grey", bg:"linear-gradient(180deg, #4b4f56, #3e4249)"},\n'
+     '  {id:"white", name:"White", night:"Moonstone", bg:"linear-gradient(180deg, #ffffff, #fafafa)"},\n'
+     '  {id:"lightgrey", name:"Light grey", night:"Pewter", bg:"linear-gradient(180deg, #e3e5e8, #d4d7dc)"},\n'
+     '  {id:"darkgrey", name:"Dark grey", night:"Graphite", bg:"linear-gradient(180deg, #4b4f56, #3e4249)"},\n'
      '  {id:"black", name:"Black", night:"Black", bg:"linear-gradient(180deg, #0d0d0d, #000000)"}];',
      "8.54 four new papers: White, Light grey, Dark grey and Black")
 edit('wisteria:"#ebe2f5",hydrangea:"#e3e5f8",orchid:"#f5e2f0",heather:"#ece8ee"};',
@@ -1883,42 +1886,48 @@ edit('wisteria:1,hydrangea:1,orchid:1,heather:1};',
      "8.54 a note keeps its new paper when the app opens again")
 edit(' body[data-theme="night"] [data-sn-col="heather"],body[data-theme="night"] [data-paper-dot="heather"]{background:#2c2830 !important}',
      ' body[data-theme="night"] [data-sn-col="heather"],body[data-theme="night"] [data-paper-dot="heather"]{background:#2c2830 !important}'
-     ' body[data-theme="night"] [data-sn-col="white"],body[data-theme="night"] [data-paper-dot="white"]{background:#ffffff !important}'
-     ' body[data-theme="night"] [data-sn-col="lightgrey"],body[data-theme="night"] [data-paper-dot="lightgrey"]{background:#e3e5e8 !important}'
-     ' body[data-theme="night"] [data-sn-col="darkgrey"],body[data-theme="night"] [data-paper-dot="darkgrey"]{background:#4b4f56 !important}'
+     ' body[data-theme="night"] [data-sn-col="white"],body[data-theme="night"] [data-paper-dot="white"]{background:#464646 !important}'
+     ' body[data-theme="night"] [data-sn-col="lightgrey"],body[data-theme="night"] [data-paper-dot="lightgrey"]{background:#34373d !important}'
+     ' body[data-theme="night"] [data-sn-col="darkgrey"],body[data-theme="night"] [data-paper-dot="darkgrey"]{background:#27292e !important}'
      ' body[data-theme="night"] [data-sn-col="black"],body[data-theme="night"] [data-paper-dot="black"]{background:#0d0d0d !important}',
-     "8.54 the four new papers' dots by night keep their day shade")
+     "8.54 the four new papers' dots by night in their dark twins")
 edit("""    '236,232,238': { p:'#2c2830', e:'#1c1920', n:'Dusk' }
   };""", """    '236,232,238': { p:'#2c2830', e:'#1c1920', n:'Dusk' },
-    '255,255,255': { p:'#ffffff', e:'#e0e0e0', n:'White', k:1, g:'radial-gradient(circle at 34% 28%,rgba(255,255,255,1) 0%,rgba(255,255,255,0) 60%,rgba(0,0,0,.06) 100%)' },
-    '227,229,232': { p:'#e3e5e8', e:'#969799', n:'Light grey', k:1 },
-    '75,79,86': { p:'#4b4f56', e:'#323439', n:'Dark grey', k:1 },
-    '13,13,13': { p:'#0d0d0d', e:'#000000', n:'Black', k:1, g:'radial-gradient(circle at 34% 28%,rgba(255,255,255,.12) 0%,rgba(255,255,255,.04) 38%,rgba(255,255,255,0) 58%,rgba(0,0,0,.3) 100%)' }
-  };""", "8.54 the four new papers keep their day shade by night")
+    '255,255,255': { p:'#464646', e:'#2d2d2d', n:'Moonstone', k:1, l:1 },
+    '227,229,232': { p:'#34373d', e:'#212327', n:'Pewter', k:1 },
+    '75,79,86': { p:'#27292e', e:'#18191c', n:'Graphite', k:1 },
+    '13,13,13': { p:'#0d0d0d', e:'#000000', n:'Black', k:1, l:1, g:'radial-gradient(circle at 34% 28%,rgba(255,255,255,.12) 0%,rgba(255,255,255,.04) 38%,rgba(255,255,255,0) 58%,rgba(0,0,0,.3) 100%)' }
+  };""", "8.54 the four new papers by night: each its own dark twin, Black a true black")
 edit("""          var n = nightOf(st, true);
           if (!n) continue;""",
      """          var n = nightOf(st, true);
           if (!n) continue;
           if (n.k && !(els[i].hasAttribute('data-sn-col') || els[i].hasAttribute('data-paper-dot'))) continue;""",
-     "8.54 the new papers' night faces go on paper dots only")
+     "8.54 the new papers' night twins go on paper dots only, never on another white or grey gradient in a menu or panel")
 edit("""    return 'inset 0 2px 0 rgba(255,255,255,0.72), ' +
            'inset 2px 0 0 rgba(255,255,255,0.42), ' +""",
      """    var lm = /(\\d+),(\\d+),(\\d+)/.exec(darken(face, 1) || ''),
-        dk = lm && (0.2126 * lm[1] + 0.7152 * lm[2] + 0.0722 * lm[3]) < 128;
-    return (dk ? 'inset 0 2px 0 rgba(255,246,228,0.16), inset 2px 0 0 rgba(255,246,228,0.08), '
+        dk = lm && (0.2126 * lm[1] + 0.7152 * lm[2] + 0.0722 * lm[3]) < 128,
+        nb = darken(face, 1) === 'rgb(13,13,13)';
+    return (nb ? 'inset 0 2px 0 rgba(255,255,255,0.12), inset 2px 0 0 rgba(255,255,255,0.06), '
+          : dk ? 'inset 0 2px 0 rgba(255,246,228,0.16), inset 2px 0 0 rgba(255,246,228,0.08), '
                : 'inset 0 2px 0 rgba(255,255,255,0.72), inset 2px 0 0 rgba(255,255,255,0.42), ') +""",
-     "8.54 a dark paper by day keeps a faint warm lit edge")
-# 8.54, the same day: White truly white and Black truly black. Her words (17 December 2026): "The white sticky notes do not look white at
-#      all." and "Neither does the black sticky notes." White's face was pure white, but its edges were a mid grey (the face taken down by
-#      a third), its head a blue-grey and its dot shaded grey; Black was a charcoal (#202124). Now White's edges are a pale grey and its
-#      dot stays white by night, and Black is a true black (#0d0d0d) whose dot keeps only a faint light. (Its head and its dot by day are
-#      set in modules/r448.js.)
+     "8.54 a dark paper by day keeps a faint lit edge (neutral on Black)")
+# 8.54, the same day: White truly white and Black truly black, with no tint. Her words (17 December 2026): "The white sticky notes do not
+#      look white at all.", "Neither does the black sticky notes." and "These colours do not look right, the white and black colours look
+#      tinted and off. I want them fixed on all of the apps please." White's face was pure white, but its edges were a mid grey (the face
+#      taken down by a third), its head a blue-grey and its dot shaded grey; Black was a charcoal (#202124) with warm lit edges. Now White's
+#      edges are a pale grey, Black is a true black (#0d0d0d) whose dot keeps only a faint light, and Moonstone (White by night) and Black
+#      take a neutral lit edge by night. (Their writing, heads and dots are set in modules/r448.js.)
 edit("""    var w2 = darken(face, 0.66);""",
      """    var w2 = darken(face, 1) === 'rgb(255,255,255)' ? 'rgb(224,224,224)' : darken(face, 0.66);""",
      "8.54 White's edges a pale grey, so the paper reads as white")
 edit("""          els[i].style.setProperty('background', 'radial-gradient(circle at 34% 28%,rgba(255,255,255,.34) 0%,rgba(255,255,255,.10) 38%,rgba(255,255,255,0) 58%,rgba(0,0,0,.22) 100%),' + n.p, 'important');""",
      """          els[i].style.setProperty('background', (n.g || 'radial-gradient(circle at 34% 28%,rgba(255,255,255,.34) 0%,rgba(255,255,255,.10) 38%,rgba(255,255,255,0) 58%,rgba(0,0,0,.22) 100%)') + ',' + n.p, 'important');""",
-     "8.54 White's and Black's dots by night keep their own light")
+     "8.54 Black's dot by night keeps its own faint light")
+edit("""        'inset 0 2px 0 ' + LIT_TOP + ', inset 2px 0 0 ' + LIT_SIDE + ', ' +""",
+     """        'inset 0 2px 0 ' + (night.l ? 'rgba(255,255,255,0.10)' : LIT_TOP) + ', inset 2px 0 0 ' + (night.l ? 'rgba(255,255,255,0.05)' : LIT_SIDE) + ', ' +""",
+     "8.54 Moonstone and Black by night take a neutral lit edge")
 
 for old, new, label, times in EDITS:
     n = out.count(old)

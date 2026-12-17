@@ -1,17 +1,25 @@
 // Ingenium 8.54 and Phaistos 3.47 (17 December 2026): four new papers, White, Light grey, Dark grey and Black. Her words (14 December
 // 2026): "I want you to add a white, light grey, dark grey, and black colour shades to the sticky notes colour shades on all of my apps's
-// Schedae panel ... I want those colour shades shown on both Day and Night mode inside of my apps", and her choice B on the preview: each
-// paper keeps its day shade by night. A note is made on each paper (one with writing, one empty), by day and by night (Phaistos: in Sky
+// Schedae panel ... I want those colour shades shown on both Day and Night mode inside of my apps". On 17 December she asked: "please only
+// show the dark colour shades of the sticky notes on Night mode and keep the light ones on Day mode." So by day each paper wears its own
+// shade, and by night its own dark twin (White Moonstone, Light grey Pewter, Dark grey Graphite; Black stays a true black), and every
+// paper dot by night is dark. A note is made on each paper (one with writing, one empty), by day and by night (Phaistos: in Sky
 // and in Blush), and what she sees is measured: the paper, its writing, its keys (at rest and under the pointer), the hint in an empty
 // note, the paper dots in the note's menu and in the Schedae list, the way back from Night to Day, and the paper kept after a reload.
 // The same day she wrote: "The white sticky notes do not look white at all." and "Neither does the black sticky notes." So White's head
-// and edges are checked to be white or nearly so, and its dot by night free of the grey rim; Black's face, head and dot to be black.
+// and edges are checked to be white or nearly so, and Black's face, head and dot to be black. She then wrote: "These colours do not look
+// right, the white and black colours look tinted and off." So the writing and keys on White, Moonstone and Black are checked to be
+// neutral (no tint), and their lit edges too.
 //   node rig/t_854_papers.js <page url> <out folder> [ing|phx]
 const pw = require('/opt/node-tools/node_modules/playwright'); const fs = require('fs');
 const [URL_, OUT, KIT = 'ing'] = process.argv.slice(2); fs.mkdirSync(OUT, { recursive: true });
 let pass = 0, fail = 0; const ok = (c, m, d) => { console.log((c ? 'PASS ' : 'FAIL ') + m + (c || d === undefined ? '' : '  ' + JSON.stringify(d).slice(0, 700))); c ? pass++ : fail++; };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const NEW = [['white', '#ffffff', 'White'], ['lightgrey', '#e3e5e8', 'Light grey'], ['darkgrey', '#4b4f56', 'Dark grey'], ['black', '#0d0d0d', 'Black']];
+// id, day face, day name, night face (its dark twin), night name
+const NEW = [['white', '#ffffff', 'White', '#464646', 'Moonstone'], ['lightgrey', '#e3e5e8', 'Light grey', '#34373d', 'Pewter'],
+             ['darkgrey', '#4b4f56', 'Dark grey', '#27292e', 'Graphite'], ['black', '#0d0d0d', 'Black', '#0d0d0d', 'Black']];
+const neutral = c => { const m = /rgba?\(([^)]+)\)/.exec(c || ''); if (!m) return false; const v = m[1].split(/[,\s/]+/).filter(Boolean).map(Number).slice(0, 3); return Math.max(...v) - Math.min(...v) <= 1; };
+const lumOf = c => { const m = /rgba?\(([^)]+)\)/.exec(c || ''); if (!m) return 1; const v = m[1].split(/[,\s/]+/).filter(Boolean).map(Number).slice(0, 3).map(x => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
 const hexRgb = h => 'rgb(' + [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)).join(', ') + ')';
 
 // the page's side of the measuring: colours as she sees them, laid over the paper they sit on
@@ -76,18 +84,30 @@ async function look(p, look, tag) {
   const ref = await card(p, 't854-e-ref');
   if (!night && dayRef === null) dayRef = ref.hint;
   const base = night ? dayRef : ref.hint;
-  for (const [id, top, name] of NEW) {
+  for (const [id, top0, name0, nf, nn] of NEW) {
+    const top = night ? nf : top0, name = night ? nn + ' (' + name0 + ' by night)' : name0;
     const w = await card(p, 't854-w-' + id), e = await card(p, 't854-e-' + id);
     ok(w.paper === id && w.face === hexRgb(top) && !/gradient/.test(w.img), `${tag}: ${name} wears its own shade, flat (${w.face})`, w);
     ok(w.inkR >= 4.5 && w.boldR !== null && w.boldR >= 4.5, `${tag}: ${name}: the writing reads (${w.inkR} to 1, bold ${w.boldR})`, w);
     ok(w.keyR >= 4.5 && w.toolR >= 4.5, `${tag}: ${name}: the keys read (head ${w.keyR}, tools ${w.toolR})`, w);
     ok(e.hint !== null && e.hint >= Math.min(base, 2.8) - 0.05, `${tag}: ${name}: the hint in an empty note reads as the app's own hint does (${e.hint} to 1; ${ref.paper}${night ? ' by day' : ''}: ${base})`, { e, ref, base });
     const dark = id === 'darkgrey' || id === 'black', sh = (w.shadow || '').replace(/\s/g, '');
-    ok(night ? sh.includes('rgba(255,246,228,0.1)') && sh.includes('rgba(0,0,0,0.55)')
-             : (dark ? sh.includes('rgba(255,246,228,0.16)') && !sh.includes('rgba(255,255,255,0.72)') : sh.includes('rgba(255,255,255,0.72)')),
-       `${tag}: ${name}: its edges are the ${night ? "night's seat" : (dark ? "faint warm lit edge of a dark paper" : "bright lit edge of a light paper")}`, w.shadow);
+    const neu = id === 'black' || (night && id === 'white');   // Black, and Moonstone by night: a neutral lit edge
+    ok(night ? (neu ? sh.includes('rgba(255,255,255,0.1)0px2px') && !sh.includes('rgba(255,246,228') : sh.includes('rgba(255,246,228,0.1)')) && sh.includes('rgba(0,0,0,0.55)')
+             : (id === 'black' ? sh.includes('rgba(255,255,255,0.12)') && !sh.includes('rgba(255,246,228') && !sh.includes('rgba(255,255,255,0.72)')
+                : dark ? sh.includes('rgba(255,246,228,0.16)') && !sh.includes('rgba(255,255,255,0.72)') : sh.includes('rgba(255,255,255,0.72)')),
+       `${tag}: ${name}: its edges are the ${night ? "night's seat" + (neu ? ', with a neutral lit edge' : '') : (id === 'black' ? 'faint neutral lit edge of a black paper' : dark ? "faint warm lit edge of a dark paper" : "bright lit edge of a light paper")}`, w.shadow);
+    // no tint: White by day carries black writing and dark grey keys; Moonstone by night and Black carry white writing and light grey keys
+    if (id === 'black' || id === 'white') {
+      const want = id === 'white' && !night ? ['rgb(20, 20, 20)', 'rgb(61, 61, 61)'] : ['rgb(240, 240, 240)', id === 'white' ? 'rgb(222, 222, 222)' : 'rgb(212, 212, 212)'];
+      ok(w.ink === want[0] && w.key === want[1] && w.tool === want[1] && neutral(w.face), `${tag}: ${name}: its writing and keys are neutral, with no tint (${w.ink}, ${w.key})`, { ink: w.ink, key: w.key, tool: w.tool });
+    }
     // White truly white and Black truly black: White's head a whisper of grey and its edges pale; Black's face and head black
-    if (id === 'white') {
+    if (id === 'white' && night) {
+      const hd = w.headRgb;
+      ok(Math.max(...hd) - Math.min(...hd) <= 2 && Math.max(...hd) <= 85, `${tag}: Moonstone is a neutral dark grey: its head ${JSON.stringify(hd)}`, { hd });
+    }
+    if (id === 'white' && !night) {
       const hd = w.headRgb, pale = /rgb\(224,224,224\)|#e0e0e0/i.test(sh);
       ok(Math.min(...hd) >= 245 && Math.max(...hd) - Math.min(...hd) <= 3 && pale, `${tag}: White looks white: its head ${JSON.stringify(hd)} and its edges pale`, { hd, sh });
     }
@@ -113,15 +133,20 @@ async function dots(p, look, tag) {
     return { id: d.getAttribute('data-sn-col'), title: d.title, bg: cs.backgroundColor, img: cs.backgroundImage, fix: d.classList.contains('ph-keyfix'), top: (/#[0-9a-f]{6}/i.exec(c.bg) || [''])[0] };
   }));
   ok(all.length >= 14 && NEW.every(w => all.some(d => d.id === w[0])), `${tag}: the note's menu offers every paper, the four new ones among them (${all.length})`, all.map(d => d.id));
-  for (const [id, top, name] of NEW) {
+  for (const [id, top0, name0, nf, nn] of NEW) {
+    const top = night ? nf : top0, name = night ? nn : name0;
     const d = all.find(x => x.id === id) || {};
     ok(d.title === name && (night ? (d.bg === hexRgb(top) && /radial-gradient/.test(d.img)) : d.img.indexOf(hexRgb(top)) >= 0),
-       `${tag}: ${name}'s dot shows its own shade${night ? ', lit from above' : ''}, named "${name}"`, d);
+       `${tag}: ${name0}'s dot shows ${night ? 'its dark twin, lit from above' : 'its own shade'}, named "${name}"`, d);
   }
-  if (night) {   // White's dot keeps no grey rim by night, and Black's gleam is faint
+  if (night) {   // only dark shades by night: every paper dot is dark; Moonstone takes the night dots' own light, Black a faint gleam
+    const light = all.filter(d => lumOf(d.bg) > 0.1);
+    ok(light.length === 0, `${tag}: only dark shades by night: every paper dot in the menu is dark`, light.map(d => d.id + ' ' + d.bg));
     const wd = all.find(x => x.id === 'white') || {}, bd = all.find(x => x.id === 'black') || {};
-    ok(!/rgba\(0, 0, 0, 0\.22\)/.test(wd.img || '') && /rgb\(255, 255, 255\) 0%/.test(wd.img || ''), `${tag}: White's dot stays white by night`, wd.img);
+    ok(/rgba\(255, 255, 255, 0\.34\) 0%/.test(wd.img || '') && !/rgb\(255, 255, 255\) 0%/.test(wd.img || ''), `${tag}: Moonstone's dot takes the night dots' own light`, wd.img);
     ok(/rgba\(255, 255, 255, 0\.12\) 0%/.test(bd.img || ''), `${tag}: Black's dot keeps only a faint gleam by night`, bd.img);
+    const rings = await p.evaluate(() => ['white', 'black'].map(id => getComputedStyle(document.querySelector('.sn-menu .sn-dot[data-sn-col="' + id + '"]')).boxShadow));
+    ok(rings.every(r => !/rgba\(255, 246, 228/.test(r) || /0px 0px 0px 2px/.test(r)), `${tag}: Moonstone's and Black's dots wear a neutral ring by night`, rings);
   }
   if (!night) {
     const lost = all.filter(d => d.fix || d.img.indexOf(hexRgb(d.top)) < 0);
@@ -138,9 +163,14 @@ async function dots(p, look, tag) {
   const sch = await p.evaluate(() => [...document.querySelectorAll('#schedaePanel .sch-dot[data-paper-dot]')].map(d => {
     const cs = getComputedStyle(d); return { id: d.getAttribute('data-paper-dot'), title: d.title, bg: cs.backgroundColor, img: cs.backgroundImage };
   }));
-  for (const [id, top, name] of NEW) {
+  for (const [id, top0, name0, nf, nn] of NEW) {
+    const top = night ? nf : top0, name = night ? nn : name0;
     const d = sch.find(x => x.id === id);
-    ok(d && d.title === name && (night ? d.bg === hexRgb(top) : d.img.indexOf(hexRgb(top)) >= 0), `${tag}: in the Schedae list, a ${name} note's dot shows its own shade, named "${name}"`, d || sch.map(x => x.id));
+    ok(d && d.title === name && (night ? d.bg === hexRgb(top) : d.img.indexOf(hexRgb(top)) >= 0), `${tag}: in the Schedae list, a ${name0} note's dot shows ${night ? 'its dark twin' : 'its own shade'}, named "${name}"`, d || sch.map(x => x.id));
+  }
+  if (night) {
+    const light = sch.filter(d => lumOf(d.bg) > 0.1);
+    ok(light.length === 0, `${tag}: only dark shades by night: every paper dot in the Schedae list is dark`, light.map(d => d.id + ' ' + d.bg));
   }
   await p.evaluate(() => { try { closeSchedae(); } catch (e) {} }); await sleep(200);
 }
@@ -153,7 +183,7 @@ async function dots(p, look, tag) {
     const P = pal ? ' (' + pal + ')' : '';
     if (pal) ok(await p.evaluate(v => document.documentElement.getAttribute('data-phx-pal') === v, pal), 'Phaistos in ' + pal);
     const names = await p.evaluate(() => STICKY_COLORS.map(c => c.id + ':' + c.name + '/' + c.night));
-    ok(['white:White/White', 'lightgrey:Light grey/Light grey', 'darkgrey:Dark grey/Dark grey', 'black:Black/Black'].every(x => names.includes(x)), 'the four papers are on the list, each with its night name its day name' + P, names);
+    ok(['white:White/Moonstone', 'lightgrey:Light grey/Pewter', 'darkgrey:Dark grey/Graphite', 'black:Black/Black'].every(x => names.includes(x)), 'the four papers are on the list, each with its dark twin\'s name by night' + P, names);
     await theme(p, 'day'); await lay(p);
     await look(p, 'day', 'Day' + P);
     await p.screenshot({ path: OUT + '/day' + (pal || '') + '.png' });
