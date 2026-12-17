@@ -64,10 +64,14 @@ for nm, t in files:
     ident = nm[len("carried-"):-len(".txt")]
     m = re.search(r'<script\b([^>]*\sid="%s"[^>]*)>([^<]*)</script>' % re.escape(ident), small)
     a = m.group(1) if m else ""
-    o = re.search(r'<script\b[^>]*\sid="%s"[^>]*>([^<]*)</script>' % re.escape(ident), page)
+    o = re.search(r'<script\b([^>]*\sid="%s"[^>]*)>([^<]*)</script>' % re.escape(ident), page)
+    if o and carried._attr(o.group(1), "data-defer") == "#" + carried.TAIL + ident:
+        # 8.55: kept at the end of the whole page (an app made from its compressed page, such as Phaistos, Lares and the street of
+        # Babylon, or a block tail.py carried there): its place there is empty, and its text is in the block of that name at the end
+        o = re.search(r'<script id="%s"([^>]*)>([^<]*)</script>\n' % re.escape(carried.TAIL + ident), page)
     if not (m and m.group(2) == "" and carried._attr(a, "data-defer") == nm and carried._attr(a, "data-side") == nm
             and carried._attr(a, "data-defer-bytes") == str(len(t)) and carried._attr(a, "data-side-sha256") == hashlib.sha256(t.encode()).hexdigest()
-            and o and o.group(1) == t):
+            and o and o.group(2) == t):
         blocks_ok = False
         print("   not as it should be:", ident)
 ok(blocks_ok, "each block is empty in its place, naming its file, its length and its fingerprint, and the file holds its text exactly")
