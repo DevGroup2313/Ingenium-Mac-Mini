@@ -251,7 +251,7 @@ function paint(){var c=card();if(!c)return;var b=c.querySelector(".sc-body");if(
     +(FB&&W.IngOwnerOnly?IngOwnerOnly.well(chip):'<div class="sc-well"><div class="sc-wh"><b>Opens only with your owner key</b>'+chip("soon")+'</div><p>For an app meant for you alone: it opens only on a device that holds your owner key.</p></div>')));
   sections.push(P("self","self","Ingenium itself, signed and checked",mine()?"The copy you run is the one you built":"The copy you run is the one its maker released",chip(W.IngSelfSign?IngSelfSign.state():"soon"),
     (W.IngSelfSign?IngSelfSign.describe(mine()):('<p>'+(mine()?'Already: Ingenium\'s Fire app is signed with your Android key, so the tablet refuses an update signed with any other. Not yet: each release signed with your owner key,':'Already: Ingenium\'s Fire app is signed by its maker, so the tablet refuses an update signed with any other key. Not yet: each release signed with its maker\'s key,')+' and checked by the computer apps and the iPhone, iPad and Fire apps before Ingenium opens: a copy changed by anyone else refuses to open, and says which file changed. Planned after the sealing above.</p>'))+(W.IngReadable?IngReadable.well(chip):"")));  /* 7.68 (modules/r357.js): read it as written, with her reading key */
-  var lg=(W.state&&Array.isArray(state.secLog))?state.secLog.slice(-8).reverse():[];
+  var lg=(W.state&&Array.isArray(state.secLog))?state.secLog.slice().sort(function(a,b){return (a.at||0)-(b.at||0);}).slice(-8).reverse():[];
   sections.push(P("more","more","More protection","For a workspace that is truly your own",'<span class="sc-chip ok">'+it.filter(function(x){return x.k==="more"&&x.s==="on";}).length+' on</span>',
     sw("offline","Offline only","Nothing leaves this page but what goes to this device and your home network. Anything else waits, with Allow for an hour and Allow once. The computer apps' own downloads (models you choose to get) follow it from a later release.",cv("offline"))
     +sw("sleep","Lock when the computer sleeps or the lid closes","Besides the lock after time away. Needs your sign-in.",cv("sleep"),!lockActive())
@@ -294,7 +294,7 @@ function whenFree(){var n=0;(function look(){if(n++>600)return;var busy=D.body.c
 
 /* ================= start ================= */
 function boot(){guardNet();guardDoor();guardClip();setInterval(function(){tick();},10000);
-  var n=0;(function wait(){if(W.__ingReady===true){addLog(lockActive()?"opened, locked":"opened");if(lockActive()&&!lockOn()){var t=setInterval(function(){if(lockOn()){clearInterval(t);addLog("signed in");flushLog();lsPut(FAILS,{n:0,until:0,at:[]});}},1500);}
+  var n=0;(function wait(){if(W.__ingReady===true){addLog(lockActive()?"opened, locked":"opened");if(lockActive()&&!lockOn()){var t=setInterval(function(){if(lockOn()){clearInterval(t);flushLog();addLog("signed in");lsPut(FAILS,{n:0,until:0,at:[]});}},1500);}
       card();paint();whenFree();
       try{var og=W.go;if(typeof og==="function"&&!og.__r318){var g=function(p){var r=og.apply(this,arguments);try{if(p==="settings")paint();}catch(e){}return r;};Object.keys(og).forEach(function(k){g[k]=og[k];});g.__r318=1;W.go=g;}}catch(e){}
       guardNet();return;}if(++n<600)setTimeout(wait,500);})();}
