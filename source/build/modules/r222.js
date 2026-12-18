@@ -281,6 +281,12 @@ function help(){var P=W.IngHelp&&IngHelp.pages;if(!P||typeof P!=="object")return
 
 /* ================= 5. the Guide: what is new, Folders, the Career Studio, the models ================= */
 var NEW=[
+  ["8.59", "The Quiet Screen has a new place across the water: La Citadelle, the great fortress of northern Haiti, on the real shape of its mountain (made from NASA's public survey of the ground's heights), by Day and by Night, with the forest on its slopes moving in the wind."],
+  ["8.59", "In the Quiet Screen's panel, a new part, Water, chooses what floats in the middle: the lantern, a water lily, a glass float, a paper boat, or nothing at all. Without the lantern, a soft ring spreads over the water each time you breathe out, and the words on the screen follow it."],
+  ["8.59", "The Quiet Screen's sky now moves: the northern lights rise and fall, their rays slide and shimmer and light runs along them; by day the clouds drift and change their shape, and by night the elven valley's clouds and its band of stars drift slowly across."],
+  ["8.59", "The waterfalls of the elven valley are now real water: a film of a real waterfall (by David Nind, given to the public domain) falls down each of the six falls, each at its own point of the film, and the grey shading the old falls left on the cliff is gone. Still mode keeps the water still."],
+  ["8.59", "The gulls over the Quiet Screen are drawn from pictures of a real gull model, \"Seagull\" by Dayvable, shared under CC BY 4.0."],
+  ["8.59", "Your app library carries Phaistos 3.53, with the same Quiet Screen, and Clavis 204, whose Quiet Screen has it too.", "master"],
   ["8.58", "The street of Babylon is calmer. The swifts, the bats, the drifting dust and the roof smoke are gone, and the lamps burn steady instead of flickering. The fine grain over the picture no longer changes from moment to moment, and the palm leaves no longer throw small white or black specks by Night. The palms still stir in the wind, and both men still breathe.", "master"],
   ["8.58", "Your app library carries Phaistos 3.50, Carpe Diem 1099 and the Forge 662, each with Open the Inbox standing up from its card.", "master"],
   ["8.57", "Open the Inbox, the first key on a thought that comes back to you, now stands up from its card as Ingenium's other raised keys do, by Day and by Night: a fine rim, a darker edge beneath and a soft shadow, rising under the pointer and pressing down when pressed. By Night it lay flat on the card. The first key of every Thoughts card has the same lift."],
