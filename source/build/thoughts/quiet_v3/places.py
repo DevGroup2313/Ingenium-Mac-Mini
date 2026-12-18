@@ -53,6 +53,12 @@ PLACES = [
          dlfr="De l’autre côté des douves, les tours d’Angkor se dressent au soleil.",
          ht="Angkor", lht="Lòt bò fose a, tou Angkor yo kanpe nan nwit lan.",
          dlht="Lòt bò fose a, tou Angkor yo kanpe nan solèy la."),
+    # 4.5 (18 December 2026): the Citadelle Laferriere on the real ground of its mountain (quiet_v3/haiti); the water before it
+    # is brought there for the view
+    dict(id="citadelle", world="elven", en="The Citadelle", fr="La Citadelle",
+         len="Across the water, the Citadelle keeps watch from its mountain.",
+         lfr="De l’autre côté de l’eau, la Citadelle veille du haut de sa montagne.",
+         ht="Sitadèl la", lht="Lòt bò dlo a, Sitadèl la ap veye sou tèt mòn li."),
     dict(id="vale", world="elven", en="The elven valley", fr="La vallée des elfes",
          len="Across the lake, the elven halls glow among the falls.",
          lfr="De l’autre côté du lac, les demeures des elfes brillent parmi les cascades.",
