@@ -282,6 +282,7 @@ function help(){var P=W.IngHelp&&IngHelp.pages;if(!P||typeof P!=="object")return
 /* ================= 5. the Guide: what is new, Folders, the Career Studio, the models ================= */
 var NEW=[
   ["8.57", "Open the Inbox, the first key on a thought that comes back to you, now stands up from its card as Ingenium's other raised keys do, by Day and by Night: a fine rim, a darker edge beneath and a soft shadow, rising under the pointer and pressing down when pressed. By Night it lay flat on the card. The first key of every Thoughts card has the same lift."],
+  ["8.57", "Your app library carries Clavis 202, whose Open the Inbox stands up from its card in the same way, and Phaistos 3.49, whose New note key rises under the pointer in Blush by day too.", "master"],
   ["8.56", "Four new papers for your notes: White, Light grey, Dark grey and Black. Choose them from a note's menu (⋯). By day each wears its own shade. By night each turns to its own dark twin, as every other paper does: White becomes Moonstone, Light grey becomes Pewter, Dark grey becomes Graphite, and Black stays black. White is a true white and Black a true black, with no tint in the paper or in the writing."],
   ["8.56", "Your app library carries Phaistos 3.48 and Clavis 201, each with the same four new papers for its notes.", "master"],
   ["8.55", "The street of Babylon, opened while Ingenium shows Night, is no longer too bright: it now takes the same night light from the start as when the look turns to Night while you walk in it.", "master"],
