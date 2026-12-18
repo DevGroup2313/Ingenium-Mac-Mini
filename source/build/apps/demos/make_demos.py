@@ -30,8 +30,8 @@ BUILD = os.path.normpath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, BUILD)
 import demo_recipe, storage_shim  # noqa: E402
 
-FORGE_DEMO = os.path.normpath(os.path.join(BUILD, "..", "offline_project", "forge_demo", "forge_demo_661.py"))  # 8.46: The Forge 661, its recipe 656's run on it (8.36: 659)
-STAMP, PASS, DATE = "9s93", "661", "2026-12-09"
+FORGE_DEMO = os.path.normpath(os.path.join(BUILD, "..", "offline_project", "forge_demo", "forge_demo_662.py"))  # 8.58: The Forge 662, its recipe 656's run on it (8.46: 661; 8.36: 659)
+STAMP, PASS, DATE = "9s94", "662", "2026-12-18"
 
 
 def sha(b):
