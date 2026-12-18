@@ -2084,7 +2084,9 @@ for _k in [k for k in _bi if k not in ("forge", "inkwell", "cd", "lakay", "clavi
 #      it never rides inside the page: it is named here with nothing in it, and carried.py makes its file beside the page
 #      (carried-ing-scene-babylon.txt) from apps/builtin/scene_babylon.html.gz; the page reads it only when the street is first opened, and
 #      checks it then against the size and SHA-256 named here (apps/builtin/scene_babylon.json). Only where her apps ride (the master
-#      edition), so the other editions and Phaistos carry neither the street nor its key. ----
+#      edition), so the other editions and Phaistos carry neither the street nor its key.
+#      8.60 (18 December 2026): the same block carries Babylon made anew as a whole city (Urbs, packed by tools/pack_urbs.py --mode app),
+#      about 24 MB unpacked and 17 MB compressed, with its two stills for where 3D cannot be drawn. ----
 if _bi:
     _sm = json.load(open(os.path.join(HERE, "apps", "builtin", "scene_babylon.json")))
     _sp = os.path.join(HERE, "apps", "builtin", "scene_babylon.html.gz")
@@ -2096,7 +2098,7 @@ if _bi:
     _raw = None
     _apps += ('<script type="text/plain" id="ing-scene-babylon" data-size="%d" data-sha256="%s" data-carried-from="scene_babylon.html.gz"></script>\n'
               % (_sm["size"], _sm["sha256"]))
-    print("the street of Babylon is carried beside the page (carried.py), %.1f MB, for the Quiet Screen" % (_sm["size"] / 1e6))
+    print("Babylon, live (%s), is carried beside the page (carried.py), %.1f MB, for the Quiet Screen" % (_sm.get("title", "the street"), _sm["size"] / 1e6))
 if _self_carried:  # the code that puts a copy back (pako's deflate and self_copy.js), read by modules/r275.js
     import self_copy as _sc
     _apps += '<script type="text/plain" id="ing-self-copy-src">' + _sc.source() + '</script>\n'

@@ -1,9 +1,9 @@
 {
  "key": "babylon",
- "title": "A street of Babylon, live",
+ "title": "Babylon, live",
  "made": "2026-12-18",
- "note": "the live street of the 13 December preview (three.js, Cycles light baked by Day and by Night), packed for an app by pack_page.py --mode app; carried beside the master page as ing-scene-babylon and opened from the Quiet Screen (modules/r447.js); 8.55: the Night light set from the start (a street opened while the app showed Night came out too bright), and each picture kept once (pack_page.py); 8.58 (18 December): calm, at the owner's word (\"a lot of weird moving things ... the shimmering lights look really creepy ... the floating weird black things\"): no swifts, bats, dust or smoke, the lamps burn steady, the fine grain no longer redrawn each frame, and the palm leaves read only where they cover a pixel (centroid), so they no longer throw white or black specks",
- "size": 14476150,
- "sha256": "2274631afa4ef001271654ed689f46a6c1dccb619dec94b3c5da809ddf23bbe0",
- "gz": 10271357
+ "note": "the live street of the 13 December preview (three.js, Cycles light baked by Day and by Night), packed for an app by pack_page.py --mode app; carried beside the master page as ing-scene-babylon and opened from the Quiet Screen (modules/r447.js); 8.55: the Night light set from the start (a street opened while the app showed Night came out too bright), and each picture kept once (pack_page.py); 8.58 (18 December): calm, at the owner's word (\"a lot of weird moving things ... the shimmering lights look really creepy ... the floating weird black things\"): no swifts, bats, dust or smoke, the lamps burn steady, the fine grain no longer redrawn each frame, and the palm leaves read only where they cover a pixel (centroid), so they no longer throw white or black specks; 8.60 (18 December): the whole city made anew (Urbs): the Ishtar Gate, the Processional Way, Etemenanki, the walls, the river and the gardens, walked by Day and by Night under a real photographed sky whose clouds drift, change and dissolve from their edges, and moonlit clouds by Night; its stills (Day and Night) are shown where 3D cannot be drawn; packed by tools/pack_urbs.py --mode app",
+ "size": 24251152,
+ "sha256": "8d4b2366fcc134204769e6753b69b91c78157a493108c702cc181f34f0e3ee8e",
+ "gz": 17415513
 }

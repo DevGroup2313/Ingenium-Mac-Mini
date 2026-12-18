@@ -879,6 +879,20 @@ def street(s, log):
     if re.search(r"(?i)ingenium", re.sub(r"[A-Za-z0-9+/]{100,}={0,2}", "", t)):
         sys.exit("make_phaistos.py: the street names the other app")
     left = NP.check(t)
+    # 3.54 (18 December 2026): Babylon made anew as a whole city (Urbs). Its surfaces carry pictures that are never shown as they are: normal
+    # maps (whose colours are directions, by nature in blue and purple), barks, leaves and the light maps of its clouds. Each reaches the
+    # screen only through the city's grade, which turns every colour in purple's hues to navy or to warm earth in four places: in each
+    # surface's haze, in its tone curve and in a last pass over the whole finished picture (npShown over tScreen). So these pictures
+    # (between ",tex:{" and "},stills:{" in URBS_DATA) are let through only when all four marks of that grade are in the file; the stills,
+    # the one pictures shown as they are where 3D cannot be drawn, and every colour written in the page are checked as before.
+    marks = ('npShown(texture2D(tScreen', 'gl_FragColor.rgb = npShown( gl_FragColor.rgb );',
+             'color = npDec( npShown( npEnc( color ) ) );')
+    ta, tb = t.find(",tex:{"), t.find("},stills:{")
+    if left and 0 < ta < tb and all(t.count(k) == 1 for k in marks):
+        through = [(w, at) for w, at in left if ta < at < tb and w.startswith("a picture (")]
+        left = [(w, at) for w, at in left if (w, at) not in through]
+        log("  the street's own surface pictures seen only through its grade (normal maps, barks, leaves, cloud light): %d let through"
+            % len(through))
     if left:
         for what, at in left[:20]:
             log("  purple left in the street: %s at %d: %s" % (what, at, re.sub(B64, "<b64>", t[max(0, at - 80):at + 60]).replace("\n", " ")[:200]))

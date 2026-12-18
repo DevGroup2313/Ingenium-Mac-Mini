@@ -281,6 +281,8 @@ function help(){var P=W.IngHelp&&IngHelp.pages;if(!P||typeof P!=="object")return
 
 /* ================= 5. the Guide: what is new, Folders, the Career Studio, the models ================= */
 var NEW=[
+  ["8.60", "Walk in Babylon, on the Quiet Screen, now opens the whole city, made anew, to walk through by Day and by Night: the blue Ishtar Gate with its bulls and dragons, the Processional Way, the river and its quay, the hanging gardens and the great temple tower, Etemenanki. Its Places key takes you to each of them. The sky is a real photographed sky whose clouds drift, change their shape and break up from their edges; by Night the moon lights them. Where 3D cannot be drawn, a still of the city by Day or by Night is shown.", "master"],
+  ["8.60", "Your app library carries Phaistos 3.54, whose Quiet Screen opens the same new Babylon.", "master"],
   ["8.59", "The Quiet Screen has a new place across the water: La Citadelle, the great fortress of northern Haiti, on the real shape of its mountain (made from NASA's public survey of the ground's heights), by Day and by Night, with the forest on its slopes moving in the wind."],
   ["8.59", "In the Quiet Screen's panel, a new part, Water, chooses what floats in the middle: the lantern, a water lily, a glass float, a paper boat, or nothing at all. Without the lantern, a soft ring spreads over the water each time you breathe out, and the words on the screen follow it."],
   ["8.59", "The Quiet Screen's sky now moves: the northern lights rise and fall, their rays slide and shimmer and light runs along them; by day the clouds drift and change their shape, and by night the elven valley's clouds and its band of stars drift slowly across."],

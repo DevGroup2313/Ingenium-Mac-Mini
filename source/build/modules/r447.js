@@ -18,7 +18,13 @@
    fingerprint checked as every carried file is, then unpacked and checked again against the size and SHA-256 this block names
    (apps/builtin/scene_babylon.json) before it is shown. Only where it is carried (the master edition) is the key there.
    While it is fetched and unpacked, the screen says so on a cover of its own: parchment by Day, the night's deep blue by Night; the
-   words read at more than 7 to 1 on each. */
+   words read at more than 7 to 1 on each.
+   8.60 (18 December 2026): Babylon made anew as a whole city (Urbs), at the owner's words ("its really hard to navigate the city of
+   Babylon, it is super glitchy and keeps on freezinf and is very slow. Also, the city looks super basic and plain"): the Ishtar Gate,
+   the Processional Way, Etemenanki, the walls, the river and the gardens, walked by Day and by Night under a real photographed sky whose
+   clouds drift, change and break up from their edges, with moonlit clouds by Night. It has places to go to and no men's cards, so the
+   key's words say so. It is opened the same way (its look in STREET_EMBED, its look changed by message, its back key and Esc hand the
+   screen back), and where 3D cannot be drawn it shows its own still of Day or of Night. */
 #ingWalk{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
   background:#efe6d3;color:#3a2e20;font-family:var(--serif,Georgia,"Times New Roman",serif)}
 body[data-theme="night"] #ingWalk{background:#0c121d;color:#e9dec7}
@@ -45,12 +51,12 @@ function block(){return $("ing-scene-babylon");}
 if(!block())return;
 function night(){return D.body.getAttribute("data-theme")==="night";}
 function lang(){try{var c=W.IngLang&&IngLang.lang();return c==="fr"||c==="ht"?c:"en";}catch(e){return "en";}}
-var T={en:{key:"Walk in Babylon",back:"Back to the Quiet screen",wait:"Opening the street of Babylon\u2026",
-           fail:"The street could not open here: ",tip:"A street of Babylon, live: walk in it, look round, press either man for his card"},
-       fr:{key:"Marcher dans Babylone",back:"Retour \u00e0 l\u2019\u00e9cran calme",wait:"La rue de Babylone s\u2019ouvre\u2026",
-           fail:"La rue n\u2019a pas pu s\u2019ouvrir ici\u00a0: ",tip:"Une rue de Babylone, en direct\u00a0: marchez-y, regardez autour, touchez l\u2019un des deux hommes pour sa fiche"},
-       ht:{key:"Mache nan Babil\u00f2n",back:"Retounen nan ekran kalm",wait:"Lari Babil\u00f2n nan ap louvri\u2026",
-           fail:"Lari a pa t ka louvri isit la: ",tip:"Yon lari Babil\u00f2n, an dir\u00e8k: mache ladan l, gade toupatou, peze youn nan de mesye yo pou kat li"}};
+var T={en:{key:"Walk in Babylon",back:"Back to the Quiet screen",wait:"Opening Babylon\u2026",
+           fail:"Babylon could not open here: ",tip:"Babylon, live: walk through it by Day or by Night, look round, or go to one of its places"},
+       fr:{key:"Marcher dans Babylone",back:"Retour \u00e0 l\u2019\u00e9cran calme",wait:"Babylone s\u2019ouvre\u2026",
+           fail:"Babylone n\u2019a pas pu s\u2019ouvrir ici\u00a0: ",tip:"Babylone, en direct\u00a0: parcourez-la de jour ou de nuit, regardez autour de vous, ou rendez-vous en l\u2019un de ses lieux"},
+       ht:{key:"Mache nan Babil\u00f2n",back:"Retounen nan ekran kalm",wait:"Babil\u00f2n ap louvri\u2026",
+           fail:"Babil\u00f2n pa t ka louvri isit la: ",tip:"Babil\u00f2n, an dir\u00e8k: mache ladan l lajounen oswa lannwit, gade toupatou, oswa ale nan youn nan kote li yo"}};
 function t(k){var w=T[lang()]||T.en;return w[k]||T.en[k];}
 
 /* ---------- the street's page, unpacked once and kept for the session ---------- */
