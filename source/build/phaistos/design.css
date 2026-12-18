@@ -2067,3 +2067,95 @@ html body:not([data-theme="night"]) .tip .tip-mark:not(#phx-z){--phx-own:1;--phx
 html body:not([data-theme="night"]) .tip .tip-mark:not(#phx-z)::before{--phx-own:1;--phx-keep:1;color:#4a3208 !important}
 html body[data-theme="night"] .tip .tip-mark:not(#phx-z){--phx-own:1;--phx-keep:1;background:linear-gradient(180deg,var(--phx-n-hi),var(--phx-n-face) 55%,var(--phx-n-edge)) !important}
 html body[data-theme="night"] .tip .tip-mark:not(#phx-z)::before{--phx-own:1;--phx-keep:1;color:#24170a !important}
+
+/* ================= 3.52 (18 December 2026): the last pale yellow keys in the Send key's gold; "Where you were" in Blush's own colours; the
+   writing box's edge by night in the logo's gold =================
+   Her words (18 December 2026): "I hate this yellow colour for the "Open the Inbox" button on Phaistos and I actually want you to remove it
+   from any other button that has this ugly yellow colour and instead replace them all with the beautiful gold colour of the "Send" button
+   from the chat pages inside of Phaistos. [...] The "Where you were" card still has the light blue colour on Blush/Dark red mode and does
+   not have its own look and colour palette, please fix that. [...] I have the same requests for the light gold outline on the textboxes for
+   the chat and coding chat pages."
+   Measured in 3.51 (Sky and Blush, Day and Night), before these rules:
+   1. The switches when on still wore a pale khaki yellow (#ba9e69 to #8a7344, #d9c48c to #8a7344, #cbb37d to #465771), by day and by night; only the
+      Settings switch (st-sw) took the night's navy, or the wine in Blush, by night. Each yellow one now wears the Send key's gold drawn top
+      to bottom: by day the tripod's lit gold, by night its fire-lit bronze on the night's own dark (navy, or the dark red's in Blush). The
+      Settings switch by night keeps its navy and its wine, which were never yellow.
+   2. The Refresh key of the loading screen was a pale yellow (#f3e6bd to #ba9e69) by day and by night. It now wears the Send key's gold with
+      words, by day and by night.
+   3. "Where you were" in Blush by night kept the Sky's light blue marks (#7fb2de to #3f78ad) on the wine. Its card is now drawn in Blush's
+      own colours in each look: by day a blush porcelain with rose marks and rose edged quiet keys, by night the wine with wine rose marks,
+      its title in the logo's gold.
+   4. The writing box of the chat and Code pages, while one writes, had a muted light gold edge by night on the navy, and a pale rose grey one
+      on the wine. By night its edge is now the gold of the logo's name in whichever metal is chosen, with a soft ring of the same gold. By
+      day it keeps the palette's own blue or rose, which was never gold. */
+
+/* 1. The switches when on: the Send key's gold */
+html body :is(.dmc-sw,.r315-sw,.sv-tg,.wy-tg)[aria-checked="true"]:not(#phx-z):not(#phx-z2),
+html body:not([data-theme="night"]) .st-sw[aria-checked="true"]:not(#phx-z):not(#phx-z2),
+html body :is(.r349-row,.sw2)[aria-checked="true"] .tr:not(#phx-z):not(#phx-z2){--phx-own:1;
+  background:linear-gradient(180deg,#f8e68b 0%,#e4c272 34%,#c89953 78%,#b38748 100%) !important;border-color:#8e6935 !important;
+  box-shadow:inset 0 1px 0 rgba(255,249,222,.9),inset 0 -1px 0 rgba(109,78,38,.45),0 0 0 1px rgba(142,105,53,.55),0 1px 0 #6d4e26,0 3px 7px rgba(70,48,14,.22) !important}
+html body[data-theme="night"] :is(.dmc-sw,.r315-sw,.sv-tg,.wy-tg)[aria-checked="true"]:not(#phx-z):not(#phx-z2),
+html body[data-theme="night"] :is(.r349-row,.sw2)[aria-checked="true"] .tr:not(#phx-z):not(#phx-z2){--phx-own:1;--sk-sh:2,8,18;--sk-lip:#1e1006;
+  background:linear-gradient(180deg,#f4c16a 0%,#d0903f 38%,#a8652a 82%,#9a5a20 100%) !important;border-color:#2e1708 !important;
+  box-shadow:inset 0 1px 0 rgba(255,222,160,.6),inset 0 -1px 0 rgba(40,18,4,.55),0 0 0 1px #2e1708,0 1px 0 var(--sk-lip),0 3px 8px rgba(var(--sk-sh),.5) !important}
+html[data-phx-pal="blush"] body[data-theme="night"] :is(.dmc-sw,.r315-sw,.sv-tg,.wy-tg)[aria-checked="true"]:not(#phx-z):not(#phx-z2),
+html[data-phx-pal="blush"] body[data-theme="night"] :is(.r349-row,.sw2)[aria-checked="true"] .tr:not(#phx-z):not(#phx-z2){--phx-own:1;--sk-sh:18,2,3;--sk-lip:#1e0806}
+/* (the Settings switch by night keeps its own navy, or the wine in Blush, as before: the day's gold above is for the day alone) */
+
+/* 2. The loading screen's Refresh key: the Send key's gold with words, by day and by night (its own night: .ib-night) */
+html body #ib-refresh.ib-key.ib-main:not(#phx-z){--phx-own:1;
+  background:radial-gradient(circle at 50% 24%,rgba(255,251,228,.62) 0%,rgba(255,251,228,.18) 34%,rgba(255,251,228,0) 58%),
+    conic-gradient(from 205deg at 50% 52%,#e4c272,#f8e68b 11%,#c89953 25%,#e0bb6a 39%,#f6e09a 51%,#c69954 64%,#bb9050 75%,#d9b264 88%,#e4c272) !important;
+  border:1px solid #8e6935 !important;color:#3b2709 !important;-webkit-text-fill-color:#3b2709 !important;
+  text-shadow:0 1px 0 rgba(255,242,196,.85),0 -1px 0 rgba(78,52,12,.28) !important;filter:none !important;
+  box-shadow:inset 0 1px 0 rgba(255,249,222,.95),inset 0 -1.5px 0 rgba(109,78,38,.5),inset 0 0 0 2px rgba(255,236,170,.32),
+    0 2.5px 0 #6d4e26,0 6px 12px rgba(70,48,14,.26),0 13px 22px rgba(70,48,14,.12) !important;transition:transform .16s ease,box-shadow .16s ease}
+html body #ib-refresh.ib-key.ib-main:not(#phx-z):hover{transform:translateY(-2px)}
+html body #ib-refresh.ib-key.ib-main:not(#phx-z):active{transform:translateY(1px)}
+html body .ib-night #ib-refresh.ib-key.ib-main:not(#phx-z),html body[data-theme="night"] #ib-refresh.ib-key.ib-main:not(#phx-z){--phx-own:1;--sk-sh:2,8,18;--sk-lip:#1e1006;
+  background:radial-gradient(circle at 50% 22%,rgba(254,240,170,.5) 0%,rgba(254,240,170,.14) 34%,rgba(254,240,170,0) 58%),
+    conic-gradient(from 205deg at 50% 52%,#c98a3a,#f0b65c 11%,#b4742e 25%,#d0903f 39%,#f4c16a 51%,#b0702c 64%,#b0702c 75%,#c4823a 88%,#c98a3a) !important;
+  border:1px solid #2e1708 !important;color:#1e0e03 !important;-webkit-text-fill-color:#1e0e03 !important;
+  text-shadow:0 1px 0 rgba(255,214,150,.6),0 -1px 0 rgba(30,14,4,.3) !important;
+  box-shadow:inset 0 1px 0 rgba(255,222,160,.7),inset 0 -1.5px 0 rgba(40,18,4,.6),inset 0 0 0 2px rgba(240,176,90,.2),
+    0 2px 0 var(--sk-lip),0 6px 12px rgba(var(--sk-sh),.55),0 12px 22px rgba(var(--sk-sh),.38) !important}
+html[data-phx-pal="blush"] body .ib-night #ib-refresh.ib-key.ib-main:not(#phx-z),html[data-phx-pal="blush"] body[data-theme="night"] #ib-refresh.ib-key.ib-main:not(#phx-z){--phx-own:1;--sk-sh:18,2,3;--sk-lip:#1e0806}
+
+/* 3. "Where you were" (and every support note) in Blush's own colours: by day a blush porcelain card, its marks rose, its quiet keys
+   white with a rose edge; by night the wine, its marks a wine rose, its title in the logo's gold, its quiet keys the wine raised on the
+   night's dark. The main key keeps Blush's own (by day the blush key, by night the wine key with gold letters). */
+html[data-phx-pal="blush"] body:not([data-theme="night"]) #supNotice .sup-note:not(#phx-z):not(#phx-y){--phx-own:1;
+  background:linear-gradient(180deg,#fffafb 0%,#fdf3f5 60%,#f9e8ec 100%) !important;border:1px solid rgba(214,140,158,.4) !important;color:#4a1a26 !important;
+  box-shadow:inset 0 1px 0 #ffffff,0 2px 0 rgba(214,140,158,.36),0 12px 24px rgba(112,40,60,.12),0 26px 44px rgba(112,40,60,.08) !important}
+html[data-phx-pal="blush"] body:not([data-theme="night"]) #supNotice .sup-note:not(#phx-z):not(#phx-y) .sup-note-title{color:#5c1e30 !important;border-bottom-color:rgba(214,140,158,.34) !important}
+html[data-phx-pal="blush"] body:not([data-theme="night"]) #supNotice .sup-note:not(#phx-z):not(#phx-y) .sup-note-body{color:#4a1a26 !important}
+html[data-phx-pal="blush"] body:not([data-theme="night"]) #supNotice .sup-note:not(#phx-z):not(#phx-y) .fx-ico{color:#ffffff !important;
+  background:linear-gradient(180deg,#e9a6b6 0%,#cf7a8f 55%,#b5485f 100%) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 1px 0 rgba(92,30,48,.3),0 2px 5px rgba(92,30,48,.18) !important}
+html[data-phx-pal="blush"] body:not([data-theme="night"]) #supNotice .sup-note:not(#phx-z):not(#phx-y) .btn:not(.primary){--phx-own:1;color:#4a1a26 !important;-webkit-text-fill-color:#4a1a26 !important;
+  border:1px solid rgba(214,140,158,.48) !important;background:linear-gradient(180deg,#ffffff 0%,#fdf6f8 55%,#f8e6eb 100%) !important;
+  box-shadow:inset 0 1px 0 #ffffff,0 2px 0 rgba(214,140,158,.44),0 6px 11px rgba(112,40,60,.1) !important}
+html[data-phx-pal="blush"] body:not([data-theme="night"]) #supNotice .sup-note:not(#phx-z):not(#phx-y) .btn:not(.primary):hover{transform:translateY(-2px);
+  box-shadow:inset 0 1px 0 #ffffff,0 3.5px 0 rgba(214,140,158,.46),0 9px 16px rgba(112,40,60,.14) !important}
+html[data-phx-pal="blush"] body:not([data-theme="night"]) #supNotice .sup-note:not(#phx-z):not(#phx-y) .btn:not(.primary):active{transform:translateY(1px);
+  box-shadow:inset 0 2px 4px rgba(112,40,60,.16),0 1px 0 rgba(214,140,158,.4) !important}
+html[data-phx-pal="blush"] body[data-theme="night"] #supNotice .sup-note:not(#phx-z):not(#phx-y){--phx-own:1;
+  background:linear-gradient(180deg,#3b0c16 0%,#300a12 60%,#28070e 100%) !important;border:1px solid rgba(233,166,182,.24) !important;color:#f8ecef !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 2px 0 #140308,0 12px 24px rgba(18,2,3,.55),0 26px 44px rgba(18,2,3,.36) !important}
+html[data-phx-pal="blush"] body[data-theme="night"] #supNotice .sup-note:not(#phx-z):not(#phx-y) .sup-note-title{--phx-own:1;color:var(--phx-n-hi) !important;border-bottom-color:rgba(233,166,182,.2) !important}
+html[data-phx-pal="blush"] body[data-theme="night"] #supNotice .sup-note:not(#phx-z):not(#phx-y) .sup-note-body{--phx-own:1;color:#f8ecef !important}
+html[data-phx-pal="blush"] body[data-theme="night"] #supNotice .sup-note:not(#phx-z):not(#phx-y) .fx-ico{--phx-own:1;color:#fde6ec !important;
+  background:linear-gradient(180deg,#b55068 0%,#8e3048 55%,#6e1f33 100%) !important;box-shadow:inset 0 1px 0 rgba(255,220,228,.24),0 1px 0 rgba(10,1,3,.6),0 2px 5px rgba(10,1,3,.42) !important}
+html[data-phx-pal="blush"] body[data-theme="night"] #supNotice .sup-note:not(#phx-z):not(#phx-y) .btn:not(.primary){--phx-own:1;color:#f8ecef !important;-webkit-text-fill-color:#f8ecef !important;
+  border:1px solid rgba(233,166,182,.28) !important;background:linear-gradient(180deg,#4c1322 0%,#3a0d18 100%) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 2px 0 #140308,0 6px 12px rgba(18,2,3,.5) !important}
+html[data-phx-pal="blush"] body[data-theme="night"] #supNotice .sup-note:not(#phx-z):not(#phx-y) .btn:not(.primary):hover{--phx-own:1;transform:translateY(-2px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 3.5px 0 #140308,0 9px 16px rgba(18,2,3,.55) !important}
+html[data-phx-pal="blush"] body[data-theme="night"] #supNotice .sup-note:not(#phx-z):not(#phx-y) .btn:not(.primary):active{--phx-own:1;transform:translateY(1px);
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.4),0 1px 0 #140308 !important}
+
+/* 4. The writing box of the chat and Code pages by night, while one writes: its edge the gold of the logo's name, in each metal, with a
+   soft ring of the same gold (the box keeps its raised shadow on the navy or the wine) */
+html body[data-theme="night"] .composer:not(#phx-z):not(#phx-z2):focus-within{--phx-own:1;border-color:var(--phx-n-face) !important;
+  box-shadow:inset 0 0 0 1px var(--px-card-ring),0 0 0 2.5px rgba(var(--phx-n-rgb),.24),0 2px 0 var(--px-raise-lip),0 10px 22px rgba(var(--px-raise-cast),.42),0 26px 48px rgba(var(--px-raise-cast),.34) !important}
+@media (prefers-reduced-motion:reduce){html body #ib-refresh.ib-key.ib-main:is(:hover,:active),html body #supNotice .sup-note .btn:is(:hover,:active){transform:none !important}}
