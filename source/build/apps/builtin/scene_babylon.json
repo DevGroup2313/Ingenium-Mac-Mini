@@ -1,9 +1,9 @@
 {
  "key": "babylon",
  "title": "A street of Babylon, live",
- "made": "2026-12-17",
- "note": "the live street of the 13 December preview (three.js, Cycles light baked by Day and by Night), packed for an app by pack_page.py --mode app; carried beside the master page as ing-scene-babylon and opened from the Quiet Screen (modules/r447.js); 8.55: the Night light set from the start (a street opened while the app showed Night came out too bright), and each picture kept once (pack_page.py)",
- "size": 14477778,
- "sha256": "0afd0a07bef4e6f6932dbf40d75bc4a606f2e585281a47a355adc145db45e290",
- "gz": 10271952
+ "made": "2026-12-18",
+ "note": "the live street of the 13 December preview (three.js, Cycles light baked by Day and by Night), packed for an app by pack_page.py --mode app; carried beside the master page as ing-scene-babylon and opened from the Quiet Screen (modules/r447.js); 8.55: the Night light set from the start (a street opened while the app showed Night came out too bright), and each picture kept once (pack_page.py); 8.58 (18 December): calm, at the owner's word (\"a lot of weird moving things ... the shimmering lights look really creepy ... the floating weird black things\"): no swifts, bats, dust or smoke, the lamps burn steady, the fine grain no longer redrawn each frame, and the palm leaves read only where they cover a pixel (centroid), so they no longer throw white or black specks",
+ "size": 14476150,
+ "sha256": "2274631afa4ef001271654ed689f46a6c1dccb619dec94b3c5da809ddf23bbe0",
+ "gz": 10271357
 }
