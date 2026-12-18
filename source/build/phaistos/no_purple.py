@@ -280,8 +280,14 @@ def recolour_picture(blob, mime):
     elif mime == "image/webp":
         out.save(buf, "WEBP", lossless=True, quality=100, method=6)   # lossy WebP would bring tinted fringes back
     elif mime in ("image/jpeg", "image/jpg"):
-        out.save(buf, "PNG", optimize=True)        # JPEG would bring tinted fringes back
-        return buf.getvalue(), "image/png"
+        # 3.53 (18 December 2026): a recoloured photograph is kept as lossless WebP, not PNG. Saved as PNG, the Quiet Screen's
+        # landscapes grew five to six times (La Citadelle's night from 421 KB to 2,519 KB) and Phaistos passed GitHub's limit for one
+        # file; lossless WebP keeps every pixel exactly as PNG did, about a third smaller (31 pictures: 13.0 MB as PNG, 8.9 MB).
+        # JPEG was tried and refused: even at full colour and quality 100 its noise leaves pixels the purple check finds.
+        if (np.asarray(out)[..., 3] == 255).all():
+            out = out.convert("RGB")
+        out.save(buf, "WEBP", lossless=True, quality=100, method=6)   # JPEG would bring tinted fringes back
+        return buf.getvalue(), "image/webp"
     else:
         return None
     return buf.getvalue(), mime
