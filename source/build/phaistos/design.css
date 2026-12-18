@@ -1957,8 +1957,9 @@ html[data-phx-pal="blush"] body[data-theme="night"] #fabPark > .tc-badge.tc-badg
    (data-k) and the dots take Blush's own colours: by day a rose for a conversation and a dusty rose for a mind, on the white card; by night
    a lighter rose and a soft rose grey on the wine, each lit from within and lifted off the card. A conversation about code keeps the gold,
    the mind in use its green and the chosen mind its amber (their meanings). Light blue keeps its own. The browser's start page has a card
-   of the same name ("Pick up where you left off"): its letter marks wore slate blues in every palette, and in Blush they now take wine
-   roses instead (by day deep enough for the white letter, by night lifted with a fine rose rim). */
+   of the same name ("Pick up where you left off"): its letter marks wore slate blues and greys in every palette, and in Blush they now
+   take wine roses for the blues and a rose taupe for the greys (by day deep enough for the white letter, at least 4.5 to 1, by night
+   lifted with a fine rose rim). */
 html[data-phx-pal="blush"] body:not([data-theme="night"]) .phx-row .phx-sw[data-k="chat"]:not(#phx-z){--phx-own:1;--phx-keep:1;background:#c46a7c !important;
   box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 1px 2px rgba(112,48,70,.24) !important}
 html[data-phx-pal="blush"] body:not([data-theme="night"]) .phx-row .phx-sw[data-k="mind"]:not(#phx-z){--phx-own:1;--phx-keep:1;background:#d4a3ad !important;
@@ -1975,6 +1976,14 @@ html[data-phx-pal="blush"] body[data-theme="night"] .wb-ic[data-ink="0"]:not(#ph
 html[data-phx-pal="blush"] body[data-theme="night"] .wb-ic[data-ink="1"]:not(#phx-z){--phx-own:1;--phx-keep:1;background:#a0566a !important}
 html[data-phx-pal="blush"] body[data-theme="night"] .wb-ic[data-ink="3"]:not(#phx-z){--phx-own:1;--phx-keep:1;background:#a86274 !important}
 html[data-phx-pal="blush"] body[data-theme="night"] .wb-ic[data-ink="6"]:not(#phx-z){--phx-own:1;--phx-keep:1;background:#84505e !important}
+html[data-phx-pal="blush"] body:not([data-theme="night"]) .wb-ic[data-ink="2"]:not(#phx-z){--phx-own:1;--phx-keep:1;background:#7d6268 !important}
+html[data-phx-pal="blush"] body:not([data-theme="night"]) .wb-ic[data-ink="4"]:not(#phx-z){--phx-own:1;--phx-keep:1;background:#866a70 !important}
+html[data-phx-pal="blush"] body:not([data-theme="night"]) .wb-ic[data-ink="5"]:not(#phx-z){--phx-own:1;--phx-keep:1;background:#80656b !important}
+html[data-phx-pal="blush"] body:not([data-theme="night"]) .wb-ic[data-ink="7"]:not(#phx-z){--phx-own:1;--phx-keep:1;background:#836870 !important}
+html[data-phx-pal="blush"] body[data-theme="night"] .wb-ic[data-ink="2"]:not(#phx-z){--phx-own:1;--phx-keep:1;background:#8a5f69 !important}
+html[data-phx-pal="blush"] body[data-theme="night"] .wb-ic[data-ink="4"]:not(#phx-z){--phx-own:1;--phx-keep:1;background:#936870 !important}
+html[data-phx-pal="blush"] body[data-theme="night"] .wb-ic[data-ink="5"]:not(#phx-z){--phx-own:1;--phx-keep:1;background:#8d636c !important}
+html[data-phx-pal="blush"] body[data-theme="night"] .wb-ic[data-ink="7"]:not(#phx-z){--phx-own:1;--phx-keep:1;background:#90666e !important}
 html[data-phx-pal="blush"] body[data-theme="night"] .wb-ic[data-ink]:not(#phx-z){--phx-own:1;--phx-keep:1;box-shadow:0 0 0 1px rgba(240,170,185,.22) !important}
 
 /* ---------- 3. The engine's models and the Models menu: calm at rest, raised under the pointer ----------
@@ -1984,11 +1993,14 @@ html[data-phx-pal="blush"] body[data-theme="night"] .wb-ic[data-ink]:not(#phx-z)
    it rises on the palette's own key (pastel blue, or pink in Blush, by day; the navy, or the wine, by night) with the key's lifted shadow,
    and seats when pressed; its sphere still turns. The model chosen keeps its ring. The Models menu's rows do the same: the models to load
    (which tilt toward the pointer as before), and its other rows (This device, Choose another model, Connect a service, Models on this device),
-   which took only a pale tint under the pointer. When motion is Minimal, or the device asks for less, nothing moves: the colours change. */
+   which took only a pale tint under the pointer. When motion is Minimal, or the device asks for less, nothing moves: the colours change.
+   Only the pointer raises a row. A row reached with the keyboard wears a fine ring in the palette's colour (the title's gold by night)
+   instead: the Models menu puts the keyboard on its first row as it opens, and some browsers (Safari's engine among them) count that as
+   keyboard focus even after a click, which would show that row raised at rest. */
 html body #ingEngine .mt:not(#phx-z):not(#phx-z2){--phx-own:1;--phx-keep:1;box-shadow:inset 0 1px 0 rgba(255,255,255,.55) !important;
   transition:transform .24s cubic-bezier(.34,1.56,.64,1),box-shadow .22s ease,background .18s ease,border-color .18s ease !important}
 html body[data-theme="night"] #ingEngine .mt:not(#phx-z):not(#phx-z2){--phx-own:1;--phx-keep:1;box-shadow:inset 0 1px 0 rgba(255,255,255,.04) !important}
-html body #ingEngine .mt:not(#phx-z):not(#phx-z2):hover,html body #ingEngine .mt:not(#phx-z):not(#phx-z2):focus-visible{--phx-own:1;--phx-keep:1;transform:translateY(-2px) !important;
+html body #ingEngine .mt:not(#phx-z):not(#phx-z2):hover{--phx-own:1;--phx-keep:1;transform:translateY(-2px) !important;
   background:var(--px-key) !important;border-color:var(--px-key-edge) !important;box-shadow:var(--px-key-hi) !important}
 html body #ingEngine .mt:not(#phx-z):not(#phx-z2):active{--phx-own:1;--phx-keep:1;transform:translateY(1px) !important;box-shadow:var(--px-key-down) !important;transition-duration:.06s !important}
 html body #ingEngine .mt[aria-checked="true"]:not(#phx-z):not(#phx-z2){--phx-own:1;--phx-keep:1;box-shadow:0 0 0 2px var(--l-ring) !important}
@@ -1999,8 +2011,10 @@ html body #waPop .tl-row:not(.on):not(#phx-z):not(#phx-z2):is(:hover,.tl-ph){--p
 html body #waPop .tl-row:not(#phx-z):not(#phx-z2):is(:hover,.tl-ph){--phx-own:1;--phx-keep:1;--lz:-3px;box-shadow:var(--px-key-hi) !important}
 html body #waPop .tl-row:not(#phx-z):not(#phx-z2):is(:active,.tl-pd){--phx-own:1;--phx-keep:1;--lz:1px;box-shadow:var(--px-key-down) !important}
 html body #waPop .wa-row:not(#phx-z):not(#phx-z2){--phx-own:1;--phx-keep:1;transition:transform .22s cubic-bezier(.34,1.56,.64,1),box-shadow .2s ease,background .16s ease,border-color .16s ease}
-html body #waPop .wa-row:not(#phx-z):not(#phx-z2):is(:hover,:focus-visible){--phx-own:1;--phx-keep:1;transform:translateY(-2px);background:var(--px-key) !important;
+html body #waPop .wa-row:not(#phx-z):not(#phx-z2):hover{--phx-own:1;--phx-keep:1;transform:translateY(-2px);background:var(--px-key) !important;
   border-color:var(--px-key-edge) !important;box-shadow:var(--px-key-hi) !important}
+html body #ingEngine .mt:not(#phx-z):not(#phx-z2):focus-visible:not(:hover),html body #waPop .wa-row:not(#phx-z):not(#phx-z2):focus-visible:not(:hover){--phx-own:1;--phx-keep:1;
+  outline:2px solid var(--px-acc) !important;outline-offset:-2px !important}
 html body #waPop .wa-row:not(#phx-z):not(#phx-z2):active{--phx-own:1;--phx-keep:1;transform:translateY(1px);box-shadow:var(--px-key-down) !important;transition-duration:.06s}
 html body[data-motion="minimal"] #ingEngine .mt:not(#phx-z):not(#phx-z2):is(:hover,:focus-visible,:active),
 html body[data-motion="minimal"] #waPop .wa-row:not(#phx-z):not(#phx-z2):is(:hover,:focus-visible,:active){transform:none !important}

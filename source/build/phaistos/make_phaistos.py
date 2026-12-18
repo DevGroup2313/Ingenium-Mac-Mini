@@ -979,6 +979,10 @@ def build(gift, out, key="phi", log=print):
     log("pictures moved off purple: %d SVG, %d PNG/WebP/JPEG" % tuple(changed))
     d, n = variables(P)
     css = "html:root{" + ";".join("--%s:%s" % kv for kv in d.items()) + "}" + 'html body[data-theme="night"]{' + ";".join("--%s:%s" % kv for kv in n.items()) + "}"
+    # 3.51: in Blush by night the page Phaistos is made from sets its own night colours at a higher rank (its Blush copy,
+    # html[data-phx-pal="blush"] body[data-theme="night"]), so the small gold words and the fills' highlight stayed a pale champagne
+    # (#e1cf9c, #dac58d) there. They take the title's gold too, above that rank; Blush keeps its own rose accent.
+    css += 'html[data-phx-pal="blush"][data-phx-metal] body[data-theme="night"]{--accent-deep:var(--phx-n-word);--fill-hi:var(--phx-n-hi)}'
     look = open(os.path.join(HERE, "look.css"), encoding="utf-8").read()
     court = open(os.path.join(HERE, "court.css"), encoding="utf-8").read()
     L = logos[key]
