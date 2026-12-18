@@ -30,7 +30,9 @@ var W=window,D=document,FIND={},MAXKEEP=180000;
 function norm(n){return String(n||"").trim().toLowerCase().replace(/[-_]+/g," ").replace(/\s+/g," ").replace(/^the /,"");}
 function key(name){var n=norm(name);if(n==="carpe diem")return "cd";if(n==="forge")return "forge";if(n==="ingenium")return "ingenium";if(n==="inkwell")return "inkwell";
   if(n==="clavis")return "clavis";
-  if(n==="phaistos")return "phaistos";if(n==="nexus")return "nexus";
+  /* 8.53: Lares is Nexus's name since 8.51 (her words, 14 December 2026: "Lares needs to replace the Nexus app name everywhere"); a folder
+     named Lares had no logo of its own until now. Its pictures keep their hidden name, nexus */
+  if(n==="phaistos")return "phaistos";if(n==="nexus"||n==="lares")return "nexus";
   if(n==="lakay")return "lakay";if(/^offline (project|pro)$/.test(n))return "master";return null;}
 function night(){try{return D.body.getAttribute("data-theme")==="night";}catch(e){return false;}}
 function flat(k){try{var s=W.ING_SEALS&&ING_SEALS[k];return s&&s.b64?"data:image/png;base64,"+s.b64:"";}catch(e){return "";}}

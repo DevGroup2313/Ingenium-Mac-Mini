@@ -1000,6 +1000,23 @@ edit('  function cold(id,text){text=String(text==null?"":text);delete mem[id];re
 edit('    try{if(HAS_LS){localStorage.removeItem(KEY);OLDKEYS.forEach(function(k){localStorage.removeItem(k);});}else delete memStore[KEY];}catch(e){}',
      '    try{if(HAS_LS){localStorage.removeItem(KEY);localStorage.removeItem("ingenium_lock");OLDKEYS.forEach(function(k){localStorage.removeItem(k);});}else delete memStore[KEY];}catch(e){}',
      "R197 Reset everything removes the lock")
+# 7. (Ingenium 8.50, 14 December 2026) the computer app's desk on disk, newer by its saving time but sealed under an EARLIER sign-in than
+#    the one kept here, is never taken in the place of the desk sealed under the newer one: until 8.49 it was written over this store's
+#    desk and the page started again, so the newest desk was lost from the store and only the earlier sign-in could open what was left.
+#    It stays where it is; the sign-in keeps it aside, sealed as it is (modules/r197.js), before anything is written to the disk. Her
+#    words: "a sign-in/sign-out that entirely locks me out of my own is absolutely UNACCEPTABLE."
+edit('function deskAdopt(api){\n',
+     '/* R850: is the arriving desk sealed under an earlier sign-in than the one kept here (the record in the store, or the header of the desk here)? */\n'
+     'function deskEarlierSeal(inc,lsRaw){try{var a=+(((inc&&inc.lock)||{}).made)||0,b=0;if(!a||!HAS_LS)return false;\n'
+     '  try{var r=JSON.parse(localStorage.getItem("ingenium_lock")||"null");b=+((r||{}).made)||0;}catch(e){}\n'
+     '  try{if(lsRaw&&lsRaw.lastIndexOf(\'{"ing":"locked"\',0)===0){var h=JSON.parse(lsRaw);b=Math.max(b,+((h.lock||{}).made)||0);}}catch(e){}\n'
+     '  return b>a;}catch(e){return false;}}\n'
+     'function deskAdopt(api){\n',
+     "R850 a desk sealed under an earlier sign-in is known")
+edit('    if(window.name==="desk-adopted"&&lsRaw===raw){deskChecked();return;}\n',
+     '    if(window.name==="desk-adopted"&&lsRaw===raw){deskChecked();return;}\n'
+     '    if(incoming.ing==="locked"&&deskEarlierSeal(incoming,lsRaw)){deskChecked();return;}  /* R850: never in the place of the newer sign-in\'s desk */\n',
+     "R850 a desk sealed under an earlier sign-in never takes the newer one's place")
 
 # ---- R205 (Ingenium 6.9.3, 1 November 2026): models lent between her devices (modules/r205.js has the rest; the computer apps' side is
 #      desktop/app_lend_693.py). The owner's words (31 October 2026): "I have two 16 GB RAM HP laptops, I want to be able to use it as a
@@ -1185,6 +1202,17 @@ edit(r"""      if(!confirm("Restore the desk from "+(new Date(x.when||0)).toLoca
 edit(r"""        Promise.resolve().then(function(){return a.save_state(raw);}).then(function(){window.name="desk-adopted";location.reload();});});};});},""",
      r"""        Promise.resolve().then(function(){return a.save_state(raw);}).then(function(){window.name="desk-adopted";location.reload();});});},{yes:"Restore it",danger:false});};});},""",
      "6.11.1 the restore's end, inside its question")
+# ---- R850 (Ingenium 8.50, 14 December 2026): a sealed desk among the earlier desks is told as one. It used to show as "0 conversations,
+#      0 messages" with no titles (its body is sealed), so a desk sealed under an earlier sign-in could not be recognised there. The
+#      computer app now reads its clear header (its counts, and the sign-in it is sealed with: ingenium_app.py, _desk_sealed_head), and
+#      restoring one says that the sign-in opens it. ----
+edit("""      return '<div class="desk-item"><div><b>'+esc(when)+'</b> <span class="small muted">'+esc(kind)+'</span><br>""",
+     """      if(x.sealed){var lmd=new Date(+x.lockMade||0);kind+=", sealed with the sign-in "+(x.lockUser?"of "+x.lockUser+" ":"")+"set up on "+(isNaN(lmd)||!x.lockMade?"an earlier day":lmd.toLocaleDateString(undefined,{day:"numeric",month:"long",year:"numeric"}))+": that sign-in\u2019s password, its ten words or its recovery key file open it";}\n"""
+     """      return '<div class="desk-item"><div><b>'+esc(when)+'</b> <span class="small muted">'+esc(kind)+'</span><br>""",
+     "R850 a sealed earlier desk is told as one, with its sign-in")
+edit(r"""      ingConfirm("Restore the desk from "+(new Date(x.when||0)).toLocaleString()+" ("+x.chats+" conversations)? Your current desk is kept as a copy first.",function(){""",
+     r"""      ingConfirm((x.sealed?"Restore the sealed desk from ":"Restore the desk from ")+(new Date(x.when||0)).toLocaleString()+" ("+x.chats+" conversations)?"+(x.sealed?" Ingenium starts again at its sign-in: that sign-in’s password, its ten words or its recovery key file open it.":"")+" Your current desk is kept as a copy first.",function(){""",
+     "R850 restoring a sealed earlier desk says the sign-in opens it")
 
 # ---- 6.11.2: one rule for keeping her place in a conversation. While a reply is written, the newest words are followed when she is
 #      within 80 points of the end; a full redraw used 240, so between the two the view could be pulled down by one and left by the
@@ -1660,6 +1688,16 @@ edit('  if(/^Clavis\\b/i.test(t)&&/CLAVIS\\s*\\|\\s*Copyright/.test(head.slice(0
      '  if(/<meta name="phaistos-build" content="[\\d.]+"/i.test(head)||/^Phaistos$/i.test(t))return "phaistos";\n'
      '  if(/^Nexus$/i.test(t)&&/<meta name="version" content="[\\d.]+"/i.test(head.slice(0,40000)))return "nexus";\n',
      "8.36 the library's later reading knows Phaistos and Nexus")
+# ---- 8.51 (14 December 2026): Nexus is now called Lares, at her word: "I want you to rename the Nexus app to "Lares" instead and
+#      remove the rename options from the display panel. Lares needs to replace the Nexus app name everywhere." Every place that shows
+#      the app's name reads it from LIB_NAMES (the app library, Lector, Fabrica, Home and Ingenia's folders), so the name changes there
+#      once. Its key stays nexus, the key her app library, Ingenia's folders and the logos keep it under, so that her kept copies and
+#      folders stay where they are. A page of the app is known by its new title and by its old one, so a copy kept from before Lares
+#      0.11 is still known as hers. The other editions take these lines back with the 8.36 ones (editions.py, _no_phaistos_nexus) ----
+edit('phaistos:"Phaistos",nexus:"Nexus"};', 'phaistos:"Phaistos",nexus:"Lares"};', "8.51 Nexus is now called Lares in the app library's list")
+edit('  if(/<title>\\s*Nexus\\s*<\\/title>/i.test(head.slice(0,40000))&&',
+     '  if(/<title>\\s*(?:Lares|Nexus)\\s*<\\/title>/i.test(head.slice(0,40000))&&', "8.51 a Lares page known by its new title and its old one")
+edit('  if(/^Nexus$/i.test(t)&&', '  if(/^(?:Lares|Nexus)$/i.test(t)&&', "8.51 the library's later reading knows Lares by either title")
 # 7.65: the chat's Your apps card counted four apps; with Lakay (6.55) and Clavis it is six in the master edition, and in another edition only
 # what the person adds, so it counts none
 edit("<b>Your apps</b><span>The latest builds of your four apps, carried in this copy of Ingenium.</span>",
@@ -1823,6 +1861,74 @@ edit("""    '230,239,226': { p:'#213328', e:'#15221a', n:'Moss' }
     '236,232,238': { p:'#2c2830', e:'#1c1920', n:'Dusk' }
   };""", "8.20 the four papers' night faces when the night comes")
 
+# ---- 8.56 (17 December 2026): four new papers, White, Light grey, Dark grey and Black. Her words of 14 December: "I want you to add a
+#      white, light grey, dark grey, and black colour shades to the sticky notes colour shades on all of my apps's Schedae panel. I have
+#      made this request many times and I really want to see it done. I want those colour shades shown on both Day and Night mode inside
+#      of my apps." On the preview she first chose B (each paper keeps its day shade by night). On 17 December she asked instead: "please
+#      only show the dark colour shades of the sticky notes on Night mode and keep the light ones on Day mode." So by day the four keep
+#      their own shades, and by night each turns to its own dark twin, as every other paper already does (the preview's choice A): White
+#      becomes Moonstone, Light grey becomes Pewter and Dark grey becomes Graphite, and Black stays a true black. By day White and Light
+#      grey carry dark writing and Dark grey and Black light writing; by night all four carry light writing (modules/r448.js). A dark
+#      paper by day keeps a faint lit edge in place of the bright one a light paper has (warm on Dark grey, neutral on Black). The night
+#      map marks the four (k:1), so their twins go only on a note or a paper dot, never on another white or grey gradient. ----
+edit('  {id:"heather", name:"Heather", night:"Dusk", bg:"linear-gradient(180deg, #ece8ee, #ddd7e1)"}];',
+     '  {id:"heather", name:"Heather", night:"Dusk", bg:"linear-gradient(180deg, #ece8ee, #ddd7e1)"},\n'
+     '  {id:"white", name:"White", night:"Moonstone", bg:"linear-gradient(180deg, #ffffff, #fafafa)"},\n'
+     '  {id:"lightgrey", name:"Light grey", night:"Pewter", bg:"linear-gradient(180deg, #e3e5e8, #d4d7dc)"},\n'
+     '  {id:"darkgrey", name:"Dark grey", night:"Graphite", bg:"linear-gradient(180deg, #4b4f56, #3e4249)"},\n'
+     '  {id:"black", name:"Black", night:"Black", bg:"linear-gradient(180deg, #0d0d0d, #000000)"}];',
+     "8.56 four new papers: White, Light grey, Dark grey and Black")
+edit('wisteria:"#ebe2f5",hydrangea:"#e3e5f8",orchid:"#f5e2f0",heather:"#ece8ee"};',
+     'wisteria:"#ebe2f5",hydrangea:"#e3e5f8",orchid:"#f5e2f0",heather:"#ece8ee",white:"#ffffff",lightgrey:"#e3e5e8",darkgrey:"#4b4f56",black:"#0d0d0d"};',
+     "8.56 the four new papers' flat faces")
+edit('wisteria:1,hydrangea:1,orchid:1,heather:1};',
+     'wisteria:1,hydrangea:1,orchid:1,heather:1,white:1,lightgrey:1,darkgrey:1,black:1};',
+     "8.56 a note keeps its new paper when the app opens again")
+edit(' body[data-theme="night"] [data-sn-col="heather"],body[data-theme="night"] [data-paper-dot="heather"]{background:#2c2830 !important}',
+     ' body[data-theme="night"] [data-sn-col="heather"],body[data-theme="night"] [data-paper-dot="heather"]{background:#2c2830 !important}'
+     ' body[data-theme="night"] [data-sn-col="white"],body[data-theme="night"] [data-paper-dot="white"]{background:#464646 !important}'
+     ' body[data-theme="night"] [data-sn-col="lightgrey"],body[data-theme="night"] [data-paper-dot="lightgrey"]{background:#34373d !important}'
+     ' body[data-theme="night"] [data-sn-col="darkgrey"],body[data-theme="night"] [data-paper-dot="darkgrey"]{background:#27292e !important}'
+     ' body[data-theme="night"] [data-sn-col="black"],body[data-theme="night"] [data-paper-dot="black"]{background:#0d0d0d !important}',
+     "8.56 the four new papers' dots by night in their dark twins")
+edit("""    '236,232,238': { p:'#2c2830', e:'#1c1920', n:'Dusk' }
+  };""", """    '236,232,238': { p:'#2c2830', e:'#1c1920', n:'Dusk' },
+    '255,255,255': { p:'#464646', e:'#2d2d2d', n:'Moonstone', k:1, l:1 },
+    '227,229,232': { p:'#34373d', e:'#212327', n:'Pewter', k:1 },
+    '75,79,86': { p:'#27292e', e:'#18191c', n:'Graphite', k:1 },
+    '13,13,13': { p:'#0d0d0d', e:'#000000', n:'Black', k:1, l:1, g:'radial-gradient(circle at 34% 28%,rgba(255,255,255,.12) 0%,rgba(255,255,255,.04) 38%,rgba(255,255,255,0) 58%,rgba(0,0,0,.3) 100%)' }
+  };""", "8.56 the four new papers by night: each its own dark twin, Black a true black")
+edit("""          var n = nightOf(st, true);
+          if (!n) continue;""",
+     """          var n = nightOf(st, true);
+          if (!n) continue;
+          if (n.k && !(els[i].hasAttribute('data-sn-col') || els[i].hasAttribute('data-paper-dot'))) continue;""",
+     "8.56 the new papers' night twins go on paper dots only, never on another white or grey gradient in a menu or panel")
+edit("""    return 'inset 0 2px 0 rgba(255,255,255,0.72), ' +
+           'inset 2px 0 0 rgba(255,255,255,0.42), ' +""",
+     """    var lm = /(\\d+),(\\d+),(\\d+)/.exec(darken(face, 1) || ''),
+        dk = lm && (0.2126 * lm[1] + 0.7152 * lm[2] + 0.0722 * lm[3]) < 128,
+        nb = darken(face, 1) === 'rgb(13,13,13)';
+    return (nb ? 'inset 0 2px 0 rgba(255,255,255,0.12), inset 2px 0 0 rgba(255,255,255,0.06), '
+          : dk ? 'inset 0 2px 0 rgba(255,246,228,0.16), inset 2px 0 0 rgba(255,246,228,0.08), '
+               : 'inset 0 2px 0 rgba(255,255,255,0.72), inset 2px 0 0 rgba(255,255,255,0.42), ') +""",
+     "8.56 a dark paper by day keeps a faint lit edge (neutral on Black)")
+# 8.56, the same day: White truly white and Black truly black, with no tint. Her words (17 December 2026): "The white sticky notes do not
+#      look white at all.", "Neither does the black sticky notes." and "These colours do not look right, the white and black colours look
+#      tinted and off. I want them fixed on all of the apps please." White's face was pure white, but its edges were a mid grey (the face
+#      taken down by a third), its head a blue-grey and its dot shaded grey; Black was a charcoal (#202124) with warm lit edges. Now White's
+#      edges are a pale grey, Black is a true black (#0d0d0d) whose dot keeps only a faint light, and Moonstone (White by night) and Black
+#      take a neutral lit edge by night. (Their writing, heads and dots are set in modules/r448.js.)
+edit("""    var w2 = darken(face, 0.66);""",
+     """    var w2 = darken(face, 1) === 'rgb(255,255,255)' ? 'rgb(224,224,224)' : darken(face, 0.66);""",
+     "8.56 White's edges a pale grey, so the paper reads as white")
+edit("""          els[i].style.setProperty('background', 'radial-gradient(circle at 34% 28%,rgba(255,255,255,.34) 0%,rgba(255,255,255,.10) 38%,rgba(255,255,255,0) 58%,rgba(0,0,0,.22) 100%),' + n.p, 'important');""",
+     """          els[i].style.setProperty('background', (n.g || 'radial-gradient(circle at 34% 28%,rgba(255,255,255,.34) 0%,rgba(255,255,255,.10) 38%,rgba(255,255,255,0) 58%,rgba(0,0,0,.22) 100%)') + ',' + n.p, 'important');""",
+     "8.56 Black's dot by night keeps its own faint light")
+edit("""        'inset 0 2px 0 ' + LIT_TOP + ', inset 2px 0 0 ' + LIT_SIDE + ', ' +""",
+     """        'inset 0 2px 0 ' + (night.l ? 'rgba(255,255,255,0.10)' : LIT_TOP) + ', inset 2px 0 0 ' + (night.l ? 'rgba(255,255,255,0.05)' : LIT_SIDE) + ', ' +""",
+     "8.56 Moonstone and Black by night take a neutral lit edge")
+
 for old, new, label, times in EDITS:
     n = out.count(old)
     if n != times:
@@ -1973,6 +2079,24 @@ for _k in [k for k in _bi if k not in ("forge", "inkwell", "cd", "lakay", "clavi
     _raw = None
     _apps += '<script type="text/plain" id="ing-builtin-%s" data-carried-from="%s.html.gz"></script>\n' % (_k, _k)
     print("built-in %s is carried beside the page (carried.py)" % _k)
+# ---- 8.54 (17 December 2026): the street of Babylon, live, opened from the Quiet Screen (modules/r447.js). Her words (14 December 2026):
+#      "finally push the live interactive 3D rendition of Babylon and everything else from your latest previews into the app". Like Phaistos
+#      it never rides inside the page: it is named here with nothing in it, and carried.py makes its file beside the page
+#      (carried-ing-scene-babylon.txt) from apps/builtin/scene_babylon.html.gz; the page reads it only when the street is first opened, and
+#      checks it then against the size and SHA-256 named here (apps/builtin/scene_babylon.json). Only where her apps ride (the master
+#      edition), so the other editions and Phaistos carry neither the street nor its key. ----
+if _bi:
+    _sm = json.load(open(os.path.join(HERE, "apps", "builtin", "scene_babylon.json")))
+    _sp = os.path.join(HERE, "apps", "builtin", "scene_babylon.html.gz")
+    if not os.path.exists(_sp):
+        sys.exit("the street of Babylon: apps/builtin/scene_babylon.json names it, and apps/builtin/scene_babylon.html.gz is not there")
+    _raw = _gz.decompress(open(_sp, "rb").read())
+    if len(_raw) != _sm["size"] or _hl.sha256(_raw).hexdigest() != _sm["sha256"]:
+        sys.exit("the street of Babylon: its size or fingerprint does not match apps/builtin/scene_babylon.json")
+    _raw = None
+    _apps += ('<script type="text/plain" id="ing-scene-babylon" data-size="%d" data-sha256="%s" data-carried-from="scene_babylon.html.gz"></script>\n'
+              % (_sm["size"], _sm["sha256"]))
+    print("the street of Babylon is carried beside the page (carried.py), %.1f MB, for the Quiet Screen" % (_sm["size"] / 1e6))
 if _self_carried:  # the code that puts a copy back (pako's deflate and self_copy.js), read by modules/r275.js
     import self_copy as _sc
     _apps += '<script type="text/plain" id="ing-self-copy-src">' + _sc.source() + '</script>\n'

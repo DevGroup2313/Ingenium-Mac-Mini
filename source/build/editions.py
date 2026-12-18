@@ -686,19 +686,21 @@ def _no_phaistos_nexus(ed):
     as it did before 8.36. A module the edition does not carry needs no rule: r258 and r336 are the master's alone, and r276 is carried
     where Fabrica is (skip_modules)."""
     H = ' Her words (6 December 2026): "Phaistos and Nexus are still missing from the apps list inside of the app"'
+    # 8.51 (14 December 2026): Nexus is now called Lares (build_page.py, 8.51): the lines below are the master's as 8.51 leaves them,
+    # its name Lares in LIB_NAMES and its page known by either title, and each is still taken back whole
     E = [
-        ('var LIB_KEYS=["cd","forge","inkwell","ingenium","lakay","clavis","phaistos","nexus"],LIB_NAMES={cd:"Carpe Diem",forge:"The Forge",inkwell:"Inkwell",ingenium:"Ingenium",lakay:"Lakay",clavis:"Clavis",phaistos:"Phaistos",nexus:"Nexus"};',
+        ('var LIB_KEYS=["cd","forge","inkwell","ingenium","lakay","clavis","phaistos","nexus"],LIB_NAMES={cd:"Carpe Diem",forge:"The Forge",inkwell:"Inkwell",ingenium:"Ingenium",lakay:"Lakay",clavis:"Clavis",phaistos:"Phaistos",nexus:"Lares"};',
          'var LIB_KEYS=["cd","forge","inkwell","ingenium","lakay","clavis"],LIB_NAMES={cd:"Carpe Diem",forge:"The Forge",inkwell:"Inkwell",ingenium:"Ingenium",lakay:"Lakay",clavis:"Clavis"};',
          "the app library without Phaistos and Nexus", 1),
         ('  if(/<meta name="phaistos-build" content="[\\d.]+"/i.test(head))return "phaistos";\n'
-         '  if(/<title>\\s*Nexus\\s*<\\/title>/i.test(head.slice(0,40000))&&/<meta name="version" content="[\\d.]+"/i.test(head.slice(0,40000)))return "nexus";\n', "",
-         "no Phaistos or Nexus page known by name", 1),
+         '  if(/<title>\\s*(?:Lares|Nexus)\\s*<\\/title>/i.test(head.slice(0,40000))&&/<meta name="version" content="[\\d.]+"/i.test(head.slice(0,40000)))return "nexus";\n', "",
+         "no Phaistos or Lares page known by name", 1),
         ('  if(key==="phaistos"&&(m=/<meta name="phaistos-build" content="([\\d.]+)"/.exec(s.slice(0,400000))))return m[1];\n'
          '  if(key==="nexus"&&(m=/<meta name="version" content="([\\d.]+)"/.exec(s.slice(0,40000))))return m[1];\n', "",
          "no Phaistos or Nexus version read", 1),
         ('  if(/<meta name="phaistos-build" content="[\\d.]+"/i.test(head)||/^Phaistos$/i.test(t))return "phaistos";\n'
-         '  if(/^Nexus$/i.test(t)&&/<meta name="version" content="[\\d.]+"/i.test(head.slice(0,40000)))return "nexus";\n', "",
-         "no Phaistos or Nexus page known by name (the later reading)", 1),
+         '  if(/^(?:Lares|Nexus)$/i.test(t)&&/<meta name="version" content="[\\d.]+"/i.test(head.slice(0,40000)))return "nexus";\n', "",
+         "no Phaistos or Lares page known by name (the later reading)", 1),
         # Lector's PDF (modules/r109.js), Fabrica (r112), Home (r147), the library's list (r240), Ingenia's folders (r362) and logos (r378),
         # and the one place an app's logo is found (r277)
         ('/* 8.36: and Phaistos and Nexus, her apps, the same way.' + H + ' */\n'
@@ -729,7 +731,10 @@ def _no_phaistos_nexus(ed):
         ('   - Phaistos and Nexus (8.36): Phaistos\'s golden Phi and Nexus\'s gold knot round its sapphire, by day and by night (apps/phaistos_mark.json\n'
          '     and nexus_mark.json, carried as ING_SEALS.phaistos, phaistosN, nexus and nexusN);\n', "",
          "app logos: the note on Phaistos and Nexus", 1),
-        ('  if(n==="phaistos")return "phaistos";if(n==="nexus")return "nexus";\n', "", "app logos without Phaistos's and Nexus's names", 1),
+        # 8.53: the line names Lares too (a folder named Lares wears Lares's logo), with the note above it; both go in these editions
+        ('  /* 8.53: Lares is Nexus\'s name since 8.51 (her words, 14 December 2026: "Lares needs to replace the Nexus app name everywhere"); a folder\n'
+         '     named Lares had no logo of its own until now. Its pictures keep their hidden name, nexus */\n'
+         '  if(n==="phaistos")return "phaistos";if(n==="nexus"||n==="lares")return "nexus";\n', "", "app logos without Phaistos's and Nexus's names", 1),
         ('var MORE={phaistos:1,nexus:1};function moreSrc(k){return flat(night()&&W.ING_SEALS&&ING_SEALS[k+"N"]?k+"N":k);}  /* 8.36: Phaistos and Nexus, by day and by night */\n', "",
          "app logos without Phaistos's and Nexus's pictures", 1),
         ('if(MORE[k]&&moreSrc(k))return moreSrc(k);', "", "app logos: an app's own logo, kept, without Phaistos and Nexus", 1),
@@ -743,8 +748,8 @@ def _no_phaistos_nexus(ed):
     ]
     if has_fabrica(ed):  # a repository brought from GitHub (modules/r276.js), where there is a Fabrica
         E += [
-            ('  if(/(^|[^a-z])phaistos([^a-z]|$)/.test(n))return "phaistos";if(/(^|[^a-z])nexus([^a-z]|$)/.test(n))return "nexus";  /* 8.36: Phaistos and Nexus, in each of their repositories */\n', "",
-             "GitHub's logos without Phaistos's and Nexus's names", 1),
+            ('  if(/(^|[^a-z])phaistos([^a-z]|$)/.test(n))return "phaistos";if(/(^|[^a-z])(nexus|lares)([^a-z]|$)/.test(n))return "nexus";  /* 8.36: Phaistos and Nexus, in each of their repositories; 8.51: Lares, the name Nexus has had since its 0.11 (Lares-Mac, Lares-Windows, Lares-IOS, Lares-Fire-Tablet), and its old name still */\n', "",
+             "GitHub's logos without Phaistos's and Lares' names", 1),
             ('  if(k&&k!=="lakay"&&k!=="clavis"&&k!=="phaistos"&&k!=="nexus"&&k!=="master"&&W.IngSeal&&typeof IngSeal.el==="function")',
              '  if(k&&k!=="lakay"&&k!=="clavis"&&k!=="master"&&W.IngSeal&&typeof IngSeal.el==="function")', "GitHub's logos: the seals, without Phaistos and Nexus", 1),
         ]

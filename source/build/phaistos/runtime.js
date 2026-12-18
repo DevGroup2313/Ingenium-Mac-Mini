@@ -556,10 +556,11 @@
     L.sort(function (a, b) { return (b.id === act) - (a.id === act); });
     return { list: L.slice(0, 3), act: act };
   }
-  function row(dot, words, when, onPress, label) {
+  function row(dot, words, when, onPress, label, kind) {
     var li = D.createElement("li"), k = D.createElement("button"); k.type = "button"; k.className = "phx-row";
     k.innerHTML = '<i class="phx-sw" aria-hidden="true"></i><span class="phx-row-t"></span><small></small>';
-    k.querySelector(".phx-sw").style.background = dot; k.querySelector(".phx-row-t").textContent = words; k.querySelector("small").textContent = when || "";
+    k.querySelector(".phx-sw").style.background = dot; k.querySelector(".phx-sw").setAttribute("data-k", kind || "");   /* 3.51: the dot's kind, for Blush's own colours (design.css) */
+    k.querySelector(".phx-row-t").textContent = words; k.querySelector("small").textContent = when || "";
     k.setAttribute("aria-label", label || (words + (when ? ", " + when : ""))); k.addEventListener("click", onPress); li.appendChild(k); return li;
   }
   function emptyRow(words, key, to) {
@@ -654,7 +655,7 @@
     if (ul.__sig !== csig) {
       ul.__sig = csig; ul.innerHTML = "";
       if (!cs.length) ul.appendChild(emptyRow("No conversation yet: write one above, or open Chat.", "Start a conversation", "chat"));
-      cs.forEach(function (x) { ul.appendChild(row(x.c.kind === "code" ? "#ba9e69" : "#5f93c4", titleOf(x.c), whenWords(x.t), function () { openConv(x.c); }, "Open " + titleOf(x.c))); });
+      cs.forEach(function (x) { ul.appendChild(row(x.c.kind === "code" ? "#ba9e69" : "#5f93c4", titleOf(x.c), whenWords(x.t), function () { openConv(x.c); }, "Open " + titleOf(x.c), x.c.kind === "code" ? "code" : "chat")); });
     }
     var mn = mindsNow(), live = !!(D.getElementById("enginePill") && D.getElementById("enginePill").classList.contains("live"));
     var msig = mn.list.map(function (m) { return m.id + (m.id === mn.act ? "*" : "") + (m.fileState || ""); }).join("|") + (live ? "L" : ""), um = box.querySelector(".phx-minds ul");
@@ -663,7 +664,7 @@
       if (!mn.list.length) um.appendChild(emptyRow("No mind yet: bring one onto this device.", "Bring in a mind", "models"));
       mn.list.forEach(function (m) {
         var on = m.id === mn.act, name = say(String(m.name || m.label || m.title || m.id));
-        um.appendChild(row(on ? (live ? "#2ea05a" : "#d08a1e") : "#9fb6cf", name, on ? (live ? "In use" : "Chosen") : (m.fileState === "ready" ? "Ready" : ""), function () { go("models"); }, name + (on ? ", the mind in use" : "")));
+        um.appendChild(row(on ? (live ? "#2ea05a" : "#d08a1e") : "#9fb6cf", name, on ? (live ? "In use" : "Chosen") : (m.fileState === "ready" ? "Ready" : ""), function () { go("models"); }, name + (on ? ", the mind in use" : ""), on ? (live ? "live" : "chosen") : "mind"));
       });
     }
   }
@@ -842,13 +843,16 @@
   /* 3.10: a root (what was just added, or a page just shown) is marked at once, before the screen is drawn, so no key is ever seen in its old
      colours first (her words: "The buttons on Phaistos also flashes briefly to their olf colour designs on the screen ... find the cause and
      fix it at the root"); the whole page is looked over again only now and then */
+  /* 3.48: nor a paper dot (a note's menu, the Schedae list): each wears its own paper, never a key's dress. Before, by night an empty dot
+     took the menu's white lettering, so it was marked as a key: it wore a key's edge and raised shadow (its own colour held only by its
+     inline style), and if the menu was still open when Day came, every dot turned the palette's blue or pink */
   function keys(root) {
     if (!root) { var now = Date.now(); if (now - KT < 1200) return; KT = now; }
     var A = accent(); if (!A) return;
     var list = root ? [].slice.call(root.querySelectorAll ? root.querySelectorAll("button,[role=button],a.btn,.chip,.rm-tab,.rm-step") : []) : D.querySelectorAll("button,[role=button],a.btn,.chip,.rm-tab,.rm-step");
     if (root && root.matches && root.matches("button,[role=button],a.btn,.chip,.rm-step")) list = [root].concat(list);
     [].forEach.call(list, function (e) {
-      if (!e.offsetParent || e.classList.contains("ph-keyfix") || e.classList.contains("rm-tab") || e.closest(".sio-orb,.phl,#sioStage,.brand,.phx-gold,.sticky-note,.tc-el,.rail-btn,.chat-grip,.phx-slide,.phx-atrium .phx-chips,.phx-atrium .phx-keys,.phx-pal,.qsc-screen")) return;   /* 3.8: never the logo, a note, the thought bubble's bar or a side key; 3.40: nor the Quiet Screen, which wears Phaistos's own look already (its corner key, white by day, had been painted as a raised pale key, and its panel's switches by night, where her words, 10 December 2026, asked for the key "blended into the landscape and not stick out") */
+      if (!e.offsetParent || e.classList.contains("ph-keyfix") || e.classList.contains("rm-tab") || e.closest(".sio-orb,.phl,#sioStage,.brand,.phx-gold,.sticky-note,.tc-el,.rail-btn,.chat-grip,.phx-slide,.phx-atrium .phx-chips,.phx-atrium .phx-keys,.phx-pal,.qsc-screen,.sn-dot,.sch-dot,[data-sn-col],[data-paper-dot]")) return;   /* 3.8: never the logo, a note, the thought bubble's bar or a side key; 3.40: nor the Quiet Screen, which wears Phaistos's own look already (its corner key, white by day, had been painted as a raised pale key, and its panel's switches by night, where her words, 10 December 2026, asked for the key "blended into the landscape and not stick out") */
       var cs = getComputedStyle(e);
       if (cs.backgroundColor === A || (cs.backgroundImage || "").indexOf(A) >= 0 || cs.color === "rgb(255, 255, 255)") e.classList.add("ph-keyfix");
     });

@@ -133,7 +133,7 @@
   }
 
   /* ---------- one English line, in the language chosen; null when the language has none for it ---------- */
-  /* 8.37: a list of names ("Carpe Diem 1096, The Forge 659 and Nexus 0.9", {l}) joined as the language joins one: each name read as
+  /* 8.37: a list of names ("Carpe Diem 1096, The Forge 659 and Lares 0.11", {l}) joined as the language joins one: each name read as
      a line of its own (a version after it kept as it is), and the last two joined by the file's "and" */
   function list(v) {
     var and = (DATA && DATA.and) || "and", i = v.lastIndexOf(" and "), last = i > 0 ? v.slice(i + 5) : null;

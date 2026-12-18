@@ -24,7 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 LANG = os.path.join(HERE, "lang")
 # names some editions do not carry: a line that names one is left out of an edition whose page does not name it
 WATCH = ["Lector", "Clavis", "Carpe Diem", "The Forge", "Forge", "Inkwell", "Lakay", "Tabula", "Abacus", "Imago", "Scriba", "Fontes",
-         "Vocatio", "Fabrica", "Career Studio", "Author Studio", "Phaistos", "Nexus", "Yannie", "Offline Project"]
+         "Vocatio", "Fabrica", "Career Studio", "Author Studio", "Phaistos", "Lares", "Nexus", "Yannie", "Offline Project"]  # 8.51: Lares, the name Nexus has had since its 0.11
 # 8.39 (8 December 2026): and in every edition but the master, no line that names her own devices or her Offline Project's apps, even
 # where the edition's page names them otherwise: until 8.39 the master's lines "Pair your Mac mini (and your other computers) ..." and
 # the like travelled, unseen, in the French and Kreyol of the full, gift and demo editions (editions._HER_DEVICES words them for others)

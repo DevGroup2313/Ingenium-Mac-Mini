@@ -23,12 +23,12 @@ either. What this adds, at build time and nothing more:
 
     python3 make_phaistos.py <ingenium_gift.html> <phaistos.html> [logo key, default tripod]
 """
-import base64, hashlib, io, json, os, re, sys
+import base64, gzip, hashlib, io, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import no_purple as NP  # noqa: E402
-VERSION = "3.43"  # (3.20 withdrawn) the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
+VERSION = "3.52"  # (3.20 withdrawn) the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
 LEDE = "Your quiet place on this device to talk, write code and choose the minds that help you."
 # (the lettering a neutral charcoal: a brown-black turned olive by night on the large dark surfaces it also coloured)
 INK, INK2, INK3, SHADE = "#252525", "#555452", "#868480", "60,50,30"
@@ -386,13 +386,19 @@ def variables(p):
     # 30 November 2026: "I really hate everything about Phaistos' Night mode look, it does not even match the Day mode light
     # blue/white/gold look, its just this weird black and tan look that I think looks hideous and disgusting")
     nbg = NIGHT["bg"]
-    n = {"accent": "#e2cd93", "accent-deep": "#ba9e69", "accent-bright": "#f1e2b4", "accent-soft": "rgba(217,196,140,0.18)", "accent-softer": "rgba(217,196,140,0.09)",
-         "accent-line-rgb": "217,196,140", "fill-hi": "#f1e2b4", "fill-mid": "#dcc690", "fill-lo": "#ba9e69", "bg": nbg, "bg-2": "#0e1a2c", "card": "#111f33",
+    # 3.51 (18 December 2026): by night the golds are the title's own, from the metal she chose (design.css, the --phx-n-* family on
+    # :root), never the pale champagne yellow they wore before. Her words (14 December 2026): "The yellow colour of the side navigation
+    # highlighted selections as well as some parts of the app do not match the darker and deeper golden colour of the Phaistos title
+    # and app logo from the header of the app. I want you to fix that and make the gold the same shade and colours inside of the app for
+    # cohesiveness and consistency." Small words take --phx-n-word, the metal's tone that stays at least 4.5 to 1 on the night cards.
+    n = {"accent": "var(--phx-n-face)", "accent-deep": "var(--phx-n-word)", "accent-bright": "var(--phx-n-hi)", "accent-soft": "rgba(var(--phx-n-rgb),0.18)",
+         "accent-softer": "rgba(var(--phx-n-rgb),0.09)", "accent-line-rgb": "var(--phx-n-rgb)", "fill-hi": "var(--phx-n-hi)", "fill-mid": "var(--phx-n-face)",
+         "fill-lo": "var(--phx-n-foot)", "bg": nbg, "bg-2": "#0e1a2c", "card": "#111f33",
          "card-hi": "#15253c", "card-lo": "#0d1828", "cl-solid": "#13223a", "ink-1": "#eef3fa", "ink-2": "#c4d1e2", "ink-3": "#93a6bd", "ink-body": "#e6edf6",
          "hairline": "rgba(156,195,230,0.16)", "hairline-soft": "rgba(156,195,230,0.09)", "glass": "rgba(14,26,44,0.86)", "glass-strong": "rgba(14,26,44,0.96)",
          "glass-border": "rgba(156,195,230,0.16)", "input-bg": "rgba(5,12,24,0.45)", "input-bg-hi": "rgba(5,12,24,0.6)", "face-a": "#15253c", "face-b": "#101d31",
          "cast-rgb": "2,8,18", "fam-rgb": "2,8,18", "ph-key": "#15253c", "ph-keyhi": "#1a2c46", "ph-keylo": "#13223a", "ph-edge": "#a58b5c", "ph-keyink": "#eef3fa",
-         "ph-word": "#eef3fa", "ph-acc": "#e2cd93", "ph-top": "rgba(11,22,38,.9)", "ph-side": "#0c1828"}
+         "ph-word": "#eef3fa", "ph-acc": "var(--phx-n-face)", "ph-top": "rgba(11,22,38,.9)", "ph-side": "#0c1828"}
     return d, n
 
 
@@ -548,7 +554,27 @@ PAPERS = [  # id, day name, night name, day top, day foot, night face, night edg
     ("lavender", "Lavender", "Amethyst", "#eee6fa", "#e1d5f5", "#2f2545", "#1f182e"),
     ("wisteria", "Wisteria", "Aubergine", "#ebe2f5", "#dccdee", "#34203b", "#221527"),
     ("hydrangea", "Hydrangea", "Twilight", "#e3e5f8", "#d2d5f1", "#222845", "#151a2e"),
-    ("orchid", "Orchid", "Mulberry", "#f5e2f0", "#eacfe4", "#3b1e37", "#271324")]
+    ("orchid", "Orchid", "Mulberry", "#f5e2f0", "#eacfe4", "#3b1e37", "#271324"),
+    # 3.48: four plain shades (her words, 14 December 2026: "I want you to add a white, light grey, dark grey, and black colour shades to the
+    # sticky notes colour shades on all of my apps's Schedae panel ... I want those colour shades shown on both Day and Night mode inside of
+    # my apps"). She first chose B on the preview (each keeps its day shade by night); on 17 December she asked instead: "please only
+    # show the dark colour shades of the sticky notes on Night mode and keep the light ones on Day mode." So by night each turns to its
+    # own dark twin, as every other paper does (the preview's choice A): White becomes Moonstone, Light grey Pewter and Dark grey
+    # Graphite, and Black stays a true black. The writing on each is set by the page it is made from and by design.css (by day White and
+    # Light grey dark, Dark grey and Black light; by night all four light). The same day, her words: "The white sticky notes do not look
+    # white at all.", "Neither does the black sticky notes." and "the white and black colours look tinted and off": White's foot and edge
+    # are pale and neutral; Black is a true black, #0d0d0d; Moonstone is a neutral grey, with no tint.
+    ("white", "White", "Moonstone", "#ffffff", "#fafafa", "#464646", "#2d2d2d"),
+    ("lightgrey", "Light grey", "Pewter", "#e3e5e8", "#d4d7dc", "#34373d", "#212327"),
+    ("darkgrey", "Dark grey", "Graphite", "#4b4f56", "#3e4249", "#27292e", "#18191c"),
+    ("black", "Black", "Black", "#0d0d0d", "#000000", "#0d0d0d", "#000000")]
+# 3.48: the four's night twins go only on a note or a paper dot, never on another white or grey gradient in a menu or panel (k:1)
+KEEP_SHADE = ("white", "lightgrey", "darkgrey", "black")
+# 3.48: Moonstone and Black by night take a neutral lit edge, with no warm cast (l:1; the note dress reads it, build_page.py 8.56)
+NEUTRAL_LIT = ("white", "black")
+# 3.48: the light a paper dot catches by night, where it is not the night papers' own: Black's keeps only a faint gleam (as Ingenium's
+# build_page.py 8.56)
+GLEAM = {"black": "radial-gradient(circle at 34% 28%,rgba(255,255,255,.12) 0%,rgba(255,255,255,.04) 38%,rgba(255,255,255,0) 58%,rgba(0,0,0,.3) 100%)"}
 PURPLE_OK = ("lavender", "wisteria", "hydrangea", "orchid")   # the papers she asked for in purple's hues, by name
 
 
@@ -559,7 +585,11 @@ def papers(s, log):
     s, n1 = re.subn(r"var STICKY_COLORS=\[[\s\S]*?\];", lambda m: cols, s, count=1)
     flat = "var STICKY_FLAT={" + ",".join('%s:"%s"' % (i, t) for i, _, _, t, _, _, _ in PAPERS) + "};"
     s, n2 = re.subn(r"var STICKY_FLAT=\{[^}]*\};", lambda m: flat, s, count=1)
-    day = "var DAY = {\n" + ",\n".join("    '%s': { p:'%s', e:'%s', n:'%s' }" % (rgbt(t), p_, e, b) for i, a, b, t, f, p_, e in PAPERS) + "\n  };"
+    # 3.48: the four plain shades are marked (k:1), so the night dress takes their twins only on a note or a paper dot
+    day = "var DAY = {\n" + ",\n".join("    '%s': { p:'%s', e:'%s', n:'%s'%s%s%s }" % (rgbt(t), p_, e, b, ", k:1" if i in KEEP_SHADE else "",
+                                                                                  ", l:1" if i in NEUTRAL_LIT else "",
+                                                                                  ", g:'%s'" % GLEAM[i] if i in GLEAM else "")
+                                        for i, a, b, t, f, p_, e in PAPERS) + "\n  };"
     s, n3 = re.subn(r"var DAY = \{\n    '[0-9,]+': \{ p:[\s\S]*?\n  \};", lambda m: day, s, count=1)
     night = {i: p_ for i, _, _, _, _, p_, _ in PAPERS}
     found = set()
@@ -586,7 +616,7 @@ def papers(s, log):
     s = s[:k] + '<style id="phaistos-papers">' + extra + "</style>\n" + s[k:]
     if (n1, n2, n3, n5) != (1, 1, 1, 1) or n4 < 6 or not {"violet", "ivory", "gold", "sky", "rose", "sage"} <= found:
         sys.exit("make_phaistos.py: Schedae's papers were not all found (%d %d %d %d %d)" % (n1, n2, n3, n4, n5))
-    log("  Schedae's papers: Phaistos's own six and four from her other apps (%d in all), named by day and by night" % len(PAPERS))
+    log("  Schedae's papers: Phaistos's own six, four from her other apps and four plain shades (%d in all), named by day and by night" % len(PAPERS))
     return s
 # colours chosen one by one, where moving by lightness alone would lose a difference that matters
 CHOSEN = [('color:"#708"', 'color:"#1e3a8a"'),                     # the code's keywords: navy (CodeMirror's own were purple)
@@ -598,6 +628,30 @@ CHOSEN = [('color:"#708"', 'color:"#1e3a8a"'),                     # the code's 
           ('.ic-ingenium.ic-dark .tok-propertyName{color:#f0a6d8}', '.ic-ingenium.ic-dark .tok-propertyName{color:#f0c08a}'),
           ('["#f3c9d6","#d9a2c9","#5b2147"]', '["#f6d5c6","#e2a98c","#6b301a"]'),   # a profile's colour: terracotta for mauve
           ('["#b0578f","#f0b3d8"]', '["#b8693a","#f3c9a6"]')]                       # copper for berry
+
+
+# 3.51 (18 December 2026): two small fixes in the page's own code, each found exactly once or the build stops.
+#   - The browser's start page ("Pick up where you left off"): each tile's mark tells its colour by number (data-ink), so Blush gives the
+#     marks its own rose by day and wine by night (design.css, 3.51). Her words (14 December 2026): "The "Pick-up from where you left
+#     off" card has the same light blue colours of the ltitle symbols in light blue on Blush/Dark red mode and does not seem to have a
+#     Blush mode Day and Dark mode look unlike the light pastel blue/Dark Midnight blue mode on Phaistos. Please make the fix and give it
+#     its own look on the Blush theme for both Day and Night mode."
+#   - The Engine panel's resting line read "Pages load undefined when they need it" when the chosen model had no name of her own; it
+#     names the model the way the Load key beside it does.
+FIXES_351 = [('e.style.background=INKS[s%INKS.length];return e;}',
+              'e.style.background=INKS[s%INKS.length];e.setAttribute("data-ink",s%INKS.length);return e;}'),
+             ('fine.textContent=ch?("Pages load "+ch.customName+" when they need it, or press Load."):',
+              'fine.textContent=ch?("Pages load "+(ch.customName||ch.name||"the model")+" when they need it, or press Load."):')]
+
+
+def fixes_351(s, log):
+    for a, b in FIXES_351:
+        n = s.count(a)
+        if n != 1:
+            sys.exit("make_phaistos.py: a 3.51 fix was found %d times: %s" % (n, a[:70]))
+        s = s.replace(a, b)
+        log("  3.51: %-60s %d" % (a[:60], n))
+    return s
 
 
 def replace_each(s, pairs, what, log):
@@ -804,6 +858,44 @@ def whats_new(s, log):
     return "".join(out)
 
 
+# 3.47 (17 December 2026): the street of Babylon, live, opened from the Quiet Screen. Her words (14 December): "finally push the live
+# interactive 3D rendition of Babylon and everything else from your latest previews into the app, I am tired of waiting and want it
+# built into the app as you continue to work and refine it for my apps". The Gift edition carries the key (modules/r447.js), which does
+# nothing until the page names the street. Phaistos carries its own copy (scenes/babylon.html.gz, checked against scenes/babylon.json):
+# graded so that it shows no purple, by Day and by Night (its last pass moves each colour in purple's hues to navy or to warm earth, and
+# its stills and portraits were graded the same way), and naming no other app. The page names it here, just before the module that reads
+# it; the copy itself goes beside phaistos.html as carried-ing-scene-babylon.txt (carried.py, at the end of build()), since the page and
+# the street together would pass GitHub's limit for one file, and every build of Phaistos puts it back (the Mac and Windows specs, and
+# tools/app_page.py in the iPhone and Fire apps).
+def street(s, log):
+    d = os.path.join(HERE, "scenes")
+    sj = json.load(open(os.path.join(d, "babylon.json"), encoding="utf-8"))
+    raw = gzip.decompress(open(os.path.join(d, "babylon.html.gz"), "rb").read())
+    if len(raw) != sj["size"] or hashlib.sha256(raw).hexdigest() != sj["sha256"]:
+        sys.exit("make_phaistos.py: scenes/babylon.html.gz is not the street scenes/babylon.json names")
+    t = raw.decode("utf-8")
+    if 'window.STREET_GRADE="nopurple"' not in t[:4000]:
+        sys.exit("make_phaistos.py: the street is not Phaistos's own copy (it does not ask for its grade)")
+    if re.search(r"(?i)ingenium", re.sub(r"[A-Za-z0-9+/]{100,}={0,2}", "", t)):
+        sys.exit("make_phaistos.py: the street names the other app")
+    left = NP.check(t)
+    if left:
+        for what, at in left[:20]:
+            log("  purple left in the street: %s at %d: %s" % (what, at, re.sub(B64, "<b64>", t[max(0, at - 80):at + 60]).replace("\n", " ")[:200]))
+        sys.exit("make_phaistos.py: %d purples left in the street; Phaistos is not written" % len(left))
+    css = '<style id="r447-css">'
+    if s.count(css) != 1:
+        sys.exit("make_phaistos.py: the street's key (modules/r447.js) is not in the Gift edition once")
+    if 'id="ing-scene-babylon"' in s:
+        sys.exit("make_phaistos.py: the Gift edition names a street already")
+    i = s.find(css)
+    place = ('<script type="text/plain" id="ing-scene-babylon" data-size="%d" data-sha256="%s" data-carried-from="babylon.html.gz"></script>\n'
+             % (sj["size"], sj["sha256"]))
+    log("  the street of Babylon: Phaistos's own copy (%d KB, %d KB compressed), no purple in it by Day or by Night, named before its key"
+        % (len(raw) // 1024, len(open(os.path.join(d, "babylon.html.gz"), "rb").read()) // 1024))
+    return s[:i] + place + s[i:]
+
+
 def build(gift, out, key="phi", log=print):
     # 3.13: the Carved Phi is Phaistos's logo wherever it stands (3.8), and its gold art is in renders/phi. 3.12 was made without the third
     # word, so with the old default "tripod": its loading door showed the tripod picture and Home's doors had no gold at all (renders/tripod
@@ -878,6 +970,7 @@ def build(gift, out, key="phi", log=print):
         sys.exit("make_phaistos.py: the version line was not found")
     s = s.replace(vl, 'function ingVersionLine(){var n=ingBuildNo();return "Version "+(window.PHX_VERSION||ING_VERSION)+')
     s = replace_each(s, CHOSEN, "colours", log)
+    s = fixes_351(s, log)
     for a, b in fixed(P):
         s = s.replace(a, b)
     pal = NP.Palette(lambda L: by_lightness(P, L))
@@ -886,6 +979,10 @@ def build(gift, out, key="phi", log=print):
     log("pictures moved off purple: %d SVG, %d PNG/WebP/JPEG" % tuple(changed))
     d, n = variables(P)
     css = "html:root{" + ";".join("--%s:%s" % kv for kv in d.items()) + "}" + 'html body[data-theme="night"]{' + ";".join("--%s:%s" % kv for kv in n.items()) + "}"
+    # 3.51: in Blush by night the page Phaistos is made from sets its own night colours at a higher rank (its Blush copy,
+    # html[data-phx-pal="blush"] body[data-theme="night"]), so the small gold words and the fills' highlight stayed a pale champagne
+    # (#e1cf9c, #dac58d) there. They take the title's gold too, above that rank; Blush keeps its own rose accent.
+    css += 'html[data-phx-pal="blush"][data-phx-metal] body[data-theme="night"]{--accent-deep:var(--phx-n-word);--fill-hi:var(--phx-n-hi)}'
     look = open(os.path.join(HERE, "look.css"), encoding="utf-8").read()
     court = open(os.path.join(HERE, "court.css"), encoding="utf-8").read()
     L = logos[key]
@@ -1087,6 +1184,7 @@ def build(gift, out, key="phi", log=print):
         if hit:
             sys.exit("make_phaistos.py: %s is named in the app (%r); Phaistos carries nothing of hers"
                      % (w, src[max(0, hit.start() - 60):hit.start() + 40]))
+    s = street(s, log)
     gl = quiet_check(s)
     if gl:
         for what, at in gl[:20]:
@@ -1098,9 +1196,21 @@ def build(gift, out, key="phi", log=print):
             log("  purple left: %s at %d: %s" % (what, at, re.sub(B64, "<b64>", s[max(0, at - 80):at + 60]).replace("\n", " ")[:200]))
         sys.exit("make_phaistos.py: %d purples left; Phaistos is not written" % len(left))
     log("no purple left: every colour written and every picture read again")
-    open(out, "w", encoding="utf-8").write(s)
-    h = hashlib.sha256(s.encode("utf-8")).hexdigest()
-    print("Phaistos %s from the Gift edition of Ingenium %s: %s, %d bytes, sha256 %s, logo %s" % (VERSION, v, out, len(s.encode("utf-8")), h, L["name"]))
+    # 3.47: the page in the repositories' form, the street beside it (carried.py); the page the apps carry is the two made whole again,
+    # and that is the page whose fingerprint is printed (BUILD_INFO's), as every Phaistos build before 3.47 printed its one page's
+    import carried as CR   # noqa: E402  (source/build/carried.py: the same code as tools/carried.py in each Phaistos repository, whose words name no other app)
+    rep, files = CR.split(s, base=os.path.join(HERE, "scenes"))
+    if [n for n, _ in files] != ["carried-ing-scene-babylon.txt"]:
+        sys.exit("make_phaistos.py: the page would carry beside it %s, not the street alone" % [n for n, _ in files])
+    if len(rep.encode("utf-8")) > 100 * 1000 * 1000:
+        sys.exit("make_phaistos.py: the page alone is %d bytes, too near GitHub's limit for one file" % len(rep.encode("utf-8")))
+    whole = CR.whole(rep, dict(files))
+    open(out, "w", encoding="utf-8").write(rep)
+    CR.write(os.path.dirname(os.path.abspath(out)), files)
+    h = hashlib.sha256(whole.encode("utf-8")).hexdigest()
+    log("  the page %d bytes, with the street beside it (%s, %d bytes); made whole, %d bytes"
+        % (len(rep.encode("utf-8")), files[0][0], len(files[0][1]), len(whole.encode("utf-8"))))
+    print("Phaistos %s from the Gift edition of Ingenium %s: %s, %d bytes whole, sha256 %s, logo %s" % (VERSION, v, out, len(whole.encode("utf-8")), h, L["name"]))
     return h
 
 

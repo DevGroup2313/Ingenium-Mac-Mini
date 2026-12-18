@@ -2,22 +2,22 @@
  "cd": {
   "key": "cd",
   "title": "Carpe Diem",
-  "version": "1098",
-  "build": "528171098",
-  "date": "2026-12-09",
-  "size": 58804449,
-  "sha256": "01eba14be83e5d13b6248101a247efdbfd5903ecf601a7b81c15ccd353539a4b",
+  "version": "1099",
+  "build": "528171099",
+  "date": "2026-12-18",
+  "size": 58814793,
+  "sha256": "989bbd60b7639e5296f6e4ea88d65515d310d38a229e8fd3b8b5e08478fe0422",
   "name": "carpe_diem.html"
  },
  "forge": {
   "key": "forge",
   "title": "The Forge",
-  "version": "661",
-  "build": "9s93",
-  "date": "2026-12-09",
-  "size": 19219528,
-  "sha256": "e959ff469cdacdac754bc16d370b6886e8eff31cd4d942ed67f83b1861c9ae2b",
-  "name": "the_forge_661_lean.html"
+  "version": "662",
+  "build": "9s94",
+  "date": "2026-12-18",
+  "size": 19230426,
+  "sha256": "739872cd5ee1423e803eed338125fd260d9a1badfa4c0f6176c57dcf26696c25",
+  "name": "the_forge_662_lean.html"
  },
  "inkwell": {
   "key": "inkwell",
@@ -43,34 +43,34 @@
  "clavis": {
   "key": "clavis",
   "title": "Clavis",
-  "version": "198",
-  "build": "293b2d3a06",
-  "date": "2026-12-13",
+  "version": "202",
+  "build": "a2ae213c01",
+  "date": "2026-12-18",
   "color": "#b8862f",
-  "size": 15117422,
-  "sha256": "9cd090384a0db5f7b0b69b1bd1459696e469cc758c14ee8223a8e5c4787cf397",
+  "size": 15153963,
+  "sha256": "d350f69af9cba10d0f006b54b99f7a0fb9fb4b897aee6a74ad8b51b418b4c6f3",
   "name": "clavis.html"
  },
  "phaistos": {
   "key": "phaistos",
   "title": "Phaistos",
-  "version": "3.42",
+  "version": "3.50",
   "build": "",
-  "date": "2026-12-13",
+  "date": "2026-12-18",
   "color": "#a8843e",
-  "size": 97780020,
-  "sha256": "1cc46a4281bbb12f66c49ebd5aeb123c17af125301377bd5470e73d4ab0ed9da",
+  "size": 113510172,
+  "sha256": "585a5cfd9e43ce353599c90b3dba6f0d3f7bc01c9dc8e2f8777a1b097282de11",
   "name": "phaistos.html"
  },
  "nexus": {
   "key": "nexus",
-  "title": "Nexus",
-  "version": "0.9",
+  "title": "Lares",
+  "version": "0.11",
   "build": "",
-  "date": "2026-12-06",
+  "date": "2026-12-14",
   "color": "#2d4cab",
-  "size": 989306,
-  "sha256": "ef2085bdd1d0a8aca1dacd3eed7d49adff40eabbb6c4315a2203a77a085b725d",
-  "name": "nexus.html"
+  "size": 993540,
+  "sha256": "5fef56f722c9ba65d182227b0970d1110f22a22f69bf1df14992638f6ea89688",
+  "name": "lares.html"
  }
 }
