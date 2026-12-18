@@ -28,7 +28,7 @@ import base64, gzip, hashlib, io, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import no_purple as NP  # noqa: E402
-VERSION = "3.50"  # (3.20 withdrawn) the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
+VERSION = "3.51"  # (3.20 withdrawn) the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
 LEDE = "Your quiet place on this device to talk, write code and choose the minds that help you."
 # (the lettering a neutral charcoal: a brown-black turned olive by night on the large dark surfaces it also coloured)
 INK, INK2, INK3, SHADE = "#252525", "#555452", "#868480", "60,50,30"
@@ -386,13 +386,19 @@ def variables(p):
     # 30 November 2026: "I really hate everything about Phaistos' Night mode look, it does not even match the Day mode light
     # blue/white/gold look, its just this weird black and tan look that I think looks hideous and disgusting")
     nbg = NIGHT["bg"]
-    n = {"accent": "#e2cd93", "accent-deep": "#ba9e69", "accent-bright": "#f1e2b4", "accent-soft": "rgba(217,196,140,0.18)", "accent-softer": "rgba(217,196,140,0.09)",
-         "accent-line-rgb": "217,196,140", "fill-hi": "#f1e2b4", "fill-mid": "#dcc690", "fill-lo": "#ba9e69", "bg": nbg, "bg-2": "#0e1a2c", "card": "#111f33",
+    # 3.51 (18 December 2026): by night the golds are the title's own, from the metal she chose (design.css, the --phx-n-* family on
+    # :root), never the pale champagne yellow they wore before. Her words (14 December 2026): "The yellow colour of the side navigation
+    # highlighted selections as well as some parts of the app do not match the darker and deeper golden colour of the Phaistos title
+    # and app logo from the header of the app. I want you to fix that and make the gold the same shade and colours inside of the app for
+    # cohesiveness and consistency." Small words take --phx-n-word, the metal's tone that stays at least 4.5 to 1 on the night cards.
+    n = {"accent": "var(--phx-n-face)", "accent-deep": "var(--phx-n-word)", "accent-bright": "var(--phx-n-hi)", "accent-soft": "rgba(var(--phx-n-rgb),0.18)",
+         "accent-softer": "rgba(var(--phx-n-rgb),0.09)", "accent-line-rgb": "var(--phx-n-rgb)", "fill-hi": "var(--phx-n-hi)", "fill-mid": "var(--phx-n-face)",
+         "fill-lo": "var(--phx-n-foot)", "bg": nbg, "bg-2": "#0e1a2c", "card": "#111f33",
          "card-hi": "#15253c", "card-lo": "#0d1828", "cl-solid": "#13223a", "ink-1": "#eef3fa", "ink-2": "#c4d1e2", "ink-3": "#93a6bd", "ink-body": "#e6edf6",
          "hairline": "rgba(156,195,230,0.16)", "hairline-soft": "rgba(156,195,230,0.09)", "glass": "rgba(14,26,44,0.86)", "glass-strong": "rgba(14,26,44,0.96)",
          "glass-border": "rgba(156,195,230,0.16)", "input-bg": "rgba(5,12,24,0.45)", "input-bg-hi": "rgba(5,12,24,0.6)", "face-a": "#15253c", "face-b": "#101d31",
          "cast-rgb": "2,8,18", "fam-rgb": "2,8,18", "ph-key": "#15253c", "ph-keyhi": "#1a2c46", "ph-keylo": "#13223a", "ph-edge": "#a58b5c", "ph-keyink": "#eef3fa",
-         "ph-word": "#eef3fa", "ph-acc": "#e2cd93", "ph-top": "rgba(11,22,38,.9)", "ph-side": "#0c1828"}
+         "ph-word": "#eef3fa", "ph-acc": "var(--phx-n-face)", "ph-top": "rgba(11,22,38,.9)", "ph-side": "#0c1828"}
     return d, n
 
 
@@ -622,6 +628,30 @@ CHOSEN = [('color:"#708"', 'color:"#1e3a8a"'),                     # the code's 
           ('.ic-ingenium.ic-dark .tok-propertyName{color:#f0a6d8}', '.ic-ingenium.ic-dark .tok-propertyName{color:#f0c08a}'),
           ('["#f3c9d6","#d9a2c9","#5b2147"]', '["#f6d5c6","#e2a98c","#6b301a"]'),   # a profile's colour: terracotta for mauve
           ('["#b0578f","#f0b3d8"]', '["#b8693a","#f3c9a6"]')]                       # copper for berry
+
+
+# 3.51 (18 December 2026): two small fixes in the page's own code, each found exactly once or the build stops.
+#   - The browser's start page ("Pick up where you left off"): each tile's mark tells its colour by number (data-ink), so Blush gives the
+#     marks its own rose by day and wine by night (design.css, 3.51). Her words (14 December 2026): "The "Pick-up from where you left
+#     off" card has the same light blue colours of the ltitle symbols in light blue on Blush/Dark red mode and does not seem to have a
+#     Blush mode Day and Dark mode look unlike the light pastel blue/Dark Midnight blue mode on Phaistos. Please make the fix and give it
+#     its own look on the Blush theme for both Day and Night mode."
+#   - The Engine panel's resting line read "Pages load undefined when they need it" when the chosen model had no name of her own; it
+#     names the model the way the Load key beside it does.
+FIXES_351 = [('e.style.background=INKS[s%INKS.length];return e;}',
+              'e.style.background=INKS[s%INKS.length];e.setAttribute("data-ink",s%INKS.length);return e;}'),
+             ('fine.textContent=ch?("Pages load "+ch.customName+" when they need it, or press Load."):',
+              'fine.textContent=ch?("Pages load "+(ch.customName||ch.name||"the model")+" when they need it, or press Load."):')]
+
+
+def fixes_351(s, log):
+    for a, b in FIXES_351:
+        n = s.count(a)
+        if n != 1:
+            sys.exit("make_phaistos.py: a 3.51 fix was found %d times: %s" % (n, a[:70]))
+        s = s.replace(a, b)
+        log("  3.51: %-60s %d" % (a[:60], n))
+    return s
 
 
 def replace_each(s, pairs, what, log):
@@ -940,6 +970,7 @@ def build(gift, out, key="phi", log=print):
         sys.exit("make_phaistos.py: the version line was not found")
     s = s.replace(vl, 'function ingVersionLine(){var n=ingBuildNo();return "Version "+(window.PHX_VERSION||ING_VERSION)+')
     s = replace_each(s, CHOSEN, "colours", log)
+    s = fixes_351(s, log)
     for a, b in fixed(P):
         s = s.replace(a, b)
     pal = NP.Palette(lambda L: by_lightness(P, L))

@@ -556,10 +556,11 @@
     L.sort(function (a, b) { return (b.id === act) - (a.id === act); });
     return { list: L.slice(0, 3), act: act };
   }
-  function row(dot, words, when, onPress, label) {
+  function row(dot, words, when, onPress, label, kind) {
     var li = D.createElement("li"), k = D.createElement("button"); k.type = "button"; k.className = "phx-row";
     k.innerHTML = '<i class="phx-sw" aria-hidden="true"></i><span class="phx-row-t"></span><small></small>';
-    k.querySelector(".phx-sw").style.background = dot; k.querySelector(".phx-row-t").textContent = words; k.querySelector("small").textContent = when || "";
+    k.querySelector(".phx-sw").style.background = dot; k.querySelector(".phx-sw").setAttribute("data-k", kind || "");   /* 3.51: the dot's kind, for Blush's own colours (design.css) */
+    k.querySelector(".phx-row-t").textContent = words; k.querySelector("small").textContent = when || "";
     k.setAttribute("aria-label", label || (words + (when ? ", " + when : ""))); k.addEventListener("click", onPress); li.appendChild(k); return li;
   }
   function emptyRow(words, key, to) {
@@ -654,7 +655,7 @@
     if (ul.__sig !== csig) {
       ul.__sig = csig; ul.innerHTML = "";
       if (!cs.length) ul.appendChild(emptyRow("No conversation yet: write one above, or open Chat.", "Start a conversation", "chat"));
-      cs.forEach(function (x) { ul.appendChild(row(x.c.kind === "code" ? "#ba9e69" : "#5f93c4", titleOf(x.c), whenWords(x.t), function () { openConv(x.c); }, "Open " + titleOf(x.c))); });
+      cs.forEach(function (x) { ul.appendChild(row(x.c.kind === "code" ? "#ba9e69" : "#5f93c4", titleOf(x.c), whenWords(x.t), function () { openConv(x.c); }, "Open " + titleOf(x.c), x.c.kind === "code" ? "code" : "chat")); });
     }
     var mn = mindsNow(), live = !!(D.getElementById("enginePill") && D.getElementById("enginePill").classList.contains("live"));
     var msig = mn.list.map(function (m) { return m.id + (m.id === mn.act ? "*" : "") + (m.fileState || ""); }).join("|") + (live ? "L" : ""), um = box.querySelector(".phx-minds ul");
@@ -663,7 +664,7 @@
       if (!mn.list.length) um.appendChild(emptyRow("No mind yet: bring one onto this device.", "Bring in a mind", "models"));
       mn.list.forEach(function (m) {
         var on = m.id === mn.act, name = say(String(m.name || m.label || m.title || m.id));
-        um.appendChild(row(on ? (live ? "#2ea05a" : "#d08a1e") : "#9fb6cf", name, on ? (live ? "In use" : "Chosen") : (m.fileState === "ready" ? "Ready" : ""), function () { go("models"); }, name + (on ? ", the mind in use" : "")));
+        um.appendChild(row(on ? (live ? "#2ea05a" : "#d08a1e") : "#9fb6cf", name, on ? (live ? "In use" : "Chosen") : (m.fileState === "ready" ? "Ready" : ""), function () { go("models"); }, name + (on ? ", the mind in use" : ""), on ? (live ? "live" : "chosen") : "mind"));
       });
     }
   }

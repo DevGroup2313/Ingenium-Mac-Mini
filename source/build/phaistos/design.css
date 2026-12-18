@@ -250,28 +250,30 @@ html body :focus-visible{outline-color:#c99a33}
    or green. Her words (30 November 2026): "I really hate everything about Phaistos' Night mode look, it does not even match the Day mode
    light blue/white/gold look, its just this weird black and tan look that I think looks hideous and disgusting". (--phx-own keeps a rule's
    colours as written here: the builder turns every other night grey or cream of the page navy and ivory.) ---------- */
-html body[data-theme="night"]{--phx-own:1;--px-brow:#e2cd93;--px-acc:#e2cd93;--px-desk:radial-gradient(ellipse 80% 90% at 70% 40%,#1a3252 0%,#13263f 55%,#0e1c31 100%);--px-ring:rgba(156,195,230,.18);
+html body[data-theme="night"]{--phx-own:1;--px-brow:var(--phx-n-face);--px-acc:var(--phx-n-face);--px-desk:radial-gradient(ellipse 80% 90% at 70% 40%,#1a3252 0%,#13263f 55%,#0e1c31 100%);--px-ring:rgba(156,195,230,.18);
   --px-lift:0 14px 28px rgba(2,8,18,.45),0 34px 60px rgba(2,8,18,.4);--px-paper:#13223a;--px-card:linear-gradient(180deg,#15263e,#101e33);--px-card-ring:rgba(156,195,230,.15);
   --px-card-lift:0 1px 0 rgba(2,8,18,.4),0 10px 24px rgba(2,8,18,.38),0 26px 52px rgba(2,8,18,.32);--px-card-hi:0 1px 0 rgba(2,8,18,.4),0 16px 30px rgba(2,8,18,.45),0 32px 60px rgba(2,8,18,.38);
   --px-key:linear-gradient(180deg,#1e3352 0%,#16283f 100%);--px-key-edge:rgba(156,195,230,.26);
   --px-key-pop:inset 0 1px 0 rgba(255,255,255,.08),inset 0 -1.5px 0 rgba(2,8,18,.3),0 2px 0 #07111f,0 8px 15px rgba(2,8,18,.45),0 17px 30px rgba(2,8,18,.35);
   --px-key-hi:inset 0 1px 0 rgba(255,255,255,.1),0 4px 0 #07111f,0 11px 20px rgba(2,8,18,.5),0 24px 40px rgba(2,8,18,.42);
   --px-key-down:inset 0 2px 6px rgba(2,8,18,.6);
-  --px-gold:linear-gradient(180deg,#f6ebc8 0%,#e2cf98 46%,#c7ad76 100%);--px-gold-edge:#a58b5c;--px-gold-ink:#13243a;
-  --px-gold-pop:inset 0 1px 0 rgba(255,252,240,.85),inset 0 -2px 0 rgba(110,90,54,.22),0 2.5px 0 #7d6844,0 8px 14px rgba(2,8,18,.5),0 17px 28px rgba(2,8,18,.4);
-  --px-gold-hi:inset 0 1px 0 rgba(255,252,240,.85),inset 0 -2px 0 rgba(110,90,54,.22),0 4px 0 #7d6844,0 11px 18px rgba(2,8,18,.55),0 22px 34px rgba(2,8,18,.42);
-  --px-gold-down:inset 0 2px 5px rgba(70,55,30,.4),0 1px 0 #7d6844;
-  --px-pill:linear-gradient(180deg,#1e3352,#16283f);--px-pill-edge:rgba(226,205,147,.34);--px-shadow:rgba(2,8,18,.7);
-  --px-fillet:rgba(226,205,147,.32);--px-fillet2:rgba(226,205,147,.15);
+  /* 3.51: a key in the night's own gold wears the Send key's gold (her words, 14 December 2026: "Please apply the same effect to every
+     button that has the same light yellow colour as the "New note" button"); it was the pale champagne yellow #f6ebc8 to #c7ad76 */
+  --px-gold:radial-gradient(circle at 50% 22%,rgba(254,240,170,.5) 0%,rgba(254,240,170,.14) 34%,rgba(254,240,170,0) 58%),conic-gradient(from 205deg at 50% 52%,#c98a3a,#f0b65c 11%,#b4742e 25%,#d0903f 39%,#f4c16a 51%,#b0702c 64%,#b0702c 75%,#c4823a 88%,#c98a3a);--px-gold-edge:#2e1708;--px-gold-ink:#1e0e03;
+  --px-gold-pop:inset 0 1px 0 rgba(255,222,160,.7),inset 0 -1.5px 0 rgba(40,18,4,.6),inset 0 0 0 2px rgba(240,176,90,.2),0 2.5px 0 #1e1006,0 6px 12px rgba(2,8,18,.55),0 12px 22px rgba(2,8,18,.38);
+  --px-gold-hi:inset 0 1px 0 rgba(255,222,160,.75),inset 0 -1.5px 0 rgba(40,18,4,.6),inset 0 0 0 2px rgba(240,176,90,.28),0 4px 0 #1e1006,0 10px 16px rgba(2,8,18,.6),0 18px 30px rgba(2,8,18,.42);
+  --px-gold-down:inset 0 2px 5px rgba(20,8,2,.55),0 1px 0 #1e1006;
+  --px-pill:linear-gradient(180deg,#1e3352,#16283f);--px-pill-edge:rgba(var(--phx-n-rgb),.34);--px-shadow:rgba(2,8,18,.7);
+  --px-fillet:rgba(var(--phx-n-rgb),.32);--px-fillet2:rgba(var(--phx-n-rgb),.15);
   background:radial-gradient(1400px 800px at 50% -10%,#17304f,#0b1626 62%) !important;background-attachment:fixed !important}
-html body[data-theme="night"] .phx-keep-mark{--phx-own:1;color:#e2cd93}
+html body[data-theme="night"] .phx-keep-mark{--phx-own:1;color:var(--phx-n-face)}
 html body[data-theme="night"] .topbar{--phx-own:1;background:rgba(11,22,38,.94) !important;box-shadow:0 1px 0 rgba(156,195,230,.14) !important;border-bottom:0 !important}
 html body[data-theme="night"] .btn:not(.primary):not(.ghost):not(.danger):not(.bad),html body[data-theme="night"] .phx-key:not(.gold){--phx-own:1;color:#eef3fa !important}
-html body[data-theme="night"] .phx-tile::before{--phx-own:1;background:linear-gradient(90deg,rgba(226,205,147,.2),#e2cd93 50%,rgba(226,205,147,.2)) !important}
+html body[data-theme="night"] .phx-tile::before{--phx-own:1;background:linear-gradient(90deg,rgba(var(--phx-n-rgb),.2),var(--phx-n-face) 50%,rgba(var(--phx-n-rgb),.2)) !important}
 html body[data-theme="night"] .phx-gold-img,html body[data-theme="night"] .phx-gold-pic{filter:drop-shadow(0 calc(var(--g) * .035) calc(var(--g) * .05) rgba(2,8,18,.6))}
 html body[data-theme="night"] #page-models .ok{--phx-own:1;background:#13223a !important;color:#c4d1e2 !important}
-html body[data-theme="night"] #page-settings .st-slide.st-ready>[aria-checked="true"]:not(#st-z),html body[data-theme="night"] #page-memoria .st-slide.st-ready>[aria-checked="true"]:not(#st-z){--phx-own:1;color:#f1e2b4 !important}
-html body[data-theme="night"] a,html body[data-theme="night"] .link{--phx-own:1;color:#e2cd93}
+html body[data-theme="night"] #page-settings .st-slide.st-ready>[aria-checked="true"]:not(#st-z),html body[data-theme="night"] #page-memoria .st-slide.st-ready>[aria-checked="true"]:not(#st-z){--phx-own:1;color:var(--phx-n-hi) !important}
+html body[data-theme="night"] a,html body[data-theme="night"] .link{--phx-own:1;color:var(--phx-n-face)}
 html body[data-theme="night"]{--phx-own:1;--bg:#0b1626;--bg-2:#0e1a2c;--card:#111f33;--card-hi:#15253c;--card-lo:#0d1828;--cl-solid:#13223a;--glass:rgba(14,26,44,.9);--glass-strong:rgba(14,26,44,.97);
   --face-a:#15253c;--face-b:#101d31;--ink-1:#eef3fa;--ink-2:#c4d1e2;--ink-3:#93a6bd;--ink-body:#e6edf6}
 
@@ -466,7 +468,7 @@ html body:not([data-theme="night"]) .msg-act.blx-chk{background:var(--px-gold) !
   box-shadow:inset 0 1px 0 #ffffff,inset 0 -1.5px 0 rgba(60,120,180,.16),0 2.5px 0 #a9cbea,0 7px 13px rgba(30,70,110,.12) !important}
 html body .msg-act.blx-chk svg{color:currentColor !important;stroke:currentColor}
 html body .msg-act.blx-chk:hover{transform:translateY(-2px)}
-html body[data-theme="night"] .msg-act.blx-chk{--phx-own:1;background:linear-gradient(180deg,#1e3352,#16283f) !important;color:#e2cd93 !important;border:1px solid rgba(226,205,147,.4) !important}
+html body[data-theme="night"] .msg-act.blx-chk{--phx-own:1;background:linear-gradient(180deg,#1e3352,#16283f) !important;color:var(--phx-n-face) !important;border:1px solid rgba(var(--phx-n-rgb),.4) !important}
 /* where Ingenium has a lavender, the palette's own light colour, never a cream (runtime.js marks each one: .phx-lav) */
 :root,:root[data-phx-pal="sky"],:root[data-phx-pal="rooms"]{--px-lav-bg:linear-gradient(180deg,#f6fbff 0%,#e5f0fb 100%);--px-lav-edge:rgba(120,165,210,.45)}
 :root[data-phx-pal="blush"]{--px-lav-bg:linear-gradient(180deg,#fffafb 0%,#fbe8ed 100%);--px-lav-edge:rgba(225,150,175,.45)}
@@ -569,7 +571,7 @@ html body[data-motion="minimal"] .phx-gold.phx-calm.phx-flare .phx-gold-tilt{ani
   --px-sel:linear-gradient(180deg,#f2f8fe 0%,#d4e7f9 48%,#b9d6f2 100%);--px-sel-edge:#93bde5;--px-sel-ink:#12385c;--px-sel-drop:#94bce3;--px-sel-cast:30,70,110;--px-halo:rgba(141,187,228,.95)}
 :root[data-phx-pal="blush"]{--px-sel:linear-gradient(180deg,#fff5f7 0%,#f9dbe3 48%,#f2c3d0 100%);--px-sel-edge:#e3a7b8;--px-sel-ink:#5c1e30;--px-sel-drop:#e2a9b8;--px-sel-cast:120,40,60;--px-halo:rgba(233,166,182,.95)}
 :root[data-phx-pal="peach"]{--px-sel:linear-gradient(180deg,#fff8f3 0%,#ffe1cf 48%,#fbcbb0 100%);--px-sel-edge:#eeb08d;--px-sel-ink:#5e2c12;--px-sel-drop:#eeb393;--px-sel-cast:120,60,20;--px-halo:rgba(240,181,146,.95)}
-html body[data-theme="night"]{--phx-own:1;--px-sel:linear-gradient(180deg,#f6ebc8 0%,#e2cf98 46%,#c7ad76 100%);--px-sel-edge:#a58b5c;--px-sel-ink:#13243a;--px-sel-drop:#7d6844;--px-sel-cast:2,8,18;--px-halo:rgba(226,205,147,.9)}
+html body[data-theme="night"]{--phx-own:1;--px-sel:radial-gradient(circle at 50% 22%,rgba(254,240,170,.5) 0%,rgba(254,240,170,.14) 34%,rgba(254,240,170,0) 58%),conic-gradient(from 205deg at 50% 52%,#c98a3a,#f0b65c 11%,#b4742e 25%,#d0903f 39%,#f4c16a 51%,#b0702c 64%,#b0702c 75%,#c4823a 88%,#c98a3a);--px-sel-edge:#2e1708;--px-sel-ink:#1e0e03;--px-sel-drop:#1e1006;--px-sel-cast:2,8,18;--px-halo:rgba(var(--phx-n-rgb),.9)}   /* 3.51: the Send key's gold, as --px-gold above */
 html body #displayPanel .seg-btn[aria-pressed="true"]:not(#phx-z),html body #ihPanel .seg-btn[aria-pressed="true"]:not(#phx-z),html body #modalBox .seg-btn[aria-pressed="true"]:not(#phx-z),
 html body .isc-box .seg-btn[aria-pressed="true"]:not(#phx-z),html body .pres-menu .seg-btn[aria-pressed="true"]:not(#phx-z),html body #displayPanel .seg-btn.active:not(#phx-z),
 html body .seg-btn.on:not(#phx-z),html body .aib .seg-btn.active:not(#phx-z),html body .aib-steps li.on:not(#phx-z){
@@ -594,7 +596,7 @@ html body #displayPanel .seg-btn:not([aria-pressed="true"]):not(.on):not(.active
 html body #displayPanel .seg-btn:not([aria-pressed="true"]):not(.on):not(.active):active{transform:translateY(1px);box-shadow:inset 0 2px 4px rgba(var(--px-sel-cast),.18),0 1px 0 rgba(var(--px-sel-cast),.12) !important}
 html body[data-theme="night"] #displayPanel .seg-btn:not([aria-pressed="true"]):not(.on):not(.active){--phx-own:1;background:linear-gradient(180deg,#1e3352 0%,#16283f 100%) !important;
   border:1px solid rgba(156,195,230,.22) !important;color:#e6edf6 !important;-webkit-text-fill-color:#e6edf6 !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 2px 0 #07111f,0 5px 10px rgba(2,8,18,.45) !important}
-html body[data-theme="night"] #displayPanel .seg-btn:not([aria-pressed="true"]):not(.on):not(.active):hover{--phx-own:1;color:#f1e2b4 !important;-webkit-text-fill-color:#f1e2b4 !important;
+html body[data-theme="night"] #displayPanel .seg-btn:not([aria-pressed="true"]):not(.on):not(.active):hover{--phx-own:1;color:var(--phx-n-hi) !important;-webkit-text-fill-color:var(--phx-n-hi) !important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 3.5px 0 #07111f,0 9px 16px rgba(2,8,18,.5) !important}
 /* the colour and metal rounds: raised, the chosen one in a soft halo of its own colour, never a dark ring */
 html body .phx-pal button{border:1px solid rgba(255,255,255,.75) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -2px 3px rgba(0,0,0,.07),0 2px 0 rgba(31,59,87,.15),0 4px 8px rgba(31,59,87,.12) !important}
@@ -621,7 +623,7 @@ html body .btn.primary:not(#phx-z) svg{color:currentColor !important;stroke:curr
 html body:not([data-theme="night"]) .topbar .cl-key .kico{color:var(--px-acc) !important}
 html body[data-theme="night"] .topbar .cl-key:not(#phx-z){--phx-own:1;background:linear-gradient(180deg,#1e3352 0%,#16283f 100%) !important;border:1px solid rgba(156,195,230,.24) !important;
   color:#eef3fa !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 1.5px 0 #07111f,0 4px 9px rgba(2,8,18,.45) !important}
-html body[data-theme="night"] .topbar .cl-key .kico{--phx-own:1;color:#e2cd93 !important}
+html body[data-theme="night"] .topbar .cl-key .kico{--phx-own:1;color:var(--phx-n-face) !important}
 html body .topbar .cl-key .dot{--phx-own:1;background:#d08a1e !important;--dotc:rgba(208,138,30,.55)}
 html body .topbar .cl-key.live .dot{--phx-own:1;background:#2ea05a !important;--dotc:rgba(46,160,90,.55)}
 html body .topbar .cl-key.err .dot{--phx-own:1;background:#c0473f !important;--dotc:rgba(192,71,63,.6)}
@@ -680,8 +682,8 @@ html body .tc-el:not(#phx-z){--phx-own:1;--tc-fam:31,59,87;--tc-wall:#d9e1ea;--t
   --tc-ink:#252525;--tc-soft:rgba(37,37,37,.5);--tc-acc:var(--px-acc);--tc-acc-hi:var(--px-acc);--tc-acc-lo:var(--px-acc);--tc-acc-edge:var(--px-acc);--tc-on-acc:#ffffff;--tc-gold:#ba9e69;
   --tc-badge:#2f6a9c;--tc-badge-hi:#4381b5;--tc-badge-ink:#ffffff;--tc-sheet:#ffffff;--tc-card:#ffffff;--tc-card-b:#fbfcfe;--tc-line:rgba(31,59,87,.1);--tc-veil:rgba(13,27,44,.22);--tc-menu-hover:#f1f5f9}
 html body .tc-el[data-tc-night="1"]:not(#phx-z){--phx-own:1;--tc-wall:#0b1626;--tc-face-a:#1b2e49;--tc-face-b:#15263e;--tc-lip:rgba(255,255,255,.07);--tc-rim:rgba(156,195,230,.18);
-  --tc-ink:#eef3fa;--tc-soft:rgba(196,209,226,.6);--tc-acc:#e2cd93;--tc-acc-hi:#f1e2b4;--tc-acc-lo:#c7ad76;--tc-acc-edge:#7d6844;--tc-on-acc:#13243a;--tc-gold:#e2cd93;
-  --tc-badge:#e2cd93;--tc-badge-hi:#f1e2b4;--tc-badge-ink:#13243a;--tc-sheet:#13223a;--tc-card:#17293f;--tc-card-b:#132338;--tc-line:rgba(156,195,230,.14);--tc-veil:rgba(2,8,18,.55);--tc-menu-hover:#1e3352;
+  --tc-ink:#eef3fa;--tc-soft:rgba(196,209,226,.6);--tc-acc:var(--phx-n-face);--tc-acc-hi:var(--phx-n-hi);--tc-acc-lo:#c7ad76;--tc-acc-edge:#7d6844;--tc-on-acc:#13243a;--tc-gold:var(--phx-n-face);
+  --tc-badge:var(--phx-n-face);--tc-badge-hi:var(--phx-n-hi);--tc-badge-ink:#13243a;--tc-sheet:#13223a;--tc-card:#17293f;--tc-card-b:#132338;--tc-line:rgba(156,195,230,.14);--tc-veil:rgba(2,8,18,.55);--tc-menu-hover:#1e3352;
   --tc-key:inset 0 1px 0 rgba(255,255,255,.07),inset 0 -2px 0 rgba(2,8,18,.45),0 0 0 .5px rgba(156,195,230,.12),0 2px 0 #07111f,0 4px 5px rgba(2,8,18,.5),0 9px 14px rgba(2,8,18,.36);
   --tc-key-hi:inset 0 1px 0 rgba(255,255,255,.08),inset 0 -2px 0 rgba(2,8,18,.45),0 0 0 .5px rgba(156,195,230,.12),0 3px 0 #07111f,0 6px 8px rgba(2,8,18,.52),0 13px 20px rgba(2,8,18,.4);
   --tc-seat:inset 0 2px 5px rgba(2,8,18,.55),0 1px 1px rgba(2,8,18,.4)}
@@ -773,13 +775,13 @@ html body .phx-room:active{transform:translateY(1px);box-shadow:var(--px-key-dow
 .phx-room .phx-gold{margin:-2px 0}
 .phx-room-name{font:600 21px/1 var(--px-serif)}
 .phx-room-n{margin-left:auto;align-self:flex-start;font:600 11px/1 var(--px-serif);letter-spacing:.12em;color:var(--px-au-deep)}
-html body[data-theme="night"] .phx-room-n{--phx-own:1;color:#e2cd93}
+html body[data-theme="night"] .phx-room-n{--phx-own:1;color:var(--phx-n-face)}
 @media (max-width:860px){.phx-cols{grid-template-columns:1fr}.phx-rooms{grid-template-columns:repeat(2,minmax(0,1fr))}.phx-atrium .phx-hero .phx-pl-art{width:100%;height:300px}}
 
 /* ---------- 3.9: her list of 30 November 2026 ---------- */
 /* the Latin date on Home in gold, not blue (her words: "please make the latin date gold instead of the blue text colour from the Home page") */
 html body:not([data-theme="night"]) #page-home .phx-eyebrow{color:#9a7b42 !important;text-shadow:0 1px 0 rgba(255,255,255,.7)}
-html body[data-theme="night"] #page-home .phx-eyebrow{--phx-own:1;color:#e2cd93 !important}
+html body[data-theme="night"] #page-home .phx-eyebrow{--phx-own:1;color:var(--phx-n-face) !important}
 /* Schedae's New note: a jewelled key, as Ingenium's and Carpe Diem's are. Her words (17 December 2026): "I also want for the "New
    note" button from Phaistos to be redesigned to match Ingenium and Carpe Diem's "New note" buttons instead of looking plain and ugly in
    that weird yellow button look. I have made this request many times and I want to see it done." The same cut stone as theirs: a
@@ -965,7 +967,7 @@ html body #supNotice .sup-note:not(#phx-z) .btn:not(.primary):hover{transform:tr
 html body #supNotice .sup-note:not(#phx-z) .fx-ico{background:linear-gradient(180deg,#7fb2de,#3f78ad) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 1px 0 rgba(20,50,80,.3),0 2px 5px rgba(20,50,80,.18) !important}
 html body[data-theme="night"] #supNotice .sup-note:not(#phx-z){--phx-own:1;background:linear-gradient(180deg,#18293f,#122138) !important;border-color:rgba(156,195,230,.22) !important;color:#eef3fa !important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 2px 0 #07111f,0 12px 24px rgba(2,8,18,.5) !important}
-html body[data-theme="night"] #supNotice .sup-note:not(#phx-z) .sup-note-title{--phx-own:1;color:#f1e2b4 !important;border-bottom-color:rgba(156,195,230,.2) !important}
+html body[data-theme="night"] #supNotice .sup-note:not(#phx-z) .sup-note-title{--phx-own:1;color:var(--phx-n-hi) !important;border-bottom-color:rgba(156,195,230,.2) !important}
 html body[data-theme="night"] #supNotice .sup-note:not(#phx-z) .btn:not(.primary){--phx-own:1;color:#eef3fa !important;-webkit-text-fill-color:#eef3fa !important;border-color:rgba(156,195,230,.28) !important;
   background:linear-gradient(180deg,#1e3352,#16283f) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 2px 0 #07111f,0 6px 12px rgba(2,8,18,.45) !important}
 /* Schedae's ten papers: the swatches six to a row, as Carpe Diem's and Inkwell's are */
@@ -1023,11 +1025,11 @@ html body[data-theme="night"] [data-ing-ctx="1"]:not(#phx-z) div[style*="height:
   --px-disc-rim:0 0 0 1.5px #c9a95e,0 0 0 3px #f2e2b2,0 0 0 4px #a8843e;
   --px-disc-drop:0 3px 0 rgba(120,92,36,.22),0 6px 12px rgba(31,59,87,.16);--px-disc-ink:#94743a}
 html body[data-theme="night"]{--phx-own:1;--px-porc:linear-gradient(180deg,#17293f 0%,#112036 100%);
-  --px-porc-ring:inset 0 0 0 1px rgba(156,195,230,.16),inset 0 0 0 5px rgba(17,32,54,.9),inset 0 0 0 6px rgba(226,205,147,.2);
+  --px-porc-ring:inset 0 0 0 1px rgba(156,195,230,.16),inset 0 0 0 5px rgba(17,32,54,.9),inset 0 0 0 6px rgba(var(--phx-n-rgb),.2);
   --px-porc-lift:0 2px 0 #07111f,0 12px 24px rgba(2,8,18,.45),0 28px 48px rgba(2,8,18,.32);--px-porc-hi:0 3px 0 #07111f,0 16px 30px rgba(2,8,18,.52),0 32px 56px rgba(2,8,18,.36);
   --px-tile:linear-gradient(180deg,#203656 0%,#182a44 100%);--px-tile-edge:rgba(156,195,230,.24);
   --px-tile-pop:inset 0 1px 0 rgba(255,255,255,.08),0 2px 0 #07111f,0 7px 14px rgba(2,8,18,.45);--px-tile-hi:inset 0 1px 0 rgba(255,255,255,.1),0 4px 0 #07111f,0 12px 22px rgba(2,8,18,.5);
-  --px-disc-face:radial-gradient(circle at 36% 28%,#2d4a70 0%,#1b3050 55%,#11203a 100%);--px-disc-drop:0 3px 0 #050c18,0 7px 14px rgba(2,8,18,.5);--px-disc-ink:#ead39b}
+  --px-disc-face:radial-gradient(circle at 36% 28%,#2d4a70 0%,#1b3050 55%,#11203a 100%);--px-disc-drop:0 3px 0 #050c18,0 7px 14px rgba(2,8,18,.5);--px-disc-ink:var(--phx-n-hi)}
 /* a medallion disc, small: porcelain within a gold rim (by night navy enamel within it) */
 html body #page-settings .st-disc:not(#phx-z),html body #page-memoria .st-disc:not(#phx-z),html body #page-guide .gd-mark:not(#phx-z){--phx-own:1;
   background:var(--px-disc-face) !important;color:var(--px-disc-ink) !important;border:0 !important;border-radius:50% !important;
@@ -1048,9 +1050,9 @@ html body #page-settings .st-tile.rm-shut:not(#phx-z):hover{transform:translateY
 html body #page-settings .st-nm:not(#phx-z){color:var(--ink-1) !important}
 html body #page-settings .st-chip:not(#phx-z){--phx-own:1;background:linear-gradient(180deg,#f2f8fe,#e1eefa) !important;color:#2f6a9c !important;border:1px solid rgba(110,160,210,.3) !important;
   box-shadow:inset 0 1px 0 #fff,0 1px 0 rgba(110,160,210,.3) !important}
-html body[data-theme="night"] #page-settings .st-chip:not(#phx-z){--phx-own:1;background:linear-gradient(180deg,#22395a,#1a2e4a) !important;color:#e2cd93 !important;border-color:rgba(156,195,230,.22) !important;box-shadow:0 1px 0 #07111f !important}
+html body[data-theme="night"] #page-settings .st-chip:not(#phx-z){--phx-own:1;background:linear-gradient(180deg,#22395a,#1a2e4a) !important;color:var(--phx-n-face) !important;border-color:rgba(156,195,230,.22) !important;box-shadow:0 1px 0 #07111f !important}
 html body #page-settings .st-chev:not(#phx-z){--phx-own:1;background:var(--px-tile) !important;color:#2f6a9c !important;border:1px solid var(--px-tile-edge) !important;box-shadow:var(--px-tile-pop) !important}
-html body[data-theme="night"] #page-settings .st-chev:not(#phx-z){--phx-own:1;color:#e2cd93 !important}
+html body[data-theme="night"] #page-settings .st-chev:not(#phx-z){--phx-own:1;color:var(--phx-n-face) !important}
 html body #page-settings .st-pill:not(#phx-z):hover:not([aria-pressed="true"]){--phx-own:1;background:rgba(110,160,210,.14) !important;color:var(--ink-1) !important}
 html body[data-theme="night"] #page-settings .st-pill:not(#phx-z):hover:not([aria-pressed="true"]){--phx-own:1;background:rgba(156,195,230,.12) !important}
 
@@ -1097,7 +1099,7 @@ html body #healthBox .hl-row:not(#phx-z){--phx-own:1;background:var(--px-tile) !
   transition:transform .22s cubic-bezier(.34,1.56,.64,1),box-shadow .22s ease}
 html body #healthBox .hl-row:not(#phx-z):hover{transform:translateY(-2px);box-shadow:var(--px-tile-hi) !important}
 html body #healthBox .hl-k:not(#phx-z){color:#2f6a9c !important}
-html body[data-theme="night"] #healthBox .hl-k:not(#phx-z){--phx-own:1;color:#e2cd93 !important}
+html body[data-theme="night"] #healthBox .hl-k:not(#phx-z){--phx-own:1;color:var(--phx-n-face) !important}
 html body #healthBox .hl-a:not(#phx-z){--phx-own:1;background:linear-gradient(180deg,#f2f8fe,#e5f0fa) !important;border:1px solid rgba(110,160,210,.26) !important;box-shadow:inset 0 1px 0 #fff,0 1px 0 rgba(110,160,210,.22) !important}
 html body[data-theme="night"] #healthBox .hl-a:not(#phx-z){--phx-own:1;background:rgba(156,195,230,.07) !important;border-color:rgba(156,195,230,.16) !important;box-shadow:none !important}
 
@@ -1112,7 +1114,7 @@ html body[data-theme="night"] #ihPanel:not(#phx-z){--phx-own:1;box-shadow:var(--
 html body #ihPanel .ih-head:not(#phx-z){padding-bottom:12px !important;border-bottom:1px solid rgba(110,160,210,.2) !important}
 html body #ihPanel .ih-head h2:not(#phx-z){font:600 30px/1.05 var(--px-serif) !important;color:var(--ink-1) !important;outline:none !important;box-shadow:none !important;border:0 !important}
 html body #ihPanel .ih-body:not(#phx-z) > h3{display:flex;align-items:center;gap:10px;margin:18px 0 9px !important;font:700 10.5px/1 var(--px-sans) !important;letter-spacing:.2em;text-transform:uppercase;color:#2f6a9c !important}
-html body[data-theme="night"] #ihPanel .ih-body:not(#phx-z) > h3{--phx-own:1;color:#e2cd93 !important}
+html body[data-theme="night"] #ihPanel .ih-body:not(#phx-z) > h3{--phx-own:1;color:var(--phx-n-face) !important}
 html body #ihPanel .ih-body:not(#phx-z) > h3::after{content:"";flex:1 1 auto;height:1px;background:linear-gradient(90deg,rgba(196,154,58,.4),rgba(196,154,58,0))}
 html body #ihPanel .ih-body:not(#phx-z) > h3 + p{margin:0 0 4px !important;padding:12px 14px !important;border-radius:14px;background:var(--px-tile);box-shadow:inset 0 0 0 1px var(--px-tile-edge);font-size:14px;line-height:1.5}
 html body #ihPanel .ih-lv:not(#phx-z){display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:6px !important;padding:4px !important;border-radius:16px !important;
@@ -1137,12 +1139,12 @@ html body #ihPanel .ih-do:not(#phx-z):active{transform:translateY(1px);box-shado
 html body #ihPanel .ih-do .ih-dt:not(#phx-z){font:600 13.5px/1.25 var(--px-sans) !important;color:var(--ink-1) !important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 html body #ihPanel .ih-do .ih-dd:not(#phx-z){font-size:12px !important;line-height:1.4 !important;color:var(--ink-2) !important;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 html body #ihPanel .ih-do .ih-show:not(#phx-z){margin-top:auto;font:600 11.5px/1 var(--px-sans) !important;color:#2f6a9c !important;-webkit-text-fill-color:#2f6a9c !important}
-html body[data-theme="night"] #ihPanel .ih-do .ih-show:not(#phx-z){--phx-own:1;color:#e2cd93 !important;-webkit-text-fill-color:#e2cd93 !important}
+html body[data-theme="night"] #ihPanel .ih-do .ih-show:not(#phx-z){--phx-own:1;color:var(--phx-n-face) !important;-webkit-text-fill-color:var(--phx-n-face) !important}
 html body #ihPanel .ih-do .ih-show:not(#phx-z)::after{content:" \2192"}
 html body #ihPanel .phx-help-more:not(#phx-z){grid-column:1 / -1;justify-self:center;margin-top:4px;padding:8px 16px !important;border-radius:999px !important;font:600 12.5px/1 var(--px-sans) !important;
   color:#2f6a9c !important;background:var(--px-tile) !important;border:1px solid var(--px-tile-edge) !important;box-shadow:var(--px-tile-pop) !important;cursor:pointer;transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
 html body #ihPanel .phx-help-more:not(#phx-z):hover{transform:translateY(-2px)}
-html body[data-theme="night"] #ihPanel .phx-help-more:not(#phx-z){--phx-own:1;color:#e2cd93 !important}
+html body[data-theme="night"] #ihPanel .phx-help-more:not(#phx-z){--phx-own:1;color:var(--phx-n-face) !important}
 html body #ihPanel .ih-tips:not(#phx-z){margin:0 !important;padding:12px 14px 12px 40px !important;border-radius:14px;background:var(--px-tile);box-shadow:inset 0 0 0 1px var(--px-tile-edge);position:relative;list-style:none}
 html body #ihPanel .ih-tips:not(#phx-z)::before{content:"\1F4A1";position:absolute;left:12px;top:11px;font-size:16px}
 html body #ihPanel .ih-tips li:not(#phx-z){margin:0 0 6px !important;font-size:12.5px;line-height:1.45}
@@ -1184,7 +1186,7 @@ html body #page-models .tr-head .tr-now:not(#phx-z):active{transform:translateY(
 html body #page-models .tr-head .tr-now:not(#phx-z)::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;pointer-events:none;opacity:0;
   background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.22) 50%,rgba(255,255,255,0));transform:skewX(-14deg)}
 html body #page-models .tr-head .tr-now:not(#phx-z):hover::after{animation:phxSheen 1.15s ease-out 1}
-html body[data-theme="night"] #page-models .tr-head .tr-now:not(#phx-z)::after{background:linear-gradient(100deg,rgba(226,205,147,0),rgba(226,205,147,.14) 50%,rgba(226,205,147,0))}
+html body[data-theme="night"] #page-models .tr-head .tr-now:not(#phx-z)::after{background:linear-gradient(100deg,rgba(var(--phx-n-rgb),0),rgba(var(--phx-n-rgb),.14) 50%,rgba(var(--phx-n-rgb),0))}
 @keyframes phxSheen{0%{left:-60%;opacity:0}15%{opacity:1}100%{left:120%;opacity:0}}
 html body #page-models.mc-on.mc-fold.r317-st .tr-head .tr-words:not(#phx-z){display:flex !important;flex-direction:column !important;align-items:flex-start !important;gap:4px !important}
 html body #page-models.mc-on.mc-fold.r317-st .tr-head .tr-keys:not(#phx-z){justify-self:auto !important;margin:10px 0 0 !important;display:flex !important;flex-wrap:wrap !important;gap:8px !important;align-items:center !important}
@@ -1233,9 +1235,9 @@ html body:not([data-theme="night"]) #schedaePanel .sch-clear:not(#phx-z),html bo
 html body:not([data-theme="night"]) #schedaePanel .sch-fkey:not([aria-expanded="true"]):not(#phx-z){box-shadow:inset 0 1px 0 #fff,0 2px 0 rgba(40,80,130,.15),0 6px 12px rgba(30,60,100,.1)}
 html body:not([data-theme="night"]) #schedaePanel .sch-tray:not(#phx-z){background:rgba(40,80,130,.06);box-shadow:inset 0 1px 3px rgba(40,80,130,.16),inset 0 -1px 0 rgba(255,255,255,.8)}
 html body:not([data-theme="night"]) #schedaePanel .sch-tile.chg .sch-tv:not(#phx-z){color:var(--px-acc,#2f6a9c)}
-html body[data-theme="night"] #schedaePanel .sch-pop:not(#phx-z){background:linear-gradient(180deg,#18304f,#0f213a);border-color:rgba(226,205,147,.16);
+html body[data-theme="night"] #schedaePanel .sch-pop:not(#phx-z){background:linear-gradient(180deg,#18304f,#0f213a);border-color:rgba(var(--phx-n-rgb),.16);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 3px 0 rgba(2,8,18,.5),0 18px 38px rgba(2,8,18,.55)}
-html body[data-theme="night"] #schedaePanel .sch-ti:not(#phx-z){color:var(--px-au-hi,#d9c48c);background:linear-gradient(180deg,rgba(226,205,147,.17),rgba(226,205,147,.05))}
+html body[data-theme="night"] #schedaePanel .sch-ti:not(#phx-z){color:var(--px-au-hi,#d9c48c);background:linear-gradient(180deg,rgba(var(--phx-n-rgb),.17),rgba(var(--phx-n-rgb),.05))}
 html body[data-theme="night"] #schedaePanel .sch-tile.chg .sch-tv:not(#phx-z){color:var(--px-au-hi,#d9c48c)}
 html body[data-theme="night"] #schedaePanel .sch-opt[aria-checked="true"] .sch-ck:not(#phx-z){box-shadow:inset 0 0 0 2.5px #142a47}
 /* 3.11: every header's land by day (sky.js makeDay), as the Hearth's: by day only, the night's sky by night only */
@@ -1295,7 +1297,7 @@ html body:not([data-theme="night"]) #page-browser .wb-tab:not(#phx-z),html body:
 html body:not([data-theme="night"]) #page-browser .wb-chip:not(#phx-z){background:var(--wbc-a);border-color:rgba(40,80,130,.16);color:#1d4468}
 html body:not([data-theme="night"]) #page-browser .wb-addr:not(#phx-z){background:var(--wbc-well);border-color:rgba(40,80,130,.18)}
 html body[data-theme="night"] #page-browser .wb-top:not(#phx-z),html body[data-theme="night"] #page-browser .wb-hole:not(#phx-z),html body[data-theme="night"] #page-browser .wb-menu:not(#phx-z){
-  background:linear-gradient(180deg,#18304f,#0f213a);border-color:rgba(226,205,147,.15);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 3px 0 rgba(2,8,18,.5),0 16px 32px rgba(2,8,18,.5)}
+  background:linear-gradient(180deg,#18304f,#0f213a);border-color:rgba(var(--phx-n-rgb),.15);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 3px 0 rgba(2,8,18,.5),0 16px 32px rgba(2,8,18,.5)}
 html body[data-theme="night"] #page-browser .wb-start h2:not(#phx-z){color:#eef3fa}
 html body[data-theme="night"] #page-browser .wb-start p.wb-lead:not(#phx-z){color:#c9d5e6}
 /* 3.14: the browser's own Home and New tab (r428) and Clavis's tab (r430) in Phaistos's own colours: porcelain and pale blue by day with
@@ -1303,8 +1305,8 @@ html body[data-theme="night"] #page-browser .wb-start p.wb-lead:not(#phx-z){colo
 html body:not([data-theme="night"]) #page-browser:not(#phx-z),html body:not([data-theme="night"]) .wb-menu:not(#phx-z){--wbc-a:#ffffff;--wbc-b:#edf3f9;--wbc-edge:rgba(40,80,130,.16);--wbc-ink:#1d4468;--wbc-ink2:#35577a;--wbc-ink3:#5c7590;
   --wbc-acc:#7a6232;--wbc-lip:rgba(40,80,130,.15);--wbc-drop:rgba(30,60,100,.14);--wbc-wash:rgba(40,80,130,.06);--wbc-well:rgba(28,52,84,.07);
   --wbc-f:28,52,84;--wbc-l:.2;--wbc-l8:.16;--wbc-d:.18;--wbc-d7:.126;--wbc-d12:.216}
-html body[data-theme="night"] #page-browser:not(#phx-z),html body[data-theme="night"] .wb-menu:not(#phx-z){--wbc-a:#1c3355;--wbc-b:#152a48;--wbc-edge:rgba(226,205,147,.15);--wbc-ink:#eef3fa;--wbc-ink2:#c9d5e6;--wbc-ink3:#9fb2c9;
-  --wbc-acc:#e2cd93;--wbc-lip:rgba(2,8,18,.5);--wbc-drop:rgba(2,8,18,.45);--wbc-wash:rgba(255,255,255,.05);--wbc-well:rgba(2,8,18,.38);
+html body[data-theme="night"] #page-browser:not(#phx-z),html body[data-theme="night"] .wb-menu:not(#phx-z){--wbc-a:#1c3355;--wbc-b:#152a48;--wbc-edge:rgba(var(--phx-n-rgb),.15);--wbc-ink:#eef3fa;--wbc-ink2:#c9d5e6;--wbc-ink3:#9fb2c9;
+  --wbc-acc:var(--phx-n-face);--wbc-lip:rgba(2,8,18,.5);--wbc-drop:rgba(2,8,18,.45);--wbc-wash:rgba(255,255,255,.05);--wbc-well:rgba(2,8,18,.38);
   --wbc-f:2,8,18;--wbc-l:.8;--wbc-l8:.64;--wbc-d:.55;--wbc-d7:.385;--wbc-d12:.66}
 /* 3.17: Blush's own lift, by day and by night (the builder's Blush passes turn the colours above, never a bare triple: these come after) */
 html[data-phx-pal="blush"] body:not([data-theme="night"]) #page-browser:not(#phx-z),html[data-phx-pal="blush"] body:not([data-theme="night"]) .wb-menu:not(#phx-z){--wbc-f:72,36,46;--wbc-l:.2;--wbc-l8:.16;--wbc-d:.17;--wbc-d7:.119;--wbc-d12:.204;--wbc-well:rgba(72,36,46,.07)}
@@ -1313,7 +1315,7 @@ html[data-phx-pal="blush"] body[data-theme="night"] #page-browser:not(#phx-z),ht
    palette's own colours. Their marks are drawn in the key's colour, so they are shown again (the old marks were green pictures, hidden above) */
 html body .ih-lv.r432 .ih-lvk .ih-lvi:not(#phx-z){display:grid !important}
 html body .ih-lv.r432:not(#phx-z){--r432-acc:#a8843e;--r432-gold:#a8843e;--r432-a:#ffffff;--r432-tint:#e4f0fb;--r432-l:.2;--r432-d:.18;--r432-d7:.126;--r432-d12:.216}
-html body[data-theme="night"] .ih-lv.r432:not(#phx-z){--r432-acc:#e2cd93;--r432-gold:#e2cd93;--r432-a:#1e3758;--r432-tint:#22406a;--r432-l:.8;--r432-d:.55;--r432-d7:.385;--r432-d12:.66}
+html body[data-theme="night"] .ih-lv.r432:not(#phx-z){--r432-acc:var(--phx-n-face);--r432-gold:var(--phx-n-face);--r432-a:#1e3758;--r432-tint:#22406a;--r432-l:.8;--r432-d:.55;--r432-d7:.385;--r432-d12:.66}
 html body[data-theme="night"] .ih-lv.r432 .ih-lvk .ih-lvi:not(#phx-z){--fam-rgb:2,8,18}
 html[data-phx-pal="blush"] body:not([data-theme="night"]) .ih-lv.r432:not(#phx-z){--r432-tint:#fbe9ee;--r432-d:.17;--r432-d7:.119;--r432-d12:.204}
 html[data-phx-pal="blush"] body[data-theme="night"] .ih-lv.r432:not(#phx-z){--r432-a:#46101a;--r432-tint:#561521}
@@ -1654,10 +1656,10 @@ html body[data-theme="night"] .dock .grp-label.ing-fold2 .ing-f2-dots i:not(.mc)
    two read as one piece of metal: Royal, Champagne and Antique gold, and Silver when Silver is chosen (the name stayed gold beside a silver
    Phi). Its shadow is the Phi's own: by day a faint shadow in the palette's tint, by night the same dark shadow lifting both off the navy or
    the wine. A hair of the Phi's shaded edge round each letter keeps the thin serifs clear on the pale bar. */
-:root{--phx-n-hi:#dcb865;--phx-n-face:#d3a543;--phx-n-edge:#c69c3c;--phx-n-foot:#bd9033}
-:root[data-phx-metal="champagne"]{--phx-n-hi:#d9c291;--phx-n-face:#ceb378;--phx-n-edge:#c4a870;--phx-n-foot:#bfa168}
-:root[data-phx-metal="antique"]{--phx-n-hi:#c69b50;--phx-n-face:#b98530;--phx-n-edge:#ab792a;--phx-n-foot:#a56e23}
-:root[data-phx-metal="silver"]{--phx-n-hi:#d3c3a5;--phx-n-face:#a89b88;--phx-n-edge:#928575;--phx-n-foot:#8a7e6f}
+:root{--phx-n-hi:#dcb865;--phx-n-face:#d3a543;--phx-n-edge:#c69c3c;--phx-n-foot:#bd9033;--phx-n-rgb:211,165,67;--phx-n-word:#c69c3c}
+:root[data-phx-metal="champagne"]{--phx-n-hi:#d9c291;--phx-n-face:#ceb378;--phx-n-edge:#c4a870;--phx-n-foot:#bfa168;--phx-n-rgb:206,179,120;--phx-n-word:#c4a870}
+:root[data-phx-metal="antique"]{--phx-n-hi:#c69b50;--phx-n-face:#b98530;--phx-n-edge:#ab792a;--phx-n-foot:#a56e23;--phx-n-rgb:185,133,48;--phx-n-word:#b98530}
+:root[data-phx-metal="silver"]{--phx-n-hi:#d3c3a5;--phx-n-face:#a89b88;--phx-n-edge:#928575;--phx-n-foot:#8a7e6f;--phx-n-rgb:168,155,136;--phx-n-word:#a89b88}
 html body .phx-brandname:not(#phx-z):not(#phx-y),html body #sioStage .phx-mark .phx-word:not(#phx-z):not(#phx-y),html body .phx-lockup-word:not(#phx-z):not(#phx-y),
 html body #ingColophon .icol-word:not(#phx-z):not(#phx-y){
   background-image:linear-gradient(180deg,var(--phx-n-hi) 0%,var(--phx-n-face) 34%,var(--phx-n-face) 72%,var(--phx-n-edge) 88%,var(--phx-n-foot) 100%) !important;
@@ -1809,10 +1811,18 @@ html body{--phx-dots-blue:radial-gradient(circle at 35% 30%,#ffffff 0%,#d3e8f9 3
   --phx-dots-gold:radial-gradient(circle at 35% 30%,#fffbe4 0%,#f8e68b 30%,#c89953 70%,#8e6935 100%)}
 html body[data-theme="night"]{--phx-dots-blue:radial-gradient(circle at 35% 30%,#f4faff 0%,#c2e1fa 38%,#86b9e6 78%,#5b91c6 100%);
   --phx-dots-gold:radial-gradient(circle at 35% 30%,#fde6ae 0%,#f0b65c 32%,#a8652a 76%,#522e12 100%)}
-html[data-phx-dots] body .dock .grp-label.ing-fold2 .ing-f2-dots i:not(.mc):not(#phx-z):not(#phx-y){background:var(--phx-dots-blue) !important;
+html[data-phx-dots] body .dock .grp-label.ing-fold2 .ing-f2-dots i:not(.mc):not(#phx-z):not(#phx-y){--phx-keep:1;background:var(--phx-dots-blue) !important;
   box-shadow:0 0 0 .6px rgba(52,102,154,.55),0 1px 1.5px rgba(28,58,98,.22) !important}
 html[data-phx-pal="blush"][data-phx-dots] body:not([data-theme="night"]) .dock .grp-label.ing-fold2 .ing-f2-dots i:not(.mc):not(#phx-z):not(#phx-y){
   box-shadow:0 0 0 .6px rgba(52,102,154,.6),0 1px 1.5px rgba(112,48,70,.2) !important}
+/* 3.51: Gold in Blush too. Her words (14 December 2026): "I want you to make the dots of the "The Observatory, and Learn dots on the side
+   navigation bar gold on the Blush/Dark red mode since it only shows on the Dark blue mode right now on Phaistos." The builder wrote a rose
+   copy of the rule above the light blue one for Blush, with no day limit, and it outranked the Gold rule, so in Blush the dots stayed rose
+   by day and by night whatever was chosen. That rule now has no copy (--phx-keep): Blush still turns its pearl rose, through
+   --phx-dots-blue, when Light blue is chosen. Gold has its own Blush shadows: by day a fine gold edge with the rose's soft drop (below),
+   by night a dark wine edge and a faint glow of the Send key's gold (further down). */
+html[data-phx-pal="blush"][data-phx-dots="gold"] body:not([data-theme="night"]) .dock .grp-label.ing-fold2 .ing-f2-dots i:not(.mc):not(#phx-z):not(#phx-y){--phx-own:1;--phx-keep:1;
+  box-shadow:0 0 0 .6px rgba(142,105,53,.72),0 1px 1.5px rgba(112,48,70,.2) !important}
 html[data-phx-dots] body[data-theme="night"] .dock .grp-label.ing-fold2 .ing-f2-dots i:not(.mc):not(#phx-z):not(#phx-y){
   box-shadow:0 0 0 .6px rgba(0,0,0,.5),0 0 4px rgba(150,200,245,.34),0 1px 1.5px rgba(0,0,0,.35) !important}
 html[data-phx-pal="blush"][data-phx-dots] body[data-theme="night"] .dock .grp-label.ing-fold2 .ing-f2-dots i:not(.mc):not(#phx-z):not(#phx-y){
@@ -1821,8 +1831,8 @@ html[data-phx-dots="gold"] body .dock .grp-label.ing-fold2 .ing-f2-dots i:not(.m
   box-shadow:0 0 0 .6px rgba(142,105,53,.72),0 1px 1.5px rgba(70,48,14,.26) !important}
 html[data-phx-dots="gold"] body[data-theme="night"] .dock .grp-label.ing-fold2 .ing-f2-dots i:not(.mc):not(#phx-z):not(#phx-y){
   box-shadow:0 0 0 .6px rgba(0,0,0,.5),0 0 3px rgba(240,182,92,.26),0 1px 1.5px rgba(0,0,0,.4) !important}
-html[data-phx-pal="blush"][data-phx-dots="gold"] body[data-theme="night"] .dock .grp-label.ing-fold2 .ing-f2-dots i:not(.mc):not(#phx-z):not(#phx-y){
-  box-shadow:0 0 0 .6px rgba(0,0,0,.55),0 0 3px rgba(240,182,92,.2),0 1px 1.5px rgba(0,0,0,.42) !important}
+html[data-phx-pal="blush"][data-phx-dots="gold"] body[data-theme="night"] .dock .grp-label.ing-fold2 .ing-f2-dots i:not(.mc):not(#phx-z):not(#phx-y){--phx-own:1;--phx-keep:1;
+  box-shadow:0 0 0 .6px rgba(18,2,3,.6),0 0 3px rgba(240,182,92,.22),0 1px 1.5px rgba(18,2,3,.45) !important}
 
 /* ================= 3.36 (9 December 2026): the chat's send key in the Home key's gold =================
    Her words (9 December 2026): "The gold send button for the chat and coding pages do not match the new gold colour from the textbox on the
@@ -1900,3 +1910,146 @@ html body[data-theme="night"] #ccSide .cc-new:not(#phx-z):not(#phx-z2):not(#phx-
 @media (prefers-reduced-motion:reduce){html body #ccSide .cc-new:not(#phx-z):not(#phx-z2):not(#phx-z3):not(#phx-z4):is(:hover,:active){transform:none !important}}
 html body:not([data-theme="night"]) #ccSide .cc-row:is(:hover,:focus-within) .cc-imp:not(#phx-z),
 html body:not([data-theme="night"]) #ccSide .cc-row.on .cc-imp:not(#phx-z){color:var(--px-sel-ink) !important}
+
+/* ================= 3.51 (18 December 2026): her list of 14 December, the rest of it =================
+   Each part below has its own look in Light blue and in Blush, by day and by night (her standing rule of 8 December). Every rule here keeps
+   its colours as written (--phx-own) and is never copied into another palette by the builder (--phx-keep): each look is written out. */
+
+/* ---------- 1. The thought bubble's keys in the Send key's gold by night ----------
+   Her words: "I also want you to make the little light yellow button of the "Thoughts" bubble on the side emoji buttons the same shade of
+   gold as the "Send" arrow button from the chats on the Phaistos chat and code panel as well as the Home page. Please apply the same effect
+   to every button that has the same light yellow colour as the "New note" button from Schedae panel, especially the "Thoughts" panel
+   popups." By night the count on the 💭 and the first key of each of its popups (Keep, Keep them, + Catch another, Open the Inbox, Bring it
+   back, Open it) wore the pale champagne yellow (#f6ebc8 to #c7ad76) that the New note key wore before 3.48. They now wear the Send key's
+   fire-lit gold (#chatSend, 3.36) with the stops made safe for words that the New chat key took in 3.45: every letter reads at 4.6 to 1 or
+   more. The key stands up from its card as 3.50 made it stand (a lip beneath for its thickness, two casts), its lip the Send key's own dark
+   bronze; it rises under the pointer, seats when pressed, and keeps still when motion is Minimal. The night's other pale yellow keys take
+   the same gold through --px-gold and --px-sel (the night block near the top); the main keys keep the navy (or the garnet in Blush) she
+   chose for them. The bubble pins the count's colours on the count itself, so here its two colours are given: the Send key's light gold
+   above (#f4c16a) and its bronze below (#c4823a), the number dark (5.9 to 1 or more). By day each keeps the palette's own colours (pastel
+   blue, or pink in Blush), which hold no yellow. */
+html body[data-theme="night"] .tc-el:not(#phx-z):not(#phx-z2) .tc-key.tc-keep{--phx-own:1;--phx-keep:1;--sk-sh:2,8,18;--sk-lip:#1e1006;
+  background:radial-gradient(circle at 50% 22%,rgba(254,240,170,.5) 0%,rgba(254,240,170,.14) 34%,rgba(254,240,170,0) 58%),
+    conic-gradient(from 205deg at 50% 52%,#c98a3a,#f0b65c 11%,#b4742e 25%,#d0903f 39%,#f4c16a 51%,#b0702c 64%,#b0702c 75%,#c4823a 88%,#c98a3a) !important;
+  border:1px solid #2e1708 !important;color:#1e0e03 !important;-webkit-text-fill-color:#1e0e03 !important;
+  text-shadow:0 1px 0 rgba(255,214,150,.6),0 -1px 0 rgba(30,14,4,.3) !important;filter:none !important;
+  box-shadow:inset 0 1px 0 rgba(255,222,160,.7),inset 0 -1.5px 0 rgba(40,18,4,.6),inset 0 0 0 2px rgba(240,176,90,.2),
+    0 3px 0 var(--sk-lip),0 6px 12px rgba(var(--sk-sh),.55),0 12px 22px rgba(var(--sk-sh),.38) !important}
+html[data-phx-pal="blush"] body[data-theme="night"] .tc-el:not(#phx-z):not(#phx-z2) .tc-key.tc-keep{--phx-own:1;--phx-keep:1;--sk-sh:18,2,3;--sk-lip:#1e0806}
+html body[data-theme="night"] .tc-el:not(#phx-z):not(#phx-z2) .tc-key.tc-keep:hover{--phx-own:1;--phx-keep:1;transform:translateY(-2px);
+  box-shadow:inset 0 1px 0 rgba(255,222,160,.75),inset 0 -1.5px 0 rgba(40,18,4,.6),inset 0 0 0 2px rgba(240,176,90,.28),
+    0 5px 0 var(--sk-lip),0 10px 16px rgba(var(--sk-sh),.6),0 18px 30px rgba(var(--sk-sh),.42) !important}
+html body[data-theme="night"] .tc-el:not(#phx-z):not(#phx-z2) .tc-key.tc-keep:active{--phx-own:1;--phx-keep:1;transform:translateY(2px);
+  box-shadow:inset 0 2px 5px rgba(20,8,2,.55),0 1px 0 var(--sk-lip) !important}
+html body[data-motion="minimal"][data-theme="night"] .tc-el:not(#phx-z):not(#phx-z2) .tc-key.tc-keep:is(:hover,:active){transform:none}
+@media (prefers-reduced-motion:reduce){html body[data-theme="night"] .tc-el:not(#phx-z):not(#phx-z2) .tc-key.tc-keep:is(:hover,:active){transform:none !important}}
+html body[data-theme="night"] #fabPark > .tc-badge.tc-badge:not(#phx-z){--phx-own:1;--phx-keep:1;--tc-badge-hi:#f4c16a !important;--tc-badge:#c4823a !important;--tc-badge-ink:#1e0e03 !important;
+  box-shadow:inset 0 1px 0 rgba(255,232,180,.7),inset 0 -1px 0 rgba(40,18,4,.45),0 0 0 1px #2e1708,0 1px 2px rgba(2,8,18,.6) !important}
+html[data-phx-pal="blush"] body[data-theme="night"] #fabPark > .tc-badge.tc-badge:not(#phx-z){--phx-own:1;--phx-keep:1;
+  box-shadow:inset 0 1px 0 rgba(255,232,180,.7),inset 0 -1px 0 rgba(40,18,4,.45),0 0 0 1px #2e1708,0 1px 2px rgba(18,2,3,.6) !important}
+
+/* ---------- 2. Where you left off, in Blush's own colours ----------
+   Her words: "The "Pick-up from where you left off" card has the same light blue colours of the ltitle symbols in light blue on Blush/Dark
+   red mode and does not seem to have a Blush mode Day and Dark mode look unlike the light pastel blue/Dark Midnight blue mode on Phaistos.
+   Please make the fix and give it its own look on the Blush theme for both Day and Night mode." Found: each line of Home's "Where you left
+   off" and "Your minds" cards begins with a small dot that the page colours as it draws the line, and only in Light blue's colours: a blue
+   for a conversation (#5f93c4) and a grey blue for a mind not in use (#9fb6cf), in every palette. runtime.js now names each dot's kind
+   (data-k) and the dots take Blush's own colours: by day a rose for a conversation and a dusty rose for a mind, on the white card; by night
+   a lighter rose and a soft rose grey on the wine, each lit from within and lifted off the card. A conversation about code keeps the gold,
+   the mind in use its green and the chosen mind its amber (their meanings). Light blue keeps its own. The browser's start page has a card
+   of the same name ("Pick up where you left off"): its letter marks wore slate blues in every palette, and in Blush they now take wine
+   roses instead (by day deep enough for the white letter, by night lifted with a fine rose rim). */
+html[data-phx-pal="blush"] body:not([data-theme="night"]) .phx-row .phx-sw[data-k="chat"]:not(#phx-z){--phx-own:1;--phx-keep:1;background:#c46a7c !important;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 1px 2px rgba(112,48,70,.24) !important}
+html[data-phx-pal="blush"] body:not([data-theme="night"]) .phx-row .phx-sw[data-k="mind"]:not(#phx-z){--phx-own:1;--phx-keep:1;background:#d4a3ad !important;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 1px 2px rgba(112,48,70,.2) !important}
+html[data-phx-pal="blush"] body[data-theme="night"] .phx-row .phx-sw[data-k="chat"]:not(#phx-z){--phx-own:1;--phx-keep:1;background:#e58fa0 !important;
+  box-shadow:inset 0 1px 1px rgba(255,236,240,.5),0 0 0 .5px rgba(18,2,3,.6),0 1px 2px rgba(18,2,3,.5) !important}
+html[data-phx-pal="blush"] body[data-theme="night"] .phx-row .phx-sw[data-k="mind"]:not(#phx-z){--phx-own:1;--phx-keep:1;background:#c49aa2 !important;
+  box-shadow:inset 0 1px 1px rgba(255,236,240,.45),0 0 0 .5px rgba(18,2,3,.6),0 1px 2px rgba(18,2,3,.5) !important}
+html[data-phx-pal="blush"] body:not([data-theme="night"]) .wb-ic[data-ink="0"]:not(#phx-z){--phx-own:1;--phx-keep:1;background:#7a3a4c !important}
+html[data-phx-pal="blush"] body:not([data-theme="night"]) .wb-ic[data-ink="1"]:not(#phx-z){--phx-own:1;--phx-keep:1;background:#8c4a5e !important}
+html[data-phx-pal="blush"] body:not([data-theme="night"]) .wb-ic[data-ink="3"]:not(#phx-z){--phx-own:1;--phx-keep:1;background:#94566a !important}
+html[data-phx-pal="blush"] body:not([data-theme="night"]) .wb-ic[data-ink="6"]:not(#phx-z){--phx-own:1;--phx-keep:1;background:#6f4552 !important}
+html[data-phx-pal="blush"] body[data-theme="night"] .wb-ic[data-ink="0"]:not(#phx-z){--phx-own:1;--phx-keep:1;background:#8e3f52 !important}
+html[data-phx-pal="blush"] body[data-theme="night"] .wb-ic[data-ink="1"]:not(#phx-z){--phx-own:1;--phx-keep:1;background:#a0566a !important}
+html[data-phx-pal="blush"] body[data-theme="night"] .wb-ic[data-ink="3"]:not(#phx-z){--phx-own:1;--phx-keep:1;background:#a86274 !important}
+html[data-phx-pal="blush"] body[data-theme="night"] .wb-ic[data-ink="6"]:not(#phx-z){--phx-own:1;--phx-keep:1;background:#84505e !important}
+html[data-phx-pal="blush"] body[data-theme="night"] .wb-ic[data-ink]:not(#phx-z){--phx-own:1;--phx-keep:1;box-shadow:0 0 0 1px rgba(240,170,185,.22) !important}
+
+/* ---------- 3. The engine's models and the Models menu: calm at rest, raised under the pointer ----------
+   Her words: "Instead of the popped out 3D look at rest for the "On this device" section of the Engine panel from the top bar, I want you to
+   give it my signature raised upon hover popped out 3D look and effect to make it match the rest of the app. Please apply the same change to
+   the Models panel from the top bar." At rest each model lies on the panel's own face with a fine rim, no shadow beneath; under the pointer
+   it rises on the palette's own key (pastel blue, or pink in Blush, by day; the navy, or the wine, by night) with the key's lifted shadow,
+   and seats when pressed; its sphere still turns. The model chosen keeps its ring. The Models menu's rows do the same: the models to load
+   (which tilt toward the pointer as before), and its other rows (This device, Choose another model, Connect a service, Models on this device),
+   which took only a pale tint under the pointer. When motion is Minimal, or the device asks for less, nothing moves: the colours change. */
+html body #ingEngine .mt:not(#phx-z):not(#phx-z2){--phx-own:1;--phx-keep:1;box-shadow:inset 0 1px 0 rgba(255,255,255,.55) !important;
+  transition:transform .24s cubic-bezier(.34,1.56,.64,1),box-shadow .22s ease,background .18s ease,border-color .18s ease !important}
+html body[data-theme="night"] #ingEngine .mt:not(#phx-z):not(#phx-z2){--phx-own:1;--phx-keep:1;box-shadow:inset 0 1px 0 rgba(255,255,255,.04) !important}
+html body #ingEngine .mt:not(#phx-z):not(#phx-z2):hover,html body #ingEngine .mt:not(#phx-z):not(#phx-z2):focus-visible{--phx-own:1;--phx-keep:1;transform:translateY(-2px) !important;
+  background:var(--px-key) !important;border-color:var(--px-key-edge) !important;box-shadow:var(--px-key-hi) !important}
+html body #ingEngine .mt:not(#phx-z):not(#phx-z2):active{--phx-own:1;--phx-keep:1;transform:translateY(1px) !important;box-shadow:var(--px-key-down) !important;transition-duration:.06s !important}
+html body #ingEngine .mt[aria-checked="true"]:not(#phx-z):not(#phx-z2){--phx-own:1;--phx-keep:1;box-shadow:0 0 0 2px var(--l-ring) !important}
+html body #ingEngine .mt[aria-checked="true"]:not(#phx-z):not(#phx-z2):hover{--phx-own:1;--phx-keep:1;box-shadow:0 0 0 2px var(--l-ring),var(--px-key-hi) !important}
+html body #waPop .tl-row:not(#phx-z):not(#phx-z2){--phx-own:1;--phx-keep:1;box-shadow:inset 0 1px 0 rgba(255,255,255,.55) !important}
+html body[data-theme="night"] #waPop .tl-row:not(#phx-z):not(#phx-z2){--phx-own:1;--phx-keep:1;box-shadow:inset 0 1px 0 rgba(255,255,255,.04) !important}
+html body #waPop .tl-row:not(.on):not(#phx-z):not(#phx-z2):is(:hover,.tl-ph){--phx-own:1;--phx-keep:1;background:var(--px-key) !important;border-color:var(--px-key-edge) !important}
+html body #waPop .tl-row:not(#phx-z):not(#phx-z2):is(:hover,.tl-ph){--phx-own:1;--phx-keep:1;--lz:-3px;box-shadow:var(--px-key-hi) !important}
+html body #waPop .tl-row:not(#phx-z):not(#phx-z2):is(:active,.tl-pd){--phx-own:1;--phx-keep:1;--lz:1px;box-shadow:var(--px-key-down) !important}
+html body #waPop .wa-row:not(#phx-z):not(#phx-z2){--phx-own:1;--phx-keep:1;transition:transform .22s cubic-bezier(.34,1.56,.64,1),box-shadow .2s ease,background .16s ease,border-color .16s ease}
+html body #waPop .wa-row:not(#phx-z):not(#phx-z2):is(:hover,:focus-visible){--phx-own:1;--phx-keep:1;transform:translateY(-2px);background:var(--px-key) !important;
+  border-color:var(--px-key-edge) !important;box-shadow:var(--px-key-hi) !important}
+html body #waPop .wa-row:not(#phx-z):not(#phx-z2):active{--phx-own:1;--phx-keep:1;transform:translateY(1px);box-shadow:var(--px-key-down) !important;transition-duration:.06s}
+html body[data-motion="minimal"] #ingEngine .mt:not(#phx-z):not(#phx-z2):is(:hover,:focus-visible,:active),
+html body[data-motion="minimal"] #waPop .wa-row:not(#phx-z):not(#phx-z2):is(:hover,:focus-visible,:active){transform:none !important}
+@media (prefers-reduced-motion:reduce){html body #ingEngine .mt:not(#phx-z):not(#phx-z2):is(:hover,:focus-visible,:active),
+  html body #waPop .wa-row:not(#phx-z):not(#phx-z2):is(:hover,:focus-visible,:active){transform:none !important}}
+
+/* ---------- 4. The Guide's chapters rise under the pointer ----------
+   Her words: "I have also made this request about the "Chapters" section from the Guide page and wanting for it to be redesigned and fixed.
+   They are currently flat and motionless upon hover, they just have the clicky sounds but are flat and stiff and do not match therst of hte
+   app and I want that fixed." Found: the Guide's own sheet (r243) holds every chapter still under the pointer and when pressed (transform
+   none, at a rank above Phaistos's rise), so only the sound was left. Now each chapter rises under the pointer with the tile's lifted
+   shadow, its gold numeral turns a little and catches the light, and pressed it seats into the page, each look with its own pressed shadow
+   (the palette's tint by day, the navy or the wine by night). The sound stays. When motion is Minimal, or the device asks for less, nothing
+   moves. */
+html body #page-guide .tour-entry-chaps .tour-entry-chap:not(#phx-z):not(#phx-z2):hover{--phx-own:1;--phx-keep:1;transform:translateY(-3px) !important;box-shadow:var(--px-tile-hi) !important}
+html body #page-guide .tour-entry-chaps .tour-entry-chap:not(#phx-z):not(#phx-z2):is(:active,.is-down){--phx-own:1;--phx-keep:1;transform:translateY(1px) !important;transition-duration:.06s !important;
+  box-shadow:inset 0 1px 3px rgba(31,59,87,.2) !important}
+html[data-phx-pal="blush"] body:not([data-theme="night"]) #page-guide .tour-entry-chaps .tour-entry-chap:not(#phx-z):not(#phx-z2):is(:active,.is-down){--phx-own:1;--phx-keep:1;
+  box-shadow:inset 0 1px 3px rgba(112,48,70,.2) !important}
+html body[data-theme="night"] #page-guide .tour-entry-chaps .tour-entry-chap:not(#phx-z):not(#phx-z2):is(:active,.is-down){--phx-own:1;--phx-keep:1;
+  box-shadow:inset 0 2px 5px rgba(2,8,18,.6) !important}
+html[data-phx-pal="blush"] body[data-theme="night"] #page-guide .tour-entry-chaps .tour-entry-chap:not(#phx-z):not(#phx-z2):is(:active,.is-down){--phx-own:1;--phx-keep:1;
+  box-shadow:inset 0 2px 5px rgba(18,2,3,.6) !important}
+html body #page-guide .tour-entry-chap .tour-mi-n:not(#phx-z):not(#phx-z2){transition:transform .38s cubic-bezier(.34,1.56,.64,1),filter .3s ease !important}
+html body #page-guide .tour-entry-chap:not(#phx-z):hover .tour-mi-n:not(#phx-z):not(#phx-z2){transform:rotate(-14deg) scale(1.08);filter:brightness(1.1) saturate(1.08)}
+html body #page-guide .tour-entry-chap:not(#phx-z):is(:active,.is-down) .tour-mi-n:not(#phx-z):not(#phx-z2){transform:rotate(-6deg) scale(.97)}
+html body[data-motion="minimal"] #page-guide .tour-entry-chaps .tour-entry-chap:not(#phx-z):not(#phx-z2):is(:hover,:active,.is-down),
+html body[data-motion="minimal"] #page-guide .tour-entry-chap:not(#phx-z):is(:hover,:active,.is-down) .tour-mi-n:not(#phx-z):not(#phx-z2){transform:none !important}
+@media (prefers-reduced-motion:reduce){html body #page-guide .tour-entry-chaps .tour-entry-chap:not(#phx-z):not(#phx-z2):is(:hover,:active,.is-down),
+  html body #page-guide .tour-entry-chap:not(#phx-z):is(:hover,:active,.is-down) .tour-mi-n:not(#phx-z):not(#phx-z2){transform:none !important}}
+
+/* ---------- 5. One gold: the title's ----------
+   Her words: "The yellow colour of the side navigation highlighted selections as well as some parts of the app do not match the darker and
+   deeper golden colour of the Phaistos title and app logo from the header of the app. I want you to fix that and make the gold the same shade
+   and colours inside of the app for cohesiveness and consistency." Measured by night: the side bar's chosen page, its thin mark, the small
+   capitals above each page's title, the tabs, chips and counts wore a pale champagne yellow (#e2cd93, with #f1e2b4 for highlights), while the
+   title and the Phi wear the chosen metal's deeper gold (Royal #d3a543, from #dcb865 at its light to #bd9033 at its foot). By night each of
+   them now takes the title's own gold, in whichever metal is chosen (Royal, Champagne, Antique or Silver): the near block's accent and every
+   pale gold mark of this sheet, and the pages' own accents (make_phaistos.py). The side bar's thin mark is the title's metal from its light to
+   its foot. Every word stays readable on the navy and on the wine (5.1 to 1 or more, the darkest being Antique). By day the small gold words
+   keep their deeper bronze (the title's gold reads at 2.3 to 1 on white, too faint for small words), and the counsel marks in Notes, which
+   showed a gold star on a gold of the same lightness (1.5 to 1), now wear the title's gold with a dark star. */
+html body[data-theme="night"]:not([data-nav="top"]) .dock .nav-btn.active::before{--phx-own:1;--phx-keep:1;
+  background:linear-gradient(180deg,var(--phx-n-hi) 0%,var(--phx-n-face) 38%,var(--phx-n-edge) 78%,var(--phx-n-foot) 100%) !important}
+html body[data-theme="night"] #page-focus .fxp-tab[aria-selected="true"]:not(#phx-z),html body[data-theme="night"] #page-memoria .fxp-tab[aria-selected="true"]:not(#phx-z){--phx-own:1;--phx-keep:1;
+  background:linear-gradient(180deg,var(--phx-n-hi) 0%,var(--phx-n-face) 55%,var(--phx-n-foot) 100%) !important;border-color:var(--phx-n-foot) !important;
+  text-shadow:0 1px 0 rgba(255,236,190,.45) !important}
+html body:not([data-theme="night"]) .tip .tip-mark:not(#phx-z){--phx-own:1;--phx-keep:1;background:linear-gradient(180deg,var(--phx-n-hi),var(--phx-n-face) 55%,var(--phx-n-edge)) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 0 0 .75px var(--phx-n-foot) !important}
+html body:not([data-theme="night"]) .tip .tip-mark:not(#phx-z)::before{--phx-own:1;--phx-keep:1;color:#4a3208 !important}
+html body[data-theme="night"] .tip .tip-mark:not(#phx-z){--phx-own:1;--phx-keep:1;background:linear-gradient(180deg,var(--phx-n-hi),var(--phx-n-face) 55%,var(--phx-n-edge)) !important}
+html body[data-theme="night"] .tip .tip-mark:not(#phx-z)::before{--phx-own:1;--phx-keep:1;color:#24170a !important}

@@ -2,6 +2,34 @@
   "_about": "Phaistos's own What is new, newest first, in Phaistos's own words (it names no other app). make_phaistos.py puts it in place of the list the page it is made from carries, and makes nothing when the version it makes has no line here, or a line names a later version.",
   "lines": [
     [
+      "3.51",
+      "By night, the gold of the side bar’s chosen page, its marks, tabs, chips and counts is now the deep gold of the Phaistos name and logo in the header, in the metal you chose. Before, they wore a paler yellow."
+    ],
+    [
+      "3.51",
+      "By night, the small light yellow keys now wear the same deep gold as the Send key: the Keep keys on the Thoughts bubble and its popups, and the count badge on the bubble. Their lettering is dark, so it stays easy to read."
+    ],
+    [
+      "3.51",
+      "In Blush, the dots beside the Observatory and Learn groups on the side bar now show gold, by day and by night."
+    ],
+    [
+      "3.51",
+      "Blush has its own look for the Pick up where you left off card on the browser’s start page and for the dots on Home’s recent cards: rose by day and wine red by night. Before, they kept Light blue’s colours."
+    ],
+    [
+      "3.51",
+      "In the Engine panel’s On this device list and in the Models menu on the top bar, the rows now rest calmly and rise in 3D under the pointer, then press down when chosen. With motion set to Minimal they keep still."
+    ],
+    [
+      "3.51",
+      "The Guide’s Chapters now rise under the pointer and press down when chosen, and each chapter’s gold number turns a little to catch the light. With motion set to Minimal they keep still."
+    ],
+    [
+      "3.51",
+      "The Engine panel no longer reads “Pages load undefined” when a model has no name of your own. It names the model instead."
+    ],
+    [
       "3.50",
       "The Open the Inbox key on the Thoughts reminder now stands up from its card by day and by night. By night it looked flat against the dark card; it now sits on a darker lip with a fine ring round it, rises a little under the pointer and presses down when pressed. When motion is set to Calm or the device asks for less motion, it changes at once instead of gliding."
     ],
