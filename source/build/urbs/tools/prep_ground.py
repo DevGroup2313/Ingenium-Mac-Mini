@@ -19,11 +19,7 @@ def save(im, name, q):
     im.save(os.path.join(OUT, name), quality=q, optimize=True, progressive=True, subsampling=0)
 
 
-save(load(f'{SRC}/floor_tiles_04/floor_tiles_04_diff_2k.jpg', 1024), 'pave.jpg', 86)
-n = np.asarray(load(f'{SRC}/floor_tiles_04/floor_tiles_04_nor_gl_2k.jpg', 1024)).copy()
-ao = np.asarray(load(f'{SRC}/floor_tiles_04/floor_tiles_04_ao_2k.jpg', 1024).convert('L'))
-n[:, :, 2] = ao
-save(Image.fromarray(n, 'RGB'), 'pave_n.jpg', 90)
+# the paving (pave.jpg, pave_n.jpg) is now red_sandstone_pavement, made by prep_walls.py
 save(load(f'{SRC}/dry_ground_rocks/dry_ground_rocks_diff_1k.jpg', 1024), 'earth.jpg', 84)
 save(load(f'{SRC}/dry_ground_rocks/dry_ground_rocks_nor_gl_1k.jpg', 512), 'earth_n.jpg', 90)
 save(load(f'{SRC}/forest_ground_06/forest_ground_06_diff_1k.jpg', 1024), 'soil.jpg', 84)

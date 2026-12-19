@@ -63,7 +63,10 @@ BUFS = (('json', 'city_web.json', 'city_web.json.dat'), ('city', 'city_web.bin',
         ('skyClear', 'sky_clear.rgbe', 'sky_clear.dat'), ('skyJson', 'sky_photo.json', 'sky_photo.json.dat'))   # tools/sky/export_sky.py
 SKYD = os.path.join(TEX, 'sky')                        # tools/sky/export_sky.py: the photographed clouds, their light and their cover
 SKYS = (('c_hi', 'cloud_c_hi.jpg'), ('a_hi', 'cloud_a_hi.jpg'), ('c_lo', 'cloud_c_lo.jpg'), ('a_lo', 'cloud_a_lo.jpg'))
-TEXS = (('pla', 'plaster.jpg', 'image/jpeg'), ('plaN', 'plaster_n.jpg', 'image/jpeg'), ('bri', 'brick.jpg', 'image/jpeg'),
+TEXS = (('pla', 'plaster.jpg', 'image/jpeg'), ('plaN', 'plaster_n.jpg', 'image/jpeg'), ('lim', 'lime.jpg', 'image/jpeg'),
+        ('limN', 'lime_n.jpg', 'image/jpeg'), ('trunk', 'trunk.jpg', 'image/jpeg'),
+        ('trunkN', 'trunk_n.jpg', 'image/jpeg'), ('wood', 'wood.jpg', 'image/jpeg'),
+        ('woodN', 'wood_n.jpg', 'image/jpeg'), ('bri', 'brick.jpg', 'image/jpeg'),
         ('briN', 'brick_n.jpg', 'image/jpeg'), ('gla', 'ishtar.png', 'image/png'), ('glaN', 'ishtar_n.png', 'image/png'),
         ('pav', 'pave.jpg', 'image/jpeg'), ('pavN', 'pave_n.jpg', 'image/jpeg'), ('ear', 'earth.jpg', 'image/jpeg'),
         ('earN', 'earth_n.jpg', 'image/jpeg'), ('soi', 'soil.jpg', 'image/jpeg'), ('soiN', 'soil_n.jpg', 'image/jpeg'),

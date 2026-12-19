@@ -5,6 +5,9 @@ walls are left out: walked among, they would read as dolls. Writes city_web.bin 
 Usage: python3 -I prep_city.py <outdir of export_city.py>"""
 import sys, os, json, math
 import numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import mark_windows
+import torch_stands
 D = sys.argv[1]
 man = json.load(open(os.path.join(D, "city.json")))
 raw = open(os.path.join(D, "city.bin"), "rb").read()
@@ -51,7 +54,7 @@ SPEC = {
 DROP = {"skin", "robe", "stain", "leafvine"}
 out = open(os.path.join(D, "city_web.bin"), "wb"); off = 0; web = {"chunks": [], "lights": man["lights"], "plants": man["plants"],
        "ZC": man["ZC"], "D0": man["D0"], "FRONT": man["FRONT"], "MOUND": man["MOUND"], "flat": man["flat"], "pools": man.get("pools", []), "palms": man["palms"]}   # then lod_palms.py adds palms_lod
-tot_t = 0; tot_v = 0; lit_n = 0; win_n = 0
+tot_t = 0; tot_v = 0; lit_n = 0; win_n = 0; tris = []
 for c in man["chunks"]:
     nv = c["nv"]
     pos = np.frombuffer(raw, np.float32, nv * 3, c["pos"][0]).reshape(-1, 3)
@@ -119,6 +122,8 @@ for c in man["chunks"]:
         base = np.empty(n); base[order] = np.repeat(miny, np.diff(np.r_[starts, n]))
         foot = np.clip(np.round((pos[:, 1] - base) * 10.0), 0, 255).astype(np.uint8)
     enc = np.clip(np.round(np.sqrt(np.clip(col, 0, 1)) * 255.0), 0, 255).astype(np.uint8)   # stored as the square root: finer in the darks
+    if not ground:
+        mark_windows.mark(pos, idx, kind, enc)     # each window's corners: where they stand on it (8.61)
     ix = idx.astype(np.uint16 if n < 65536 else np.uint32).reshape(-1)
     rec = {"name": c["name"], "nv": int(n), "ni": int(len(ix)), "i32": bool(n >= 65536)}
     for nm, a in (("pos", pos.astype(np.float32)), ("idx", ix), ("col", enc), ("kind", kind), ("foot", foot)):
@@ -127,6 +132,8 @@ for c in man["chunks"]:
         if pad: out.write(b"\0" * pad); off += pad
     rec["box"] = [float(x) for x in pos.min(0)] + [float(x) for x in pos.max(0)]
     web["chunks"].append(rec); tot_t += len(ix) // 3; tot_v += n
+    tris.append(pos.astype(np.float64)[idx.astype(np.int64)])
 out.close()
+torch_stands.place(web["lights"], np.concatenate(tris))     # what holds each lamp, the lamps that hung in the air moved to a wall (8.61)
 json.dump(web, open(os.path.join(D, "city_web.json"), "w"))
 print("city for the web: %d vertices, %d triangles, %.1f MB; windows %d, lit by night %d" % (tot_v, tot_t, off / 1e6, win_n, lit_n))

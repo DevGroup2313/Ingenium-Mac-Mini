@@ -8,6 +8,10 @@
 import * as THREE from 'three';
 import { MeshBVH, acceleratedRaycast } from 'three-mesh-bvh';
 import { gunzipSync } from 'fflate';
+import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { N8AOPass } from 'n8ao';
 
 THREE.Mesh.prototype.raycast = acceleratedRaycast;
 
@@ -88,7 +92,7 @@ function toneJS(r, g, b, exposure) {
   v = v.map(c => l + GRADE.sat * (Math.pow(Math.max(0, c), GRADE.pow) - l));
   v = M(R2S, M(OUT, v).map(c => Math.pow(Math.max(0, c), 2.2)));
   const enc = c => { c = Math.min(1, Math.max(0, c)); return c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055; };
-  return new THREE.Color(enc(v[0]), enc(v[1]), enc(v[2]));
+  return new THREE.Color().setRGB(enc(v[0]), enc(v[1]), enc(v[2]), THREE.SRGBColorSpace);
 }
 
 const $ = id => document.getElementById(id);
@@ -99,6 +103,28 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const DATA = window.URBS_DATA || {};
 const UA = navigator.userAgent || '';
 const weak = !Q.has('strong') && (touch || /Android|iPhone|iPad|Silk|Kindle|KF[A-Z]{2,4}/.test(UA) || (navigator.hardwareConcurrency || 8) <= 4 || Q.has('weak'));
+// Soft shadows without a moving dither. three's PCF turns five taps by a screen
+// noise per pixel (meant to be smoothed over frames), which shows as a fine
+// crosshatch in still shade. Here the taps stand on a fixed grid of hardware
+// filtered samples (a tent filter): 16 taps on strong devices, 9 on weak ones.
+{
+  const PCF_N = weak ? 3 : 4;
+  const old = THREE.ShaderChunk.shadowmap_pars_fragment;
+  const a = old.indexOf('float phi = interleavedGradientNoise( gl_FragCoord.xy ) * PI2;', old.indexOf('SHADOWMAP_TYPE_PCF'));
+  const b = old.indexOf(') * 0.2;', a);
+  if (a > 0 && b > a) {
+    const grid = /* glsl */`
+				float sh = 0.0;
+				const int PN = ${PCF_N};
+				vec2 st = radius / ${((PCF_N - 1) / 2).toFixed(2)} * 0.75;
+				for ( int i = 0; i < PN; i ++ ) for ( int j = 0; j < PN; j ++ ) {
+					vec2 o = ( vec2( float( i ), float( j ) ) - ${((PCF_N - 1) / 2).toFixed(2)} ) * st;
+					sh += texture( shadowMap, vec3( shadowCoord.xy + o, shadowCoord.z ) );
+				}
+				shadow = sh / float( PN * PN );`;
+    THREE.ShaderChunk.shadowmap_pars_fragment = old.slice(0, a) + grid + old.slice(b + ') * 0.2;'.length);
+  } else console.warn('urbs: the shadow filter step was not found; three\'s own is used');
+}
 
 /* ---------------------------------------------------------------- the look: Day or Night, following the app (or the page's theme) */
 function themeLook() {
@@ -230,31 +256,41 @@ const LOOKS = {
      sun as the photograph has it (skyK, from bgI 1), and its light from all round is skyShare of the sun's on level ground */
   day: { sun: dirFrom(116, 47.9), col: new THREE.Color(1.0, 0.95, 0.86), sunI: qn('ds', 5.2), envI: 1.0, exposure: qn('dx', 1.08),
     skyShare: qn('dr', 0.40), bgI: qn('db', 1.0), skyK: 1.0, ground: new THREE.Color(0.44, 0.36, 0.26),
-    fog: new THREE.Color(0.80, 0.74, 0.64), fogD: 0.00042, clear: new THREE.Color(0.40, 0.48, 0.58), night: 0 },
+    fog: new THREE.Color(0.80, 0.74, 0.64), fogLin: new THREE.Color(0.80, 0.74, 0.64), fogD: qn('dfd', 0.00070), clear: new THREE.Color(0.40, 0.48, 0.58), night: 0 },
   night: { sun: dirFrom(140, 47.9), col: new THREE.Color(0.62, 0.74, 1.0), sunI: 0.65, envI: 1.0, exposure: 1.516,
-    fog: new THREE.Color(0.010, 0.016, 0.032), fogD: 0.0015, clear: new THREE.Color(0.006, 0.010, 0.022), night: 1 },
+    fog: new THREE.Color(0.010, 0.016, 0.032), fogLin: new THREE.Color(0.016, 0.026, 0.052), fogD: 0.0015, clear: new THREE.Color(0.006, 0.010, 0.022), night: 1 },
 };
 const SHADOW = weak ? 2048 : 4096, SHADOW_R = weak ? 115 : 150;
-/* sharpness: up to 1.5 device pixels to the canvas pixel where the device has them (lowered at once if the frames run slow) */
-const DPR_MAX = Math.min(window.devicePixelRatio || 1, weak ? 1.0 : qn('dpr', 1.5));
+/* sharpness: up to 1.5 device pixels to the canvas pixel where the device has them (lowered at once if the frames run slow).
+   The owner's words (18 December 2026): "I don't want them to look like lego buildings and look pixaleted". A phone or a tablet
+   (weak) drew at one canvas pixel to the page's pixel and could fall to 0.6 when its frames ran slow, which on a screen of two or
+   three device pixels to the page's pixel is the coarse, stepped picture the owner saw. Now a phone or a tablet draws at up to 1.25, and
+   no device falls below DPR_MIN: a frame a little slower rather than a picture in coarse steps. */
+const DPR_MAX = Math.min(window.devicePixelRatio || 1, weak ? qn('dpr', 1.25) : qn('dpr', 1.5));
+const DPR_MIN = Math.min(DPR_MAX, weak ? 0.85 : 1.0);
+/* the shade where things meet (N8AO, CC0: ambient occlusion read from the depth of each frame): the foot of each wall on the street,
+   under the beams, awnings and parapets, in the window's reveal, between the bricks of a merlon. Drawn at half size and smoothed;
+   on a computer only (a phone or a tablet keeps the city's own shade from above, cityAO); ?ao=0 or ?ao=1 for checks */
+const AO_ON = Q.has('ao') ? Q.get('ao') !== '0' : !weak;
 const FPS_MOVE = weak ? 40 : 60, FPS_REST = weak ? 24 : 30;
 
 /* ---------------------------------------------------------------- shaders: the city */
 const U = {
   uTime: { value: 0 }, uNight: { value: 0 }, uWin: { value: 1.7 }, uFlame: { value: 9.0 }, uSway: { value: reduce ? 0 : 1 },
-  tPla: { value: null }, tPlaN: { value: null }, tBri: { value: null }, tBriN: { value: null }, tGla: { value: null }, tGlaN: { value: null },
+  tPla: { value: null }, tPlaN: { value: null }, tLim: { value: null }, tLimN: { value: null }, uLimM: { value: new THREE.Vector3(1, 1, 1) },
+  tTrunk: { value: null }, tTrunkN: { value: null }, tWood: { value: null }, tWoodN: { value: null }, uWoodM: { value: new THREE.Vector3(1, 1, 1) }, uBriM: { value: new THREE.Vector3(1, 1, 1) }, tBri: { value: null }, tBriN: { value: null }, tGla: { value: null }, tGlaN: { value: null },
   /* the floors, each from its own photograph, and each photograph's mean (so the floor's colour is set here, its grain from the picture) */
   tPav: { value: null }, tPavN: { value: null }, tEar: { value: null }, tEarN: { value: null }, tSoi: { value: null }, tSoiN: { value: null },
   tGra: { value: null },
   uPavM: { value: new THREE.Vector3(1, 1, 1) }, uEarM: { value: new THREE.Vector3(1, 1, 1) }, uSoiM: { value: new THREE.Vector3(1, 1, 1) },
   uGraM: { value: new THREE.Vector3(1, 1, 1) },
-  uPavC: { value: new THREE.Vector3(0.421, 0.351, 0.250).multiplyScalar(qn('pk', 1)) }, uEarC: { value: new THREE.Vector3(0.36, 0.28, 0.19) },
-  uSoiC: { value: new THREE.Vector3(0.085, 0.062, 0.042) }, uGraC: { value: new THREE.Vector3(0.090, 0.105, 0.045) },
+  uPavC: { value: new THREE.Vector3(0.392, 0.330, 0.240).multiplyScalar(qn('pk', 1)) }, uEarC: { value: new THREE.Vector3(0.36, 0.28, 0.19) },
+  uSoiC: { value: new THREE.Vector3(0.135, 0.098, 0.064) }, uGraC: { value: new THREE.Vector3(0.110, 0.125, 0.052) },
   uAmb: { value: 0.5 },     /* the daylight that reaches into the rooms behind the openings (by Night next to none) */
   /* the city seen from above (its height at each half metre), for the shade of lanes, courts and corners: tHgt, its bounds, on or off;
      uBounce the light thrown back by the sunlit walls into what the open sky cannot reach */
   tHgt: { value: null }, uHB: { value: new THREE.Vector4(0, 0, 1, 1) }, uHY: { value: new THREE.Vector2(0, 1) }, uAOn: { value: 0 },
-  uBounce: { value: new THREE.Color(0, 0, 0) },
+  uBounce: { value: new THREE.Color(0, 0, 0) }, uFill: { value: new THREE.Color(0, 0, 0) },
 };
 const HMAP = { X0: -566, X1: 502, Z0: -722, Z1: -126, Y0: -2, Y1: 100, w: weak ? 1024 : 2048, h: weak ? 576 : 1152 };
 const NOISE = /* glsl */`
@@ -265,13 +301,15 @@ float uNoise(vec3 p) {
              mix(mix(uHash(i + vec3(0, 0, 1)), uHash(i + vec3(1, 0, 1)), f.x), mix(uHash(i + vec3(0, 1, 1)), uHash(i + vec3(1, 1, 1)), f.x), f.y), f.z);
 }`;
 const CITY_HEAD = /* glsl */`
-uniform sampler2D tPla, tPlaN, tBri, tBriN, tGla, tGlaN, tPav, tPavN, tEar, tEarN, tSoi, tSoiN, tGra;
-uniform vec3 uPavM, uEarM, uSoiM, uGraM, uPavC, uEarC, uSoiC, uGraC;
+uniform sampler2D tPla, tPlaN, tLim, tLimN, tBri, tBriN, tGla, tGlaN, tPav, tPavN, tEar, tEarN, tSoi, tSoiN, tGra, tWood, tWoodN;
+uniform vec3 uLimM, uWoodM, uBriM, uPavM, uEarM, uSoiM, uGraM, uPavC, uEarC, uSoiC, uGraC;
 uniform float uNight, uWin, uFlame, uAmb, uAOn;
+const float qn_fall = ${qn('fall', 1).toFixed(3)};
+const float qn_lw0 = ${qn('lw0', 0.48).toFixed(3)}, qn_lw1 = ${qn('lw1', 0.60).toFixed(3)}, qn_lk = ${qn('lk', 0.9).toFixed(3)}, qn_bk = ${qn('bk', 0.45).toFixed(3)};
 uniform sampler2D tHgt;
 uniform vec4 uHB;
 uniform vec2 uHY;
-uniform vec3 uBounce;
+uniform vec3 uBounce, uFill;
 #define AO_DIRS ${weak ? 4 : 6}
 #define AO_STEPS ${weak ? 4 : 5}
 varying vec3 vW;
@@ -360,6 +398,7 @@ const CITY_COLOR = /* glsl */`
   float wall = 0.0;
   int gF = vK & 8, k15 = vK & 15;
   vec3 gIn = vec3(0.0);
+  float gRev = 0.0, gSunV = 1.0; vec3 gRevN = vec3(0.0, 1.0, 0.0);
   if (k15 == 14 || k15 == 15) {
     /* an opening: no surface of its own, the room behind it instead (a window's rooms 3.2 m a storey, a doorway's floor its foot) */
     float sd = uHash(floor(vW * 0.8) + 0.5);
@@ -367,15 +406,81 @@ const CITY_COLOR = /* glsl */`
     float fy = win ? vW.y - mod(vFoot, 3.2) : vW.y - vFoot;
     float cy = win ? fy + 2.9 : fy + 60.0;
     vec3 nn = abs(fN.y) < 0.5 ? fN : vec3(0.0, 0.0, 1.0);
-    gIn = interior(vW, nn, fy, cy, win ? 3.4 : 5.0, (vK & 16) != 0, sd);
-    base = vec3(0.004);
+    bool drawn = false;
+    if (win) {
+      /* 8.61: a window is a hole through a thick mud wall, not a black square on it. Its corners say where they stand on it
+         (tools/mark_windows.py: red across, green up, blue its own number), so each point of its face knows the window's width and
+         height and follows the eye's ray into the wall: onto a jamb, the sill or the head, in the wall's plaster, lit by the sun
+         only where the sun reaches past the opening's edges; or through to the back, where a wooden frame holds it (a grille of
+         three bars on some) and the room lies beyond */
+      vec2 wu = base.rg; float wsd = base.b;
+      vec2 ux = vec2(dFdx(wu.x), dFdy(wu.x)), vx = vec2(dFdx(wu.y), dFdy(wu.y));
+      float det = ux.x * vx.y - vx.x * ux.y;
+      if (abs(det) > 1e-9) {
+        vec3 T = (vx.y * dpx - vx.x * dpy) / det, Bv = (ux.x * dpy - ux.y * dpx) / det;
+        float W = length(T), Hh = length(Bv);
+        if (W > 0.2 && W < 4.0 && Hh > 0.2 && Hh < 4.0 && abs(dot(T / W, Bv / Hh)) < 0.2) {
+          vec3 tx = T / W, ty = Bv / Hh, d = normalize(vW - cameraPosition);
+          vec3 no = normalize(cross(tx, ty)); if (dot(no, d) > 0.0) no = -no;
+          const float DR = 0.42;                      /* the wall's thickness at the window: about two bricks' length */
+          vec3 o = vec3(clamp(wu.x, 0.0, 1.0) * W, clamp(wu.y, 0.0, 1.0) * Hh, 0.0);
+          vec3 r = vec3(dot(d, tx), dot(d, ty), -dot(d, no));
+          float t1 = r.x > 1e-5 ? (W - o.x) / r.x : (r.x < -1e-5 ? -o.x / r.x : 1e9);
+          float t2 = r.y > 1e-5 ? (Hh - o.y) / r.y : (r.y < -1e-5 ? -o.y / r.y : 1e9);
+          float t3 = DR / max(r.z, 1e-4);
+          float t = min(min(t1, t2), t3);
+          vec3 h = o + r * t;
+          #if NUM_DIR_LIGHTS > 0
+          vec3 Lw = normalize((vec4(directionalLights[0].direction, 0.0) * viewMatrix).xyz);
+          #else
+          vec3 Lw = vec3(0.0, 1.0, 0.0);
+          #endif
+          vec3 Ll = vec3(dot(Lw, tx), dot(Lw, ty), dot(Lw, no));
+          /* does the sun reach this point of the opening, past its edges? (soft at the edge, as the sun's disc is) */
+          float sv = 0.0;
+          if (Ll.z > 0.02) {
+            vec2 e = h.xy + Ll.xy * (h.z / Ll.z);
+            vec2 m = min(e, vec2(W, Hh) - e);
+            sv = smoothstep(-0.012, 0.012, min(m.x, m.y));
+          }
+          vec3 pw = vW + d * t;                       /* the point the eye's ray reaches (the frame is square, so t is metres) */
+          if (t < t3) {
+            vec3 rn = t1 < t2 ? (r.x > 0.0 ? -tx : tx) : (r.y > 0.0 ? -ty : ty);
+            float hz = h.z / DR;
+            /* the wall's own plaster, darker toward the back where less sky reaches, a little worn on the sill */
+            vec3 al = vec3(0.47, 0.40, 0.31) * (0.82 + 0.3 * uNoise(pw * 4.0 + 1.7));
+            if (t2 < t1 && r.y < 0.0) al *= 0.86;
+            base = al * (0.60 + 0.40 * (1.0 - hz));
+            gRev = 1.0; gRevN = rn; gSunV = sv;
+            if ((vK & 16) != 0) gIn = al * vec3(1.0, 0.45, 0.13) * uWin * uNight * 0.35 * hz;
+          } else {
+            float fw = 0.055;
+            bool frame = h.x < fw || h.x > W - fw || h.y < fw || h.y > Hh - fw;
+            bool bar = wsd < 0.45 && abs(fract(h.x / W * 4.0 + 0.5) - 0.5) * (W / 4.0) < 0.017;
+            if (frame || bar) {
+              base = vec3(0.115, 0.085, 0.060) * (0.85 + 0.3 * wsd);
+              gRev = 1.0; gRevN = no; gSunV = sv;
+              if ((vK & 16) != 0) gIn = base * vec3(1.0, 0.45, 0.13) * uWin * uNight * 0.25;
+            } else {
+              gIn = interior(pw, no, fy, cy, 3.4, (vK & 16) != 0, sd);
+              base = vec3(0.004);
+            }
+          }
+          drawn = true;
+        }
+      }
+    }
+    if (!drawn) {
+      gIn = interior(vW, nn, fy, cy, win ? 3.4 : 5.0, (vK & 16) != 0, sd);
+      base = vec3(0.004);
+    }
   } else if (k15 == 4 || k15 == 8 || k15 == 12) {
     /* the floors, each laid from its own photograph: limestone flags on the walks and squares (12), packed earth in the streets and
        courts (4), the gardens' earth under its low green cover (8). Each is laid twice, the second turned and larger, the two mixed
        by a slow noise, so the tile never repeats to the eye; the colour is the floor's own (uPavC, uEarC, uSoiC), the grain the
        photograph's about its mean */
     bool pave = k15 == 12, soil = k15 == 8;
-    float sc = pave ? 4.0 : soil ? 2.11 : 4.0;
+    float sc = pave ? 2.15 : soil ? 2.11 : 4.0;   /* the paving: Poly Haven's red_sandstone_pavement, 2.15 m */
     BoxUV b = boxUV(vW, dpx, dpy, fN, sc);
     const mat2 RT = mat2(0.8, 0.6, -0.6, 0.8);
     vec2 u2 = RT * b.uv * 0.43 + vec2(0.37, 0.71), d2x = RT * b.dx * 0.43, d2y = RT * b.dy * 0.43;
@@ -388,8 +493,20 @@ const CITY_COLOR = /* glsl */`
       /* no two stretches of the walk alike: a slow change of tone, a few slabs a little warmer, as limestone from two beds */
       float sl = uNoise(vec3(floor(vW.x / 1.0), 0.0, floor(vW.z / 1.0)) * 0.73);
       c *= (0.90 + 0.16 * uNoise(vW * 0.13)) * mix(vec3(1.0), vec3(1.05, 0.98, 0.90), step(0.78, sl));
+      /* the photograph's own pink taken a third of the way to its grey: the stone of the plain, not a polished floor */
+      c = mix(vec3(dot(c, vec3(0.2126, 0.7152, 0.0722))), c, 0.68);
       base = uPavC * c * ao;
-      gNs = 0.85;
+      /* a city's paving, not a new floor (the owner's words: "I want them to look real"): the plain's dust settled in every joint,
+         drifts of it in long soft patches where the wind leaves it, a few dark stains (water thrown out, oil, dung swept away), and
+         the stone a little paler and cleaner where the most feet go, down the middle of a way */
+      float jn = clamp((1.0 - nr.b) * 1.6, 0.0, 1.0);
+      vec3 dust = vec3(0.47, 0.39, 0.29);
+      base = mix(base, dust * 0.62, jn * 0.72);
+      float dr = smoothstep(0.52, 0.80, uNoise(vW * vec3(0.09, 0.0, 0.035) + 7.3) * 0.75 + uNoise(vW * 0.7) * 0.25);
+      base = mix(base, dust * (0.92 + 0.12 * uNoise(vW * 3.1)), dr * 0.55);
+      float stn = smoothstep(0.70, 0.86, uNoise(vW * 0.31 + 11.0)) * smoothstep(0.35, 0.7, uNoise(vW * 2.3 + 5.0));
+      base *= 1.0 - 0.32 * stn;
+      gNs = 0.85 * (1.0 - 0.6 * dr);
     } else if (soil) {
       vec3 s1 = textureGrad(tSoi, b.uv, b.dx, b.dy).rgb, s2 = textureGrad(tSoi, u2, d2x, d2y).rgb;
       nr = mix(textureGrad(tSoiN, b.uv, b.dx, b.dy), textureGrad(tSoiN, u2, d2x, d2y), mx);
@@ -397,7 +514,7 @@ const CITY_COLOR = /* glsl */`
       /* the low cover: patches of green over the dark earth, thicker where the bed is wide open */
       vec3 g = uGraC * textureGrad(tGra, vW.xz / 2.0, dpx.xz / 2.0, dpy.xz / 2.0).rgb / uGraM;
       float cov = smoothstep(0.42, 0.66, uNoise(vW * 0.55) * 0.7 + uNoise(vW * 2.3) * 0.3);
-      base = mix(cs, g, cov * 0.85);
+      base = mix(cs, g, cov * 0.6);
       gNs = 0.7;
     } else {
       vec3 e1 = textureGrad(tEar, b.uv, b.dx, b.dy).rgb, e2 = textureGrad(tEar, u2, d2x, d2y).rgb;
@@ -413,27 +530,72 @@ const CITY_COLOR = /* glsl */`
     }
     gNm = nr.xy * 2.0 - 1.0; gT = b.t; gB = b.b;
   } else if (gK == 1) {
-    /* lime-washed mud plaster: babylon7's mat_plaster */
+    /* mud plaster (babylon7's mat_plaster, Poly Haven's clay_plaster), and on the paler houses an old lime wash over it
+       (cracked_concrete_wall): cracked, stained by rain and dust, gone in places so the coat under it shows. The house's own colour
+       says how far it is washed: the darker houses bare mud, the palest wholly washed, those between thinly */
+    float hl = dot(base, vec3(0.2126, 0.7152, 0.0722));
+    float lw = smoothstep(qn_lw0, qn_lw1, hl);
     BoxUV b = boxUV(vW, dpx, dpy, fN, 2.6);
     vec3 t = textureGrad(tPla, b.uv, b.dx, b.dy).rgb;
     float bw = dot(t, vec3(0.2126, 0.7152, 0.0722));
-    float v0 = mix(0.86, 1.08, clamp((bw - 0.25) / 0.5, 0.0, 1.0));
+    float v0 = mix(0.80, 1.12, clamp((bw - 0.25) / 0.5, 0.0, 1.0));
     float pv = mix(0.84, 1.06, clamp((uNoise(vW * 0.42) - 0.35) / 0.33, 0.0, 1.0));
-    base *= v0 * pv;
-    gNm = textureGrad(tPlaN, b.uv, b.dx, b.dy).xy * 2.0 - 1.0; gNs = 0.55; gT = b.t; gB = b.b;
+    vec3 mudC = base * v0 * pv;
+    vec2 mudN = textureGrad(tPlaN, b.uv, b.dx, b.dy).xy * 2.0 - 1.0;
+    gT = b.t; gB = b.b;
+    vec3 limC = mudC; vec2 limN = mudN;
+    if (lw > 0.0) {
+      /* laid twice, the second turned and larger, mixed by a slow noise, so no wall shows the same crack twice */
+      BoxUV l1 = boxUV(vW, dpx, dpy, fN, 1.6);
+      const mat2 RT = mat2(0.8, 0.6, -0.6, 0.8);
+      vec2 u2 = RT * l1.uv * 0.47 + vec2(0.29, 0.61), d2x = RT * l1.dx * 0.47, d2y = RT * l1.dy * 0.47;
+      float mx = smoothstep(0.32, 0.68, uNoise(vW * 0.09 + 5.7));
+      vec3 c = mix(textureGrad(tLim, l1.uv, l1.dx, l1.dy).rgb, textureGrad(tLim, u2, d2x, d2y).rgb, mx) / uLimM;
+      vec4 n1 = textureGrad(tLimN, l1.uv, l1.dx, l1.dy), n2 = textureGrad(tLimN, u2, d2x, d2y);
+      /* the wash is worn in some stretches and low on the wall (rain, splash, carts); elsewhere it holds, even and pale */
+      float wz = clamp(smoothstep(0.42, 0.78, uNoise(vW * 0.11 + 1.3)) + (1.0 - smoothstep(0.3, 2.2, vFoot)) * 0.7, 0.0, 1.0);
+      float k = qn_lk * (0.28 + 0.72 * wz);
+      limN = mix(n1.xy * 2.0 - 1.0, transpose(RT) * (n2.xy * 2.0 - 1.0), mx) * (0.45 + 0.55 * wz);
+      float ao = mix(1.0, mix(n1.b, n2.b, mx), 0.5 * k);
+      /* the photograph's stains and its bared patches laid over the house's own colour, its pale wash a little warmed by the dust */
+      limC = base * mix(vec3(1.0), c * vec3(1.0, 0.985, 0.955), k) * ao * (0.93 + 0.1 * pv);
+    }
+    base = mix(mudC, limC, lw);
+    gNm = mix(mudN, limN, lw); gNs = mix(0.75, 0.95, lw);
+    /* where the mud plaster itself has crumbled, the brick under it, darker and rougher, in ragged patches, most often low on the
+       wall where rain splashes and carts rub (on the washed houses the photograph's own bared patches serve) */
+    float fl = uNoise(vW * 0.55 + 2.0) * 0.6 + uNoise(vW * 2.4) * 0.3 + uNoise(vW * 9.0) * 0.1;
+    float low = 1.0 - smoothstep(0.4, 2.6, vFoot);
+    float fall = smoothstep(0.79 - 0.07 * low, 0.82 - 0.07 * low, fl) * qn_fall * (1.0 - lw);
+    if (fall > 0.0) {
+      BoxUV bb = boxUV(vW, dpx, dpy, fN, 2.4);
+      vec3 mb = textureGrad(tBri, bb.uv, bb.dx, bb.dy).rgb;
+      float ml = dot(mb, vec3(0.2126, 0.7152, 0.0722));
+      vec3 mud = base * (0.72 + 0.5 * (ml - 0.25)) * vec3(1.0, 0.93, 0.84);
+      base = mix(base, mud, fall);
+      gNm = mix(gNm, textureGrad(tBriN, bb.uv, bb.dx, bb.dy).xy * 2.0 - 1.0, fall); gNs = mix(gNs, 0.9, fall);
+    }
     wall = 1.0;
   } else if (gK == 2) {
     /* baked brick (the walls, the quay, the tower): the brick's own colour, faded, brightened, under the part's tint */
     BoxUV b = boxUV(vW, dpx, dpy, fN, 2.8);
-    vec3 t = textureGrad(tBri, b.uv, b.dx, b.dy).rgb;
+    vec3 t = textureGrad(tBri, b.uv, b.dx, b.dy).rgb / uBriM;
     float l = dot(t, vec3(0.2126, 0.7152, 0.0722));
-    base *= mix(vec3(l), t, 0.45) * 1.25 * (0.95 + 0.08 * uHash(floor(vW * 0.21)));
+    base *= mix(vec3(l), t, 0.5) * qn_bk * (0.95 + 0.08 * uHash(floor(vW * 0.21)));
     gNm = textureGrad(tBriN, b.uv, b.dx, b.dy).xy * 2.0 - 1.0; gNs = 0.8; gT = b.t; gB = b.b;
     wall = 1.0;
   } else if (gK == 3) {
     /* the Ishtar Gate's glazed bricks: a tile of twelve metres laid by box projection (babylon7's mat_glaze) */
     BoxUV b = boxUV(vW, dpx, dpy, fN, 12.0);
     base *= textureGrad(tGla, b.uv, b.dx, b.dy).rgb * 0.8;
+    {
+      /* bricks of about 33 by 8 cm (a quarter of a Babylonian brick's face as laid), courses offset by half a brick */
+      vec2 bq = vec2(dot(vW.xz, b.t.xz) + b.t.y * vW.y, vW.y) * vec2(3.0, 12.0);
+      bq.x += 0.5 * mod(floor(bq.y), 2.0);
+      float bh = uHash(vec3(floor(bq), 3.7));
+      float fade = 1.0 - smoothstep(0.08, 0.25, max(fwidth(bq.x), fwidth(bq.y)));
+      base *= mix(1.0, 0.88 + 0.24 * bh, fade);
+    }
     gNm = textureGrad(tGlaN, b.uv, b.dx, b.dy).xy * 2.0 - 1.0; gNs = 0.9; gT = b.t; gB = b.b;
   } else if (gK == 7 && gF == 0) {
     /* steps laid as a slope: the treads lit, the risers in their own shade; the pattern fades to its mean before it can shimmer */
@@ -442,12 +604,25 @@ const CITY_COLOR = /* glsl */`
     float f = mix(0.45, 1.0, smoothstep(0.55, 0.62, w));
     base *= mix(f, 0.68, smoothstep(0.2, 0.7, fwY / r));
   } else if (gK == 5 || gK == 6) {
-    base *= 0.88 + 0.24 * uNoise(vW * vec3(1.7, 3.1, 1.7));
+    /* wood: old, dry, unpainted planks (Poly Haven's brown_planks_03, Rob Tuytel, CC0, 1 m), the boards upright on a door. babylon7
+       painted its doors a bright blue; wood was dear in Babylon and the doors of its houses were most likely bare, so they are bare
+       here, grey-brown and weathered, no two alike, the beams a little darker */
+    BoxUV b = boxUV(vW, dpx, dpy, fN, 1.0);
+    vec3 t = textureGrad(tWood, b.uv, b.dx, b.dy).rgb / uWoodM;
+    vec4 nr = textureGrad(tWoodN, b.uv, b.dx, b.dy);
+    bool paint = base.b > base.r * 1.2;
+    float hs = uHash(floor(vW * 0.6) + 0.5);
+    vec3 tint = paint ? mix(vec3(0.30, 0.26, 0.21), vec3(0.42, 0.38, 0.33), hs) : base * vec3(0.92, 0.86, 0.80);
+    float l = dot(t, vec3(0.2126, 0.7152, 0.0722));
+    base = tint * mix(vec3(l), t, 0.6) * mix(1.0, nr.b, 0.8);
+    gNm = nr.xy * 2.0 - 1.0; gNs = 0.9; gT = b.t; gB = b.b;
   }
-  if (wall > 0.5) {
-    /* darker at the foot (splash and dust), faint streaks running down from the top */
+  if (wall > 0.5 || gK == 3) {
+    /* darker and browner at the foot (splash and the street's dust), an uneven tide line, faint streaks running down from the top */
     float st = uNoise(vec3(vW.x * 1.4, vW.y * 0.12, vW.z * 1.4));
-    base *= mix(0.78, 1.0, smoothstep(0.0, 1.6, vFoot)) * mix(1.0, 0.9, clamp((st - 0.45) / 0.3, 0.0, 1.0));
+    float tide = 1.1 + 0.6 * uNoise(vec3(vW.x * 0.8, 0.0, vW.z * 0.8));
+    float ft = 1.0 - smoothstep(0.0, tide, vFoot);
+    base = mix(base, base * vec3(0.70, 0.62, 0.52), ft * 0.85) * mix(1.0, 0.88, clamp((st - 0.45) / 0.3, 0.0, 1.0));
   }
   base *= 0.94 + 0.12 * uNoise(vW * 0.035);
   diffuseColor.rgb = base;`;
@@ -463,7 +638,8 @@ const CITY_ROUGH = /* glsl */`
 const CITY_METAL = /* glsl */`
   float metalnessFactor = (vK & 64) != 0 ? 1.0 : 0.0;`;
 const CITY_NORMAL = /* glsl */`
-  if (gNs > 0.0) {
+  if (gRev > 0.5) normal = normalize((viewMatrix * vec4(gRevN, 0.0)).xyz);
+  else if (gNs > 0.0) {
     vec3 pn = normalize(fN + (gT * gNm.x + gB * gNm.y) * gNs);
     normal = normalize((viewMatrix * vec4(pn, 0.0)).xyz);
   }`;
@@ -487,13 +663,17 @@ function cityMaterial() {
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + CITY_NORMAL)
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n' + CITY_EMIT)
       .replace('#include <aomap_fragment>', `#include <aomap_fragment>
+	reflectedLight.directDiffuse *= gSunV; reflectedLight.directSpecular *= gSunV;
 	{
 	  float vis = cityAO(vW, fN);
 	  reflectedLight.indirectDiffuse = reflectedLight.indirectDiffuse * vis + BRDF_Lambert(material.diffuseColor) * uBounce * (1.0 - vis);
+	  /* and from all round, the light the sunlit walls and ground throw back: in a town of pale walls under a high sun the shade is
+	     full of it, warm and bright, never the sky's cold blue alone */
+	  reflectedLight.indirectDiffuse += BRDF_Lambert(material.diffuseColor) * uFill * mix(1.0, vis, 0.5);
 	  reflectedLight.indirectSpecular *= mix(1.0, vis, 0.85);
 	}`);
   };
-  m.customProgramCacheKey = () => 'urbs-city-4';
+  m.customProgramCacheKey = () => 'urbs-city-8';
   return m;
 }
 
@@ -550,49 +730,52 @@ function palmMaterial() {
 	transformed.z += cos(uTime * 0.44 + ph * 1.3) * 0.0007 * hh * hh * uSway;
 	if (pmat > 0.5 && pmat < 1.5) { float r = length(position.xz); transformed.y += sin(uTime * 1.1 + ph + r * 0.9) * 0.016 * r * uSway; }`);
     sh.fragmentShader = sh.fragmentShader
-      .replace('#include <common>', '#include <common>\nvarying float vPm;\nvarying vec2 vPuv;\nvarying float vTone;\nuniform float uNight;\nfloat pTh;')
+      .replace('#include <common>', '#include <common>\nvarying float vPm;\nvarying vec2 vPuv;\nvarying float vTone;\nuniform float uNight;\nuniform sampler2D tTrunk, tTrunkN;\nvec2 pTn, pTu;\nfloat pAo;')
       .replace('#include <color_fragment>', `#include <color_fragment>
 	vec2 q = vPuv * vec2(7.0, 3.4);
 	float aa = clamp(1.6 - max(fwidth(q.x), fwidth(q.y)) * 2.2, 0.0, 1.0);
 	vec3 pc;
-	pTh = 0.0;
+	pTn = vec2(0.0); pTu = vec2(0.0); pAo = 1.0;
 	if (vPm < 0.5) {
-	  /* a date palm's trunk: the bases of old fronds in two crossing spirals, each a wedge of grey-brown wood standing out over
-	     the dark fibre below it, worn smoother toward the foot; lit with its own relief (pTh, used as a bump) */
-	  vec2 t = vPuv * vec2(9.0, 3.4 * 2.2);
-	  vec2 d = vec2(t.x + t.y, t.x - t.y), c = floor(d), f = fract(d);
-	  float up = (f.x - f.y) * 0.5 + 0.5;                       /* 0 at a base's lower tip, 1 at its upper edge */
-	  float e = min(min(f.x, 1.0 - f.x), min(f.y, 1.0 - f.y));
-	  float hs = fract(sin(dot(c, vec2(12.9898, 78.233))) * 43758.5453);
-	  float fib = fract(sin(dot(floor(vec2(t.x * 26.0, t.y * 2.5)), vec2(7.13, 3.71))) * 917.13);
-	  float boot = smoothstep(0.03, 0.14, e);
-	  vec3 wood = mix(vec3(0.33, 0.27, 0.20), vec3(0.42, 0.36, 0.28), hs) * (0.86 + 0.22 * fib);
-	  vec3 fibre = vec3(0.115, 0.085, 0.060) * (0.8 + 0.4 * fib);
-	  vec3 cc = mix(fibre, wood * mix(0.62, 1.0, smoothstep(0.0, 0.85, up)), boot);
-	  pc = mix(vec3(0.25, 0.205, 0.155), cc, aa);
-	  pTh = (boot * (0.35 + 0.65 * up) + 0.08 * fib) * aa;
+	  /* a date palm's trunk: the cut bases of old fronds in rows crossing in two spirals, each narrowing into the trunk below its pale
+	     cut face, the brown fibre of the old sheaths between them (made by tools/prep_trunk.py from heights, so its shading, relief and
+	     shadowed hollows agree; a texture with its own smaller copies, so a far trunk is never a shimmer of specks). One turn round the
+	     trunk, 2.9 m up; each palm starts the pattern at its own place */
+	  pTu = vec2(vPuv.x + vTone * 0.37, vPuv.y / 2.9 + vTone * 3.1);
+	  vec4 tn = texture2D(tTrunkN, pTu);
+	  pTn = tn.xy * 2.0 - 1.0; pAo = tn.b;
+	  pc = texture2D(tTrunk, pTu).rgb * 1.3;
+	  /* each palm weathered its own way: greyer where the sun and rain have bleached it, browner and darker near the ground */
+	  float wy = vPuv.y;
+	  pc = mix(pc, vec3(dot(pc, vec3(0.333))) * vec3(1.02, 1.0, 0.97), 0.15 + 0.35 * vTone * smoothstep(0.2, 6.0, wy));
+	  pc *= mix(0.78, 1.0, smoothstep(0.0, 1.2, wy)) * (0.88 + 0.24 * fract(vTone * 7.31));
 	} else if (vPm < 1.5) {
 	  float hs = fract(sin(dot(floor(vPuv * vec2(9.0, 23.0)), vec2(12.9898, 78.233))) * 43758.5453);
-	  pc = mix(vec3(0.15, 0.24, 0.13), vec3(0.21, 0.29, 0.12), mix(0.5, hs, aa)) * (0.9 + 0.2 * vTone);
+	  pc = mix(vec3(0.140, 0.200, 0.118), vec3(0.185, 0.240, 0.118), mix(0.5, hs, aa)) * (0.9 + 0.2 * vTone);
 	} else if (vPm < 2.5) pc = vec3(0.46, 0.38, 0.25);
-	else pc = vec3(0.72, 0.38, 0.10);
+	else pc = vec3(0.58, 0.31, 0.09);
 	diffuseColor.rgb = pc;`)
       .replace('#include <roughnessmap_fragment>', `float roughnessFactor = vPm < 0.5 ? 0.95 : (vPm < 1.5 ? 0.62 : (vPm < 2.5 ? 0.9 : 0.6));`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
 	if (vPm < 0.5) {
-	  /* the trunk's relief from pTh (a bump by screen derivatives, as three's own bump map does it) */
-	  vec3 sp = -vViewPosition, dpx = dFdx(sp), dpy = dFdy(sp);
-	  float hx = dFdx(pTh) * 0.06, hy = dFdy(pTh) * 0.06;
-	  vec3 r1 = cross(dpy, normal), r2 = cross(normal, dpx);
-	  float det = dot(dpx, r1);
-	  vec3 gr = sign(det) * (hx * r1 + hy * r2);
-	  normal = normalize(abs(det) * normal - gr);
+	  /* the trunk's relief from its normal map, laid by a frame worked out from the texture's own coordinates (as three does it
+	     where a mesh has no tangents) */
+	  vec3 q0 = dFdx(-vViewPosition), q1 = dFdy(-vViewPosition);
+	  vec2 st0 = dFdx(pTu), st1 = dFdy(pTu);
+	  vec3 nN = normal, q1p = cross(q1, nN), q0p = cross(nN, q0);
+	  vec3 tT = q1p * st0.x + q0p * st1.x, tB = q1p * st0.y + q0p * st1.y;
+	  float det = max(dot(tT, tT), dot(tB, tB));
+	  float isc = det == 0.0 ? 0.0 : inversesqrt(det);
+	  vec3 mn = vec3(pTn, 0.0); mn.z = sqrt(max(1.0 - dot(mn.xy, mn.xy), 0.0));
+	  normal = normalize(mat3(tT * isc, tB * isc, nN) * mn);
 	}`)
+      .replace('#include <aomap_fragment>', `#include <aomap_fragment>
+	if (vPm < 0.5) { reflectedLight.indirectDiffuse *= pAo; reflectedLight.directDiffuse *= mix(1.0, pAo, 0.45); reflectedLight.directSpecular *= pAo; }`)
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
 	/* light passing through the fronds (babylon7's mat_leaf: a quarter translucent) */
 	if (vPm > 0.5 && vPm < 1.5) totalEmissiveRadiance += diffuseColor.rgb * 0.06 * (1.0 - 0.85 * uNight);`);
   };
-  m.customProgramCacheKey = () => 'urbs-palm-2';
+  m.customProgramCacheKey = () => 'urbs-palm-5';
   return m;
 }
 
@@ -835,20 +1018,367 @@ function skyLight(sky, L) {
     const o = (y * W + x) * 3, k = 0.9 + 0.1 * Math.sin(x * 0.37) * Math.sin(y * 0.53);
     f[o] = g.r * Eg * k; f[o + 1] = g.g * Eg * k; f[o + 2] = g.b * Eg * k;
   }
-  const d = new Uint16Array(W * H * 4);
-  for (let i = 0; i < W * H; i++) { d[i * 4] = h(f[i * 3]); d[i * 4 + 1] = h(f[i * 3 + 1]); d[i * 4 + 2] = h(f[i * 3 + 2]); d[i * 4 + 3] = 0x3c00; }
-  const t = new THREE.DataTexture(d, W, H, THREE.RGBAFormat, THREE.HalfFloatType);
-  t.mapping = THREE.EquirectangularReflectionMapping; t.colorSpace = THREE.LinearSRGBColorSpace;
-  t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; t.wrapS = THREE.RepeatWrapping;
-  t.needsUpdate = true;
-  return { tex: t, envI };
+  const pack = (a) => {
+    const d = new Uint16Array(W * H * 4);
+    for (let i = 0; i < W * H; i++) { d[i * 4] = h(a[i * 3]); d[i * 4 + 1] = h(a[i * 3 + 1]); d[i * 4 + 2] = h(a[i * 3 + 2]); d[i * 4 + 3] = 0x3c00; }
+    const t = new THREE.DataTexture(d, W, H, THREE.RGBAFormat, THREE.HalfFloatType);
+    t.mapping = THREE.EquirectangularReflectionMapping; t.colorSpace = THREE.LinearSRGBColorSpace;
+    t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; t.wrapS = THREE.RepeatWrapping;
+    t.needsUpdate = true;
+    return t;
+  };
+  /* what the Golden Tripod's gold mirrors by Day (tripod3d.js dayOut): this sky, and under it the city's roofs and walls standing round
+     the horizon, a thin darker line where they meet the ground (what gives polished metal its definition), and the sunlit paving,
+     hazing toward the horizon */
+  const fg = f.slice(), half = H >> 1, sm = THREE.MathUtils.smoothstep;
+  for (let y = 0; y < H; y++) {
+    const el = ((y + 0.5) / H - 0.5) * Math.PI;
+    for (let x = 0; x < W; x++) {
+      const o = (y * W + x) * 3, k = 0.85 + 0.15 * Math.sin(x * 0.11) * Math.sin(x * 0.037 + 1.3);
+      if (y >= half) {
+        const city = (1 - sm(el, 0.0, 0.07 + 0.03 * Math.sin(x * 0.05))) * 0.8;
+        for (let c = 0; c < 3; c++) fg[o + c] += ([g.r, g.g, g.b][c] * Eg * 0.78 * k - fg[o + c]) * city;
+      } else {
+        const near = sm(Math.min(1, -el / 0.6), 0.0, 0.35), gl = (g.r * 0.2126 + g.g * 0.7152 + g.b * 0.0722);
+        for (let c = 0; c < 3; c++) { const gc = [g.r, g.g, g.b][c]; fg[o + c] = (gc + (gl - gc) * 0.3 * (1 - near)) * Eg * (0.8 + 0.25 * near); }
+      }
+      const line = 1 - 0.55 * (1 - sm(Math.abs(el), 0.004, 0.03));
+      fg[o] *= line; fg[o + 1] *= line; fg[o + 2] *= line;
+    }
+  }
+  /* turned upside down, as Phaistos's tripod has it (its bowl takes the sky's blue, its rims, rings and legs the paving's gold: the
+     blue and gold tripod the owner chose there on 1 December: "I want the blueish gold look of the tripod on the first Day mode look") */
+  const fl = new Float32Array(fg.length);
+  for (let y = 0; y < H; y++) fl.set(fg.subarray((H - 1 - y) * W * 3, (H - y) * W * 3), y * W * 3);
+  return { tex: pack(f), gold: pack(fl), envI };
 }
 function glowTexture() {
-  const c = document.createElement('canvas'); c.width = c.height = 64;
-  const g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-  gr.addColorStop(0, 'rgba(255,214,150,1)'); gr.addColorStop(0.18, 'rgba(255,170,80,0.55)'); gr.addColorStop(0.5, 'rgba(255,130,40,0.12)'); gr.addColorStop(1, 'rgba(255,120,30,0)');
-  g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+  /* the light a flame throws into the night air round it, as a camera sees it: a soft warm halo that fades smoothly into the dark (an
+     exponential falloff, not a ball with an edge), brightest where the flame stands; gold and amber, never pink or red */
+  const N = 128, c = document.createElement('canvas'); c.width = c.height = N;
+  const g = c.getContext('2d'), im = g.createImageData(N, N), d = im.data;
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const r = Math.hypot(x + 0.5 - N / 2, y + 0.5 - N / 2) / (N / 2);
+    const core = 0.42 * Math.exp(-((r / 0.10) ** 2)), halo = r < 1 ? 0.30 * Math.exp(-r / 0.17) * (1 - r) ** 2 : 0;
+    const a = Math.min(1, core + halo), w = core / Math.max(1e-6, core + halo), i = (y * N + x) * 4;
+    d[i] = 255; d[i + 1] = Math.round(190 + 50 * w); d[i + 2] = Math.round(110 + 90 * w); d[i + 3] = Math.round(255 * a);
+  }
+  g.putImageData(im, 0, 0);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+
+/* ---------------------------------------------------------------- the fire and the Golden Tripod
+   The owner's words (19 December 2026): "The tripod furnace looks fake, I want you to reuse the one from Phaistos home welcome 3D card
+   instead". So the braziers at the Ishtar Gate and on the top of Etemenanki are that tripod (Phaistos's tripod3d.js: its model as it is,
+   with fewer facets), and every fire in the city is that tripod's fire: a wood fire's flame as it is, several tongues from one bed,
+   each wavering and leaning, torn by the rising air into licks that break away; white-hot yellow low in the middle, orange as it cools,
+   a dull red at its torn edges and tips; paler by Day. The flame moves as a flame does; its light on the walls stays steady (the
+   owner's words on the last street: "the shimmering lights look really creepy"). Under Reduce motion the flame keeps still. */
+const FLAME_GLSL = `
+vec3 fm289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+vec2 fm289(vec2 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+vec3 fperm(vec3 x) { return fm289(((x * 34.0) + 1.0) * x); }
+float fsn(vec2 v) {
+  const vec4 C = vec4(0.211324865405187, 0.366025403784439, -0.577350269189626, 0.024390243902439);
+  vec2 i = floor(v + dot(v, C.yy)); vec2 x0 = v - i + dot(i, C.xx); vec2 i1 = (x0.x > x0.y) ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
+  vec4 x12 = x0.xyxy + C.xxzz; x12.xy -= i1; i = fm289(i);
+  vec3 p = fperm(fperm(i.y + vec3(0.0, i1.y, 1.0)) + i.x + vec3(0.0, i1.x, 1.0));
+  vec3 m = max(0.5 - vec3(dot(x0, x0), dot(x12.xy, x12.xy), dot(x12.zw, x12.zw)), 0.0); m = m * m; m = m * m;
+  vec3 x = 2.0 * fract(p * C.www) - 1.0; vec3 h = abs(x) - 0.5; vec3 ox = floor(x + 0.5); vec3 a0 = x - ox;
+  m *= 1.79284291400159 - 0.85373472095314 * (a0 * a0 + h * h);
+  vec3 g; g.x = a0.x * x0.x + h.x * x0.y; g.yz = a0.yz * x12.xz + h.yz * x12.yw; return 130.0 * dot(m, g);
+}
+float flb(vec2 p) { float f = 0.0, a = 0.5; for (int i = 0; i < 5; i++) { f += a * fsn(p); p = p * 2.03 + vec2(1.7, 9.2); a *= 0.5; } return f; }
+vec3 framp(float k) {
+  vec3 c = mix(vec3(0.42, 0.04, 0.0), vec3(0.98, 0.30, 0.03), smoothstep(0.02, 0.3, k));
+  c = mix(c, vec3(1.0, 0.58, 0.1), smoothstep(0.25, 0.55, k));
+  c = mix(c, vec3(1.0, 0.84, 0.38), smoothstep(0.5, 0.8, k));
+  return mix(c, vec3(1.0, 0.96, 0.84), smoothstep(0.82, 1.0, k));
+}`;
+
+/* the tripod's gold, measured in Phaistos to match the owl's and the Carved Phi's gold (there drawn as the screen shows it, so here read
+   as such and turned to light) */
+const GOLD = new THREE.Color().setRGB(0.72, 0.625, 0.43, THREE.SRGBColorSpace);
+const TRI_S = 0.6;       /* the tripod's size in the city: its rim 1.2 m from the ground, the tops of its rings 1.5 m */
+const TRI_FOOT = 1.372;  /* in the tripod's own units, how far below its middle its feet stand */
+/* the tripod's model, as Phaistos turns and forges it (tripod3d.js build()): the parts in polished gold, those in deeper gold, and the
+   hammered bowl, each one geometry */
+function tripodGeometries() {
+  const gold = [], deep = [], bowl = [];
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  const at = (g, p, q, s) => g.applyMatrix4(new THREE.Matrix4().compose(p, q || new THREE.Quaternion(), s || V(1, 1, 1)));
+  /* the cauldron, turned on a lathe: a deep rounded bowl, its wall's thickness, an outward rolled lip */
+  const pts = [], N = 30, R = 0.66, Dp = 0.66;
+  for (let i = 0; i <= N; i++) { const a = (i / N) * Math.PI * 0.5; pts.push(new THREE.Vector2(0.001 + R * Math.pow(Math.sin(a), 0.9), Dp - Dp * Math.cos(a))); }
+  pts.push(new THREE.Vector2(R + 0.02, Dp + 0.01), new THREE.Vector2(R + 0.055, Dp + 0.03), new THREE.Vector2(R + 0.06, Dp + 0.055),
+    new THREE.Vector2(R + 0.035, Dp + 0.07), new THREE.Vector2(R - 0.025, Dp + 0.06));
+  for (let i = N; i >= 0; i--) { const b = (i / N) * Math.PI * 0.5; pts.push(new THREE.Vector2(0.001 + (R - 0.035) * Math.pow(Math.sin(b), 0.9), Dp + 0.03 - (Dp - 0.02) * Math.cos(b))); }
+  bowl.push(new THREE.LatheGeometry(pts, weak ? 56 : 80).translate(0, -0.12, 0));
+  const top = Dp - 0.12;
+  /* the rim's beads, and two fine mouldings on the bowl's shoulder */
+  for (let i = 0; i < 84; i++) { const t = i / 84 * Math.PI * 2; gold.push(new THREE.SphereGeometry(0.017, 6, 4).translate(Math.cos(t) * (R + 0.012), top - 0.05, Math.sin(t) * (R + 0.012))); }
+  [top - 0.12, top - 0.2].forEach((yy, k) => {
+    const rr = R * Math.pow(Math.sin(Math.acos(1 - (yy + 0.12) / Dp)), 0.9) + 0.004;
+    (k ? deep : gold).push(new THREE.TorusGeometry(rr, k ? 0.008 : 0.012, 6, 96).rotateX(Math.PI / 2).translate(0, yy, 0));
+  });
+  /* two large ring handles standing upright on the rim, each on a collar */
+  for (const sx of [-1, 1]) {
+    gold.push(new THREE.TorusGeometry(0.25, 0.034, 12, 64).translate(sx * 0.45, top + 0.34, 0));
+    deep.push(new THREE.TorusGeometry(0.25, 0.012, 6, 64).translate(sx * 0.45, top + 0.34, 0.03));
+    gold.push(new THREE.CylinderGeometry(0.042, 0.066, 0.08, 16).translate(sx * 0.45, top + 0.08, 0));
+  }
+  /* three tall legs, straight and slightly splayed, tapering to the floor; a bead and a ring at each knee; a stepped round foot */
+  const up = V(0, 1, 0);
+  for (const deg of [90, 210, 330]) {
+    const r = deg * Math.PI / 180, cx = Math.cos(r), cz = Math.sin(r);
+    const a0 = V(cx * 0.56, top - 0.2, cz * 0.56), b0 = V(cx * 0.92, -1.34, cz * 0.92), dir = b0.clone().sub(a0), len = dir.length();
+    gold.push(at(new THREE.CylinderGeometry(0.04, 0.056, len, 14, 1), a0.clone().add(b0).multiplyScalar(0.5), new THREE.Quaternion().setFromUnitVectors(up, dir.normalize())));
+    gold.push(at(new THREE.SphereGeometry(0.06, 12, 8), a0, null, V(1, 1.5, 1)));
+    const knee = a0.clone().lerp(b0, 0.36);
+    gold.push(new THREE.SphereGeometry(0.05, 12, 8).translate(knee.x, knee.y, knee.z));
+    deep.push(new THREE.TorusGeometry(0.047, 0.012, 6, 24).rotateX(Math.PI / 2).translate(knee.x, knee.y, knee.z));
+    gold.push(new THREE.CylinderGeometry(0.062, 0.09, 0.05, 16).translate(b0.x, -1.345, b0.z));
+    gold.push(new THREE.SphereGeometry(0.052, 10, 7).translate(b0.x, -1.3, b0.z));
+  }
+  /* the bowl's foot: a small turned knob under it */
+  gold.push(at(new THREE.SphereGeometry(0.07, 12, 8), V(0, -0.12, 0), null, V(1, 0.7, 1)));
+  const one = (list) => { const g = mergeGeometries(list); list.forEach(x => x.dispose()); return g; };
+  return { gold: one(gold), deep: one(deep), bowl: one(bowl) };
+}
+/* a hand-hammered surface: overlapping shallow dents, as a smith's hammer leaves them (tripod3d.js hammered()) */
+function hammeredNormal() {
+  const n = 512, c = document.createElement('canvas'); c.width = c.height = n;
+  const x = c.getContext('2d'), h = new Float32Array(n * n);
+  let sd = 7;
+  const rnd = () => (sd = sd * 16807 % 2147483647) / 2147483647;
+  for (let k = 0; k < 900; k++) {
+    const cx = rnd() * n, cy = rnd() * n, r = 6 + rnd() * 14;
+    for (let j = Math.max(0, cy - r | 0); j < Math.min(n, cy + r + 1 | 0); j++) for (let i = Math.max(0, cx - r | 0); i < Math.min(n, cx + r + 1 | 0); i++) {
+      const d = ((i - cx) ** 2 + (j - cy) ** 2) / (r * r); if (d < 1) h[j * n + i] -= (1 - d) * (1 - d) * 0.6;
+    }
+  }
+  const im = x.createImageData(n, n);
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+    const dx = h[j * n + (i + 1) % n] - h[j * n + (i + n - 1) % n], dy = h[((j + 1) % n) * n + i] - h[((j + n - 1) % n) * n + i];
+    const v = Math.sqrt(dx * dx + dy * dy + 1), o = (j * n + i) * 4;
+    im.data[o] = (0.5 - dx / v * 0.5) * 255; im.data[o + 1] = (0.5 - dy / v * 0.5) * 255; im.data[o + 2] = (0.5 + 0.5 / v) * 255; im.data[o + 3] = 255;
+  }
+  x.putImageData(im, 0, 0);
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 1.5); t.colorSpace = THREE.NoColorSpace;
+  return t;
+}
+/* what the gold mirrors by Night (tripod3d.js nightRoom): above, the night sky, clearer at its horizon, the moon where the city's moon
+   is; below, the paving it stands on, lit warm by its own fire, brightest close by. A gold bowl by its fire at night glows warm gold,
+   and so does this one; it is never black (the owner's words on Phaistos's: "I don't want the tripod to be black") */
+function goldNightEnv(renderer) {
+  const mat = new THREE.ShaderMaterial({
+    side: THREE.BackSide, depthWrite: false, uniforms: { uMoon: { value: LOOKS.night.sun.clone().normalize() } },
+    vertexShader: 'varying vec3 vD; void main() { vD = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: `uniform vec3 uMoon; varying vec3 vD;
+      void main() {
+        vec3 d = normalize(vD), c;
+        if (d.y >= 0.0) { float hz = exp(-d.y * 3.2); c = mix(vec3(0.010, 0.016, 0.034), vec3(0.05, 0.07, 0.12), hz); }
+        else { float dn = min(1.0, -d.y / 0.85), lit = pow(dn, 1.15), near = smoothstep(0.0, 0.12, -d.y);
+          c = mix(vec3(0.03, 0.035, 0.05), vec3(0.07, 0.045, 0.025) + vec3(1.30, 0.66, 0.24) * lit, near); }
+        float m = max(0.0, dot(d, uMoon));
+        c += vec3(0.75, 0.85, 1.0) * (smoothstep(0.9984, 0.9993, m) * 4.0 + pow(m, 36.0) * 0.06);
+        gl_FragColor = vec4(c, 1.0);
+      }`,
+  });
+  const s = new THREE.Scene(), ball = new THREE.Mesh(new THREE.SphereGeometry(10, 48, 24), mat);
+  s.add(ball);
+  const pm = new THREE.PMREMGenerator(renderer), tex = pm.fromScene(s, 0, 0.1, 100).texture;
+  pm.dispose(); ball.geometry.dispose(); mat.dispose();
+  return tex;
+}
+/* the tripods themselves: one instance of each part for each tripod, its feet on the ground under it, its rings across the way */
+function goldenTripods(list, renderer) {
+  const G = tripodGeometries(), ham = hammeredNormal();
+  const gold = new THREE.MeshStandardMaterial({ color: GOLD, metalness: 1.0, roughness: 0.1 });
+  const deep = new THREE.MeshStandardMaterial({ color: GOLD.clone().multiply(new THREE.Color(0.66, 0.64, 0.6)), metalness: 1.0, roughness: 0.3 });
+  const bowl = new THREE.MeshStandardMaterial({ color: GOLD, metalness: 1.0, roughness: 0.12, normalMap: ham, normalScale: new THREE.Vector2(0.09, 0.09) });
+  const night = goldNightEnv(renderer), group = new THREE.Group(), m4 = new THREE.Matrix4();
+  for (const [g, mat] of [[G.gold, gold], [G.deep, deep], [G.bowl, bowl]]) {
+    const im = new THREE.InstancedMesh(g, mat, list.length);
+    list.forEach((l, i) => im.setMatrixAt(i, m4.compose(new THREE.Vector3(l.x, l.ys + TRI_FOOT * TRI_S, l.z), new THREE.Quaternion(), new THREE.Vector3(TRI_S, TRI_S, TRI_S))));
+    im.instanceMatrix.needsUpdate = true; im.computeBoundingSphere();
+    im.castShadow = true; im.receiveShadow = true;
+    group.add(im);
+  }
+  /* by Day the city's own sky and its sunlit paving (the scene's light from all round); by Night the night above and its fire below */
+  group.userData.look = (l) => {
+    for (const mat of [gold, deep, bowl]) {
+      mat.envMap = l === 'night' ? night : envGold; mat.envMapIntensity = l === 'night' ? 1.0 : LOOKS.day.envI; mat.needsUpdate = true;
+    }
+  };
+  return group;
+}
+/* the fire's tongues, as Phaistos's tripod lays them in its bowl ([across, width, height, middle, depth] in the tripod's units, its fire
+   0.3 above the tripod's middle): the largest in the middle, three more round it, each its own */
+const TRI_FIRE = [[0.0, 1.1, 1.55, 0.64, 0.0], [-0.13, 0.8, 1.22, 0.55, -0.03], [0.14, 0.76, 1.14, 0.52, 0.02], [0.03, 0.68, 0.98, 0.47, -0.05]];
+
+/* what holds each lamp (tools/torch_stands.py found the surface under it and the wall beside it): a pole of wood from the ground with a
+   stone at its foot, an iron cup with pitch in it; an iron bracket on a wall holding a short torch; an iron basket on a wall bracket;
+   for the small lamps of the gardens a slender stand and a clay lamp. Made of a few plain solids, one mesh, lit as the city is by Day
+   and by Night. The braziers on three legs are the Golden Tripod (goldenTripods). Returns the mesh; for each lamp where its flame
+   stands (its foot, width, height); the tongues of every fire ([x, foot, z, width, height, seed, by Day too]); and the tripods */
+function lampBodies(lights) {
+  const P = [], N = [], C = [], flames = [], cards = [], tripods = [];
+  let fire = 0;
+  const seedOf = () => (fire++ * 7.31) % 61;
+  const WOOD = [0.20, 0.13, 0.08], IRON = [0.075, 0.068, 0.062], PITCH = [0.035, 0.028, 0.022], STONE = [0.42, 0.37, 0.30], CLAY = [0.46, 0.27, 0.16];
+  const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
+  /* a frustum from a to b (any direction), radii r0 at a and r1 at b, smooth sides, its ends closed when asked */
+  function frustum(a, b, r0, r1, n, col, capA, capB) {
+    const ax = b.clone().sub(a), len = ax.length(); ax.normalize();
+    const t = Math.abs(ax.y) < 0.95 ? v3(0, 1, 0) : v3(1, 0, 0), e1 = new THREE.Vector3().crossVectors(ax, t).normalize(), e2 = new THREE.Vector3().crossVectors(ax, e1);
+    const slope = (r0 - r1) / Math.max(1e-6, len);
+    const ring = (c, r, k) => { const th = k / n * Math.PI * 2, d = e1.clone().multiplyScalar(Math.cos(th)).addScaledVector(e2, Math.sin(th)); return [c.clone().addScaledVector(d, r), d.clone().addScaledVector(ax, slope).normalize()]; };
+    for (let k = 0; k < n; k++) {
+      const [p0, n0] = ring(a, r0, k), [p1, n1] = ring(a, r0, k + 1), [q0] = ring(b, r1, k), [q1] = ring(b, r1, k + 1);
+      for (const [pp, nn] of [[p0, n0], [p1, n1], [q1, n1], [p0, n0], [q1, n1], [q0, n0]]) { P.push(pp.x, pp.y, pp.z); N.push(nn.x, nn.y, nn.z); C.push(...col); }
+      if (capA) for (const pp of [a, p1, p0]) { P.push(pp.x, pp.y, pp.z); N.push(-ax.x, -ax.y, -ax.z); C.push(...col); }
+      if (capB) for (const pp of [b, q0, q1]) { P.push(pp.x, pp.y, pp.z); N.push(ax.x, ax.y, ax.z); C.push(...col); }
+    }
+  }
+  /* a level box, centred at c, w across x, h tall, d along z */
+  function box(c, w, h, d, col) {
+    const X = w / 2, Y = h / 2, Z = d / 2;
+    const F = [[[1, 0, 0], [[X, -Y, -Z], [X, Y, -Z], [X, Y, Z], [X, -Y, Z]]], [[-1, 0, 0], [[-X, -Y, Z], [-X, Y, Z], [-X, Y, -Z], [-X, -Y, -Z]]],
+      [[0, 1, 0], [[-X, Y, -Z], [-X, Y, Z], [X, Y, Z], [X, Y, -Z]]], [[0, -1, 0], [[-X, -Y, Z], [-X, -Y, -Z], [X, -Y, -Z], [X, -Y, Z]]],
+      [[0, 0, 1], [[X, -Y, Z], [X, Y, Z], [-X, Y, Z], [-X, -Y, Z]]], [[0, 0, -1], [[-X, -Y, -Z], [-X, Y, -Z], [X, Y, -Z], [X, -Y, -Z]]]];
+    for (const [nn, q] of F) for (const i of [0, 1, 2, 0, 2, 3]) { P.push(c.x + q[i][0], c.y + q[i][1], c.z + q[i][2]); N.push(...nn); C.push(...col); }
+  }
+  /* an iron cup on a short neck, pitch-soaked tow in it, its foot at y0 (s the scale: 1 a torch, 0.55 a clay lamp) */
+  function cup(x, y0, z, s, col) {
+    frustum(v3(x, y0, z), v3(x, y0 + 0.06 * s, z), 0.022 * s, 0.03 * s, 8, col, true, false);
+    frustum(v3(x, y0 + 0.06 * s, z), v3(x, y0 + 0.16 * s, z), 0.05 * s, 0.085 * s, 10, col, true, false);
+    frustum(v3(x, y0 + 0.16 * s, z), v3(x, y0 + 0.14 * s, z), 0.085 * s, 0.075 * s, 10, col, false, false);   /* the lip, turned in */
+    frustum(v3(x, y0 + 0.12 * s, z), v3(x, y0 + 0.175 * s, z), 0.074 * s, 0.03 * s, 8, PITCH, false, true);   /* the tow, domed */
+    return y0 + 0.16 * s;
+  }
+  for (const l of lights) {
+    const { x, y, z, type, ys } = l, small = l.kind === 'lamp';
+    if (type === 0 || type === 1) {
+      const s = small ? 0.55 : 1, foot = type === 0 ? ys : y - 0.31 * s;
+      if (type === 1) {
+        box(v3(x, ys + 0.05, z), 0.26 * s + 0.06, 0.12, 0.26 * s + 0.06, STONE);
+        frustum(v3(x, ys + 0.1, z), v3(x, foot, z), small ? 0.022 : 0.05, small ? 0.018 : 0.038, 8, WOOD, false, false);
+      }
+      const top = cup(x, foot, z, s, small ? CLAY : IRON), sd = seedOf();
+      if (small) {
+        flames.push([x, top - 0.02, z, 0.09, 0.17, 0]);
+        cards.push([x, top - 0.02, z, 0.09, 0.17, sd, 0]);
+      } else {
+        flames.push([x, top - 0.035, z, 0.34, 0.72, 1]);
+        cards.push([x, top - 0.035, z, 0.34, 0.72, sd, 0], [x + 0.015, top - 0.03, z - 0.012, 0.25, 0.55, sd + 2.9, 0]);
+      }
+    } else if (type === 2) {
+      const nx = l.nx, nz = l.nz, wx = x - nx * 0.45, wz = z - nz * 0.45, foot = y - 0.31;
+      frustum(v3(x, foot - 0.52, z), v3(x, foot + 0.02, z), 0.026, 0.032, 8, WOOD, true, false);            /* the torch's handle */
+      const top = cup(x, foot, z, 1, IRON);
+      frustum(v3(x, foot - 0.30, z), v3(x, foot - 0.24, z), 0.045, 0.045, 10, IRON, true, true);           /* the ring that holds it */
+      frustum(v3(wx + nx * 0.01, foot - 0.27, wz + nz * 0.01), v3(x - nx * 0.04, foot - 0.27, z - nz * 0.04), 0.016, 0.016, 6, IRON, true, true);
+      frustum(v3(wx + nx * 0.01, foot - 0.72, wz + nz * 0.01), v3(x - nx * 0.05, foot - 0.30, z - nz * 0.05), 0.012, 0.012, 6, IRON, true, true);
+      box(v3(wx + nx * 0.012, foot - 0.5, wz + nz * 0.012), Math.abs(nx) > 0.5 ? 0.024 : 0.11, 0.56, Math.abs(nx) > 0.5 ? 0.11 : 0.024, IRON);
+      const sd = seedOf();
+      flames.push([x, top - 0.035, z, 0.34, 0.72, 1]);
+      cards.push([x, top - 0.035, z, 0.34, 0.72, sd, 0], [x + 0.015, top - 0.03, z - 0.012, 0.25, 0.55, sd + 2.9, 0]);
+    } else if (type === 3) {
+      /* the Golden Tripod: its fire burns by Day as well, as Phaistos's does */
+      tripods.push(l);
+      const sd = seedOf();
+      TRI_FIRE.forEach((f, k) => {
+        const foot = ys + (TRI_FOOT + 0.3 + f[3] - f[2] / 2) * TRI_S;
+        cards.push([x + f[0] * TRI_S, foot, z + f[4] * TRI_S, f[1] * TRI_S, f[2] * TRI_S, sd + k * 2.9, 1]);
+        if (k === 0) flames.push([x, foot, z, f[1] * TRI_S, f[2] * TRI_S, 2]);
+      });
+    } else if (type === 4) {
+      const nx = l.nx, nz = l.nz, wx = x - nx * 0.6, wz = z - nz * 0.6, yb = y - 0.62;
+      frustum(v3(x, yb, z), v3(x, yb + 0.34, z), 0.16, 0.3, 10, IRON, true, false);
+      frustum(v3(x, yb + 0.22, z), v3(x, yb + 0.3, z), 0.27, 0.1, 8, PITCH, false, true);
+      frustum(v3(wx, yb + 0.05, wz), v3(x - nx * 0.15, yb + 0.05, z - nz * 0.15), 0.022, 0.022, 6, IRON, true, true);
+      frustum(v3(wx, yb - 0.45, wz), v3(x - nx * 0.18, yb + 0.02, z - nz * 0.18), 0.016, 0.016, 6, IRON, true, true);
+      const sd = seedOf();
+      flames.push([x, yb + 0.2, z, 0.55, 0.85, 2]);
+      cards.push([x, yb + 0.2, z, 0.55, 0.85, sd, 0], [x - 0.06, yb + 0.22, z + 0.03, 0.42, 0.66, sd + 2.9, 0], [x + 0.07, yb + 0.22, z - 0.03, 0.4, 0.6, sd + 5.8, 0]);
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
+  g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3));
+  g.computeBoundingSphere();
+  const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.78, metalness: 0.0 }));
+  m.receiveShadow = true; m.matrixAutoUpdate = false; m.updateMatrix();
+  return { mesh: m, flames, cards, tripods };
+}
+
+/* the flames: one upright card for each tongue, turned about its own upright to face the eye (a flame looks the same from every side),
+   its fire drawn in it as Phaistos's tripod draws it; a tripod's fire by Day and by Night, a torch's by Night only. The fire lays its
+   light over what is behind it and hides a little of it (by Day it would vanish if it only added light), and fades with the haze */
+function flameMesh(cards) {
+  const n = cards.length, P = new Float32Array(n * 4 * 3), UV = new Float32Array(n * 4 * 2), A = new Float32Array(n * 4 * 4), I = [];
+  cards.forEach((f, i) => {
+    for (let k = 0; k < 4; k++) {
+      const o = i * 4 + k; P[o * 3] = f[0]; P[o * 3 + 1] = f[1]; P[o * 3 + 2] = f[2];
+      UV[o * 2] = k === 1 || k === 2 ? 1 : 0; UV[o * 2 + 1] = k >= 2 ? 1 : 0;
+      A[o * 4] = f[3]; A[o * 4 + 1] = f[4]; A[o * 4 + 2] = f[5]; A[o * 4 + 3] = f[6];
+    }
+    I.push(i * 4, i * 4 + 1, i * 4 + 2, i * 4, i * 4 + 2, i * 4 + 3);
+  });
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.BufferAttribute(UV, 2));
+  g.setAttribute('aCard', new THREE.BufferAttribute(A, 4)); g.setIndex(I);
+  const mat = new THREE.ShaderMaterial({
+    uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.fog, { uKd: { value: qn('fkd', 2.6) }, uKn: { value: qn('fkn', 3.4) } }]),
+    vertexShader: `attribute vec4 aCard; uniform float uNight; varying vec2 vUv; varying float vSeed;
+      #include <fog_pars_vertex>
+      void main() {
+        vUv = uv; vSeed = aCard.z;
+        vec3 to = cameraPosition - position; to.y = 0.0;
+        vec3 side = normalize(vec3(to.z, 0.0, -to.x) + vec3(1e-5, 0.0, 0.0));
+        vec3 p = position + side * (uv.x - 0.5) * aCard.x + vec3(0.0, uv.y * aCard.y, 0.0);
+        vec4 mvPosition = viewMatrix * vec4(p, 1.0);
+        gl_Position = projectionMatrix * mvPosition;
+        if (aCard.w < 0.5 && uNight < 0.5) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);   /* a torch by Day: not lit */
+        #include <fog_vertex>
+      }`,
+    fragmentShader: `uniform float uTime, uSway, uNight, uKd, uKn; varying vec2 vUv; varying float vSeed;
+      #include <common>
+      #include <fog_pars_fragment>
+      ${FLAME_GLSL}
+      void main() {
+        float x = (vUv.x - 0.5) * 2.0, y = vUv.y, sd = vSeed, tt = uTime * uSway + sd * 5.3;
+        /* the air rising through it: the flame's own shape carried up and twisted */
+        vec2 q = vec2(x * 1.3, y * 1.5 - tt * 1.25);
+        vec2 w = vec2(flb(q + vec2(sd, 0.0)), flb(q + vec2(5.2 + sd, 1.3)));
+        float n = flb(vec2(x * 2.1, y * 2.3 - tt * 2.0) + w * 1.3);
+        float n2 = flb(vec2(x * 5.2 - sd, y * 4.6 - tt * 3.6) + w * 0.7);
+        float sway = (0.16 * sin(tt * 0.85 + y * 2.4) + 0.22 * w.x) * y * y;
+        float width = 0.6 * pow(max(0.0, 1.0 - y / 0.92), 0.55);
+        float d = width - abs(x - sway) + 0.34 * n * (0.25 + y) + 0.13 * n2 * y - 0.08;
+        d *= smoothstep(0.0, 0.07, y);
+        float tongue = smoothstep(-0.04, 0.24, d);
+        float heat = clamp(d * 2.4 + (1.0 - y) * 0.38 - 0.14, 0.0, 1.0) * tongue;
+        vec3 c = framp(heat);
+        c = mix(mix(c, vec3(dot(c, vec3(0.3, 0.55, 0.15))), 0.12), c, uNight);      /* daylight washes its colour a little */
+        float a = tongue * smoothstep(0.03, 0.34, heat) * mix(0.8, 1.0, uNight);
+        float fogK = 1.0;
+        #ifdef USE_FOG
+          fogK = exp(-fogDensity * fogDensity * vFogDepth * vFogDepth);
+        #endif
+        gl_FragColor = vec4(pow(c, vec3(2.2)) * mix(uKd, uKn, uNight) * a * fogK, a * mix(0.76, 0.9, uNight) * fogK);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`,
+    transparent: true, depthWrite: false, fog: true, side: THREE.DoubleSide,
+    blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor,
+  });
+  mat.uniforms.uTime = U.uTime; mat.uniforms.uSway = U.uSway; mat.uniforms.uNight = U.uNight;
+  const m = new THREE.Mesh(g, mat);
+  m.frustumCulled = false; m.renderOrder = 4; m.matrixAutoUpdate = false;
+  return m;
 }
 
 /* ---------------------------------------------------------------- the sky: a photographed sky, its clouds carried by the wind
@@ -1004,7 +1534,7 @@ function skyTable(j) {
 
 /* ---------------------------------------------------------------- the world */
 const UCT = { value: 0 };                                           /* the clouds' clock */
-let renderer, scene, camera, sun, skyDay, daySky, nightSky, water, glows, envDay, envNight, envSky, raf = 0;
+let renderer, scene, camera, sun, skyDay, daySky, nightSky, water, glows, flamesM, tripodsG = null, envDay, envNight, envSky, envGold, raf = 0;
 const T0 = Q.has('ct') ? qn('ct', 0) : Math.random() * 6400;      /* the clouds' clock starts at a moment of its own each visit */
 let clockFix = null;
 const chunks = [], pool = [], waters = [];
@@ -1054,10 +1584,13 @@ async function build() {
   }
   const treeJson = JSON.parse(new TextDecoder().decode(await bytesOf('treesJson', 'trees.json.dat')));
   const treeBuf = await bytesOf('trees', 'trees.dat');
-  { const [r, g, b] = skyDay.userData.horizon, k = LOOKS.day.skyK; LOOKS.day.fog.copy(toneJS(r * k, g * k, b * k, LOOKS.day.exposure)); }
-  LOOKS.night.fog.copy(toneJS(0.010, 0.017, 0.045, LOOKS.night.exposure));
+  /* the haze is the horizon's own light: the photograph's rows just over it by Day, the night sky's colour at the horizon by Night, so
+     the far water and the far city meet the sky without a line. Kept twice: as light, laid over the picture before its curve (with the
+     shade pass, which curves the whole frame at its end), and as the screen shows it, laid over after the curve (without it) */
+  { const [r, g, b] = skyDay.userData.horizon, k = LOOKS.day.skyK; LOOKS.day.fogLin.setRGB(r * k, g * k, b * k); }
+  for (const L of [LOOKS.day, LOOKS.night]) { const c = L.fogLin; L.fog.copy(toneJS(c.r, c.g, c.b, L.exposure)); }
   progress(0.46, 'Laying the brick and the plaster');
-  const texFile = { pla: 'plaster.jpg', plaN: 'plaster_n.jpg', bri: 'brick.jpg', briN: 'brick_n.jpg', gla: 'ishtar.png', glaN: 'ishtar_n.png',
+  const texFile = { pla: 'plaster.jpg', plaN: 'plaster_n.jpg', lim: 'lime.jpg', limN: 'lime_n.jpg', trunk: 'trunk.jpg', trunkN: 'trunk_n.jpg', wood: 'wood.jpg', woodN: 'wood_n.jpg', bri: 'brick.jpg', briN: 'brick_n.jpg', gla: 'ishtar.png', glaN: 'ishtar_n.png',
     pav: 'pave.jpg', pavN: 'pave_n.jpg', ear: 'earth.jpg', earN: 'earth_n.jpg', soi: 'soil.jpg', soiN: 'soil_n.jpg', gra: 'grass.jpg' };
   const ims = {};
   await Promise.all(Object.entries(texFile).map(async ([k, f]) => {
@@ -1089,13 +1622,16 @@ async function build() {
     return t;
   };
   U.tPla.value = tex(ims.pla, true); U.tPlaN.value = tex(ims.plaN, false);
+  U.tLim.value = tex(ims.lim, true); U.tLimN.value = tex(ims.limN, false);
+  U.tTrunk.value = tex(ims.trunk, true); U.tTrunkN.value = tex(ims.trunkN, false);
+  U.tWood.value = tex(ims.wood, true); U.tWoodN.value = tex(ims.woodN, false);
   U.tBri.value = tex(ims.bri, true); U.tBriN.value = tex(ims.briN, false);
   U.tGla.value = tex(ims.gla, true); U.tGlaN.value = tex(ims.glaN, false);
   U.tPav.value = tex(ims.pav, true); U.tPavN.value = tex(ims.pavN, false);
   U.tEar.value = tex(ims.ear, true); U.tEarN.value = tex(ims.earN, false);
   U.tSoi.value = tex(ims.soi, true); U.tSoiN.value = tex(ims.soiN, false);
   U.tGra.value = tex(ims.gra, true);
-  for (const [k, u] of [['pav', U.uPavM], ['ear', U.uEarM], ['soi', U.uSoiM], ['gra', U.uGraM]]) if (ims[k]) u.value.copy(meanOf(ims[k]));
+  for (const [k, u] of [['lim', U.uLimM], ['wood', U.uWoodM], ['bri', U.uBriM], ['pav', U.uPavM], ['ear', U.uEarM], ['soi', U.uSoiM], ['gra', U.uGraM]]) if (ims[k]) u.value.copy(meanOf(ims[k]));
   await nextFrame();
   /* the city: 23 meshes of one material */
   progress(0.52, 'Raising the walls');
@@ -1250,7 +1786,7 @@ async function build() {
   sun.shadow.mapSize.set(SHADOW, SHADOW);
   Object.assign(sun.shadow.camera, { left: -SHADOW_R, right: SHADOW_R, top: SHADOW_R, bottom: -SHADOW_R, near: 200, far: 1000 });
   sun.shadow.camera.updateProjectionMatrix();
-  sun.shadow.bias = -0.00025; sun.shadow.normalBias = 0.04; sun.shadow.radius = 2.5;
+  sun.shadow.bias = -0.00025; sun.shadow.normalBias = 0.04; sun.shadow.radius = qn('shr', 2.5);
   scene.add(sun, sun.target);
 
   /* the two skies: by Day the photograph's, by Night the same clouds by moonlight over the dark dome (each drawn after the city, so the
@@ -1278,20 +1814,43 @@ async function build() {
     return { s, ground };
   };
   envSky = pmrem.fromEquirectangular(skyDay).texture;            /* the sky as it is: what the water mirrors */
-  { const lit = skyLight(skyDay, LOOKS.day); envDay = pmrem.fromEquirectangular(lit.tex).texture; LOOKS.day.envI = lit.envI; lit.tex.dispose(); }
+  { const lit = skyLight(skyDay, LOOKS.day); envDay = pmrem.fromEquirectangular(lit.tex).texture; LOOKS.day.envI = lit.envI; lit.tex.dispose();
+    envGold = pmrem.fromEquirectangular(lit.gold).texture; lit.gold.dispose(); }
   const nsE = new THREE.Mesh(new THREE.SphereGeometry(50, 32, 16), nightSky.material);
   const eN = envScene(nsE); eN.ground.material.color.setRGB(0.008, 0.009, 0.012);
   envNight = pmrem.fromScene(eN.s, 0, 0.1, 200).texture;
   pmrem.dispose();
 
-  /* the lamps by Night: steady flames in the city mesh, a soft glow round each, and the nearest few lighting the walls */
-  LIGHTS = json.lights.map(l => ({ x: l[0], y: l[1], z: l[2], w: l[3], kind: l[4] }));
-  const gp = new Float32Array(LIGHTS.length * 3);
-  LIGHTS.forEach((l, i) => { gp[i * 3] = l.x; gp[i * 3 + 1] = l.y + (l.kind === 'brazier' ? 0.7 : 0.45); gp[i * 3 + 2] = l.z; });
-  const gg = new THREE.BufferGeometry(); gg.setAttribute('position', new THREE.BufferAttribute(gp, 3));
-  glows = new THREE.Points(gg, new THREE.PointsMaterial({ map: glowTexture(), size: 2.6, sizeAttenuation: true, transparent: true,
-    depthWrite: false, blending: THREE.AdditiveBlending, color: new THREE.Color(1.0, 0.75, 0.5), fog: true }));
-  glows.frustumCulled = false; glows.renderOrder = 5;
+  /* the lamps: each held by something (a pole, a bracket, three legs), its flame burning steady by Night with a soft glow round it, and
+     the nearest few lighting the walls; by Day the same poles and brackets stand there, the pitch in their cups dark */
+  LIGHTS = json.lights.map(l => ({ x: l[0], y: l[1], z: l[2], w: l[3], kind: l[4], type: l[5] ?? -1, ys: l[6] ?? l[1] - 2.5, nx: l[7] || 0, nz: l[8] || 0 }));
+  const lb = lampBodies(LIGHTS);
+  scene.add(lb.mesh);
+  if (lb.tripods.length) { tripodsG = goldenTripods(lb.tripods, renderer); scene.add(tripodsG); }
+  flamesM = flameMesh(lb.cards);
+  scene.add(flamesM);
+  /* each lamp's light where its flame burns, a third of the way up it */
+  let fi = 0;
+  for (const l of LIGHTS) {
+    if (l.type < 0) { l.ly = l.y; continue; }
+    const f = lb.flames[fi++]; l.ly = f[1] + f[4] * 0.33; l.fx = f[0]; l.fz = f[2];
+    /* a torch on a wall: its light reckoned half a metre out from the flame, so the wall beside it is lit warm, not burnt white */
+    if (l.type === 2 || l.type === 4) { l.fx += l.nx * 0.5; l.fz += l.nz * 0.5; }
+  }
+  /* a soft glow in the night air round the small flames far off; none round a large fire (the owner's words on Phaistos's tripod:
+     "remove the weird circle effect that is around the fire") */
+  glows = new THREE.Group();
+  [[0, 0.5], [1, 1.1]].forEach(([cls, size]) => {
+    const fs = lb.flames.filter(f => f[5] === cls);
+    if (!fs.length) return;
+    const gp = new Float32Array(fs.length * 3);
+    fs.forEach((f, i) => { gp[i * 3] = f[0]; gp[i * 3 + 1] = f[1] + f[4] * 0.3; gp[i * 3 + 2] = f[2]; });
+    const gg = new THREE.BufferGeometry(); gg.setAttribute('position', new THREE.BufferAttribute(gp, 3));
+    const pts = new THREE.Points(gg, new THREE.PointsMaterial({ map: glowTexture(), size, sizeAttenuation: true, transparent: true,
+      depthWrite: false, blending: THREE.AdditiveBlending, color: new THREE.Color(1.0, 0.86, 0.66), opacity: 0.6, fog: true }));
+    pts.frustumCulled = false; pts.renderOrder = 5;
+    glows.add(pts);
+  });
   scene.add(glows);
   for (let i = 0; i < (weak ? 4 : 8); i++) {
     const p = new THREE.PointLight(new THREE.Color(1.0, 0.52, 0.18), 0, 30, 2);
@@ -1324,6 +1883,8 @@ async function build() {
     applyLook(look, true);
     await renderer.compileAsync(scene, camera);
   } catch (e) { applyLook(look, true); }
+  makeComposer();
+  scene.fog.color.copy(composer ? LOOKS[look].fogLin : LOOKS[look].fog);
   progress(1, 'Ready');
   mode = 'live';
   renderer.shadowMap.needsUpdate = true;
@@ -1344,13 +1905,15 @@ function applyLook(l, quiet) {
   for (const w of waters) { w.material.envMap = l === 'day' ? envSky : envNight; w.material.envMapIntensity = l === 'day' ? LOOKS.day.skyK : L.envI; w.material.needsUpdate = true; }
   renderer.setClearColor(L.clear);
   sun.color.copy(L.col); sun.intensity = L.sunI;
-  scene.fog.color.copy(L.fog); scene.fog.density = L.fogD;
+  scene.fog.color.copy(composer ? L.fogLin : L.fog); scene.fog.density = L.fogD;
   renderer.toneMappingExposure = L.exposure;
   U.uNight.value = L.night;
   U.uAmb.value = l === 'day' ? qn('da', 0.55) : 0.004;
   /* what the sunlit walls throw back into the shade (warm by Day); by Night the moon's is too faint to count */
   if (l === 'day') U.uBounce.value.setRGB(1.0, 0.80, 0.58).multiplyScalar(qn('dbn', 0.85)); else U.uBounce.value.setRGB(0.004, 0.005, 0.008);
-  glows.visible = l === 'night';
+  if (l === 'day') U.uFill.value.setRGB(1.0, 0.86, 0.70).multiplyScalar(qn('fill', 0.55)); else U.uFill.value.setRGB(0.002, 0.0025, 0.004);
+  glows.visible = l === 'night'; flamesM.visible = true;
+  if (tripodsG) tripodsG.userData.look(l);
   for (const p of pool) p.visible = l === 'night';
   shadowAt.set(1e9, 0, 0);
   placeShadow();
@@ -1456,11 +2019,12 @@ function pickLamps(force) {
     const a = near[i];
     if (!a) { p.userData.target = 0; return; }
     const l = a[0];
-    const moved = p.position.distanceToSquared(new THREE.Vector3(l.x, l.y + 0.5, l.z)) > 0.01;
-    if (moved) { p.intensity = 0; p.position.set(l.x, l.y + 0.5, l.z); }
+    const lx = l.fx ?? l.x, lz = l.fz ?? l.z;
+    const moved = p.position.distanceToSquared(new THREE.Vector3(lx, l.ly, lz)) > 0.01;
+    if (moved) { p.intensity = 0; p.position.set(lx, l.ly, lz); }
     p.color.setRGB(1.0, l.kind === 'lamp' ? 0.62 : 0.52, l.kind === 'lamp' ? 0.30 : 0.18);
     p.distance = l.kind === 'brazier' ? 36 : 28;
-    p.userData.target = l.kind === 'brazier' ? 70 : l.kind === 'inside' ? 30 : 42;
+    p.userData.target = l.kind === 'brazier' ? 52 : l.kind === 'inside' ? 30 : 42;
   });
 }
 
@@ -1705,8 +2269,36 @@ function render() {
   U.uTime.value = performance.now() / 1000;
   UCT.value = clockFix ?? (reduce ? T0 : T0 + performance.now() / 1000);   /* the clouds keep still for those who ask for less motion */
   for (const p of pool) { const t = p.userData.target || 0; p.intensity += (t - p.intensity) * 0.12; }
-  renderer.render(scene, camera);
+  if (composer) composer.render(); else renderer.render(scene, camera);
   if (NOPURPLE) noPurplePass();
+}
+/* the canvas and the passes after it, at the canvas's own size in device pixels */
+function sizeAll() {
+  renderer.setSize(innerWidth, innerHeight, false);
+  if (composer) { composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(innerWidth, innerHeight); }
+}
+/* the passes: the frame drawn into a target of its own (its edges smoothed by four samples, its depth kept), the shade where things
+   meet laid over it, then the city's own curve and colour (OutputPass reads the renderer's tone mapping, the CustomToneMapping above) */
+let composer = null, aoPass = null;
+function makeComposer() {
+  if (!AO_ON) return;
+  try {
+    const w = Math.max(1, Math.floor(innerWidth * renderer.getPixelRatio())), h = Math.max(1, Math.floor(innerHeight * renderer.getPixelRatio()));
+    const c = new EffectComposer(renderer, new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType }));
+    c.setPixelRatio(renderer.getPixelRatio()); c.setSize(innerWidth, innerHeight);
+    const ao = new N8AOPass(scene, camera, w, h);
+    ao.beautyRenderTarget.samples = Math.min(4, renderer.capabilities.maxSamples || 4);
+    ao.configuration.gammaCorrection = false;
+    ao.configuration.halfRes = true;
+    ao.setQualityMode(qn('aoq', 0) ? 'High' : 'Medium');
+    ao.configuration.aoRadius = qn('aor', 2.4);
+    ao.configuration.distanceFalloff = qn('aof', 0.8);
+    ao.configuration.intensity = qn('aoi', 3.0);
+    ao.configuration.screenSpaceRadius = false;
+    c.addPass(ao);
+    c.addPass(new OutputPass());
+    composer = c; aoPass = ao;
+  } catch (e) { console.warn('urbs: no shade pass', e); composer = null; aoPass = null; }
 }
 /* the copy that shows no purple: the finished picture (the lamps' glows laid over it and the softened edges of its shapes included,
    which no single surface's grade can reach) copied from the screen and laid back over it once through the same grade */
@@ -1744,8 +2336,8 @@ function frame(now) {
     if (gapN >= 45) {
       const avg = gapSum / gapN; gapSum = gapN = 0;
       const target = 1000 / FPS_MOVE;
-      if (avg > target * 1.55 && dpr > 0.6) { dpr = Math.max(0.6, dpr - 0.12); renderer.setPixelRatio(dpr); renderer.setSize(innerWidth, innerHeight, false); }
-      else if (avg < target * 1.08 && dpr < DPR_MAX) { dpr = Math.min(DPR_MAX, dpr + 0.06); renderer.setPixelRatio(dpr); renderer.setSize(innerWidth, innerHeight, false); }
+      if (avg > target * 1.55 && dpr > DPR_MIN) { dpr = Math.max(DPR_MIN, dpr - 0.12); renderer.setPixelRatio(dpr); sizeAll(); }
+      else if (avg < target * 1.08 && dpr < DPR_MAX) { dpr = Math.min(DPR_MAX, dpr + 0.06); renderer.setPixelRatio(dpr); sizeAll(); }
     }
   }
   drewLast = false;
@@ -1762,14 +2354,14 @@ function frame(now) {
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { last = 0; lastRaf = 0; wake(); } });
 addEventListener('resize', () => {
   if (!renderer) return;
-  renderer.setSize(innerWidth, innerHeight, false);
+  sizeAll();
   if (camera) { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
   if (mode === 'live') { render(); wake(); }
 });
 
 /* for checks: where the walker stands, and a way to stand elsewhere (the places menu uses it too) */
 window.__urbs = {
-  state: () => ({ mode, look, x: W.pos.x, y: W.pos.y, z: W.pos.z, yaw: W.yaw, pitch: W.pitch, fov: W.fov, dpr }),
+  state: () => ({ mode, look, x: W.pos.x, y: W.pos.y, z: W.pos.z, yaw: W.yaw, pitch: W.pitch, fov: W.fov, dpr, ao: !!composer }),
   go(p) {
     W.pos.set(p.x, 0, p.z);
     W.pos.y = groundAt(p.x, 120, p.z, 140) ?? 3.5;

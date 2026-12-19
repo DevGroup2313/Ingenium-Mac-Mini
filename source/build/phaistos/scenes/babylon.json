@@ -1,9 +1,9 @@
 {
  "_about": "Babylon, live, as Phaistos carries it: its own copy, graded so that it shows no purple. The city grades every colour it draws (in each surface, in its haze, in its tone curve and in a last pass over the whole picture) so that no colour in purple's hues reaches the screen, and its two stills (Day and Night) were graded the same way and kept lossless. make_phaistos.py checks the file against this line and puts it beside the page as carried-ing-scene-babylon.txt.",
- "size": 27155917,
- "sha256": "d2c3ffd384a718a85657dde0edc50579fad8b602ddb162a1c0c0fe9ceb021400",
- "gz": 19631126,
- "gz_sha256": "81c6c0c6bea05cf39f16dfbc219c4ced6739748f814fd62ce9a7d5cc5a0904e7",
+ "size": 30866903,
+ "sha256": "445d5037982c68169ec0fa607be840f2d86dd27dee7cd569869a8a7b91c93b12",
+ "gz": 22353500,
+ "gz_sha256": "f18be2a3ab87989c356bd166241d8d4a195c3f4e6c3e1c69e0a1cef3ee89f6fb",
  "grade": "nopurple",
- "date": "2026-12-18"
+ "date": "2026-12-19"
 }

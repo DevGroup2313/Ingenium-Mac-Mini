@@ -12,6 +12,7 @@
   "dependencies": {
     "esbuild": "^0.28.2",
     "fflate": "^0.8.2",
+    "n8ao": "^2.1.2",
     "three": "^0.187.0",
     "three-mesh-bvh": "^0.9.1"
   }

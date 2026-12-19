@@ -2159,3 +2159,48 @@ html[data-phx-pal="blush"] body[data-theme="night"] #supNotice .sup-note:not(#ph
 html body[data-theme="night"] .composer:not(#phx-z):not(#phx-z2):focus-within{--phx-own:1;border-color:var(--phx-n-face) !important;
   box-shadow:inset 0 0 0 1px var(--px-card-ring),0 0 0 2.5px rgba(var(--phx-n-rgb),.24),0 2px 0 var(--px-raise-lip),0 10px 22px rgba(var(--px-raise-cast),.42),0 26px 48px rgba(var(--px-raise-cast),.34) !important}
 @media (prefers-reduced-motion:reduce){html body #ib-refresh.ib-key.ib-main:is(:hover,:active),html body #supNotice .sup-note .btn:is(:hover,:active){transform:none !important}}
+
+/* ================= 3.55 (18 December 2026): the last pale yellow keys on Home in the Send key's gold =================
+   Her words (18 December 2026): "I hate this yellow colour for the "Open the Inbox" button on Phaistos and I actually want you to remove it
+   from any other button that has this ugly yellow colour and instead replace them all with the beautiful gold colour of the "Send" button
+   from the chat pages inside of Phaistos." Seen in 3.54 by Day: the Write key of the Home box kept Fresco's pale saffron (#fdf5dc to
+   #f1d898, 3.35), and in Garden the Plan key kept its pale lemon (#fffbe0 to #f8e48a). Each now wears the Send key's gold, line for line
+   with the arrow beside it (.phx-ask-send): by Day the tripod's lit gold, by Night its fire-lit bronze, with the night's own dark below it
+   (navy, or the dark red's in Blush). The words sit on the gold, so its darkest stops are those of the New chat key (3.45): every letter
+   reads at 4.5 to 1 or more. The other keys keep their own colours (sea blue, olive, red ochre; mint, sky, peach), which were never yellow,
+   and each scheme's swatch in Settings shows the gold in that key's place. Each key keeps its lift, its rise under the pointer and its press. */
+html:not([data-phx-keys="garden"]) body #page-home .phx-atrium .phx-chips>.phx-chip:nth-child(1):not(#phx-z):not(#phx-z2):not(#phx-z3),
+html[data-phx-keys="garden"] body #page-home .phx-atrium .phx-chips>.phx-chip:nth-child(4):not(#phx-z):not(#phx-z2):not(#phx-z3){--phx-own:1;--phx-keep:1;
+  background:radial-gradient(circle at 50% 24%,rgba(255,251,228,.62) 0%,rgba(255,251,228,.18) 34%,rgba(255,251,228,0) 58%),
+    conic-gradient(from 205deg at 50% 52%,#e4c272,#f8e68b 11%,#c89953 25%,#e0bb6a 39%,#f6e09a 51%,#c69954 64%,#bb9050 75%,#d9b264 88%,#e4c272) !important;
+  border:1px solid #8e6935 !important;color:#3b2709 !important;-webkit-text-fill-color:#3b2709 !important;
+  text-shadow:0 1px 0 rgba(255,242,196,.85),0 -1px 0 rgba(78,52,12,.28) !important;filter:none !important;
+  box-shadow:inset 0 1px 0 rgba(255,249,222,.95),inset 0 -1.5px 0 rgba(109,78,38,.5),inset 0 0 0 2px rgba(255,236,170,.32),
+    0 2.5px 0 #6d4e26,0 6px 12px rgba(70,48,14,.26),0 13px 22px rgba(70,48,14,.12) !important}
+html:not([data-phx-keys="garden"]) body #page-home .phx-atrium .phx-chips>.phx-chip:nth-child(1):not(#phx-z):not(#phx-z2):not(#phx-z3):hover,
+html[data-phx-keys="garden"] body #page-home .phx-atrium .phx-chips>.phx-chip:nth-child(4):not(#phx-z):not(#phx-z2):not(#phx-z3):hover{--phx-own:1;--phx-keep:1;
+  box-shadow:inset 0 1px 0 rgba(255,249,222,.95),inset 0 -1.5px 0 rgba(109,78,38,.5),inset 0 0 0 2px rgba(255,236,170,.4),
+    0 5px 0 #6d4e26,0 11px 18px rgba(70,48,14,.3),0 22px 34px rgba(70,48,14,.15) !important}
+html:not([data-phx-keys="garden"]) body #page-home .phx-atrium .phx-chips>.phx-chip:nth-child(1):not(#phx-z):not(#phx-z2):not(#phx-z3):active,
+html[data-phx-keys="garden"] body #page-home .phx-atrium .phx-chips>.phx-chip:nth-child(4):not(#phx-z):not(#phx-z2):not(#phx-z3):active{--phx-own:1;--phx-keep:1;
+  box-shadow:inset 0 2px 5px rgba(70,48,14,.42),inset 0 0 0 2px rgba(255,236,170,.2),0 1px 0 #6d4e26 !important}
+html:not([data-phx-keys="garden"]) body[data-theme="night"] #page-home .phx-atrium .phx-chips>.phx-chip:nth-child(1):not(#phx-z):not(#phx-z2):not(#phx-z3),
+html[data-phx-keys="garden"] body[data-theme="night"] #page-home .phx-atrium .phx-chips>.phx-chip:nth-child(4):not(#phx-z):not(#phx-z2):not(#phx-z3){--phx-own:1;--phx-keep:1;--sk-sh:2,8,18;--sk-lip:#1e1006;
+  background:radial-gradient(circle at 50% 22%,rgba(254,240,170,.5) 0%,rgba(254,240,170,.14) 34%,rgba(254,240,170,0) 58%),
+    conic-gradient(from 205deg at 50% 52%,#c98a3a,#f0b65c 11%,#b4742e 25%,#d0903f 39%,#f4c16a 51%,#b0702c 64%,#b0702c 75%,#c4823a 88%,#c98a3a) !important;
+  border:1px solid #2e1708 !important;color:#1e0e03 !important;-webkit-text-fill-color:#1e0e03 !important;
+  text-shadow:0 1px 0 rgba(255,214,150,.6),0 -1px 0 rgba(30,14,4,.3) !important;
+  box-shadow:inset 0 1px 0 rgba(255,222,160,.7),inset 0 -1.5px 0 rgba(40,18,4,.6),inset 0 0 0 2px rgba(240,176,90,.2),
+    0 2.5px 0 var(--sk-lip),0 6px 12px rgba(var(--sk-sh),.55),0 13px 22px rgba(var(--sk-sh),.38) !important}
+html:not([data-phx-keys="garden"]) body[data-theme="night"] #page-home .phx-atrium .phx-chips>.phx-chip:nth-child(1):not(#phx-z):not(#phx-z2):not(#phx-z3):hover,
+html[data-phx-keys="garden"] body[data-theme="night"] #page-home .phx-atrium .phx-chips>.phx-chip:nth-child(4):not(#phx-z):not(#phx-z2):not(#phx-z3):hover{--phx-own:1;--phx-keep:1;
+  box-shadow:inset 0 1px 0 rgba(255,222,160,.75),inset 0 -1.5px 0 rgba(40,18,4,.6),inset 0 0 0 2px rgba(240,176,90,.28),
+    0 5px 0 var(--sk-lip),0 12px 20px rgba(var(--sk-sh),.6),0 22px 34px rgba(var(--sk-sh),.42) !important}
+html:not([data-phx-keys="garden"]) body[data-theme="night"] #page-home .phx-atrium .phx-chips>.phx-chip:nth-child(1):not(#phx-z):not(#phx-z2):not(#phx-z3):active,
+html[data-phx-keys="garden"] body[data-theme="night"] #page-home .phx-atrium .phx-chips>.phx-chip:nth-child(4):not(#phx-z):not(#phx-z2):not(#phx-z3):active{--phx-own:1;--phx-keep:1;
+  box-shadow:inset 0 2px 5px rgba(20,8,2,.55),0 1px 0 var(--sk-lip) !important}
+html[data-phx-pal="blush"] body[data-theme="night"] #page-home .phx-atrium .phx-chips>.phx-chip:is(:nth-child(1),:nth-child(4)):not(#phx-z):not(#phx-z2):not(#phx-z3){--phx-own:1;--phx-keep:1;--sk-sh:18,2,3;--sk-lip:#1e0806}
+/* the swatches: the gold in the Write key's place (Fresco) and in the Plan key's place (Garden) */
+html body{--phx-own:1;--phx-keep:1;--phx-keys-fresco:conic-gradient(from -30deg,#e0bb6a 0% 17%,#d3e9f6 17% 33%,#e0ebcc 33% 50%,#f6d9cc 50% 67%,#cdebe6 67% 83%,#f6d7de 83% 100%);--phx-keys-garden:conic-gradient(from -30deg,#fedcc4 0% 17%,#d1f0df 17% 33%,#d2e7fd 33% 50%,#e0bb6a 50% 67%,#fdd3ca 67% 83%,#c9f0f4 83% 100%)}
+html body[data-theme="night"]{--phx-own:1;--phx-keep:1;--phx-keys-fresco:conic-gradient(from -30deg,#d0903f 0% 17%,#1a4767 17% 33%,#3d5027 33% 50%,#622a1a 50% 67%,#154b46 67% 83%,#5e2534 83% 100%);--phx-keys-garden:conic-gradient(from -30deg,#663217 0% 17%,#184d33 17% 33%,#19426c 33% 50%,#d0903f 50% 67%,#66261c 67% 83%,#11494f 83% 100%)}
+@media (prefers-reduced-motion:reduce){html body #page-home .phx-atrium .phx-chips>.phx-chip:is(:hover,:active){transform:none !important}}

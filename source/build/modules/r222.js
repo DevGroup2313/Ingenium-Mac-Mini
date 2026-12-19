@@ -281,6 +281,9 @@ function help(){var P=W.IngHelp&&IngHelp.pages;if(!P||typeof P!=="object")return
 
 /* ================= 5. the Guide: what is new, Folders, the Career Studio, the models ================= */
 var NEW=[
+  ["8.61", "In Walk in Babylon, the fires by the Ishtar Gate and on top of Etemenanki now burn in golden tripods, each with a living fire that moves and changes as a real fire does, by Day and by Night; by Night the torches on the walls burn with the same fire. The palms have true trunks, the houses wooden doors and windows set deep in their walls, and on a computer the corners and the feet of the walls take a soft shade. The river lies calm by Night, and the night sky no longer turns bright blue at the horizon. On a phone or a tablet the city is drawn finer, never in coarse steps. The Places, Day and Night keys are smaller, in one fine capsule.", "master"],
+  ["8.61", "What is new, in the Guide, now always begins with the version you have: when a version brings nothing to your copy, a line says so, and the key beside the Guide's title shows that version."],
+  ["8.61", "Your app library carries Phaistos 3.55, whose Babylon has the same golden tripods and living fire.", "master"],
   ["8.60", "Walk in Babylon, on the Quiet Screen, now opens the whole city, made anew, to walk through by Day and by Night: the blue Ishtar Gate with its bulls and dragons, the Processional Way, the river and its quay, the hanging gardens and the great temple tower, Etemenanki. Its Places key takes you to each of them. The sky is a real photographed sky whose clouds drift, change their shape and break up from their edges; by Night the moon lights them. Where 3D cannot be drawn, a still of the city by Day or by Night is shown.", "master"],
   ["8.60", "Your app library carries Phaistos 3.54, whose Quiet Screen opens the same new Babylon.", "master"],
   ["8.59", "The Quiet Screen has a new place across the water: La Citadelle, the great fortress of northern Haiti, on the real shape of its mountain (made from NASA's public survey of the ground's heights), by Day and by Night, with the forest on its slopes moving in the wind."],
@@ -939,7 +942,11 @@ var NEW=[
 function hersLine(t){try{return !!(W.IngNotHers&&typeof W.IngNotHers.hers==="function"&&W.IngNotHers.hers(t));}catch(e){return false;}}
 /* 8.19: newest first by its number, part by part (6.9.2 before 6.10), whatever order the lines were written in; lines of one version keep their order */
 function verCmp(a,b){var x=String(a).split("."),y=String(b).split("."),n=Math.max(x.length,y.length);for(var i=0;i<n;i++){var p=+(x[i]||0),q=+(y[i]||0);if(p!==q)return p-q;}return 0;}
-function newNow(){var L=newAll().map(function(x,i){return [x,i];});L.sort(function(a,b){return verCmp(b[0][0],a[0][0])||a[1]-b[1];});return L.map(function(q){return q[0];});}
+/* 8.61: an edition with no line of its own for the version it is says so in one line, so the key beside the Guide's title always shows
+   this copy's own version (8.58 and 8.60 brought lines for the master edition alone, and the gift, full and demo keys showed the one before) */
+function newNow(){var A=newAll(),av="";try{av=String(typeof ING_VERSION!=="undefined"?ING_VERSION:"");}catch(e){av="";}
+  if(/^\d+(\.\d+)*$/.test(av)&&!A.some(function(x){return verCmp(x[0],av)>=0;}))A=A.concat([[av,"Nothing changes in this edition: "+av+" brings parts of Ingenium this edition does not carry."]]);
+  var L=A.map(function(x,i){return [x,i];});L.sort(function(a,b){return verCmp(b[0][0],a[0][0])||a[1]-b[1];});return L.map(function(q){return q[0];});}
 function newAll(){return NEW.filter(function(x){return (x[2]!=="lector"||has("page-lector"))&&(x[2]!=="career"||has("page-career"))&&(x[2]!=="nocareer"||!has("page-career"))&&(x[2]!=="fabrica"||has("page-fabrica"))&&(x[2]!=="nofabrica"||!has("page-fabrica"))&&(x[2]!=="master"||!!W.IngWorkshop)&&(x[2]!=="trouble"||!!W.IngChecks)&&(!W.__ingGuest||!hersLine(x[1]))&&(x[2]!=="desk"||!!W.IngDesk);});}
 function card(id,title,lede){var c=mk("div","card blx-guide");c.id=id;c.appendChild(mk("h3",null,title));if(lede){var p=mk("p","small muted",lede);p.style.marginTop="0";c.appendChild(p);}return c;}
 function dl(rows){var d=mk("dl");rows.forEach(function(r){d.appendChild(mk("dt",null,r[0]));d.appendChild(mk("dd",null,r[1]));});return d;}
