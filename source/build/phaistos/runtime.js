@@ -491,6 +491,52 @@
     while (sb.firstChild) sb.removeChild(sb.firstChild);
     sb.appendChild(goldLogo(Math.round(sb.getBoundingClientRect().width) || 88, "Phaistos"));
   }
+  /* 3.56: PHAISTOS on the door, cast in the Phi's gold and alive (design.css, 3.56): each letter its face, the metal's thickness under it
+     and its place in the hop; the shadow of the whole word on the door; the Phi's own shadow beneath it. Pressed, the letters hop one
+     after another and the Phi bows; the Phi pressed, the letters ripple. Never a <button>: a page's own rules paint every button */
+  function wordmark(mk, phi) {
+    var w = D.createElement("span"); w.className = "phx-wl phx-wl-idle"; w.setAttribute("role", "button"); w.setAttribute("tabindex", "0");
+    w.setAttribute("aria-label", "Phaistos. Press it for fun.");
+    var t = D.createElement("span"); t.className = "phx-wl-tilt"; t.setAttribute("aria-hidden", "true");
+    var cast = D.createElement("span"); cast.className = "phx-wl-cast"; cast.textContent = "PHAISTOS"; t.appendChild(cast);
+    var row = D.createElement("span"); row.className = "phx-wl-row";
+    "PHAISTOS".split("").forEach(function (ch, i) {
+      var l = D.createElement("i"); l.className = "phx-wl-l"; l.style.setProperty("--i", i);
+      var s = D.createElement("b"); s.className = "phx-wl-s"; s.textContent = ch;
+      var f = D.createElement("b"); f.className = "phx-wl-f"; f.textContent = ch;
+      l.appendChild(s); l.appendChild(f); row.appendChild(l);
+    });
+    t.appendChild(row); w.appendChild(t);
+    function play(cls, ms) { if (still()) return; w.classList.remove(cls); void w.offsetWidth; w.classList.add(cls); clearTimeout(w["__" + cls]);
+      w["__" + cls] = setTimeout(function () { w.classList.remove(cls); }, ms); }
+    function bow() { if (!phi || still()) return; phi.classList.remove("phx-fx-bow"); void phi.offsetWidth; phi.classList.add("phx-fx-bow");
+      clearTimeout(phi.__wb); phi.__wb = setTimeout(function () { phi.classList.remove("phx-fx-bow"); }, 1000); }
+    function press() { play("phx-wl-hop", 1300); bow(); try { if (W.IngSound && typeof W.IngSound.play === "function") W.IngSound.play("keys"); } catch (e) {} }
+    w.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") w.classList.add("phx-wl-hov"); });
+    w.addEventListener("pointermove", function (e) {
+      if (e.pointerType !== "mouse" || still()) return; var r = w.getBoundingClientRect(); if (!r.width) return;
+      w.style.setProperty("--ry", (((e.clientX - r.left) / r.width - .5) * 14).toFixed(1) + "deg");
+      w.style.setProperty("--rx", (-((e.clientY - r.top) / r.height - .5) * 18).toFixed(1) + "deg");
+    });
+    w.addEventListener("pointerleave", function () { w.classList.remove("phx-wl-hov", "phx-wl-down"); w.style.setProperty("--rx", "0deg"); w.style.setProperty("--ry", "0deg"); });
+    w.addEventListener("pointerdown", function () { w.classList.add("phx-wl-down"); });
+    w.addEventListener("pointerup", function () { if (!w.classList.contains("phx-wl-down")) return; w.classList.remove("phx-wl-down"); press(); });
+    w.addEventListener("pointercancel", function () { w.classList.remove("phx-wl-down", "phx-wl-hov"); });
+    w.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); press(); } });
+    if (phi) {
+      var ripple = function () { setTimeout(function () { play("phx-wl-ripple", 1100); }, 120); };
+      phi.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") mk.classList.add("phx-phi-hov"); });
+      phi.addEventListener("pointerleave", function () { mk.classList.remove("phx-phi-hov", "phx-phi-down"); });
+      phi.addEventListener("pointerdown", function () { mk.classList.add("phx-phi-down"); });
+      phi.addEventListener("pointerup", function () { mk.classList.remove("phx-phi-down"); ripple(); });
+      phi.addEventListener("pointercancel", function () { mk.classList.remove("phx-phi-down", "phx-phi-hov"); });
+      phi.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") ripple(); });
+    }
+    /* as the door opens, the Phi and then the letters rise into place */
+    if (!still()) { mk.classList.add("phx-wl-rising"); w.classList.add("phx-wl-rise");
+      setTimeout(function () { mk.classList.remove("phx-wl-rising"); w.classList.remove("phx-wl-rise"); }, 2000); }
+    return w;
+  }
   function court() {
     var st = D.getElementById("sioStage"); if (!st) return;
     var head = st.querySelector(".sio-head"); if (!head) return;
@@ -498,7 +544,10 @@
     if (!mk) {
       mk = D.createElement("div"); mk.className = "phx-mark";
       var key = goldLogo(96, "Phaistos. Press it for fun.");
-      mk.appendChild(key); mk.insertAdjacentHTML("beforeend", '<span class="phx-word">Phaistos</span>');   /* the name in the family's serif, as in the top bar */
+      mk.appendChild(key);
+      /* 3.56: the name cast in the Phi's gold and alive (wordmark, above), the Phi's own shadow on the door beneath it */
+      var pc = D.createElement("i"); pc.className = "phx-wl-phicast"; pc.setAttribute("aria-hidden", "true"); mk.appendChild(pc);
+      mk.appendChild(wordmark(mk, key));
       var dy = D.createElement("div"); dy.className = "phx-day"; var h = D.createElement("h1"); h.className = "phx-hello"; var p = D.createElement("p"); p.className = "phx-sub";
       head.insertBefore(mk, head.firstChild); head.appendChild(dy); head.appendChild(h); head.appendChild(p);
     }

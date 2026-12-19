@@ -28,7 +28,8 @@ import base64, gzip, hashlib, io, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import no_purple as NP  # noqa: E402
-VERSION = "3.55"  # (3.20 withdrawn) the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
+import send_gold as SG  # noqa: E402  (3.56: the medallions in the Send key's gold)
+VERSION = "3.56"  # (3.20 withdrawn) the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
 LEDE = "Your quiet place on this device to talk, write code and choose the minds that help you."
 # (the lettering a neutral charcoal: a brown-black turned olive by night on the large dark surfaces it also coloured)
 INK, INK2, INK3, SHADE = "#252525", "#555452", "#868480", "60,50,30"
@@ -1009,6 +1010,9 @@ def build(gift, out, key="phi", log=print):
         raw = open(os.path.join(rd, f), "rb").read()
         if re.search(r"_n\.webp$", f):
             raw = navy_enamel(raw)       # 3.8: a medallion's face by night is navy enamel, never black
+        g = re.match(r"(?:emblem|house)_[A-Za-z]+(_b|_n|_bn)?\.webp$", f)
+        if g:   # 3.56: the medallions' gold is the Send key's own (send_gold.py): by Day its lit gold, by Night its fire-lit bronze; silver stays silver
+            raw = SG.send_gold(raw, night=bool(g.group(1) and g.group(1).endswith("n")))
         clean = NP.recolour_picture(raw, mime)          # the renders too are read for a stray tinted pixel at an edge
         if clean is not None:
             raw, mime = clean

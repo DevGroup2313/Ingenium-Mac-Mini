@@ -1,9 +1,9 @@
 {
- "_about": "Babylon, live, as Phaistos carries it: its own copy, graded so that it shows no purple. The city grades every colour it draws (in each surface, in its haze, in its tone curve and in a last pass over the whole picture) so that no colour in purple's hues reaches the screen, and its two stills (Day and Night) were graded the same way and kept lossless. make_phaistos.py checks the file against this line and puts it beside the page as carried-ing-scene-babylon.txt.",
- "size": 30866903,
- "sha256": "445d5037982c68169ec0fa607be840f2d86dd27dee7cd569869a8a7b91c93b12",
- "gz": 22353500,
- "gz_sha256": "f18be2a3ab87989c356bd166241d8d4a195c3f4e6c3e1c69e0a1cef3ee89f6fb",
+ "_about": "Babylon, live, as Phaistos carries it: its own copy, graded so that it shows no purple. The city grades every colour it draws (in each surface, in its haze, in its tone curve and in a last pass over the whole picture) so that no colour in purple's hues reaches the screen, and its two stills (Day and Night) were graded the same way and kept lossless. make_phaistos.py checks the file against this line and puts it beside the page as carried-ing-scene-babylon.txt. 3.56 (19 December 2026): its city's surfaces in two stacks of pictures, so that Apple's graphics chips can draw it (its one material read 21 textures, and they give a material 16).",
+ "size": 30868684,
+ "sha256": "deb007cc757e12525080240e62f5efa5a3a29e0459b7a2626290d921a43776bc",
+ "gz": 22354131,
+ "gz_sha256": "19e302bcfe15e5c03a64b07a6c60ba0ef7aa9f0b4014d97d8c4faf2f7c9715a1",
  "grade": "nopurple",
  "date": "2026-12-19"
 }

@@ -11,6 +11,8 @@ a bracket); palm trunks with their cut frond bases; wooden doors; windows set de
 computer (N8AO); a calm river and steady lamps by Night; the night horizon no longer blue; a finer picture on phones and tablets; and
 the Places, Day and Night keys in one small capsule.
 
+Ingenium 8.62 and Phaistos 3.56 (19 December 2026): the city is drawn on Apple's devices again. Its one material read 21 textures, and Apple's graphics chips give a material 16, so on a Mac, an iPhone or an iPad the material could not be made and the ground, the walls and the houses were not drawn (the owner saw only the water, the palms and the lamps). Eight of its surfaces now stand in one stack of pictures (a `DataArrayTexture`, its layers `L_PLA` to `L_WOOD`) and their normal maps in a second; the glazed brick keeps its own picture at full size. The material reads 8, and looks the same (checked against 8.61 from the same place: the paving, drawn wholly from the stacks, is the same to the pixel). If any of the city's materials still cannot be made on a device, its still picture is shown instead of a city with parts missing. Check any change for this: no material may read more than 16 textures.
+
 ## What is here
 
 - `web/src/urbs.js`: the city, drawn live with three.js (r187): walking and looking, the Places, Day and Night keys, the photographed

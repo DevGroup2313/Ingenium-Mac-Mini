@@ -282,6 +282,8 @@ const U = {
   /* the floors, each from its own photograph, and each photograph's mean (so the floor's colour is set here, its grain from the picture) */
   tPav: { value: null }, tPavN: { value: null }, tEar: { value: null }, tEarN: { value: null }, tSoi: { value: null }, tSoiN: { value: null },
   tGra: { value: null },
+  /* 8.62: the city's surfaces stacked (cityStacks, below) */
+  tSurf: { value: null }, tSurfN: { value: null },
   uPavM: { value: new THREE.Vector3(1, 1, 1) }, uEarM: { value: new THREE.Vector3(1, 1, 1) }, uSoiM: { value: new THREE.Vector3(1, 1, 1) },
   uGraM: { value: new THREE.Vector3(1, 1, 1) },
   uPavC: { value: new THREE.Vector3(0.392, 0.330, 0.240).multiplyScalar(qn('pk', 1)) }, uEarC: { value: new THREE.Vector3(0.36, 0.28, 0.19) },
@@ -301,7 +303,21 @@ float uNoise(vec3 p) {
              mix(mix(uHash(i + vec3(0, 0, 1)), uHash(i + vec3(1, 0, 1)), f.x), mix(uHash(i + vec3(0, 1, 1)), uHash(i + vec3(1, 1, 1)), f.x), f.y), f.z);
 }`;
 const CITY_HEAD = /* glsl */`
-uniform sampler2D tPla, tPlaN, tLim, tLimN, tBri, tBriN, tGla, tGlaN, tPav, tPavN, tEar, tEarN, tSoi, tSoiN, tGra, tWood, tWoodN;
+/* 8.62 (19 December 2026): the city's surfaces in two stacks of pictures (each picture a layer), their colours in one and their normal maps
+   in the other, and the glazed brick alone at its full size. Each was a texture of its own: with the city's height, its light and its
+   shadow the material read 21, and Apple's graphics chips give a material 16, so on a Mac, an iPhone or an iPad the material could not be
+   made and the city's ground, walls and houses were not drawn at all (the owner's words, 19 December 2026: "it only shows water and a lot
+   of poorly generated trees"). Now it reads 8. */
+uniform highp sampler2DArray tSurf, tSurfN;
+uniform sampler2D tGla, tGlaN;
+#define L_PLA 0.0
+#define L_LIM 1.0
+#define L_BRI 2.0
+#define L_PAV 3.0
+#define L_EAR 4.0
+#define L_SOI 5.0
+#define L_GRA 6.0
+#define L_WOOD 7.0
 uniform vec3 uLimM, uWoodM, uBriM, uPavM, uEarM, uSoiM, uGraM, uPavC, uEarC, uSoiC, uGraC;
 uniform float uNight, uWin, uFlame, uAmb, uAOn;
 const float qn_fall = ${qn('fall', 1).toFixed(3)};
@@ -487,8 +503,8 @@ const CITY_COLOR = /* glsl */`
     float mx = smoothstep(0.30, 0.70, uNoise(vW * 0.071 + 3.1));
     vec3 c; vec4 nr;
     if (pave) {
-      c = textureGrad(tPav, b.uv, b.dx, b.dy).rgb / uPavM;
-      nr = textureGrad(tPavN, b.uv, b.dx, b.dy);
+      c = textureGrad(tSurf, vec3(b.uv, L_PAV), b.dx, b.dy).rgb / uPavM;
+      nr = textureGrad(tSurfN, vec3(b.uv, L_PAV), b.dx, b.dy);
       float ao = mix(1.0, nr.b, 0.9);
       /* no two stretches of the walk alike: a slow change of tone, a few slabs a little warmer, as limestone from two beds */
       float sl = uNoise(vec3(floor(vW.x / 1.0), 0.0, floor(vW.z / 1.0)) * 0.73);
@@ -508,17 +524,17 @@ const CITY_COLOR = /* glsl */`
       base *= 1.0 - 0.32 * stn;
       gNs = 0.85 * (1.0 - 0.6 * dr);
     } else if (soil) {
-      vec3 s1 = textureGrad(tSoi, b.uv, b.dx, b.dy).rgb, s2 = textureGrad(tSoi, u2, d2x, d2y).rgb;
-      nr = mix(textureGrad(tSoiN, b.uv, b.dx, b.dy), textureGrad(tSoiN, u2, d2x, d2y), mx);
+      vec3 s1 = textureGrad(tSurf, vec3(b.uv, L_SOI), b.dx, b.dy).rgb, s2 = textureGrad(tSurf, vec3(u2, L_SOI), d2x, d2y).rgb;
+      nr = mix(textureGrad(tSurfN, vec3(b.uv, L_SOI), b.dx, b.dy), textureGrad(tSurfN, vec3(u2, L_SOI), d2x, d2y), mx);
       vec3 cs = uSoiC * mix(s1, s2, mx) / uSoiM;
       /* the low cover: patches of green over the dark earth, thicker where the bed is wide open */
-      vec3 g = uGraC * textureGrad(tGra, vW.xz / 2.0, dpx.xz / 2.0, dpy.xz / 2.0).rgb / uGraM;
+      vec3 g = uGraC * textureGrad(tSurf, vec3(vW.xz / 2.0, L_GRA), dpx.xz / 2.0, dpy.xz / 2.0).rgb / uGraM;
       float cov = smoothstep(0.42, 0.66, uNoise(vW * 0.55) * 0.7 + uNoise(vW * 2.3) * 0.3);
       base = mix(cs, g, cov * 0.6);
       gNs = 0.7;
     } else {
-      vec3 e1 = textureGrad(tEar, b.uv, b.dx, b.dy).rgb, e2 = textureGrad(tEar, u2, d2x, d2y).rgb;
-      nr = mix(textureGrad(tEarN, b.uv, b.dx, b.dy), textureGrad(tEarN, u2, d2x, d2y), mx);
+      vec3 e1 = textureGrad(tSurf, vec3(b.uv, L_EAR), b.dx, b.dy).rgb, e2 = textureGrad(tSurf, vec3(u2, L_EAR), d2x, d2y).rgb;
+      nr = mix(textureGrad(tSurfN, vec3(b.uv, L_EAR), b.dx, b.dy), textureGrad(tSurfN, vec3(u2, L_EAR), d2x, d2y), mx);
       c = mix(e1, e2, mx) / uEarM;
       /* the photograph's own colour pulled toward the plain's grey-brown silt, so the streets read as the city's dust, not desert */
       float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
@@ -536,12 +552,12 @@ const CITY_COLOR = /* glsl */`
     float hl = dot(base, vec3(0.2126, 0.7152, 0.0722));
     float lw = smoothstep(qn_lw0, qn_lw1, hl);
     BoxUV b = boxUV(vW, dpx, dpy, fN, 2.6);
-    vec3 t = textureGrad(tPla, b.uv, b.dx, b.dy).rgb;
+    vec3 t = textureGrad(tSurf, vec3(b.uv, L_PLA), b.dx, b.dy).rgb;
     float bw = dot(t, vec3(0.2126, 0.7152, 0.0722));
     float v0 = mix(0.80, 1.12, clamp((bw - 0.25) / 0.5, 0.0, 1.0));
     float pv = mix(0.84, 1.06, clamp((uNoise(vW * 0.42) - 0.35) / 0.33, 0.0, 1.0));
     vec3 mudC = base * v0 * pv;
-    vec2 mudN = textureGrad(tPlaN, b.uv, b.dx, b.dy).xy * 2.0 - 1.0;
+    vec2 mudN = textureGrad(tSurfN, vec3(b.uv, L_PLA), b.dx, b.dy).xy * 2.0 - 1.0;
     gT = b.t; gB = b.b;
     vec3 limC = mudC; vec2 limN = mudN;
     if (lw > 0.0) {
@@ -550,8 +566,8 @@ const CITY_COLOR = /* glsl */`
       const mat2 RT = mat2(0.8, 0.6, -0.6, 0.8);
       vec2 u2 = RT * l1.uv * 0.47 + vec2(0.29, 0.61), d2x = RT * l1.dx * 0.47, d2y = RT * l1.dy * 0.47;
       float mx = smoothstep(0.32, 0.68, uNoise(vW * 0.09 + 5.7));
-      vec3 c = mix(textureGrad(tLim, l1.uv, l1.dx, l1.dy).rgb, textureGrad(tLim, u2, d2x, d2y).rgb, mx) / uLimM;
-      vec4 n1 = textureGrad(tLimN, l1.uv, l1.dx, l1.dy), n2 = textureGrad(tLimN, u2, d2x, d2y);
+      vec3 c = mix(textureGrad(tSurf, vec3(l1.uv, L_LIM), l1.dx, l1.dy).rgb, textureGrad(tSurf, vec3(u2, L_LIM), d2x, d2y).rgb, mx) / uLimM;
+      vec4 n1 = textureGrad(tSurfN, vec3(l1.uv, L_LIM), l1.dx, l1.dy), n2 = textureGrad(tSurfN, vec3(u2, L_LIM), d2x, d2y);
       /* the wash is worn in some stretches and low on the wall (rain, splash, carts); elsewhere it holds, even and pale */
       float wz = clamp(smoothstep(0.42, 0.78, uNoise(vW * 0.11 + 1.3)) + (1.0 - smoothstep(0.3, 2.2, vFoot)) * 0.7, 0.0, 1.0);
       float k = qn_lk * (0.28 + 0.72 * wz);
@@ -569,20 +585,20 @@ const CITY_COLOR = /* glsl */`
     float fall = smoothstep(0.79 - 0.07 * low, 0.82 - 0.07 * low, fl) * qn_fall * (1.0 - lw);
     if (fall > 0.0) {
       BoxUV bb = boxUV(vW, dpx, dpy, fN, 2.4);
-      vec3 mb = textureGrad(tBri, bb.uv, bb.dx, bb.dy).rgb;
+      vec3 mb = textureGrad(tSurf, vec3(bb.uv, L_BRI), bb.dx, bb.dy).rgb;
       float ml = dot(mb, vec3(0.2126, 0.7152, 0.0722));
       vec3 mud = base * (0.72 + 0.5 * (ml - 0.25)) * vec3(1.0, 0.93, 0.84);
       base = mix(base, mud, fall);
-      gNm = mix(gNm, textureGrad(tBriN, bb.uv, bb.dx, bb.dy).xy * 2.0 - 1.0, fall); gNs = mix(gNs, 0.9, fall);
+      gNm = mix(gNm, textureGrad(tSurfN, vec3(bb.uv, L_BRI), bb.dx, bb.dy).xy * 2.0 - 1.0, fall); gNs = mix(gNs, 0.9, fall);
     }
     wall = 1.0;
   } else if (gK == 2) {
     /* baked brick (the walls, the quay, the tower): the brick's own colour, faded, brightened, under the part's tint */
     BoxUV b = boxUV(vW, dpx, dpy, fN, 2.8);
-    vec3 t = textureGrad(tBri, b.uv, b.dx, b.dy).rgb / uBriM;
+    vec3 t = textureGrad(tSurf, vec3(b.uv, L_BRI), b.dx, b.dy).rgb / uBriM;
     float l = dot(t, vec3(0.2126, 0.7152, 0.0722));
     base *= mix(vec3(l), t, 0.5) * qn_bk * (0.95 + 0.08 * uHash(floor(vW * 0.21)));
-    gNm = textureGrad(tBriN, b.uv, b.dx, b.dy).xy * 2.0 - 1.0; gNs = 0.8; gT = b.t; gB = b.b;
+    gNm = textureGrad(tSurfN, vec3(b.uv, L_BRI), b.dx, b.dy).xy * 2.0 - 1.0; gNs = 0.8; gT = b.t; gB = b.b;
     wall = 1.0;
   } else if (gK == 3) {
     /* the Ishtar Gate's glazed bricks: a tile of twelve metres laid by box projection (babylon7's mat_glaze) */
@@ -608,8 +624,8 @@ const CITY_COLOR = /* glsl */`
        painted its doors a bright blue; wood was dear in Babylon and the doors of its houses were most likely bare, so they are bare
        here, grey-brown and weathered, no two alike, the beams a little darker */
     BoxUV b = boxUV(vW, dpx, dpy, fN, 1.0);
-    vec3 t = textureGrad(tWood, b.uv, b.dx, b.dy).rgb / uWoodM;
-    vec4 nr = textureGrad(tWoodN, b.uv, b.dx, b.dy);
+    vec3 t = textureGrad(tSurf, vec3(b.uv, L_WOOD), b.dx, b.dy).rgb / uWoodM;
+    vec4 nr = textureGrad(tSurfN, vec3(b.uv, L_WOOD), b.dx, b.dy);
     bool paint = base.b > base.r * 1.2;
     float hs = uHash(floor(vW * 0.6) + 0.5);
     vec3 tint = paint ? mix(vec3(0.30, 0.26, 0.21), vec3(0.42, 0.38, 0.33), hs) : base * vec3(0.92, 0.86, 0.80);
@@ -1621,16 +1637,34 @@ async function build() {
     t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.needsUpdate = true;
     return t;
   };
-  U.tPla.value = tex(ims.pla, true); U.tPlaN.value = tex(ims.plaN, false);
-  U.tLim.value = tex(ims.lim, true); U.tLimN.value = tex(ims.limN, false);
   U.tTrunk.value = tex(ims.trunk, true); U.tTrunkN.value = tex(ims.trunkN, false);
-  U.tWood.value = tex(ims.wood, true); U.tWoodN.value = tex(ims.woodN, false);
-  U.tBri.value = tex(ims.bri, true); U.tBriN.value = tex(ims.briN, false);
   U.tGla.value = tex(ims.gla, true); U.tGlaN.value = tex(ims.glaN, false);
-  U.tPav.value = tex(ims.pav, true); U.tPavN.value = tex(ims.pavN, false);
-  U.tEar.value = tex(ims.ear, true); U.tEarN.value = tex(ims.earN, false);
-  U.tSoi.value = tex(ims.soi, true); U.tSoiN.value = tex(ims.soiN, false);
-  U.tGra.value = tex(ims.gra, true);
+  /* 8.62: the other eight surfaces in one stack, and their normal maps in a second (the grass has none: a flat one stands in its layer),
+     in the order of the material's layers (L_PLA to L_WOOD); each picture laid in at the stack's size, turned as a texture of its own
+     was (its rows from the foot up), so the city looks exactly as before */
+  const stack = (list, srgb) => {
+    const S = 1024, n = list.length, data = new Uint8Array(S * S * 4 * n);
+    const cv = document.createElement('canvas'); cv.width = cv.height = S;
+    const cx = cv.getContext('2d', { willReadFrequently: true });
+    list.forEach((im, i) => {
+      if (im) {
+        cx.setTransform(1, 0, 0, -1, 0, S); cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = 'high';
+        cx.clearRect(0, 0, S, S); cx.drawImage(im, 0, 0, S, S); cx.setTransform(1, 0, 0, 1, 0, 0);
+        data.set(cx.getImageData(0, 0, S, S).data, i * S * S * 4);
+      } else {
+        const c = srgb ? [200, 200, 200, 255] : [128, 128, 255, 255];
+        for (let k = i * S * S * 4, e = k + S * S * 4; k < e; k += 4) { data[k] = c[0]; data[k + 1] = c[1]; data[k + 2] = c[2]; data[k + 3] = c[3]; }
+      }
+    });
+    const t = new THREE.DataArrayTexture(data, S, S, n);
+    t.format = THREE.RGBAFormat; t.type = THREE.UnsignedByteType;
+    t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+    t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = ANISO;
+    t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.needsUpdate = true;
+    return t;
+  };
+  U.tSurf.value = stack([ims.pla, ims.lim, ims.bri, ims.pav, ims.ear, ims.soi, ims.gra, ims.wood], true);
+  U.tSurfN.value = stack([ims.plaN, ims.limN, ims.briN, ims.pavN, ims.earN, ims.soiN, null, ims.woodN], false);
   for (const [k, u] of [['lim', U.uLimM], ['wood', U.uWoodM], ['bri', U.uBriM], ['pav', U.uPavM], ['ear', U.uEarM], ['soi', U.uSoiM], ['gra', U.uGraM]]) if (ims[k]) u.value.copy(meanOf(ims[k]));
   await nextFrame();
   /* the city: 23 meshes of one material */
@@ -1883,6 +1917,8 @@ async function build() {
     applyLook(look, true);
     await renderer.compileAsync(scene, camera);
   } catch (e) { applyLook(look, true); }
+  /* 8.62: if any of the city's materials could not be made on this device, its picture is shown, never a city with parts missing */
+  try { if ((renderer.info.programs || []).some(pr => pr && pr.diagnostics && pr.diagnostics.runnable === false)) return useStill('none'); } catch (e) { /* no record */ }
   makeComposer();
   scene.fog.color.copy(composer ? LOOKS[look].fogLin : LOOKS[look].fog);
   progress(1, 'Ready');
