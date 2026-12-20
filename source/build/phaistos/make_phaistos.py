@@ -29,7 +29,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import no_purple as NP  # noqa: E402
 import send_gold as SG  # noqa: E402  (3.56: the medallions in the Send key's gold)
-VERSION = "3.56"  # (3.20 withdrawn) the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
+VERSION = "3.57"  # (3.20 withdrawn) the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
 LEDE = "Your quiet place on this device to talk, write code and choose the minds that help you."
 # (the lettering a neutral charcoal: a brown-black turned olive by night on the large dark surfaces it also coloured)
 INK, INK2, INK3, SHADE = "#252525", "#555452", "#868480", "60,50,30"
@@ -1218,16 +1218,18 @@ def build(gift, out, key="phi", log=print):
     # and that is the page whose fingerprint is printed (BUILD_INFO's), as every Phaistos build before 3.47 printed its one page's
     import carried as CR   # noqa: E402  (source/build/carried.py: the same code as tools/carried.py in each Phaistos repository, whose words name no other app)
     rep, files = CR.split(s, base=os.path.join(HERE, "scenes"))
-    if [n for n, _ in files] != ["carried-ing-scene-babylon.txt"]:
-        sys.exit("make_phaistos.py: the page would carry beside it %s, not the street alone" % [n for n, _ in files])
+    # 3.57: and the Quiet Screen's flowers (their pictures, ing-scene-qsc-flowers), beside the page too: the page alone would pass
+    # GitHub's limit for one file with them inside it
+    if sorted(n for n, _ in files) != ["carried-ing-scene-babylon.txt", "carried-ing-scene-qsc-flowers.txt"]:
+        sys.exit("make_phaistos.py: the page would carry beside it %s, not the street and the flowers alone" % [n for n, _ in files])
     if len(rep.encode("utf-8")) > 100 * 1000 * 1000:
         sys.exit("make_phaistos.py: the page alone is %d bytes, too near GitHub's limit for one file" % len(rep.encode("utf-8")))
     whole = CR.whole(rep, dict(files))
     open(out, "w", encoding="utf-8").write(rep)
     CR.write(os.path.dirname(os.path.abspath(out)), files)
     h = hashlib.sha256(whole.encode("utf-8")).hexdigest()
-    log("  the page %d bytes, with the street beside it (%s, %d bytes); made whole, %d bytes"
-        % (len(rep.encode("utf-8")), files[0][0], len(files[0][1]), len(whole.encode("utf-8"))))
+    log("  the page %d bytes, with beside it %s; made whole, %d bytes"
+        % (len(rep.encode("utf-8")), ", ".join("%s (%d bytes)" % (n, len(t)) for n, t in files), len(whole.encode("utf-8"))))
     print("Phaistos %s from the Gift edition of Ingenium %s: %s, %d bytes whole, sha256 %s, logo %s" % (VERSION, v, out, len(whole.encode("utf-8")), h, L["name"]))
     return h
 
