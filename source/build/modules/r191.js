@@ -28,7 +28,8 @@ var MAX=12,SHOW=14;
 function kept(){if(!Array.isArray(state.cxKept))state.cxKept=[];return state.cxKept;}
 function idOf(c){return String(c.provider||"")+"|"+String((c.base||"")).replace(/\/+$/,"").toLowerCase();}
 function host(b){try{return new URL(b).host;}catch(e){return "";}}
-function label(k){var n=NAME[k.provider]||k.provider;if((k.provider==="openai-compat"||k.provider==="ollama-lan")&&host(k.base))n+=" · "+host(k.base);return n;}
+function label(k){if(k&&k.provider==="ingenium"){try{var s0=window.IngSib&&window.IngSib.label(k);if(s0)return s0;}catch(e){}}
+  var n=NAME[k.provider]||k.provider;if((k.provider==="openai-compat"||k.provider==="ollama-lan")&&host(k.base))n+=" · "+host(k.base);return n;}
 /* Claude's model names as Anthropic writes them: claude-opus-5-5 is Claude Opus 5.5. 6.9.9, her words (3 November 2026): "I want you to
    remove the dashes from the Claude models name, they should be written normally": every page now writes them so (window.ingModelLabel),
    the older names too (claude-3-5-sonnet-20241022 is Claude 3.5 Sonnet), and through OpenRouter or Bedrock (anthropic/claude-...).

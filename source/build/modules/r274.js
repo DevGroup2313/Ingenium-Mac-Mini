@@ -174,6 +174,9 @@ function base(addr){try{if(typeof W.lkBase==="function")return W.lkBase(addr);}c
 function codeOf(c){try{if(typeof W.lkCode==="function")return W.lkCode(c);}catch(e){}return String(c||"").toUpperCase().replace(/[^A-Z0-9]/g,"").replace(/^(.{4})(.+)$/,"$1-$2");}
 function merge(){var out=[],seen={};[].slice.call(arguments).forEach(function(l){(l||[]).forEach(function(b){b=String(b||"").replace(/\/v1\/?$/,"").replace(/\/+$/,"");if(b&&/^http:\/\//.test(b)&&!seen[b]){seen[b]=1;out.push(b);}});});return out.slice(0,10);}
 function hostOf(b){return String(b||"").replace(/^http:\/\//,"").replace(/:17860$/,"");}
+/* 8.65 (r449): a lender that is the other app of the family is named as that app ("Phaistos on this computer") */
+function nm(comp){try{var n=W.IngSib&&typeof W.IngSib.compName==="function"?W.IngSib.compName(comp):"";if(n)return n;}catch(e){}return (comp&&comp.name)||"Your computer";}
+function sibOf(comp){try{return !!(W.IngSib&&typeof W.IngSib.isSib==="function"&&W.IngSib.isSib(comp));}catch(e){return false;}}
 function active(){try{var c=W.state.cloud||{},src=typeof W.chatSource==="function"?W.chatSource():W.state.chatSource;if(src!=="cloud"||!c.on||c.provider!=="ingenium")return null;
   if(c.lendId&&byId(c.lendId))return byId(c.lendId);var b=String(c.base||"").replace(/\/v1$/,"");return comps().filter(function(x){return x.base===b||(x.addrs||[]).indexOf(b)>=0;})[0]||null;}catch(e){return null;}}
 /* a computer paired before 6.81 (R74's Connect) is kept as one of hers */
@@ -231,6 +234,7 @@ function pair(addr,code,known,ask){var b=base(addr),c=ask?"":codeOf(code),h0=nul
       comp.name=String((p0&&p0.computer)||h0.computer||comp.name||"Your computer").slice(0,60);comp.kind=ICON[(p0&&p0.kind)||h0.kind]?((p0&&p0.kind)||h0.kind):(comp.kind||"laptop");
       comp.code=c||"ASKD-SEAL";comp.base=b;comp.runs=h0.runs?1:0;   /* 7.70: asked, sealed: no code (its requests go sealed, without one) */   /* 7.31: it runs Fabrica's jobs for her devices */
       comp.addrs=merge([b],comp.addrs,((p0&&p0.addresses)||h0.addresses||[]).map(base));comp.pair=h0.pair?1:0;
+      if(h0.name)comp.app=String(h0.name).slice(0,40);if(/^http:\/\/(?:127\.0\.0\.1|localhost)(?::\d+)?$/i.test(b))comp.here=1;
       comp.models=list.map(function(m){return m.name;}).slice(0,60);comp.info=infoOf(list);if(!comp.model||comp.models.indexOf(comp.model)<0)comp.model=bestOf(list);
       delete comp.removed;comp.at=Date.now();OK[comp.id]=Date.now();setSt(comp.id,"ok");save();return comp;},function(e){throw new Error(e&&e.status?why(e,b):String(e&&e.message||e));});}
 
@@ -254,10 +258,11 @@ function reach(comp){var list=merge([comp.base],comp.addrs),i=0;
   return next();}
 function check(comp,opt){opt=opt||{};if(!comp)return Promise.resolve(false);if(CHK[comp.id])return CHK[comp.id];var id=comp.id;
   if(!ST[id]||ST[id].s!=="ok"||opt.loud)setSt(id,"re");
-  var p=reach(comp).then(function(r){if(r||!opt.find||!canFind())return r;return find().then(function(list){var f=list.filter(function(x){return x.id&&x.id===comp.id;})[0];
+  var p=reach(comp).then(function(r){if(r||!W.IngSib||typeof W.IngSib.reachHere!=="function")return r;return W.IngSib.reachHere(comp);})
+    .then(function(r){if(r||!opt.find||!canFind())return r;return find().then(function(list){var f=list.filter(function(x){return x.id&&x.id===comp.id;})[0];
         if(!f)return null;comp.addrs=merge(comp.addrs,[base(f.address)],(f.addresses||[]).map(base));return reach(comp);});})
     .then(function(r){if(!r){setSt(id,"away");return false;}
-      var was=comp.base;comp.base=r.b;comp.addrs=merge([r.b],comp.addrs,(r.h.addresses||[]).map(base));if(r.h.computer)comp.name=String(r.h.computer).slice(0,60);if(r.h.kind&&ICON[r.h.kind])comp.kind=r.h.kind;comp.pair=r.h.pair?1:0;comp.runs=r.h.runs?1:0;
+      var was=comp.base;comp.base=r.b;comp.addrs=merge([r.b],comp.addrs,(r.h.addresses||[]).map(base));if(r.h.computer)comp.name=String(r.h.computer).slice(0,60);if(r.h.kind&&ICON[r.h.kind])comp.kind=r.h.kind;comp.pair=r.h.pair?1:0;comp.runs=r.h.runs?1:0;if(r.h.name)comp.app=String(r.h.name).slice(0,40);
       if(r.h.id&&/^addr:/.test(comp.id)&&!byId(r.h.id)){if(W.state.cloud&&W.state.cloud.lendId===comp.id)W.state.cloud.lendId=r.h.id;comp.id=r.h.id;}
       if(r.h.lends===false){setSt(comp.id,"off");save();return false;}
       return models(r.b,comp.code).then(function(list){comp.models=list.map(function(m){return m.name;}).slice(0,60);comp.info=infoOf(list);delete comp.removed;OK[comp.id]=Date.now();
@@ -268,22 +273,22 @@ function check(comp,opt){opt=opt||{};if(!comp)return Promise.resolve(false);if(C
 /* the chat's connection follows the computer to its new address */
 function follow(comp,was){try{var c=W.state.cloud||{};if(c.provider!=="ingenium")return;var b=String(c.base||"").replace(/\/v1$/,"");
   if(c.lendId===comp.id||b===was||(comp.addrs||[]).indexOf(b)>=0){c.base=comp.base+"/v1";c.addr=hostOf(comp.base)+(/:\d+$/.test(hostOf(comp.base))?"":"");c.key=comp.code;c.lendId=comp.id;c.computer=comp.name;
-    c.models=(comp.models||[]).slice();c.info=comp.info||c.info;try{W.lkSyncCx();}catch(e){}}}catch(e){}}
+    c.models=(comp.models||[]).slice();c.info=comp.info||c.info;if(comp.app)c.app=comp.app;try{W.lkSyncCx();}catch(e){}}}catch(e){}}
 
 /* ---------- who answers: this device, each paired computer, each connected service, side by side ---------- */
 function repaintChat(){try{W.paintSrc();}catch(e){}try{W.paintChatTop();}catch(e){}try{W.renderEngineCtl();}catch(e){}try{W.lkSyncCx();}catch(e){}try{if(W.IngConnections)W.IngConnections.paint();}catch(e){}}
-function use(comp,model){if(!comp)return;if(ST[comp.id]&&ST[comp.id].s==="code"){toast("Type "+comp.name+"'s code first, once.");return;}
+function use(comp,model){if(!comp)return;if(ST[comp.id]&&ST[comp.id].s==="code"){toast("Type "+nm(comp)+"'s code first, once.");return;}
   try{if(W.IngConnections&&W.IngConnections.remember)W.IngConnections.remember();}catch(e){}   /* the service in use is kept, one press away */
   var c=W.state.cloud||{};if(c.provider&&c.provider!=="ingenium"){try{W.state.cloudPrev=JSON.parse(JSON.stringify(c));}catch(e){}}
   var m=model&&comp.models.indexOf(model)>=0?model:(comp.model&&comp.models.indexOf(comp.model)>=0?comp.model:(comp.models[0]||""));comp.model=m;
-  W.state.cloud={provider:"ingenium",base:comp.base+"/v1",key:comp.code,model:m,models:(comp.models||[]).slice(),info:comp.info||{},on:true,computer:comp.name,addr:hostOf(comp.base),lendId:comp.id};
+  W.state.cloud={provider:"ingenium",base:comp.base+"/v1",key:comp.code,model:m,models:(comp.models||[]).slice(),info:comp.info||{},on:true,computer:comp.name,addr:hostOf(comp.base),lendId:comp.id,app:comp.app||""};
   W.state.chatSource="cloud";try{var cc=W.curChat();if(cc)cc.cx={source:"cloud"};}catch(e){}save();repaintChat();paint();
-  toast((m||"Its model")+" on "+comp.name+" answers your chats.");if(!OK[comp.id]||Date.now()-OK[comp.id]>60000)check(comp,{find:true});}
+  toast((m||"Its model")+(sibOf(comp)?" in ":" on ")+nm(comp)+" answers your chats.");if(!OK[comp.id]||Date.now()-OK[comp.id]>60000)check(comp,{find:true});}
 function useDevice(){W.state.chatSource="local";try{var cc=W.curChat();if(cc)cc.cx={source:"local"};}catch(e){}save();repaintChat();paint();toast("This device's own model answers. Your computers stay paired.");}
 function useKept(k){try{W.IngConnections.use(k,k.model);}catch(e){}paint();}
 function localName(){try{var m=(W.state.models||[]).filter(function(x){return x.id===W.state.activeModelId;})[0];return m?(m.customName||m.name||""):"";}catch(e){return "";}}
 function forget(comp){var a=comps(),i=a.indexOf(comp);if(i<0)return;a.splice(i,1);if(active()===comp||(W.state.cloud&&W.state.cloud.lendId===comp.id)){W.state.chatSource="local";if(W.state.cloud)W.state.cloud.on=false;}
-  save();repaintChat();paint();toast("This device forgot "+comp.name+". Pair again with its code.");}
+  save();repaintChat();paint();toast("This device forgot "+nm(comp)+". Pair again with its code.");}
 
 /* ---------- before a message: a computer that has not answered for a minute is found first ---------- */
 var SENDING=false;
@@ -304,7 +309,7 @@ function lensEl(name,comp,on){var b=mk("button","ld-lens mr-pop");b.type="button
   var col=colorOf(name);if(col){b.style.setProperty("--lc",col[0]);b.style.setProperty("--lc2",col[1]);b.style.setProperty("--lc3",col[2]);}
   var inf=comp&&comp.info?comp.info[name]:null;b.append(g,mk("b",null,short(name)));if(inf&&(inf.size||inf.advice)){var sm=mk("small",null,[inf.size?gb(inf.size):"",inf.advice&&W.lkAdvWord?W.lkAdvWord(inf.advice):""].filter(Boolean).join(" · "));b.appendChild(sm);}
   b.classList.toggle("on",!!on);b.setAttribute("aria-pressed",on?"true":"false");b.title=name;
-  if(comp){b.setAttribute("aria-label","Use "+name+" from "+comp.name);b.addEventListener("click",function(){use(comp,name);});}
+  if(comp){b.setAttribute("aria-label","Use "+name+" from "+nm(comp));b.addEventListener("click",function(){use(comp,name);});}
   else{b.setAttribute("aria-label",name+", lent by this computer");b.addEventListener("click",function(){toast(name+" is one of the models this computer lends.");});}
   return b;}
 function short(n){n=String(n||"");return n.length>22?n.slice(0,21)+"…":n;}
@@ -358,14 +363,14 @@ function codeRow(id,label,onPair){var w=mk("div","ld-code mr-c3 mr-pop");var lab
   if(UI.err[id])w.appendChild(mk("p","ld-err",UI.err[id]));return w;}
 function doPair(id,addr,code,known){if(UI.busy[id])return;UI.busy[id]=1;delete UI.err[id];paint();
   pair(addr,code,known).then(function(comp){delete UI.busy[id];delete UI.code[id];UI.adding=false;UI.addr="";FIND.list=(FIND.list||[]).filter(function(x){return x.id!==comp.id&&base(x.address)!==comp.base;});
-      paint();toast("Paired. This "+(me().name||"device")+" remembers "+comp.name+" and finds it again by itself.");if(!active())use(comp,comp.model);},
+      paint();toast("Paired. This "+(me().name||"device")+" remembers "+nm(comp)+" and finds it again by itself.");if(!active())use(comp,comp.model);},
     function(e){delete UI.busy[id];UI.err[id]=String(e&&e.message||e);paint();});}
 function borrowerCol(col){var d=me(),head=mk("div","ld-head");head.append(coin(d.kind),mk("h3",null,d.name||"This device"));col.append(mk("div","ld-eye"),head);col.firstChild.innerHTML="<b>Uses its computers' models</b>This "+(KIND_WORD[d.kind]||"device");
   var act=active();
   comps().forEach(function(comp){var s=(ST[comp.id]||{}).s||"",box=mk("div","ld-comp mr-c3 mr-pop");box.setAttribute("data-lean",".5");box.setAttribute("data-comp",comp.id);   /* 7.70 (r361): its colour */var h=mk("div","ld-comp-h"),tx=mk("div");
-    tx.append(mk("b",null,comp.name),mk("small",null,plural((comp.models||[]).length,"model","models")+" · "+(KIND_WORD[comp.kind]||"computer")));h.append(coin(comp.kind,true),tx,key("Forget","",function(){forget(comp);},"Forget "+comp.name));box.appendChild(h);
+    tx.append(mk("b",null,nm(comp)),mk("small",null,plural((comp.models||[]).length,"model","models")+" · "+(KIND_WORD[comp.kind]||"computer")));h.append(coin(comp.kind,true),tx,key("Forget","",function(){forget(comp);},"Forget "+nm(comp)));box.appendChild(h);
     var r=mk("div","ld-row");r.appendChild(chip(comp));if(W.IngSealing)W.IngSealing.markComp(r,comp,function(){doPair(comp.id,comp.base,comp.code,comp.id);});/* 7.37 (r319) */if(s==="away"||s==="off")r.appendChild(key("Look again","",function(){check(comp,{find:true,loud:true});}));box.appendChild(r);
-    if(s==="code")box.appendChild(codeRow(comp.id,"Type the code "+comp.name+" shows (Settings, Your devices). You type it once.",function(v){doPair(comp.id,comp.base,v,comp.id);}));
+    if(s==="code")box.appendChild(codeRow(comp.id,"Type the code "+nm(comp)+" shows (Settings, Your devices). You type it once.",function(v){doPair(comp.id,comp.base,v,comp.id);}));
     else if((comp.models||[]).length){var ls=mk("div","ld-lenses");comp.models.slice(0,12).forEach(function(n){ls.appendChild(lensEl(n,comp,act===comp&&(W.state.cloud||{}).model===n));});box.appendChild(ls);}
     col.appendChild(box);});
   /* adding a computer */
@@ -391,7 +396,7 @@ function borrowerCol(col){var d=me(),head=mk("div","ld-head");head.append(coin(d
   var who=mk("div","ld-plate mr-c3 mr-pop");who.appendChild(mk("div","ld-lbl","Who answers your chats (also in the top bar, on every page)"));var wl2=mk("div","ld-who");
   var src=(typeof W.chatSource==="function"?W.chatSource():W.state.chatSource),cl=W.state.cloud||{};
   var dv=key("","",useDevice);dv.append(svgSpan(d.kind),D.createTextNode("This "+(KIND_WORD[d.kind]||"device")),mk("small",null,localName()||"its own model"));dv.setAttribute("aria-pressed",src!=="cloud"?"true":"false");wl2.appendChild(dv);
-  comps().forEach(function(comp){var b=key("","",function(){use(comp,comp.model);});b.append(svgSpan(comp.kind),D.createTextNode(comp.name),mk("small",null,comp.model||"choose a model above"));b.setAttribute("aria-pressed",act===comp?"true":"false");wl2.appendChild(b);});
+  comps().forEach(function(comp){var b=key("","",function(){use(comp,comp.model);});b.append(svgSpan(comp.kind),D.createTextNode(nm(comp)),mk("small",null,comp.model||"choose a model above"));b.setAttribute("aria-pressed",act===comp?"true":"false");wl2.appendChild(b);});
   var kept=[];try{kept=(W.IngConnections&&W.IngConnections.kept())||[];}catch(e){}
   kept.filter(function(k){return k&&k.provider&&k.provider!=="ingenium";}).slice(0,4).forEach(function(k){var b=key("","",function(){useKept(k);});var lab2="";try{lab2=W.IngConnections.label(k);}catch(e){lab2=k.provider;}
     var on=src==="cloud"&&cl.on&&cl.provider===k.provider&&String(cl.base||"").replace(/\/+$/,"").toLowerCase()===String(k.base||"").replace(/\/+$/,"").toLowerCase();
@@ -426,7 +431,7 @@ function pop(){var p=$("waPop");return p&&!p.hidden?p:null;}
 function menuSection(p){if(!p||p.querySelector(".ld-sec")||!comps().length)return;var sec=mk("div","ld-sec");sec.setAttribute("role","group");sec.setAttribute("aria-label","Your computers' models");
   sec.appendChild(mk("div","tl-h","Your computers"));sec.appendChild(mk("p","tl-say","Their models, lent over this Wi-Fi. One press to use one."));var list=mk("div","tl-list"),act=active();
   comps().forEach(function(comp){(comp.models||[]).slice(0,4).forEach(function(n){var on=act===comp&&(W.state.cloud||{}).model===n,b=mk("button","tl-row"+(on?" on":""));b.type="button";b.setAttribute("role","menuitem");
-    var ic=mk("span");ic.setAttribute("aria-hidden","true");ic.style.display="inline-grid";ic.innerHTML=svg(comp.kind);var tx=mk("span","tl-txt");tx.append(mk("span",null,short(n)),mk("span","tl-sub",comp.name+((ST[comp.id]||{}).s==="away"?" · not found now":"")));
+    var ic=mk("span");ic.setAttribute("aria-hidden","true");ic.style.display="inline-grid";ic.innerHTML=svg(comp.kind);var tx=mk("span","tl-txt");tx.append(mk("span",null,short(n)),mk("span","tl-sub",nm(comp)+((ST[comp.id]||{}).s==="away"?" · not found now":"")));
     b.append(ic,tx);if(on)b.appendChild(mk("span","tl-on","Answering"));b.addEventListener("click",function(){use(comp,n);var q=pop();if(q){var s=q.querySelector(".ld-sec");if(s)s.remove();menuSection(q);}});list.appendChild(b);});});
   sec.appendChild(list);var after=p.querySelector(".tl-sec");if(after&&after.nextSibling)p.insertBefore(sec,after.nextSibling);else p.appendChild(sec);}
 function watchMenu(){var p=$("waPop");if(!p||p.__r274)return;p.__r274=1;
@@ -442,7 +447,7 @@ function boot(){me();learnMe();adopt();var c=card();if(c){paint();
     if(shell()&&typeof shell().share_status==="function"&&!LP){lenderRefresh();LP=setInterval(function(){var pg=$("page-settings");if(pg&&pg.classList.contains("active")&&card()&&card().offsetParent)lenderRefresh();},10000);}}
   var a=active();if(a)check(a,{find:true});comps().forEach(function(x){if(x!==a)check(x,{find:false});});watchMenu();}
 (function wait(n){if(W.__ingReady===true&&card()){boot();return;}if(n<240)setTimeout(function(){wait(n+1);},500);else if(card())boot();})(0);
-W.IngLend={request:request,found:function(){return (FIND.list||[]).slice();},find:find,me:function(){return me();},repaint:function(){paint();},ask:function(addr,mode,known){return pair(addr,"",known,mode==="offer"?"offer":"use");},hello:function(addr){var b=base(addr);return b?hello(b,6):Promise.reject(new Error("no address"));},state:function(){return {me:me(),computers:comps().map(function(x){return {id:x.id,name:x.name,kind:x.kind,base:x.base,addrs:(x.addrs||[]).slice(),models:(x.models||[]).slice(),model:x.model,runs:x.runs?1:0,status:(ST[x.id]||{}).s||""};}),
+W.IngLend={request:request,found:function(){return (FIND.list||[]).slice();},find:find,me:function(){return me();},repaint:function(){paint();},ask:function(addr,mode,known){return pair(addr,"",known,mode==="offer"?"offer":"use");},hello:function(addr){var b=base(addr);return b?hello(b,6):Promise.reject(new Error("no address"));},state:function(){return {me:me(),computers:comps().map(function(x){return {id:x.id,name:x.name,kind:x.kind,base:x.base,addrs:(x.addrs||[]).slice(),models:(x.models||[]).slice(),model:x.model,runs:x.runs?1:0,status:(ST[x.id]||{}).s||"",app:x.app||"",here:x.here?1:0};}),
     active:(active()||{}).id||null,found:FIND.list,lender:LS};},pair:pair,use:function(id,m){use(byId(id),m);},useDevice:useDevice,check:function(id,o){return check(byId(id),o||{find:true});},find:find,paint:paint,refresh:lenderRefresh,forget:function(id){forget(byId(id));}};
 try{window.__ingParts["p274"]="running";}catch(_){}
 })();

@@ -75,10 +75,21 @@
 .wa-steps li.on{color:var(--accent-deep,var(--accent));border-color:rgba(var(--accent-line-rgb),.7);background:var(--accent-softer)}
 .wa-steps li.done{color:var(--ok,#2f7a55)}
 .wa-lede{font-size:12.5px;color:var(--ink-2);margin:0 0 10px;line-height:1.5}
-.wa-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.wa-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:2px 2px 4px}
 @media (max-width:520px){.wa-grid{grid-template-columns:1fr}}
 .wa-svc{display:flex;gap:9px;align-items:flex-start;text-align:left;padding:9px 10px;border-radius:11px;border:1px solid var(--hairline);background:var(--card-lo,transparent);cursor:pointer;color:var(--ink-1)}
 .wa-svc:hover,.wa-svc:focus-visible{border-color:rgba(var(--accent-line-rgb),.65);background:var(--accent-softer);outline:none}
+/* 8.65, her words (21 December 2026): "I want the providers' cards to get the animated popped out 3D raised upon hover look", then
+   "I don't want the cards popped out 3D at rest, I only want them to be raised 3D upon hover". Each card lies flat at rest and rises
+   under the pointer as the raised cards do (r428's lift: it lifts, leans toward the pointer, and sinks when pressed), no tint on
+   hover; the raised card's own colours by Day and by Night (--mr-keyA, --mr-keyB, --mr-sh-cardhi, --mr-sh-press). */
+.wa-sheet .wa-svc.mr-c3{border:1px solid var(--hairline);border-radius:12px;background:var(--card-lo,transparent);box-shadow:none;
+  transition:transform .5s cubic-bezier(.34,1.3,.64,1),box-shadow .3s ease,border-color .3s ease}
+.wa-sheet .wa-svc.mr-c3:hover{background:var(--card-lo,transparent);border-color:var(--hairline)}
+.wa-sheet .wa-svc.mr-c3.mr-ph,.wa-sheet .wa-svc.mr-c3:focus-visible{border-color:transparent;background:linear-gradient(var(--mr-keyA),var(--mr-keyB));box-shadow:var(--mr-sh-cardhi)}
+@media (hover:hover){.wa-sheet .wa-svc.mr-c3:hover{border-color:transparent;background:linear-gradient(var(--mr-keyA),var(--mr-keyB));box-shadow:var(--mr-sh-cardhi)}}
+.wa-sheet .wa-svc.mr-c3.mr-pd{border-color:transparent;background:linear-gradient(var(--mr-keyA),var(--mr-keyB));box-shadow:var(--mr-sh-press)}
+.wa-sheet .wa-svc.mr-c3:focus-visible{outline:2.5px solid var(--mr-acc);outline-offset:3px}
 .wa-mono{width:30px;height:30px;border-radius:9px;flex:0 0 auto;display:grid;place-items:center;font:800 14px/1 var(--sans);color:#fff;background:var(--accent)}
 .wa-svc.priv .wa-mono{background:var(--ok,#2f7a55)}
 .wa-svc b{display:block;font-size:13px}
@@ -132,7 +143,8 @@ function host(b){try{return new URL(b).host;}catch(e){return "";}}
 function toast(t){try{ingToast(t);}catch(e){}}
 function web(){try{return typeof netMode==="function"&&netMode()==="web";}catch(e){return false;}}
 var SHORT={"anthropic":"Claude","openai":"OpenAI","gemini":"Gemini","moonshot":"Kimi","openrouter":"OpenRouter","ollama-local":"Ollama","ollama-cloud":"Ollama Cloud","lmstudio":"LM Studio","ingenium":"Your other computer"};
-function short(k){var p=k&&k.provider;if(p==="ollama-lan")return "Ollama · "+(host(k.base)||"another computer");if(p==="openai-compat")return host(k.base)||"Another service";return SHORT[p]||String(p||"");}
+function short(k){var p=k&&k.provider;if(p==="ingenium"){try{var s0=W.IngSib&&W.IngSib.short(k);if(s0)return s0;}catch(e){}}
+  if(p==="ollama-lan")return "Ollama · "+(host(k.base)||"another computer");if(p==="openai-compat")return host(k.base)||"Another service";return SHORT[p]||String(p||"");}
 
 /* ---------- the services, as Settings has always listed them ---------- */
 var SVC=[
@@ -144,6 +156,8 @@ var SVC=[
   {p:"ollama-local",n:"Ollama",by:"on this computer",says:"Free models that run on this computer",priv:1,local:1,get:"https://ollama.com/download",site:"ollama.com",mono:"o"},
   {p:"ollama-lan",n:"Ollama",by:"on another computer",says:"A stronger computer on this Wi-Fi answers",priv:1,addr:1,mono:"o",ph:"http://192.168.1.20:11434"},
   {p:"ollama-cloud",n:"Ollama Cloud",by:"Ollama",says:"Large open models on Ollama's servers",key:1,get:"https://ollama.com/settings/keys",site:"ollama.com",mono:"o"},
+  /* 8.65 (r449): the other app of the family (Phaistos in Ingenium, Ingenium in Phaistos), named and lettered by IngSib.svc() */
+  {p:"sibling",n:"",by:"on this computer or at home",says:"",priv:1,sib:1,mono:""},
   {p:"lmstudio",n:"LM Studio",by:"on this computer",says:"The models LM Studio runs on this computer",priv:1,local:1,get:"https://lmstudio.ai",site:"lmstudio.ai",mono:"L"},
   {p:"ingenium",n:"Ingenium",by:"on your other computer",says:"Your other computer lends you its models",priv:1,special:1,mono:"✦"},
   {p:"openai-compat",n:"Another service",by:"of OpenAI's form",says:"Any service with an address of OpenAI's form",addr:1,key:1,keyOpt:1,mono:"…",ph:"https://…/v1"}];
@@ -210,7 +224,8 @@ function paint(){var box=$("modalBox");if(!box||!SH)return;box.classList.remove(
   if(SH.step===1)stepChoose(w);else if(SH.step===2)stepKey(w);else stepPick(w);}
 function stepChoose(w){w.appendChild(mk("p","wa-lede","Who should answer your messages? A service online, with your own key, or a program on this computer or another one at home. Your key stays on this device and goes only to the service you choose."));
   var g=mk("div","wa-grid");
-  SVC.forEach(function(s){var t=btn("wa-svc"+(s.priv?" priv":""),"",function(){choose(s);});t.setAttribute("data-p",s.p);
+  SVC.forEach(function(s){if(s.sib){var sv=null;try{sv=W.IngSib&&W.IngSib.svc();}catch(e){}if(!sv)return;s=Object.assign({},s,sv);}
+    var t=btn("wa-svc mr-c3 mr-pop"+(s.priv?" priv":""),"",function(){choose(s);});t.setAttribute("data-p",s.p);t.setAttribute("data-lean",".6");
     var mo=mk("span","wa-mono",s.mono);mo.setAttribute("aria-hidden","true");t.appendChild(mo);
     var tx=mk("span");var b=mk("b",null,s.n);tx.appendChild(b);tx.appendChild(mk("span","wa-by",s.by));tx.appendChild(mk("span","wa-says",s.says));
     tx.appendChild(mk("span","wa-tag",s.priv?"Private":"Online"));t.appendChild(tx);g.appendChild(t);});
@@ -218,6 +233,7 @@ function stepChoose(w){w.appendChild(mk("p","wa-lede","Who should answer your me
   var L=kept();if(L.length)w.appendChild(mk("p","wa-kept","Already connected: "+L.map(short).join(", ")+". Switch between them from the model key beside the message box, or the top bar."));
   var f=mk("div","wa-foot");f.appendChild(btn("btn ghost","Close",function(){closeModal();}));w.appendChild(f);}
 function choose(s){if(s.special){closeModal();openDevices();return;}
+  if(s.sib){if(W.IngSib)W.IngSib.open();return;}
   SH.svc=s;SH.base=base0(s.p);SH.key="";SH.err="";prefill();SH.step=2;paint();
   if(s.local&&!s.key)connect();   /* a program on this computer: looked for at once */
   setTimeout(function(){var f=D.querySelector(".wa-sheet input");if(f)try{f.focus();}catch(_){}},40);}
