@@ -1046,13 +1046,18 @@ var PLACE3X={angkor:[["lotus4","thLotus"]],thebes:[["wl_blue4","thWlBlue"]],star
 function o4Opts(pid){return (PLACE3X[pid]||[]).filter(function(o){return !!o4Rec(o[0]);});}
 var O4D=null;
 var O4W=false;
+var O4CB=null;
 function o4Rec(id){if(!id)return null;if(O4D===null){var e=document.getElementById("ing-scene-qsc-flowers");
-    /* a page kept beside its parts (a copy served from its folder) fetches the pictures the first time they are wanted */
+    /* a page kept beside its parts (a copy served from its folder) fetches the pictures the first time they are wanted, and the
+       scene is drawn again once they are in */
     if(e&&e.getAttribute("data-defer")&&!(e.textContent||"").replace(/\s+/g,"")){if(!O4W&&typeof window.ingFill==="function"){O4W=true;
-      try{window.ingFill(e.id).then(function(){O4D=null;},function(){O4D={};});}catch(x){O4D={};}}return null;}
+      try{window.ingFill(e.id).then(function(){O4D=null;if(O4CB)O4CB();},function(){O4D={};if(O4CB)O4CB();});}catch(x){O4D={};}}return null;}
     try{O4D=e&&(e.textContent||"").replace(/\s+/g,"")?JSON.parse(e.textContent):{};}catch(x){O4D={};}}return O4D[id]||null;}
+/* while those pictures are on their way the water is left empty: the lantern is not shown for a moment in the flower's place */
+function o4Wait(){if(O4D!==null||!O4W)return false;var e=document.getElementById("ing-scene-qsc-flowers");
+    return !!(e&&e.getAttribute("data-defer")&&!(e.textContent||"").replace(/\s+/g,""));}
 function o3Has(id){return !!o3Rec(id)||!!o4Rec(id);}
-/* how a press is answered (her words, 21 December 2026: "I want the same sound the rocks on the water from the Vesta page makes for
+/* how a press is answered (her words, 20 December 2026: "I want the same sound the rocks on the water from the Vesta page makes for
    the flower in the water"; "I want the flower to sink a little under my finger when I press it and spring back when I let go and I
    also want rings rippling on the water when I press it as well as a secondary effect"): as Vesta's stones answer theirs (Ingenium's
    r291 and r295, Carpe Diem's Vesta), in one of six ways, never the same twice running, every seventh a chain; a preview may give
@@ -2432,6 +2437,7 @@ function Scene(root,stage,H){
     var g=0.6*WX.o;LIN3={k:key,c:{hi:L(pal.skyHi,g),lo:L(pal.skyLo,g),wa:L(pal.water,g*0.5)}};return LIN3.c;}
   /* 4.9: a flower drawn from its path-traced pictures: its leaves on the water, its reflection, the flower (see apply_ob4.py) */
   var O4T={},NOCL=[];for(var i4=0;i4<64;i4++)NOCL.push(-1);
+  O4CB=function(){if(root&&!root.hidden&&(still||!run))once();};
   function o4Pics(id,look){var k=id+"|"+look,P=O4T[k];if(P)return P.ok?P:null;var R=o4Rec(id);if(!R)return null;
     P=O4T[k]={ok:false,bad:false,im:{}};var keys=(look==="day"?["d","dr","pd"]:["n","nr","pn"]).filter(function(q){return !!R[q];}),left=keys.length;
     keys.forEach(function(q){var i=new Image();P.im[q]=i;i.onload=function(){if(--left>0||P.bad)return;P.ok=true;if(root&&!root.hidden&&(still||!run))once();};
@@ -2936,11 +2942,11 @@ function Scene(root,stage,H){
     var dh=Math.min(0.1,Math.max(0,(t-(HV.at||t))/1000));HV.at=t;HV.v=st?HV.to:HV.v+(HV.to-HV.v)*(1-Math.exp(-dh/0.14));if(Math.abs(HV.to-HV.v)<0.004)HV.v=HV.to;
     /* 4.5: the lantern there or not (her choice): it fades out, its glow and its light on the water with it, or comes back */
     /* the thing she chose instead (4.5) fades in once the lantern has gone, and out before another comes or the lantern returns */
-    var o3w=CFG.ob==="place"&&CFG.o3?(dayOn()?CFG.o3.day:CFG.o3.night):"";if(!o3Has(o3w))o3w="";
+    var o3w=CFG.ob==="place"&&CFG.o3?(dayOn()?CFG.o3.day:CFG.o3.night):"",o3p=false;if(!o3Has(o3w)){o3p=!!o3w&&o4Wait();o3w="";}
     var obT=o3w||(OBIDS.indexOf(CFG.ob)>=0?CFG.ob:""),OS=o3w?true:obT?obSprites(obT):null;if(obT&&!OS&&OBS[obT]&&!OBS[obT].bad&&!OBS[obT].cb)OBS[obT].cb=function(){if(root&&!root.hidden&&(still||!run))once();};
     if(OB.cur!==obT){OB.v=st?0:OB.v*Math.exp(-dh/0.18);if(OB.v<0.01){OB.v=0;OB.cur=obT;}}
     var obG=OB.cur===obT&&OS&&LP<0.004?1:0;OB.v=st?obG:OB.v+(obG-OB.v)*(1-Math.exp(-dh/0.35));if(Math.abs(obG-OB.v)<0.004)OB.v=obG;
-    var lpT=(CFG.ob==="lantern"||(CFG.ob==="place"&&!o3w))&&OB.v<0.004?1:0;LP=st?lpT:LP+(lpT-LP)*(1-Math.exp(-dh/0.35));if(Math.abs(lpT-LP)<0.004)LP=lpT;if(LP!==lpT&&OV)OV.force=true;
+    var lpT=(CFG.ob==="lantern"||(CFG.ob==="place"&&!o3w&&!o3p))&&OB.v<0.004?1:0;LP=st?lpT:LP+(lpT-LP)*(1-Math.exp(-dh/0.35));if(Math.abs(lpT-LP)<0.004)LP=lpT;if(LP!==lpT&&OV)OV.force=true;
     var fa=T2-flareAt,pr=(!st||bu)&&fa>=0,flare=pr&&fa<3.2?(1-Math.exp(-fa*14))*Math.exp(-fa*1.5):0,dip=pr&&fa<2.6?Math.sin(fa*TAU/1.5)*Math.exp(-fa*1.7):0;
     var bob=st?0:(0.05*Math.sin(T*TAU/5.8)+0.025*Math.sin(T*TAU/3.7+1.1)),R0=orbR*(0.78+0.22*k),ly=0.86*R0+bob*orbR+(0.05*HV.v-0.12*dip)*R0;
     var tx=st?0:0.07*Math.sin(T*TAU/5.8+1.3),tz=st?0:0.055*Math.sin(T*TAU/4.4+0.2),turn=st?0.4:(T*TAU/140)%TAU;

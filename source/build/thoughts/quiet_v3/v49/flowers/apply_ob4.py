@@ -2,7 +2,7 @@
 
     python3 -I apply_ob4.py IN.html OUT.html RENDER_DIR [id=place,place ...]
 
-Her words (21 December 2026): "The flowers still look fake and cartoonish"; before (20 December): "Please make the flower bigger
+Her words (20 December 2026): "The flowers still look fake and cartoonish"; and before that: "Please make the flower bigger
 and more realistic. I want it refined and sharpened so that it looks like a real flower." So a place's flower is no longer drawn
 live from a model: it is drawn from pictures made by following the light (Blender's Cycles): the petals thin, the light passing
 through them, their veins, the sky and the sun on them, by day; by night the same flower lit from within. For each look three
@@ -117,12 +117,22 @@ rep('return {make:make,load:load,draw:draw,env:env,envPix:envPix,cube:cube};})()
 rep('function o3Has(id){return !!o3Rec(id);}',
     '''var O4D=null;
 var O4W=false;
+var O4CB=null;
 function o4Rec(id){if(!id)return null;if(O4D===null){var e=document.getElementById("ing-scene-qsc-flowers");
-    /* a page kept beside its parts (a copy served from its folder) fetches the pictures the first time they are wanted */
+    /* a page kept beside its parts (a copy served from its folder) fetches the pictures the first time they are wanted, and the
+       scene is drawn again once they are in */
     if(e&&e.getAttribute("data-defer")&&!(e.textContent||"").replace(/\\s+/g,"")){if(!O4W&&typeof window.ingFill==="function"){O4W=true;
-      try{window.ingFill(e.id).then(function(){O4D=null;},function(){O4D={};});}catch(x){O4D={};}}return null;}
+      try{window.ingFill(e.id).then(function(){O4D=null;if(O4CB)O4CB();},function(){O4D={};if(O4CB)O4CB();});}catch(x){O4D={};}}return null;}
     try{O4D=e&&(e.textContent||"").replace(/\\s+/g,"")?JSON.parse(e.textContent):{};}catch(x){O4D={};}}return O4D[id]||null;}
+/* while those pictures are on their way the water is left empty: the lantern is not shown for a moment in the flower's place */
+function o4Wait(){if(O4D!==null||!O4W)return false;var e=document.getElementById("ing-scene-qsc-flowers");
+    return !!(e&&e.getAttribute("data-defer")&&!(e.textContent||"").replace(/\\s+/g,""));}
 function o3Has(id){return !!o3Rec(id)||!!o4Rec(id);}''')
+# ---- the scene's own frame: a place's flower still on its way keeps the lantern away
+rep('var o3w=CFG.ob==="place"&&CFG.o3?(dayOn()?CFG.o3.day:CFG.o3.night):"";if(!o3Has(o3w))o3w="";',
+    'var o3w=CFG.ob==="place"&&CFG.o3?(dayOn()?CFG.o3.day:CFG.o3.night):"",o3p=false;if(!o3Has(o3w)){o3p=!!o3w&&o4Wait();o3w="";}')
+rep('var lpT=(CFG.ob==="lantern"||(CFG.ob==="place"&&!o3w))&&OB.v<0.004?1:0;',
+    'var lpT=(CFG.ob==="lantern"||(CFG.ob==="place"&&!o3w&&!o3p))&&OB.v<0.004?1:0;')
 for oid, places in MAP.items():
     for p in places:
         old = {"citadelle": 'citadelle:{day:"hibiscus",night:"hibiscus_glow"}', "tenochtitlan": 'tenochtitlan:{day:"dahlia2",night:"dahlia2_glow"}',
@@ -180,6 +190,7 @@ rep('''(s?WORDS.stay:(CF.obp||"place")!=="lantern"&&WORDS.breatheNone?WORDS.brea
 # ---- the drawing
 rep('  function o3Draw(id,B,cp,T,dy,st,flare,dt,mw){', r'''  /* 4.9: a flower drawn from its path-traced pictures: its leaves on the water, its reflection, the flower (see apply_ob4.py) */
   var O4T={},NOCL=[];for(var i4=0;i4<64;i4++)NOCL.push(-1);
+  O4CB=function(){if(root&&!root.hidden&&(still||!run))once();};
   function o4Pics(id,look){var k=id+"|"+look,P=O4T[k];if(P)return P.ok?P:null;var R=o4Rec(id);if(!R)return null;
     P=O4T[k]={ok:false,bad:false,im:{}};var keys=(look==="day"?["d","dr","pd"]:["n","nr","pn"]).filter(function(q){return !!R[q];}),left=keys.length;
     keys.forEach(function(q){var i=new Image();P.im[q]=i;i.onload=function(){if(--left>0||P.bad)return;P.ok=true;if(root&&!root.hidden&&(still||!run))once();};
