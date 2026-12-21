@@ -57,7 +57,11 @@ async function open(b, vp) {
     return { layers: c.boxShadow.split(/,(?![^(]*\))/).length, tf: c.transform, onFill: o.backgroundImage, onColor: o.color }; });
   await p.hover('#waPop .tl-row[data-model="m1"]'); await p.waitForTimeout(700);
   const hov = await p.evaluate(() => { const c = getComputedStyle(document.querySelector('#waPop .tl-row[data-model="m1"]')); const m = /matrix3d\(([^)]+)\)/.exec(c.transform); return { lift: m ? +m[1].split(',')[13] : null, layers: c.boxShadow.split(/,(?![^(]*\))/).length }; });
-  ok(look.layers >= 4 && /matrix3d/.test(look.tf) && hov.lift !== null && hov.lift < -2 && hov.layers >= 4, 'each row is a raised key in 3D that lifts under the pointer', { look, hov });
+  // 8.65, her words (14 December 2026): "Instead of the popped out 3D look at rest for the "On this device" section of the Engine panel
+  // from the top bar, I want you to give it my signature raised upon hover popped out 3D look and effect to make it match the rest of the
+  // app. Please apply the same change to the Models panel from the top bar." So a row is calm at rest (a plain face and a fine rim, still
+  // set in 3D) and rises with the full raised shadow only under the pointer.
+  ok(look.layers <= 2 && /matrix3d/.test(look.tf) && hov.lift !== null && hov.lift < -2 && hov.layers >= 4, 'each row is calm at rest and rises as a raised key in 3D under the pointer (8.65)', { look, hov });
   ok(/gradient/.test(look.onFill) && look.onColor === 'rgb(255, 255, 255)', 'the one in the engine is filled purple with white words', look);
   await p.mouse.move(5, 5); await p.waitForTimeout(300);
   // her words: "The loaded model section sometimes shows a past loaded model instead of the current ones": loaded or chosen elsewhere, the menu follows
@@ -89,7 +93,8 @@ async function open(b, vp) {
   await p.evaluate(() => { Engine.setStatus('ready'); }); await p.waitForTimeout(200);
   await p.click('#waPop .tl-row[data-model="m4"]'); await p.waitForTimeout(300);
   const s7 = await p.evaluate(() => window.IngLoadAnywhere.state());
-  ok(s7.rows[3].sub === 'The file for Absens is not linked. Relink it on the Models page, then press it again.', 'a model whose file is not linked says so', s7.rows[3]);
+  // the Models page has been called Mentes since 7.16, and the row names it by that name
+  ok(s7.rows[3].sub === 'The file for Absens is not linked. Relink it on the Mentes page, then press it again.', 'a model whose file is not linked says so', s7.rows[3]);
   // the keyboard reaches the rows
   const kb = await p.evaluate(() => { const r = document.querySelector('#waPop .tl-row[data-model="m1"]'); r.focus(); return document.activeElement === r; });
   ok(kb, 'the keyboard reaches the rows');

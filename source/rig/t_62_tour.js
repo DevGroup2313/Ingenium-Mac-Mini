@@ -162,9 +162,11 @@ async function raised(p, sel) {
 
     // ---------------- 5 · help on every page ----------------
     const pages = await p.evaluate(() => [...document.querySelectorAll('.nav-btn[data-page]')].map(b => b.getAttribute('data-page')).filter(x => !/^(tabula|abacus|slides|scriba|fontes)$/.test(x)));
-    const seen = [];
+    const seen = [], full = [];
     for (const pg of pages) {
       await p.evaluate(pg => go(pg), pg); await p.waitForTimeout(350);
+      // the Browser fills the window (r428, 8.27): the app's top bar, with its Help key, is out of view and out of reach there by design
+      if (await p.evaluate(() => !!(window.IngBrowser && IngBrowser.full && IngBrowser.full()))) { full.push(pg); await p.evaluate(() => go('chat')); await p.waitForTimeout(300); continue; }
       const r = await p.evaluate(() => { const k = document.getElementById('ingHelpKey'); return { key: !!(k && k.offsetParent), label: k && k.getAttribute('aria-label') }; });
       await p.click('#ingHelpKey'); await p.waitForTimeout(300);
       const h = await p.evaluate(() => { const pn = document.getElementById('ihPanel'); return { open: !!(pn && !pn.hidden), title: (document.getElementById('ihTitle') || {}).textContent || '', n: (document.getElementById('ihBody') || { textContent: '' }).textContent.length, page: IngHelp.page() }; });
@@ -172,7 +174,7 @@ async function raised(p, sel) {
       await p.keyboard.press('Escape'); await p.waitForTimeout(150);
     }
     const bad = seen.filter(s => !s.key || !s.open || !s.title || s.n < 60 || !/^Help with /.test(s.label || ''));
-    ok(pages.length >= 10 && bad.length === 0, 'on every page (' + pages.length + ') the Help key is there, says which page it helps with, and opens help about that page', bad.length ? bad : seen.map(s => s.pg + ':' + s.title));
+    ok(seen.length >= 10 && bad.length === 0, 'on every page (' + seen.length + ') the Help key is there, says which page it helps with, and opens help about that page' + (full.length ? ' (' + full.join(', ') + ' fills the window, with no top bar, by design)' : ''), bad.length ? bad : seen.map(s => s.pg + ':' + s.title));
     await p.evaluate(() => go('chat')); await p.waitForTimeout(400);
     await p.keyboard.press('F1'); await p.waitForTimeout(300);
     const f1 = await p.evaluate(() => ({ open: !document.getElementById('ihPanel').hidden, title: document.getElementById('ihTitle').textContent }));
