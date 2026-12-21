@@ -2,22 +2,22 @@
  "cd": {
   "key": "cd",
   "title": "Carpe Diem",
-  "version": "1101",
-  "build": "528171101",
-  "date": "2026-12-20",
-  "size": 65057918,
-  "sha256": "0d8b57de2ff762f5dbda2613fee31ce5da23c601835c07b3cdfcd86373463b67",
+  "version": "1102",
+  "build": "528171102",
+  "date": "2026-12-21",
+  "size": 65788447,
+  "sha256": "a5877e56edb0fb21e98f5d2ff6616e781e77d04a49859ed7003ea4522a671643",
   "name": "carpe_diem.html"
  },
  "forge": {
   "key": "forge",
   "title": "The Forge",
-  "version": "664",
-  "build": "9s96",
-  "date": "2026-12-20",
-  "size": 22462833,
-  "sha256": "71e71b08dc479f13f78b22366925b720adb6d5237bc63eb3beac0fb5606fe0d9",
-  "name": "the_forge_664_lean.html"
+  "version": "665",
+  "build": "9s97",
+  "date": "2026-12-21",
+  "size": 22833210,
+  "sha256": "21985e80e4b18ebb8a0d2542e287c04bfc659d81712b6fba6b8ca1880d30c3e4",
+  "name": "the_forge_665_lean.html"
  },
  "inkwell": {
   "key": "inkwell",
@@ -43,12 +43,12 @@
  "clavis": {
   "key": "clavis",
   "title": "Clavis",
-  "version": "205",
-  "build": "1effc0db5c",
-  "date": "2026-12-20",
+  "version": "206",
+  "build": "94609488f2",
+  "date": "2026-12-21",
   "color": "#b8862f",
-  "size": 18342726,
-  "sha256": "450b1411fd30cf89da9338d99136a68eedcc83cbf47b464a5d6360518c15a433",
+  "size": 18715823,
+  "sha256": "322324b1c602def08f5280702c3da87bc80b3b2afd19fee06a9ee5a7b7a1b265",
   "name": "clavis.html"
  },
  "phaistos": {
