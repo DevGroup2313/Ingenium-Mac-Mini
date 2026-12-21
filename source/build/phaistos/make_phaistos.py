@@ -648,6 +648,9 @@ FIXES_351 = [('e.style.background=INKS[s%INKS.length];return e;}',
 def fixes_351(s, log):
     for a, b in FIXES_351:
         n = s.count(a)
+        if n == 0 and s.count(b) == 1:   # 8.65: the page it is made from carries this mend already (modules/r374.js)
+            log("  3.51: %-60s already in the page" % a[:60])
+            continue
         if n != 1:
             sys.exit("make_phaistos.py: a 3.51 fix was found %d times: %s" % (n, a[:70]))
         s = s.replace(a, b)

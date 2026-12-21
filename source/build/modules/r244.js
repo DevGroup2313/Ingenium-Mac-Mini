@@ -123,6 +123,17 @@ details.wa-hand>summary{cursor:pointer;font-size:12.5px;font-weight:700;color:va
 /* an empty chat: who answers */
 .wa-hello{margin:16px auto 0;max-width:460px;padding:12px 14px;border-radius:12px;border:1px dashed rgba(var(--accent-line-rgb),.55);text-align:center;font-size:12.5px;color:var(--ink-2);line-height:1.5}
 .wa-hello .wa-two{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+/* 8.59 (18 December 2026). Her words (14 December 2026) on the Models panel from the top bar: give it "my signature raised upon hover
+   popped out 3D look and effect to make it match the rest of the app". The menu's own rows (This device, Choose another model, Connect a
+   service) now rise under the pointer as its model rows do (modules/r270.js), on the same key face and shadow, by day a white face and by
+   night the night key's dark face, and press down when chosen, where before they took a flat lilac tint. Keyboard focus keeps the soft
+   tint and gains no lift. Minimal motion keeps them still. */
+#waPop .wa-row{transition:transform .22s cubic-bezier(.34,1.56,.64,1),box-shadow .2s ease,background .16s ease,border-color .16s ease}
+#waPop .wa-row:hover{transform:translateY(-2px);background:linear-gradient(var(--tl-keyA,#fff),var(--tl-keyB,#f6f2fb));border-color:var(--tl-hair,var(--hairline));
+  box-shadow:var(--tl-keyhi,0 3px 0 rgba(40,22,68,.2),0 6px 10px rgba(40,22,68,.14))}
+#waPop .wa-row:active{transform:translateY(1px);box-shadow:var(--tl-press,inset 0 2px 5px rgba(40,22,68,.2));transition-duration:.06s}
+body[data-motion="minimal"] #waPop .wa-row:is(:hover,:active){transform:none}
+@media (prefers-reduced-motion:reduce){#waPop .wa-row:is(:hover,:active){transform:none}}
 </style>
 <script>try{(window.__ingParts=window.__ingParts||{})["p244"]="started";}catch(_){}
 (function(){"use strict";
@@ -356,6 +367,9 @@ function paintPill(){var p=$("activeModelPill"),nm=$("activeModelName");if(!p||!
   else{var lm=localModel();sa(p,"title","Answering: "+(lm?lm.customName+", on this device":"nothing yet")+". Press to choose who answers.");}
   sa(p,"aria-haspopup","true");sa(p,"aria-expanded",POP&&!POP.hidden?"true":"false");}
 var POP=null;
+/* 8.59: the first row takes the focus only when the menu was opened from the keyboard (Enter or Space on the pill), so a mouse or a
+   touch never opens it with its first row already marked; the arrow keys still start from the first row (the keydown below). */
+var KBD=false;try{D.addEventListener("pointerdown",function(){KBD=false;},true);D.addEventListener("keydown",function(e){if(e.key!=="Shift"&&e.key!=="Meta"&&e.key!=="Control"&&e.key!=="Alt")KBD=true;},true);}catch(_){}
 function row(name,sub,dev,on,fn){var b=btn("wa-row"+(dev?" dev":""),"",fn);b.setAttribute("role","menuitemradio");b.setAttribute("aria-checked",on?"true":"false");
   b.appendChild(mk("span","wa-dot"));var t=mk("span","wa-txt");t.appendChild(mk("span",null,name));t.appendChild(mk("span","wa-sub",sub));b.appendChild(t);if(on)b.appendChild(mk("span","wa-on","answering"));return b;}
 function openPop(){var p=$("activeModelPill");if(!p)return;
@@ -374,7 +388,7 @@ function openPop(){var p=$("activeModelPill");if(!p)return;
   POP.appendChild(btn("wa-row","Models on this device",function(){closePop();try{go("models");}catch(e){}}));
   /* 6.52: How it answers (Effort, Longest reply, Context), kept for each model and service (modules/r249.js) */
   try{if(W.IngGen&&typeof W.IngGen.section==="function")W.IngGen.section(POP);}catch(e){}
-  POP.hidden=false;place();paintPill();var f=POP.querySelector("button");if(f)try{f.focus({preventScroll:true});}catch(e){}}
+  POP.hidden=false;place();paintPill();if(KBD){var f=POP.querySelector("button");if(f)try{f.focus({preventScroll:true});}catch(e){}}}
 function place(){var p=$("activeModelPill");if(!p||!POP)return;var r=p.getBoundingClientRect(),w=POP.offsetWidth||280;
   POP.style.top=Math.round(r.bottom+6)+"px";POP.style.left=Math.round(Math.max(8,Math.min(W.innerWidth-w-8,r.right-w)))+"px";}
 function closePop(){if(POP){POP.hidden=true;paintPill();}}

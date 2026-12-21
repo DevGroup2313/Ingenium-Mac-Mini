@@ -44,6 +44,14 @@ body[data-theme="night"] #waPop{--tl-keyA:#2a2239;--tl-keyB:#231c31;--tl-hair:rg
 @media (prefers-reduced-motion:reduce){#waPop .tl-row,#waPop .tl-row canvas{transition:none}#waPop .tl-row{transform:none !important}}
 body[data-motion="minimal"] #waPop .tl-row,body[data-motion="minimal"] #waPop .tl-row canvas{transition:none}
 body[data-motion="minimal"] #waPop .tl-row{transform:none !important}
+/* 8.59 (18 December 2026). Her words (14 December 2026), after asking that the Engine panel's rows rest calm and rise under the pointer:
+   "Please apply the same change to the Models panel from the top bar." Each model row now rests calm (its face, a fine rim and a light top
+   edge, no shadow beneath), then leans, lifts under the pointer and sinks when pressed, as before. Its own Day edge and Night edge. */
+#waPop{--tl-rest:inset 0 1px 0 rgba(255,255,255,.9)}
+body[data-theme="night"] #waPop{--tl-rest:inset 0 1px 0 rgba(255,255,255,.05)}
+#waPop .tl-row:not(#tl-z){box-shadow:var(--tl-rest)}
+#waPop .tl-row:not(#tl-z):hover,#waPop .tl-row.tl-ph:not(#tl-z){box-shadow:var(--tl-keyhi)}
+#waPop .tl-row:not(#tl-z):active,#waPop .tl-row.tl-pd:not(#tl-z){box-shadow:var(--tl-press)}
 </style>
 <script>try{(window.__ingParts=window.__ingParts||{})["p270"]="started";}catch(_){}
 /* R270 · Load a model from any page: see the note at the top of its styles */
