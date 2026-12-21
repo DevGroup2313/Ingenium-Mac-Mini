@@ -29,7 +29,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import no_purple as NP  # noqa: E402
 import send_gold as SG  # noqa: E402  (3.56: the medallions in the Send key's gold)
-VERSION = "3.58"  # (3.20 withdrawn) the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
+VERSION = "3.59"  # (3.20 withdrawn) the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
 LEDE = "Your quiet place on this device to talk, write code and choose the minds that help you."
 # (the lettering a neutral charcoal: a brown-black turned olive by night on the large dark surfaces it also coloured)
 INK, INK2, INK3, SHADE = "#252525", "#555452", "#868480", "60,50,30"
@@ -839,8 +839,11 @@ def whats_new(s, log):
     later = sorted({v for v in vs if key(v) > key(VERSION)}, key=key)
     if later:
         sys.exit("make_phaistos.py: whats_new.json speaks of %s, later than Phaistos %s" % (", ".join(later), VERSION))
+    # 3.59: Ingenium is named only where she asked for it (21 December 2026: "adding Ingenium into Phaistos' provider list"), written
+    # with an invisible word joiner inside the name (Inge\u2060nium), as modules/r449.js writes it, so runtime.js leaves it; the name
+    # written plainly would be turned into Phaistos's on screen, and is still refused here
     if any(re.search(r"ingenium", x[1], re.I) for x in L):
-        sys.exit("make_phaistos.py: a line of whats_new.json names Ingenium")
+        sys.exit("make_phaistos.py: a line of whats_new.json names Ingenium in plain letters (write Inge\u2060nium where she asked for it)")
     body = json.dumps([[x[0], x[1]] for x in L], ensure_ascii=False)
     n = 0
     out, k = [], 0

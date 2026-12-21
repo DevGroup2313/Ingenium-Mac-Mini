@@ -305,6 +305,18 @@ function deskHeader(raw,st){var h={ing:"locked",v:1,__deskAt:0,theme:"day",look:
 function sealDesk(raw,st){return sealText(raw,"desk").then(function(body){var h=deskHeader(raw,st);h.body=body;return JSON.stringify(h);});}
 function sealDeskSync(raw,st){var h=deskHeader(raw,st);h.body=sealTextSync(raw,"desk");return JSON.stringify(h);}
 function openDesk(env){var h=deskHead(env);if(!h)return Promise.reject(new Error("not a sealed desk"));return openText(h.body,"desk");}
+/* 8.65: the other app's sealed desk on this computer (Phaistos's for Ingenium, Ingenium's for Phaistos), opened for Bring in your work
+   (modules/r449.js) with that app's own password or its ten words, which its header's lock record checks. Her words (21 December 2026):
+   "adding Ingenium into Phaistos' provider list and wiring that entire system in and do the same for Ingenium and add Phaistos to it as
+   a provider and everything else". This page's own keys are not touched and nothing is kept: the clear desk, and an opener for the long
+   texts its conversations name (sealed under the same key), are handed over once. */
+function openOther(env,secret){var h=deskHead(env);if(!h||!h.lock||!h.lock.kdf||!h.lock.dek)return Promise.reject(new Error("not a sealed desk"));
+  if(!S())return Promise.reject(new Error("nosubtle"));var m=ENV.exec(String(h.body||""));if(!m)return Promise.reject(new Error("not sealed"));
+  var pw=String(secret==null?"":secret),cw=checkWords(pw);
+  return openWith(h.lock,pw,"dek").catch(function(e){if(cw.words.length===N_WORDS&&h.lock.rec&&h.lock.rec.salt)return openWith(h.lock,cw.words.join(" "),"rec");throw new Error("wrong");})
+    .then(function(g){function open(env2,aad){var x=ENV.exec(String(env2||""));if(!x)return Promise.resolve(env2);
+        return dec(g.dek,b64d(x[2]),aad,b64d(x[3])).then(function(u8){return x[1]?gunz(u8).then(function(p){return TD.decode(p);}):TD.decode(u8);});}
+      return open(h.body,"desk").then(function(text){return {text:text,open:open};});},function(e){throw new Error(e&&e.message==="nosubtle"?"nosubtle":"wrong");});}
 
 /* ---------- the desk's writer: saveState hands it the desk; one sealing at a time, the newest desk always the one written; what is still
    on its way when the window hides or closes is sealed at once in plain JavaScript, so the last change is never lost ---------- */
@@ -1119,7 +1131,7 @@ try{doorKey();}catch(e){warn(e);}
 W_.IngLock={active:active,on:on,diskKey:diskKey,ragKey:ragKey,confirm:confirmAsk,locked:function(){return active()&&!canOpen();},ready:ready,sealed:sealed,sealText:sealText,openText:openText,sealTextSync:sealTextSync,isRecEnv:isRecEnv,binStores:BSTORES.map(function(x){return x.slice();}),
   /* 6.32: what a part writes to a sealed store waits for the keys while the page is locked, so nothing is written there in clear */
   sealFor:function(db,sn,k,v){return active()?ready().then(function(){return sealRec(db,sn,k,v);}):Promise.resolve(v);},
-  deskWrite:deskWrite,isDeskEnvelope:isDeskEnv,openDesk:openDesk,adoptRaw:adoptRaw,lockedNow:adoptRaw,openRecs:openRecs,sealRecs:sealRecs,sealRec:sealRec,openRec:openRec,openValues:openValues,lockNow:lockNow,
+  deskWrite:deskWrite,isDeskEnvelope:isDeskEnv,openDesk:openDesk,openOther:openOther,adoptRaw:adoptRaw,lockedNow:adoptRaw,openRecs:openRecs,sealRecs:sealRecs,sealRec:sealRec,openRec:openRec,openValues:openValues,lockNow:lockNow,
   setup:function(o){setup(o||{});},user:function(){return REC?REC.user:null;},words:WORDS.slice(),
   _test:{idle:function(ms){IDLE_MS=ms;startIdle();},selfTest:selfTest,record:readRec,flush:flushSync,pending:function(){return W.seq-W.committed;},seal:function(){return W.seq;}}};
 try{boot();}catch(e){warn(e);}

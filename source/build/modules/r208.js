@@ -281,6 +281,9 @@ function bringCard(){var c=card("Bring in your work","Each is read on this devic
   var olA=shellApi(),olOn=!!(olA&&typeof olA.ollama_chats_find==="function");
   way("Ollama",(olOn?"Ollama's own app keeps your chats in a file on this computer. Ingenium reads a copy of it, on your press, shows you what it found, and brings in only what you choose; Ollama's file is never changed. ":"In the Ingenium app on your Mac or Windows computer, Ollama's chats come in with one press. ")+"A model you made in Ollama keeps its instructions in its Modelfile: paste it, and they become a way of working.",
     (olOn?[key("primary","Read Ollama's chats on this computer",readOllama)]:[]).concat([key("","Paste a Modelfile",ollamaBox),key("","Paste a conversation",pasteImport)]));
+  /* 8.65, her words: "I want Phaistos to be added under the list of providers to bring it work from under Ollama inside of the panel": the
+     other app of the family, under Ollama (modules/r449.js) */
+  try{if(W.IngSib&&typeof W.IngSib.way==="function")W.IngSib.way(way,key);}catch(e){}
   c.appendChild(ways);if(folders().length){var r=h("div","fld-row");r.style.marginTop="10px";r.appendChild(key("ghost","Sort into folders again",function(){var x=sortAll();say(sortWords(x));paint();},"Sorts every conversation not yet in a folder"));c.appendChild(r);}return c;}
 function convList(list,p){var ul=h("ul","fld-list");list.slice().sort(function(a,b){return stamp(b)-stamp(a);}).slice(0,300).forEach(function(c){var li=h("li"),t=h("div","fld-t");
     t.appendChild(h("b",null,esc(c.title||"A conversation")));var when=c.imported?(c.imported.updated||c.imported.created):c.made;t.appendChild(h("small",null,esc([when?day(when):"",c.imported?"from "+c.imported.from:"",c.sortedBy==="folders"?"sorted by its words":""].filter(Boolean).join(" · "))));li.appendChild(t);

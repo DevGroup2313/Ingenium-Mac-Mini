@@ -39,7 +39,9 @@ GROUND = P["bg"]                        # the window's colour while the page ope
 
 # the words of the family's own protocol, kept as they are (each found once or more in Ingenium's launcher)
 KEEP = ['"app": "Ingenium"', '.get("app") != "Ingenium"', '.get("app") == "Ingenium"', 'server_version = "Ingenium"', '"by": "Ingenium"',
-        '"User-Agent": "Ingenium"', '"-A", "Ingenium"']
+        '"User-Agent": "Ingenium"', '"-A", "Ingenium"',
+        # 8.65 (desktop/app_sib_865.py): each app of the family knows the other by its name, to read its work on the same computer
+        '_SIB_OF = {"Ingenium": "Phaistos", "Phaistos": "Ingenium"}']
 FILES = [("ingenium_window.html", "phaistos_window.html"), ("ingenium.html", "phaistos.html"), ("ingenium.png", "phaistos.png"),
          ("ingenium.icns", "phaistos.icns"), ("ingenium_crash.log", "phaistos_crash.log"), ("ingenium_diag.txt", "phaistos_diag.txt"),
          ("ingenium_session.flag", "phaistos_session.flag"), ("ingenium_start.flag", "phaistos_start.flag"),
