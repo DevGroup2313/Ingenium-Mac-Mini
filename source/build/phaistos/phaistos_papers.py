@@ -147,6 +147,34 @@ def quiet_pictures(src):
     b = L[i:j]
     while b and not b[-1].strip():
         b.pop()
+    # 3.57 (21 December 2026): the clouds' sky named as Phaistos numbers the street (18), as the repositories' notices have said since
+    sky = [k for k, l in enumerate(b) if l == "      the street of Babylon's). Only its clouds are carried, as one grey"]
+    if len(sky) != 1:
+        sys.exit("phaistos_papers: the clouds' line in the Quiet Screen's pictures is not as expected")
+    b[sky[0]] = "      Babylon's, in 18 above). Only its clouds are carried, as one grey"
+    return b
+
+
+def quiet_visit(src):
+    """3.61: La Citadelle up close, the Quiet Screen's visit, whose pictures phaistos.html carries (kept beside it in the repositories):
+    the source's own entries, word for word, from the first under its heading to the note that closes it, the SRTM's number said
+    as Phaistos numbers it (19, not the source's 23)."""
+    L = src.split("\n")
+    hits = [i for i, l in enumerate(L) if l.startswith("24. La Citadelle up close, the Quiet Screen's visit")]
+    if len(hits) != 1:
+        sys.exit("phaistos_papers: La Citadelle's visit was found %d times in %s" % (len(hits), SRC))
+    i = hits[0]
+    while i < len(L) and not L[i].startswith("    The ground's heights:"):
+        i += 1
+    j = i
+    while j < len(L) and not L[j].startswith("(Number 24 was added"):
+        j += 1
+    if i >= len(L) or j >= len(L) or L[i] != "    The ground's heights: NASA's SRTM, as in number 23.":
+        sys.exit("phaistos_papers: La Citadelle's visit is not as expected")
+    b = L[i:j]
+    while b and not b[-1].strip():
+        b.pop()
+    b[0] = "    The ground's heights: NASA's SRTM, as in number 19."
     return b
 
 
@@ -227,7 +255,16 @@ def notices():
     # 3.55 (19 December 2026): the Quiet Screen's gull (CC BY 4.0), filmed falls and mountain, which phaistos.html carries
     parts.append(head(19, "The Quiet Screen's pictures made from the work of others (inside phaistos.html, with the "
                           "Quiet Screen):") + "\n" + "\n".join(quiet_pictures(src))
-                 + "\n\n(Number 19 was added in Phaistos 3.55, 19 December 2026.)")
+                 + "\n\n(Number 19 was added in Phaistos 3.55, 19 December 2026; its clouds in\nPhaistos 3.57, 21 December 2026.)")
+    # 3.61 (22 December 2026): La Citadelle up close, the Quiet Screen's visit: its two pictures, by Day and by Night, which Phaistos
+    # carries beside its page, their faint cool tint moved off purple's hues to the blue beside them (visit_blue.py)
+    parts.append(head(20, "La Citadelle up close, the Quiet Screen's visit (carried with phaistos.html, kept beside it in "
+                          "these repositories as carried-ing-scene-citadelle.txt, and opened from the Quiet Screen's Visit "
+                          "La Citadelle key): two pictures of the fortress on its mountain, by Day and by Night, made for "
+                          "this app with Blender's path tracer (Blender was used as a tool only; nothing of it is carried), "
+                          "their faint cool tint moved from purple's hues to the blue beside them, and a map of where the "
+                          "wind bends its plants. They were made from:") + "\n" + "\n".join(quiet_visit(src))
+                 + "\n\n(Number 20 was added in Phaistos 3.61, 22 December 2026.)")
     text = base + "\n\n" + "\n\n".join(parts) + "\n"
     # the same length, so the licence blocks keep their lines: "Ingenium uses it under" becomes "Phaistos uses it under"
     text = text.replace("Ingenium uses it", "Phaistos uses it")

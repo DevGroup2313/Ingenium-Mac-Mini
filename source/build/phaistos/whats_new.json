@@ -2,6 +2,10 @@
   "_about": "Phaistos's own What is new, newest first, in Phaistos's own words (it names no other app). make_phaistos.py puts it in place of the list the page it is made from carries, and makes nothing when the version it makes has no line here, or a line names a later version.",
   "lines": [
     [
+      "3.61",
+      "On the Quiet Screen, La Citadelle can now be visited up close. With the Citadelle chosen, the key Visit La Citadelle opens the fortress over the whole screen, as it stands on its mountain above Milot: two pictures made by following the light on the real ground of the mountain, by Day in the sunlight and by Night by moonlight under the stars. Its grass and leaves move in the wind, and by Night its stars twinkle. Drag to look around, scroll or pinch to come closer, and About La Citadelle tells its story."
+    ],
+    [
       "3.60",
       "On Opes, Blender 4.5 LTS joins the Programs, beside the newest Blender: Blender's long-term release, the one La Citadelle on the Quiet Screen was made with. On your Mac or PC, Phaistos gets it from Blender's own address, checks it against the makers' fingerprint, and keeps it in a folder of its own, with its own settings, so the two Blenders never mix. It opens it, makes a picture of a scene with it in the background and removes it, as it does Blender. On an Intel Mac, Blender is already 4.5 LTS, so one copy serves both."
     ],
