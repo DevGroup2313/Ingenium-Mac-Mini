@@ -1,5 +1,5 @@
 <script>try{(window.__ingParts=window.__ingParts||{})["p450"]="started";}catch(_){}
-/* ============ R450 · THE NEWEST LOCAL MODELS, AND THE NEWER ENGINE SOME OF THEM NEED (Ingenium 8.67, 22 December 2026) ============
+/* ============ R450 · THE NEWEST LOCAL MODELS, AND THE NEWER ENGINE SOME OF THEM NEED (Ingenium 8.68, 22 December 2026) ============
    Her words (21 December 2026): "I also want you to add better, faster, stronger and even more powerful and efficient local models to
    Ingenium and Phaistos for all of my devices, the same for Inkwell. I want to have the best and latest across all of my apps." And:
    "Please build into the new engine that the LFM3 and MiniCPM5 15B models use into Ingenium, Phaistos and Inkwell".

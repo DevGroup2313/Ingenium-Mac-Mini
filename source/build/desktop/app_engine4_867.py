@@ -1,4 +1,4 @@
-"""Ingenium 8.67 (22 December 2026): the newer engine also opens a model the proven engine refuses (patch for ingenium_app.py, Mac and
+"""Ingenium 8.68 (22 December 2026): the newer engine also opens a model the proven engine refuses (patch for ingenium_app.py, Mac and
 Windows; applied after app_engine2_6105.py and app_engine3_6106.py). Phaistos's launcher is made from this one (phaistos/refresh_apps.py).
 
 Her words (21 December 2026): "Please build into the new engine that the LFM3 and MiniCPM5 15B models use into Ingenium, Phaistos and
@@ -7,7 +7,7 @@ Her words (3 November 2026), which still decide the order: "I don't want to lose
 newer engine where it tested and proven to work and work well but I still want the llama engine kept optional or in some cases as a
 backup or default, depending on what works best."
 
-Until now the automatic choice sent a model to the newer engine (llama.cpp b13581 from 8.67) only when its kind was one the proven
+Until now the automatic choice sent a model to the newer engine (llama.cpp b13581 from 8.68) only when its kind was one the proven
 engine (b11321) does not list. Read on 22 December 2026, that is not enough: some files of a kind both engines list carry newer parts.
 Qwen4 35B-A3B (kind qwen4exp, listed by both) is refused by the proven engine ("unknown pre-tokenizer type: 'qwen4'"; its files also
 hold tensors b11321 does not know: attn_qkv_gate, hc_attn_down_inject, hc_ffn_down_inject, ssm_beta_alpha), and Muse Glimmer 1.5's
@@ -26,7 +26,7 @@ import sys
 MARK = "_ENGINE_PROVEN_FAILED"
 
 CODE = r'''
-# ---- 8.67: the newer engine also opens a model the proven engine refuses (app_engine4_867.py) ----
+# ---- 8.68: the newer engine also opens a model the proven engine refuses (app_engine4_867.py) ----
 _ENGINE_PROVEN_FAILED = set()                     # model files the proven engine refused for a reason the newer engine can answer
 # what the proven engine says when a file is newer than it: a design, tokenizer, tensor, setting or eyes it does not know
 _ENGINE_NEWER_CAN = re.compile(r"unknown model architecture|unknown pre-tokenizer|error loading model vocabulary|wrong number of tensors"

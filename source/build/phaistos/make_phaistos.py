@@ -799,6 +799,39 @@ AURORA = (("vec3(1.0,0.76,0.97)", "vec3(1.0,0.90,0.70)"), ("vec3(0.36,0.33,0.98)
 VEC3 = re.compile(r"vec3\(\s*([0-9]*\.?[0-9]+)\s*,\s*([0-9]*\.?[0-9]+)\s*,\s*([0-9]*\.?[0-9]+)\s*\)")
 
 
+# 3.61 (22 December 2026): La Citadelle up close, the Quiet Screen's visit. Her words (19 December 2026), of its two pictures: "I approve of
+# the Citadelle previews, it finally looks right on Day mode. Please build it into the app and commit and push it everywhere on all of my
+# apps"; "I approve of the Citadelle previews on Night mode, everything looks great." (22 December 2026): "please finally build the new
+# Citadelle design into the app and commit and push". The Gift edition carries the two pictures and their motion map as the block
+# ing-scene-citadelle (build_page.py). Phaistos carries its own copy: their faint cool tint (the grey of the stone, the noise of the sky,
+# hue about 231 to 240, a few points of chroma) moved off purple's hues to the blue beside them (visit_blue.py), since the pass below
+# would turn those pixels gold: the clouds went yellow, the sky was speckled and the Night rock kept gold patches. The motion map holds
+# its data in red and green alone, so it is never purple and is carried as it is. The block goes beside the page (carried.py, at the end
+# of build()), as the street and the flowers do.
+VISITS = os.path.join(os.path.dirname(HERE), "thoughts", "quiet_v3", "visit")
+
+
+def visit(s, log):
+    sys.path.insert(0, os.path.join(os.path.dirname(HERE), "thoughts", "quiet_v3"))
+    import places as QP   # noqa: E402  (the same places.py build_page.py writes the block with)
+    import visit_blue as VB   # noqa: E402
+    if QP.visit_ready(VISITS) != ["citadelle"]:
+        sys.exit("make_phaistos.py: thoughts/quiet_v3/visit: La Citadelle's pictures are not all there")
+    gift = QP.visit_blocks("ing-scene", VISITS)
+    if s.count(gift) != 1:
+        sys.exit("make_phaistos.py: the Gift edition does not carry La Citadelle's visit, as its pictures make it, once")
+    pics, said = {}, []
+    for lk in ("day", "night"):
+        b, n, big = VB.picture(open(os.path.join(VISITS, "citadelle_%s.jpg" % lk), "rb").read())
+        if NP.purple_pixels(b)[0] or NP.recolour_picture(b, "image/webp") is not None:
+            sys.exit("make_phaistos.py: La Citadelle's %s picture still has purple in it" % lk)
+        pics[lk] = (b, "image/webp")
+        said.append("by %s %d pixels moved, none by more than %d of 255 (%d KB)" % ("Day" if lk == "day" else "Night", n, big, len(b) // 1024))
+    own = QP.visit_blocks("ing-scene", VISITS, {"citadelle": pics})
+    log("  La Citadelle up close: Phaistos's own two pictures, their cool tint moved off purple to blue: " + "; ".join(said))
+    return s.replace(gift, own)
+
+
 def quiet(s, log):
     pj = open(os.path.join(os.path.dirname(HERE), "thoughts", "quiet_v3", "palettes.js"), encoding="utf-8").read()
     order = json.loads(re.search(r"var QSC_ORDER = (\[[^\]]*\])", pj).group(1))
@@ -981,6 +1014,7 @@ def build(gift, out, key="phi", log=print):
     s = papers(s, log)
     s = whats_new(s, log)
     s = quiet(s, log)
+    s = visit(s, log)
     # 3.7: About shows Phaistos's own version (it showed the number of the edition Phaistos is made from, so Phaistos read as a version
     # of another app); the build number beside it is Phaistos's own too (refresh_apps.py stamps 3.7.<day>.<run>)
     vl = 'function ingVersionLine(){var n=ingBuildNo();return "Version "+ING_VERSION+'
@@ -1220,11 +1254,16 @@ def build(gift, out, key="phi", log=print):
     # 3.47: the page in the repositories' form, the street beside it (carried.py); the page the apps carry is the two made whole again,
     # and that is the page whose fingerprint is printed (BUILD_INFO's), as every Phaistos build before 3.47 printed its one page's
     import carried as CR   # noqa: E402  (source/build/carried.py: the same code as tools/carried.py in each Phaistos repository, whose words name no other app)
-    rep, files = CR.split(s, base=os.path.join(HERE, "scenes"))
+    # 3.61: and its own copy of Clavis (wb-clavis-page, for the browser's search: modules/r430.js fetches it with ingFill before it reads
+    # it), beside the page too: with Clavis 207 inside it, the page alone was 101,209,959 bytes, past the guard below. The apps carry the
+    # page whole as before (each repository's tools/carried.py puts back every block that names its file, whatever its name)
+    rep, files = CR.split(s, base=os.path.join(HERE, "scenes"), also=("wb-clavis-page",))
     # 3.57: and the Quiet Screen's flowers (their pictures, ing-scene-qsc-flowers), beside the page too: the page alone would pass
     # GitHub's limit for one file with them inside it
-    if sorted(n for n, _ in files) != ["carried-ing-scene-babylon.txt", "carried-ing-scene-qsc-flowers.txt"]:
-        sys.exit("make_phaistos.py: the page would carry beside it %s, not the street and the flowers alone" % [n for n, _ in files])
+    # 3.61: and La Citadelle's visit (its pictures, ing-scene-citadelle)
+    if sorted(n for n, _ in files) != ["carried-ing-scene-babylon.txt", "carried-ing-scene-citadelle.txt", "carried-ing-scene-qsc-flowers.txt",
+                                       "carried-wb-clavis-page.txt"]:
+        sys.exit("make_phaistos.py: the page would carry beside it %s, not the street, the visit, the flowers and Clavis alone" % [n for n, _ in files])
     if len(rep.encode("utf-8")) > 100 * 1000 * 1000:
         sys.exit("make_phaistos.py: the page alone is %d bytes, too near GitHub's limit for one file" % len(rep.encode("utf-8")))
     whole = CR.whole(rep, dict(files))

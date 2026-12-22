@@ -8,11 +8,11 @@
    - Inkling 2 Mini (Thinking Machines; ggml-org/Inkling-2-Mini-GGUF, commit e8a2cecf0e): its kind is "inkling2_loop", first read by
      llama.cpp b12600. Inkling 2 Small (unsloth/Inkling-2-Small-GGUF, commit 42593c6392): kind "inkling2", first read by b12599. The
      first Inkling's kind, "inkling", is read by no llama.cpp build, b12723 included: it is left out, and the Oracle house says so.
-   - The computer apps' newer engine was llama.cpp b12723 (7.86's Mac builds); from 8.67 it is b13581, on Mac and on Windows (R450). It
+   - The computer apps' newer engine was llama.cpp b12723 (7.86's Mac builds); from 8.68 it is b13581, on Mac and on Windows (R450). It
      stays in a copy only when its self-test answers, and the app then lists the kinds only it reads (deskApi().engine_choice().newer.only,
      from the engine's own llama-arch.cpp). An Inkling 2 model is offered to install only where that list has its kind and her engine
      choice is not "the proven engine only". The phones and tablets carry b11321 alone, so there it waits under Oracle, saying why.
-     8.67: a model may also bring its own test (engineOK, R450's models), and others may place their models when the gate is known
+     8.68: a model may also bring its own test (engineOK, R450's models), and others may place their models when the gate is known
      (IngR385.onPlace).
    - Its makers: "Support for looped models in local runtimes is new", and it "sometimes became stuck in long reasoning loops ... We
      recommend setting limits on output tokens". So Inkling 2 never writes more than 8,192 tokens in one reply, whatever is asked. */
@@ -139,7 +139,7 @@ function place(){var on=reads(INK["inkling-2-mini"].kind);
 var ORACLE=["qwen3.8-flash-next","glm-5.3-flash-compact","deepseek-v4-flash","inkling-2-small","glm-5.3-flash","qwen3.5-397b-a17b","minimax-m3.1-flash","glm-5.3",
   "qwen3.8-2.4t-a95b","deepseek-v4-pro","kimi-k3","kimi-k3-best"];
 function oracleKeys(){var ks=ORACLE.filter(function(k){return !!M[k];});
-  Object.keys(M).forEach(function(k){if(M[k]&&M[k].oracle&&ks.indexOf(k)<0)ks.push(k);});   /* 8.67: models that join the Oracle house themselves (R450) */
+  Object.keys(M).forEach(function(k){if(M[k]&&M[k].oracle&&ks.indexOf(k)<0)ks.push(k);});   /* 8.68: models that join the Oracle house themselves (R450) */
   /* Inkling 2 Mini waits here where it is not in the houses: this engine cannot read it, or this device is too small */
   var u=null;try{u=lineupUsableGB();}catch(e){}
   var miniIn=reads(INK["inkling-2-mini"].kind)&&(dev()==="desktop"||dev()==="mac-arm")&&(u==null||lineupNeedGB(M["inkling-2-mini"])<=u);

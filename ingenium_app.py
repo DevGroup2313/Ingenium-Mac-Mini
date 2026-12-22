@@ -6994,7 +6994,7 @@ def _engine_build_of(d):
         return "unknown (%s: %s)" % (type(e).__name__, e)
 
 
-# ---- 8.67: the newer engine also opens a model the proven engine refuses (app_engine4_867.py) ----
+# ---- 8.68: the newer engine also opens a model the proven engine refuses (app_engine4_867.py) ----
 _ENGINE_PROVEN_FAILED = set()                     # model files the proven engine refused for a reason the newer engine can answer
 # what the proven engine says when a file is newer than it: a design, tokenizer, tensor, setting or eyes it does not know
 _ENGINE_NEWER_CAN = re.compile(r"unknown model architecture|unknown pre-tokenizer|error loading model vocabulary|wrong number of tensors"

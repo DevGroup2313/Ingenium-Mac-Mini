@@ -2294,7 +2294,14 @@ def _modtext(m):
         if t.count("/*ING_QUIET_WORDS*/{}") != 1:
             sys.exit("modules/r154.js: the place for the Quiet Screen's words is not there once")
         t = t.replace("/*ING_QUIET_WORDS*/{}", json.dumps(_qp.screen_words("ingenium"), ensure_ascii=False, separators=(",", ":")), 1)
-        t = t.replace("/*ING_QUIET_PLACES*/", _qp.js("ing-quiet", "false", _lands, "(window.IngLang&&IngLang.lang())"), 1) + "\n" + _qp.blocks("ing-quiet", _lands)
+        # 8.67: La Citadelle up close (the Quiet Screen 4.6's visit, her approval of 19 December 2026): its pictures (thoughts/quiet_v3/visit:
+        # the two pictures she approved, by Day and by Night, and their motion map, made by v49/visit/make_visit.py) as a block ing-scene-ID,
+        # which the master page carries beside it (carried.py), as it does the street of Babylon
+        _visits = os.path.join(HERE, "thoughts", "quiet_v3", "visit")
+        if _qp.visit_ready(_visits) != list(_qp.VISITS):
+            sys.exit("thoughts/quiet_v3/visit: the pictures of a visit are missing (%s ready of %s)" % (_qp.visit_ready(_visits), list(_qp.VISITS)))
+        t = (t.replace("/*ING_QUIET_PLACES*/", _qp.js("ing-quiet", "false", _lands, "(window.IngLang&&IngLang.lang())", "ing-scene"), 1) + "\n" + _qp.blocks("ing-quiet", _lands)
+             + "\n" + _qp.visit_blocks("ing-scene", _visits))
     if os.path.basename(m) == "r164.js":  # R164: the shared code editor (codeedit/, the Forge carries the same)
         t = open(os.path.join(HERE, "thoughts", "code_editor_core.html"), encoding="utf-8").read().rstrip("\n") + "\n" + t
     if os.path.basename(m) == "r163.js":  # R163: the shared opener of a window kept apart (the Forge carries the same)

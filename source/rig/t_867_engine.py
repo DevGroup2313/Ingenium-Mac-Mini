@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The newer engine also opens a model the proven engine refuses (Ingenium 8.67, build/desktop/app_engine4_867.py): the app's side,
+"""The newer engine also opens a model the proven engine refuses (Ingenium 8.68, build/desktop/app_engine4_867.py): the app's side,
 run here with 6.10.5's CODE and this patch's CODE against stand-in engines (folders holding a file named as the engine, its version and
 the kinds of model it lists) and invented model files (the first bytes of a GGUF file, naming a kind), so nothing real is started. The
 refusals are the proven engine's own words (llama.cpp b11321, read on 22 December 2026 from header-only copies of the real files).
