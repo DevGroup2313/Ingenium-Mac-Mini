@@ -8,10 +8,12 @@
    - Inkling 2 Mini (Thinking Machines; ggml-org/Inkling-2-Mini-GGUF, commit e8a2cecf0e): its kind is "inkling2_loop", first read by
      llama.cpp b12600. Inkling 2 Small (unsloth/Inkling-2-Small-GGUF, commit 42593c6392): kind "inkling2", first read by b12599. The
      first Inkling's kind, "inkling", is read by no llama.cpp build, b12723 included: it is left out, and the Oracle house says so.
-   - The computer apps' newer engine is llama.cpp b12723 (7.86's Mac builds); it stays in a copy only when its self-test answers, and the
-     app then lists the kinds only it reads (deskApi().engine_choice().newer.only, from the engine's own llama-arch.cpp). An Inkling 2
-     model is offered to install only where that list has its kind and her engine choice is not "the proven engine only". Windows and the
-     phones carry b11321 alone, so there it waits under Oracle, saying why.
+   - The computer apps' newer engine was llama.cpp b12723 (7.86's Mac builds); from 8.67 it is b13581, on Mac and on Windows (R450). It
+     stays in a copy only when its self-test answers, and the app then lists the kinds only it reads (deskApi().engine_choice().newer.only,
+     from the engine's own llama-arch.cpp). An Inkling 2 model is offered to install only where that list has its kind and her engine
+     choice is not "the proven engine only". The phones and tablets carry b11321 alone, so there it waits under Oracle, saying why.
+     8.67: a model may also bring its own test (engineOK, R450's models), and others may place their models when the gate is known
+     (IngR385.onPlace).
    - Its makers: "Support for looped models in local runtimes is new", and it "sometimes became stuck in long reasoning loops ... We
      recommend setting limits on output tokens". So Inkling 2 never writes more than 8,192 tokens in one reply, whatever is asked. */
 #lineupGrid .lu-tile.lu-oracle{position:relative}
@@ -124,8 +126,9 @@ function ask(){var a=null;try{a=typeof deskApi==="function"?deskApi():null;}catc
       return was!==JSON.stringify([GATE.newer,GATE.choice,GATE.only]);},function(){GATE.asked=true;return false;});}
 
 /* ---------- 3. Inkling 2 Mini in Magister and Faber on a computer, after the larger models, only where it can load ---------- */
-var PLACED=["magister","faber"];
+var PLACED=["magister","faber"],PLACERS=[];
 function place(){var on=reads(INK["inkling-2-mini"].kind);
+  PLACERS.forEach(function(f){try{f(Object.assign({},GATE));}catch(e){try{console.error("Ingenium: a model list could not be placed",e);}catch(_){}}});
   ["desktop","mac-arm"].forEach(function(dv){var t=DV[dv]&&DV[dv].tiers;if(!t)return;
     PLACED.forEach(function(h){var v=[].concat(t[h]||[]).filter(function(k){return k!=="inkling-2-mini";});
       if(on){var i=0;while(i<v.length&&M[v[i]]&&M[v[i]].large)i++;v.splice(i,0,"inkling-2-mini");}
@@ -136,20 +139,24 @@ function place(){var on=reads(INK["inkling-2-mini"].kind);
 var ORACLE=["qwen3.8-flash-next","glm-5.3-flash-compact","deepseek-v4-flash","inkling-2-small","glm-5.3-flash","qwen3.5-397b-a17b","minimax-m3.1-flash","glm-5.3",
   "qwen3.8-2.4t-a95b","deepseek-v4-pro","kimi-k3","kimi-k3-best"];
 function oracleKeys(){var ks=ORACLE.filter(function(k){return !!M[k];});
+  Object.keys(M).forEach(function(k){if(M[k]&&M[k].oracle&&ks.indexOf(k)<0)ks.push(k);});   /* 8.67: models that join the Oracle house themselves (R450) */
   /* Inkling 2 Mini waits here where it is not in the houses: this engine cannot read it, or this device is too small */
   var u=null;try{u=lineupUsableGB();}catch(e){}
   var miniIn=reads(INK["inkling-2-mini"].kind)&&(dev()==="desktop"||dev()==="mac-arm")&&(u==null||lineupNeedGB(M["inkling-2-mini"])<=u);
   if(!miniIn)ks.push("inkling-2-mini");
   return ks.sort(function(a,b){return M[a].size-M[b].size;});}
 function devWord(){var d=dev();return d==="android"?"this tablet":d==="ios"?"this iPhone or iPad":d==="web"?"a computer":"this computer";}
-function engineWhy(sp){var d=dev();
-  if(d==="android"||d==="ios")return "Its kind ("+sp.kind+") needs "+sp.minEngine+" or later; this app's engine is older. It is for a computer.";
-  if(d==="web")return "Its kind ("+sp.kind+") needs "+sp.minEngine+" or later: the Ingenium app for Mac carries that engine.";
-  if(GATE.newer&&GATE.choice==="proven")return "Its kind ("+sp.kind+") is read only by the newer engine, and the Engine room is set to the proven engine only.";
-  return "Its kind ("+sp.kind+") needs "+sp.minEngine+" or later; this computer's copy does not carry it yet.";}
-function row(k,use,web,cur){var sp=M[k],rec=web?null:lineupRec(k),job=lineupJobs[k],need=lineupNeedGB(sp),fits=use==null||need<=use,eng=!sp.inkling||reads(sp.kind);
+/* whether this device's engine opens the model: its own test where it brings one (R450), else the kind's */
+function engOK(sp){if(!sp)return false;if(typeof sp.engineOK==="function"){try{return !!sp.engineOK(Object.assign({},GATE));}catch(e){return false;}}
+  return !sp.inkling||reads(sp.kind);}
+function engineWhy(sp){var d=dev(),what=sp.tested?"It needs the newer engine ("+sp.tested+")":"Its kind ("+sp.kind+") needs "+sp.minEngine+" or later";
+  if(d==="android"||d==="ios")return what+"; this app's engine is older. It is for a computer.";
+  if(d==="web")return what+": the Ingenium app for Mac and Windows carries that engine.";
+  if(GATE.newer&&GATE.choice==="proven")return (sp.tested?"It needs the newer engine":"Its kind ("+sp.kind+") is read only by the newer engine")+", and the Engine room is set to the proven engine only.";
+  return what+"; this computer's copy does not carry it yet.";}
+function row(k,use,web,cur){var sp=M[k],rec=web?null:lineupRec(k),job=lineupJobs[k],need=lineupNeedGB(sp),fits=use==null||need<=use,eng=engOK(sp);
   var r=mk("div","lu-cd"+(k===cur?" on":""));r.setAttribute("data-cd",k);var t=mk("div","lu-cd-t"),n=mk("div","lu-cd-name",sp.name);
-  if(sp.inkling)n.appendChild(mk("span","ink-new","new"));t.appendChild(n);
+  if(sp.inkling||sp.fresh)n.appendChild(mk("span","ink-new","new"));t.appendChild(n);
   t.appendChild(mk("div","lu-cd-meta",sp.maker+(sp.params?" · "+(sp.params>=1000?(sp.params/1000).toFixed(1)+"T":sp.params+"B")+" parameters"+(sp.active?", "+sp.active+"B at work":""):"")+" · smallest copy "+gb(sp.size)));
   t.appendChild(mk("div","lu-cd-fit"+(fits&&eng?"":" no"),!eng?engineWhy(sp):use==null?"Needs about "+need.toFixed(1)+" GB of memory.":fits?"Needs about "+need.toFixed(1)+" GB: fits here.":"Needs about "+need.toFixed(1)+" GB: more than "+devWord()+" has to spare."));
   r.appendChild(t);var a=mk("div","lu-cd-acts");
@@ -165,7 +172,7 @@ function row(k,use,web,cur){var sp=M[k],rec=web?null:lineupRec(k),job=lineupJobs
   return r;}
 function oracleTile(){var g=D.getElementById("lineupGrid");if(!g)return;var old=g.querySelector('.lu-tile[data-tier="oracle"]');if(old)old.parentNode.removeChild(old);
   var web=dev()==="web",use=null;try{use=web?null:lineupUsableGB();}catch(e){}
-  var ks=oracleKeys(),fit=ks.filter(function(k){return (use==null||lineupNeedGB(M[k])<=use)&&(!M[k].inkling||reads(M[k].kind));}),cur=fit.length?fit[fit.length-1]:null;
+  var ks=oracleKeys(),fit=ks.filter(function(k){return (use==null||lineupNeedGB(M[k])<=use)&&engOK(M[k]);}),cur=fit.length?fit[fit.length-1]:null;
   var tile=mk("div","lu-tile lu-oracle");tile.setAttribute("data-tier","oracle");if(cur)tile.setAttribute("data-key",cur);
   var hd=mk("div","lu-head");hd.appendChild(mk("span","lu-name","Oracle"));hd.appendChild(mk("span","lu-role","The strongest there are"));
   hd.appendChild(mk("span","lu-state",use==null?ks.length+" models":fit.length+" of "+ks.length+" fit"));tile.appendChild(hd);
@@ -177,7 +184,7 @@ function oracleTile(){var g=D.getElementById("lineupGrid");if(!g)return;var old=
   tile.appendChild(mk("div","lu-why","Each is installed as Ingenium's own are: from Hugging Face, every part checked against its fingerprint. A model that fits can be installed from its row; once installed, it is in the chat's model key."));
   var box=mk("div","lu-coders"),h=mk("div","lu-coders-h");h.appendChild(mk("b",null,"Oracle's models"));h.appendChild(mk("span",null,use!=null?"about "+use.toFixed(1)+" GB of memory to spare":"smallest first"));box.appendChild(h);
   ks.forEach(function(k){box.appendChild(row(k,use,web,cur));});tile.appendChild(box);tile.classList.add("lu-has-coders");
-  tile.appendChild(mk("div","lu-left","Left out: the first Inkling (July 2026). Its files declare a kind, \"inkling\", that no llama.cpp build reads, not even the newest (b12723), so it could not load."));
+  tile.appendChild(mk("div","lu-left","Left out: the first Inkling (July 2026). Its files declare a kind, \"inkling\", that llama.cpp does not read, not even b13581 (the newer engine of Ingenium 8.67), so it could not load."));
   g.appendChild(tile);}
 
 /* ---------- 5. a firm limit on how long Inkling 2 writes (its makers' advice) ---------- */
@@ -283,7 +290,7 @@ function fmCard(){var c=D.getElementById("fmCard");if(c)return c;var anchor=D.ge
 /* ---------- hooks: after the page draws its houses; and once the computer app has said what its engine reads ---------- */
 function paint(){try{oracleTile();}catch(e){try{console.error("Ingenium: the Oracle house could not be drawn",e);}catch(_){}}try{fmCard();}catch(e){}}
 function hook(){if(typeof W.renderLineup==="function"&&!W.renderLineup.__r385){var o=W.renderLineup;W.renderLineup=function(){var r=o.apply(this,arguments);paint();return r;};W.renderLineup.__r385=1;try{renderLineup=W.renderLineup;}catch(e){}}
-  if(typeof W.lineupPaintJob==="function"&&!W.lineupPaintJob.__r385){var oj=W.lineupPaintJob;W.lineupPaintJob=function(k){var r=oj.apply(this,arguments);try{if(ORACLE.indexOf(k)>=0||INK[k]){var job=lineupJobs[k],rw=D.querySelector('.lu-oracle .lu-cd[data-cd="'+k+'"]');
+  if(typeof W.lineupPaintJob==="function"&&!W.lineupPaintJob.__r385){var oj=W.lineupPaintJob;W.lineupPaintJob=function(k){var r=oj.apply(this,arguments);try{if(ORACLE.indexOf(k)>=0||INK[k]||(M[k]&&M[k].oracle)){var job=lineupJobs[k],rw=D.querySelector('.lu-oracle .lu-cd[data-cd="'+k+'"]');
       if(job&&rw){var bar=rw.querySelector(".lu-bar i"),f=job.total?Math.max(0,Math.min(1,job.received/job.total)):0;if(bar)bar.style.width=(f*100).toFixed(1)+"%";}}}catch(e){}return r;};W.lineupPaintJob.__r385=1;try{lineupPaintJob=W.lineupPaintJob;}catch(e){}}
   try{fmCard();}catch(e){}
   ask().then(function(changed){place();if(changed){try{renderLineup();}catch(e){}}else paint();});}
@@ -292,7 +299,8 @@ W.addEventListener("load",function(){setTimeout(function(){ask().then(function(c
 /* her engine choice changed in the Engine room: ask again */
 D.addEventListener("click",function(e){var t=e.target&&e.target.closest&&e.target.closest("#page-models");if(!t)return;if(Date.now()-GATE.at<4000)return;
   setTimeout(function(){ask().then(function(ch){place();if(ch){try{renderLineup();}catch(x){}}});},600);},true);
-W.IngR385={keys:Object.keys(INK),oracle:function(){return oracleKeys();},gate:function(){return Object.assign({},GATE);},reads:reads,place:place,ask:ask,cap:CAP,capped:capped,isInk:isInk,search:search,rows:function(){return FM.rows.slice();}};
+W.IngR385={keys:Object.keys(INK),oracle:function(){return oracleKeys();},gate:function(){return Object.assign({},GATE);},reads:reads,place:place,ask:ask,
+  onPlace:function(f){if(typeof f==="function"&&PLACERS.indexOf(f)<0)PLACERS.push(f);},engOK:engOK,cap:CAP,capped:capped,isInk:isInk,search:search,rows:function(){return FM.rows.slice();}};
 })();
 ;try{window.__ingParts["p385"]="running";}catch(_){}
 </script>

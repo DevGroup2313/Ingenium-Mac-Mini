@@ -2,6 +2,22 @@
   "_about": "Phaistos's own What is new, newest first, in Phaistos's own words (it names no other app). make_phaistos.py puts it in place of the list the page it is made from carries, and makes nothing when the version it makes has no line here, or a line names a later version.",
   "lines": [
     [
+      "3.61",
+      "Seven new local models on the Models page, each a further choice for a house, never in place of the house's own: Liquid AI's LFM3 1.7B, OpenBMB's MiniCPM5 15B-A2.5B, Qwen's Qwen4 35B-A3B, Muse Glimmer 1.5 30B from Meta Superintelligence Labs, NVIDIA's Nemotron Labs Cascade 3 and Nemotron 3.5 Bolt E2B, and, in the Oracle house, DeepSeek's V4.1 Flash 1214. Each file's size and fingerprint come from its own repository, each runs on its maker's own settings, and its row says what it needs. On a computer with 16 GB, MiniCPM5 15B fits Scriba, Magister and Faber. On a computer with 8 GB, or an iPad with 12 GB, Bolt E2B fits Velox and Scriba. Use for a house makes one that house's model; Back to Phaistos's choice undoes it."
+    ],
+    [
+      "3.61",
+      "On your Mac and on Windows, Phaistos now carries a newer engine, llama.cpp b13581, beside the proven one, b11321, which stays where it works, as before. LFM3, MiniCPM5 15B, Qwen4 and DeepSeek V4.1 need the newer engine, so they are offered only where your copy carries it, and Muse Glimmer 1.5 reads pictures only there. When the proven engine cannot open a model it does not know, Phaistos now moves that model to the newer engine by itself and says so. It never moves one for want of memory or for a broken file. In the Engine room, the proven engine only keeps every model on b11321."
+    ],
+    [
+      "3.61",
+      "On the iPhone, iPad and Fire tablet, the engine stays the proven one for now, so the models that need the newer engine wait for a computer, and the Oracle house says why."
+    ],
+    [
+      "3.61",
+      "On Opes, by Day, the small grey notes under each name are darker, so they are easier to read in Sky and in Blush."
+    ],
+    [
       "3.60",
       "On Opes, Blender 4.5 LTS joins the Programs, beside the newest Blender: Blender's long-term release, the one La Citadelle on the Quiet Screen was made with. On your Mac or PC, Phaistos gets it from Blender's own address, checks it against the makers' fingerprint, and keeps it in a folder of its own, with its own settings, so the two Blenders never mix. It opens it, makes a picture of a scene with it in the background and removes it, as it does Blender. On an Intel Mac, Blender is already 4.5 LTS, so one copy serves both."
     ],
