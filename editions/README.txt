@@ -21,6 +21,6 @@ ingenium_demo.html   Home, Chat, Code, Folders, Memoria, Focus, Models, Blend, B
 Every edition keeps the copyright line and the licence (LICENCE.txt).
 
 Fingerprints (SHA-256). A copy whose fingerprint differs is not the owner's release:
-  d40067c97d5bcd54983fab7b062c1fb9767ffd5d0f1bbb4a8f1faf3bb15cfea8  ingenium_full.html (75065945 bytes)
-  9ac42bdf03326fdd496f65421d0f361de7ff26e32002ee986abea1389cfc1839  ingenium_gift.html (53838862 bytes)
-  a4d7f3607aca01f3d0e7daa331aa2fba0b4417618c06be7f8f4ce4ffbfbfb519  ingenium_demo.html (53838862 bytes)
+  12f02a92d5ad6a260c952aa8a386568c833d59195043bfe918c853a5d0fd47f5  ingenium_full.html (77691678 bytes)
+  95e56b8ada5f51c7b1750df1e968958a541f11131c0e2c888c7497b29180feb3  ingenium_gift.html (55139013 bytes)
+  17d70de0ef27fe6928f67d62cdf8faf55a80a711c923ca5b1255a875a90e54e7  ingenium_demo.html (55139013 bytes)
