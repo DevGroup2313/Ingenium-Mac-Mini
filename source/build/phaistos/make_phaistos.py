@@ -1254,12 +1254,16 @@ def build(gift, out, key="phi", log=print):
     # 3.47: the page in the repositories' form, the street beside it (carried.py); the page the apps carry is the two made whole again,
     # and that is the page whose fingerprint is printed (BUILD_INFO's), as every Phaistos build before 3.47 printed its one page's
     import carried as CR   # noqa: E402  (source/build/carried.py: the same code as tools/carried.py in each Phaistos repository, whose words name no other app)
-    rep, files = CR.split(s, base=os.path.join(HERE, "scenes"))
+    # 3.61: and its own copy of Clavis (wb-clavis-page, for the browser's search: modules/r430.js fetches it with ingFill before it reads
+    # it), beside the page too: with Clavis 207 inside it, the page alone was 101,209,959 bytes, past the guard below. The apps carry the
+    # page whole as before (each repository's tools/carried.py puts back every block that names its file, whatever its name)
+    rep, files = CR.split(s, base=os.path.join(HERE, "scenes"), also=("wb-clavis-page",))
     # 3.57: and the Quiet Screen's flowers (their pictures, ing-scene-qsc-flowers), beside the page too: the page alone would pass
     # GitHub's limit for one file with them inside it
     # 3.61: and La Citadelle's visit (its pictures, ing-scene-citadelle)
-    if sorted(n for n, _ in files) != ["carried-ing-scene-babylon.txt", "carried-ing-scene-citadelle.txt", "carried-ing-scene-qsc-flowers.txt"]:
-        sys.exit("make_phaistos.py: the page would carry beside it %s, not the street, the visit and the flowers alone" % [n for n, _ in files])
+    if sorted(n for n, _ in files) != ["carried-ing-scene-babylon.txt", "carried-ing-scene-citadelle.txt", "carried-ing-scene-qsc-flowers.txt",
+                                       "carried-wb-clavis-page.txt"]:
+        sys.exit("make_phaistos.py: the page would carry beside it %s, not the street, the visit, the flowers and Clavis alone" % [n for n, _ in files])
     if len(rep.encode("utf-8")) > 100 * 1000 * 1000:
         sys.exit("make_phaistos.py: the page alone is %d bytes, too near GitHub's limit for one file" % len(rep.encode("utf-8")))
     whole = CR.whole(rep, dict(files))
