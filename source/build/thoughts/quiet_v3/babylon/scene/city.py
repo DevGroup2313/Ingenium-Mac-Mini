@@ -10,6 +10,7 @@ stairs, each house's plan, the plaster on the houses, the stair heads and reed s
 Everything goes through ctx: ctx.bm(mat) gives the bmesh that collects a material's parts; ctx.M the materials; ctx.R the random
 numbers; ctx.near(x, y) True where a camera may come close (doors and small things only there)."""
 import math
+import random
 import bmesh
 from mathutils import Vector
 
@@ -94,6 +95,8 @@ def river_wall(ctx, xf, s, y0, y1, ground, gates, bridge_gap, towers_every=19.0,
         if all(abs(y - g) > 6.0 for g in gates) and not (bridge_gap[0] - 8 < y < bridge_gap[1] + 8):
             rbox(bm_b, xf - s * tp / 2 + s * (T_WALL - 0.6) / 2, y, -3.0, tp + T_WALL - 0.6, tw, top + 3.0 + 2.6, batter=0.0)
             tys.append(y)
+            if hasattr(ctx, 'towerspots'):      # (a crenel of the tower's top, on the river side: where a watch lamp may burn)
+                ctx.towerspots.append((xf - s * (tp - 0.5), y + 1.05, top + 2.6))
             for k in (-1, 0, 1):
                 stepped_merlon(bm_b, xf - s * (tp - 0.5), y + k * 2.1, top + 2.6, 0.0)
         y += towers_every
@@ -257,6 +260,10 @@ def house(ctx, x, y, du, dv, ground, ang, mat, courts, door_side=1, vside=0):
     ca, sa = math.cos(ang), math.sin(ang)
     def W(u, v):
         return (x + ca * u - sa * v, y + sa * u + ca * v)
+    if hasattr(ctx, 'roofspots'):
+        # (where the household may sit on the roof in the evening, near the parapet over its street: K, "The evenings and nights
+        # were spent on the flat roofs")
+        ctx.roofspots.append(W(door_side * (du / 2 - 1.3), 0.0) + (ground + h,))
     if du > 11.0 and dv > 11.0:
         cu, cv = du * R.uniform(0.32, 0.42), dv * R.uniform(0.32, 0.42)     # the court
         wu, wv = (du - cu) / 2, (dv - cv) / 2
@@ -271,6 +278,15 @@ def house(ctx, x, y, du, dv, ground, ang, mat, courts, door_side=1, vside=0):
     for (u, v, a, b) in ((0, -dv / 2 + t / 2, du, t), (0, dv / 2 - t / 2, du, t), (-du / 2 + t / 2, 0, t, dv - 2 * t), (du / 2 - t / 2, 0, t, dv - 2 * t)):
         px, py = W(u, v)
         rbox(bm, px, py, ground + h, a, b, ph, ang)
+    # washing on a line strung between two poles on the roof, near the parapet over the street (a reconstruction: K, "The evenings
+    # and nights were spent on the flat roofs"; the linen and the wool of H 1.195). Drawn from a generator of its own (the house's
+    # place), so the city's own draws stay as they were
+    if hasattr(ctx, 'washspots') and ctx.near(x, y):
+        Rw = random.Random(hash((round(x, 2), round(y, 2), 7)))        # (numbers only: a string's hash changes from run to run)
+        half_ = min(dv / 2 - 3.0, Rw.uniform(1.4, 2.6))
+        if Rw.random() < 0.32 and half_ > 0.9:
+            uu = door_side * (du / 2 - 1.0)
+            ctx.washspots.append((W(uu, -half_), W(uu, half_), ground + h, Rw.random()))
     # a stair head on the roof (K found a stair to "an upper storey, or to the roof")
     if R.random() < 0.45:
         u, v = R.uniform(-du / 4, du / 4), R.choice((-1, 1)) * (dv / 2 - 1.6)
@@ -296,9 +312,14 @@ def street_face(ctx, mat, W, ang, axis, s, f, half, ground, top, door=True, prop
     """a house's wall on the street with its projecting corners. K (Merkes): the street walls "on their whole length were furnished
     with projecting corners or steps, an extraordinary characteristic of Neo-Babylonian architecture"; "Where there was a house door
     the corner is advanced so that the door might be placed in a sufficiently wide wall surface". The face lies at axis = s * f (the
-    house's own u or v), running -half..half along the other axis; slabs step out from it, a step at a time, then begin again (the
-    steps' size and length: reconstruction). The door: its jambs standing out of the wall, a lintel of wood over it, the leaf set
-    back between them, on the most advanced step; beside it, now and then, a place for a jar or a basket (props)"""
+    house's own u or v), running -half..half along the other axis. The teeth: about a metre wide, each standing a little further
+    out than the one before, a few at a time, then beginning again (their size judged from K's reconstruction of the Great House in
+    Merkes, his Fig. 235, and his photograph of a house front there, Fig. 240). The door, low, in the advanced face: arched, as K
+    drew it there; its leaf of palm boards smeared with bitumen (Strabo xvi.1.5, quoted in Greek by K; in my translation the buildings
+    are finished with beams and pillars of palm wood, and the doors with asphalt; a later witness), shut, or open on a dark room (K: "all business is
+    carried on in the open air, in the courts, or at any rate with open doors"); its threshold below the street, which has risen
+    (K: "one has always to step down on entering an old house from the street"). Beside it a peg of palm wood where a lamp may stand
+    at night, and now and then a place for a jar or a basket (the peg, the sizes and the share of open doors: reconstruction)"""
     R = ctx.R
     step = R.uniform(0.22, 0.30)
     segs, t, k = [], -half, R.randrange(0, 3)
@@ -321,28 +342,117 @@ def street_face(ctx, mat, W, ang, axis, s, f, half, ground, top, door=True, prop
         else:
             rbox(ctx.bm(m), cx, cy, z0, wr, n1 - n0, hh, ang)
 
-    for (m_, L, p) in segs:
-        if p > 0.02:
-            slab(f, f + p, m_, L, ground, top - ground, mat)
+    # (R is drawn from exactly as before the teeth and the arched doors, so the rest of the city stays as it was; the teeth and the
+    # doors take their own numbers from the place)
+    dseg, r_d, pd, prop = None, None, 0.0, None
     if door:
         cand = [sg for sg in segs if sg[1] >= 2.2]
         if cand:
-            m_, L, p = max(cand, key=lambda sg: (sg[2], sg[1]))
-            r = m_ + R.uniform(-(L / 2 - 1.1), (L / 2 - 1.1))
-            fp = f + p
-            slab(fp, fp + 0.16, r - 0.66, 0.30, ground, 2.12, mat)              # the jambs
-            slab(fp, fp + 0.16, r + 0.66, 0.30, ground, 2.12, mat)
-            slab(fp, fp + 0.20, r, 1.62, ground + 1.96, 0.20, ctx.M['logs'])      # the lintel
-            slab(fp, fp + 0.04, r, 1.04, ground, 1.96, ctx.M['logs'])             # the leaf, set back between the jambs
-            slab(fp, fp + 0.30, r, 1.10, ground - 0.02, 0.06, ctx.M['street'])    # the threshold, worn
-            # where a lamp may stand at night: on top of one of the jambs (a reconstruction)
-            # (the side is taken from the place itself, not from R, so the city's layout stays as it was)
-            if hasattr(ctx, 'lampspots'):
-                side_ = 1 if math.sin(fp * 12.9898 + r * 78.233 + ground * 3.7) > 0 else -1
-                ctx.lampspots.append(at(s * (fp + 0.08), r + side_ * 0.66) + (ground + 2.12,))
+            dseg = max(cand, key=lambda sg: (sg[2], sg[1]))
+            m_, L, p = dseg
+            r_d = m_ + R.uniform(-(L / 2 - 1.1), (L / 2 - 1.1))
+            pd = max(p, 0.42)
             if props and R.random() < 0.6:
                 side = R.choice((-1, 1))
-                ctx.props.append((at(s * (fp + 0.45), r + side * R.uniform(1.0, 1.5)), ang))
+                prop = (side, R.uniform(1.0, 1.5))
+    c0 = W(0.0, 0.0)
+    Rl = random.Random(hash((round(c0[0], 3), round(c0[1], 3), 0 if axis == 'u' else 1, s, round(f, 3))))
+    for sg in segs:
+        if sg is dseg:
+            continue
+        m_, L, p = sg
+        r0, r1 = m_ - L / 2, m_ + L / 2
+        n = min(4, max(1, int(round(L / Rl.uniform(0.95, 1.35)))))
+        k0 = Rl.randrange(0, 2)
+        d_ = min(Rl.uniform(0.11, 0.17), 0.52 / max(1, k0 + n - 1))
+        cuts = [r0] + [r0 + L * (i + Rl.uniform(-0.12, 0.12)) / n for i in range(1, n)] + [r1]
+        for i in range(n):
+            pr = (k0 + i) * d_
+            if pr > 0.02:
+                slab(f, f + pr, (cuts[i] + cuts[i + 1]) / 2, cuts[i + 1] - cuts[i], ground, top - ground, mat)
+    if dseg is None:
+        return
+    m_, L, p = dseg
+    r0, r1 = m_ - L / 2, m_ + L / 2
+    wd = Rl.uniform(0.92, 1.04); hs = Rl.uniform(1.30, 1.42); rl, rr = r_d - wd / 2, r_d + wd / 2
+    open_ = Rl.random() < 0.5
+    fp = f + pd
+
+    def P(n, r, z):
+        x_, y_ = at(s * n, r)
+        return (x_, y_, z)
+    # the advanced face with its arched opening: one closed solid (front, back, the opening's reveal and arch, its ends and top)
+    bm = ctx.bm(mat); N = 10; z1 = top
+    arc = [(r_d + wd / 2 * math.cos(math.pi - math.pi * i / N), hs + ground + wd / 2 * math.sin(math.pi - math.pi * i / N))
+           for i in range(N + 1)]
+    arc[0] = (rl, hs + ground); arc[-1] = (rr, hs + ground)
+    lay = {}
+    for side_n, nn in (('f', fp), ('b', f)):
+        V = {}
+        V['P0'] = bm.verts.new(P(nn, r0, ground)); V['Pm'] = bm.verts.new(P(nn, r0, ground + hs)); V['P1'] = bm.verts.new(P(nn, r0, z1))
+        V['Q0'] = bm.verts.new(P(nn, r1, ground)); V['Qm'] = bm.verts.new(P(nn, r1, ground + hs)); V['Q1'] = bm.verts.new(P(nn, r1, z1))
+        V['BL'] = bm.verts.new(P(nn, rl, ground)); V['BR'] = bm.verts.new(P(nn, rr, ground))
+        V['A'] = [bm.verts.new(P(nn, ra_, za_)) for (ra_, za_) in arc]
+        V['T'] = [bm.verts.new(P(nn, ra_, z1)) for (ra_, za_) in arc]
+        lay[side_n] = V
+    faces = []
+    def F(vs):
+        faces.append(bm.faces.new(vs))
+    for sn in ('f', 'b'):
+        V = lay[sn]; A, T = V['A'], V['T']
+        F((V['P0'], V['BL'], A[0], V['Pm'])); F((V['Pm'], A[0], T[0], V['P1']))
+        F((V['BR'], V['Q0'], V['Qm'], A[-1])); F((A[-1], V['Qm'], V['Q1'], T[-1]))
+        for i in range(N):
+            F((A[i], A[i + 1], T[i + 1], T[i]))
+    Fv, Bv = lay['f'], lay['b']
+    F((Fv['BL'], Bv['BL'], Bv['A'][0], Fv['A'][0]))
+    for i in range(N):
+        F((Fv['A'][i], Bv['A'][i], Bv['A'][i + 1], Fv['A'][i + 1]))
+    F((Fv['A'][-1], Bv['A'][-1], Bv['BR'], Fv['BR']))
+    F((Fv['P0'], Fv['Pm'], Bv['Pm'], Bv['P0'])); F((Fv['Pm'], Fv['P1'], Bv['P1'], Bv['Pm']))
+    F((Fv['Q0'], Bv['Q0'], Bv['Qm'], Fv['Qm'])); F((Fv['Qm'], Bv['Qm'], Bv['Q1'], Fv['Q1']))
+    tops = [(Fv['P1'], Bv['P1'])] + [(Fv['T'][i], Bv['T'][i]) for i in range(N + 1)] + [(Fv['Q1'], Bv['Q1'])]
+    for (a_, b_), (c_, d2) in zip(tops[:-1], tops[1:]):
+        F((a_, c_, d2, b_))
+    F((Fv['P0'], Bv['P0'], Bv['BL'], Fv['BL'])); F((Fv['BR'], Bv['BR'], Bv['Q0'], Fv['Q0']))
+    bmesh.ops.recalc_face_normals(bm, faces=faces)
+    # in the opening: the leaf, shut; or the dark of the room behind it
+    def zc(r):
+        return ground + hs + math.sqrt(max(0.0, (wd / 2) ** 2 - (r - r_d) ** 2))
+    if open_:
+        dm = ctx.bm(ctx.M['darkroom'])
+        A = [dm.verts.new(P(f + 0.004, ra_, za_)) for (ra_, za_) in arc]
+        bl, br = dm.verts.new(P(f + 0.004, rl, ground - 0.2)), dm.verts.new(P(f + 0.004, rr, ground - 0.2))
+        c_ = dm.verts.new(P(f + 0.004, r_d, ground + hs))
+        dfs = [dm.faces.new((bl, br, A[-1], c_, A[0]))] + [dm.faces.new((c_, A[i + 1], A[i])) for i in range(N)]
+        bmesh.ops.recalc_face_normals(dm, faces=dfs)
+    else:
+        lm = ctx.bm(ctx.M['doorleaf'])
+        nb = max(4, int(round(wd / 0.2)))
+        for j in range(nb):
+            a_ = rl + wd * j / nb + 0.004; b_ = rl + wd * (j + 1) / nb - 0.004
+            dn = Rl.uniform(-0.006, 0.006); hdrop = Rl.uniform(0.0, 0.025)
+            n0_, n1_ = f + 0.05 + dn, f + 0.10 + dn
+            vs = []
+            for nn in (n0_, n1_):
+                vs.append([lm.verts.new(P(nn, a_, ground + 0.015)), lm.verts.new(P(nn, b_, ground + 0.015)),
+                           lm.verts.new(P(nn, b_, zc(b_) - 0.01 - hdrop)), lm.verts.new(P(nn, a_, zc(a_) - 0.01 - hdrop))])
+            lf = [lm.faces.new(vs[0][::-1]), lm.faces.new(vs[1])]
+            for q in range(4):
+                lf.append(lm.faces.new((vs[0][q], vs[0][(q + 1) % 4], vs[1][(q + 1) % 4], vs[1][q])))
+            bmesh.ops.recalc_face_normals(lm, faces=lf)
+    # the threshold, below the street's surface; the peg for a lamp
+    slab(f - 0.05, fp + 0.10, r_d, wd + 0.16, ground - 0.08, 0.07, ctx.M['street'])
+    side_ = 1 if math.sin(fp * 12.9898 + r_d * 78.233 + ground * 3.7) > 0 else -1
+    rp = r_d + side_ * (wd / 2 + 0.34)
+    slab(fp - 0.05, fp + 0.19, rp, 0.20, ground + 1.66, 0.07, ctx.M['logs'])
+    if hasattr(ctx, 'lampspots'):
+        ctx.lampspots.append(at(s * (fp + 0.10), rp) + (ground + 1.73,))
+    if hasattr(ctx, 'doorspots'):
+        cx_, cy_ = at(s * fp, r_d); ox_, oy_ = at(s * (fp + 1.0), r_d)
+        ctx.doorspots.append((cx_, cy_, ox_ - cx_, oy_ - cy_, wd, ground, open_))
+    if prop is not None:
+        ctx.props.append((at(s * (fp + 0.45), r_d + prop[0] * prop[1]), ang))
 
 
 def gateway_south(ctx, xc, y_face, ground, wall_h, mat, depth=9.0, gw=4.6, tower_w=8.0, tower_p=2.2, rise=4.0, open_=True):

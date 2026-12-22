@@ -41,8 +41,18 @@ R = random.Random(575)
 SUN_EL, SUN_AZ = 19.0, 264.9          # by Day: the sun's height and compass bearing, degrees
 
 
+def rss_mb():
+    try:
+        for ln in open('/proc/self/status'):
+            if ln.startswith('VmRSS:'):
+                return int(ln.split()[1]) // 1024
+    except OSError:
+        pass
+    return -1
+
+
 def tick(what):
-    print('TIME %-18s %7.1f s' % (what, time.time() - T0), flush=True)
+    print('TIME %-18s %7.1f s  rss %d MB' % (what, time.time() - T0, rss_mb()), flush=True)
 
 
 for o in list(bpy.data.objects):
@@ -407,10 +417,21 @@ M = {
     'flame': emit_mat('flame', srgb(255, 170, 80), 30.0),
     'door': plain_mat('door', srgb(70, 50, 34), rough=0.8, noise=0.35, scale=9.0, bumpk=0.4),
     'reedmat': plain_mat('reedmat', srgb(176, 152, 104), rough=0.9, noise=0.45, scale=30.0, bumpk=0.6),
+    'reedwet': plain_mat('reedwet', srgb(112, 98, 68), rough=0.5, noise=0.5, scale=40.0, bumpk=0.4),
     'breccia': plain_mat('breccia', srgb(150, 92, 78), rough=0.6, noise=0.5, scale=4.0, bumpk=0.2),
     'capstone': plain_mat('capstone', srgb(150, 140, 120), rough=0.85, noise=0.55, scale=2.2, bumpk=0.6),
     'jar': plain_mat('jar', srgb(170, 118, 82), rough=0.8, noise=0.35, scale=6.0, bumpk=0.3),
     'basket': plain_mat('basket', srgb(164, 132, 86), rough=0.9, noise=0.6, scale=40.0, bumpk=0.8),
+    'dung': plain_mat('dung', srgb(92, 74, 52), rough=0.95, noise=0.5, scale=30.0, bumpk=0.8),
+    'darkroom': plain_mat('darkroom', srgb(16, 13, 11), rough=0.95, noise=0.2, scale=2.0, bumpk=0.0),
+    'dates': plain_mat('dates', srgb(92, 48, 28), rough=0.36, noise=0.8, scale=24.0, bumpk=1.0),
+    'sackcloth': plain_mat('sackcloth', srgb(176, 158, 124), rough=0.95, noise=0.45, scale=70.0, bumpk=0.7),
+    # washing on the roofs (a reconstruction): linen unbleached and whitened, wool dyed as the townspeople's (townsfolk.py WOOL)
+    'wash0': plain_mat('wash0', srgb(214, 204, 182), rough=0.9, noise=0.3, scale=60.0, bumpk=0.4),
+    'wash1': plain_mat('wash1', srgb(232, 226, 210), rough=0.9, noise=0.25, scale=60.0, bumpk=0.4),
+    'wash2': plain_mat('wash2', srgb(140, 62, 50), rough=0.92, noise=0.3, scale=60.0, bumpk=0.4),
+    'wash3': plain_mat('wash3', srgb(60, 72, 100), rough=0.92, noise=0.3, scale=60.0, bumpk=0.4),
+    'wash4': plain_mat('wash4', srgb(168, 136, 80), rough=0.92, noise=0.3, scale=60.0, bumpk=0.4),
 }
 M.update(SURF.make(bpy, srgb, NIGHT))
 
@@ -440,6 +461,9 @@ def haze_wrap(mat):
     1 - e^(-beta * its distance from the camera); the sky's colour there taken between its colour away from the sun and towards it
     (measured, bab/test/horizon.py), so a leaflet far off is hazed and the gaps between leaflets still show the true sky"""
     nt = mat.node_tree
+    # (the haze shines for camera rays only, so it is never a light: kept out of the light tree, which otherwise takes in every
+    # triangle of the city and runs out of memory)
+    mat.cycles.emission_sampling = 'NONE'
     out = [n for n in nt.nodes if n.bl_idname == 'ShaderNodeOutputMaterial'][0]
     if mat.name == 'frond':
         mixA = [n for n in nt.nodes if n.bl_idname == 'ShaderNodeMixShader' and n.inputs[0].is_linked][0]
@@ -717,7 +741,11 @@ NEAR = {'quay': (X_W - 2.0, -74.0), 'bridge': (-28.5, -1.6), 'river_ne': (-22.0,
         'boat': (-25.0, -138.5), 'palm': (X_E + 30.0, -62.0), 'tower': (264.0, 56.0), 'street': (-120.0, -90.0)}.get(VIEW, (0.0, 0.0))
 CTX.near = lambda x, y: math.hypot(x - NEAR[0], y - NEAR[1]) < 260.0
 CTX.props = []                                             # places by doors for jars and baskets
-CTX.lampspots = []                                         # tops of door jambs, where a lamp may stand at night
+CTX.lampspots = []                                         # pegs beside the doors, where a lamp may stand at night
+CTX.towerspots = []                                        # the river walls' towers' tops (city.river_wall)
+CTX.doorspots = []                                         # the doors: (x, y, outward x, outward y, width, floor, open)
+CTX.roofspots = []                                         # on each house's roof, near the parapet over its street
+CTX.washspots = []                                         # washing lines on some roofs near the camera (city.py, house())
 CTX.open_gates = (-72.0 / math.cos(CITY.GRID),)      # the river gate at the end of the street of the street view stands open
 CROSS_V = [-330.0, -265.0, -205.0, -140.0, -72.0, 0.0, 68.0, 136.0, 205.0, 270.0, 340.0, 410.0]
 GATES_W = [v / math.cos(CITY.GRID) for v in CROSS_V if abs(v) > 10.0]
@@ -794,10 +822,12 @@ if not NIGHT:
     for yy in (-3.6, -1.2, 1.2, 3.6):
         box((X_W + X_E) / 2, yy, PIER_TOP + 0.55, X_E - X_W + 1.0, 0.55, 0.45, M['wood'])
 n = int((X_E - X_W) / 0.42)
+LOGTOP = []                            # (each log's x and the height of its top: for what lies on them)
 for i in range(n):
     xx = X_W + (i + 0.5) * ((X_E - X_W) / n)
     a1, a2, a3 = R.uniform(-0.35, 0.35), R.uniform(-0.010, 0.010), R.uniform(-0.035, 0.012)
     a4, a5, a6 = R.uniform(-0.6, 0.6), R.uniform(-0.02, 0.02), R.uniform(-0.008, 0.008)
+    LOGTOP.append((xx, 0.40 + a3, PIER_TOP + 1.0 + a2 + 0.30 + a5))
     if not NIGHT:
         CITY.rbox(BOXES.setdefault(M['logs'], bmesh.new()), xx, a1, PIER_TOP + 1.0 + a2, 0.40 + a3, 9.0 + a4, 0.30 + a5, a6)
 tick('bridge')
@@ -866,12 +896,13 @@ for i, (s_, h) in enumerate(stages):
 # the shrine: walls round a room, its doorway to the south, battlements (its form: reconstruction)
 SHRINE_Z = z
 SH = 24.0
-for (bx, by, bw, bd) in ((TX, TY + SH / 2 - 1.5, SH, 3.0), (TX - SH / 2 + 1.5, TY, 3.0, SH), (TX + SH / 2 - 1.5, TY, 3.0, SH)):
+# (the walls meet without overlapping: two faces in one plane shade each other black)
+for (bx, by, bw, bd) in ((TX, TY + SH / 2 - 1.5, SH - 6.0, 3.0), (TX - SH / 2 + 1.5, TY, 3.0, SH), (TX + SH / 2 - 1.5, TY, 3.0, SH)):
     box(bx, by, z, bw, bd, 13.0, M['whitewash'])
 for sgn in (-1, 1):
-    box(TX + sgn * (SH / 4 + 1.2), TY - SH / 2 + 1.5, z, SH / 2 - 2.4, 3.0, 13.0, M['whitewash'])
+    box(TX + sgn * (2.4 + (SH / 2 - 3.0 - 2.4) / 2), TY - SH / 2 + 1.5, z, SH / 2 - 3.0 - 2.4, 3.0, 13.0, M['whitewash'])
 box(TX, TY - SH / 2 + 1.5, z + 6.0, 4.8, 3.0, 7.0, M['whitewash'])
-box(TX, TY, z + 12.6, SH - 0.2, SH - 0.2, 0.4, M['whitewash'])
+box(TX, TY, z + 12.5, SH - 6.02, SH - 6.02, 0.4, M['whitewash'])
 for k in range(-4, 5):
     for (mx, my, ang) in ((TX + k * 2.6, TY - SH / 2 + 0.5, math.pi / 2), (TX + k * 2.6, TY + SH / 2 - 0.5, math.pi / 2),
                           (TX - SH / 2 + 0.5, TY + k * 2.6, 0.0), (TX + SH / 2 - 0.5, TY + k * 2.6, 0.0)):
@@ -894,6 +925,72 @@ print('HOUSES', NH, 'courts', len(COURTS))
 tick('houses')
 flush_boxes()
 
+
+def hang_cloth(bm_, p0, u, n, t, w, zl, hang, rr):
+    """a cloth thrown over a line: its two halves hang down either side, folding a little, wider apart below"""
+    nc, nr = 7, 5
+    ph = rr.uniform(0.0, 6.28)
+    for side in (1, -1):
+        hs = hang * (1.0 if side == 1 else rr.uniform(0.75, 1.0))
+        grid = []
+        for j in range(nr + 1):
+            fz = j / nr; row = []
+            for i in range(nc + 1):
+                fx = i / nc; along = t + w * fx
+                off = side * (0.006 + 0.05 * fz) + 0.022 * fz * math.sin(fx * 9.4 + ph)
+                row.append(bm_.verts.new((p0[0] + u[0] * along + n[0] * off, p0[1] + u[1] * along + n[1] * off,
+                                          zl - hs * fz + 0.012 * fz * math.sin(fx * 6.0 + ph))))
+            grid.append(row)
+        for j in range(nr):
+            for i in range(nc):
+                f_ = bm_.faces.new((grid[j][i], grid[j][i + 1], grid[j + 1][i + 1], grid[j + 1][i])); f_.smooth = True
+
+
+# washing on the roofs (city.py, house(); a reconstruction): two poles, a line between them, cloths thrown over it
+_nw = 0
+for (p0_, p1_, zr_, sd_) in CTX.washspots:
+    wr_ = random.Random(int(sd_ * 1e9))
+    dx_, dy_ = p1_[0] - p0_[0], p1_[1] - p0_[1]; L_ = math.hypot(dx_, dy_)
+    if L_ < 0.5:
+        continue
+    ux_, uy_ = dx_ / L_, dy_ / L_; nx_, ny_ = -uy_, ux_; ang_ = math.atan2(dy_, dx_); zl_ = zr_ + 1.85
+    for (qx_, qy_) in (p0_, p1_):
+        CITY.rbox(BOXES.setdefault(M['logs'], bmesh.new()), qx_, qy_, zr_, 0.07, 0.07, 1.92, ang_)
+    CITY.rbox(BOXES.setdefault(M['logs'], bmesh.new()), (p0_[0] + p1_[0]) / 2, (p0_[1] + p1_[1]) / 2, zl_ - 0.006, L_, 0.012, 0.012, ang_)
+    t_ = 0.12
+    while t_ < L_ - 0.4:
+        w_ = wr_.uniform(0.45, 0.95)
+        if t_ + w_ > L_ - 0.1:
+            break
+        q_ = wr_.random()
+        mk_ = 'wash0' if q_ < 0.35 else 'wash1' if q_ < 0.6 else ('wash2', 'wash3', 'wash4')[wr_.randrange(3)]
+        hang_cloth(BOXES.setdefault(M[mk_], bmesh.new()), p0_, (ux_, uy_), (nx_, ny_), t_, w_, zl_, wr_.uniform(0.55, 1.05), wr_)
+        t_ += w_ + wr_.uniform(0.05, 0.25); _nw += 1
+print('WASHING lines', len(CTX.washspots), 'cloths', _nw)
+flush_boxes()
+
+def stalk(bm_, x, y, z, L, r, a, bend=0.0, tilt=0.0, segs=4, sides=5):
+    """a stalk of straw or reed L long and r thick, lying at angle a about the vertical, its middle at x, y, z, bowed sideways by
+    bend: a thin tube, its ends narrower (rbox would widen its top to 4 cm at least)"""
+    ca, sa = math.cos(a), math.sin(a)
+    ax_ = Vector((ca * math.cos(tilt), sa * math.cos(tilt), math.sin(tilt)))
+    sd_ = Vector((-sa, ca, 0.0)); up_ = ax_.cross(sd_).normalized()
+    rings = []
+    for i in range(segs + 1):
+        t = i / segs - 0.5
+        c = Vector((x, y, z)) + ax_ * (t * L) + sd_ * (bend * (1.0 - 4.0 * t * t))
+        rr = r * (0.7 if i in (0, segs) else 1.0)
+        rings.append([bm_.verts.new(c + (sd_ * math.cos(2.0 * math.pi * k / sides) + up_ * math.sin(2.0 * math.pi * k / sides)) * rr)
+                      for k in range(sides)])
+    for i in range(segs):
+        for k in range(sides):
+            k2 = (k + 1) % sides
+            bm_.faces.new((rings[i][k], rings[i][k2], rings[i + 1][k2], rings[i + 1][k]))
+    bm_.faces.new(list(reversed(rings[0]))); bm_.faces.new(rings[-1])
+
+
+GZ_ST = None                     # (the street view: the height of the street's ground at x, y; set below)
+DOORS_ST = []
 # the cross street's ground near the camera: trodden earth, uneven, the dust banked against the walls, with sherds and chaff
 # (K: "the streets are usually unpaved"; the street's level rose with what was thrown into it; the litter: a reconstruction)
 if VIEW == 'street':
@@ -901,6 +998,29 @@ if VIEW == 'street':
     bmg = bmesh.new()
     U0, U1, VC, HW = -112.0, -18.0, -72.0, 4.6
     nu, nv = int((U1 - U0) / 0.16), int(2 * HW / 0.12)
+    _gc = WB((U0 + U1) / 2, VC)
+    DOORS_ST = [d for d in CTX.doorspots if math.hypot(d[0] - _gc[0], d[1] - _gc[1]) < (U1 - U0) / 2 + 8.0]
+    print('STREET DOORS', len(DOORS_ST), 'open', sum(1 for d in DOORS_ST if d[6]))
+    def gz(gx, gy, v_):
+        """the street's surface: broad swells, smaller bumps, grit; the dust and litter banked against the walls; a track worn down
+        its middle by feet and hooves; before each door a hollow worn down to its threshold, for the street has risen and one steps
+        down into the house (K, quoted in city.street_face) (the shapes: a reconstruction)"""
+        d_ = abs(v_ - VC) / HW
+        bank = 0.16 * (min(1.0, max(0.0, (d_ - 0.55) / 0.45)) ** 1.6)
+        track = -0.03 * math.exp(-((v_ - VC - 0.3) / 1.2) ** 2)
+        z = (GROUND_W + 0.03 + 0.055 * MN.fractal(Vector((gx * 0.25, gy * 0.25, 0.0)), 0.6, 2.0, 3)
+             + 0.025 * MN.fractal(Vector((gx * 0.9, gy * 0.9, 0.3)), 0.6, 2.0, 3)
+             + 0.010 * MN.fractal(Vector((gx * 3.0, gy * 3.0, 0.0)), 0.6, 2.0, 3) + bank + track)
+        for (dx_, dy_, nx_, ny_, wd_, fl_, op_) in DOORS_ST:
+            ex, ey = gx - dx_, gy - dy_
+            tn = ex * nx_ + ey * ny_; tr = -ex * ny_ + ey * nx_
+            if tn < -0.7 or tn > 1.8 or abs(tr) > wd_ + 1.2:
+                continue
+            w_ = (max(0.0, 1.0 - max(0.0, tn) / 1.7) ** 1.4) * math.exp(-(tr / (0.5 * wd_ + 0.4)) ** 2)
+            zt = fl_ - 0.02
+            if z > zt:
+                z = z * (1.0 - w_) + zt * w_
+        return z
     grid = []
     for i in range(nu + 1):
         u_ = U0 + (U1 - U0) * i / nu
@@ -908,31 +1028,58 @@ if VIEW == 'street':
         for j in range(nv + 1):
             v_ = VC - HW + 2 * HW * j / nv
             gx, gy = WB(u_, v_)
-            d_ = abs(v_ - VC) / HW
-            zz = (GROUND_W + 0.018 + 0.030 * MN.fractal(Vector((gx * 0.45, gy * 0.45, 0.0)), 0.6, 2.0, 4)
-                  + 0.010 * MN.fractal(Vector((gx * 3.0, gy * 3.0, 0.0)), 0.6, 2.0, 3) + 0.09 * max(0.0, d_ - 0.5) / 0.5)
-            row.append(bmg.verts.new((gx, gy, zz)))
+            row.append(bmg.verts.new((gx, gy, gz(gx, gy, v_))))
         grid.append(row)
     for i in range(nu):
         for j in range(nv):
             bmg.faces.new((grid[i][j], grid[i + 1][j], grid[i + 1][j + 1], grid[i][j + 1]))
     obj_from_bm(bmg, 'street_ground', M['street_earth'])
+    def GZ_ST(x, y, z0):
+        dx_ = x - (X_W - CITY.T_WALL); ca_, sa_ = math.cos(CITY.GRID), math.sin(CITY.GRID)
+        u_, v_ = ca_ * dx_ + sa_ * y, -sa_ * dx_ + ca_ * y
+        if U0 <= u_ <= U1 and abs(v_ - VC) <= HW:
+            return gz(x, y, v_)
+        return z0
+    # (the draws the street's litter used to take from R, taken again so that everything after it stays as it was)
     for _ in range(700):
         u_ = R.uniform(-104.0, -24.0); v_ = VC + R.uniform(-3.4, 3.4)
         gx, gy = WB(u_, v_)
         if math.hypot(gx - STREET_CAM[0], gy - STREET_CAM[1]) > 45.0:
             continue
-        zz = GROUND_W + 0.018 + 0.030 * MN.fractal(Vector((gx * 0.45, gy * 0.45, 0.0)), 0.6, 2.0, 4) + 0.012
         q = R.random()
-        if q < 0.45:      # a sherd of a pot
-            CITY.rbox(BOXES.setdefault(M['jar'], bmesh.new()), gx, gy, zz - 0.006, R.uniform(0.03, 0.07), R.uniform(0.02, 0.05),
-                      0.009, R.uniform(0, math.pi))
-        elif q < 0.85:    # chaff and bits of straw
-            CITY.rbox(BOXES.setdefault(M['reedmat'], bmesh.new()), gx, gy, zz - 0.004, R.uniform(0.06, 0.22), 0.005, 0.004,
-                      R.uniform(0, math.pi))
-        elif q < 0.93:    # a broken brick
-            CITY.rbox(BOXES.setdefault(M['brick_ph'], bmesh.new()), gx, gy, zz - 0.04, R.uniform(0.08, 0.16), R.uniform(0.06, 0.14),
-                      0.07, R.uniform(0, math.pi))
+        for _k in range(3 if (q < 0.45 or 0.85 <= q < 0.93) else (2 if q < 0.85 else 0)):
+            R.uniform(0, 1)
+    # what the street received (K: the street "serves as the depository of all sorts of rubbish"): sherds of pots, broken mud brick,
+    # chaff and straw, the dung of asses; more of it against the walls (the kinds and amounts: a reconstruction)
+    LR = random.Random(577)
+
+    def lump(bm_, x, y, z, rx, ry, rz, a):
+        # a lump (dung, a clod): a little rounded body, not a box
+        mt = Matrix.Translation((x, y, z)) @ Matrix.Rotation(a, 4, 'Z') @ Matrix.Diagonal((rx, ry, rz, 1.0))
+        bmesh.ops.create_icosphere(bm_, subdivisions=1, radius=1.0, matrix=mt)
+
+    _straw = bmesh.new()
+    for _ in range(2600):
+        u_ = LR.uniform(-104.0, -24.0); side_ = LR.random()
+        # (most of it lies along the walls and in the corners; the middle, where feet and hooves pass, is trodden clearer)
+        v_ = VC + (LR.uniform(-2.4, 2.4) if side_ < 0.22 else LR.choice((-1, 1)) * (4.4 - 1.9 * LR.random() ** 1.8))
+        q = LR.random(); a_ = LR.uniform(0, math.pi); w_ = LR.random(); e_ = LR.random()
+        gx, gy = WB(u_, v_)
+        if math.hypot(gx - STREET_CAM[0], gy - STREET_CAM[1]) > 48.0:
+            continue
+        zz = gz(gx, gy, v_)
+        if q < 0.42:      # a sherd of a pot
+            CITY.rbox(BOXES.setdefault(M['jar'], bmesh.new()), gx, gy, zz - 0.008, 0.04 + 0.09 * w_, 0.03 + 0.06 * e_, 0.012, a_)
+        elif q < 0.70:    # chaff and bits of straw
+            stalk(_straw, gx, gy, zz + 0.0012, 0.06 + 0.20 * w_, 0.0022, a_, bend=0.012 * (e_ - 0.5))
+        elif q < 0.86:    # a broken brick of mud, or of burnt brick
+            mb_ = M['mudbrick'] if e_ < 0.6 else M['brick_ph']
+            CITY.rbox(BOXES.setdefault(mb_, bmesh.new()), gx, gy, zz - 0.05, 0.08 + 0.16 * w_, 0.06 + 0.10 * e_, 0.07 + 0.05 * w_, a_)
+        elif q < 0.90:    # the dung of an ass
+            for t_ in range(3):
+                lump(BOXES.setdefault(M['dung'], bmesh.new()), gx + 0.04 * math.cos(a_ + t_ * 2.1), gy + 0.04 * math.sin(a_ + t_ * 2.1),
+                     zz + 0.004, 0.028, 0.022, 0.016, a_ + t_)
+    bmesh.ops.recalc_face_normals(_straw, faces=_straw.faces); obj_from_bm(_straw, 'straw', M['reedmat'])
     flush_boxes()
     tick('street ground')
 
@@ -1275,15 +1422,15 @@ if not NIGHT:
     so = bpy.data.objects.new('sun', sun); COLL.objects.link(so)
     so.rotation_euler = sun_euler(SUN_EL, SUN_AZ)
 else:
-    bg.inputs[0].default_value = srgb(10, 14, 26); bg.inputs[1].default_value = 1.0
-    moon = bpy.data.lights.new('moon', 'SUN'); moon.energy = 0.13; moon.angle = math.radians(0.52); moon.color = (0.74, 0.82, 1.0)
+    bg.inputs[0].default_value = srgb(14, 19, 34); bg.inputs[1].default_value = 1.0
+    moon = bpy.data.lights.new('moon', 'SUN'); moon.energy = 0.20; moon.angle = math.radians(0.52); moon.color = (0.74, 0.82, 1.0)
     mo = bpy.data.objects.new('moon', moon); COLL.objects.link(mo)
     mo.rotation_euler = sun_euler(42.0, 215.0)
     # lamps: on the gate's towers, along the east wall's top, in the precinct's gates, a few in the houses' courts
-    def lamp(x, y, z, k=1.0, dish=False):
+    def lamp(x, y, z, k=1.0, dish=False, soft=0.10):
         """a light with its small flame; dish: set on the ground in an open clay lamp (the lamps: a reconstruction; H 1.193: the
         Babylonians' only oil was sesame oil)"""
-        L = bpy.data.lights.new('lamp', 'POINT'); L.energy = 420.0 * k; L.color = (1.0, 0.62, 0.30); L.shadow_soft_size = 0.10
+        L = bpy.data.lights.new('lamp', 'POINT'); L.energy = 420.0 * k; L.color = (1.0, 0.62, 0.30); L.shadow_soft_size = soft
         lo = bpy.data.objects.new('lamp', L); lo.location = (x, y, z + 0.07); COLL.objects.link(lo)
         f = bmesh.new(); bmesh.ops.create_uvsphere(f, u_segments=8, v_segments=6, radius=0.022 if dish else 0.05)
         bmesh.ops.scale(f, vec=(1.0, 1.0, 1.9), verts=f.verts)
@@ -1360,6 +1507,101 @@ VIEWS = {
 }
 pos, rot, fov = VIEWS[VIEW]
 
+# the bridge by Day: what the crossing leaves on the logs (a reconstruction): the dung of the asses, straw, chaff; most of it pushed
+# to the sides and lodged in the gaps between the logs, a little in the middle where hooves and feet pass
+if VIEW == 'bridge' and not NIGHT:
+    import numpy as np
+    BR_ = random.Random(1186); _bs = bmesh.new(); _bd = BOXES.setdefault(M['dung'], bmesh.new()); _nb = 0
+    _lx = np.array([t[0] for t in LOGTOP])
+    for _ in range(9000):
+        x_ = BR_.uniform(X_W + 1.0, X_E - 1.0)
+        y_ = BR_.uniform(-1.2, 1.2) if BR_.random() < 0.3 else BR_.choice((-1, 1)) * (4.3 - 2.4 * BR_.random() ** 1.6)
+        q_, a_, w_ = BR_.random(), BR_.uniform(0.0, math.pi), BR_.random()
+        if math.hypot(x_ - pos[0], y_ - pos[1]) > 40.0:
+            continue
+        j_ = int(np.argmin(np.abs(_lx - x_)))
+        if abs(_lx[j_] - x_) > LOGTOP[j_][1] / 2 - 0.02:     # in a gap between two logs: chaff lodged there
+            if q_ < 0.5:
+                stalk(_bs, x_, y_, LOGTOP[j_][2] - 0.012, 0.05 + 0.12 * w_, 0.0022, math.pi / 2 + BR_.gauss(0.0, 0.3))
+            continue
+        zt_ = LOGTOP[j_][2]
+        if q_ < 0.62:       # straw and chaff
+            stalk(_bs, x_, y_, zt_ + 0.0012, 0.06 + 0.22 * w_, 0.0022, a_, bend=0.012 * (BR_.random() - 0.5))
+        elif q_ < 0.70:     # the dung of an ass
+            for t_ in range(3):
+                mt = (Matrix.Translation((x_ + 0.04 * math.cos(a_ + t_ * 2.1), y_ + 0.04 * math.sin(a_ + t_ * 2.1), zt_ + 0.006)) @
+                      Matrix.Rotation(a_ + t_, 4, 'Z') @ Matrix.Diagonal((0.028, 0.022, 0.016, 1.0)))
+                bmesh.ops.create_icosphere(_bd, subdivisions=1, radius=1.0, matrix=mt)
+        _nb += 1
+        if _nb >= 900:
+            break
+    print('DECK LITTER', _nb)
+    bmesh.ops.recalc_face_normals(_bs, faces=_bs.faces); obj_from_bm(_bs, 'deckstraw', M['reedmat'])
+    flush_boxes()
+
+
+# ------------------------------------------------------------------ smoke from the courts, by Day (a reconstruction: K, "all business is
+# carried on in the open air, in the courts"; the cooking fires there): thin wisps drifting to the south-east
+def smoke_material():
+    m = bpy.data.materials.new('smoke'); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
+    out = nt.nodes.new('ShaderNodeOutputMaterial'); pv = nt.nodes.new('ShaderNodeVolumePrincipled')
+    pv.inputs['Color'].default_value = (0.62, 0.62, 0.65, 1.0); pv.inputs['Anisotropy'].default_value = 0.3
+    nt.links.new(pv.outputs[0], out.inputs['Volume'])
+    tc = nt.nodes.new('ShaderNodeTexCoord'); sep = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(tc.outputs['Object'], sep.inputs[0])
+    oi = nt.nodes.new('ShaderNodeObjectInfo')
+
+    def mth(op, a, b=None, clamp=False):
+        n_ = nt.nodes.new('ShaderNodeMath'); n_.operation = op; n_.use_clamp = clamp
+        for i_, v_ in enumerate((a, b)):
+            if v_ is None:
+                continue
+            if isinstance(v_, (int, float)):
+                n_.inputs[i_].default_value = v_
+            else:
+                nt.links.new(v_, n_.inputs[i_])
+        return n_.outputs[0]
+    X, Y, Z = sep.outputs[0], sep.outputs[1], sep.outputs[2]
+    xs = mth('SUBTRACT', X, mth('MULTIPLY', mth('MULTIPLY', Z, Z), 0.18))           # the drift: bent over by the wind as it rises
+    r = mth('ADD', mth('MULTIPLY', Z, 0.05), 0.012)                                  # wider as it rises (all in heights of the column)
+    rad = mth('DIVIDE', mth('SQRT', mth('ADD', mth('MULTIPLY', xs, xs), mth('MULTIPLY', Y, Y))), r)
+    core = mth('POWER', mth('SUBTRACT', 1.0, rad, clamp=True), 1.6)
+    fade = mth('MULTIPLY', mth('MULTIPLY', Z, 12.0, clamp=True), mth('POWER', mth('SUBTRACT', 1.0, Z, clamp=True), 1.4))
+    cv = nt.nodes.new('ShaderNodeCombineXYZ')
+    nt.links.new(mth('MULTIPLY', xs, 18.0), cv.inputs[0]); nt.links.new(mth('MULTIPLY', Y, 18.0), cv.inputs[1])
+    nt.links.new(mth('MULTIPLY', Z, 7.0), cv.inputs[2])
+    nz = nt.nodes.new('ShaderNodeTexNoise'); nz.noise_dimensions = '4D'; nz.inputs['Detail'].default_value = 5.0
+    nz.inputs['Roughness'].default_value = 0.55; nt.links.new(cv.outputs[0], nz.inputs['Vector'])
+    nt.links.new(mth('MULTIPLY', oi.outputs['Random'], 50.0), nz.inputs['W'])
+    nn = mth('MULTIPLY', mth('SUBTRACT', nz.outputs['Fac'], 0.38), 2.6, clamp=True)
+    dens = mth('MULTIPLY', mth('MULTIPLY', mth('MULTIPLY', core, fade), nn), 0.6)
+    nt.links.new(dens, pv.inputs['Density'])
+    return m
+
+
+if not NIGHT:
+    SMOKE_M = smoke_material()
+    SR = random.Random(1193)
+    _vb = -rot[2]                                                       # the camera's bearing
+    _cand = []
+    for (cx_, cy_, cu_, cv_) in COURTS:
+        d_ = math.hypot(cx_ - pos[0], cy_ - pos[1])
+        b_ = math.degrees(math.atan2(cx_ - pos[0], cy_ - pos[1]))
+        if 25.0 < d_ < 350.0 and abs((b_ - _vb + 180.0) % 360.0 - 180.0) < fov / 2 - 3.0:
+            _cand.append((cx_, cy_))
+    SR.shuffle(_cand)
+    _drift = math.atan2(-0.5, 0.866)                                    # towards bearing 120 (the wind from the north-west)
+    for i_, (cx_, cy_) in enumerate(_cand[:5]):
+        H_ = SR.uniform(16.0, 24.0)
+        bm_ = bmesh.new()
+        bmesh.ops.create_cube(bm_, size=1.0)
+        bmesh.ops.scale(bm_, vec=(0.34, 0.16, 1.0), verts=bm_.verts)
+        bmesh.ops.translate(bm_, vec=(0.085, 0.0, 0.5), verts=bm_.verts)
+        me_ = bpy.data.meshes.new('smoke%d' % i_); bm_.to_mesh(me_); bm_.free(); me_.materials.append(SMOKE_M)
+        ob_ = bpy.data.objects.new('smoke%d' % i_, me_); COLL.objects.link(ob_)
+        ob_.location = (cx_ + SR.uniform(-1.0, 1.0), cy_ + SR.uniform(-1.0, 1.0), GROUND_W)
+        ob_.rotation_euler = (0.0, 0.0, _drift + SR.uniform(-0.15, 0.15)); ob_.scale = (H_, H_, H_)
+    print('SMOKE', min(5, len(_cand)), 'of', len(_cand))
+
 # ------------------------------------------------------------------ the townspeople (bab/people/townsfolk.py: H 1.195 and reconstructions)
 TOWN_BLEND = '/tmp/claude-0/s/927226695634/scratchpad/bab/people/townsfolk.blend'
 TOWN_BY = {}
@@ -1369,8 +1611,8 @@ if os.path.exists(TOWN_BLEND):
     for c in dst.collections:
         TOWN_BY[int(c.name.split('_')[1].split('.')[0])] = c
     wrap_new_materials(list(TOWN_BY.values()))
-WALKERS = [k for k in (1, 2, 5, 6, 7, 9, 4, 1, 7) if k in TOWN_BY]
-STANDERS = [k for k in (0, 3, 8, 10) if k in TOWN_BY]
+WALKERS = [k for k in (1, 2, 5, 6, 7, 9, 4, 1, 7, 14, 17) if k in TOWN_BY]
+STANDERS = [k for k in (0, 3, 8, 10, 15, 16) if k in TOWN_BY]
 TAKEN = []
 TAKEN_K = []
 PR = random.Random(1195)
@@ -1389,6 +1631,8 @@ def person(k, x, y, z, bearing, s=None, clear=3.2):
         if pk == k and (px - x) ** 2 + (py - y) ** 2 < 36.0:
             return None
     TAKEN.append((x, y)); TAKEN_K.append(k)
+    if GZ_ST is not None:                                  # on the street's own uneven ground
+        z = GZ_ST(x, y, z)
     e = instance(TOWN_BY[k], x, y, z, math.radians(180.0 - bearing), 'tp%d_%d' % (k, len(TAKEN)))
     f = s or PR.uniform(0.95, 1.04)
     e.scale = (f, f, f)
@@ -1410,22 +1654,75 @@ def walk_line(p0, p1, z, n, spread, kinds=None, both=True):
             n -= 1
 
 
-# by the doors near the camera: a storage jar or a basket (reconstruction)
+# by the doors near the camera: a storage jar, a basket of dates, a sack of grain (H 1.193: the land "by far the most fertile in grain
+# which we know"; palms "yielding fruit, from which food is made and wine and honey"; sesame its only oil) (which, and where: a
+# reconstruction; K saw no stalls for selling in Merkes, so these are a household's own)
 _jb = BOXES.setdefault(M['jar'], bmesh.new()); _bb = BOXES.setdefault(M['basket'], bmesh.new())
+_db = BOXES.setdefault(M['dates'], bmesh.new()); _sb = BOXES.setdefault(M['sackcloth'], bmesh.new())
+_dl = bmesh.new()                      # (the loose dates on the nearest heaps: an object of their own, left out of soften)
 print('PROPS', len(CTX.props), 'near', sum(1 for ((jx, jy), a_) in CTX.props if math.hypot(jx - pos[0], jy - pos[1]) < 90.0))
+
+
+def lathe_at(bm_, jx, jy, z0, prof, seg=18, squash=1.0, wob=0.0, seed=0.0):
+    rows = []
+    for (rr_, zz_) in prof:
+        rows.append([bm_.verts.new((jx + rr_ * (1.0 + wob * math.sin(3 * q + seed)) * math.cos(2 * math.pi * q / seg),
+                                    jy + squash * rr_ * (1.0 + wob * math.sin(3 * q + seed)) * math.sin(2 * math.pi * q / seg), z0 + zz_))
+                     for q in range(seg)])
+    for j_ in range(len(rows) - 1):
+        for q in range(seg):
+            bm_.faces.new((rows[j_][q], rows[j_][(q + 1) % seg], rows[j_ + 1][(q + 1) % seg], rows[j_ + 1][q]))
+
+
+import mathutils.noise as MN
 for ((jx, jy), ang_) in CTX.props:
     if math.hypot(jx - pos[0], jy - pos[1]) < 90.0:
-        if PR.random() < 0.6:
-            prof = [(0.0, 0.0), (0.10, 0.0), (0.20, 0.10), (0.25, 0.32), (0.22, 0.55), (0.12, 0.70), (0.10, 0.78), (0.13, 0.80), (0.0, 0.80)]
-        else:
-            prof = [(0.0, 0.0), (0.24, 0.0), (0.27, 0.32), (0.29, 0.36), (0.0, 0.36)]
-        bm_ = _jb if len(prof) > 5 else _bb
-        rows = []
-        for (rr_, zz_) in prof:
-            rows.append([bm_.verts.new((jx + rr_ * math.cos(2 * math.pi * q / 14), jy + rr_ * math.sin(2 * math.pi * q / 14), GROUND_W + zz_)) for q in range(14)])
-        for j_ in range(len(rows) - 1):
-            for q in range(14):
-                bm_.faces.new((rows[j_][q], rows[j_][(q + 1) % 14], rows[j_ + 1][(q + 1) % 14], rows[j_ + 1][q]))
+        z0_ = GZ_ST(jx, jy, GROUND_W) - 0.03 if GZ_ST is not None else GROUND_W
+        q_ = PR.random()
+        if q_ < 0.45:      # a storage jar, its foot set into the ground
+            lathe_at(_jb, jx, jy, z0_ - 0.04, [(0.0, 0.0), (0.09, 0.0), (0.19, 0.10), (0.25, 0.30), (0.24, 0.52), (0.15, 0.68),
+                                                (0.10, 0.74), (0.10, 0.79), (0.135, 0.81), (0.12, 0.835), (0.085, 0.82), (0.0, 0.70)])
+        elif q_ < 0.75:    # a basket of coiled palm leaf (its coils as ribs), heaped with dates (a lumpy heap, not a lid)
+            prof_ = [(0.0, 0.0), (0.20, 0.0)]
+            for j_ in range(1, 13):
+                zz_ = 0.30 * j_ / 12.0
+                prof_.append((0.20 + 0.08 * (zz_ / 0.30) ** 0.7 + (0.006 if j_ % 2 else -0.002), zz_))
+            prof_ += [(0.295, 0.315), (0.27, 0.31), (0.0, 0.27)]
+            lathe_at(_bb, jx, jy, z0_, prof_, seg=28)
+            hb_ = bmesh.new()
+            bmesh.ops.create_icosphere(hb_, subdivisions=3, radius=1.0)
+            bmesh.ops.delete(hb_, geom=[v for v in hb_.verts if v.co.z < -0.05], context='VERTS')
+            near_ = math.hypot(jx - pos[0], jy - pos[1]) < 25.0
+            for v in hb_.verts:
+                p_ = Vector((v.co.x * 0.265, v.co.y * 0.265, max(v.co.z, 0.0) * 0.15))
+                p_ += v.co.normalized() * ((0.006 if near_ else 0.022) * abs(MN.noise(p_ * 21.0 + Vector((jx, jy, 0.0)))) +
+                                           (0.003 if near_ else 0.008) * MN.noise(p_ * 52.0 + Vector((jy, jx, 0.0))))
+                v.co = p_ + Vector((jx, jy, z0_ + 0.27))
+            for f in hb_.faces:
+                f.smooth = True
+            tmp_ = bpy.data.meshes.new('tmpheap'); hb_.to_mesh(tmp_); hb_.free()
+            _db.from_mesh(tmp_); bpy.data.meshes.remove(tmp_)
+            if near_:      # near the camera: the dates themselves on the heap, each a little glossy oval lying every way
+                DR_ = random.Random(hash((round(jx, 2), round(jy, 2), 11)))
+                for t_ in range(260):
+                    rr_ = 0.262 * math.sqrt(DR_.random()); th_ = DR_.uniform(0.0, 2.0 * math.pi)
+                    zz_ = 0.15 * math.sqrt(max(0.0, 1.0 - (rr_ / 0.265) ** 2))
+                    sl_ = math.atan2(0.15 * rr_ / 0.265, 0.265 * math.sqrt(max(1e-4, 1.0 - (rr_ / 0.265) ** 2)))   # the heap's slope
+                    ln_ = DR_.uniform(0.016, 0.022); dm_ = DR_.uniform(0.009, 0.012)
+                    mt = (Matrix.Translation((jx + rr_ * math.cos(th_), jy + rr_ * math.sin(th_), z0_ + 0.27 + zz_ + 0.004)) @
+                          Matrix.Rotation(th_, 4, 'Z') @ Matrix.Rotation(sl_, 4, 'Y') @ Matrix.Rotation(DR_.uniform(0, math.pi), 4, 'Z') @
+                          Matrix.Rotation(math.pi / 2 + DR_.gauss(0.0, 0.25), 4, 'X') @ Matrix.Diagonal((dm_, dm_, ln_, 1.0)))
+                    res_ = bmesh.ops.create_icosphere(_dl, subdivisions=2, radius=1.0, matrix=mt)
+                    for v in res_['verts']:
+                        for f in v.link_faces:
+                            f.smooth = True
+        else:              # a sack of grain, tied at its neck, sagging
+            lathe_at(_sb, jx, jy, z0_, [(0.0, 0.0), (0.20, 0.0), (0.27, 0.10), (0.28, 0.25), (0.25, 0.42), (0.16, 0.55), (0.06, 0.60),
+                                        (0.05, 0.64), (0.08, 0.70), (0.0, 0.70)], squash=0.8, wob=0.07, seed=jy)
+if len(_dl.verts):
+    obj_from_bm(_dl, 'dates_loose', M['dates'])
+else:
+    _dl.free()
 flush_boxes()
 
 # birds over the river by day: "Seagull" by Dayvable (CC BY 4.0), a few, gliding (the kind: not attested for the city's time)
@@ -1465,19 +1762,35 @@ if not NIGHT and os.path.exists(GULL_GLB):
     tick('birds')
 
 if NIGHT:
+    # lamps on the roofs, where the households spent the evening (K: "The evenings and nights were spent on the flat roofs"); laid
+    # here, once the camera is known (NLR goes on from the far lamps above)
+    _nr = 0
+    for (rx, ry, rz) in CTX.roofspots:
+        d_ = math.hypot(rx - pos[0], ry - pos[1])
+        if 10.0 < d_ < 170.0 and NLR.random() < 0.45:
+            lamp(rx, ry, rz + 0.30, 0.5, dish=True, soft=0.2); _nr += 1
+    print('ROOF LAMPS', _nr, 'of', len(CTX.roofspots))
+    # a watch lamp on every other tower of the river walls (a reconstruction: no source tells of them), their lights along both banks
+    # and in the water
+    _nt = 0
+    for i_, (tx_, ty_, tz_) in enumerate(CTX.towerspots):
+        d_ = math.hypot(tx_ - pos[0], ty_ - pos[1])
+        if 20.0 < d_ < 800.0 and i_ % 2 == 0:
+            lamp(tx_, ty_, tz_ + 0.30, 0.7, dish=True, soft=0.15); _nt += 1
+    print('TOWER LAMPS', _nt, 'of', len(CTX.towerspots))
     # a clay lamp by some doors near the camera, and one in each river gate near it (reconstruction)
     _nl = 0
     for (lx, ly, lz) in CTX.lampspots:
         d_ = math.hypot(lx - pos[0], ly - pos[1])
-        if d_ < 120.0 and (PR.random() < 0.85 or d_ < 40.0):
+        if d_ < 120.0 and (PR.random() < 0.85 or d_ < 60.0):
             lamp(lx, ly, lz, 0.32, dish=True); _nl += 1
     print('DOOR LAMPS', _nl, 'of', len(CTX.lampspots))
     for g in GATES_W:
         if abs(g - pos[1]) < 160.0:
-            lamp(X_W - 1.0, g, 0.55 + 2.4, 0.35)
+            lamp(X_W - 1.0, g, 0.55 + 2.4, 0.22, soft=0.45)          # (in the gate's vault: low and soft)
     for g in GATES_E:
         if abs(g - pos[1]) < 160.0:
-            lamp(X_E + 1.0, g, 0.55 + 2.4, 0.35)
+            lamp(X_E + 1.0, g, 0.55 + 2.4, 0.22, soft=0.45)
 
 if TOWN_BY:
     # crossing the bridge by day (H 1.186: the logs were laid by day for the people to cross)
@@ -1509,6 +1822,49 @@ if TOWN_BY:
         person(10, b2_[0] + 0.9, b2_[1] + 0.2, GROUND_W, 74.0 - 90.0 + 25.0 + 180.0)
         c_ = WB(-46.0, -74.6)
         person(0, c_[0], c_[1], GROUND_W, 74.0 - 60.0)
+        # by the doors (K: business is done "in the open air ... or at any rate with open doors"): a man sitting by his wall, a
+        # mother with her child, a woman sweeping before her door, a porter crouched at a jar; a man calling down the street
+        # (who is where: a reconstruction)
+        ca_, sa_ = math.cos(CITY.GRID), math.sin(CITY.GRID)
+        def _u(d):
+            dx_ = d[0] - (X_W - CITY.T_WALL)
+            return ca_ * dx_ + sa_ * d[1]
+        ds_ = sorted([d for d in DOORS_ST if -68.0 < _u(d) < -28.0], key=_u)
+        roles = [11, 15, 12, 13] if not NIGHT else [11, 15]
+        for d in ds_:
+            if not roles:
+                break
+            x_, y_, nx_, ny_, wd_, fl_, op_ = d
+            if PR.random() < 0.35:
+                continue
+            k = roles.pop(0); out_ = math.degrees(math.atan2(nx_, ny_)); tx_, ty_ = -ny_, nx_; sd_ = PR.choice((-1, 1))
+            if k == 11:
+                px_, py_, b_ = x_ + nx_ * 0.36 + tx_ * sd_ * (wd_ / 2 + 0.8), y_ + ny_ * 0.36 + ty_ * sd_ * (wd_ / 2 + 0.8), out_
+            elif k == 15:
+                px_, py_, b_ = x_ + nx_ * 0.5 + tx_ * sd_ * (wd_ / 2 + 0.45), y_ + ny_ * 0.5 + ty_ * sd_ * (wd_ / 2 + 0.45), out_ + sd_ * 25.0
+            elif k == 12:
+                px_, py_, b_ = x_ + nx_ * 1.2 + tx_ * 0.3, y_ + ny_ * 1.2 + ty_ * 0.3, out_ + sd_ * 80.0
+            else:
+                px_, py_, b_ = x_ + nx_ * 1.0 + tx_ * sd_ * (wd_ / 2 + 1.0), y_ + ny_ * 1.0 + ty_ * sd_ * (wd_ / 2 + 1.0), out_ + 180.0
+            person(k, px_, py_, GROUND_W, b_, clear=2.5)
+        if not NIGHT:
+            d_ = WB(-40.0, -71.0)
+            person(16, d_[0], d_[1], GROUND_W, 254.0 + PR.uniform(-35, 35))
+            # an ass with two baskets slung over its back, led towards the river gate (H 1.194 has asses come down the river in the
+            # boats; the load: a reconstruction)
+            if DONKEY is not None:
+                ax_, ay_ = WB(-37.0, -74.3); az_ = GZ_ST(ax_, ay_, GROUND_W) if GZ_ST else GROUND_W
+                hd_ = math.radians(16.0)
+                instance(DONKEY, ax_, ay_, az_, hd_, 'street_ass')
+                for sd_ in (-1, 1):
+                    bx_ = ax_ - 0.05 * math.cos(hd_) - sd_ * 0.36 * math.sin(hd_); by_ = ay_ - 0.05 * math.sin(hd_) + sd_ * 0.36 * math.cos(hd_)
+                    lathe_at(BOXES.setdefault(M['basket'], bmesh.new()), bx_, by_, az_ + 0.62,
+                             [(0.0, 0.0), (0.15, 0.0), (0.19, 0.20), (0.21, 0.38), (0.215, 0.40), (0.0, 0.36)], seg=16)
+                    lathe_at(BOXES.setdefault(M['dates'], bmesh.new()), bx_, by_, az_ + 0.98, [(0.20, 0.0), (0.12, 0.06), (0.0, 0.08)],
+                             seg=16, wob=0.06, seed=bx_)
+                flush_boxes()
+                lx_, ly_ = WB(-35.4, -74.0)
+                person(5, lx_, ly_, GROUND_W, 74.0 + 4.0, clear=2.5)
     if VIEW == 'tower':
         # in the principal court: people going up to the stair and standing in the court; three climbing (reconstruction)
         walk_line((TX - 2.0, PY0 + 40.0), (TX - 2.0, SY0 - 54.0), GROUND_E, 7 if not NIGHT else 2, 7.0)
@@ -1521,8 +1877,53 @@ if TOWN_BY:
 tick('people')
 _g = WTR.build(pos, -rot[2], fov / 2.0 + 16.0, X_W, X_E, piers[:6], night=NIGHT)
 _wo = WTR.water_object(bpy, _g); _wo.data.materials.append(M['water']); COLL.objects.link(_wo)
+# afloat near the camera: a few reed stalks and bits of straw, lost from the round boats' filling of reeds (H 1.194) and blown off the
+# banks (where and how many: a reconstruction); thin, wet and dark, each half under the water, most lying along the stream
+if VIEW in ('river', 'river_ne', 'boat', 'quay', 'bridge'):
+    FR = random.Random(1194)
+    _Vw = _g['v']; _Vn = _Vw[np.hypot(_Vw[:, 0] - pos[0], _Vw[:, 1] - pos[1]) < 60.0]
+    _fb = bmesh.new(); _nf = 0
+    for _ in range(600):
+        d_ = 3.0 + 42.0 * FR.random() ** 1.5
+        b_ = math.radians(-rot[2] + FR.uniform(-fov / 2 - 4.0, fov / 2 + 4.0))
+        x_, y_ = pos[0] + d_ * math.sin(b_), pos[1] + d_ * math.cos(b_)
+        clump = FR.random() < 0.3
+        if not (X_W + 1.5 < x_ < X_E - 1.5) or not len(_Vn):
+            continue
+        k_ = int(np.argmin((_Vn[:, 0] - x_) ** 2 + (_Vn[:, 1] - y_) ** 2))
+        if (_Vn[k_, 0] - x_) ** 2 + (_Vn[k_, 1] - y_) ** 2 > 2.0:
+            continue
+        z_ = float(_Vn[k_, 2])
+        if clump:       # a little drift of straw: a few short bits together
+            for t_ in range(FR.randrange(3, 7)):
+                stalk(_fb, x_ + FR.uniform(-0.18, 0.18), y_ + FR.uniform(-0.18, 0.18), z_ - 0.0008, FR.uniform(0.05, 0.18), 0.0024,
+                      FR.uniform(0.0, math.pi), bend=FR.uniform(-0.01, 0.01))
+        else:           # a reed stalk
+            stalk(_fb, x_, y_, z_ - 0.0015, FR.uniform(0.25, 0.9), 0.0045, math.pi / 2 + FR.gauss(0.0, 0.45),
+                  bend=FR.uniform(-0.03, 0.03), segs=6)
+        _nf += 1
+        if _nf >= 55:
+            break
+    print('AFLOAT', _nf)
+    bmesh.ops.recalc_face_normals(_fb, faces=_fb.faces); obj_from_bm(_fb, 'afloat', M['reedwet'])
 print('WATER points', len(_g['v']), 'faces', len(_g['f']))
 tick('water')
+# ------------------------------------------------------------------ walls as hands made them (soften.py): near the camera, rounded
+# edges and true relief (bulging plaster, eroded tops, sunken joints, plaster fallen from the crude brick); every house its own tone
+import soften as SOFTEN
+_soft = []
+_r_soft = {'street': 95.0, 'quay': 120.0, 'bridge': 140.0, 'river': 120.0, 'tower': 210.0}.get(VIEW, 120.0)
+if not os.environ.get('BAB_NO_SOFTEN'):
+    _soft = SOFTEN.apply(bpy, [o for o in COLL.objects if o.name.startswith('parts_')], pos[:2], _r_soft, r_fine=26.0, r_mid=70.0)
+print('SOFTENED', [(o.name, len(o.data.polygons)) for o in _soft])
+import numpy as _np
+for o_ in _soft:
+    a_ = o_.data.attributes.get('thk')       # (each piece's thickness, read by surfaces.py to keep thin pieces' corners crisp)
+    if a_ is None:
+        continue
+    v_ = _np.empty(len(a_.data), dtype=_np.float32); a_.data.foreach_get('value', v_)
+    print('THK', o_.name, a_.domain, round(float(v_.min()), 3), round(float(v_.max()), 3), 'thin', int((v_ < 0.55).sum()), 'of', len(v_))
+tick('walls softened')
 cd = bpy.data.cameras.new('cam'); cd.lens_unit = 'FOV'; cd.angle = math.radians(fov); cd.clip_start = 0.1; cd.clip_end = 5000
 cam = bpy.data.objects.new('cam', cd); COLL.objects.link(cam); SC.camera = cam
 cam.location = pos; cam.rotation_euler = Euler([math.radians(a) for a in rot], 'XYZ')
@@ -1549,10 +1950,10 @@ SC.cycles.light_sampling_threshold = 0.01
 SC.render.resolution_x = RW; SC.render.resolution_y = RH; SC.render.resolution_percentage = 100
 SC.view_settings.view_transform = 'AgX'
 try:
-    SC.view_settings.look = 'AgX - Base Contrast' if not NIGHT else 'AgX - Medium High Contrast'
+    SC.view_settings.look = 'AgX - Base Contrast'
 except TypeError as e:
     print('LOOK not set', e)
-SC.view_settings.exposure = 0.35 if not NIGHT else 1.9
+SC.view_settings.exposure = 0.35 if not NIGHT else 2.25
 SC.render.image_settings.file_format = 'PNG'; SC.render.image_settings.color_depth = '8'
 # the haze is in the surfaces (haze_wrap); no compositing
 SC.use_nodes = False
@@ -1579,5 +1980,24 @@ if '--probe' in A:
 if SAVE_BLEND:
     bpy.ops.wm.save_as_mainfile(filepath=os.path.splitext(OUT)[0] + '.blend')
 tick('ready to render')
+# (memory: what the building left behind is given back before Cycles builds its own copy of the scene)
+import gc, ctypes
+for _bm in list(BOXES.values()):
+    try:
+        _bm.free()
+    except Exception:
+        pass
+BOXES.clear()
+bpy.data.orphans_purge(do_local_ids=True, do_linked_ids=True, do_recursive=True)
+gc.collect()
+try:
+    ctypes.CDLL('libc.so.6').malloc_trim(0)
+except Exception:
+    pass
+tick('memory given back')
+if os.environ.get('BAB_BORDER'):        # a working check of part of the picture only: x0,x1,y0,y1 as fractions (y from the bottom)
+    _b = [float(q) for q in os.environ['BAB_BORDER'].split(',')]
+    SC.render.use_border = True; SC.render.use_crop_to_border = True
+    SC.render.border_min_x, SC.render.border_max_x, SC.render.border_min_y, SC.render.border_max_y = _b
 bpy.ops.render.render(write_still=True)
 tick('rendered')

@@ -18,6 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from mpfbkit import (srgb, cloth_mat, hair_mat, wood_mat, make_man, Poser, two_bone, evaluated, dominant_bones, hull2d,
                      ring_from_hull, group_weights, shell, UPPER, HIPS)
+from mocapkit import apply_motion, ground
 
 argv = sys.argv[sys.argv.index('--') + 1:]
 OUT = os.path.abspath(argv[0])
@@ -40,29 +41,45 @@ BROW_F = 'eyebrow001/eyebrow001.mhclo'
 
 # dress: full (H 1.195), short (at work), woman, child. pose: stand, walk, talk, jar, sack, clasp. staff: apple, lily or None.
 # front: the foot set forward when walking. wool: the tunic's own colour in the check (the instances draw theirs from the palette)
-PEOPLE = [
+PEOPLE = [   # motion: (recording, frame[, mirrored]) from the CMU database (mocapkit); the rest as before
     dict(gender=1.0, age=0.78, muscle=0.45, weight=0.55, height=0.48, race=RACE(0.62, 0.24), skin='old_caucasian_male', bright=-0.05,
-         dress='full', pose='stand', staff='apple', beard=(126, 118, 108), hair_c=(110, 102, 94), yaw=-6),
+         dress='full', pose='stand', motion=('77_02', 469), staff='apple', beard=(126, 118, 108), hair_c=(110, 102, 94), yaw=-6),
     dict(gender=1.0, age=0.48, muscle=0.6, weight=0.52, height=0.55, race=RACE(0.58, 0.28), skin='middleage_caucasian_male', bright=-0.08,
-         dress='full', pose='walk', staff='lily', front='L', beard=(40, 31, 25), hair_c=(40, 31, 25), yaw=4),
+         dress='full', pose='walk', motion=('07_01', 195), staff='lily', beard=(40, 31, 25), hair_c=(40, 31, 25), yaw=4),
     dict(gender=1.0, age=0.36, muscle=0.62, weight=0.46, height=0.58, race=RACE(0.55, 0.31), skin='young_caucasian_male', bright=-0.1,
-         dress='full', pose='walk', staff='apple', front='R', beard=(28, 21, 17), hair_c=(28, 21, 17), yaw=-3),
+         dress='full', pose='walk', motion=('08_01', 147), staff='apple', beard=(28, 21, 17), hair_c=(28, 21, 17), yaw=-3),
     dict(gender=1.0, age=0.55, muscle=0.5, weight=0.62, height=0.5, race=RACE(0.64, 0.22), skin='middleage_caucasian_male', bright=-0.05,
-         dress='full', pose='talk', staff='lily', beard=(52, 42, 34), hair_c=(52, 42, 34), yaw=12),
+         dress='full', pose='talk', motion=('18_08', 1420), staff='lily', beard=(52, 42, 34), hair_c=(52, 42, 34), yaw=12),
     dict(gender=1.0, age=0.34, muscle=0.8, weight=0.48, height=0.54, race=RACE(0.52, 0.34), skin='young_caucasian_male', bright=-0.13,
-         dress='short', pose='sack', staff=None, front='L', beard=(26, 20, 17), hair_c=(26, 20, 17), yaw=0),
+         dress='short', pose='carry', motion=('70_04', 582), staff=None, beard=(26, 20, 17), hair_c=(26, 20, 17), yaw=0),
     dict(gender=1.0, age=0.3, muscle=0.72, weight=0.44, height=0.56, race=RACE(0.55, 0.31), skin='young_caucasian_male', bright=-0.11,
-         dress='short', pose='walk', staff=None, front='R', beard=(30, 23, 19), hair_c=(30, 23, 19), yaw=-8),
+         dress='short', pose='walk', motion=('91_29', 656), staff=None, beard=(30, 23, 19), hair_c=(30, 23, 19), yaw=-8),
     dict(gender=0.0, age=0.34, muscle=0.5, weight=0.48, height=0.5, race=RACE(0.58, 0.28), skin='young_caucasian_female', bright=-0.06,
-         dress='woman', pose='jar', staff=None, front='L', hair_c=(30, 23, 19), yaw=0, brows=BROW_F),
+         dress='woman', pose='jar', motion=('16_15', 278), staff=None, hair_c=(30, 23, 19), yaw=0, brows=BROW_F),
     dict(gender=0.0, age=0.45, muscle=0.45, weight=0.55, height=0.46, race=RACE(0.62, 0.24), skin='middleage_caucasian_female', bright=-0.05,
-         dress='woman', pose='walk', staff=None, front='R', hair_c=(36, 28, 22), yaw=6, brows=BROW_F),
+         dress='woman', pose='walk', motion=('93_07', 119), staff=None, hair_c=(36, 28, 22), yaw=6, brows=BROW_F),
     dict(gender=0.0, age=0.28, muscle=0.5, weight=0.45, height=0.52, race=RACE(0.55, 0.31), skin='young_caucasian_female', bright=-0.09,
-         dress='woman', pose='clasp', staff=None, hair_c=(26, 20, 17), yaw=-10, brows=BROW_F),
+         dress='woman', pose='stand', motion=('77_01', 100), staff=None, hair_c=(26, 20, 17), yaw=-10, brows=BROW_F),
     dict(gender=1.0, age=0.12, muscle=0.5, weight=0.45, height=0.5, race=RACE(0.58, 0.28), skin='young_caucasian_male', bright=-0.08,
-         dress='child', pose='walk', staff=None, front='L', hair_c=(30, 23, 19), yaw=10, hair='short02/short02.mhclo'),
+         dress='child', pose='walk', motion=('104_19', 366), staff=None, hair_c=(30, 23, 19), yaw=10, hair='short02/short02.mhclo'),
     dict(gender=1.0, age=0.62, muscle=0.55, weight=0.5, height=0.53, race=RACE(0.6, 0.26), skin='middleage_caucasian_male', bright=-0.07,
-         dress='full', pose='stand', staff='lily', beard=(74, 64, 56), hair_c=(74, 64, 56), yaw=18),
+         dress='full', pose='talk', motion=('19_08', 720), staff=None, beard=(74, 64, 56), hair_c=(74, 64, 56), yaw=18),
+    # seven more: a man sitting on the ground by his door, a woman sweeping, a porter crouched at a jar, an old man walking slowly,
+    # a mother with her child in her arms, a man calling and pointing, a heavy man walking (the tasks and their props: a reconstruction)
+    dict(gender=1.0, age=0.66, muscle=0.45, weight=0.5, height=0.5, race=RACE(0.6, 0.26), skin='old_caucasian_male', bright=-0.06,
+         dress='sit', pose='sit', motion=('82_05', 1124), staff=None, beard=(150, 142, 132), hair_c=(132, 124, 114), yaw=8),
+    dict(gender=0.0, age=0.5, muscle=0.5, weight=0.5, height=0.48, race=RACE(0.6, 0.26), skin='middleage_caucasian_female', bright=-0.06,
+         dress='woman', pose='sweep', motion=('13_23', 2009), staff=None, hair_c=(40, 31, 25), yaw=0, brows=BROW_F),
+    dict(gender=1.0, age=0.26, muscle=0.75, weight=0.42, height=0.55, race=RACE(0.52, 0.34), skin='young_caucasian_male', bright=-0.12,
+         dress='sit', pose='squat', motion=('69_70', 359), staff=None, beard=(24, 19, 16), hair_c=(24, 19, 16), yaw=0),
+    dict(gender=1.0, age=0.84, muscle=0.35, weight=0.45, height=0.46, race=RACE(0.62, 0.24), skin='old_caucasian_male', bright=-0.04,
+         dress='full', pose='walk', motion=('91_10', 2167), staff='apple', beard=(196, 190, 180), hair_c=(180, 174, 164), yaw=-4),
+    dict(gender=0.0, age=0.3, muscle=0.5, weight=0.5, height=0.5, race=RACE(0.56, 0.3), skin='young_caucasian_female', bright=-0.08,
+         dress='woman', pose='baby', motion=('79_89', 443), staff=None, hair_c=(28, 21, 17), yaw=0, brows=BROW_F),
+    dict(gender=1.0, age=0.42, muscle=0.6, weight=0.5, height=0.56, race=RACE(0.55, 0.31), skin='middleage_caucasian_male', bright=-0.09,
+         dress='full', pose='point', motion=('13_27', 1954), staff=None, beard=(34, 26, 21), hair_c=(34, 26, 21), yaw=0),
+    dict(gender=1.0, age=0.5, muscle=0.5, weight=0.85, height=0.52, race=RACE(0.62, 0.24), skin='middleage_caucasian_male', bright=-0.06,
+         dress='full', pose='walk', motion=('17_08', 2378), staff='lily', beard=(60, 48, 38), hair_c=(60, 48, 38), yaw=6),
 ]
 
 WOOL = [(140, 62, 50), (112, 46, 42), (60, 72, 100), (90, 100, 116), (168, 136, 80), (106, 82, 62), (182, 170, 146), (96, 58, 76)]
@@ -153,7 +170,54 @@ def place_arm(P, s, tgt, pole, frac=0.97):
     P.aim('wrist.' + s, tgt - el)
 
 
-def pose_person(rig, spec):
+def rod(a, b, r, mat, name):
+    """a round stick from a to b"""
+    d = b - a; L_ = d.length
+    bm = bmesh.new()
+    bmesh.ops.create_cone(bm, cap_ends=True, segments=10, radius1=r, radius2=r * 0.92, depth=L_)
+    rq = Vector((0, 0, 1)).rotation_difference(d.normalized()).to_matrix().to_4x4()
+    bmesh.ops.transform(bm, matrix=Matrix.Translation((a + b) / 2) @ rq, verts=bm.verts)
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    for p in me.polygons:
+        p.use_smooth = True
+    ob = bpy.data.objects.new(name, me); me.materials.append(mat)
+    return ob
+
+
+def pose_recorded(rig, spec, body):
+    """the pose of a person recorded at that moment (mocapkit), set on the ground; the staff in the hand that hangs lowest"""
+    mo = spec['motion']
+    apply_motion(rig, mo[0], mo[1], mirror=len(mo) > 2 and mo[2])
+    P = Poser(rig); P.upd()
+    yaw = spec.get('yaw', 0.0)
+    for n in ('neck01', 'neck02', 'head'):
+        if n in P.pbs:
+            P.rotate_about(n, (0, 0, 1), yaw / 3.0)
+    real = (group_weights(body, 'HelperGeometry') < 0.5) & (group_weights(body, 'JointCubes') < 0.5)
+    ground(rig, body, evaluated, real, 0.012)
+    P = Poser(rig); P.upd()
+    props = {}
+    pose = spec['pose']
+    staff_hand = None
+    if spec.get('staff'):
+        staff_hand = spec.get('staff_hand') or min('LR', key=lambda s_: P.H('wrist.' + s_).z)
+        align_grip(P, staff_hand, Vector((0, 0, -1)))
+        curl(P, staff_hand)
+        g, _, _ = hand_frame(P, staff_hand)
+        props['staff'] = (Vector((g.x, g.y, 0.0)), Vector((g.x, g.y, g.z + 0.22)))
+    for s_ in 'LR':
+        if s_ == staff_hand or (pose == 'jar' and s_ == 'L'):
+            continue
+        curl(P, s_, {'sweep': 0.9, 'carry': 0.9, 'baby': 0.35, 'squat': 0.6}.get(pose, 0.28), thumb=pose in ('sweep', 'carry'))
+    P.upd()
+    if pose == 'jar':
+        props['head_top_bone'] = True
+    return P, props
+
+
+def pose_person(rig, spec, body=None):
+    if spec.get('motion'):
+        return pose_recorded(rig, spec, body)
     P = Poser(rig); P.upd()
     REST = {n: (P.H(n).copy(), P.Mw(n).copy()) for n in [b.name for b in rig.data.bones]}
     pose = spec['pose']
@@ -255,9 +319,14 @@ def place_jar_arm(P, jar_c, child=False):
 
 
 # ------------------------------------------------------------------ garments
-def robe(co, dom, real, z_top, z_hem, crotch, mat, name, off0=0.020, flare=0.050, nb=44, nz=22, thick=0.006):
-    """a tunic's skirt as rings round the hips and both legs, from z_top down to the hem, flaring towards it"""
-    pts = co[np.array([d.startswith(LEGS) for d in dom]) & real]
+def robe(co, dom, real, z_top, z_hem, crotch, mat, name, off0=0.020, flare=0.050, nb=44, nz=22, thick=0.006, pleat=None,
+         bones=None, open_front=None, split=None):
+    """a tunic's skirt as rings round the hips and both legs, from z_top down to the hem, flaring towards it; pleat (k, amount):
+    k soft folds round it, deepening towards the hem, for the cloth to settle from (drape); bones: the body's parts it goes round
+    (the legs by default); open_front: half the angle of an opening at the front, in degrees (a cape); split (z, mat2, step): below
+    z the garment is the one worn under it (mat2), a little narrower (step), so one cloth shows both: the woollen tunic ending at
+    its hem over the linen one reaching to the feet (H 1.195) (the row of the woollen hem kept in ob['hem_row'])"""
+    pts = co[np.array([d.startswith(bones or LEGS) for d in dom]) & real]
     rings = []
     for z in np.linspace(z_hem, z_top, nz):
         sl = pts[np.abs(pts[:, 2] - z) < 0.025]
@@ -265,26 +334,145 @@ def robe(co, dom, real, z_top, z_hem, crotch, mat, name, off0=0.020, flare=0.050
             continue
         h = hull2d(sl[:, :2]); c = sl[:, :2].mean(axis=0)
         f = max(0.0, (crotch - z) / max(crotch - z_hem, 1e-3))
-        rings.append((z, c, ring_from_hull(h, c, nb, off0 + flare * f)))
+        rr = ring_from_hull(h, c, nb, off0 + flare * f)
+        if pleat:
+            g = 0.25 + 0.75 * (z_top - z) / max(z_top - z_hem, 1e-3)
+            rr = [r_ + pleat[1] * g * math.sin(pleat[0] * 2 * math.pi * i / nb + 0.7 * math.sin(3.1 * i / nb)) for i, r_ in enumerate(rr)]
+        if split and z < split[0]:
+            rr = [r_ - split[2] for r_ in rr]
+        rings.append((z, c, rr))
     bm = bmesh.new(); rows = []
     for (z, c, rr) in rings:
         rows.append([bm.verts.new((c[0] + rr[i] * math.cos(2 * math.pi * i / nb), c[1] + rr[i] * math.sin(2 * math.pi * i / nb), z))
                      for i in range(nb)])
+    gap = None
+    if open_front:
+        a0 = math.radians(-90.0 - open_front); a1 = math.radians(-90.0 + open_front)
+        gap = lambda i: a0 <= (2 * math.pi * (i + 0.5) / nb + math.pi) % (2 * math.pi) - math.pi <= a1
     for j in range(len(rows) - 1):
         for i in range(nb):
+            if gap and gap(i):
+                continue
             bm.faces.new((rows[j][i], rows[j][(i + 1) % nb], rows[j + 1][(i + 1) % nb], rows[j + 1][i]))
+    if gap:
+        bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context='VERTS')
+    hem_row = None
+    if split:
+        below = [j for j, (z, c, rr) in enumerate(rings) if z < split[0]]
+        hem_row = (max(below) + 1) if below else 0
+        for f in bm.faces:
+            if max(v.co.z for v in f.verts) <= rings[hem_row - 1][0] + 1e-6 if hem_row > 0 else False:
+                f.material_index = 1
     me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
     for p in me.polygons:
         p.use_smooth = True
     ob = bpy.data.objects.new(name, me); me.materials.append(mat)
+    if split:
+        me.materials.append(split[1]); ob['hem_row'] = hem_row; ob['nb'] = nb
     sol = ob.modifiers.new('thick', 'SOLIDIFY'); sol.thickness = thick
     sub = ob.modifiers.new('smooth', 'SUBSURF'); sub.levels = 1; sub.render_levels = 2
     return ob
 
 
+def drape(ob, colliders, frames=30, mass=0.15, bend=0.06, pin=0.012, quality=5):
+    """let a garment fall and settle as cloth: pinned along its top (within pin of its highest point), onto the posed body and what
+    it already wears (colliders), for frames; then its settled shape is kept and the simulation removed"""
+    sc = bpy.context.scene
+    if ob.name not in sc.collection.objects:
+        sc.collection.objects.link(ob)
+    me = ob.data
+    ztop = max(v.co.z for v in me.vertices)
+    vg = ob.vertex_groups.new(name='pin')
+    vg.add([v.index for v in me.vertices if v.co.z > ztop - pin], 1.0, 'REPLACE')
+    for c in colliders:
+        if c.name not in sc.collection.objects and not c.users_collection:
+            sc.collection.objects.link(c)
+        if not any(m.type == 'COLLISION' for m in c.modifiers):
+            c.modifiers.new('col', 'COLLISION')
+        c.collision.thickness_outer = 0.006; c.collision.cloth_friction = 6.0; c.collision.damping = 0.5
+    cm = ob.modifiers.new('cloth', 'CLOTH'); ob.modifiers.move(len(ob.modifiers) - 1, 0)
+    st = cm.settings
+    st.quality = quality; st.mass = mass; st.air_damping = 1.5
+    st.tension_stiffness = 15.0; st.compression_stiffness = 15.0; st.shear_stiffness = 15.0; st.bending_stiffness = bend
+    st.vertex_group_mass = 'pin'; st.pin_stiffness = 1.0
+    cs = cm.collision_settings; cs.use_collision = True; cs.distance_min = 0.005; cs.collision_quality = 3
+    cs.use_self_collision = False
+    cm.point_cache.frame_start = 1; cm.point_cache.frame_end = frames
+    for f in range(1, frames + 1):
+        sc.frame_set(f)
+    others = [m for m in ob.modifiers if m != cm]
+    for m in others:
+        m.show_viewport = False
+    dg = bpy.context.evaluated_depsgraph_get(); dg.update()
+    new = bpy.data.meshes.new_from_object(ob.evaluated_get(dg))
+    ob.modifiers.remove(cm)
+    old = ob.data; ob.data = new
+    for m in others:
+        m.show_viewport = True
+    for p in new.polygons:
+        p.use_smooth = True
+    sc.frame_set(1)
+    return ob
+
+
+def smooth_boundary(ob, iters=30, lam=0.5, mu=-0.53):
+    """the open edges of a garment cut from the body's faces run in steps, face by face; moved along themselves (Taubin's
+    smoothing, which hardly shrinks the edge) they become the even line of a woven edge"""
+    from collections import defaultdict
+    me = ob.data
+    ec = defaultdict(int)
+    for p in me.polygons:
+        vs = list(p.vertices)
+        for i in range(len(vs)):
+            ec[tuple(sorted((vs[i], vs[(i + 1) % len(vs)])))] += 1
+    nbr = defaultdict(list)
+    for (a, b), n in ec.items():
+        if n == 1:
+            nbr[a].append(b); nbr[b].append(a)
+    idx = np.array([v for v in nbr if len(nbr[v]) == 2], dtype=np.int64)
+    if not len(idx):
+        return
+    na = np.array([nbr[v][0] for v in idx]); nb_ = np.array([nbr[v][1] for v in idx])
+    co = np.empty(len(me.vertices) * 3); me.vertices.foreach_get('co', co); co = co.reshape(-1, 3)
+    for it in range(iters):
+        for f in (lam, mu):
+            co[idx] = co[idx] + f * ((co[na] + co[nb_]) / 2 - co[idx])
+    me.vertices.foreach_set('co', co.ravel()); me.update()
+
+
+def roll_from_points(pts, radius, mat, name, push=0.004, smooth=4):
+    """a rolled hem along a closed ring of points"""
+    for it in range(smooth):
+        pts = [(pts[i - 1] + pts[i] * 2 + pts[(i + 1) % len(pts)]) / 4 for i in range(len(pts))]
+    c = sum(pts, Vector()) / len(pts)
+    pts = [p + Vector((p.x - c.x, p.y - c.y, 0.0)).normalized() * push for p in pts]
+    cu = bpy.data.curves.new(name, 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = radius; cu.bevel_resolution = 3
+    sp = cu.splines.new('POLY'); sp.points.add(len(pts) - 1)
+    for i, p in enumerate(pts):
+        sp.points[i].co = (p.x, p.y, p.z, 1.0)
+    sp.use_cyclic_u = True
+    o2 = bpy.data.objects.new(name, cu); cu.materials.append(mat)
+    return o2
+
+
+def collider_from(co, faces, name, keep=None):
+    """the posed body as a mesh for the cloth to fall on: only its real skin (MakeHuman's helper shapes and joint cubes left out,
+    or the cloth would rest on them)"""
+    if keep is not None:
+        faces = [f for f in faces if all(keep[v] for v in f)]
+    me = bpy.data.meshes.new(name); me.from_pydata([tuple(c) for c in co], [], [tuple(f) for f in faces])
+    ob = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(ob)
+    return ob
+
+
 def band(co, dom, real, z, mat, name, off, half=0.03, nb=44, thick=0.012):
     pts = co[np.array([d.startswith(WAIST) for d in dom]) & real]
-    sl = pts[np.abs(pts[:, 2] - z) < 0.025]
+    for tol in (0.025, 0.05, 0.10, 0.20):
+        sl = pts[np.abs(pts[:, 2] - z) < tol]
+        if len(sl) >= 8:
+            break
+    if tol > 0.025:
+        print('BAND %s: widened to %.2f m (%d points)' % (name, tol, len(sl)))
     c = sl[:, :2].mean(axis=0); rr = ring_from_hull(hull2d(sl[:, :2]), c, nb, off)
     bb = bmesh.new(); rows = []
     for dz in (-half, half):
@@ -395,7 +583,7 @@ for k, spec in enumerate(PEOPLE):
     hair = next((c for c in rig.children if c.name.endswith(spec['hair'].split('/')[0])), None)
     co0, nr0, faces = evaluated(body)
     hco0 = evaluated(hair)[0] if hair else None
-    P, props = pose_person(rig, spec)
+    P, props = pose_person(rig, spec, body)
     dress = spec['dress']; woman = dress == 'woman'; child = dress == 'child'
     # the wool and the caps (palette by the instance's random number), MPFB purged materials nobody used: made after the body
     WOOLM = palette_mat('wool%d' % k, WOOL, 7.13 + k, rough=0.95, scale=160.0, bump=0.35, sheen=0.35)
@@ -432,26 +620,56 @@ for k, spec in enumerate(PEOPLE):
     back = np.clip((co0[:, 1] - hcy0) / 0.08, 0.0, 1.0)
     up_all = is_(UPPER) & (co0[:, 2] > z_belt0 - 0.05)
     hide = up_all.copy()
-    if dress in ('full', 'woman'):
+    if dress == 'sit':
+        knee0 = co0[is_('lowerleg01')][:, 2].max()
+        thighs = is_(LEGS) & (co0[:, 2] > knee0 + 0.02) & (co0[:, 2] < z_belt0 + 0.05)
+        sel_ = up_all | thighs
+        parts.append(shell(co, nr, faces, sel_, 0.016, 'tunic%d' % k, LINEN if spec['age'] > 0.5 else WOOLM, 0.005, smooth=2))
+        # (the belt follows the waist as it bends: laid over the body where the waist was at rest)
+        belt_sel = is_(WAIST) & (np.abs(co0[:, 2] - z_belt0) < 0.028)
+        parts.append(shell(co, nr, faces, belt_sel, 0.030, 'belt%d' % k, BELT, 0.010, smooth=1))
+        hide |= sel_
+    elif dress in ('full', 'woman'):
         z_hem = ankle + 0.05
         parts.append(shell(co, nr, faces, up_all, 0.012, 'linen%d' % k, LINEN, 0.004))
-        parts.append(robe(co, dom, real, z_belt + 0.05, z_hem, crotch, LINEN, 'linenrobe%d' % k, off0=0.018, flare=0.055))
+        col_body = collider_from(co, faces, 'collider%d' % k, real)
         hide |= is_(LEGS) & (co[:, 2] > z_hem + 0.05) & (co[:, 2] < z_belt + 0.045)
         wool_up = is_(tuple(u for u in UPPER if u != 'upperarm02')) & (co0[:, 2] > z_belt0 - 0.05)
         parts.append(shell(co, nr, faces, wool_up, 0.021, 'woolup%d' % k, WOOLM, 0.005))
         z_whem = (knee - 0.20) if not woman else (ankle + 0.16)
-        parts.append(robe(co, dom, real, z_belt + 0.06, z_whem, crotch, WOOLM, 'woolrobe%d' % k, off0=0.028, flare=0.062))
+        # (one cloth: the woollen tunic to its hem, the linen one below it to the feet; let fall over the posed body)
+        robe_ = robe(co, dom, real, z_belt + 0.06, z_hem, crotch, WOOLM, 'robe%d' % k, off0=0.030, flare=0.085, nb=96, nz=44,
+                     pleat=(9, 0.020), split=(z_whem, LINEN, 0.012))
+        drape(robe_, [col_body], mass=0.3, bend=0.8)
+        parts.append(robe_)
+        hr_, nb_ = robe_['hem_row'], robe_['nb']
+        if 0 < hr_ < len(robe_.data.vertices) // nb_:
+            parts.append(roll_from_points([Vector(robe_.data.vertices[hr_ * nb_ + i].co) for i in range(nb_)], 0.008, WOOLM,
+                                          'hem%d' % k))
         parts.append(band(co, dom, real, z_belt, BELT if not woman else WOOLM, 'belt%d' % k, 0.040))
         if not woman:
             # the white mantle over the shoulders, lower at the back
             # a small cloak thrown round him (H: 'wraps himself in a white mantle'), to the waist, open down the front
             front_gap = (co0[:, 1] < hcy0 - 0.03) & (np.abs(co0[:, 0] - hcx0) < 0.075)
             m_sel = is_(UPPER) & (co0[:, 2] > z_belt0 + 0.04 - 0.06 * back) & ~front_gap
-            parts.append(shell(co, nr, faces, m_sel, 0.040, 'mantle%d' % k, MANTLE, 0.008, smooth=3))
+            # (folds fall from the shoulders, deeper as they go down; always outward, so the cloth never enters the body)
+            z_top0 = co0[is_(('clavicle', 'shoulder01'))][:, 2].max()
+            th_ = np.arctan2(co0[:, 1] - hcy0, co0[:, 0] - hcx0)
+            dn_ = np.clip((z_top0 - co0[:, 2]) / 0.30, 0.0, 1.0)
+            fold_ = 0.016 * dn_ * (0.5 + 0.5 * np.sin(11.0 * th_ + 1.4 * np.sin(3.0 * th_)))
+            mantle = shell(co, nr, faces, m_sel, 0.032, 'mantle%d' % k, MANTLE, 0.008, smooth=3,
+                           extra=lambda v: Vector(nr[v]) * float(fold_[v]))
+            smooth_boundary(mantle, 30)
+            parts.append(mantle)
+            parts.append(rim_tube(mantle, 0.008, MANTLE, 'mantlehem%d' % k, push=0.0))
     else:
         z_hem = knee + (0.03 if child else 0.05)
         parts.append(shell(co, nr, faces, up_all, 0.014, 'tunic%d' % k, WOOLM if child else LINEN, 0.005))
-        parts.append(robe(co, dom, real, z_belt + 0.05, z_hem, crotch, WOOLM if child else LINEN, 'skirt%d' % k, off0=0.02, flare=0.05))
+        col_body = collider_from(co, faces, 'collider%d' % k, real)
+        sk_ = robe(co, dom, real, z_belt + 0.05, z_hem, crotch, WOOLM if child else LINEN, 'skirt%d' % k, off0=0.024, flare=0.07, nb=88,
+                   nz=26, pleat=(9, 0.016))
+        drape(sk_, [col_body], mass=0.3, bend=0.6)
+        parts.append(sk_)
         parts.append(band(co, dom, real, z_belt, BELT, 'belt%d' % k, 0.030))
         hide |= is_(WAIST) & (co[:, 2] > z_hem + 0.06) & (co[:, 2] < z_belt + 0.045)
     # the head: a cap for the men (H), a mantle over the head for the women (reconstruction), bare for the child
@@ -459,9 +677,48 @@ for k, spec in enumerate(PEOPLE):
         z_veil = bottom0 + H0 * 0.66
         veil_h = (hd | is_('neck')) & ((co0[:, 1] > hcy0 - 0.02) | (co0[:, 2] > z_veil))
         veil_b = is_(tuple(u for u in UPPER if u != 'upperarm02')) & (co0[:, 2] > neck0 - 0.22 - 0.14 * back)
-        sel = veil_h | veil_b
-        parts.append(shell(co, nr, faces, sel, 0.030, 'veil%d' % k, MANTLE if k % 2 == 0 else WOOLM, 0.006, subsurf=2, smooth=4))
-        hide |= sel
+        # (open down the front: the two sides of the veil hang past the cheeks and over the shoulders, the throat and the breast
+        # bare between them, so the face is framed by falling cloth, not closed in a hood)
+        # (the face and the throat open; the veil closed again on the breast below, as a shawl drawn together there)
+        v_front = ((co0[:, 1] < hcy0 - 0.02) & (np.abs(co0[:, 0] - hcx0) < 0.085) & (co0[:, 2] < z_veil - 0.03) &
+                   (co0[:, 2] > neck0 - 0.03))
+        sel = (veil_h | veil_b) & ~v_front
+        th_ = np.arctan2(co0[:, 1] - hcy0, co0[:, 0] - hcx0)
+        dn_ = np.clip((co0[:, 2].max() - co0[:, 2]) / 0.35, 0.0, 1.0)
+        # (looser as it falls: further from the body below the crown, with folds)
+        vfold_ = dn_ * (0.016 + 0.012 * (0.5 + 0.5 * np.sin(9.0 * th_ + 1.1 * np.sin(2.0 * th_))))
+        # (and it falls straight from the sides of the head to the shoulders, as cloth hangs, never drawn in round the neck: on the
+        # posed body, every point of it between the neck's foot and the jaw is held out from the neck's axis to the head's breadth)
+        hd_p = co[hd]; hc_ = hd_p.mean(axis=0)
+        nk_ = is_('neck'); nb_ = co[nk_ & (co0[:, 2] < neck0 + 0.02)]
+        nc_ = nb_.mean(axis=0) if len(nb_) else hc_ - np.array([0.0, 0.0, 0.15])
+        ax_ = hc_ - nc_; ax_ = ax_ / max(1e-6, np.linalg.norm(ax_))
+        t_jaw = float(((hd_p - nc_) @ ax_).min()) + 0.03
+        r_t = 0.5 * float(co0[hd][:, 0].max() - co0[hd][:, 0].min()) + 0.02
+        rel = co - nc_; tt = rel @ ax_; qq = rel - np.outer(tt, ax_); rad = np.linalg.norm(qq, axis=1)
+        w_c = np.clip((t_jaw - tt) / 0.04, 0.0, 1.0) * np.clip((tt + 0.06) / 0.06, 0.0, 1.0)
+        push_ = np.where(rad < r_t, (r_t - rad) * w_c, 0.0)
+        qn_ = qq / np.maximum(rad, 1e-6)[:, None]
+        # (and below the shoulders it hangs as cloth does: straight down from whatever stands furthest forward above it, the breast,
+        # never drawn in under it; worked on the posed body, which stands facing -y)
+        pts_ = co + nr * (0.022 + vfold_)[:, None] + qn_ * push_[:, None]
+        hang_ = np.zeros(len(co))
+        z_sh_ = float(nc_[2]) - 0.04
+        fr_ = np.nonzero(sel & (pts_[:, 1] < float(nc_[1])) & (pts_[:, 2] < z_sh_))[0]
+        if len(fr_):
+            bins_ = np.round(pts_[fr_, 0] / 0.025).astype(int)
+            for b_ in np.unique(bins_):
+                ids = fr_[bins_ == b_]; ids = ids[np.argsort(-pts_[ids, 2])]
+                run = 1e9
+                for i_ in ids:
+                    run = min(run, pts_[i_, 1])
+                    hang_[i_] = min(0.0, run - pts_[i_, 1])
+        veil = shell(co, nr, faces, sel, 0.022, 'veil%d' % k, MANTLE if k % 2 == 0 else WOOLM, 0.006, subsurf=2, smooth=4,
+                     extra=lambda v: Vector(nr[v]) * float(vfold_[v]) + Vector(qn_[v]) * float(push_[v]) + Vector((0.0, hang_[v], 0.0)))
+        smooth_boundary(veil, 30)
+        parts.append(veil)
+        parts.append(rim_tube(veil, 0.006, MANTLE if k % 2 == 0 else WOOLM, 'veilhem%d' % k, push=0.0))
+        hide |= sel & ~is_('neck')
         if hair:
             hide_h = (hco0[:, 1] > hcy0 - 0.03) | (hco0[:, 2] > z_veil)
             hg = hair.vertex_groups.new(name='under_cap'); hg.add(np.nonzero(hide_h)[0].tolist(), 1.0, 'REPLACE')
@@ -495,6 +752,67 @@ for k, spec in enumerate(PEOPLE):
     parts.append(shell(co, nr, faces, sd, 0.005, 'sandal%d' % k, SANDAL, 0.010, subsurf=1))
     if 'staff' in props:
         parts.append(staff_parts(props['staff'][0], props['staff'][1], spec['staff'], 'staff%d' % k))
+    pose_ = spec['pose']
+    if pose_ in ('sweep', 'carry', 'squat', 'baby'):
+        gl, _, _ = hand_frame(P, 'L'); gr, _, _ = hand_frame(P, 'R')
+    if pose_ == 'sweep':
+        # a broom of palm-leaf ribs bound to a handle (a reconstruction): the handle through both hands, its head on the ground
+        hi_, lo_ = (gl, gr) if gl.z > gr.z else (gr, gl)
+        dv = lo_ - hi_
+        if dv.length > 0.05 and dv.normalized().z < -0.2:
+            dv.normalize(); t_ = (lo_.z - 0.05) / -dv.z; foot_ = lo_ + dv * t_
+            parts.append(rod(foot_ - dv * 0.22, hi_ - dv * 0.12, 0.014, wood_mat(), 'broomstick%d' % k))
+            head = lathe([(0.0, -0.02), (0.13, -0.02), (0.10, 0.10), (0.035, 0.30), (0.02, 0.32), (0.0, 0.32)], 18, SACKM,
+                         'broomhead%d' % k)
+            head.rotation_mode = 'QUATERNION'; head.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(-dv)
+            head.location = foot_ + Vector((0.0, 0.0, -0.03)); head.scale = (1.0, 0.45, 1.0)
+            parts.append(head)
+    if pose_ == 'carry':
+        # a jar carried by its neck in the hand that hangs lowest (a reconstruction)
+        g_ = gl if gl.z < gr.z else gr
+        jar = lathe([(0.0, 0.0), (0.05, 0.0), (0.09, 0.05), (0.12, 0.13), (0.115, 0.20), (0.08, 0.26), (0.045, 0.29), (0.04, 0.32),
+                     (0.05, 0.335), (0.0, 0.335)], 22, CLAY, 'jar%d' % k)
+        jar.location = (g_.x, g_.y, g_.z - 0.30)
+        parts.append(jar)
+    if pose_ == 'squat':
+        # the jar he is about to lift, on the ground before him
+        c_ = (gl + gr) / 2
+        jar = lathe([(0.0, 0.0), (0.06, 0.0), (0.11, 0.06), (0.145, 0.16), (0.14, 0.24), (0.10, 0.32), (0.055, 0.36), (0.05, 0.40),
+                     (0.065, 0.42), (0.0, 0.42)], 24, CLAY, 'jar%d' % k)
+        jar.location = (c_.x, c_.y, 0.0)
+        parts.append(jar)
+    if pose_ == 'baby':
+        # her child in her arms, swaddled in linen (a reconstruction)
+        el_, er_ = P.H('lowerarm01.L'), P.H('lowerarm01.R')
+        ax_ = (el_ - gr); ax_.z = ax_.z * 0.3
+        if ax_.length > 1e-3:
+            ax_.normalize()
+            c_ = (gl + gr + el_ + er_) / 4 + Vector((0.0, -0.05, 0.06))
+            rq = Vector((0, 0, 1)).rotation_difference(ax_)
+            def piece(prof, seg, mat_, nm):
+                o_ = lathe(prof, seg, mat_, nm)
+                o_.rotation_mode = 'QUATERNION'; o_.rotation_quaternion = rq; o_.location = c_
+                return o_
+            # (the bundle from the feet, s = -0.20, to the shoulders, s = +0.13)
+            parts.append(piece([(0.0, -0.20), (0.030, -0.195), (0.050, -0.16), (0.062, -0.10), (0.068, -0.02), (0.069, 0.06),
+                                (0.064, 0.115), (0.050, 0.135), (0.0, 0.14)], 20, LINEN, 'swaddle%d' % k))
+            for b0, b1 in ((-0.115, -0.085), (0.005, 0.035)):
+                rb_ = 0.004 + (0.060 if b0 < 0 else 0.070)
+                parts.append(piece([(0.0, b0), (rb_, b0), (rb_, b1), (0.0, b1)], 20, WOOLM, 'swaddleband%d_%d' % (k, int(b0 * 1000))))
+            up_ = Vector((0.0, -0.45, 1.0)); up_ = (up_ - ax_ * up_.dot(ax_)).normalized()
+            hc_ = c_ + ax_ * 0.185
+            bm = bmesh.new()
+            bmesh.ops.create_uvsphere(bm, u_segments=16, v_segments=12, radius=0.056, matrix=Matrix.Translation(hc_ + up_ * 0.006))
+            me = bpy.data.meshes.new('babyhead%d' % k); bm.to_mesh(me); bm.free()
+            for p in me.polygons:
+                p.use_smooth = True
+            bh = bpy.data.objects.new('babyhead%d' % k, me); me.materials.append(body.material_slots[0].material); parts.append(bh)
+            bm = bmesh.new()
+            bmesh.ops.create_uvsphere(bm, u_segments=18, v_segments=12, radius=0.066, matrix=Matrix.Translation(hc_ - up_ * 0.024))
+            me = bpy.data.meshes.new('hood%d' % k); bm.to_mesh(me); bm.free()
+            for p in me.polygons:
+                p.use_smooth = True
+            hood = bpy.data.objects.new('hood%d' % k, me); me.materials.append(LINEN); parts.append(hood)
     if spec['pose'] == 'sack':
         # a sack of grain over his right shoulder, on his back (reconstruction)
         bm = bmesh.new()
@@ -514,6 +832,12 @@ for k, spec in enumerate(PEOPLE):
         d = sk.modifiers.new('lumps', 'DISPLACE'); tx = bpy.data.textures.new('lumps%d' % k, 'CLOUDS'); tx.noise_scale = 0.12
         d.texture = tx; d.strength = 0.03
         parts.append(sk)
+    for q in list(bpy.data.objects):
+        if q.name.startswith('collider%d' % k):
+            bpy.data.objects.remove(q, do_unlink=True)
+        elif any(m.type == 'COLLISION' for m in q.modifiers):
+            for m in [m for m in q.modifiers if m.type == 'COLLISION']:
+                q.modifiers.remove(m)
     vg = body.vertex_groups.new(name='under_clothes'); vg.add(np.nonzero(hide)[0].tolist(), 1.0, 'REPLACE')
     mk = body.modifiers.new('hide_under', 'MASK'); mk.vertex_group = 'under_clothes'; mk.invert_vertex_group = True
     if hair:
