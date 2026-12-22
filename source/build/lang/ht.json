@@ -3208,7 +3208,15 @@
 "Portuguese": "Pòtigè",
 "Italian": "Italyen",
 "Dutch": "Olandè",
-"German": "Alman"
+"German": "Alman",
+"Phaistos's logo, at the heart of the blend. Press it to wind the movement.": "Logo Phaistos la, nan mitan melanj lan. Peze l pou remonte mouvman an.",
+"Phaistos's seal. Press it for fun.": "Sele Phaistos la. Peze l pou w amize w.",
+"\"Phaistos\" means the software called Phaistos, and everything that forms part of it or comes with it. This includes its source code and compiled code; its page; every app, installer and package made of it for any device; its guide, tour and help; its other text; its sounds, pictures, icons, seal, name and visual design; the settings and data the owner made for it; and every version, edition, update, translation and part of any of these, released or not.": "« Phaistos » vle di lojisyèl yo rele Phaistos la, ak tout sa ki fè pati l oswa ki vini avè l. Sa gen ladan kòd sous li ak kòd konpile li; paj li; chak aplikasyon, enstalatè ak pake yo fè avè l pou nenpòt aparèy; gid li, vizit li ak èd li; lòt tèks li yo; son li yo, foto li yo, ikòn li yo, so li, non li ak konsepsyon vizyèl li; reglaj ak done mèt la fè pou li; ak chak vèsyon, edisyon, mizajou, tradiksyon ak pati nan nenpòt nan bagay sa yo, kit yo pibliye kit yo pa pibliye.",
+"Phaistos's code being readable, visible or published;": "kòd Phaistos la ki ka li, ki vizib oswa ki pibliye;",
+"A diamond turning slowly over its silver holder, Phaistos's Orrery open in the holder's seat with the engine logo at its heart; the light shoots through the diamond now and then": "Yon dyaman k ap vire dousman anwo sipò an ajan li, Orrery Phaistos la louvri nan plas pyè a nan sipò a, ak logo motè a nan kè l; detanzantan limyè a pase tou dwat nan dyaman an",
+"Phaistos's code, in this copy: as written. A scrambled copy of one of your own apps that comes back to you opens as written, from Fabrica. Keep the key's backup and its password safe, away from this device: without them no one can open a release's readable copy, though your sources stay readable where you keep them.": "Kòd Phaistos la, nan kopi sa a: jan li ekri a. Yon kopi brouye youn nan pwòp aplikasyon ou yo ki tounen jwenn ou louvri jan li ekri a, depi Fabrica. Kenbe sovgad kle a ak modpas li yon kote ki an sekirite, lwen aparèy sa a: san yo, pèsonn pa ka louvri kopi lizib yon piblikasyon, menm si sous ou yo rete lizib kote ou kenbe yo.",
+"In the Mac and Windows apps and the iPhone, iPad and Fire apps, a release you sign with your owner key is checked at every start: a copy changed by anyone else refuses to open, and says which file changed. Phaistos's Fire app is also signed with your Android key, so the tablet refuses an update signed with any other. A page opened in a browser is not checked.": "Nan aplikasyon Mac ak Windows yo ak nan aplikasyon iPhone, iPad ak Fire yo, yon piblikasyon ou siyen ak kle pwopriyetè ou verifye chak fwa li demare: yon kopi nenpòt lòt moun chanje refize louvri, epi li di ki fichye ki chanje. Aplikasyon Fire Phaistos la siyen tou ak kle Android ou, konsa tablèt la refize yon mizajou ki siyen ak nenpòt lòt kle. Yon paj ou louvri nan yon navigatè pa verifye.",
+"Programs are kept and run on your Mac or PC, in the Phaistos app.": "Pwogram yo kenbe epi yo mache sou Mac oswa PC ou, nan aplikasyon Phaistos la."
 },
 "g": {
 "Status: {1}. The app needs its engine once before models can run.": "Estati: {1}. Aplikasyon an bezwen motè li yon fwa anvan modèl yo ka mache.",
@@ -5107,6 +5115,10 @@
 [
 "Your apps, on Lector's page, holds the family's apps. {l} travel inside Ingenium and are kept on this device on its first start, each checked against its fingerprint, beside a copy of this Ingenium itself. Lector reads any of them from end to end, and Fabrica opens them as repositories. A newer copy you add yourself always stays.",
 "Aplikasyon ou yo, sou paj Lector a, kenbe aplikasyon fanmi an. {l} vwayaje andedan Ingenium epi yo kenbe yo sou aparèy sa a premye fwa li demare, chak verifye ak anprent li, bò kote yon kopi Ingenium sa a limenm. Lector li nenpòt nan yo depi nan kòmansman rive nan bout, epi Fabrica louvri yo tankou depo. Yon kopi ki pi nouvo ou ajoute tèt ou toujou rete."
+],
+[
+"(letters and digits with dots between, for example {s}; never Phaistos's own)",
+"(lèt ak chif ak pwen ant yo, pa egzanp {s}; pa janm sèvi ak pa Phaistos la)"
 ]
 ],
 "dnum": "{D}/{M}/{Y}",

@@ -2,6 +2,22 @@
   "_about": "Phaistos's own What is new, newest first, in Phaistos's own words (it names no other app). make_phaistos.py puts it in place of the list the page it is made from carries, and makes nothing when the version it makes has no line here, or a line names a later version.",
   "lines": [
     [
+      "3.63",
+      "Phaistos now speaks Spanish, Portuguese, Italian, Dutch and German, beside French and Haitian Creole: choose one with the language key at the end of the top bar. The flag on the welcome door now turns through all eight languages, one press at a time. Each new language has every line French has, some 3,600 in all, and writes dates, times and numbers in its own way. As in French and Haitian Creole, the licence and the terms say that the English text is the one that applies. A device set to one of these languages opens Phaistos in it until you choose another. A few parts are still in English in every language, among them this list of what is new."
+    ],
+    [
+      "3.63",
+      "In French and Haitian Creole, a list of names now ends with the language's own word for and, where it ended with the English word. Spanish and Italian change that word before some sounds, as each language writes it."
+    ],
+    [
+      "3.63",
+      "In Haitian Creole, a few lines that name Phaistos now say Phaistos la, as Kreyòl says it, where they said Phaistos nan."
+    ],
+    [
+      "3.63",
+      "Dictation now listens in Portuguese, Italian, Dutch and German too, with the same speech model it uses for French and Spanish, so nothing more is downloaded. Set to follow Phaistos, it listens in the language Phaistos is shown in."
+    ],
+    [
       "3.62",
       "Seven new local models on the Models page, each a further choice for a house, never in place of the house's own: Liquid AI's LFM3 1.7B, OpenBMB's MiniCPM5 15B-A2.5B, Qwen's Qwen4 35B-A3B, Muse Glimmer 1.5 30B from Meta Superintelligence Labs, NVIDIA's Nemotron Labs Cascade 3 and Nemotron 3.5 Bolt E2B, and, in the Oracle house, DeepSeek's V4.1 Flash 1214. Each file's size and fingerprint come from its own repository, each runs on its maker's own settings, and its row says what it needs. On a computer with 16 GB, MiniCPM5 15B fits Scriba, Magister and Faber. On a computer with 8 GB, or an iPad with 12 GB, Bolt E2B fits Velox and Scriba. Use for a house makes one that house's model; Back to Phaistos's choice undoes it."
     ],

@@ -29,7 +29,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import no_purple as NP  # noqa: E402
 import send_gold as SG  # noqa: E402  (3.56: the medallions in the Send key's gold)
-VERSION = "3.62"  # (3.20 withdrawn) the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
+VERSION = "3.63"  # (3.20 withdrawn) the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
 LEDE = "Your quiet place on this device to talk, write code and choose the minds that help you."
 # (the lettering a neutral charcoal: a brown-black turned olive by night on the large dark surfaces it also coloured)
 INK, INK2, INK3, SHADE = "#252525", "#555452", "#868480", "60,50,30"
@@ -750,7 +750,9 @@ def put_languages(s, codes, log):
                     seen.add(kv[0])
                     pats.append(list(kv))
         out["p"] = pats
-        for k in ("num", "time", "dates", "pad", "elide", "dnum"):
+        # 3.63: and the word that joins the last two names of a list ("et", "ak", "y"): until 3.62 Phaistos left it behind, so a list read
+        # "Clavis, Lares and Inkwell" inside a French line
+        for k in ("num", "time", "dates", "pad", "elide", "dnum", "and", "andBefore"):
             if k in d:
                 out[k] = d[k]
         j = json.dumps(out, ensure_ascii=False, separators=(",", ":"))

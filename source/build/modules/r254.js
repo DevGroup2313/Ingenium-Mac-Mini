@@ -49,13 +49,16 @@ var MODELS={en:["onnx-community/moonshine-base-ONNX","onnx-community/whisper-bas
   other:["onnx-community/whisper-base","onnx-community/whisper-tiny"]};
 /* the sizes measured on the release "speech-vendor" (source/speech/fetch_speech.mjs), for what is said before a first fetch */
 var SIZE={runtime:22,en:64,other:76};
-var LANGS=[["auto","Follow Ingenium's language, else this device's"],["en","English"],["fr","Français (French)"],["ht","Kreyòl ayisyen (Haitian Creole)"],["es","Español (Spanish)"]];
-var LANG_NAME={en:"English",fr:"French",ht:"Haitian Creole",es:"Spanish"};
+/* 8.69: and Portuguese, Italian, Dutch and German, the app's new languages, which Whisper base knows as it knows French and Spanish
+   (the same model, so nothing more is fetched) */
+var LANGS=[["auto","Follow Ingenium's language, else this device's"],["en","English"],["fr","Français (French)"],["ht","Kreyòl ayisyen (Haitian Creole)"],["es","Español (Spanish)"],
+  ["pt","Português (Portuguese)"],["it","Italiano (Italian)"],["nl","Nederlands (Dutch)"],["de","Deutsch (German)"]];
+var LANG_NAME={en:"English",fr:"French",ht:"Haitian Creole",es:"Spanish",pt:"Portuguese",it:"Italian",nl:"Dutch",de:"German"};
 function lang(){var l=String(S().lang||"auto");if(l!=="auto"&&LANG_NAME[l])return l;
   /* 8.36: "auto" follows the language Ingenium is shown in (lang/lingua.js), when dictation knows it; else this device's */
   try{var u=window.IngLang&&IngLang.lang&&IngLang.lang();if(u&&u!=="en"&&LANG_NAME[u])return u;}catch(e){}
   var n="";try{n=String(state.uiLang||state.lang||navigator.language||"en").toLowerCase();}catch(e){n=String(navigator.language||"en").toLowerCase();}
-  if(/^fr/.test(n))return "fr";if(/^ht/.test(n))return "ht";if(/^es/.test(n))return "es";return "en";}
+  var c=n.slice(0,2);return LANG_NAME[c]?c:"en";}
 function modelsFor(l){return l==="en"?MODELS.en:MODELS.other;}
 function SR(){return W.SpeechRecognition||W.webkitSpeechRecognition||null;}
 /* the editions without the Scriba app (gift, demo) say "Ingenium's own speech models": the same models, without a name they lack */

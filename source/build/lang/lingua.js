@@ -145,6 +145,12 @@
       return it;
     });
     if (last == null || items.length < 2) return items.join(", ");
+    /* 8.69: a language may change its "and" before some sounds, as its file says ("andBefore": [[the start of the last name, the
+       word]]): Spanish writes "e" before an i sound (Clavis e Imago), Italian "ed" before an e */
+    var ab = (DATA && DATA.andBefore) || [];
+    for (var k = 0; k < ab.length; k++) {
+      try { if (new RegExp(ab[k][0]).test(items[items.length - 1])) { and = ab[k][1]; break; } } catch (e) {}
+    }
     return items.slice(0, -1).join(", ") + " " + and + " " + items[items.length - 1];
   }
   function fill(o, caps) {

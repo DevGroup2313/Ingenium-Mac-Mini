@@ -12,6 +12,8 @@ adding one is one more file. Each file holds its lines keyed by the English line
          time (both written as the language writes them), {l} a list of names (8.37: each name read as a line of its own, the
          last two joined by the file's "and"); two of a kind are numbered ({s1}, {s2}) and may change places
   and    the word that joins the last two names of a list ("et", "ak")
+  andBefore  (8.69) another word for it before some sounds, each [the start of the last name, as a pattern; the word]: Spanish "e"
+         before an i sound, Italian "ed" before an e
   num    how numbers are written (dec, grp, four: whether a four-figure number is grouped)
   time   how a time is written ({H}:{M})
   dates  the months, the days and the forms of a date ({W} {D} {M} {Y})
@@ -86,7 +88,7 @@ def data_for(code, page, edition="master"):
     out = {"x": {k: v for k, v in (d.get("x") or {}).items() if _keep(k + v, absent) and (mine or not OWNER.search(k))},
            "g": {k: v for k, v in (d.get("g") or {}).items() if _keep(k + v, absent) and (mine or not OWNER.search(k))},
            "p": [pr for pr in (d.get("p") or []) if _keep(pr[0] + pr[1], absent) and (mine or not OWNER.search(pr[0]))]}
-    for k in ("num", "time", "dates", "pad", "elide", "dnum", "and"):
+    for k in ("num", "time", "dates", "pad", "elide", "dnum", "and", "andBefore"):
         if k in d:
             out[k] = d[k]
     return out
