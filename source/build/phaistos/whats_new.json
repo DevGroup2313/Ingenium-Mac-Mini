@@ -18,6 +18,10 @@
       "Dictation now listens in Portuguese, Italian, Dutch and German too, with the same speech model it uses for French and Spanish, so nothing more is downloaded. Set to follow Phaistos, it listens in the language Phaistos is shown in."
     ],
     [
+      "3.63",
+      "When you choose another language, the raised marker under the chosen key in Settings now moves to the new words at once. Before, it stayed where the words of the language shown before had been, until the page was opened again."
+    ],
+    [
       "3.62",
       "Seven new local models on the Models page, each a further choice for a house, never in place of the house's own: Liquid AI's LFM3 1.7B, OpenBMB's MiniCPM5 15B-A2.5B, Qwen's Qwen4 35B-A3B, Muse Glimmer 1.5 30B from Meta Superintelligence Labs, NVIDIA's Nemotron Labs Cascade 3 and Nemotron 3.5 Bolt E2B, and, in the Oracle house, DeepSeek's V4.1 Flash 1214. Each file's size and fingerprint come from its own repository, each runs on its maker's own settings, and its row says what it needs. On a computer with 16 GB, MiniCPM5 15B fits Scriba, Magister and Faber. On a computer with 8 GB, or an iPad with 12 GB, Bolt E2B fits Velox and Scriba. Use for a house makes one that house's model; Back to Phaistos's choice undoes it."
     ],

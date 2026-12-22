@@ -427,6 +427,9 @@ function reveal(el){if(!el||!el.closest)return;paint();var t=el.closest(".st-til
 W.__rmRevealHook=(function(prev){return function(el){if(typeof prev==="function")try{prev(el);}catch(e){}try{reveal(el);}catch(e){warn(e);}};})(W.__rmRevealHook);
 
 var RT=0;W.addEventListener("resize",function(){if(RT)return;RT=requestAnimationFrame(function(){RT=0;var p=pg();if(p)[].forEach.call(p.querySelectorAll(".st-slide.st-ready"),place);});});
+/* 8.69: a new language gives the keys new widths (lang/lingua.js says so with the event ing-lang, once the words are written): the
+   raised key slides under the chosen words at once, and is never left where the English words were */
+W.addEventListener("ing-lang",function(){requestAnimationFrame(function(){var p=pg();if(p)[].forEach.call(p.querySelectorAll(".st-slide.st-ready"),place);});});
 function boot(){try{wire();watch();paint();}catch(e){warn(e);}}
 (function wrapGo(){var og=W.go;if(typeof og!=="function"||og.__r313)return;var ng=function(p){var r=og.apply(this,arguments);try{if(p==="settings"){soon(0);setTimeout(paint,320);}}catch(e){}return r;};
   try{Object.keys(og).forEach(function(k){ng[k]=og[k];});}catch(e){}ng.__r313=true;W.go=go=ng;})();

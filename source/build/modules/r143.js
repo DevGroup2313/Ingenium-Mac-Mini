@@ -961,7 +961,9 @@ function wire(){var c=UI.card;
   var fr=q("#bkFrom"),to=q("#bkTo");ORDER.forEach(function(k){fr.appendChild(new Option(DEV[k],k));to.appendChild(new Option(DEV[k],k));});
   fr.onchange=to.onchange=function(){V().from=fr.value;V().to=to.value;keep();paintMove();};
   q("#bkSwap").onclick=function(){var a=fr.value;fr.value=to.value;to.value=a;V().from=fr.value;V().to=to.value;keep();paintMove();};
-  window.addEventListener("resize",function(){requestAnimationFrame(thumb);});}
+  window.addEventListener("resize",function(){requestAnimationFrame(thumb);});
+  /* 8.69: and after a new language (lang/lingua.js's event ing-lang), whose words give the three keys new widths */
+  window.addEventListener("ing-lang",function(){requestAnimationFrame(thumb);});}
 function bar(id,frac,text){var p=q("#"+id);if(!p)return;p.hidden=false;var b=p.querySelector(".bk-bar"),v=Math.round(frac*100);b.setAttribute("aria-valuenow",String(v));b.setAttribute("aria-valuetext",v+" per cent"+(text?": "+text:""));
   b.querySelector("i").style.width=v+"%";var s=p.querySelector(".bk-say");if(s&&text!=null)s.textContent=text;}
 /* counted afresh each time the tab is shown; the numbers counted before stay on screen until the new ones are in */

@@ -36,6 +36,36 @@ const spill = (p) => p.evaluate(() => {
   });
   return out;
 });
+// 8.69: every sliding marker that shows the chosen key (Settings' strips, r313; Lector's, Fabrica's and the backup card's thumbs, r108,
+// r112, r143 and r396; Code's start window, r333; the Author Studio's strips, r353) must sit under the chosen key's words after a
+// language change, and not where the English words were. Each is read as its own module places it.
+const markers = (p) => p.evaluate(() => {
+  const bad = [], n = (v) => Math.round(parseFloat(v) || 0), say = (b) => IngLang.native.text(b).replace(/\s+/g, ' ').trim().slice(0, 30);
+  const off = (x, b) => Math.abs(x - b) > 2;
+  document.querySelectorAll('.st-slide.st-ready').forEach((s) => {
+    if (!s.offsetWidth || s.closest('[hidden]')) return;
+    const b = s.querySelector(':scope > [aria-checked="true"], :scope > [aria-pressed="true"], :scope > .on, :scope > .active');
+    if (!b || !b.offsetWidth) return;
+    const x = n(s.style.getPropertyValue('--st-x')), w = n(s.style.getPropertyValue('--st-w'));
+    if (off(x, b.offsetLeft) || off(w, b.offsetWidth)) bad.push(say(b) + ' (marker at ' + x + ' wide ' + w + '; the key at ' + b.offsetLeft + ' wide ' + b.offsetWidth + ')');
+  });
+  document.querySelectorAll('.l-thumb, .f-thumb, .bk-thumb').forEach((t) => {
+    const g = t.parentElement; if (!g || !g.offsetWidth || g.closest('[hidden]')) return;
+    const b = g.querySelector('button[aria-pressed="true"], button[aria-selected="true"], [role="tab"][aria-selected="true"]');
+    if (!b || !b.offsetWidth) return;
+    const w = n(t.style.width), m = /translateX\((-?[\d.]+)px\)/.exec(t.style.transform || ''), x = m ? n(m[1]) : n(t.style.left);
+    // r108 and r112 draw the thumb 3 pixels to the left of the key, r143, r333 and r396 at the key itself
+    if (off(w, b.offsetWidth) || (off(x, b.offsetLeft) && off(x, b.offsetLeft - 3))) bad.push(say(b) + ' (thumb at ' + x + ' wide ' + w + '; the key at ' + b.offsetLeft + ' wide ' + b.offsetWidth + ')');
+  });
+  document.querySelectorAll('#ingAuthor .au-strip').forEach((s) => {
+    if (!s.offsetWidth) return;
+    const b = [...s.children].find((k) => k.getAttribute('aria-selected') === 'true' || k.getAttribute('aria-pressed') === 'true' || /\b(on|sel|chosen|active|cur)\b/.test(k.className));
+    if (!b || !b.offsetWidth) return;
+    const x = n(s.style.getPropertyValue('--au-sx')), w = n(s.style.getPropertyValue('--au-sw'));
+    if (off(x, b.offsetLeft) || off(w, b.offsetWidth)) bad.push(say(b) + ' (strip at ' + x + ' wide ' + w + '; the key at ' + b.offsetLeft + ' wide ' + b.offsetWidth + ')');
+  });
+  return bad;
+});
 const setNight = (p, night) => p.evaluate((night) => { const isN = document.body.getAttribute('data-theme') === 'night'; if (isN !== night && typeof toggleTheme === 'function') toggleTheme(); }, night);
 (async () => {
   const b = await pw.chromium.launch();
@@ -52,9 +82,16 @@ const setNight = (p, night) => p.evaluate((night) => { const isN = document.body
   ok(langs.length === 8, 'eight languages are offered: English, French, Haitian Creole and the five new ones', String(langs.length));
   for (const c of Object.keys(WANT)) ok(langs.some(x => x.c === c && x.n === WANT[c].n), WANT[c].e + ' is offered, named in its own words (' + WANT[c].n + ')', JSON.stringify(langs.find(x => x.c === c)));
 
-  await p.evaluate(() => { const k = document.getElementById('introEnter'); if (k) k.click(); });
-  await p.waitForTimeout(1500);
+  await p.evaluate(() => { const k = document.getElementById('introEnter'); if (k) k.click(); try { tourEnd(); } catch (e) {} });
+  await p.waitForTimeout(800);
+  // a first opening: the terms stand over the app until they are agreed, as a person agrees to them (t_868_usage.js does the same)
+  await p.evaluate(() => { const tick = [...document.querySelectorAll('.tg-veil input[type=checkbox], #tgTick')].find((c) => !c.checked);
+    if (tick) tick.click(); const g = [...document.querySelectorAll('button')].find((x) => /^I agree$/.test(x.textContent.trim()) && x.offsetParent); if (g) g.click(); });
+  await p.waitForTimeout(900);
   await p.evaluate(async () => { try { go('settings'); } catch (e) {} await new Promise(r => setTimeout(r, 900)); });
+  const veil = await p.evaluate(() => { const k = document.getElementById('ingLangKey'); if (!k) return 'no key'; const r = k.getBoundingClientRect();
+    const t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return t && k.contains(t) ? 'free' : (t ? (t.id || t.className) : 'nothing'); });
+  ok(veil === 'free', 'after the terms are agreed, nothing stands over the language key', veil);
   const snap = (mark) => p.evaluate((mark) => {
     const T = n => IngLang.native.text(n).replace(/\s+/g, ' ').trim();
     if (mark) [...document.querySelectorAll('#page-settings h2, #page-settings h3, [data-page], #ingLangCard p')].forEach((e, i) => e.setAttribute('data-t869', i));
@@ -139,6 +176,9 @@ const setNight = (p, night) => p.evaluate((night) => { const isN = document.body
     ok(s.rules === 'none' || new RegExp('reads this app in ' + W.e).test(s.rules), W.e + ': the models are asked to answer in ' + W.e, s.rules);
     const sNow = await spill(p), sp = Object.keys(sNow).filter(k => !(k in spill0)).map(k => k + ' «' + sNow[k] + '»');
     ok(sp.length === 0, W.e + ': no key or heading in Settings and the side bar spills out of its box where the English does not', sp.slice(0, 6).join(' | '));
+    await p.waitForTimeout(300);
+    const mk = await markers(p), mkN = await p.evaluate(() => document.querySelectorAll('#page-settings .st-slide.st-ready').length);
+    ok(mkN > 0 && mk.length === 0, W.e + ': each sliding marker in Settings sits under its chosen key\'s words (' + mkN + ' strips)', mk.slice(0, 4).join(' | '));
     if (clavis) {
       await p.waitForTimeout(600);
       const cl = await p.evaluate(() => { try { return IngClavisEngine.frame().contentWindow.LV.lang(); } catch (e) { return 'error ' + e; } });
@@ -159,6 +199,9 @@ const setNight = (p, night) => p.evaluate((night) => { const isN = document.body
   const back = await p.evaluate(() => ({ cur: IngLang.lang(), html: document.documentElement.lang,
     legal: ['ingPermitCard', 'termsCard'].map(id => { const c = document.getElementById(id), n = c && c.querySelector('.lg-legal'); return c ? (n ? (n.hidden ? 'hidden' : 'shown') : 'none') : 'no card'; }) }));
   ok(back.cur === 'en' && /^en/.test(back.html), 'English chosen again shows English', JSON.stringify(back));
+  await p.waitForTimeout(300);
+  const mkEn = await markers(p);
+  ok(mkEn.length === 0, 'in English again, each sliding marker sits under its chosen key\'s English words', mkEn.slice(0, 4).join(' | '));
   ok(common1.length >= 10 && !diff.length, 'every line comes back exactly as it was in English (' + common1.length + ' read again)', diff.slice(0, 4).join(' | '));
   ok(back.legal.every(x => x !== 'shown'), 'the note on the licence and the terms is hidden again in English', JSON.stringify(back.legal));
   ok(!errs.length, 'no errors while the language changes', errs.slice(0, 3).join(' | '));

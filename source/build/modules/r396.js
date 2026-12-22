@@ -272,6 +272,8 @@ function show(k,mine){var P=$("mmPanel");if(!P)return;WANT=k||WANT;k=WANT;var ha
 function bkThumb(){var c=$("bkCard");if(!c||c.offsetWidth===0)return;var seg=c.querySelector(".bk-seg"),b=seg&&seg.querySelector('[aria-selected="true"]'),t=seg&&seg.querySelector(".bk-thumb");if(!b||!t)return;
   t.style.width=b.offsetWidth+"px";t.style.transform="translateX("+b.offsetLeft+"px)";}
 W.addEventListener("resize",function(){if(CUR==="backup")requestAnimationFrame(bkThumb);});
+/* 8.69: and after a new language (lang/lingua.js's event ing-lang), whose words give the three keys new widths */
+W.addEventListener("ing-lang",function(){if(CUR==="backup")requestAnimationFrame(bkThumb);});
 D.addEventListener("click",function(e){try{if(e.target.closest&&e.target.closest("#page-memoria #bkCard .bk-seg"))requestAnimationFrame(bkThumb);}catch(_){}},true);
 /* each room's line, from what it holds */
 function n(x,one,many){return x+" "+(x===1?one:many);}
