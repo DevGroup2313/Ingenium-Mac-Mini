@@ -716,7 +716,8 @@ STREET_CAM = WB(-75.0, -72.6) + (GROUND_W + 1.62,)
 NEAR = {'quay': (X_W - 2.0, -74.0), 'bridge': (-28.5, -1.6), 'river_ne': (-22.0, -96.0), 'river': (-30.0, -150.0),
         'boat': (-25.0, -138.5), 'palm': (X_E + 30.0, -62.0), 'tower': (264.0, 56.0), 'street': (-120.0, -90.0)}.get(VIEW, (0.0, 0.0))
 CTX.near = lambda x, y: math.hypot(x - NEAR[0], y - NEAR[1]) < 260.0
-CTX.props = []                                         # places by doors for jars and baskets
+CTX.props = []                                             # places by doors for jars and baskets
+CTX.lampspots = []                                         # tops of door jambs, where a lamp may stand at night
 CTX.open_gates = (-72.0 / math.cos(CITY.GRID),)      # the river gate at the end of the street of the street view stands open
 CROSS_V = [-330.0, -265.0, -205.0, -140.0, -72.0, 0.0, 68.0, 136.0, 205.0, 270.0, 340.0, 410.0]
 GATES_W = [v / math.cos(CITY.GRID) for v in CROSS_V if abs(v) > 10.0]
@@ -763,7 +764,7 @@ for k in range(1, 8):                  # seven piers, 9 m wide (along x), 9 m ap
     ring = east + west
     if k < 7:
         prism(ring, -4.0, PIER_TOP + 4.0, M['pier_ph'], batter=0.07)       # "a very marked batter"
-        prism([(cx + (p[0] - cx) * 0.93, p[1] * 0.97) for p in ring], PIER_TOP, 0.55, M['capstone'])    # the stone cap (K)
+        prism([(cx + (p[0] - cx) * 0.93, p[1] * 0.97) for p in ring], PIER_TOP, 0.55, M['capstone_ph'])    # the stone cap (K)
         # the courses of wooden baulks (K): their ends in the faces, 50 cm apart, two courses 2 m apart
         for zc in (0.9, 2.9):
             for yb in [y * 0.5 for y in range(-16, 17)]:
@@ -786,15 +787,19 @@ for sy in (-1, 1):
 # the passage's paving between the towers
 box(X_E + 8.0, 0, -3.0, 20.0, 16.0, GROUND_E + 3.0, M['street'])
 
+# by Day: rafters along the bridge on the piers' stone caps (K's inference) and the square-hewn logs laid across them (H 1.186),
+# from the west bank's wall to the east bank's gateway; by Night they are taken up (H 1.186). The logs' numbers are drawn by Night
+# too, so that the city built after them is the same city by Day and by Night
 if not NIGHT:
-    # by Day: rafters along the bridge on the piers' stone caps (K's inference) and the square-hewn logs laid across them (H 1.186),
-    # from the west bank's wall to the east bank's gateway
     for yy in (-3.6, -1.2, 1.2, 3.6):
         box((X_W + X_E) / 2, yy, PIER_TOP + 0.55, X_E - X_W + 1.0, 0.55, 0.45, M['wood'])
-    n = int((X_E - X_W) / 0.42)
-    for i in range(n):
-        xx = X_W + (i + 0.5) * ((X_E - X_W) / n)
-        box(xx, R.uniform(-0.15, 0.15), PIER_TOP + 1.0, 0.38, 9.0 + R.uniform(-0.3, 0.3), 0.30 + R.uniform(-0.02, 0.02), M['wood'])
+n = int((X_E - X_W) / 0.42)
+for i in range(n):
+    xx = X_W + (i + 0.5) * ((X_E - X_W) / n)
+    a1, a2, a3 = R.uniform(-0.35, 0.35), R.uniform(-0.010, 0.010), R.uniform(-0.035, 0.012)
+    a4, a5, a6 = R.uniform(-0.6, 0.6), R.uniform(-0.02, 0.02), R.uniform(-0.008, 0.008)
+    if not NIGHT:
+        CITY.rbox(BOXES.setdefault(M['logs'], bmesh.new()), xx, a1, PIER_TOP + 1.0 + a2, 0.40 + a3, 9.0 + a4, 0.30 + a5, a6)
 tick('bridge')
 
 # ------------------------------------------------------------------ the precinct of the tower and the tower
@@ -859,6 +864,7 @@ for i, (s_, h) in enumerate(stages):
             box(bx, by, z, bw, bd, h * 0.98, M['tower_ph'])
     z += h
 # the shrine: walls round a room, its doorway to the south, battlements (its form: reconstruction)
+SHRINE_Z = z
 SH = 24.0
 for (bx, by, bw, bd) in ((TX, TY + SH / 2 - 1.5, SH, 3.0), (TX - SH / 2 + 1.5, TY, 3.0, SH), (TX + SH / 2 - 1.5, TY, 3.0, SH)):
     box(bx, by, z, bw, bd, 13.0, M['whitewash'])
@@ -887,6 +893,48 @@ _gw, COURTS, NH = CITY.west_bank(CTX, GROUND_W, X_W - CITY.T_WALL, -340.0, 440.0
 print('HOUSES', NH, 'courts', len(COURTS))
 tick('houses')
 flush_boxes()
+
+# the cross street's ground near the camera: trodden earth, uneven, the dust banked against the walls, with sherds and chaff
+# (K: "the streets are usually unpaved"; the street's level rose with what was thrown into it; the litter: a reconstruction)
+if VIEW == 'street':
+    import mathutils.noise as MN
+    bmg = bmesh.new()
+    U0, U1, VC, HW = -112.0, -18.0, -72.0, 4.6
+    nu, nv = int((U1 - U0) / 0.16), int(2 * HW / 0.12)
+    grid = []
+    for i in range(nu + 1):
+        u_ = U0 + (U1 - U0) * i / nu
+        row = []
+        for j in range(nv + 1):
+            v_ = VC - HW + 2 * HW * j / nv
+            gx, gy = WB(u_, v_)
+            d_ = abs(v_ - VC) / HW
+            zz = (GROUND_W + 0.018 + 0.030 * MN.fractal(Vector((gx * 0.45, gy * 0.45, 0.0)), 0.6, 2.0, 4)
+                  + 0.010 * MN.fractal(Vector((gx * 3.0, gy * 3.0, 0.0)), 0.6, 2.0, 3) + 0.09 * max(0.0, d_ - 0.5) / 0.5)
+            row.append(bmg.verts.new((gx, gy, zz)))
+        grid.append(row)
+    for i in range(nu):
+        for j in range(nv):
+            bmg.faces.new((grid[i][j], grid[i + 1][j], grid[i + 1][j + 1], grid[i][j + 1]))
+    obj_from_bm(bmg, 'street_ground', M['street_earth'])
+    for _ in range(700):
+        u_ = R.uniform(-104.0, -24.0); v_ = VC + R.uniform(-3.4, 3.4)
+        gx, gy = WB(u_, v_)
+        if math.hypot(gx - STREET_CAM[0], gy - STREET_CAM[1]) > 45.0:
+            continue
+        zz = GROUND_W + 0.018 + 0.030 * MN.fractal(Vector((gx * 0.45, gy * 0.45, 0.0)), 0.6, 2.0, 4) + 0.012
+        q = R.random()
+        if q < 0.45:      # a sherd of a pot
+            CITY.rbox(BOXES.setdefault(M['jar'], bmesh.new()), gx, gy, zz - 0.006, R.uniform(0.03, 0.07), R.uniform(0.02, 0.05),
+                      0.009, R.uniform(0, math.pi))
+        elif q < 0.85:    # chaff and bits of straw
+            CITY.rbox(BOXES.setdefault(M['reedmat'], bmesh.new()), gx, gy, zz - 0.004, R.uniform(0.06, 0.22), 0.005, 0.004,
+                      R.uniform(0, math.pi))
+        elif q < 0.93:    # a broken brick
+            CITY.rbox(BOXES.setdefault(M['brick_ph'], bmesh.new()), gx, gy, zz - 0.04, R.uniform(0.08, 0.16), R.uniform(0.06, 0.14),
+                      0.07, R.uniform(0, math.pi))
+    flush_boxes()
+    tick('street ground')
 
 # ------------------------------------------------------------------ the palms
 import frondgeo as FGM
@@ -1232,12 +1280,24 @@ else:
     mo = bpy.data.objects.new('moon', moon); COLL.objects.link(mo)
     mo.rotation_euler = sun_euler(42.0, 215.0)
     # lamps: on the gate's towers, along the east wall's top, in the precinct's gates, a few in the houses' courts
-    def lamp(x, y, z, k=1.0):
-        L = bpy.data.lights.new('lamp', 'POINT'); L.energy = 420.0 * k; L.color = (1.0, 0.62, 0.30); L.shadow_soft_size = 0.25
-        lo = bpy.data.objects.new('lamp', L); lo.location = (x, y, z); COLL.objects.link(lo)
-        f = bmesh.new(); bmesh.ops.create_uvsphere(f, u_segments=8, v_segments=6, radius=0.12)
-        bmesh.ops.translate(f, verts=f.verts, vec=(x, y, z - 0.05))
+    def lamp(x, y, z, k=1.0, dish=False):
+        """a light with its small flame; dish: set on the ground in an open clay lamp (the lamps: a reconstruction; H 1.193: the
+        Babylonians' only oil was sesame oil)"""
+        L = bpy.data.lights.new('lamp', 'POINT'); L.energy = 420.0 * k; L.color = (1.0, 0.62, 0.30); L.shadow_soft_size = 0.10
+        lo = bpy.data.objects.new('lamp', L); lo.location = (x, y, z + 0.07); COLL.objects.link(lo)
+        f = bmesh.new(); bmesh.ops.create_uvsphere(f, u_segments=8, v_segments=6, radius=0.022 if dish else 0.05)
+        bmesh.ops.scale(f, vec=(1.0, 1.0, 1.9), verts=f.verts)
+        bmesh.ops.translate(f, verts=f.verts, vec=(x, y, z + 0.06))
         fo = obj_from_bm(f, 'flame', M['flame']); fo.visible_shadow = False
+        if dish:
+            d = bmesh.new()
+            prof = [(0.0, 0.0), (0.05, 0.0), (0.075, 0.02), (0.08, 0.04), (0.065, 0.045), (0.0, 0.03)]
+            rows = [[d.verts.new((x + r_ * math.cos(2 * math.pi * q / 16), y + r_ * math.sin(2 * math.pi * q / 16), z + z_))
+                     for q in range(16)] for (r_, z_) in prof]
+            for j_ in range(len(rows) - 1):
+                for q in range(16):
+                    d.faces.new((rows[j_][q], rows[j_][(q + 1) % 16], rows[j_ + 1][(q + 1) % 16], rows[j_ + 1][q]))
+            obj_from_bm(d, 'lampdish', M['jar'])
     for sy in (-1, 1):
         lamp(X_E + 0.6, sy * 9.0, GROUND_E + 6.6)
     for yy in range(-300, 420, 38):
@@ -1246,8 +1306,13 @@ else:
     for gx in S_GATES:
         for sx in (-1, 1):
             lamp(gx + sx * 6.0, PY0 + REC_D - 3.5, GROUND_E + 3.0)
+    # a light inside the shrine on the top, seen through its doorway; two lamps on the ends of the stair's cheeks (reconstruction)
+    lamp(TX, TY - SH / 2 + 7.0, SHRINE_Z + 2.0, 3.0)
+    for sx in (-1, 1):
+        lamp(TX + sx * 6.5, SY0 - 50.0 - 1.4, GROUND_E, 0.16, dish=True)
+    NLR = random.Random(193)                                # the far lamps' own numbers (H 1.193: sesame oil)
     for i in range(26):
-        lamp(R.uniform(-400, X_W - 25), R.uniform(-300, 400), GROUND_W + R.choice((7.2, 10.2, 3.0)), 0.5)
+        lamp(NLR.uniform(-400, X_W - 25), NLR.uniform(-300, 400), GROUND_W + NLR.choice((7.2, 10.2, 3.0)), 0.5)
     # the stars and the night sky's glow: a faint noise of points in the background
     tc = wn.nodes.new('ShaderNodeTexCoord'); vo = wn.nodes.new('ShaderNodeTexVoronoi'); vo.inputs['Scale'].default_value = 900.0
     wn.links.new(tc.outputs['Generated'], vo.inputs['Vector'])
@@ -1307,6 +1372,7 @@ if os.path.exists(TOWN_BLEND):
 WALKERS = [k for k in (1, 2, 5, 6, 7, 9, 4, 1, 7) if k in TOWN_BY]
 STANDERS = [k for k in (0, 3, 8, 10) if k in TOWN_BY]
 TAKEN = []
+TAKEN_K = []
 PR = random.Random(1195)
 
 
@@ -1319,7 +1385,10 @@ def person(k, x, y, z, bearing, s=None, clear=3.2):
     for (px, py) in TAKEN:
         if (px - x) ** 2 + (py - y) ** 2 < 0.81:
             return None
-    TAKEN.append((x, y))
+    for ((px, py), pk) in zip(TAKEN, TAKEN_K):
+        if pk == k and (px - x) ** 2 + (py - y) ** 2 < 36.0:
+            return None
+    TAKEN.append((x, y)); TAKEN_K.append(k)
     e = instance(TOWN_BY[k], x, y, z, math.radians(180.0 - bearing), 'tp%d_%d' % (k, len(TAKEN)))
     f = s or PR.uniform(0.95, 1.04)
     e.scale = (f, f, f)
@@ -1398,15 +1467,11 @@ if not NIGHT and os.path.exists(GULL_GLB):
 if NIGHT:
     # a clay lamp by some doors near the camera, and one in each river gate near it (reconstruction)
     _nl = 0
-    for ((jx, jy), ang_) in CTX.props:
-        if math.hypot(jx - pos[0], jy - pos[1]) < 120.0 and PR.random() < 0.7:
-            lamp(jx, jy, GROUND_W + 1.9, 0.22); _nl += 1
-    print('DOOR LAMPS', _nl, 'of', len(CTX.props))
-    if VIEW == 'street':
-        # lamps set out by the doors along this street (reconstruction: clay lamps burning oil)
-        for (u_, side_) in ((-61.0, 1), (-49.0, -1), (-36.0, 1), (-27.0, -1)):
-            lx, ly = WB(u_, -72.4 + side_ * 2.1)
-            lamp(lx, ly, GROUND_W + 1.85, 0.20)
+    for (lx, ly, lz) in CTX.lampspots:
+        d_ = math.hypot(lx - pos[0], ly - pos[1])
+        if d_ < 120.0 and (PR.random() < 0.85 or d_ < 40.0):
+            lamp(lx, ly, lz, 0.32, dish=True); _nl += 1
+    print('DOOR LAMPS', _nl, 'of', len(CTX.lampspots))
     for g in GATES_W:
         if abs(g - pos[1]) < 160.0:
             lamp(X_W - 1.0, g, 0.55 + 2.4, 0.35)
@@ -1437,8 +1502,8 @@ if TOWN_BY:
     if VIEW == 'street':
         # the cross street: people going to and from the river gate, two talking by a door, an old man watching
         p0, p1 = WB(-74.0, -72.4), WB(-24.0, -72.4)
-        walk_line(WB(-67.0, -72.4), p1, GROUND_W, 11 if not NIGHT else 3, 1.7)
-        walk_line(WB(-150.0, -72.4), WB(-76.0, -72.4), GROUND_W, 4 if not NIGHT else 1, 1.7)
+        walk_line(WB(-67.0, -72.2), p1, GROUND_W, 11 if not NIGHT else 3, 1.15)
+        walk_line(WB(-150.0, -72.2), WB(-76.0, -72.2), GROUND_W, 4 if not NIGHT else 1, 1.15)
         a_ = WB(-58.0, -70.3); b2_ = WB(-58.0, -69.4)
         person(3, a_[0], a_[1], GROUND_W, 74.0 + 90.0 - 15.0)
         person(10, b2_[0] + 0.9, b2_[1] + 0.2, GROUND_W, 74.0 - 90.0 + 25.0 + 180.0)
@@ -1461,6 +1526,22 @@ tick('water')
 cd = bpy.data.cameras.new('cam'); cd.lens_unit = 'FOV'; cd.angle = math.radians(fov); cd.clip_start = 0.1; cd.clip_end = 5000
 cam = bpy.data.objects.new('cam', cd); COLL.objects.link(cam); SC.camera = cam
 cam.location = pos; cam.rotation_euler = Euler([math.radians(a) for a in rot], 'XYZ')
+if os.environ.get('BAB_DEBUG_RAYS'):
+    # a check only: what the camera sees through given pixels of the 1100 x 688 picture
+    bpy.context.view_layer.update()
+    _dg = bpy.context.evaluated_depsgraph_get(); _m3 = cam.matrix_world.to_3x3(); _th = math.tan(math.radians(fov) / 2)
+    _c16, _s16 = math.cos(math.radians(16)), math.sin(math.radians(16))
+    for _p in os.environ['BAB_DEBUG_RAYS'].split(';'):
+        _px, _py = (float(t_) for t_ in _p.split(','))
+        _d = _m3 @ Vector((2 * ((_px + 0.5) / 1100 - 0.5) * _th, 2 * (0.5 - (_py + 0.5) / 688) * _th * 688 / 1100, -1.0)); _d.normalize()
+        _hit, _loc, _nor, _idx, _ob, _mw = SC.ray_cast(_dg, cam.location, _d)
+        if _hit:
+            _mi = _ob.data.polygons[_idx].material_index if (_ob.type == 'MESH' and _idx < len(_ob.data.polygons)) else 0
+            _mn = _ob.material_slots[_mi].material.name if len(_ob.material_slots) > _mi and _ob.material_slots[_mi].material else '-'
+            print('RAY', _p, _ob.name, _mn, 'u', round(_c16 * (_loc.x - X_W + CITY.T_WALL) + _s16 * _loc.y, 2),
+                  'v', round(-_s16 * (_loc.x - X_W + CITY.T_WALL) + _c16 * _loc.y, 2), 'z', round(_loc.z, 2), 'n', [round(c_, 2) for c_ in _nor])
+        else:
+            print('RAY', _p, 'nothing')
 SC.render.engine = 'CYCLES'; SC.cycles.device = 'CPU'; SC.cycles.samples = SAMP
 SC.cycles.use_denoising = True; SC.cycles.denoiser = 'OPENIMAGEDENOISE'
 SC.cycles.max_bounces = 6; SC.cycles.diffuse_bounces = 3; SC.cycles.glossy_bounces = 3; SC.cycles.transparent_max_bounces = 16

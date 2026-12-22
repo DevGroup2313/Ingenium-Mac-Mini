@@ -149,7 +149,7 @@ def west_bank(ctx, ground, x_wall_land, y_min, y_max, x_min, cross_v, main_u):
         return (ox + ca * u - sa * v, oy + sa * u + ca * v)
     gates = [ (sa * (sa * v / ca) + ca * v) for v in cross_v]     # y = 1.04 v where x = the wall's land face
     courts = []
-    walls_m = (M['mudplaster'], M['mudplaster'], M['mudplaster_lt'])
+    walls_m = (M['gypsum'], M['gypsum'], M['gypsum'], M['mudplaster'], M['mudplaster_lt'])
     n_h = 0
     for (va, vb) in zip(cross_v[:-1], cross_v[1:]):
         wa, wb = R.uniform(4.5, 7.5), R.uniform(4.5, 7.5)       # the streets' widths
@@ -171,7 +171,7 @@ def west_bank(ctx, ground, x_wall_land, y_min, y_max, x_min, cross_v, main_u):
                     xmax = max(W(cu + a_ * hu, cv + b_ * hv)[0] for a_ in (-1, 1) for b_ in (-1, 1))
                     if xmax < x_wall_land - 8.0 and x > x_min and y_min < y < y_max:
                         vside = -1 if abs(v - bv0) < 1e-6 else (1 if abs(v + wv - bv1) < 1e-6 else 0)
-                        house(ctx, x, y, du - 0.15, wv - 0.15, ground, GRID, walls_m[R.randrange(3)], courts,
+                        house(ctx, x, y, du - 0.15, wv - 0.15, ground, GRID, walls_m[R.randrange(len(walls_m))], courts,
                               door_side=(-1 if r0 == bu0 else 1), vside=vside)
                         n_h += 1
                     elif y_min < y < y_max and x > x_min:
@@ -180,7 +180,7 @@ def west_bank(ctx, ground, x_wall_land, y_min, y_max, x_min, cross_v, main_u):
                         poly = [W(cu + a_ * hu, cv + b_ * hv) for (a_, b_) in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
                         cp = clip_x(poly, x_wall_land - 8.0)
                         if len(cp) >= 3 and poly_area(cp) > 35.0:
-                            house_poly(ctx, cp, ground, walls_m[R.randrange(3)], x_wall_land - 8.0)
+                            house_poly(ctx, cp, ground, walls_m[R.randrange(len(walls_m))], x_wall_land - 8.0)
                             n_h += 1
                     v += wv
     return gates, courts, n_h
@@ -284,19 +284,65 @@ def house(ctx, x, y, du, dv, ground, ang, mat, courts, door_side=1, vside=0):
         for (a, b) in ((-1.5, -1.2), (1.5, -1.2), (1.5, 1.2), (-1.5, 1.2)):
             qx, qy = W(u + a, v + b)
             rbox(ctx.bm(ctx.M['wood']), qx, qy, ground + h, 0.09, 0.09, 2.0, ang)
-    # the door, low, to the street, with its lintel of palm wood
+    # near the camera: the street walls with their projecting corners, and the door, low, on an advanced corner (K, Merkes)
     if ctx.near(x, y):
-        u = door_side * (du / 2 + 0.015); v = R.uniform(-dv / 4, dv / 4)
-        px, py = W(u, v)
-        rbox(ctx.bm(ctx.M['door']), px, py, ground, 0.06, 1.0, 1.95, ang)
-        rbox(ctx.bm(ctx.M['wood']), *W(door_side * (du / 2 + 0.05), v), ground + 1.95, 0.14, 1.5, 0.18, ang)
-        # a house at the end of its row has a side on a cross-street: a door there too, now and then
-        if vside and R.random() < 0.7:
-            u = R.uniform(-du / 3, du / 3); vv = vside * (dv / 2 + 0.015)
-            rbox(ctx.bm(ctx.M['door']), *W(u, vv), ground, 1.0, 0.06, 1.95, ang)
-            rbox(ctx.bm(ctx.M['wood']), *W(u, vside * (dv / 2 + 0.05)), ground + 1.95, 1.5, 0.14, 0.18, ang)
-            if R.random() < 0.6:
-                ctx.props.append((W(u + R.choice((-1, 1)) * R.uniform(0.9, 1.5), vside * (dv / 2 + 0.45)), ang))
+        street_face(ctx, mat, W, ang, 'u', door_side, du / 2, dv / 2, ground, ground + h + ph, door=True, props=False)
+        # a house at the end of its row has a side on a cross-street: its steps, and a door there too, now and then
+        if vside:
+            street_face(ctx, mat, W, ang, 'v', vside, dv / 2, du / 2, ground, ground + h + ph, door=R.random() < 0.7, props=True)
+
+
+def street_face(ctx, mat, W, ang, axis, s, f, half, ground, top, door=True, props=False):
+    """a house's wall on the street with its projecting corners. K (Merkes): the street walls "on their whole length were furnished
+    with projecting corners or steps, an extraordinary characteristic of Neo-Babylonian architecture"; "Where there was a house door
+    the corner is advanced so that the door might be placed in a sufficiently wide wall surface". The face lies at axis = s * f (the
+    house's own u or v), running -half..half along the other axis; slabs step out from it, a step at a time, then begin again (the
+    steps' size and length: reconstruction). The door: its jambs standing out of the wall, a lintel of wood over it, the leaf set
+    back between them, on the most advanced step; beside it, now and then, a place for a jar or a basket (props)"""
+    R = ctx.R
+    step = R.uniform(0.22, 0.30)
+    segs, t, k = [], -half, R.randrange(0, 3)
+    while t < half - 0.5:
+        L = min(R.uniform(2.6, 4.4), half - t)
+        if half - (t + L) < 1.2:
+            L = half - t
+        segs.append((t + L / 2, L, k * step))
+        k = (k + 1) % 3
+        t += L
+
+    def at(n, r):
+        return W(n, r) if axis == 'u' else W(r, n)
+
+    def slab(n0, n1, r, wr, z0, hh, m):
+        # a box from n0 to n1 along the face's normal (outwards s), wr wide along the run at r
+        cx, cy = at(s * (n0 + n1) / 2, r)
+        if axis == 'u':
+            rbox(ctx.bm(m), cx, cy, z0, n1 - n0, wr, hh, ang)
+        else:
+            rbox(ctx.bm(m), cx, cy, z0, wr, n1 - n0, hh, ang)
+
+    for (m_, L, p) in segs:
+        if p > 0.02:
+            slab(f, f + p, m_, L, ground, top - ground, mat)
+    if door:
+        cand = [sg for sg in segs if sg[1] >= 2.2]
+        if cand:
+            m_, L, p = max(cand, key=lambda sg: (sg[2], sg[1]))
+            r = m_ + R.uniform(-(L / 2 - 1.1), (L / 2 - 1.1))
+            fp = f + p
+            slab(fp, fp + 0.16, r - 0.66, 0.30, ground, 2.12, mat)              # the jambs
+            slab(fp, fp + 0.16, r + 0.66, 0.30, ground, 2.12, mat)
+            slab(fp, fp + 0.20, r, 1.62, ground + 1.96, 0.20, ctx.M['logs'])      # the lintel
+            slab(fp, fp + 0.04, r, 1.04, ground, 1.96, ctx.M['logs'])             # the leaf, set back between the jambs
+            slab(fp, fp + 0.30, r, 1.10, ground - 0.02, 0.06, ctx.M['street'])    # the threshold, worn
+            # where a lamp may stand at night: on top of one of the jambs (a reconstruction)
+            # (the side is taken from the place itself, not from R, so the city's layout stays as it was)
+            if hasattr(ctx, 'lampspots'):
+                side_ = 1 if math.sin(fp * 12.9898 + r * 78.233 + ground * 3.7) > 0 else -1
+                ctx.lampspots.append(at(s * (fp + 0.08), r + side_ * 0.66) + (ground + 2.12,))
+            if props and R.random() < 0.6:
+                side = R.choice((-1, 1))
+                ctx.props.append((at(s * (fp + 0.45), r + side * R.uniform(1.0, 1.5)), ang))
 
 
 def gateway_south(ctx, xc, y_face, ground, wall_h, mat, depth=9.0, gw=4.6, tower_w=8.0, tower_p=2.2, rise=4.0, open_=True):

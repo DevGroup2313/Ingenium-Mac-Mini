@@ -13,6 +13,7 @@ import os, math
 
 PH1 = '/tmp/claude-0/s/927226695634/scratchpad/assets_ph'
 PH2 = '/tmp/claude-0/s/927226695634/scratchpad/assets_ph2'
+PH3 = '/tmp/claude-0/s/927226695634/scratchpad/assets_ph3'
 CREDITS = {
     'brown_brick_02': ('Brown Brick 02', 'Rob Tuytel'),
     'clay_block_wall': ('Clay Block Wall', 'Amal Kumar'),
@@ -20,11 +21,13 @@ CREDITS = {
     'damaged_plaster': ('Damaged Plaster', 'Amal Kumar'),
     'clay_floor_001': ('Clay Floor 001', 'Dimitrios Savva (photography), Rico Cilliers (processing)'),
     'brown_mud_dry': ('Brown Mud Dry', 'Rob Tuytel'),
+    'rough_wood': ('Rough Wood', 'Rob Tuytel'),
+    'cap_blocks': ('Large Sandstone Blocks (its band of plain blocks only)', 'Rob Tuytel'),
 }
 
 
 def _paths(name):
-    d = PH2 if os.path.exists(os.path.join(PH2, name + '_Diffuse_2k.jpg')) else PH1
+    d = next((q for q in (PH3, PH2) if os.path.exists(os.path.join(q, name + '_Diffuse_2k.jpg'))), PH1)
     return (os.path.join(d, name + '_Diffuse_2k.jpg'), os.path.join(d, name + '_Displacement_2k.jpg'),
             os.path.join(d, name + '_Rough_2k.jpg'))
 
@@ -37,7 +40,7 @@ def make(bpy, srgb, night=False):
         return im
 
     def material(name, tex, tile, tint, sat=0.8, val=1.0, tint_k=0.35, joints=None, bump_k=0.7, bump_d=0.02, rough_k=(0.75, 1.0),
-                 wet=False, salt=False, streaks=0.0, dust=0.12, macro=0.10, rot=0.0):
+                 wet=False, salt=False, streaks=0.0, dust=0.12, macro=0.10, rot=0.0, foot=0.0):
         """tile: (metres along the face, metres up the face); joints: (low, high, colour) to darken the photograph's joints
         (its height under low..high) to colour"""
         m = bpy.data.materials.new(name); m.use_nodes = True
@@ -117,7 +120,7 @@ def make(bpy, srgb, night=False):
             sm = math_('MULTIPLY', band, mrange(sn.outputs['Fac'], 0.45, 0.70))
             col = mixc(math_('MULTIPLY', sm, None, vb=0.55), col, srgb(214, 206, 190))
         if wet:
-            w = mrange(sz.outputs['Z'], 0.12, 0.9, 1.0, 0.0)
+            w = mrange(sz.outputs['Z'], foot + 0.12, foot + 0.9, 1.0, 0.0)
             col = mixc(math_('MULTIPLY', w, None, vb=0.62), col, srgb(70, 64, 50), 'MULTIPLY')
         P = node('ShaderNodeBsdfPrincipled'); L(col, P.inputs['Base Color'])
         rr = mrange(tR.outputs['Color'], 0.0, 1.0, rough_k[0], rough_k[1]); L(rr, P.inputs['Roughness'])
@@ -147,6 +150,22 @@ def make(bpy, srgb, night=False):
                               bump_k=0.6, bump_d=0.02, rough_k=(0.8, 0.95), streaks=0.18, dust=0.10, macro=0.08),
         'street': material('street', 'clay_floor_001', (2.0, 2.0), srgb(170, 150, 118), sat=0.6, val=1.2, tint_k=0.35,
                            bump_k=0.5, bump_d=0.02, rough_k=(0.88, 1.0), dust=0.18, macro=0.12),
+        # the houses' street walls: mud plaster under "a wash of white gypsum mortar" (K, the Great House in Merkes), worn and
+        # splashed at the foot by the street's dust (the wear: a reconstruction). foot: the west bank's ground
+        'gypsum': material('gypsum', 'damaged_plaster', (2.2, 2.2), srgb(222, 212, 190), sat=0.30, val=1.0, tint_k=0.45,
+                           bump_k=0.7, bump_d=0.02, rough_k=(0.82, 0.97), wet=True, streaks=0.30, dust=0.14, macro=0.14,
+                           foot=3.4),
+        # the stone over the bridge's piers (K: "very probable that the brick piers were roofed over with stone"; H 1.186: stones
+        # "binding them together with iron and lead"): cut blocks, from Large Sandstone Blocks (the kind of stone: a reconstruction)
+        'capstone_ph': material('capstone_ph', 'cap_blocks', (2.6, 2.6), srgb(184, 172, 148), sat=0.55, val=1.1, tint_k=0.35,
+                                bump_k=0.8, bump_d=0.02, rough_k=(0.75, 0.95), streaks=0.15, dust=0.12, macro=0.12),
+        # the bridge's square-hewn logs (H 1.186): Rough Wood, its grain along each log, warmed to fresh-cut timber (the kind of
+        # wood is not known: a reconstruction)
+        'logs': material('logs', 'rough_wood', (1.1, 1.1), srgb(150, 112, 74), sat=0.9, val=1.0, tint_k=0.42,
+                         bump_k=0.9, bump_d=0.012, rough_k=(0.72, 0.95), dust=0.10, macro=0.16),
+        # the street's trodden earth: Brown Mud Dry, pale with dust (K: "the streets are usually unpaved")
+        'street_earth': material('street_earth', 'brown_mud_dry', (1.6, 1.6), srgb(196, 178, 142), sat=0.55, val=1.35, tint_k=0.40,
+                                 bump_k=0.7, bump_d=0.02, rough_k=(0.9, 1.0), dust=0.30, macro=0.18),
         'earth_ph': material('earth_ph', 'brown_mud_dry', (1.3, 1.3), srgb(160, 138, 104), sat=0.7, val=1.15, tint_k=0.30,
                              bump_k=0.8, bump_d=0.03, rough_k=(0.88, 1.0), dust=0.15, macro=0.16),
     }
