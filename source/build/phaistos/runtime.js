@@ -658,6 +658,11 @@
       ta.addEventListener("input", function () { ask.classList.toggle("phx-has", !!ta.value.trim()); });
       ta.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); askSend(box); } });
       box.querySelector(".phx-ask-send").addEventListener("click", function () { askSend(box); });
+      /* 3.62: the usage key in the ask bar, beside the chips (modules/r451.js): how much of the answering service's limit is used, one press
+         away. Her words (22 December 2026): "in a small little section drop down panel from the chat textboxes and other locations where it
+         makes the most sense." */
+      (function usageKey(n) { try { if (W.IngUsage && typeof W.IngUsage.addKey === "function") { W.IngUsage.addKey(box.querySelector(".phx-ask-bar"), box.querySelector(".phx-ask-send")); return; } } catch (e) { return; }
+        if (n < 40) setTimeout(function () { usageKey(n + 1); }, 500); })(0);
       /* 3.16: the whole box answers the hand: under the pointer it rises (design.css); pressed, it sinks a little and puts the cursor in the
          box, as a text box does (her words, 2 December 2026: "I want the whole textbox card to be animated upon hover and be clickable") */
       ask.addEventListener("pointerdown", function (e) { if (e.target && e.target.closest && e.target.closest("button")) return; ask.classList.add("phx-ask-down"); });

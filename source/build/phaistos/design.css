@@ -2261,3 +2261,28 @@ html body #sioStage .phx-mark.phx-wl-rising>.phx-gold{animation:phxWlPhiRise 1s 
 /* held still: the depth stays, nothing moves */
 html body[data-motion="minimal"] #sioStage .phx-mark .phx-wl *,html body[data-motion="minimal"] #sioStage .phx-mark>.phx-gold{animation:none !important;transition:none !important}
 @media (prefers-reduced-motion:reduce){html body #sioStage .phx-mark .phx-wl *,html body #sioStage .phx-mark>.phx-gold{animation:none !important;transition:none !important}}
+
+/* ============ PHAISTOS 3.62 · USAGE, ONE PRESS FROM THE TEXTBOX (22 December 2026) ============
+   Her words: "I want the usage limits to be shown in the same way it is shown on Claude and ChatGPT in a small little section drop down
+   panel from the chat textboxes and other locations where it makes the most sense." The panel is the textbox's own (the Effort panel's
+   face in each palette, its rows lifted under the pointer, its keys the textbox's keys). Its bars sit in a carved track: by Day in the
+   palette's own colour (Sky and Lemon blue, Blush rose, Peach terracotta), never gold, so nothing turns mustard (the gauge too); by Night in the gold of
+   the name, warm and deep, on navy (Sky, Lemon, Peach) and on dark red (Blush). Every small word keeps at least 4.5 to 1. */
+html body .us-key,html body .us-menu{--us-track:#e3ecf6;--us-well:inset 0 1px 2px rgba(31,59,87,.18),inset 0 0 0 1px rgba(40,80,130,.06);
+  --us-fill-a:#4886bb;--us-fill-b:#2f6a9c;--us-fill-edge:inset 0 -1px 0 rgba(12,40,70,.32);--us-ring-track:rgba(47,106,156,.20);
+  --us-chip-bg:#e2edf9;--us-chip-ink:#1f4f7a;--us-sub:#56697e;--us-warn:#9a5a0c;--us-bad:#b03030;--us-icon:#2f6a9c}
+html[data-phx-pal="lemon"] body:not([data-theme="night"]) .us-key,html[data-phx-pal="lemon"] body:not([data-theme="night"]) .us-menu{
+  --us-fill-a:#5585bb;--us-fill-b:#3c6aa0;--us-ring-track:rgba(60,106,160,.20);--us-chip-ink:#284f7f;--us-icon:#3c6aa0}
+html[data-phx-pal="blush"] body:not([data-theme="night"]) .us-key,html[data-phx-pal="blush"] body:not([data-theme="night"]) .us-menu{
+  --us-track:#f6e6ea;--us-well:inset 0 1px 2px rgba(120,50,70,.17),inset 0 0 0 1px rgba(140,60,80,.06);
+  --us-fill-a:#c8667c;--us-fill-b:#b5485f;--us-fill-edge:inset 0 -1px 0 rgba(90,20,40,.30);--us-ring-track:rgba(181,72,95,.20);
+  --us-chip-bg:#fbe7ec;--us-chip-ink:#8a2f45;--us-sub:#78545d;--us-bad:#a3242f;--us-icon:#b5485f}
+html[data-phx-pal="peach"] body:not([data-theme="night"]) .us-key,html[data-phx-pal="peach"] body:not([data-theme="night"]) .us-menu{
+  --us-track:#fae8dd;--us-well:inset 0 1px 2px rgba(110,50,20,.17),inset 0 0 0 1px rgba(150,70,30,.06);
+  --us-fill-a:#bd5b37;--us-fill-b:#a94d2b;--us-fill-edge:inset 0 -1px 0 rgba(80,30,10,.30);--us-ring-track:rgba(189,91,55,.20);
+  --us-chip-bg:#fdeee4;--us-chip-ink:#8a3d1c;--us-sub:#6e5548;--us-icon:#bd5b37}
+html body[data-theme="night"] .us-key,html body[data-theme="night"] .us-menu{--us-track:#06132a;--us-well:inset 0 1px 2px rgba(0,0,0,.6),inset 0 0 0 1px rgba(156,195,230,.08);
+  --us-fill-a:var(--phx-n-hi,#dcb865);--us-fill-b:var(--phx-n-face,#d3a543);--us-fill-edge:inset 0 -1px 0 rgba(70,40,0,.40);--us-ring-track:rgba(211,165,67,.24);
+  --us-chip-bg:rgba(211,165,67,.15);--us-chip-ink:#ecd08f;--us-sub:#a9bad0;--us-warn:#f0b35e;--us-bad:#f2918a;--us-icon:var(--phx-n-hi,#dcb865)}
+html[data-phx-pal="blush"] body[data-theme="night"] .us-key,html[data-phx-pal="blush"] body[data-theme="night"] .us-menu{
+  --us-track:#170204;--us-well:inset 0 1px 2px rgba(18,2,3,.65),inset 0 0 0 1px rgba(252,246,218,.07);--us-chip-bg:rgba(226,183,97,.14);--us-sub:#d4b6b9;--us-bad:#ff9a92}
