@@ -1,9 +1,9 @@
 {
- "_about": "Babylon, live, as Phaistos carries it: its own copy, graded so that it shows no purple. The city grades every colour it draws (in each surface, in its haze, in its tone curve and in a last pass over the whole picture) so that no colour in purple's hues reaches the screen, and its two stills (Day and Night) were graded the same way and kept lossless. make_phaistos.py checks the file against this line and puts it beside the page as carried-ing-scene-babylon.txt. 3.56 (19 December 2026): its city's surfaces in two stacks of pictures, so that Apple's graphics chips can draw it (its one material read 21 textures, and they give a material 16). 23 December 2026, for its next release: the river clean and clear and moving in the wind, the city's western half across it, real date palms (PlantCatalog, CC BY 4.0), the real stars with NASA's Milky Way and moon as they stood about 575 BC, iron fire baskets and clay fire bowls, cloth as linen and wool, and no thin magenta line along the quay's edge.",
- "size": 30824050,
- "sha256": "afa3b9d0f9632a228ad57469701171269720ce970da9719cd52e3f4f4c0a4ea2",
- "gz": 22311231,
- "gz_sha256": "6c5411d651df683b845017af25a4984999497cbc76d628f3339d6c5bb0af3bb5",
+ "_about": "Babylon, live, as Phaistos carries it: its own copy, graded so that it shows no purple. The city grades every colour it draws (in each surface, in its haze, in its tone curve and in a last pass over the whole picture) so that no colour in purple's hues reaches the screen, and its two stills (Day and Night) were graded the same way and kept lossless. make_phaistos.py checks the file against this line and puts it beside the page as carried-ing-scene-babylon.txt. 3.56 (19 December 2026): its city's surfaces in two stacks of pictures, so that Apple's graphics chips can draw it (its one material read 21 textures, and they give a material 16). 23 December 2026, for its next release: the river clean and clear and moving in the wind, the city's western half across it, real date palms (PlantCatalog, CC BY 4.0), the real stars with NASA's Milky Way and moon as they stood about 575 BC, iron fire baskets and clay fire bowls, cloth as linen and wool, and no thin magenta line along the quay's edge. Then, for the same release: the walls of baked brick in their courses, set in dark bitumen; the lime wash calmer and darker at the foot of each wall; each arch one shade within; the fires that stand free lighting the walk round them, the rim of each bowl orange and not white; the posts under the bowls logs of date palm on a foot of stone; and the jars round.",
+ "size": 30807822,
+ "sha256": "2551d4295de10d606ccbbd2906f130ed81b7513c8c0aac3228fa4edfe6902e38",
+ "gz": 22297076,
+ "gz_sha256": "953358eb83af14fb232035f134fa2f47b32f8ccb5ca03bddf368a85d96ae03fc",
  "grade": "nopurple",
  "date": "2026-12-23"
 }

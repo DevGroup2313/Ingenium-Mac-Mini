@@ -337,6 +337,8 @@ uniform sampler2D tGla, tGlaN;
 uniform vec3 uLimM, uWoodM, uBriM, uPavM, uEarM, uSoiM, uGraM, uPavC, uEarC, uSoiC, uGraC;
 uniform float uNight, uWin, uFlame, uAmb, uAOn;
 const float qn_fall = ${qn('fall', 1).toFixed(3)};
+const float qn_bg = ${qn('bg', 0.35).toFixed(3)}, qn_crs = ${qn('crs', 1).toFixed(3)};
+const float qn_ln = ${qn('ln', 0.30).toFixed(3)}, qn_mn = ${qn('mn', 0.55).toFixed(3)}, qn_dirt = ${qn('dirt', 1).toFixed(3)}, qn_stk = ${qn('stk', 1).toFixed(3)};
 const float qn_lw0 = ${qn('lw0', 0.48).toFixed(3)}, qn_lw1 = ${qn('lw1', 0.60).toFixed(3)}, qn_lk = ${qn('lk', 0.9).toFixed(3)}, qn_bk = ${qn('bk', 0.45).toFixed(3)};
 uniform sampler2D tHgt;
 uniform vec4 uHB;
@@ -407,7 +409,9 @@ vec3 interior(vec3 p, vec3 n, float fy, float cy, float D, bool lamp, float seed
   /* a doorway or an arch (5 m deep) lets in far more light than a window, so its room falls away more slowly and its far wall is
      seen by day as a shaded wall, not as a black hole */
   bool big = D > 4.0;
-  if (t == tb) { a = vec3(0.50, 0.42, 0.33); lit = big ? 0.55 : 0.22; }
+  if (t == tb) { a = vec3(0.50, 0.42, 0.33); lit = big ? 0.55 : 0.22;
+    /* 8.77: the far wall of a doorway or an arch lit most low down, by the light the ground throws in, and least toward its head */
+    if (big) lit *= mix(1.25, 0.70, smoothstep(0.0, 3.5, h.y - fy)); }
   else if (t == tf) { a = vec3(0.46, 0.38, 0.29); lit = 0.75; }
   else { a = vec3(0.40, 0.33, 0.26); lit = 0.30; }
   a *= 0.8 + 0.4 * seed;
@@ -503,7 +507,8 @@ const CITY_COLOR = /* glsl */`
       }
     }
     if (!drawn) {
-      gIn = interior(vW, nn, fy, cy, win ? 3.4 : 5.0, (vK & 16) != 0, sd);
+      /* one shade for the whole opening: a seed from the point's own cell split an arch down its middle where two cells met */
+      gIn = interior(vW, nn, fy, cy, win ? 3.4 : 5.0, (vK & 16) != 0, 0.5);
       base = vec3(0.004);
     }
   } else if (k15 == 4 || k15 == 8 || k15 == 12) {
@@ -593,7 +598,20 @@ const CITY_COLOR = /* glsl */`
       limC = base * mix(vec3(1.0), c * vec3(1.0, 0.985, 0.955), k) * ao * (0.93 + 0.1 * pv);
     }
     base = mix(mudC, limC, lw);
-    gNm = mix(mudN, limN, lw); gNs = mix(0.75, 0.95, lw);
+    /* 8.77: the relief calmer, the lime wash most of all. At full strength the photograph's crazing stood up from the wall in small
+       puffed cells, as crumpled paper (the owner's words, 19 December 2026: "The walls and the city overall still looks really rough") */
+    gNm = mix(mudN, limN, lw); gNs = mix(qn_mn, qn_ln, lw);
+    {
+      /* the foot of every wall darkened by splashed rain, rising damp and the street's dust, up to a ragged line about knee high,
+         and on the washed walls faint streaks where rain ran down from the roof's edge */
+      float fe = uNoise(vec3(vW.x * 1.3, 0.0, vW.z * 1.3)) * 0.65 + uNoise(vW * 4.7 + 0.3) * 0.35;
+      float fh = 0.30 + 0.62 * fe;
+      float dirt = (1.0 - smoothstep(fh * 0.45, fh, vFoot)) * mix(0.75, 1.0, lw) * qn_dirt;
+      base *= mix(vec3(1.0), vec3(0.78, 0.71, 0.62), dirt * 0.55);
+      float sk = smoothstep(0.60, 0.92, uNoise(vec3((vW.x + vW.z) * 2.4, vW.y * 0.11, 7.1)));
+      sk *= smoothstep(0.35, 0.75, uNoise(vec3((vW.x + vW.z) * 0.37, vW.y * 0.05, 2.9)));
+      base *= 1.0 - 0.09 * sk * lw * qn_stk;
+    }
     /* where the mud plaster itself has crumbled, the brick under it, darker and rougher, in ragged patches, most often low on the
        wall where rain splashes and carts rub (on the washed houses the photograph's own bared patches serve) */
     float fl = uNoise(vW * 0.55 + 2.0) * 0.6 + uNoise(vW * 2.4) * 0.3 + uNoise(vW * 9.0) * 0.1;
@@ -613,8 +631,43 @@ const CITY_COLOR = /* glsl */`
     BoxUV b = boxUV(vW, dpx, dpy, fN, 2.8);
     vec3 t = textureGrad(tSurf, vec3(b.uv, L_BRI), b.dx, b.dy).rgb / uBriM;
     float l = dot(t, vec3(0.2126, 0.7152, 0.0722));
-    base *= mix(vec3(l), t, 0.5) * qn_bk * (0.95 + 0.08 * uHash(floor(vW * 0.21)));
-    gNm = textureGrad(tSurfN, vec3(b.uv, L_BRI), b.dx, b.dy).xy * 2.0 - 1.0; gNs = 0.8; gT = b.t; gB = b.b;
+    /* 8.77: the photograph of rough clay blocks kept only as the bricks' grain, at a third of its contrast and relief: at full
+       strength it stood up from the walls in puffed cells, as crumpled paper (the owner's words, 19 December 2026: "The walls and
+       the city overall still looks really rough and is not quite up to standards yet") */
+    base *= mix(vec3(1.0), mix(vec3(l), t, 0.5), qn_bg) * qn_bk * (0.95 + 0.08 * uHash(floor(vW * 0.21)));
+    gNm = textureGrad(tSurfN, vec3(b.uv, L_BRI), b.dx, b.dy).xy * 2.0 - 1.0; gNs = 0.8 * qn_bg; gT = b.t; gB = b.b;
+    if (abs(fN.y) < 0.6) {
+      /* the courses of baked brick, as Babylon laid them: bricks a foot square (about 33 cm, so 8 cm high in the face) in courses each
+         offset by half a brick, set in bitumen, its joints dark (Herodotus 1.179); each brick a little paler or warmer from its
+         firing, a few dark and over-fired. The pattern gives way to the wall's mean before it is fine enough to shimmer */
+      vec2 bq = vec2(dot(vW.xz, b.t.xz) + b.t.y * vW.y, vW.y) * vec2(3.0, 12.0);
+      bq.x += 0.5 * mod(floor(bq.y), 2.0);
+      vec2 cl = floor(bq), fq = fract(bq), eq = min(fq, 1.0 - fq);
+      float fwx = max(fwidth(bq.x), 1e-4), fwy = max(fwidth(bq.y), 1e-4);
+      float fade = (1.0 - smoothstep(0.07, 0.24, max(fwx, fwy))) * qn_crs;
+      float bh = uHash(vec3(cl, 2.3)), bh2 = uHash(vec3(cl, 8.9));
+      vec3 fire = vec3(1.0 + 0.07 * (bh - 0.5), 1.0, 1.0 - 0.09 * (bh - 0.5)) * (0.91 + 0.16 * bh2);
+      if (bh2 < 0.06) fire *= 0.72;
+      base *= mix(vec3(1.0), fire, fade);
+      float jx = 1.0 - smoothstep(0.022 - fwx, 0.022 + fwx, eq.x);
+      float jy = 1.0 - smoothstep(0.085 - fwy, 0.085 + fwy, eq.y);
+      /* the joints dark; where the courses are too fine to draw, the wall keeps their mean (about a fifth of its face is joint),
+         so it does not grow paler with distance */
+      float jr = max(jx, jy), jn = jr * fade;
+      vec3 jc = vec3(0.24, 0.21, 0.18);
+      base *= mix(mix(vec3(1.0), jc, 0.21 * 0.85), mix(vec3(1.0), jc, jr * 0.85), fade);
+      /* each brick's arris rounded down into the joint: the face's normal bent toward the nearer joint, under and over each course
+         most (the sun falls from above), so the courses read in the light and their joints lie in their own shade */
+      float rx = (1.0 - smoothstep(0.0, 0.07, eq.x - 0.022)) * sign(fq.x - 0.5);
+      float ry = (1.0 - smoothstep(0.0, 0.22, eq.y - 0.085)) * sign(fq.y - 0.5);
+      vec2 rn = vec2(rx * 0.35, ry * 0.55) * fade * (1.0 - jn);
+      gNm = gNm * qn_bg + rn / max(gNs, 1e-3) * 0.8;
+      gNs = max(gNs, 0.3);
+      /* the foot of the wall darkened by splashed rain, rising damp and the street's dust, as the houses' are */
+      float fe = uNoise(vec3(vW.x * 1.3, 0.0, vW.z * 1.3)) * 0.65 + uNoise(vW * 4.7 + 0.3) * 0.35;
+      float fh = 0.30 + 0.62 * fe;
+      base *= mix(vec3(1.0), vec3(0.78, 0.71, 0.62), (1.0 - smoothstep(fh * 0.45, fh, vFoot)) * 0.5 * qn_dirt);
+    }
     wall = 1.0;
   } else if (gK == 3) {
     /* the Ishtar Gate's glazed bricks: a tile of twelve metres laid by box projection (babylon7's mat_glaze) */
@@ -1060,7 +1113,9 @@ function jarGeo(kind) {
   const prof = kind === 0
     ? [[0, 0.0], [0.11, 0.0], [0.2, 0.1], [0.26, 0.32], [0.25, 0.5], [0.17, 0.64], [0.1, 0.7], [0.12, 0.74], [0.115, 0.77], [0.09, 0.77]]
     : [[0, 0.0], [0.13, 0.0], [0.19, 0.2], [0.23, 0.3], [0.235, 0.34], [0.21, 0.35]];
-  const g = new THREE.LatheGeometry(prof.map(([r, y]) => new THREE.Vector2(r, y)), 12);
+  /* 8.77: sixteen sides, drawn smooth (with a material of their own, where the jars are scattered), where twelve flat facets made each
+     jar look cut from card */
+  const g = new THREE.LatheGeometry(prof.map(([r, y]) => new THREE.Vector2(r, y)), 16);
   g.deleteAttribute('uv');
   return colourise(g, q => (k => [0.43 * k, 0.21 * k, 0.11 * k])(0.85 + 0.25 * vnoise(q.x * 14, q.y * 14, q.z * 14)));
 }
@@ -1692,6 +1747,34 @@ function lampBodies(lights) {
       [[0, 0, 1], [[X, -Y, Z], [X, Y, Z], [-X, Y, Z], [-X, -Y, Z]]], [[0, 0, -1], [[-X, -Y, -Z], [-X, Y, -Z], [X, Y, -Z], [X, -Y, -Z]]]];
     for (const [nn, q] of F) for (const i of [0, 1, 2, 0, 2, 3]) { P.push(c.x + q[i][0], c.y + q[i][1], c.z + q[i][2]); N.push(...nn); C.push(...col); }
   }
+  /* 8.77: an upright log of palm from y0 to y1, radius r0 at its foot and r1 at its head. A palm's trunk is ringed where its old leaves
+     were cut away, every few centimetres, and fibrous between: so the log is made of thirty-two sides and a ring every 7 cm, each ring a
+     shallow ridge, darker in the groove under it; its colour in fine streaks round it, darker for its lowest 35 cm, blackened for its
+     highest 30 cm; its girth a little uneven; its head closed */
+  const LOG = [0.118, 0.088, 0.062];
+  function palmLog(x, y0, y1, z, r0, r1, seed) {
+    const n = 32, H = y1 - y0, R = Math.max(2, Math.round(H / 0.07)), T = [];
+    for (let j = 0; j <= R; j++) { T.push(j / R); if (j < R) T.push((j + 0.62) / R); }
+    const at = (k, j) => {
+      /* the rings wander up and down round the trunk, as the leaf bases of a palm climb it in a spiral, and so never line up as a grid */
+      const th = k / n * Math.PI * 2, wob = j > 0 && j < T.length - 1 ? 0.3 / R * Math.sin(2 * th + seed + j * 0.7) : 0, t = T[j] + wob, y = y0 + H * t;
+      const ridge = j % 2 === 0 ? 1.0 : 0.0;   /* each ring's ridge, and the groove under it */
+      const r = (r0 + (r1 - r0) * t) * (1 + 0.028 * Math.sin(3 * th + seed) + 0.016 * Math.sin(7 * th + 2.3 * seed)) * (1 + 0.022 * ridge);
+      const streak = 0.86 + 0.14 * (0.5 + 0.5 * Math.sin(9 * th + 1.7 * seed + 1.4 * Math.sin(4 * th + seed + y * 2.0))) * (0.65 + 0.35 * Math.sin(13 * th + 3.1 * seed + y * 5.0));
+      const foot = Math.max(0, 1 - (y - y0) / 0.35), soot = Math.max(0, 1 - (y1 - y) / 0.3);
+      const k2 = streak * (ridge ? 1.0 : 0.84) * (1 - 0.22 * foot) * (1 - 0.65 * soot * soot) * (0.94 + 0.12 * (0.5 + 0.5 * Math.sin(y * 17.0 + seed)));
+      const nn = v3(Math.cos(th), (r0 - r1) / H, Math.sin(th)).normalize();
+      return [v3(x + Math.cos(th) * r, y, z + Math.sin(th) * r), nn, LOG.map(c => c * k2)];
+    };
+    for (let j = 0; j < T.length - 1; j++) for (let k = 0; k < n; k++) {
+      const a0 = at(k, j), a1 = at(k + 1, j), b0 = at(k, j + 1), b1 = at(k + 1, j + 1);
+      for (const [pp, nn, cc] of [a0, b1, a1, a0, b0, b1]) { P.push(pp.x, pp.y, pp.z); N.push(nn.x, nn.y, nn.z); C.push(...cc); }
+    }
+    for (let k = 0; k < n; k++) {   /* its head, sooted */
+      const a0 = at(k, T.length - 1)[0], a1 = at(k + 1, T.length - 1)[0];
+      for (const pp of [v3(x, y1, z), a1, a0]) { P.push(pp.x, pp.y, pp.z); N.push(0, 1, 0); C.push(...PITCH); }
+    }
+  }
   /* an iron cup on a short neck, pitch-soaked tow in it, its foot at y0 (s the scale: 1 a torch, 0.55 a clay lamp) */
   function cup(x, y0, z, s, col) {
     frustum(v3(x, y0, z), v3(x, y0 + 0.06 * s, z), 0.022 * s, 0.03 * s, 8, col, true, false);
@@ -1733,6 +1816,16 @@ function lampBodies(lights) {
       }
       let top;
       if (type === 0 && !small) {
+        /* 8.77: the post under the bowl. The city's own post (tools/babylon7.py) is a square of sawn timber 12 cm across and 2.2 m tall,
+           which by Day read as a plank stood on end. It is dressed here as a log of date palm, the timber of the Babylonian plain: 23 cm
+           across at its foot and 19 at its head (wide enough to hold the square post inside it), a little uneven in its girth, its
+           fibres in long grey-brown streaks, darker and damp for its lowest span, blackened under the fire, with an iron band below its
+           head; it stands on two courses of stone */
+        const g0 = ys - 2.2;
+        box(v3(x, g0 + 0.09, z), 0.5, 0.18, 0.5, STONE);
+        box(v3(x, g0 + 0.23, z), 0.36, 0.1, 0.36, STONE2);
+        palmLog(x, g0 + 0.28, ys, z, 0.115, 0.097, (x * 7.13 + z * 3.71) % 6.28);
+        frustum(v3(x, ys - 0.34, z), v3(x, ys - 0.27, z), 0.108, 0.108, 20, IRON, true, true);
         /* 8.75: a fire bowl of fired clay on a low foot, blackened at its lip, as the lamps set on walls and steps were */
         frustum(v3(x, foot, z), v3(x, foot + 0.05, z), 0.075, 0.06, 10, BOWL, true, false);
         frustum(v3(x, foot + 0.05, z), v3(x, foot + 0.2, z), 0.08, 0.17, 12, BOWL, true, false);
@@ -1786,7 +1879,7 @@ function lampBodies(lights) {
   g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3));
   g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3));
   g.computeBoundingSphere();
-  const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.78, metalness: 0.0 }));
+  const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9, metalness: 0.0 }));
   m.receiveShadow = true; m.matrixAutoUpdate = false; m.updateMatrix();
   return { mesh: m, flames, cards, tripods };
 }
@@ -2431,8 +2524,9 @@ async function build() {
       trees.push(rec);
     });
   }
-  scatter(json.plants.jar, [jarGeo(0), jarGeo(1)], still, 150, true);
-  scatter(json.plants.pot, [jarGeo(1)], still, 150, true);
+  const jarM = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.86, metalness: 0 });
+  scatter(json.plants.jar, [jarGeo(0), jarGeo(1)], jarM, 150, true);
+  scatter(json.plants.pot, [jarGeo(1)], jarM, 150, true);
   for (const p of json.plants.cypress) plantsXZ.push([p[0], p[2], 0.6]);
   for (const p of json.plants.olive) plantsXZ.push([p[0], p[2], 0.3]);
 
@@ -2513,6 +2607,9 @@ async function build() {
     const f = lb.flames[fi++]; l.ly = f[1] + f[4] * 0.33; l.fx = f[0]; l.fz = f[2];
     /* a torch on a wall: its light reckoned 0.9 m out from the flame, so the wall beside it is lit warm, not burnt white */
     if (l.type === 2 || l.type === 4) { l.fx += l.nx * 0.9; l.fz += l.nz * 0.9; }
+    /* 8.77: a fire that stands free has its light reckoned a little over its flame, so the rim of the bowl or the ring of the basket the
+       flame burns in, a hand's breadth from it, is lit orange and not burnt white */
+    if (l.type === 0 || l.type === 1) l.ly += qn('lr', 0.55);
   }
   /* a soft glow in the night air round the small flames far off; none round a large fire (the owner's words on Phaistos's tripod:
      "remove the weird circle effect that is around the fire") */
@@ -2717,8 +2814,14 @@ function pickLamps(force) {
     p.color.setRGB(1.0, l.kind === 'lamp' ? 0.62 : 0.52, l.kind === 'lamp' ? 0.30 : 0.18);
     /* 8.75: a pitch torch's light on a wall a metre off is several times the moon's on the street, not fifty times: at the old
        strength (42) every torch burnt a white disc into the wall beside it */
-    p.distance = l.kind === 'brazier' ? qn('ld2', 26) : qn('ld1', 16);
-    p.userData.target = l.kind === 'brazier' ? qn('lb', 20) : l.kind === 'inside' ? qn('li', 10) : l.kind === 'lamp' ? qn('ll', 3) : qn('lt', 9);
+    /* 8.77: at 8.75's strength the fires that stand free lit nothing round them: the flame burnt and the walk under it stayed the moon's
+       grey. The bowls on their posts along the river walk, with no wall within a few metres, now light the walk round them warm; the
+       baskets on the posts of the Processional Way, which stand close to its walls, a little less, so the wall beside each is lit warm
+       and not burnt pale. The torches on the walls keep 8.75's strength, their light reckoned 0.9 m out from the wall */
+    const onWall = l.type === 2 || l.type === 4;
+    p.distance = l.kind === 'brazier' ? qn('ld2', 26) : onWall ? qn('ld1', 16) : l.type === 0 ? qn('ld0', 22) : qn('ld3', 18);
+    p.userData.target = l.kind === 'brazier' ? qn('lb', 20) : l.kind === 'inside' ? qn('li', 10) : l.kind === 'lamp' ? qn('ll', 3)
+      : onWall ? qn('lt', 9) : l.type === 0 ? qn('lt0', 40) : qn('lt1', 14);
   });
 }
 

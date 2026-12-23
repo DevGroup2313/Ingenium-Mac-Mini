@@ -13,7 +13,7 @@ the Places, Day and Night keys in one small capsule.
 
 Ingenium 8.62 and Phaistos 3.56 (19 December 2026): the city is drawn on Apple's devices again. Its one material read 21 textures, and Apple's graphics chips give a material 16, so on a Mac, an iPhone or an iPad the material could not be made and the ground, the walls and the houses were not drawn (the owner saw only the water, the palms and the lamps). Eight of its surfaces now stand in one stack of pictures (a `DataArrayTexture`, its layers `L_PLA` to `L_WOOD`) and their normal maps in a second; the glazed brick keeps its own picture at full size. The material reads 8, and looks the same (checked against 8.61 from the same place: the paving, drawn wholly from the stacks, is the same to the pixel). If any of the city's materials still cannot be made on a device, its still picture is shown instead of a city with parts missing. Check any change for this: no material may read more than 16 textures.
 
-Ingenium 8.75 (23 December 2026), and Phaistos's own copy for its next release: the river, the palms and the sky by Night made real. The owner's words (19 December
+Ingenium 8.76 and Phaistos 3.70 (23 December 2026): the river, the palms and the sky by Night made real (the code's comments call this work 8.75, the number it was made for; another working session released 8.75 first, and the work shipped as 8.76). The owner's words (19 December
 2026): "The water for the river looks really fake and synthetic, it does not look like real water with natural movement ... Please make
 the river look like a real moving river"; of the first answer, which made the water silty with scum by the quays: "The river just looks
 gross and dirty now, not better and more realistic. I am not a fan"; "The trees and trunk also look really fake and crappy and need to be
@@ -40,6 +40,32 @@ fixed as well, not just the river"; and "The night sky looks a bit fake, please 
 - No face of the city longer than 40 m: the quay and the riverside walk were laid as strips 2.3 km long in two faces each, and along
   the quay's four-centimetre bevel the graphics chip placed them with too little precision, drawing a thin magenta line the river's
   length. The viewer now halves such faces as it loads (`splitLong`), sharing each new point between the faces on either side.
+
+Ingenium 8.77 and Phaistos 3.70 (23 December 2026): the walls and the fires. The owner's words (19 December 2026): "The walls and the
+city overall still looks really rough and is not quite up to standards yet"; and "the buildings and houses as well as the lit fires and
+holders looks crappy, please fix that."
+
+- Baked brick: the photograph of rough clay blocks is kept only as the bricks' grain, at a third of its contrast and relief (`qn_bg`
+  0.35); at full strength it stood up from the walls in puffed cells, as crumpled paper. Over it the shader lays the courses as Babylon
+  laid them: bricks a foot square (about 33 cm, 8 cm high in the face), each course offset by half a brick, set in bitumen with dark
+  joints (Herodotus 1.179), each brick a little paler or warmer from its firing and a few dark and over-fired, each arris rounded down
+  into its joint in the normals so the courses read in the light. Where the courses grow too fine to draw, the wall keeps their mean, so
+  it neither shimmers nor pales with distance.
+- Mud plaster and lime wash: the relief calmer, the lime wash most of all (`qn_mn` 0.55, `qn_ln` 0.30). The foot of every wall, brick
+  or plaster, is darkened by splashed rain, rising damp and the street's dust up to a ragged line about knee high, and the washed walls
+  carry faint streaks where rain ran down from the roof's edge.
+- Doorways and arches: the far wall within is lit most low down, by the light the ground throws in, and least toward its head; and the
+  whole opening takes one shade (a seed from each point's own cell had split an arch down its middle where two cells met).
+- The fires that stand free: their light is reckoned 0.55 m over the flame, so the rim of the bowl or the ring of the basket is lit
+  orange and not burnt white; the bowls on their posts along the river walk light the walk round them (target 40, reach 22 m), the
+  baskets on the posts of the Processional Way, close to its walls, a little less (14, reach 18 m), so the wall beside each is lit warm
+  and not pale. The torches on the walls keep their strength.
+- The posts under the bowls (tools/babylon7.py makes them squares of sawn timber 12 cm across and 2.2 m tall, which by Day read as
+  planks on end) are dressed as logs of date palm, the timber of the Babylonian plain (`palmLog`): 23 cm across at the foot and 19 at
+  the head, thirty-two sides and a ring every 7 cm where the old leaves were cut, fibrous streaks, damp and darker low down, blackened
+  under the fire, an iron band below the head, standing on two courses of stone. The holders' material is matte (roughness 0.9).
+- The jars and pots: sixteen sides, drawn smooth with a material of their own, where twelve flat facets made each look cut from card.
+- The stills are shot with `check/stills.js` (1920 by 1080, every key and panel hidden) from still_day and still_night.
 
 ## What is here
 
