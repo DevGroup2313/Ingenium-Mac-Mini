@@ -670,7 +670,15 @@
       var chips = box.querySelector(".phx-chips"), ta = box.querySelector(".phx-ask-in"), ask = box.querySelector(".phx-ask");
       STARTS.forEach(function (st) {
         var k = D.createElement("button"); k.type = "button"; k.className = "phx-chip"; k.textContent = st[0]; k.setAttribute("aria-label", st[0] + ": start the message with “" + st[1].trim() + "”");
-        k.addEventListener("click", function () { var v = ta.value || ""; ta.value = v.indexOf(st[1]) === 0 ? v : st[1] + v; ta.focus(); try { ta.setSelectionRange(ta.value.length, ta.value.length); } catch (e) {} ask.classList.add("phx-has");
+        /* 3.67 (23 December 2026): the words a chip starts the message with are written in the language the app is set to. Her words:
+           "there are still large sections of both apps that are still showing up in English when the app is set to another language,
+           please fix that". Until 3.66 each chip put its English start into the box in every language. */
+        var startOf = function () {
+          var en = st[1].trim();
+          try { if (W.IngLang && W.IngLang.lang() !== "en" && W.IngLang.has(en)) return W.IngLang.t(en) + " "; } catch (e) {}
+          return st[1];
+        };
+        k.addEventListener("click", function () { var v = ta.value || "", s1 = startOf(); ta.value = (v.indexOf(s1) === 0 || v.indexOf(st[1]) === 0) ? v : s1 + v; ta.focus(); try { ta.setSelectionRange(ta.value.length, ta.value.length); } catch (e) {} ask.classList.add("phx-has");
           k.classList.remove("phx-pop"); void k.offsetWidth; k.classList.add("phx-pop"); });
         chips.appendChild(k);
       });

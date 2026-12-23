@@ -2,6 +2,14 @@
   "_about": "Phaistos's own What is new, newest first, in Phaistos's own words (it names no other app). make_phaistos.py puts it in place of the list the page it is made from carries, and makes nothing when the version it makes has no line here, or a line names a later version.",
   "lines": [
     [
+      "3.67",
+      "On Home, the Write, Explain, Code and Plan keys in the message box now start your message in the language you chose. Before, they always started it in English."
+    ],
+    [
+      "3.67",
+      "More of Phaistos now reads in your language: more than 300 more lines in French, Haitian Creole, Spanish, Portuguese, Italian, Dutch and German. Among them are Home's own words, the menus of the message box, the usage key and its panel, the steps of the help card, and the sound choices with their names and their volume levels read aloud."
+    ],
+    [
       "3.66",
       "The language list is redrawn. One press on the flag opens every language at once, each in its own words with its name in your language beneath it. Rows rest flat and rise under the pointer. The chosen language sits on a soft seat in your palette's own pastel by Day and its own tint by Night, with no gold fill, and the seat glides to a new choice. Typing a letter finds a language, for example D for Deutsch or K for Kreyòl."
     ],

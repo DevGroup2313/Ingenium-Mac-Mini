@@ -281,6 +281,8 @@ function help(){var P=W.IngHelp&&IngHelp.pages;if(!P||typeof P!=="object")return
 
 /* ================= 5. the Guide: what is new, Folders, the Career Studio, the models ================= */
 var NEW=[
+  ["8.73", "More of Ingenium now reads in your language: about 370 more lines in French, Haitian Creole, Spanish, Portuguese, Italian, Dutch and German. Among them are the menus of the message box, the usage key and its panel, the steps of the help card, and the sound choices with their names and their volume levels read aloud. The word Code, where it stands alone, now reads Código in Spanish and Portuguese and Codice in Italian, as it already did in lines such as Open Code."],
+  ["8.73", "Your app library carries Phaistos 3.67. On its Home, the Write, Explain, Code and Plan keys now start your message in your language, and more than 300 more of its lines read in each language.", "master"],
   ["8.72", "The language list is redrawn. One press on the flag opens every language at once, each in its own words with its name in your language beneath it. Rows rest flat and rise under the pointer. The chosen language sits on a soft seat of light lavender, with no gold fill, and the seat glides to a new choice. Typing a letter finds a language, for example D for Deutsch or K for Kreyòl."],
   ["8.72", "On the welcome door and in the terms, the flag now opens the same list, so nobody has to press through the languages one by one. The flag turns like a coin once a language is chosen."],
   ["8.72", "Your app library carries Phaistos 3.66, with the same new language list on its door, in its terms and in its top bar.", "master"],
