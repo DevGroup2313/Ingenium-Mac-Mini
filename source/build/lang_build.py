@@ -46,8 +46,45 @@ def load(code):
     return d
 
 
+# 8.74 (23 December 2026): her own list of ways of working (modules/r327.js, HERS and LATER) is hers alone. It is seeded in her master
+# copy only and stays in her own words, so no language file may hold a line of it. In 8.73 ten of its lines came into the seven files
+# with the rest of a batch, and so travelled into the full, gift and demo editions and into Phaistos. The list is read from r327 itself,
+# so this file never repeats it, and the build stops on any line of it.
+def _her_ways():
+    p = os.path.join(HERE, "modules", "r327.js")
+    if not os.path.exists(p):
+        return set()
+    src = open(p, encoding="utf-8").read()
+    # a line that is also, word for word, in a line of What is new (modules/r222.js) is the app's own public text, not hers alone:
+    # one line of her list opens the What is new line of 7.53, which every edition has carried since 7.53
+    q = os.path.join(HERE, "modules", "r222.js")
+    wn = open(q, encoding="utf-8").read() if os.path.exists(q) else ""
+    out = set()
+    for name, at in (("HERS", 0), ("LATER", 1)):
+        i = src.find("var %s=" % name)
+        if i < 0:
+            continue
+        j = src.find("];", i)
+        body = re.sub(r"/\*[\s\S]*?\*/", "", src[i + len(name) + 5:j + 1])
+        for row in json.loads(body):
+            t = re.sub(r"\s+", " ", str(row[at])).strip()
+            if len(t) >= 12 and t not in wn and json.dumps(t, ensure_ascii=False)[1:-1] not in wn:
+                out.add(t)
+    return out
+
+
+_HER_WAYS = None
+
+
 def check(code, d):
+    global _HER_WAYS
+    if _HER_WAYS is None:
+        _HER_WAYS = _her_ways()
     bad = []
+    keys = list((d.get("x") or {}).keys()) + list((d.get("g") or {}).keys()) + [pr[0] for pr in d.get("p") or [] if isinstance(pr, list) and pr]
+    hers = [k for k in keys if re.sub(r"\s+", " ", k).strip() in _HER_WAYS]
+    if hers:
+        bad.append("%d line(s) of her own list of ways of working (modules/r327.js): her list stays in her master, in her words" % len(hers))
     for k, v in (d.get("x") or {}).items():
         if not isinstance(v, str) or not v.strip():
             bad.append("x %r: empty" % k)

@@ -24,7 +24,7 @@ const qn = (k, d) => { const v = parseFloat(Q.get(k)); return Number.isFinite(v)
    the look's contrast of 1.2 in AgX's log space about middle grey (Blender's config.ocio: GradingPrimary, log, pivot -0.2).
    After the curve, a milder form of AgX's own look "Punchy" (a power on the curve's output and a saturation about its luminance, as in
    Benjamin Wrensch's minimal AgX): the middle tones deeper and the colours fuller, the highlights kept, so the city is not pale */
-const GRADE = { pow: qn('gp', 1.3), sat: qn('gs', 1.38) };
+const GRADE = { pow: qn('gp', 1.3), sat: qn('gs', 1.24) };
 /* the copy that shows no purple (window.STREET_GRADE "nopurple", or ?grade=nopurple for a check), for an app whose owner asked for none:
    the last step of the picture turns every colour in purple's hues (230 to 332 degrees, read as the screen shows it) to a clear blue
    with the same strongest and weakest channels (the indigo side) or to its own grey (the mauve side), once after the curve and again
@@ -62,7 +62,17 @@ THREE.ShaderChunk.tonemapping_pars_fragment = THREE.ShaderChunk.tonemapping_pars
 	const mat3 AgXOutsetMatrix = mat3( vec3( 1.1271005818144368, - 0.1413297634984383, - 0.14132976349843826 ),
 		vec3( - 0.11060664309660323, 1.157823702216272, - 0.11060664309660294 ), vec3( - 0.016493938717834573, - 0.016493938717834257, 1.2519364065950405 ) );
 	const float AgxMinEv = - 12.47393, AgxMaxEv = 4.026069, MidEv = - 2.4739311;
-	color *= toneMappingExposure;
+	/* by Night the exposure comes 64 higher (applyLook), which says it is night */
+	float nightG = step( 32.0, toneMappingExposure );
+	color *= toneMappingExposure - 64.0 * nightG;
+	if ( nightG > 0.5 ) {
+		/* by moonlight the eye sees what is dim without its colour (the rods see none), a cool grey; what the fire lights keeps its own
+		   colour, more of it the brighter it is. So the moonlit gate is a dark grey-blue, not a bright blue, and the walls by the
+		   torches stay warm */
+		float lumN = dot( color, vec3( 0.2126, 0.7152, 0.0722 ) );
+		float keep = mix( ${qn('nsat', 0.24).toFixed(3)}, 1.0, smoothstep( -4.3, -0.2, log2( max( lumN, 1e-6 ) ) ) );
+		color = mix( vec3( lumN ) * vec3( 0.92, 0.98, 1.10 ), color, keep );
+	}
 	color = LINEAR_SRGB_TO_LINEAR_REC2020 * color;
 	color = AgXInsetMatrix * color;
 	color = log2( max( color, 1e-10 ) );
@@ -78,7 +88,13 @@ THREE.ShaderChunk.tonemapping_pars_fragment = THREE.ShaderChunk.tonemapping_pars
 	return clamp( color, 0.0, 1.0 );
 }`);
 /* the same curve here, for the haze: three lays fog over the finished picture, so its colour is given as the picture shows it */
-function toneJS(r, g, b, exposure) {
+function toneJS(r, g, b, exposure, night) {
+  if (night) {
+    /* as the curve does by Night: what is dim toward a cool grey */
+    const e = exposure, l = (0.2126 * r + 0.7152 * g + 0.0722 * b) * e, t = Math.min(1, Math.max(0, (Math.log2(Math.max(l, 1e-6)) + 4.3) / 4.1));
+    const keep = qn('nsat', 0.24) + (1 - qn('nsat', 0.24)) * t * t * (3 - 2 * t);
+    r = (l * 0.92 + (r * e - l * 0.92) * keep) / e; g = (l * 0.98 + (g * e - l * 0.98) * keep) / e; b = (l * 1.10 + (b * e - l * 1.10) * keep) / e;
+  }
   const M = (m, v) => [m[0] * v[0] + m[3] * v[1] + m[6] * v[2], m[1] * v[0] + m[4] * v[1] + m[7] * v[2], m[2] * v[0] + m[5] * v[1] + m[8] * v[2]];
   const S2R = [0.6274, 0.0691, 0.0164, 0.3293, 0.9195, 0.0880, 0.0433, 0.0113, 0.8956];
   const R2S = [1.6605, -0.1246, -0.0182, -0.5876, 1.1329, -0.1006, -0.0728, -0.0083, 1.1187];
@@ -259,7 +275,7 @@ const LOOKS = {
     skyShare: qn('dr', 0.40), bgI: qn('db', 1.0), skyK: 1.0, ground: new THREE.Color(0.44, 0.36, 0.26),
     fog: new THREE.Color(0.80, 0.74, 0.64), fogLin: new THREE.Color(0.80, 0.74, 0.64), fogD: qn('dfd', 0.00070), clear: new THREE.Color(0.40, 0.48, 0.58), night: 0 },
   night: { sun: dirFrom(140, 47.9), col: new THREE.Color(0.62, 0.74, 1.0), sunI: 0.65, envI: 1.0, exposure: 1.516,
-    fog: new THREE.Color(0.010, 0.016, 0.032), fogLin: new THREE.Color(0.016, 0.026, 0.052), fogD: 0.0015, clear: new THREE.Color(0.006, 0.010, 0.022), night: 1 },
+    fog: new THREE.Color(0.010, 0.016, 0.032), fogLin: new THREE.Color(qn('nfr', 0.0310), qn('nfg', 0.0316), qn('nfb', 0.0364)), fogD: 0.0015, clear: new THREE.Color(0.020, 0.021, 0.025), night: 1 },
 };
 const SHADOW = weak ? 2048 : 4096, SHADOW_R = weak ? 115 : 150;
 /* sharpness: up to 1.5 device pixels to the canvas pixel where the device has them (lowered at once if the frames run slow).
@@ -279,7 +295,7 @@ const FPS_MOVE = weak ? 40 : 60, FPS_REST = weak ? 24 : 30;
 const U = {
   uTime: { value: 0 }, uNight: { value: 0 }, uWin: { value: 1.7 }, uFlame: { value: 9.0 }, uSway: { value: reduce ? 0 : 1 },
   tPla: { value: null }, tPlaN: { value: null }, tLim: { value: null }, tLimN: { value: null }, uLimM: { value: new THREE.Vector3(1, 1, 1) },
-  tTrunk: { value: null }, tTrunkN: { value: null }, tWood: { value: null }, tWoodN: { value: null }, uWoodM: { value: new THREE.Vector3(1, 1, 1) }, uBriM: { value: new THREE.Vector3(1, 1, 1) }, tBri: { value: null }, tBriN: { value: null }, tGla: { value: null }, tGlaN: { value: null },
+  tTrunk: { value: null }, tTrunkN: { value: null }, tPCrown: { value: null }, tPCrownN: { value: null }, tPStalk: { value: null }, tPLeaf: { value: null }, tWood: { value: null }, tWoodN: { value: null }, uWoodM: { value: new THREE.Vector3(1, 1, 1) }, uBriM: { value: new THREE.Vector3(1, 1, 1) }, tBri: { value: null }, tBriN: { value: null }, tGla: { value: null }, tGlaN: { value: null },
   /* the floors, each from its own photograph, and each photograph's mean (so the floor's colour is set here, its grain from the picture) */
   tPav: { value: null }, tPavN: { value: null }, tEar: { value: null }, tEarN: { value: null }, tSoi: { value: null }, tSoiN: { value: null },
   tGra: { value: null },
@@ -633,6 +649,29 @@ const CITY_COLOR = /* glsl */`
     float l = dot(t, vec3(0.2126, 0.7152, 0.0722));
     base = tint * mix(vec3(l), t, 0.6) * mix(1.0, nr.b, 0.8);
     gNm = nr.xy * 2.0 - 1.0; gNs = 0.9; gT = b.t; gB = b.b;
+  } else if (vK == 0) {
+    /* 8.75: cloth (the awnings, the bales, the sails): linen and wool, never a smooth painted sheet. babylon7 dyed some a strong blue;
+       blue was the dearest dye of the age and an awning in the sun fades within a season, so the blues are undyed linen here, grey-brown
+       with use, and the reds and yellows of madder and weld faded toward it. A weave too fine to see but felt in the light: slubs along
+       its threads, shallow folds where it sags, dust gathered in patches */
+    float cl = dot(base, vec3(0.2126, 0.7152, 0.0722));
+    float hs = uHash(floor(vW * 0.37) + 0.5);
+    vec3 linen = mix(vec3(0.46, 0.41, 0.32), vec3(0.60, 0.55, 0.45), hs);
+    vec3 dyed = mix(vec3(cl), base, 0.5) * vec3(1.0, 0.94, 0.86);
+    base = base.b > base.r * 1.1 ? linen * (0.86 + 0.2 * cl) : mix(dyed, linen, 0.3);
+    BoxUV b = boxUV(vW, dpx, dpy, fN, 1.0);
+    float fw = max(length(b.dx), length(b.dy));
+    base *= 1.0 + 0.16 * (uNoise(vec3(b.uv.x * 3.0, b.uv.y * 90.0, 0.5)) - 0.5) * (1.0 - smoothstep(0.004, 0.02, fw));
+    float fa = b.uv.x * 6.2831 * 1.4 + uNoise(vW * 0.7) * 3.0;
+    gNm = vec2(cos(fa) * 0.25 * (1.0 - smoothstep(0.05, 0.2, fw)), 0.0); gNs = 1.0; gT = b.t; gB = b.b;
+    base *= (0.93 + 0.07 * sin(fa)) * (0.86 + 0.18 * uNoise(vW * 1.3));
+  }
+  {
+    /* 8.75: what the river wets: the quay's brick, its steps and posts, the boats' sides and the far bank's earth simply darker, as wet
+       brick and earth are, up to an uneven line; clean, with no green and no slime (the owner found the slimy river "gross and dirty") */
+    float wetL = 0.55 + 0.35 * uNoise(vec3(vW.x * 0.35, 0.0, vW.z * 0.35));
+    float wet = 1.0 - smoothstep(wetL - 0.25, wetL + 0.05, vW.y);
+    if (wet > 0.0 && (vK & 32) == 0 && k15 < 14) base = mix(base, base * vec3(0.60, 0.58, 0.55), wet);
   }
   if (wall > 0.5 || gK == 3) {
     /* darker and browner at the foot (splash and the street's dust), an uneven tide line, faint streaks running down from the top */
@@ -651,7 +690,9 @@ const CITY_ROUGH = /* glsl */`
   if ((vK & 15) >= 14) roughnessFactor = 1.0;
   if ((vK & 64) != 0) roughnessFactor = 0.3;
   if ((vK & 128) != 0) roughnessFactor = 0.42;
-  if ((vK & 48) != 0) roughnessFactor = 0.95;`;
+  if ((vK & 48) != 0) roughnessFactor = 0.95;
+  if (vK == 0) roughnessFactor = 1.0;
+  if (vW.y < 0.9 && (vK & 15) < 14) roughnessFactor = mix(roughnessFactor, 0.35, 1.0 - smoothstep(0.3, 0.9, vW.y));`;
 const CITY_METAL = /* glsl */`
   float metalnessFactor = (vK & 64) != 0 ? 1.0 : 0.0;`;
 const CITY_NORMAL = /* glsl */`
@@ -694,6 +735,46 @@ function cityMaterial() {
   return m;
 }
 
+/* 8.75 (23 December 2026): no face of the city longer than 40 m. The quay and the walk along the river were laid as strips the river's
+   whole length (2.3 km) in two faces each, and a face so long and so thin is placed by the graphics chip with too little precision:
+   along the quay's edge, where its coping is bevelled four centimetres wide, a thin line of false colour (magenta) ran the river's length.
+   Each such face is halved across its longest side, again and again, until no side is longer than maxLen; a new point takes the mean
+   of its two ends (colour, height above the foot) and the kind of the face it splits, and two faces that share a side share its new
+   points, so nothing opens between them. Faces whose corners differ in kind are left whole. The city looks as before */
+function splitLong(P, I, C, K, F, maxLen) {
+  const m2 = maxLen * maxLen;
+  const d2 = (p, a, b) => { const x = p[a * 3] - p[b * 3], y = p[a * 3 + 1] - p[b * 3 + 1], z = p[a * 3 + 2] - p[b * 3 + 2]; return x * x + y * y + z * z; };
+  let any = false;
+  for (let t = 0; t < I.length && !any; t += 3) any = d2(P, I[t], I[t + 1]) > m2 || d2(P, I[t + 1], I[t + 2]) > m2 || d2(P, I[t + 2], I[t]) > m2;
+  if (!any) return { pos: P, idx: I, col: C, kind: K, foot: F };
+  const pos = Array.from(P), col = Array.from(C), kind = Array.from(K), foot = Array.from(F), out = [], seen = new Map();
+  const mid = (a, b, k) => {
+    const key = a < b ? a * 4194304 + b : b * 4194304 + a;
+    let n = seen.get(key);
+    if (n !== undefined) return n;
+    n = pos.length / 3;
+    for (let i = 0; i < 3; i++) { pos.push((pos[a * 3 + i] + pos[b * 3 + i]) / 2); col.push(Math.round((col[a * 3 + i] + col[b * 3 + i]) / 2)); }
+    kind.push(k); foot.push(Math.round((foot[a] + foot[b]) / 2));
+    seen.set(key, n);
+    return n;
+  };
+  const st = [];
+  for (let t = 0; t < I.length; t += 3) {
+    st.push(I[t], I[t + 1], I[t + 2]);
+    while (st.length) {
+      const c = st.pop(), b = st.pop(), a = st.pop();
+      const ab = d2(pos, a, b), bc = d2(pos, b, c), ca = d2(pos, c, a), L = Math.max(ab, bc, ca);
+      if (L <= m2 || kind[a] !== kind[b] || kind[b] !== kind[c]) { out.push(a, b, c); continue; }
+      if (L === ab) { const m = mid(a, b, kind[c]); st.push(a, m, c, m, b, c); }
+      else if (L === bc) { const m = mid(b, c, kind[a]); st.push(a, b, m, a, m, c); }
+      else { const m = mid(c, a, kind[b]); st.push(a, b, m, m, b, c); }
+    }
+  }
+  const nv = pos.length / 3;
+  return { pos: new Float32Array(pos), idx: nv > 65535 ? new Uint32Array(out) : new Uint16Array(out), col: new Uint8Array(col),
+    kind: new Uint8Array(kind), foot: new Uint8Array(foot) };
+}
+
 /* the city's heights seen from straight above, drawn once into a texture: each texel the top of whatever stands there (the highest
    face wins the depth test), kept as sixteen bits in red and green so a linear filter still reads true heights */
 function heightMap() {
@@ -725,14 +806,15 @@ function heightMap() {
   U.uAOn.value = Q.has('noao') ? 0 : 1;
 }
 
-/* ---------------------------------------------------------------- shaders: the palms (babylon7's palm_mesh, its four materials) */
-function palmMaterial() {
-  const m = new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: 0.8, metalness: 0 });
-  m.onBeforeCompile = sh => {
-    Object.assign(sh.uniforms, U);
-    sh.vertexShader = sh.vertexShader
-      .replace('#include <common>', '#include <common>\nattribute float pmat;\nuniform float uTime, uSway;\nvarying float vPm;\nvarying vec2 vPuv;\nvarying float vTone;')
-      .replace('#include <begin_vertex>', `#include <begin_vertex>
+/* ---------------------------------------------------------------- shaders: the palms (a real date palm, tools/palm_plantcatalog.py)
+   The owner's words (19 December 2026): "The trees and trunk also look really fake and crappy and need to be fixed as well, not just
+   the river." So the drawn palm is gone. Each palm is now PlantCatalog's "Realistic HD Date palm (16/78)" (CC BY 4.0, credited in the
+   notices): every leaflet modelled, the trunk, the crown and the leaflets coloured from photographs of a real palm. Two materials:
+   the trunk, with its bark photograph and relief map; and the crown, its leaflets (pmat 1), the old frond bases at its heart (2, with
+   their relief map) and the stalks (3). The crown is kept once and set on each of the four trunks by its lift (aLift, one a palm). The
+   wind as before: each palm bends a little from its foot, and its fronds rise and fall, more toward their tips; leaflets and stalks
+   move as one, so no leaflet ever parts from its stalk */
+const PALM_SWAY = `
 	vPm = pmat; vPuv = uv;
 	#ifdef USE_INSTANCING
 	vec3 ip = vec3(instanceMatrix[3][0], instanceMatrix[3][1], instanceMatrix[3][2]);
@@ -741,58 +823,79 @@ function palmMaterial() {
 	#endif
 	float ph = ip.x * 0.37 + ip.z * 0.23;
 	vTone = fract(sin(ph * 12.9898) * 43758.5453);
-	float hh = max(position.y, 0.0);
+	#ifdef PALM_CROWN
+	transformed.y += aLift;
+	float pr = length(position.xz);
+	transformed.y += sin(uTime * 1.1 + ph + pr * 0.9) * 0.016 * pr * uSway;
+	#endif
+	float hh = max(transformed.y, 0.0);
 	float sw = (sin(uTime * 0.52 + ph) * 0.62 + sin(uTime * 0.87 + ph * 1.7) * 0.38) * uSway;
 	transformed.x += sw * 0.0010 * hh * hh;
-	transformed.z += cos(uTime * 0.44 + ph * 1.3) * 0.0007 * hh * hh * uSway;
-	if (pmat > 0.5 && pmat < 1.5) { float r = length(position.xz); transformed.y += sin(uTime * 1.1 + ph + r * 0.9) * 0.016 * r * uSway; }`);
-    sh.fragmentShader = sh.fragmentShader
-      .replace('#include <common>', '#include <common>\nvarying float vPm;\nvarying vec2 vPuv;\nvarying float vTone;\nuniform float uNight;\nuniform sampler2D tTrunk, tTrunkN;\nvec2 pTn, pTu;\nfloat pAo;')
-      .replace('#include <color_fragment>', `#include <color_fragment>
-	vec2 q = vPuv * vec2(7.0, 3.4);
-	float aa = clamp(1.6 - max(fwidth(q.x), fwidth(q.y)) * 2.2, 0.0, 1.0);
-	vec3 pc;
-	pTn = vec2(0.0); pTu = vec2(0.0); pAo = 1.0;
-	if (vPm < 0.5) {
-	  /* a date palm's trunk: the cut bases of old fronds in rows crossing in two spirals, each narrowing into the trunk below its pale
-	     cut face, the brown fibre of the old sheaths between them (made by tools/prep_trunk.py from heights, so its shading, relief and
-	     shadowed hollows agree; a texture with its own smaller copies, so a far trunk is never a shimmer of specks). One turn round the
-	     trunk, 2.9 m up; each palm starts the pattern at its own place */
-	  pTu = vec2(vPuv.x + vTone * 0.37, vPuv.y / 2.9 + vTone * 3.1);
-	  vec4 tn = texture2D(tTrunkN, pTu);
-	  pTn = tn.xy * 2.0 - 1.0; pAo = tn.b;
-	  pc = texture2D(tTrunk, pTu).rgb * 1.3;
-	  /* each palm weathered its own way: greyer where the sun and rain have bleached it, browner and darker near the ground */
-	  float wy = vPuv.y;
-	  pc = mix(pc, vec3(dot(pc, vec3(0.333))) * vec3(1.02, 1.0, 0.97), 0.15 + 0.35 * vTone * smoothstep(0.2, 6.0, wy));
-	  pc *= mix(0.78, 1.0, smoothstep(0.0, 1.2, wy)) * (0.88 + 0.24 * fract(vTone * 7.31));
-	} else if (vPm < 1.5) {
-	  float hs = fract(sin(dot(floor(vPuv * vec2(9.0, 23.0)), vec2(12.9898, 78.233))) * 43758.5453);
-	  pc = mix(vec3(0.140, 0.200, 0.118), vec3(0.185, 0.240, 0.118), mix(0.5, hs, aa)) * (0.9 + 0.2 * vTone);
-	} else if (vPm < 2.5) pc = vec3(0.46, 0.38, 0.25);
-	else pc = vec3(0.58, 0.31, 0.09);
-	diffuseColor.rgb = pc;`)
-      .replace('#include <roughnessmap_fragment>', `float roughnessFactor = vPm < 0.5 ? 0.95 : (vPm < 1.5 ? 0.62 : (vPm < 2.5 ? 0.9 : 0.6));`)
-      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
-	if (vPm < 0.5) {
-	  /* the trunk's relief from its normal map, laid by a frame worked out from the texture's own coordinates (as three does it
-	     where a mesh has no tangents) */
+	transformed.z += cos(uTime * 0.44 + ph * 1.3) * 0.0007 * hh * hh * uSway;`;
+const PALM_HEAD = '\nattribute float pmat;\nuniform float uTime, uSway;\nvarying float vPm;\nvarying vec2 vPuv;\nvarying float vTone;';
+function palmVertex(sh, crown) {
+  sh.vertexShader = sh.vertexShader
+    .replace('#include <common>', '#include <common>' + PALM_HEAD + (crown ? '\n#define PALM_CROWN\nattribute float aLift;' : ''))
+    .replace('#include <begin_vertex>', '#include <begin_vertex>' + PALM_SWAY);
+}
+/* a relief map laid by a frame worked out from the picture's own coordinates (as three does it where a mesh has no tangents); the
+   maps are the model's own, in the usual sense (green toward the picture's top) */
+const PALM_RELIEF = `
 	  vec3 q0 = dFdx(-vViewPosition), q1 = dFdy(-vViewPosition);
-	  vec2 st0 = dFdx(pTu), st1 = dFdy(pTu);
+	  vec2 st0 = dFdx(pUv), st1 = dFdy(pUv);
 	  vec3 nN = normal, q1p = cross(q1, nN), q0p = cross(nN, q0);
 	  vec3 tT = q1p * st0.x + q0p * st1.x, tB = q1p * st0.y + q0p * st1.y;
 	  float det = max(dot(tT, tT), dot(tB, tB));
 	  float isc = det == 0.0 ? 0.0 : inversesqrt(det);
-	  vec3 mn = vec3(pTn, 0.0); mn.z = sqrt(max(1.0 - dot(mn.xy, mn.xy), 0.0));
-	  normal = normalize(mat3(tT * isc, tB * isc, nN) * mn);
+	  normal = normalize(tT * (pMn.x * isc) + tB * (pMn.y * isc) + nN * pMn.z);`;
+function palmMaterial(crown) {
+  const m = new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: 0.85, metalness: 0 });
+  m.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, U);
+    palmVertex(sh, crown);
+    const head = '\nvarying float vPm;\nvarying vec2 vPuv;\nvarying float vTone;\nuniform float uNight;\nvec2 pUv;\nvec3 pMn;\nfloat pRelief;\n' +
+      (crown ? 'uniform sampler2D tPCrown, tPCrownN, tPStalk, tPLeaf;' : 'uniform sampler2D tTrunk, tTrunkN;');
+    const colour = crown ? `
+	pUv = vPuv; pMn = vec3(0.0, 0.0, 1.0); pRelief = 0.0;
+	vec3 pc;
+	if (vPm < 1.5) {
+	  /* the leaflets: their own photograph, each palm a little greener or greyer than the next */
+	  pc = texture2D(tPLeaf, vPuv).rgb * (0.92 + 0.16 * vTone);
+	} else if (vPm < 2.5) {
+	  /* the crown's heart: the old frond bases and their fibre */
+	  pc = texture2D(tPCrown, vPuv).rgb;
+	  pMn = texture2D(tPCrownN, vPuv).rgb * 2.0 - 1.0; pRelief = 1.0;
+	} else pc = texture2D(tPStalk, vPuv).rgb;
+	diffuseColor.rgb = pc;` : `
+	/* the bark: each palm starts it at its own place round the trunk and up it */
+	pUv = vPuv + vec2(vTone * 0.37, vTone * 1.7);
+	vec3 pc = texture2D(tTrunk, pUv).rgb * (0.90 + 0.20 * fract(vTone * 7.31));
+	pMn = texture2D(tTrunkN, pUv).rgb * 2.0 - 1.0; pRelief = 1.0;
+	diffuseColor.rgb = pc;`;
+    sh.fragmentShader = sh.fragmentShader
+      .replace('#include <common>', '#include <common>' + head)
+      .replace('#include <color_fragment>', '#include <color_fragment>' + colour)
+      .replace('#include <roughnessmap_fragment>', crown
+        ? 'float roughnessFactor = vPm < 1.5 ? 0.74 : (vPm < 2.5 ? 0.92 : 0.82);'
+        : 'float roughnessFactor = 0.93;')
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+	if (pRelief > 0.5) {${PALM_RELIEF}
 	}`)
-      .replace('#include <aomap_fragment>', `#include <aomap_fragment>
-	if (vPm < 0.5) { reflectedLight.indirectDiffuse *= pAo; reflectedLight.directDiffuse *= mix(1.0, pAo, 0.45); reflectedLight.directSpecular *= pAo; }`)
-      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
-	/* light passing through the fronds (babylon7's mat_leaf: a quarter translucent) */
-	if (vPm > 0.5 && vPm < 1.5) totalEmissiveRadiance += diffuseColor.rgb * 0.06 * (1.0 - 0.85 * uNight);`);
+      .replace('#include <emissivemap_fragment>', crown ? `#include <emissivemap_fragment>
+	/* light passing through the leaflets (a quarter translucent, as babylon7's leaves were) */
+	if (vPm < 1.5) totalEmissiveRadiance += diffuseColor.rgb * 0.06 * (1.0 - 0.85 * uNight);` : '#include <emissivemap_fragment>');
   };
-  m.customProgramCacheKey = () => 'urbs-palm-5';
+  m.customProgramCacheKey = () => crown ? 'urbs-palm-crown-1' : 'urbs-palm-trunk-1';
+  return m;
+}
+/* the palms' shadows cast from where the wind has them, and each crown from the top of its own trunk */
+function palmDepth(crown) {
+  const m = new THREE.MeshDepthMaterial();
+  m.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, U);
+    palmVertex(sh, crown);
+  };
+  m.customProgramCacheKey = () => crown ? 'urbs-palm-crown-depth-1' : 'urbs-palm-trunk-depth-1';
   return m;
 }
 
@@ -962,28 +1065,352 @@ function jarGeo(kind) {
   g.deleteAttribute('uv');
   return colourise(g, q => (k => [0.43 * k, 0.21 * k, 0.11 * k])(0.85 + 0.25 * vnoise(q.x * 14, q.y * 14, q.z * 14)));
 }
-/* the river's ripples: a tile of slow waves of whole wavelengths, so it repeats without a seam */
-function rippleTexture() {
-  const N = 256, d = new Uint8Array(N * N * 4), W = [];
-  let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
-  for (let i = 0; i < 24; i++) {
-    const a = rnd() * Math.PI * 2, f = 1 + Math.floor(rnd() * 9);
-    W.push([Math.round(Math.cos(a) * f), Math.round(Math.sin(a) * f), rnd() * Math.PI * 2, 1 / (f + 1.5)]);
+/* the river's ripples (8.75): a patch of wind-blown water made as oceanographers model the sea's surface, a spectrum of waves (Phillips's,
+   as Tessendorf lays it out in "Simulating Ocean Water", 2001) turned into a surface by an inverse Fourier transform. So it tiles without
+   a seam and holds no one wave a viewer could pick out: every length from a third of the tile to a hundredth, each with its fair share
+   of slope (to the hundredth only faintly: finer still would only glitter on a screen), most of them running with the wind and a few across it. Kept as its slopes (red across the wind, green along it), scaled so
+   their spread is a quarter of the range: the water shader reads them back at the size and slope each of its layers needs. */
+function fft(re, im, n, off, st, inv) {
+  for (let i = 1, j = 0; i < n; i++) {
+    let bit = n >> 1;
+    for (; j & bit; bit >>= 1) j ^= bit;
+    j ^= bit;
+    if (i < j) { const a = off + i * st, b = off + j * st; let t = re[a]; re[a] = re[b]; re[b] = t; t = im[a]; im[a] = im[b]; im[b] = t; }
   }
-  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
-    let dx = 0, dy = 0;
-    for (const [kx, ky, ph, am] of W) {
-      const t = 2 * Math.PI * (kx * x + ky * y) / N + ph, c = Math.cos(t) * am * 2 * Math.PI / N;
-      dx += c * kx; dy += c * ky;
+  for (let len = 2; len <= n; len <<= 1) {
+    const ang = (inv ? 2 : -2) * Math.PI / len, wr = Math.cos(ang), wi = Math.sin(ang), h = len >> 1;
+    for (let i = 0; i < n; i += len) {
+      let cr = 1, ci = 0;
+      for (let k = 0; k < h; k++) {
+        const a = off + (i + k) * st, b = a + h * st;
+        const xr = re[b] * cr - im[b] * ci, xi = re[b] * ci + im[b] * cr;
+        re[b] = re[a] - xr; im[b] = im[a] - xi; re[a] += xr; im[a] += xi;
+        const nr = cr * wr - ci * wi; ci = cr * wi + ci * wr; cr = nr;
+      }
     }
-    const nx = -dx * 18, ny = -dy * 18, l = Math.hypot(nx, ny, 1), o = (y * N + x) * 4;
-    d[o] = (nx / l * 0.5 + 0.5) * 255; d[o + 1] = (ny / l * 0.5 + 0.5) * 255; d[o + 2] = (1 / l * 0.5 + 0.5) * 255; d[o + 3] = 255;
+  }
+}
+function waveTexture(aniso) {
+  const N = 256, M = N * N, re = new Float32Array(M), im = new Float32Array(M), gr = new Float32Array(M), gi = new Float32Array(M);
+  let s = 11; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < M; i++) { const r = Math.sqrt(-2 * Math.log(rnd() + 1e-12)), a = 2 * Math.PI * rnd(); gr[i] = r * Math.cos(a); gi[i] = r * Math.sin(a); }
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const i = y * N + x, kx = x < N / 2 ? x : x - N, ky = y < N / 2 ? y : y - N, k = Math.hypot(kx, ky);
+    if (k < 0.5) continue;
+    const c = kx / k;
+    const P = Math.exp(-((3.5 / k) ** 2)) * Math.pow(k, -4) * (0.22 + 0.78 * c * c * c * c) * Math.exp(-((k / (N * 0.26)) ** 2));
+    const amp = Math.sqrt(P / 2), j = ((N - y) % N) * N + ((N - x) % N);
+    /* the height's coefficient, its own mirror's conjugate (so the surface is real), and from it the two slopes in one transform */
+    const hr = (gr[i] + gr[j]) * 0.5 * amp, hi = (gi[i] - gi[j]) * 0.5 * amp;
+    re[i] = -kx * hi - ky * hr; im[i] = kx * hr - ky * hi;
+  }
+  for (let y = 0; y < N; y++) fft(re, im, N, y * N, 1, true);
+  for (let x = 0; x < N; x++) fft(re, im, N, x, N, true);
+  let v = 0;
+  for (let i = 0; i < M; i++) v += re[i] * re[i] + im[i] * im[i];
+  const sc = 1 / (4 * Math.sqrt(v / (2 * M))), d = new Uint8Array(M * 4);
+  for (let i = 0; i < M; i++) {
+    d[i * 4] = Math.round((Math.max(-1, Math.min(1, re[i] * sc)) * 0.5 + 0.5) * 255);
+    d[i * 4 + 1] = Math.round((Math.max(-1, Math.min(1, im[i] * sc)) * 0.5 + 0.5) * 255);
+    d[i * 4 + 2] = 128; d[i * 4 + 3] = 255;
   }
   const t = new THREE.DataTexture(d, N, N, THREE.RGBAFormat);
   t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter;
-  t.generateMipmaps = true; t.colorSpace = THREE.NoColorSpace; t.needsUpdate = true;
+  t.anisotropy = aniso; t.generateMipmaps = true; t.colorSpace = THREE.NoColorSpace; t.needsUpdate = true;
   return t;
 }
+/* ---------------------------------------------------------------- the river (8.75)
+   The owner's words (19 December 2026): "The water for the river looks really fake and synthetic, it does not look like real water with
+   natural movement ... Please make the river look like a real moving river." Then, of the first answer, which made the water silty with
+   lines of scum and foam by the quays: "The river just looks gross and dirty now, not better and more realistic. I am not a fan." So: clean,
+   clear, deep water, a dark green of its own (a river's, not the sea's blue), and most of what the eye sees in it is what it mirrors. Three layers of the wind-blown
+   ripples (waveTexture), each its own size and turned its own way, carried down by the current (0.9 m/s, to the east) and blown on by the
+   wind from the north-west; gusts that roughen the water in passing patches and lulls that leave it glassy. Its light: its own colour, lit
+   by the sun and the sky (in the city's shade where the city shades it), and what the surface mirrors, in water's own share (Fresnel, an
+   index of 1.333): the sky, or, where the mirrored ray meets the city or the far bank, their walls and palms instead, so the quay and the
+   houses stand in the water upside down as they do in a real river. By Night the same water under the moon, its path of light broken by
+   the ripples, the lamps' light on it in long trembling streaks, a few windows of the far bank in it. The offsets that carry everything
+   are reckoned in JavaScript (waterTick) and wrapped where the patterns repeat, so the water never jumps however long it is watched. */
+const RIVER = { flow: new THREE.Vector2(qn('rf', 0.9), 0), wind: new THREE.Vector2(1, 0.8).normalize(),
+  /* each layer: its tile in metres, its turn from the wind (degrees), how fast its ripples run before the wind (m/s), its slope */
+  layers: [[2.4, 0, 0.42, qn('ra1', 0.046)], [6.3, 31, 0.62, qn('ra2', 0.040)], [15.7, -23, 0.95, qn('ra3', 0.028)]] };
+const BANK = { z: -22, top: 3.4, x0: -2048, w: 4096 };
+const WU = {
+  tWav: { value: null }, tBank: { value: null },
+  uWE: { value: [new THREE.Vector4(), new THREE.Vector4(), new THREE.Vector4()] },
+  uWL: { value: [new THREE.Vector4(), new THREE.Vector4(), new THREE.Vector4()] },
+  uWG: { value: new THREE.Vector4() }, uWB: { value: new THREE.Vector4() }, uWP: { value: new THREE.Vector4() },
+  uBody: { value: new THREE.Vector3(qn('sr', 0.018), qn('sg', 0.034), qn('sb', 0.026)) },
+  uReflC: { value: new THREE.Color() }, uQuayC: { value: new THREE.Color() }, uBankC: { value: new THREE.Color() },
+  uPalmC: { value: new THREE.Color() }, uWinC: { value: new THREE.Color() },
+  uBank: { value: new THREE.Vector4(BANK.z, BANK.x0, BANK.w, 0) },
+};
+function waterTick(t) {
+  const fx = RIVER.flow.x, fz = RIVER.flow.y, wx = RIVER.wind.x, wz = RIVER.wind.y;
+  RIVER.layers.forEach(([L, ang, c, amp], i) => {
+    const a = ang * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a);
+    const e1x = wx * ca - wz * sa, e1z = wx * sa + wz * ca, e2x = -e1z, e2z = e1x;
+    WU.uWE.value[i].set(e1x, e1z, e2x, e2z);
+    const ox = ((fx * e1x + fz * e1z) + c) * t / L, oz = (fx * e2x + fz * e2z) * t / L;
+    WU.uWL.value[i].set(1 / L, ox - Math.floor(ox), oz - Math.floor(oz), amp);
+  });
+  const m = v => v - 256 * Math.floor(v / 256);
+  const gx = (fx + wx * 2.4) * t, gz = (fz + wz * 2.4) * t;
+  WU.uWG.value.set(m(gx * 0.021), m(gz * 0.021), m(gx * 0.067), m(gz * 0.067));
+  WU.uWB.value.set(m(fx * t / 23), m(fz * t / 23), (t / 40) % 1, m(fx * t * 0.025));
+  WU.uWP.value.set(m(fx * t * 0.012), 0, m(fx * t * 0.05), m(fz * t * 0.05));
+}
+const WATER_HEAD = /* glsl */`
+varying vec3 vWw;
+uniform sampler2D tWav, tHgt, tBank;
+uniform vec4 uHB; uniform vec2 uHY;
+uniform vec4 uWE[3], uWL[3], uWG, uWB, uWP, uBank;
+uniform vec3 uBody, uReflC, uQuayC, uBankC, uPalmC, uWinC;
+uniform float uNight;
+float wHash(vec2 p) { p = mod(p, 256.0); vec3 p3 = fract(vec3(p.xyx) * 0.1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
+float wNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(wHash(i), wHash(i + vec2(1.0, 0.0)), f.x), mix(wHash(i + vec2(0.0, 1.0)), wHash(i + vec2(1.0, 1.0)), f.x), f.y); }
+float wHAt(vec2 xz) {
+  vec2 uv = (xz - uHB.xy) / uHB.zw;
+  if (uv.x < 0.0 || uv.y < 0.0 || uv.x > 1.0 || uv.y > 1.0) return -1e3;
+  vec4 t = texture(tHgt, uv);
+  return uHY.x + (t.r + t.g / 255.0) * uHY.y;
+}
+vec3 wN, wNr; float wR, wSig;`;
+const WATER_COLOR = /* glsl */`
+  {
+    vec2 wp = vWw.xz;
+    float wd = length(vWw - cameraPosition);
+#ifdef POOL
+    float gust = 0.3;
+#else
+    /* gusts: patches of rougher water twenty to eighty metres across running before the wind, glassy lulls between them */
+    float gust = smoothstep(0.28, 0.80, wNoise(wp * 0.021 - uWG.xy) * 0.62 + wNoise(wp * 0.067 - uWG.zw) * 0.38);
+#endif
+    /* the three layers of ripples, each read in its own turned frame and its slopes turned back */
+    float env = 0.30 + 1.25 * gust;
+    vec2 sl = vec2(0.0), slR = vec2(0.0);
+    for (int i = 0; i < 3; i++) {
+      vec4 E = uWE[i], Lw = uWL[i];
+      vec2 uv = vec2(dot(wp, E.xy), dot(wp, E.zw)) * Lw.x - Lw.yz;
+      vec2 s = (texture(tWav, uv).xy * 2.0 - 1.0) * 4.0;
+      float e = i == 2 ? mix(1.0, env, 0.4) : env;
+#ifdef POOL
+      e *= i == 0 ? 0.5 : 0.25;
+#endif
+      vec2 si = (s.x * E.xy + s.y * E.zw) * Lw.w * e;
+      sl += si; slR += si * (i == 2 ? 0.8 : 0.15);
+    }
+    wN = normalize(vec3(-sl.x, 1.0, -sl.y));
+    /* the mirrored ray is traced along a smoother surface, and the spread of the finer slopes it leaves out softens what it meets: a far
+       wall seen in rippled water is drawn out and softened, not broken into specks */
+    wNr = normalize(vec3(-slR.x, 1.0, -slR.y));
+    wSig = length(vec2(uWL[0].w, uWL[1].w)) * env * 0.9 + 0.004;
+    /* how rough it looks: a little more in the gusts, more far off (ripples too small to see there still scatter the light), and never
+       finer than a pixel can hold (so the sun's glints neither swim nor crawl) */
+    wR = mix(0.055, 0.085, gust) + 0.09 * (1.0 - exp(-wd / 240.0));
+    vec3 dn = fwidth(wN);
+    wR = sqrt(wR * wR + min(dot(dn, dn) * 0.6, 0.12));
+    /* the water's own colour: clear and deep, a dark green, the same everywhere but for a faint, broad change of depth and light
+       carried slowly down by the current (no lines, no foam, no mud) */
+#ifdef POOL
+    vec3 body = uBody * 0.9;
+#else
+    float deep = wNoise(wp * 0.011 - uWP.xy) * 0.5 + wNoise(wp * 0.027 - uWP.zw) * 0.5;
+    vec3 body = uBody * (0.94 + 0.12 * deep);
+#endif
+    diffuseColor.rgb = body;
+  }`;
+const WATER_REFL = /* glsl */`
+  {
+    vec3 V = normalize(cameraPosition - vWw);
+    vec3 Rw = reflect(-V, wNr);
+    Rw.y = max(Rw.y, 0.015); Rw = normalize(Rw);
+    float occ = 0.0, hy = 0.0; int what = 0; vec4 bk = vec4(0.0);
+    /* the city: along the mirrored ray, how surely it meets the city, softened by how far the finer ripples scatter it by then */
+    float t = 1.0;
+    for (int i = 0; i < 10; i++) {
+      vec3 q = vWw + Rw * t;
+      float spread = 0.25 + 2.0 * wSig * t;
+      float o = smoothstep(-spread, spread, wHAt(q.xz) - q.y);
+      if (o > occ) { occ = o; hy = q.y; what = 1; }
+      if (occ > 0.99) break;
+      t *= 1.72;
+    }
+#ifndef POOL
+    /* the far bank: its outline where the ray crosses the bank's line (solid to bk.r, the palms' crowns between bk.b and bk.g) */
+    if (occ < 0.99 && Rw.z > 1e-3) {
+      float tb = (uBank.x - vWw.z) / Rw.z;
+      if (tb > 0.0) {
+        vec3 q = vWw + Rw * tb;
+        float spread = 0.3 + 2.0 * wSig * tb;
+        bk = texture(tBank, vec2((q.x - uBank.y) / uBank.z, 0.5));
+        float os = smoothstep(-spread, spread, bk.r * 32.0 - q.y);
+        float op = bk.g > 0.002 ? smoothstep(-spread, spread, bk.g * 32.0 - q.y) * smoothstep(-spread, spread, q.y - bk.b * 32.0) * 0.85 : 0.0;
+        float ob = max(os, op);
+        if (ob > occ) { occ = ob; hy = q.y; what = os >= op ? 2 : 3; }
+      }
+    }
+#endif
+    if (occ > 0.003) {
+      float Fr = 0.02 + 0.98 * pow(1.0 - clamp(dot(wN, V), 0.0, 1.0), 5.0);
+      vec3 c = what == 3 ? uPalmC : (hy < 3.6 ? uQuayC * mix(0.55, 1.0, smoothstep(0.3, 1.4, hy)) : (what == 2 ? uBankC : uReflC));
+      if (what == 2 && hy > 3.9 && hy < 10.0) c += uWinC * bk.a * uNight;
+      reflectedLight.indirectSpecular = mix(reflectedLight.indirectSpecular, c * Fr, 0.92 * occ);
+    }
+  }`;
+function riverMaterial(pool) {
+  const m = new THREE.MeshPhysicalMaterial({ color: new THREE.Color(0.018, 0.034, 0.026), roughness: 0.06, metalness: 0, ior: 1.333 });
+  if (pool) m.defines = { POOL: '' };
+  m.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, WU, { tHgt: U.tHgt, uHB: U.uHB, uHY: U.uHY, uNight: U.uNight });
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWw;')
+      .replace('#include <project_vertex>', '#include <project_vertex>\n\tvWw = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + WATER_HEAD)
+      .replace('#include <color_fragment>', '#include <color_fragment>\n' + WATER_COLOR)
+      .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = wR;')
+      .replace('#include <normal_fragment_maps>', 'normal = normalize((viewMatrix * vec4(wN, 0.0)).xyz);')
+      .replace('#include <aomap_fragment>', '#include <aomap_fragment>\n' + WATER_REFL);
+  };
+  m.customProgramCacheKey = () => pool ? 'urbs-pool-3' : 'urbs-river-3';
+  return m;
+}
+/* what the river mirrors of the city and the far bank, by Day and by Night (the walls' light as the eye would meet it there) */
+function riverLook(l) {
+  if (l === 'day') {
+    WU.uReflC.value.setRGB(0.36, 0.29, 0.21).multiplyScalar(qn('rrc', 1.0));
+    WU.uQuayC.value.setRGB(0.30, 0.24, 0.17).multiplyScalar(qn('rrc', 1.0));
+    WU.uBankC.value.setRGB(0.40, 0.33, 0.25).multiplyScalar(qn('rrc', 1.0));
+    WU.uPalmC.value.setRGB(0.045, 0.055, 0.025);
+    WU.uWinC.value.setRGB(0, 0, 0);
+  } else {
+    WU.uReflC.value.setRGB(0.0045, 0.0045, 0.0052);
+    WU.uQuayC.value.setRGB(0.0040, 0.0038, 0.0042);
+    WU.uBankC.value.setRGB(0.0050, 0.0050, 0.0058);
+    WU.uPalmC.value.setRGB(0.0016, 0.0019, 0.0022);
+    WU.uWinC.value.setRGB(1.0, 0.45, 0.13).multiplyScalar(qn('rwc', 0.9));
+  }
+}
+
+/* the far bank (8.75): Babylon had a city on the river's other side too, its western half behind its own quay. Seen across 128 m of
+   water through the haze: a quay of baked brick, the houses behind it in their mud plaster, a few of their windows lit by Night, date
+   palms along the walk and in the gardens, palm groves on the open banks beyond, and further off the far wall with its towers. Plain
+   solids in the city's own material; returns them, the palms to plant, and what bankProfile needs to know of each */
+function farBank(weak) {
+  let sd = 2027; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+  const P = [], C = [], K = [], F = [], solids = [], wins = [], palms = [];
+  const PL = [[0.0, [0.68, 0.63, 0.54]], [0.14, [0.60, 0.52, 0.41]], [0.28, [0.52, 0.43, 0.32]], [0.42, [0.45, 0.36, 0.27]], [0.54, [0.64, 0.56, 0.44]],
+    [0.66, [0.56, 0.58, 0.58]], [0.76, [0.64, 0.51, 0.44]], [0.86, [0.61, 0.48, 0.32]], [0.94, [0.71, 0.66, 0.57]]];
+  const plaster = t => { let c = PL[0][1]; for (const [q, v] of PL) if (t >= q) c = v; return c; };
+  const T = BANK.top, Z = BANK.z;
+  /* a box: centre x, foot y0, centre z, width (x), height, depth (z), colour, kind; four sides and a top, wound to face out */
+  function box(cx, y0, cz, w, h, d, col, kind) {
+    const x0 = cx - w / 2, x1 = cx + w / 2, z0 = cz - d / 2, z1 = cz + d / 2, y1 = y0 + h;
+    const e = col.map(v => Math.round(Math.sqrt(Math.max(0, Math.min(1, v))) * 255));
+    for (const q of [[[x0, y0, z0], [x0, y1, z0], [x1, y1, z0], [x1, y0, z0]], [[x1, y0, z1], [x1, y1, z1], [x0, y1, z1], [x0, y0, z1]],
+      [[x0, y0, z1], [x0, y1, z1], [x0, y1, z0], [x0, y0, z0]], [[x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1]],
+      [[x0, y1, z0], [x0, y1, z1], [x1, y1, z1], [x1, y1, z0]]]) {
+      for (const k of [0, 1, 2, 0, 2, 3]) {
+        const v = q[k]; P.push(v[0], v[1], v[2]); C.push(e[0], e[1], e[2]); K.push(kind);
+        F.push(Math.max(0, Math.min(255, Math.round((v[1] - y0) * 10))));
+      }
+    }
+  }
+  /* a level or sloping quad of earth (its four corners, wound to face up) */
+  function quad(a, b, c2, d, kind) {
+    const e = [228, 228, 228];
+    for (const v of [a, b, c2, a, c2, d]) { P.push(v[0], v[1], v[2]); C.push(...e); K.push(kind); F.push(Math.max(0, Math.min(255, Math.round((v[1] + 1) * 10)))); }
+  }
+  const X0 = -900, X1 = 800;
+  /* the open bank, sloping from under the water to the plain, all along; the plain behind it */
+  quad([-4500, -0.8, Z - 0.5], [-4500, T, Z + 10], [4500, T, Z + 10], [4500, -0.8, Z - 0.5], 4);
+  quad([-4500, T, Z + 10], [-4500, T, 1600], [4500, T, 1600], [4500, T, Z + 10], 4);
+  /* the quay of baked brick along the city's stretch, and its walk */
+  for (let x = X0; x < X1; x += 40) {
+    const w = Math.min(40, X1 - x), k = 0.95 + 0.08 * rnd();
+    box(x + w / 2, -1.5, Z + 1.5, w + 0.02, T + 1.5 + 0.02, 3.0, [0.80 * k, 0.68 * k, 0.54 * k], 2);
+  }
+  solids.push([X0, X1, T]);
+  /* the houses, in rows behind the walk: one to three storeys of mud plaster, a few larger buildings of brick, gardens between */
+  const rows = [Z + 10, Z + 26, Z + 44, Z + 66, Z + 92, Z + 124];
+  rows.forEach((z0, ri) => {
+    let x = X0 + rnd() * 6;
+    while (x < X1 - 8) {
+      const w = 6 + rnd() * 9, d = 8 + rnd() * 6;
+      if (rnd() < 0.13) {          /* a garden: palms in it */
+        const n = 1 + Math.floor(rnd() * 3);
+        for (let i = 0; i < n; i++) palms.push([x + 1.5 + rnd() * (w - 3), T, z0 + 1.5 + rnd() * (d - 3), rnd() * 6.283, 0.85 + rnd() * 0.35, Math.floor(rnd() * 8)]);
+        x += w + rnd() * 3; continue;
+      }
+      const big = rnd() < 0.06, st = big ? 0 : 1 + Math.floor(rnd() * (ri === 0 ? 3 : 2.6));
+      const h = big ? 11 + rnd() * 6 : st * 3.2 + 0.6 + rnd() * 0.5;
+      const col = big ? [0.95 * 0.9, 0.86 * 0.9, 0.72 * 0.9] : plaster(rnd());
+      box(x + w / 2, T, z0 + d / 2, w, h, d, col, big ? 2 : 1);
+      if (ri < 2) solids.push([x, x + w, T + h]);
+      /* its openings toward the river: a door, small high windows, a quarter of them lit by Night */
+      if (ri === 0 && !big) {
+        if (rnd() < 0.6) box(x + w * (0.25 + 0.5 * rnd()), T, z0 - 0.04, 1.1, 2.1, 0.1, [0.16, 0.10, 0.06], 5);
+        for (let f = 0; f < st; f++) {
+          const nw = 1 + Math.floor(rnd() * Math.max(1, w / 4));
+          for (let i = 0; i < nw; i++) {
+            if (f === 0 && rnd() < 0.5) continue;
+            const wx = x + (i + 0.5) * w / nw + (rnd() - 0.5) * 0.8, wy = T + f * 3.2 + 1.7, lit = rnd() < 0.24;
+            box(wx, wy, z0 - 0.04, 0.6 + rnd() * 0.3, 0.75 + rnd() * 0.3, 0.1, [0.02, 0.016, 0.012], lit ? 31 : 15);
+            if (lit) wins.push(wx);
+          }
+        }
+      }
+      x += w + (rnd() < 0.3 ? 2.5 + rnd() * 3 : 0.0);
+    }
+  });
+  /* palms along the walk, and groves on the open banks up and down the river */
+  for (let x = X0 + 10; x < X1; x += 22 + rnd() * 14) palms.push([x, T, Z + 6 + rnd() * 1.5, rnd() * 6.283, 0.9 + rnd() * 0.35, Math.floor(rnd() * 8)]);
+  const grove = (a, b) => { for (let x = a; x < b; x += (weak ? 30 : 18) + rnd() * 12) {
+    palms.push([x, T, Z + 11 + rnd() * 5, rnd() * 6.283, 0.85 + rnd() * 0.4, Math.floor(rnd() * 8)]);
+    if (!weak && rnd() < 0.55) palms.push([x + rnd() * 8, T, Z + 22 + rnd() * 14, rnd() * 6.283, 0.85 + rnd() * 0.4, Math.floor(rnd() * 8)]);
+  } };
+  grove(-2300, X0 - 20); grove(X1 + 20, 2300);
+  /* the far wall and its towers, three hundred metres back */
+  for (let x = X0 - 60; x < X1 + 60; x += 55) {
+    box(x + 27.5, T, 330, 55.05, 15, 7, [0.95 * 0.85, 0.86 * 0.85, 0.72 * 0.85], 2);
+    box(x, T, 330, 11, 21, 11, [0.95 * 0.88, 0.86 * 0.88, 0.72 * 0.88], 2);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
+  g.setAttribute('color', new THREE.BufferAttribute(new Uint8Array(C), 3, true));
+  g.setAttribute('kind', new THREE.BufferAttribute(new Uint8Array(K), 1, false));
+  g.setAttribute('foot', new THREE.BufferAttribute(new Uint8Array(F), 1, false));
+  g.computeBoundingBox(); g.computeBoundingSphere();
+  return { geo: g, palms, solids, wins };
+}
+/* the far bank's outline as the river mirrors it: for every 2 m along it the top of what stands solid there (red), the band of the
+   palms' crowns (blue its foot, green its top) and the light of a lit window (alpha), each height in 32nds of 32 m */
+function bankProfile(bank, palms) {
+  const N = 2048, d = new Uint8Array(N * 4), solid = new Float32Array(N).fill(BANK.top), ct = new Float32Array(N), cb = new Float32Array(N).fill(99), wl = new Float32Array(N);
+  const ix = x => Math.floor((x - BANK.x0) / BANK.w * N);
+  for (const [a, b, h] of bank.solids) for (let i = Math.max(0, ix(a)); i <= Math.min(N - 1, ix(b)); i++) solid[i] = Math.max(solid[i], h);
+  for (const p of bank.palms) {
+    /* the crown's band, from a little under the top of its trunk to its highest leaflet, and as wide as the crown */
+    const k = palms ? palms.size(p[4]) : p[4], top = palms ? palms.tops[(p[5] | 0) % palms.tops.length] : 11;
+    const lo = (top + (palms ? palms.crownLo : -0.3)) * k, hi = (top + (palms ? palms.crownHi : 4.4)) * k, r = 3.8 * k;
+    for (let i = Math.max(0, ix(p[0] - r)); i <= Math.min(N - 1, ix(p[0] + r)); i++) { ct[i] = Math.max(ct[i], p[1] + hi); cb[i] = Math.min(cb[i], p[1] + lo); }
+  }
+  for (const x of bank.wins) { const i = ix(x); if (i >= 0 && i < N) wl[i] = 1; }
+  /* softened along the bank by a few metres, as the ripples draw a reflection out sideways a little too */
+  const soft = (a, r) => { const o = new Float32Array(N); for (let i = 0; i < N; i++) { let sum = 0, n = 0; for (let k = -r; k <= r; k++) { const j = i + k; if (j >= 0 && j < N) { sum += a[j]; n++; } } o[i] = sum / n; } return o; };
+  const solidS = soft(solid, 1), wlS = soft(wl, 1);
+  solid.set(solidS); wl.set(wlS.map(v => Math.min(1, v * 2)));
+  for (let i = 0; i < N; i++) {
+    d[i * 4] = Math.min(255, Math.round(solid[i] / 32 * 255));
+    d[i * 4 + 1] = Math.min(255, Math.round(ct[i] / 32 * 255));
+    d[i * 4 + 2] = Math.min(255, Math.round((cb[i] > 98 ? 0 : cb[i]) / 32 * 255));
+    d[i * 4 + 3] = Math.round(wl[i] * 255);
+  }
+  const t = new THREE.DataTexture(d, N, 1, THREE.RGBAFormat);
+  t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearFilter; t.colorSpace = THREE.NoColorSpace; t.needsUpdate = true;
+  return t;
+}
+
 /* the header's Day sky (tools/prep_sky.py): an RGBE picture, row 0 at the bottom, opened into half floats */
 function skyTexture(bytes) {
   const n = bytes.length >> 2, W = Math.round(Math.sqrt(n * 2)), H = n / W;
@@ -1274,15 +1701,47 @@ function lampBodies(lights) {
     frustum(v3(x, y0 + 0.12 * s, z), v3(x, y0 + 0.175 * s, z), 0.074 * s, 0.03 * s, 8, PITCH, false, true);   /* the tow, domed */
     return y0 + 0.16 * s;
   }
+  /* 8.75: an iron fire basket (a cresset) on a post: a dished plate, six straps flaring up to a ring, pitch-soaked wood heaped in it */
+  function cresset(x, y0, z) {
+    frustum(v3(x, y0 - 0.07, z), v3(x, y0, z), 0.074, 0.074, 8, IRON, true, false);                       /* the collar on the post */
+    frustum(v3(x, y0, z), v3(x, y0 + 0.05, z), 0.05, 0.115, 10, IRON, true, false);                          /* the plate */
+    for (let k = 0; k < 6; k++) {
+      const a = (k + 0.5) / 6 * Math.PI * 2, c = Math.cos(a), sn = Math.sin(a);
+      frustum(v3(x + c * 0.11, y0 + 0.04, z + sn * 0.11), v3(x + c * 0.185, y0 + 0.28, z + sn * 0.185), 0.012, 0.011, 4, IRON, false, true);
+    }
+    frustum(v3(x, y0 + 0.255, z), v3(x, y0 + 0.285, z), 0.19, 0.192, 16, IRON, false, false);                /* the ring */
+    frustum(v3(x, y0 + 0.04, z), v3(x, y0 + 0.2, z), 0.115, 0.05, 9, PITCH, false, true);                   /* the heap */
+    return y0 + 0.17;
+  }
+  const STONE2 = [0.36, 0.31, 0.25], BOWL = [0.29, 0.18, 0.11];
   for (const l of lights) {
     const { x, y, z, type, ys } = l, small = l.kind === 'lamp';
-    if (type === 0 || type === 1) {
+    if (type === 1 && !small) {
+      /* a torch on the way: a post of squared timber 17 cm thick on two courses of stone, an iron band near its foot, the basket on top */
+      const foot = y - 0.31;
+      box(v3(x, ys + 0.09, z), 0.54, 0.18, 0.54, STONE);
+      box(v3(x, ys + 0.25, z), 0.40, 0.14, 0.40, STONE2);
+      frustum(v3(x, ys + 0.32, z), v3(x, foot - 0.07, z), 0.088, 0.07, 8, WOOD, false, false);
+      frustum(v3(x, ys + 0.55, z), v3(x, ys + 0.61, z), 0.092, 0.091, 8, IRON, true, true);
+      const top = cresset(x, foot, z), sd = seedOf();
+      flames.push([x, top - 0.02, z, 0.42, 0.84, 1]);
+      cards.push([x, top - 0.02, z, 0.42, 0.84, sd, 0], [x + 0.03, top - 0.01, z - 0.02, 0.3, 0.62, sd + 2.9, 0], [x - 0.04, top - 0.015, z + 0.03, 0.26, 0.5, sd + 5.8, 0]);
+    } else if (type === 0 || type === 1) {
       const s = small ? 0.55 : 1, foot = type === 0 ? ys : y - 0.31 * s;
       if (type === 1) {
         box(v3(x, ys + 0.05, z), 0.26 * s + 0.06, 0.12, 0.26 * s + 0.06, STONE);
-        frustum(v3(x, ys + 0.1, z), v3(x, foot, z), small ? 0.022 : 0.05, small ? 0.018 : 0.038, 8, WOOD, false, false);
+        frustum(v3(x, ys + 0.1, z), v3(x, foot, z), 0.03, 0.024, 8, WOOD, false, false);
       }
-      const top = cup(x, foot, z, s, small ? CLAY : IRON), sd = seedOf();
+      let top;
+      if (type === 0 && !small) {
+        /* 8.75: a fire bowl of fired clay on a low foot, blackened at its lip, as the lamps set on walls and steps were */
+        frustum(v3(x, foot, z), v3(x, foot + 0.05, z), 0.075, 0.06, 10, BOWL, true, false);
+        frustum(v3(x, foot + 0.05, z), v3(x, foot + 0.2, z), 0.08, 0.17, 12, BOWL, true, false);
+        frustum(v3(x, foot + 0.2, z), v3(x, foot + 0.215, z), 0.17, 0.165, 12, PITCH, false, false);
+        frustum(v3(x, foot + 0.14, z), v3(x, foot + 0.21, z), 0.15, 0.06, 9, PITCH, false, true);
+        top = foot + 0.2;
+      } else top = cup(x, foot, z, s, small ? CLAY : IRON);
+      const sd = seedOf();
       if (small) {
         flames.push([x, top - 0.02, z, 0.09, 0.17, 0]);
         cards.push([x, top - 0.02, z, 0.09, 0.17, sd, 0]);
@@ -1291,16 +1750,18 @@ function lampBodies(lights) {
         cards.push([x, top - 0.035, z, 0.34, 0.72, sd, 0], [x + 0.015, top - 0.03, z - 0.012, 0.25, 0.55, sd + 2.9, 0]);
       }
     } else if (type === 2) {
+      /* a torch in a wall bracket: a thick handle of wood in an iron ring, the ring on a forged arm and a strut, the arm on a plate let into
+         the wall (8.75: all of it heavier than before, as smiths made them) */
       const nx = l.nx, nz = l.nz, wx = x - nx * 0.45, wz = z - nz * 0.45, foot = y - 0.31;
-      frustum(v3(x, foot - 0.52, z), v3(x, foot + 0.02, z), 0.026, 0.032, 8, WOOD, true, false);            /* the torch's handle */
-      const top = cup(x, foot, z, 1, IRON);
-      frustum(v3(x, foot - 0.30, z), v3(x, foot - 0.24, z), 0.045, 0.045, 10, IRON, true, true);           /* the ring that holds it */
-      frustum(v3(wx + nx * 0.01, foot - 0.27, wz + nz * 0.01), v3(x - nx * 0.04, foot - 0.27, z - nz * 0.04), 0.016, 0.016, 6, IRON, true, true);
-      frustum(v3(wx + nx * 0.01, foot - 0.72, wz + nz * 0.01), v3(x - nx * 0.05, foot - 0.30, z - nz * 0.05), 0.012, 0.012, 6, IRON, true, true);
-      box(v3(wx + nx * 0.012, foot - 0.5, wz + nz * 0.012), Math.abs(nx) > 0.5 ? 0.024 : 0.11, 0.56, Math.abs(nx) > 0.5 ? 0.11 : 0.024, IRON);
+      frustum(v3(x, foot - 0.58, z), v3(x, foot + 0.02, z), 0.034, 0.044, 8, WOOD, true, false);            /* the torch's handle */
+      const top = cup(x, foot, z, 1.15, IRON);
+      frustum(v3(x, foot - 0.33, z), v3(x, foot - 0.24, z), 0.06, 0.06, 12, IRON, true, true);             /* the ring that holds it */
+      frustum(v3(wx + nx * 0.015, foot - 0.285, wz + nz * 0.015), v3(x - nx * 0.055, foot - 0.285, z - nz * 0.055), 0.024, 0.024, 6, IRON, true, true);
+      frustum(v3(wx + nx * 0.015, foot - 0.78, wz + nz * 0.015), v3(x - nx * 0.065, foot - 0.32, z - nz * 0.065), 0.018, 0.018, 6, IRON, true, true);
+      box(v3(wx + nx * 0.016, foot - 0.52, wz + nz * 0.016), Math.abs(nx) > 0.5 ? 0.032 : 0.16, 0.64, Math.abs(nx) > 0.5 ? 0.16 : 0.032, IRON);
       const sd = seedOf();
-      flames.push([x, top - 0.035, z, 0.34, 0.72, 1]);
-      cards.push([x, top - 0.035, z, 0.34, 0.72, sd, 0], [x + 0.015, top - 0.03, z - 0.012, 0.25, 0.55, sd + 2.9, 0]);
+      flames.push([x, top - 0.035, z, 0.36, 0.76, 1]);
+      cards.push([x, top - 0.035, z, 0.36, 0.76, sd, 0], [x + 0.015, top - 0.03, z - 0.012, 0.26, 0.57, sd + 2.9, 0]);
     } else if (type === 3) {
       /* the Golden Tripod: its fire burns by Day as well, as Phaistos's does */
       tripods.push(l);
@@ -1453,9 +1914,10 @@ void skyClouds(vec3 d, out float aOut, out vec3 cOut) {
     vec3 C = t / (1.0 - t);
     /* thinning from its edges and breaking up as it goes, building from its core as it comes: what is thinner than th is gone, what is
        thicker keeps its own cover (the core goes last, thinning only at the very end), th a little uneven over the cloud so it parts
-       into pieces; never a whole cloud gone faint like a ghost */
+       into pieces; never a whole cloud gone faint like a ghost. Its unevenness follows the sample's own phase, not its place in this
+       loop, so when the two samples trade places at the turn nothing changes and no straight seam crosses the sky (8.75) */
     float e = w * (1.0 - w);
-    float th = (1.0 - w) * 1.14 - 0.14 + ((svn(Xi / 260.0 + float(i) * 7.3) - 0.5) * 0.9 + (svn(Xi / 70.0 + 3.1) - 0.5) * 0.5) * e;
+    float th = (1.0 - w) * 1.14 - 0.14 + ((svn(Xi / 260.0 + p * 29.2) - 0.5) * 0.9 + (svn(Xi / 70.0 + 3.1) - 0.5) * 0.5) * e;
     float a2 = a * smoothstep(th, th + 0.14, a);
     float R = clamp(pow(fNew / tabAt(2.0, angTo(di, uSun) / PI).r, 0.7), 0.35, 3.0);
     Cs += C * (a2 / max(a, 0.004)) * R * (1.0 - A);
@@ -1477,63 +1939,204 @@ void main() {
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }`;
+/* By Night (8.75). The owner's words (19 December 2026): "The night sky looks a bit fake, please fix it." It was a blue with no red in
+   it, lit evenly, and stars set one to a grid cell now and then. Now the night is darkest overhead and a deep blue-grey toward the
+   horizon, where the eye looks through more air; the air round the moon holds its light; low over the city lies a faint warmth from its
+   lamps. Across it runs the Milky Way, NASA's map of the glow of the faint stars (tools/sky/night_sky.py), set where it stood over
+   Babylon about 575 BC and dimmed by the air low down. The moon is the moon itself (NASA's map of its near side, from the Lunar
+   Reconnaissance Orbiter's camera), a little past its first quarter, lit from where the sun stands below the horizon, its own north
+   where the sky turns it. The clouds stand in its light grey, soft and dim, brighter toward it, their undersides a little warm low over
+   the city, never darker than the night behind them. The stars themselves are drawn one by one over this (starField). The light from
+   all round that the city takes from this sky (uEnv) keeps the dome it was set by, so the walls keep their moonlit night */
 const NIGHT_MAIN = /* glsl */`
+uniform sampler2D tMW, tMoon;
+uniform vec3 uSunN, uMoonN;
+uniform float uEnv, uMWk, uMoonK;
+#define MOON_R 0.5
 float h21(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+/* how many airs thick the sky is toward a height over the horizon (Kasten and Young 1989) */
+float airmass(float y) { float e = degrees(asin(clamp(y, 0.0, 1.0))); return 1.0 / (max(y, 0.0) + 0.50572 * pow(e + 6.07995, -1.6364)); }
+NIGHT_DOME
 void main() {
   vec3 d = normalize(vDir);
   float up = max(d.y, 0.0), m = dot(d, uSun);
-  vec3 S = mix(vec3(0.016, 0.026, 0.052), vec3(0.003, 0.006, 0.016), pow(up, 0.5));
-  S = mix(S, vec3(0.010, 0.014, 0.022), smoothstep(0.0, -0.2, d.y));
-  S += vec3(0.10, 0.13, 0.20) * pow(max(m, 0.0), 300.0) + vec3(0.025, 0.032, 0.05) * pow(max(m, 0.0), 10.0);
-  /* stars: one in a cell now and then, each a point a pixel and a half across whatever the screen (most faint, a few bright, a few warm
-     and a few cold), so turning never makes them flicker and they never look like flakes */
-  vec3 st = vec3(0.0);
-  vec2 sp = vec2(atan(d.z, d.x) * 95.0, asin(clamp(d.y, -1.0, 1.0)) * 95.0);
-  vec2 cell = floor(sp), fc = fract(sp) - 0.5;
-  float r = h21(cell);
-  if (r > 0.980 && d.y > 0.03) {
-    vec2 o = vec2(h21(cell + 7.1), h21(cell + 3.3)) - 0.5;
-    float px = clamp(length(fwidth(d)) * 95.0, 0.004, 0.2);
-    float b = (r - 0.980) / 0.020; b = b * b * b;
-    float k = length(fc - o * 0.5);
-    st = mix(vec3(1.0, 0.86, 0.72), vec3(0.78, 0.86, 1.0), h21(cell + 1.7))
-       * (smoothstep(px * 0.95, 0.0, k) * (0.10 + 2.2 * b) + smoothstep(px * 3.2, 0.0, k) * 0.12 * b) * smoothstep(0.03, 0.3, d.y);
-  }
-  /* the moon: a little larger than the eye sees it, its seas soft and dark, its rim a little dimmer */
   float g = degrees(angTo(d, uSun));
-  vec3 moon = vec3(0.0);
-  if (g < 0.9) {
-    vec3 e1 = normalize(cross(uSun, vec3(0.0, 1.0, 0.0))), e2 = cross(e1, uSun);
-    vec2 lp = vec2(dot(d, e1), dot(d, e2)) / radians(0.8);
-    float sea = smoothstep(0.42, 0.72, svn(lp * 2.2 + vec2(3.1, 7.7))) * 0.24 + svn(lp * 6.0 + 1.3) * 0.08;
-    moon = uSunC * (1.0 - smoothstep(0.76, 0.82, g)) * (1.0 - sea) * (1.0 - 0.22 * dot(lp, lp));
-  }
-  /* the clouds by moonlight */
   float a; vec3 C; skyClouds(d, a, C);
   float an = 1.0 - pow(1.0 - a, 1.6);
   float l = dot(C, vec3(0.2126, 0.7152, 0.0722));
-  vec3 Cn = mix(vec3(l), C, 0.3) * vec3(0.74, 0.84, 1.0) * uK * (an / max(a, 0.001));
-  Cn = max(Cn, an * S * 1.5);
   vec3 gla = g < 40.0 ? tabAt(1.0, g / 42.0) * uK * 0.03 : vec3(0.0);
-  vec3 col = (S + st + moon) * (1.0 - an) + Cn + an * gla + moon * an * (1.0 - smoothstep(0.15, 0.7, a)) * 0.4;
+  if (uEnv > 0.5) {
+    /* the dome the city's night light was set by (8.60): for the light from all round only */
+    vec3 S = mix(vec3(0.016, 0.026, 0.052), vec3(0.003, 0.006, 0.016), pow(up, 0.5));
+    S = mix(S, vec3(0.010, 0.014, 0.022), smoothstep(0.0, -0.2, d.y));
+    S += vec3(0.10, 0.13, 0.20) * pow(max(m, 0.0), 300.0) + vec3(0.025, 0.032, 0.05) * pow(max(m, 0.0), 10.0);
+    vec3 Cn = mix(vec3(l), C, 0.3) * vec3(0.74, 0.84, 1.0) * uK * (an / max(a, 0.001));
+    Cn = max(Cn, an * S * 1.5);
+    gl_FragColor = vec4(S * (1.0 - an) + Cn + an * gla, 1.0);
+    return;
+  }
+  vec3 S = nightDome(d);
+  /* the Milky Way, dimmed and reddened by the air low down; its faintest glow left out, as the moonlit air hides it */
+  float ext = exp(-0.2579 * (airmass(max(d.y, 0.002)) - 1.0));          /* 0.28 magnitudes an air (a dusty plain), as a factor */
+  vec2 mu = vec2(fract(atan(d.x, -d.z) * 0.15915494), asin(clamp(d.y, 0.0, 1.0)) * 0.63661977);
+  vec3 mwc = textureLod(tMW, mu, 0.0).rgb;
+  vec3 mw = max(mwc * mwc - 0.04, 0.0) * uMWk * ext * mix(vec3(1.0, 0.86, 0.66), vec3(1.0), ext) * smoothstep(0.0, 0.06, d.y);
+  /* the moon: the near side as it faces the earth, a little larger than the eye sees it, as bright to its rim as at its middle
+     (Lommel and Seeliger), its dark side lit only faintly by the earth */
+  vec3 moon = vec3(0.0);
+  if (g < MOON_R + 0.1) {
+    vec3 upv = normalize(uMoonN - uSun * dot(uMoonN, uSun)), rt = normalize(cross(uSun, upv));
+    vec2 lp = vec2(dot(d, rt), dot(d, upv)) / radians(MOON_R);
+    float r = length(lp), px = max(fwidth(r), 1e-4);
+    float disc = 1.0 - smoothstep(1.0 - px, 1.0 + px, r);
+    if (disc > 0.0) {
+      vec3 n = vec3(lp, sqrt(max(1.0 - r * r, 0.0)));
+      vec3 sd = normalize(vec3(dot(uSunN, rt), dot(uSunN, upv), -dot(uSunN, uSun)));
+      float c0 = dot(n, sd), mu0 = max(c0, 0.0), mv = max(n.z, 0.05);
+      float lit = 2.0 * mu0 / (mu0 + mv) * smoothstep(-0.015, 0.05, c0);
+      vec3 alb = texture(tMoon, clamp(lp * 0.5 + 0.5, 0.0, 1.0)).rgb;
+      moon = alb * (lit + 0.006) * uMoonK * disc;
+    }
+  }
+  /* the clouds by moonlight: what stands over the night behind them halved, so they read soft and grey, not lit like day; a little
+     lamplight under them low over the city */
+  vec3 Cr = mix(vec3(l), C, 0.15) * vec3(0.90, 0.94, 1.0) * uK / max(a, 0.001);
+  vec3 base = S * 1.12;
+  vec3 Cc = base + max(Cr - base, 0.0) * 0.5 + vec3(0.0030, 0.0019, 0.0009) * exp(-up * 9.0);
+  vec3 col = (S + mw + moon) * (1.0 - an) + Cc * an + an * gla + moon * an * (1.0 - smoothstep(0.15, 0.7, a)) * 0.4;
+  col += (h21(gl_FragCoord.xy) - 0.5) * 0.0005;                          /* a still grain finer than a step of the screen: no bands */
   gl_FragColor = vec4(col, 1.0);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }`;
+/* the night itself, without its clouds, moon or Milky Way: shared by the sky and by the stars (what lies behind each) */
+const NIGHT_DOME = /* glsl */`
+vec3 nightDome(vec3 d) {
+  float up = max(d.y, 0.0), mm = max(dot(d, uSun), 0.0);
+  vec3 S = mix(vec3(0.0168, 0.0180, 0.0218), vec3(0.0270, 0.0288, 0.0348), pow(1.0 - up, 4.0));
+  S += vec3(0.0040, 0.0028, 0.0016) * exp(-up * 22.0);                                 /* the city's lamps, low over it */
+  S += vec3(0.0030, 0.0040, 0.0060) * (pow(mm, 6.0) * 0.8 + pow(mm, 60.0) * 1.2) + vec3(0.010, 0.012, 0.016) * pow(mm, 900.0);
+  return mix(S, vec3(0.020, 0.021, 0.025), smoothstep(0.0, -0.15, d.y));
+}`;
 /* the sky's pictures and tables, read once (build), shared by both looks */
-const SKY = { clear: null, c: null, a: null, tab: null, j: null };
+const SKY = { clear: null, c: null, a: null, tab: null, j: null, mw: null, moon: null, night: null, stars: null };
 const DRIFT = new THREE.Vector4(qn('cT', 960), qn('cw', 3) * qn('cT', 960), qn('cc', 0.22), qn('cq', 0.25));   /* cycle s, sheet's travel m, fade, spread */
 const WIND = new THREE.Vector2(qn('cwx', 0.94), qn('cwz', 0.34)).normalize();
-function skyMaterial(night, sunDir, rot, k, sunC) {
+function skyMaterial(night, sunDir, rot, k, sunC, env) {
+  const N = SKY.night;
   return new THREE.ShaderMaterial({
     side: THREE.BackSide, depthWrite: false, fog: false,
     uniforms: { tClear: { value: SKY.clear }, tCC: { value: SKY.c }, tCA: { value: SKY.a }, tTab: { value: SKY.tab },
       uSun: { value: sunDir.clone().normalize() }, uSunC: { value: sunC }, uRotCS: { value: new THREE.Vector2(Math.cos(rot), Math.sin(rot)) },
       uT: UCT, uK: { value: k },
-      uDrift: { value: DRIFT }, uWind: { value: WIND } },
+      uDrift: { value: DRIFT }, uWind: { value: WIND },
+      /* by Night: the Milky Way and the moon's pictures, the sun under the horizon and the moon's north (night_sky.json) */
+      tMW: { value: SKY.mw }, tMoon: { value: SKY.moon }, uEnv: { value: env ? 1 : 0 }, uMWk: { value: qn('mwk', 0.0085) }, uMoonK: { value: qn('mok', 7.0) },
+      uSunN: { value: new THREE.Vector3().fromArray(N ? N.sun : [-0.77, -0.63, 0.06]).normalize() },
+      uMoonN: { value: new THREE.Vector3().fromArray(N ? N.moon_north : [0, 1, 0]).normalize() } },
     vertexShader: SKY_VS,
-    fragmentShader: SKY_GLSL + (night ? NIGHT_MAIN : DAY_MAIN),
+    fragmentShader: SKY_GLSL + (night ? NIGHT_MAIN.replace('NIGHT_DOME', NIGHT_DOME) : DAY_MAIN),
   });
+}
+
+/* the stars of Babylon's sky, one by one (tools/sky/night_sky.py: the 4,221 stars of the Yale Bright Star Catalogue above the horizon
+   that night, to magnitude 6.5, each where it stood about 575 BC): each a point of light, its core a pixel and a half across whatever
+   the screen and however near the view is drawn (the brightest few a little wider, as the eye's glare makes them), its brightness its
+   magnitude's, its colour its own, faint and only a little tinted as the eye sees star colours at night. Low down the air dims and
+   reddens them, and toward the horizon they go out; the moonlit air hides the faintest; a cloud passing hides them; they keep still. */
+const STAR_VS = /* glsl */`
+uniform sampler2D tCA; uniform vec4 uDrift; uniform vec2 uWind, uRotCS; uniform float uT, uPx, uLim, uSk; uniform vec3 uSun;
+attribute float aMag; attribute vec3 aCol;
+varying vec3 vC, vSky; varying float vSig, vSz;
+#define BASE 2000.0
+#define PI 3.14159265
+float sh12(vec2 p) { vec3 p3 = fract(vec3(p.xyx) * 0.1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
+float svn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(sh12(i), sh12(i + vec2(1, 0)), f.x), mix(sh12(i + vec2(0, 1)), sh12(i + vec2(1, 1)), f.x), f.y); }
+vec2 photoUV(vec3 d) {
+  float s = length(d.xz), k = s > 1e-5 ? atan(s, d.y) / s : 1.0;
+  vec2 h = vec2(d.x, -d.z);
+  return 0.5 + vec2(h.x * uRotCS.x - h.y * uRotCS.y, h.x * uRotCS.y + h.y * uRotCS.x) * k / PI;
+}
+/* the clouds' cover toward d, as the sky works it out (SKY_GLSL skyClouds), read a little softer */
+float coverAt(vec3 d) {
+  if (d.y <= 0.0) return 0.0;
+  vec2 X = d.xz / max(d.y, 0.012) * BASE;
+  float q = 0.5 + uDrift.w * (svn(X / 6500.0 + 17.3) * 2.0 - 1.0);
+  float f = fract((uT / uDrift.x - q + 0.125) * 4.0);
+  float pc = q - 0.125 + f * 0.25, c = uDrift.z;
+  float wn = f > 0.5 ? 0.5 * smoothstep(1.0 - c, 1.0, f) : 0.5 - 0.5 * smoothstep(0.0, c, f);
+  float pn = f > 0.5 ? pc - 0.25 : pc + 0.25;
+  float A = 0.0;
+  for (int i = 0; i < 2; i++) {
+    float p = i == 0 ? pc : pn, w = i == 0 ? 1.0 - wn : wn;
+    if (w < 0.002) continue;
+    vec2 Xi = X - (p - 0.5) * uDrift.y * uWind;
+    float a = clamp((textureLod(tCA, photoUV(normalize(vec3(Xi.x, BASE, Xi.y))), 1.0).r - 0.006) * 1.006, 0.0, 1.0);
+    if (a <= 0.0) continue;
+    float e = w * (1.0 - w);
+    float th = (1.0 - w) * 1.14 - 0.14 + ((svn(Xi / 260.0 + p * 29.2) - 0.5) * 0.9 + (svn(Xi / 70.0 + 3.1) - 0.5) * 0.5) * e;
+    A += a * smoothstep(th, th + 0.14, a) * (1.0 - A);
+  }
+  return A * smoothstep(0.0, 0.015, d.y);
+}
+NIGHT_DOME
+void main() {
+  vec3 d = normalize(position);
+  float e = degrees(asin(clamp(d.y, 0.0, 1.0)));
+  float X = 1.0 / (max(d.y, 0.0) + 0.50572 * pow(e + 6.07995, -1.6364));
+  float m = aMag + 0.28 * (X - 1.0);
+  float an = 1.0 - pow(1.0 - coverAt(d), 1.6);
+  float f = pow(10.0, -0.4 * m) * smoothstep(uLim + 0.5, uLim - 0.6, m) * (1.0 - an) * step(0.0, d.y);
+  f *= smoothstep(0.55, 0.8, degrees(acos(clamp(dot(d, uSun), -1.0, 1.0))));        /* none over the moon's disc */
+  float glare = clamp(-0.45 * (m - 1.2), 0.0, 1.4);
+  vSig = (0.62 + 0.42 * glare) * uPx;
+  vSz = 2.0 * ceil(3.0 * vSig) + 1.0;
+  vC = aCol * vec3(1.0, exp(-0.05 * (X - 1.0)), exp(-0.13 * (X - 1.0))) * f * uSk / (1.0 + 0.8 * glare * glare);
+  vSky = nightDome(d);
+  gl_PointSize = vSz;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  gl_Position.z = gl_Position.w;
+  if (f < 2e-4) gl_Position = vec4(0.0, 0.0, 2.0, 1.0);                        /* out of sight: beyond the far plane, so never drawn */
+}`;
+const STAR_FS = /* glsl */`
+varying vec3 vC, vSky; varying float vSig, vSz;
+void main() {
+  vec2 q = (gl_PointCoord - 0.5) * vSz;
+  float psf = exp(-dot(q, q) / (2.0 * vSig * vSig));
+  if (psf < 0.003) discard;
+  vec3 c = vC * psf;
+  #if defined( TONE_MAPPING )
+  /* drawn straight to the screen (no shade pass): what the star adds to the night behind it, as the screen shows both */
+  vec4 a1 = linearToOutputTexel(vec4(toneMapping(vSky + c), 1.0)), a0 = linearToOutputTexel(vec4(toneMapping(vSky), 1.0));
+  gl_FragColor = vec4(max(a1.rgb - a0.rgb, 0.0), 1.0);
+  #else
+  gl_FragColor = vec4(c, 1.0);
+  #endif
+}`;
+function starField(bytes, n, moonDir, rot) {
+  const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const P = new Float32Array(n * 3), M = new Float32Array(n), Cc = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) {
+    const o = i * 12, x = dv.getInt16(o, true), y = dv.getInt16(o + 2, true), z = dv.getInt16(o + 4, true), L = Math.hypot(x, y, z) || 1;
+    P[i * 3] = x / L * 2900; P[i * 3 + 1] = y / L * 2900; P[i * 3 + 2] = z / L * 2900;
+    M[i] = dv.getUint8(o + 6) / 25 - 2;
+    Cc[i * 3] = dv.getUint8(o + 7) / 255; Cc[i * 3 + 1] = dv.getUint8(o + 8) / 255; Cc[i * 3 + 2] = dv.getUint8(o + 9) / 255;
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(P, 3));
+  g.setAttribute('aMag', new THREE.BufferAttribute(M, 1));
+  g.setAttribute('aCol', new THREE.BufferAttribute(Cc, 3));
+  g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 3000);
+  const mat = new THREE.ShaderMaterial({
+    uniforms: { tCA: { value: SKY.a }, uDrift: { value: DRIFT }, uWind: { value: WIND }, uRotCS: { value: new THREE.Vector2(Math.cos(rot), Math.sin(rot)) },
+      uT: UCT, uPx: { value: 1 }, uLim: { value: qn('slim', 5.9) }, uSk: { value: qn('ssk', 2.4) }, uSun: { value: moonDir.clone().normalize() } },
+    vertexShader: STAR_VS.replace('NIGHT_DOME', NIGHT_DOME), fragmentShader: STAR_FS,
+    transparent: true, depthWrite: false, depthTest: true, blending: THREE.AdditiveBlending, fog: false,
+  });
+  const pts = new THREE.Points(g, mat);
+  pts.frustumCulled = false; pts.renderOrder = 2; pts.matrixAutoUpdate = true;
+  return pts;
 }
 /* the tables as a small picture of three rows */
 function skyTable(j) {
@@ -1551,7 +2154,7 @@ function skyTable(j) {
 
 /* ---------------------------------------------------------------- the world */
 const UCT = { value: 0 };                                           /* the clouds' clock */
-let renderer, scene, camera, sun, skyDay, daySky, nightSky, water, glows, flamesM, tripodsG = null, envDay, envNight, envSky, envGold, raf = 0;
+let renderer, scene, camera, sun, skyDay, daySky, nightSky, nightEnvMat = null, stars = null, water, glows, flamesM, tripodsG = null, envDay, envNight, envSky, envGold, raf = 0;
 const T0 = Q.has('ct') ? qn('ct', 0) : Math.random() * 6400;      /* the clouds' clock starts at a moment of its own each visit */
 let clockFix = null;
 let people = null;                 /* the townspeople (people.js), made once the scene is */
@@ -1642,7 +2245,6 @@ async function build() {
   const city = await bytesOf('city', 'city_web.dat');
   progress(0.34, 'Reading the palms');
   const palmBuf = await bytesOf('palms', 'palms.dat');
-  const lodBuf = await bytesOf('lod', 'palms_lod.dat');
   skyDay = skyTexture(await bytesOf('sky', 'sky_day.dat'));
   SKY.clear = skyTexture(await bytesOf('skyClear', 'sky_clear.dat'));
   SKY.j = JSON.parse(new TextDecoder().decode(await bytesOf('skyJson', 'sky_photo.json.dat')));
@@ -1662,9 +2264,9 @@ async function build() {
      the far water and the far city meet the sky without a line. Kept twice: as light, laid over the picture before its curve (with the
      shade pass, which curves the whole frame at its end), and as the screen shows it, laid over after the curve (without it) */
   { const [r, g, b] = skyDay.userData.horizon, k = LOOKS.day.skyK; LOOKS.day.fogLin.setRGB(r * k, g * k, b * k); }
-  for (const L of [LOOKS.day, LOOKS.night]) { const c = L.fogLin; L.fog.copy(toneJS(c.r, c.g, c.b, L.exposure)); }
+  for (const L of [LOOKS.day, LOOKS.night]) { const c = L.fogLin; L.fog.copy(toneJS(c.r, c.g, c.b, L.exposure, L.night)); }
   progress(0.46, 'Laying the brick and the plaster');
-  const texFile = { pla: 'plaster.jpg', plaN: 'plaster_n.jpg', lim: 'lime.jpg', limN: 'lime_n.jpg', trunk: 'trunk.jpg', trunkN: 'trunk_n.jpg', wood: 'wood.jpg', woodN: 'wood_n.jpg', bri: 'brick.jpg', briN: 'brick_n.jpg', gla: 'ishtar.png', glaN: 'ishtar_n.png',
+  const texFile = { pla: 'plaster.jpg', plaN: 'plaster_n.jpg', lim: 'lime.jpg', limN: 'lime_n.jpg', trunk: 'trunk.jpg', trunkN: 'trunk_n.jpg', pCrown: 'palm_crown.jpg', pCrownN: 'palm_crown_n.jpg', pStalk: 'palm_stalk.jpg', pLeaf: 'palm_leaf.jpg', wood: 'wood.jpg', woodN: 'wood_n.jpg', bri: 'brick.jpg', briN: 'brick_n.jpg', gla: 'ishtar.png', glaN: 'ishtar_n.png',
     pav: 'pave.jpg', pavN: 'pave_n.jpg', ear: 'earth.jpg', earN: 'earth_n.jpg', soi: 'soil.jpg', soiN: 'soil_n.jpg', gra: 'grass.jpg' };
   const ims = {};
   await Promise.all(Object.entries(texFile).map(async ([k, f]) => {
@@ -1686,6 +2288,32 @@ async function build() {
     };
     SKY.c = ct(imC, false); SKY.a = ct(imA, true);
   }
+  /* the night's own sky (tools/sky/night_sky.py): where the stars stood over Babylon that night, the Milky Way as NASA mapped it, the
+     moon's face from the Lunar Reconnaissance Orbiter's camera. Any part missing, the night sky goes on without it */
+  try {
+    SKY.night = JSON.parse(new TextDecoder().decode(await bytesOf('nightJson', 'night_sky.json.dat')));
+    SKY.stars = await bytesOf('stars', 'stars.dat');
+  } catch (e) { SKY.night = null; SKY.stars = null; }
+  {
+    const src = (k, f) => (DATA.clouds && DATA.clouds[k]) || ('data/sky/' + f);
+    let imW = null, imM = null;
+    try { imW = await loadImage(src('mw', 'milkyway.jpg')); } catch (e) { imW = null; }
+    try { imM = await loadImage(src('moon', 'moon.jpg')); } catch (e) { imM = null; }
+    const t1 = (im, srgb, rgba) => {
+      const t = im ? new THREE.Texture(im) : new THREE.DataTexture(new Uint8Array(rgba), 1, 1, THREE.RGBAFormat);
+      t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+      t.needsUpdate = true;
+      return t;
+    };
+    /* the Milky Way: read at its own size only (no smaller copies), round the horizon without a seam */
+    SKY.mw = t1(imW, false, [0, 0, 0, 255]);
+    SKY.mw.wrapS = THREE.RepeatWrapping; SKY.mw.wrapT = THREE.ClampToEdgeWrapping;
+    SKY.mw.minFilter = THREE.LinearFilter; SKY.mw.magFilter = THREE.LinearFilter; SKY.mw.generateMipmaps = false;
+    SKY.moon = t1(imM, true, [150, 146, 140, 255]);
+    SKY.moon.wrapS = SKY.moon.wrapT = THREE.ClampToEdgeWrapping;
+    SKY.moon.minFilter = THREE.LinearMipmapLinearFilter; SKY.moon.magFilter = THREE.LinearFilter; SKY.moon.generateMipmaps = !!imM;
+    if (!imM) SKY.moon.minFilter = THREE.LinearFilter;
+  }
   const tex = (im, srgb) => {
     let t;
     if (im) t = new THREE.Texture(im);
@@ -1696,6 +2324,9 @@ async function build() {
     return t;
   };
   U.tTrunk.value = tex(ims.trunk, true); U.tTrunkN.value = tex(ims.trunkN, false);
+  U.tPCrown.value = tex(ims.pCrown, true); U.tPCrownN.value = tex(ims.pCrownN, false); U.tPStalk.value = tex(ims.pStalk, true);
+  /* the leaflets' sheet: three photographs side by side, read to their edges and never round them */
+  U.tPLeaf.value = tex(ims.pLeaf, true); U.tPLeaf.value.wrapS = U.tPLeaf.value.wrapT = THREE.ClampToEdgeWrapping;
   U.tGla.value = tex(ims.gla, true); U.tGlaN.value = tex(ims.glaN, false);
   /* 8.62: the other eight surfaces in one stack, and their normal maps in a second (the grass has none: a flat one stands in its layer),
      in the order of the material's layers (L_PLA to L_WOOD); each picture laid in at the stack's size, turned as a texture of its own
@@ -1730,11 +2361,13 @@ async function build() {
   const mat = cityMaterial();
   for (const c of json.chunks) {
     const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.BufferAttribute(view(city, c.pos, Float32Array), 3));
-    g.setIndex(new THREE.BufferAttribute(c.i32 ? view(city, c.idx, Uint32Array) : view(city, c.idx, Uint16Array), 1));
-    g.setAttribute('color', new THREE.BufferAttribute(view(city, c.col, Uint8Array), 3, true));
-    g.setAttribute('kind', new THREE.BufferAttribute(view(city, c.kind, Uint8Array), 1, false));
-    g.setAttribute('foot', new THREE.BufferAttribute(view(city, c.foot, Uint8Array), 1, false));
+    const sp = splitLong(view(city, c.pos, Float32Array), c.i32 ? view(city, c.idx, Uint32Array) : view(city, c.idx, Uint16Array),
+      view(city, c.col, Uint8Array), view(city, c.kind, Uint8Array), view(city, c.foot, Uint8Array), 40);
+    g.setAttribute('position', new THREE.BufferAttribute(sp.pos, 3));
+    g.setIndex(new THREE.BufferAttribute(sp.idx, 1));
+    g.setAttribute('color', new THREE.BufferAttribute(sp.col, 3, true));
+    g.setAttribute('kind', new THREE.BufferAttribute(sp.kind, 1, false));
+    g.setAttribute('foot', new THREE.BufferAttribute(sp.foot, 1, false));
     const b = c.box;
     g.boundingBox = new THREE.Box3(new THREE.Vector3(b[0], b[1], b[2]), new THREE.Vector3(b[3], b[4], b[5]));
     g.boundingSphere = g.boundingBox.getBoundingSphere(new THREE.Sphere());
@@ -1746,32 +2379,53 @@ async function build() {
     chunks.push(m);
   }
   heightMap();
+  /* the river's far bank, and its palms planted with the city's */
+  const bank = Q.has('nobank') ? null : farBank(weak);
+  if (bank) {
+    const bm = new THREE.Mesh(bank.geo, mat);
+    bm.castShadow = bm.receiveShadow = true; bm.matrixAutoUpdate = false;
+    scene.add(bm);
+    for (const p of bank.palms) json.plants.palm.push(p);
+  }
 
-  /* the palms: eight of them, each near and far, set where babylon7 planted 483 */
-  const pmat = palmMaterial();
+  /* the palms: the real date palm on four trunks, each near (every leaflet), middle (half of them) and far (a quarter), set where
+     babylon7 planted them. One mesh for each trunk and distance, and one crown for each distance holding every palm's, lifted onto
+     its own trunk */
+  const palmT = palmMaterial(false), palmC = palmMaterial(true), palmTD = palmDepth(false), palmCD = palmDepth(true);
   const geoOf = (buf, r) => {
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(view(buf, r.pos, Float32Array), 3));
     g.setAttribute('normal', new THREE.BufferAttribute(view(buf, r.nrm, Float32Array), 3));
     g.setAttribute('uv', new THREE.BufferAttribute(view(buf, r.uv, Float32Array), 2));
     g.setAttribute('pmat', new THREE.BufferAttribute(view(buf, r.mat, Uint8Array), 1, false));
+    g.setIndex(new THREE.BufferAttribute(view(buf, r.idx, Uint32Array), 1));
     g.computeBoundingSphere();
     return g;
   };
-  const P = json.plants.palm, NV = json.palms.length;
+  const PJ = json.palms, NT = PJ.trunks.length, P = json.plants.palm;
+  /* babylon7 planted its palms 0.81 to 1.50 times its own size; this palm is already an old one, 18 m tall, so they are kept nearer
+     a real date palm's height (some 12 to 22 m in all) */
+  const size = s => 0.8 + (s - 0.8) * 0.5;
   const pm = P.map(p => new THREE.Matrix4().compose(new THREE.Vector3(p[0], p[1], p[2]),
-    new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), p[3]), new THREE.Vector3(p[4], p[4], p[4])));
-  const byV = Array.from({ length: NV }, () => []);
-  P.forEach((p, i) => byV[(p[5] | 0) % NV].push(i));
-  palms = { near: [], far: [], byV, pm, P };
-  for (let v = 0; v < NV; v++) {
-    for (const [list, buf, rec] of [[palms.near, palmBuf, json.palms[v]], [palms.far, lodBuf, json.palms_lod[v]]]) {
-      const im = new THREE.InstancedMesh(geoOf(buf, rec), pmat, Math.max(1, byV[v].length));
-      im.count = 0; im.frustumCulled = false; im.castShadow = true; im.receiveShadow = true;
-      scene.add(im); list.push(im);
+    new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), p[3]), new THREE.Vector3(size(p[4]), size(p[4]), size(p[4]))));
+  const pv = P.map(p => (p[5] | 0) % NT);
+  palms = { trunk: { near: [], mid: [], far: [] }, crown: {}, pv, pm, P, size, lift: PJ.trunks.map(t => t.top - PJ.t0), tops: PJ.trunks.map(t => t.top) };
+  for (const lv of ['near', 'mid', 'far']) {
+    for (let v = 0; v < NT; v++) {
+      const im = new THREE.InstancedMesh(geoOf(palmBuf, PJ.trunks[v][lv]), palmT, Math.max(1, pv.filter(x => x === v).length));
+      im.count = 0; im.frustumCulled = false; im.castShadow = true; im.receiveShadow = true; im.customDepthMaterial = palmTD;
+      scene.add(im); palms.trunk[lv].push(im);
     }
+    const g = geoOf(palmBuf, PJ.crown[lv]);
+    const lift = new THREE.InstancedBufferAttribute(new Float32Array(Math.max(1, P.length)), 1);
+    lift.setUsage(THREE.DynamicDrawUsage);
+    g.setAttribute('aLift', lift);
+    const im = new THREE.InstancedMesh(g, palmC, Math.max(1, P.length));
+    im.count = 0; im.frustumCulled = false; im.castShadow = true; im.receiveShadow = true; im.customDepthMaterial = palmCD;
+    scene.add(im); palms.crown[lv] = im;
   }
-  for (const p of P) plantsXZ.push([p[0], p[2], 0.32 * p[4]]);
+  { palms.crown.near.geometry.computeBoundingBox(); const bb = palms.crown.near.geometry.boundingBox; palms.crownLo = bb.min.y - PJ.t0; palms.crownHi = bb.max.y - PJ.t0; }
+  for (let i = 0; i < P.length; i++) plantsXZ.push([P[i][0], P[i][2], 0.42 * size(P[i][4])]);
 
   /* trees, bushes, jars and pots */
   const still = plantMaterial(false);
@@ -1840,37 +2494,20 @@ async function build() {
   for (const p of json.plants.cypress) plantsXZ.push([p[0], p[2], 0.6]);
   for (const p of json.plants.olive) plantsXZ.push([p[0], p[2], 0.3]);
 
-  /* the river: one still sheet, its ripples slow, the sky in it */
-  const ripples = rippleTexture();
-  const wmat = new THREE.MeshStandardMaterial({ color: new THREE.Color(0.012, 0.03, 0.042), roughness: 0.13, metalness: 0, normalMap: ripples });
-  wmat.onBeforeCompile = sh => {
-    Object.assign(sh.uniforms, U);
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWw;')
-      .replace('#include <project_vertex>', '#include <project_vertex>\n\tvWw = (modelMatrix * vec4(transformed, 1.0)).xyz;');
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWw;\nuniform float uTime, uSway;')
-      .replace('#include <normal_fragment_maps>', `
-	vec2 wq = vWw.xz;
-	float tt = uTime * uSway;
-	vec3 n1 = texture2D(normalMap, wq * 0.031 + vec2(tt * 0.0045, tt * 0.0030)).xyz * 2.0 - 1.0;
-	vec3 n2 = texture2D(normalMap, wq * 0.083 + vec2(-tt * 0.0060, tt * 0.0042)).xyz * 2.0 - 1.0;
-	float far = exp(-length(vWw - cameraPosition) / 260.0);
-	vec2 sl = (n1.xy + n2.xy * 0.6) * (0.10 + 0.32 * far);
-	vec3 wn = normalize(vec3(sl.x, 1.0, sl.y));
-	normal = normalize((viewMatrix * vec4(wn, 0.0)).xyz);`);
-  };
-  wmat.customProgramCacheKey = () => 'urbs-water-1';
+  /* the river and the gate square's two basins (riverMaterial): its ripples made once, the far bank's outline mirrored in it */
+  WU.tWav.value = waveTexture(ANISO);
   const wg = new THREE.PlaneGeometry(9000, 9000, 1, 1); wg.rotateX(-Math.PI / 2);
-  water = new THREE.Mesh(wg, wmat);
+  water = new THREE.Mesh(wg, riverMaterial(false));
   water.position.set(0, 0, 0); water.receiveShadow = true; water.matrixAutoUpdate = false; water.updateMatrix();
   scene.add(water); waters.push(water);
-  /* the gate square's two basins, their water at the brim */
+  const poolMat = riverMaterial(true);
   for (const [x, y, z, w] of json.pools || []) {
     const pg = new THREE.PlaneGeometry(w, w, 1, 1); pg.rotateX(-Math.PI / 2);
-    const pw = new THREE.Mesh(pg, wmat.clone());
-    pw.material.onBeforeCompile = wmat.onBeforeCompile; pw.material.customProgramCacheKey = wmat.customProgramCacheKey;
+    const pw = new THREE.Mesh(pg, poolMat);
     pw.position.set(x, y + 0.011, z); pw.receiveShadow = true; pw.matrixAutoUpdate = false; pw.updateMatrix();
     scene.add(pw); waters.push(pw);
   }
+  if (bank) WU.tBank.value = bankProfile(bank, palms);
 
   /* sun or moon, one light with its shadows; the sky by Day, the dome by Night */
   sun = new THREE.DirectionalLight(0xffffff, 3);
@@ -1889,6 +2526,12 @@ async function build() {
       new THREE.Vector3(0.80, 0.86, 1.0).multiplyScalar(2.6)));
     nightSky.frustumCulled = false; nightSky.renderOrder = 1;
     scene.add(nightSky);
+    /* the light the night sky sheds on the city is worked out from the sky as it was before (uEnv), so the city by Night stays as it is */
+    nightEnvMat = skyMaterial(true, LOOKS.night.sun, j.rot_night * rad, qn('nk', 0.06), new THREE.Vector3(0.80, 0.86, 1.0).multiplyScalar(2.6), true);
+    if (SKY.stars && SKY.night) {
+      stars = starField(SKY.stars, Math.min(SKY.night.stars | 0, Math.floor(SKY.stars.byteLength / 12)), LOOKS.night.sun, j.rot_night * rad);
+      scene.add(stars);
+    }
     daySky = new THREE.Mesh(new THREE.SphereGeometry(3000, 48, 24), skyMaterial(false, LOOKS.day.sun, j.rot_day * rad, LOOKS.day.skyK,
       new THREE.Vector3(sn[0], sn[1], sn[2]).multiplyScalar(700)));
     daySky.frustumCulled = false; daySky.renderOrder = 1;
@@ -1908,7 +2551,7 @@ async function build() {
   envSky = pmrem.fromEquirectangular(skyDay).texture;            /* the sky as it is: what the water mirrors */
   { const lit = skyLight(skyDay, LOOKS.day); envDay = pmrem.fromEquirectangular(lit.tex).texture; LOOKS.day.envI = lit.envI; lit.tex.dispose();
     envGold = pmrem.fromEquirectangular(lit.gold).texture; lit.gold.dispose(); }
-  const nsE = new THREE.Mesh(new THREE.SphereGeometry(50, 32, 16), nightSky.material);
+  const nsE = new THREE.Mesh(new THREE.SphereGeometry(50, 32, 16), nightEnvMat);
   const eN = envScene(nsE); eN.ground.material.color.setRGB(0.008, 0.009, 0.012);
   envNight = pmrem.fromScene(eN.s, 0, 0.1, 200).texture;
   pmrem.dispose();
@@ -1926,8 +2569,8 @@ async function build() {
   for (const l of LIGHTS) {
     if (l.type < 0) { l.ly = l.y; continue; }
     const f = lb.flames[fi++]; l.ly = f[1] + f[4] * 0.33; l.fx = f[0]; l.fz = f[2];
-    /* a torch on a wall: its light reckoned half a metre out from the flame, so the wall beside it is lit warm, not burnt white */
-    if (l.type === 2 || l.type === 4) { l.fx += l.nx * 0.5; l.fz += l.nz * 0.5; }
+    /* a torch on a wall: its light reckoned 0.9 m out from the flame, so the wall beside it is lit warm, not burnt white */
+    if (l.type === 2 || l.type === 4) { l.fx += l.nx * 0.9; l.fz += l.nz * 0.9; }
   }
   /* a soft glow in the night air round the small flames far off; none round a large fire (the owner's words on Phaistos's tripod:
      "remove the weird circle effect that is around the fire") */
@@ -1939,7 +2582,7 @@ async function build() {
     fs.forEach((f, i) => { gp[i * 3] = f[0]; gp[i * 3 + 1] = f[1] + f[4] * 0.3; gp[i * 3 + 2] = f[2]; });
     const gg = new THREE.BufferGeometry(); gg.setAttribute('position', new THREE.BufferAttribute(gp, 3));
     const pts = new THREE.Points(gg, new THREE.PointsMaterial({ map: glowTexture(), size, sizeAttenuation: true, transparent: true,
-      depthWrite: false, blending: THREE.AdditiveBlending, color: new THREE.Color(1.0, 0.86, 0.66), opacity: 0.6, fog: true }));
+      depthWrite: false, blending: THREE.AdditiveBlending, color: new THREE.Color(1.0, 0.86, 0.66), opacity: 0.32, fog: true }));
     pts.frustumCulled = false; pts.renderOrder = 5;
     glows.add(pts);
   });
@@ -1994,15 +2637,17 @@ function applyLook(l, quiet) {
   const L = LOOKS[l];
   if (people) people.look(l);
   nightSky.visible = l === 'night'; daySky.visible = l === 'day';
+  if (stars) stars.visible = l === 'night';
   scene.environment = l === 'day' ? envDay : envNight;
   scene.environmentIntensity = L.envI;
   scene.background = null;
   daySky.material.uniforms.uK.value = LOOKS.day.skyK;
   for (const w of waters) { w.material.envMap = l === 'day' ? envSky : envNight; w.material.envMapIntensity = l === 'day' ? LOOKS.day.skyK : L.envI; w.material.needsUpdate = true; }
+  riverLook(l);
   renderer.setClearColor(L.clear);
   sun.color.copy(L.col); sun.intensity = L.sunI;
   scene.fog.color.copy(composer ? L.fogLin : L.fog); scene.fog.density = L.fogD;
-  renderer.toneMappingExposure = L.exposure;
+  renderer.toneMappingExposure = L.exposure + (l === 'night' ? 64 : 0);      /* the curve reads the 64 as night (CustomToneMapping) */
   U.uNight.value = L.night;
   U.uAmb.value = l === 'day' ? qn('da', 0.55) : 0.004;
   /* what the sunlit walls throw back into the shade (warm by Day); by Night the moon's is too faint to count */
@@ -2056,21 +2701,32 @@ function placeShadow() {
   renderer.shadowMap.needsUpdate = true;
   placeScatter(true);
 }
-let palmAt = new THREE.Vector3(1e9, 0, 0), scatterAt = new THREE.Vector3(1e9, 0, 0);
+let palmAt = new THREE.Vector3(1e9, 0, 0), palmYaw = 0, scatterAt = new THREE.Vector3(1e9, 0, 0);
 function placePalms(force) {
-  if (!force && palmAt.distanceToSquared(W.pos) < 5 * 5) return;
-  palmAt.copy(W.pos);
-  const NEAR2 = (weak ? 55 : 80) ** 2;
-  const nn = palms.near.map(() => 0), ff = palms.far.map(() => 0);
-  palms.byV.forEach((list, v) => {
-    for (const i of list) {
-      const p = palms.P[i], dx = p[0] - W.pos.x, dz = p[2] - W.pos.z;
-      if (dx * dx + dz * dz < NEAR2) palms.near[v].setMatrixAt(nn[v]++, palms.pm[i]);
-      else palms.far[v].setMatrixAt(ff[v]++, palms.pm[i]);
-    }
-    palms.near[v].count = nn[v]; palms.far[v].count = ff[v];
-    palms.near[v].instanceMatrix.needsUpdate = true; palms.far[v].instanceMatrix.needsUpdate = true;
-  });
+  /* every palm near at hand in its full leaf, those across the square in a little over half of it, the far ones in one leaflet of
+     seven, each made wider; looked at again every few steps, or when the view turns. The far ones out of sight (behind, or well to
+     the side) are left out: their shadows never reach the ground in view, and they are most of the palms */
+  const turned = Math.abs(Math.atan2(Math.sin(W.yaw - palmYaw), Math.cos(W.yaw - palmYaw))) > 0.18;
+  if (!force && !turned && palmAt.distanceToSquared(W.pos) < 4 * 4) return;
+  palmAt.copy(W.pos); palmYaw = W.yaw;
+  const near2 = (weak ? 20 : 30) ** 2, mid2 = (weak ? 60 : 90) ** 2;
+  const vx = -Math.sin(W.yaw), vz = -Math.cos(W.yaw);
+  const half = Math.atan(Math.tan(THREE.MathUtils.degToRad(Math.max(W.fov, CFG.fovMax || W.fov)) / 2) * Math.max(1, camera.aspect)) + 0.35;
+  const cosMax = Math.cos(Math.min(Math.PI, half));
+  const nt = { near: palms.lift.map(() => 0), mid: palms.lift.map(() => 0), far: palms.lift.map(() => 0) }, nc = { near: 0, mid: 0, far: 0 };
+  for (let i = 0; i < palms.P.length; i++) {
+    const p = palms.P[i], dx = p[0] - W.pos.x, dz = p[2] - W.pos.z, d2 = dx * dx + dz * dz;
+    const lv = d2 < near2 ? 'near' : d2 < mid2 ? 'mid' : 'far';
+    if (lv === 'far' && (dx * vx + dz * vz) < cosMax * Math.sqrt(d2)) continue;
+    const v = palms.pv[i], c = palms.crown[lv];
+    palms.trunk[lv][v].setMatrixAt(nt[lv][v]++, palms.pm[i]);
+    c.setMatrixAt(nc[lv], palms.pm[i]); c.geometry.attributes.aLift.array[nc[lv]++] = palms.lift[v];
+  }
+  for (const lv of ['near', 'mid', 'far']) {
+    palms.trunk[lv].forEach((im, v) => { im.count = nt[lv][v]; im.instanceMatrix.needsUpdate = true; });
+    const c = palms.crown[lv];
+    c.count = nc[lv]; c.instanceMatrix.needsUpdate = true; c.geometry.attributes.aLift.needsUpdate = true;
+  }
 }
 function placeScatter(force) {
   if (!force && scatterAt.distanceToSquared(W.pos) < 30 * 30) return;
@@ -2119,8 +2775,10 @@ function pickLamps(force) {
     const moved = p.position.distanceToSquared(new THREE.Vector3(lx, l.ly, lz)) > 0.01;
     if (moved) { p.intensity = 0; p.position.set(lx, l.ly, lz); }
     p.color.setRGB(1.0, l.kind === 'lamp' ? 0.62 : 0.52, l.kind === 'lamp' ? 0.30 : 0.18);
-    p.distance = l.kind === 'brazier' ? 36 : 28;
-    p.userData.target = l.kind === 'brazier' ? 52 : l.kind === 'inside' ? 30 : 42;
+    /* 8.75: a pitch torch's light on a wall a metre off is several times the moon's on the street, not fifty times: at the old
+       strength (42) every torch burnt a white disc into the wall beside it */
+    p.distance = l.kind === 'brazier' ? qn('ld2', 26) : qn('ld1', 16);
+    p.userData.target = l.kind === 'brazier' ? qn('lb', 20) : l.kind === 'inside' ? qn('li', 10) : l.kind === 'lamp' ? qn('ll', 3) : qn('lt', 9);
   });
 }
 
@@ -2249,6 +2907,7 @@ function update(dt) {
   if (Math.abs(camera.fov - W.fov) > 0.005) { camera.fov = W.fov; camera.updateProjectionMatrix(); }
   if (busy) { placePalms(false); placeTrees(false); placeScatter(false); placeShadow(); pickLamps(false); }
   nightSky.position.copy(camera.position); daySky.position.copy(camera.position);
+  if (stars) { stars.position.copy(camera.position); stars.material.uniforms.uPx.value = renderer.getPixelRatio(); }
   return busy;
 }
 
@@ -2364,6 +3023,7 @@ let last = 0, lastDraw = 0, busyUntil = 0, dpr = DPR_MAX, gapSum = 0, gapN = 0, 
 function wake() { busyUntil = performance.now() + 600; if (!raf && mode === 'live' && !document.hidden) raf = requestAnimationFrame(frame); }
 function render() {
   U.uTime.value = performance.now() / 1000;
+  waterTick(U.uTime.value * U.uSway.value);
   UCT.value = clockFix ?? (reduce ? T0 : T0 + performance.now() / 1000);   /* the clouds keep still for those who ask for less motion */
   for (const p of pool) { const t = p.userData.target || 0; p.intensity += (t - p.intensity) * 0.12; }
   if (people && !weak && people.folk.length) {
