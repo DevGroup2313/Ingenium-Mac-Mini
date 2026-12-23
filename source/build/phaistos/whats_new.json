@@ -2,6 +2,14 @@
   "_about": "Phaistos's own What is new, newest first, in Phaistos's own words (it names no other app). make_phaistos.py puts it in place of the list the page it is made from carries, and makes nothing when the version it makes has no line here, or a line names a later version.",
   "lines": [
     [
+      "3.68",
+      "More of Phaistos now reads in your language: nearly 900 more lines in French, Haitian Creole, Spanish, Portuguese, Italian, Dutch and German. Among them are every screen of the sign-in and its ways back in (your password, your ten recovery words, your recovery key file and your computer's own sign-in), the sign-in card in Settings, the check that asks whether your ways back in are safe, the help panel and its What is this? key, the glossary and the tips, and common keys such as Cancel, Not now, Undo and Remove it. The help panel reads in full at the Some experience level; at New to this and Expert a few of its joined lines still show in English. The recovery key file keeps its English name. So that you can still find it, the words recovery key stay in English where a screen names the file."
+    ],
+    [
+      "3.68",
+      "On the Code page, the four idea keys under your app's name now read in your language. A press writes the key's words into the message box in your language, as the key shows them. Before, a press always wrote them in English."
+    ],
+    [
       "3.67",
       "On Home, the Write, Explain, Code and Plan keys in the message box now start your message in the language you chose. Before, they always started it in English."
     ],
