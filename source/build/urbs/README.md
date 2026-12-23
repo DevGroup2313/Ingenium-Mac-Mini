@@ -13,6 +13,34 @@ the Places, Day and Night keys in one small capsule.
 
 Ingenium 8.62 and Phaistos 3.56 (19 December 2026): the city is drawn on Apple's devices again. Its one material read 21 textures, and Apple's graphics chips give a material 16, so on a Mac, an iPhone or an iPad the material could not be made and the ground, the walls and the houses were not drawn (the owner saw only the water, the palms and the lamps). Eight of its surfaces now stand in one stack of pictures (a `DataArrayTexture`, its layers `L_PLA` to `L_WOOD`) and their normal maps in a second; the glazed brick keeps its own picture at full size. The material reads 8, and looks the same (checked against 8.61 from the same place: the paving, drawn wholly from the stacks, is the same to the pixel). If any of the city's materials still cannot be made on a device, its still picture is shown instead of a city with parts missing. Check any change for this: no material may read more than 16 textures.
 
+Ingenium 8.75 (23 December 2026), and Phaistos's own copy for its next release: the river, the palms and the sky by Night made real. The owner's words (19 December
+2026): "The water for the river looks really fake and synthetic, it does not look like real water with natural movement ... Please make
+the river look like a real moving river"; of the first answer, which made the water silty with scum by the quays: "The river just looks
+gross and dirty now, not better and more realistic. I am not a fan"; "The trees and trunk also look really fake and crappy and need to be
+fixed as well, not just the river"; and "The night sky looks a bit fake, please fix it."
+
+- The river: clean, clear water, its ripples a spectrum of wind-blown waves (Phillips's spectrum, as Tessendorf lays it out in
+  "Simulating Ocean Water", 2001) that tiles without a seam and holds no one wave the eye could pick out; it moves in gusts. Where the
+  river wets the quay, its steps, the boats and the far bank, they are simply darker, up to an uneven line, with no green and no slime.
+- The far bank: Babylon's western half behind its own quay, seen across the water through the haze (houses, a few windows lit by
+  Night, palms on the walk and in groves beyond, the far wall with its towers).
+- The palms: a real date palm, PlantCatalog's "Realistic HD Date palm (16/78)" (Sketchfab, CC BY 4.0, credited in the notices),
+  made ready by `tools/palm_plantcatalog.py`: a round trunk after the model's own girth at four heights, its bark laid as the model
+  lays it; the crown in three copies, every leaflet near at hand, a little over half of them across a square, one in seven far off
+  (in the two farther copies each leaflet one flat quad, 1.6 and 4.2 times as wide, so a crown across the river keeps its fullness).
+  The far palms out of view are not drawn. The palm crown's material reads four pictures and the trunk's two (with the shadows'
+  maps, well under sixteen); their shadows follow the sway.
+- The sky by Night (`tools/sky/night_sky.py`): every star a real one, from the Yale Bright Star Catalogue, with its own brightness and
+  colour; NASA's Milky Way (Deep Star Maps 2020) and moon (CGI Moon Kit); all set as they stood over the city about 575 BC. The night is
+  darkest overhead and blue-grey toward the horizon, the air round the moon holds its light, and a faint warmth from the lamps lies low
+  over the city.
+- The fires: iron fire baskets (cressets) on posts, fire bowls of fired clay, heavier brackets; a torch now lights the wall beside it
+  as a torch does, without the white disc its old strength burnt into the wall.
+- Cloth: awnings, bales and sails as linen and wool, the blues undyed linen and the reds and yellows faded.
+- No face of the city longer than 40 m: the quay and the riverside walk were laid as strips 2.3 km long in two faces each, and along
+  the quay's four-centimetre bevel the graphics chip placed them with too little precision, drawing a thin magenta line the river's
+  length. The viewer now halves such faces as it loads (`splitLong`), sharing each new point between the faces on either side.
+
 ## What is here
 
 - `web/src/urbs.js`: the city, drawn live with three.js (r187): walking and looking, the Places, Day and Night keys, the photographed
@@ -23,7 +51,9 @@ Ingenium 8.62 and Phaistos 3.56 (19 December 2026): the city is drawn on Apple's
   (`prep_trunk.py`: the palm trunk and the doors' planks; `prep_walls.py`: the lime wash and the paving).
 - `tools/torch_stands.py`: what holds each lamp (a pole, a stand, a bracket, or the tripod); `tools/mark_windows.py`: each window's own
   frame, so the wall's thickness is drawn round it.
-- `tools/sky/`: the photographed sky (an HDR photograph of a real sky, CC0) cut into a sky dome and cloud light maps.
+- `tools/sky/`: the photographed sky (an HDR photograph of a real sky, CC0) cut into a sky dome and cloud light maps. `tools/sky/night_sky.py`
+  (8.75): the stars, the Milky Way and the moon as they stood over Babylon about 575 BC.
+- `tools/palm_plantcatalog.py` (8.75): the date palm (PlantCatalog, CC BY 4.0) made ready for the web, in place of `lod_palms.py`.
 - `tools/pack_urbs.py`: packs the city as a folder of files (`--mode files`) or as one file for the apps (`--mode app`), with the
   Day and Night stills shown where 3D cannot be drawn.
 - `check/`: the checks run in a browser (Playwright): views by Day and by Night (`shot_real.js`, served by `serve2.sh` from the page
