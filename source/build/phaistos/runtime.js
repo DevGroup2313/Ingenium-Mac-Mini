@@ -500,10 +500,9 @@
      Day and by Night, while the top bar and the door show the cast Phi (renders/phi), in the chosen metal, with its own drawing by Night.
      The canvas is put away (design.css hides it, so the older picture never shows, even for a moment) and the cast Phi laid in its place;
      dressAll dresses it again as the theme or the metal turns, so it follows Auto at once. The name under it takes the door's polished
-     gold (design.css, 3.65): data-w carries the name for the polished face laid over the metal's thickness */
+     gold (design.css, 3.65), as one sharp face with nothing under it (the second copy of the word that once lay under it doubled every edge) */
   function colophonMark() {
     var f = D.getElementById("ingColophon"); if (!f) return;
-    var w = f.querySelector(".icol-word"), nm = w ? w.textContent.trim() : ""; if (w && nm && w.getAttribute("data-w") !== nm) w.setAttribute("data-w", nm);
     var cv = f.querySelector(":scope > .icol-seal"); if (!cv) return;
     var have = f.querySelector(":scope > .phx-col-phi"); if (have && have.nextElementSibling === cv) return;
     if (have) have.remove();

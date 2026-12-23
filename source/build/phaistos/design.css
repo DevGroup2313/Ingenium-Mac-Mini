@@ -2331,38 +2331,35 @@ html[data-phx-pal="blush"] body[data-theme="night"] .us-key,html[data-phx-pal="b
    filter, no half point outline. By Day its gold is the door's, deepened for a small name on a pale page (its lit band about 2 to 1, its
    body 3 to 1 and more, its foot line about 5 to 1); by Night it is the door's own Night gold. Each metal has its Day look and its Night
    look. The name stays still (only the door's title moves); its font and size are as they were. */
+/* 3.65, second look (23 December 2026). Her words, of the name made that way: "This is still blurry and unfocused." Found: the line of
+   deeper gold was a second copy of the word (a ::after) drawn two points higher than the word itself, so every letter was drawn twice,
+   one copy just above the other, which the eye reads as a picture out of focus; at the name's small size (19 points) a thickness cannot
+   show as depth, only as a double edge. The Phi above it kept a soft shadow about two points wide, a haze round its strokes, and so did
+   the Phi in the top bar. Now the name is a single face and nothing else: one polished gold, lit at the crown and deeper at the foot,
+   with no second copy, no outline, no shadow and no filter, so each letter has one clean edge. By Day its gold comes from the door's
+   deeper tones, so even the lit crown stands at more than 3 to 1 against the pale page (the body about 4 to 1, the foot about 6 to 1)
+   and no edge fades into the ground; by Night it is the door's own bright gold. Each metal keeps its own Day look and its own Night
+   look. Both Phis lose their soft shadow, and the top bar's name loses its hair line, for the same reason. Font, size and words are
+   as they were. */
 html body #ingColophon > .icol-seal:not(#phx-z){display:none !important}
 html body #ingColophon > .phx-col-phi:not(#phx-z){display:block;margin:0 auto 12px}
 html body #ingColophon .icol-word:not(#phx-z):not(#phx-y):not(#phx-x){--phx-own:1;--phx-keep:1;
-  --a0:#cf9a36;--a1:#e4bb5a;--a2:#c9932f;--a3:#b7811f;--a4:#b58125;--a5:#e6bd59;--a6:#a8761d;--t1:#c4922c;--t3:#8e6417;--t5:#9a6e1c;--ts:rgba(70,48,8,.22);--tk:#8e6417;--te:rgba(255,252,238,0);
+  --c0:#b0822a;--c1:#9e7020;--c2:#845b16;
   position:relative;display:inline-block;line-height:1.08;padding:1px 0 0;margin:0 auto;
-  background:none !important;-webkit-background-clip:border-box !important;background-clip:border-box !important;
-  color:var(--t3) !important;-webkit-text-fill-color:var(--t3) !important;-webkit-text-stroke:0 !important;filter:none !important;
-  transform:none !important;text-shadow:none !important}
-html body #ingColophon .icol-word:not(#phx-z):not(#phx-y):not(#phx-x)::after{--phx-own:1;--phx-keep:1;content:attr(data-w);position:absolute;left:0;top:0;margin-top:-1px;display:block;white-space:nowrap;pointer-events:none;
-  color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;-webkit-text-stroke:0;
-  background-image:linear-gradient(180deg,var(--a0) 0%,var(--a1) 30%,var(--a2) 54%,var(--a4) 74%,var(--a6) 100%);
-  background-size:100% 100%;background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text}
-/* each metal by Day and by Night: the door's own colours (design.css, 3.64) */
-html body[data-theme="night"] #ingColophon .icol-word:not(#phx-z):not(#phx-y):not(#phx-x){--phx-own:1;--phx-keep:1;
-  --a0:#f3d27b;--a1:#fff0c3;--a2:#efc35a;--a3:#c38d2a;--a4:#d6a23b;--a5:#f0ca68;--a6:#d7a545;--t1:#b98a2b;--t3:#a37622;--t5:#8b621b;--ts:rgba(2,8,20,.62);--tk:rgba(0,0,0,0);--te:rgba(255,238,190,.55)}
-html[data-phx-metal="champagne"] body:not([data-theme="night"]) #ingColophon .icol-word:not(#phx-z):not(#phx-y):not(#phx-x){--phx-own:1;--phx-keep:1;
-  --a0:#b2965c;--a1:#ceb378;--a2:#ad9056;--a3:#b09154;--a4:#9b7f48;--a5:#dfc996;--a6:#8e7744;--t1:#b39760;--t3:#776338;--t5:#8b7345;--ts:rgba(70,55,25,.2);--tk:#86703f;--te:rgba(255,253,244,0)}
-html[data-phx-metal="champagne"] body[data-theme="night"] #ingColophon .icol-word:not(#phx-z):not(#phx-y):not(#phx-x){--phx-own:1;--phx-keep:1;
-  --a0:#ead7a6;--a1:#fdf5e0;--a2:#e7d29f;--a3:#bb9e65;--a4:#ccb17b;--a5:#e9d5a5;--a6:#cfb57e;--t1:#ad9260;--t3:#977e52;--t5:#816b45;--ts:rgba(2,8,20,.62);--tk:rgba(0,0,0,0);--te:rgba(255,244,216,.5)}
-html[data-phx-metal="antique"] body:not([data-theme="night"]) #ingColophon .icol-word:not(#phx-z):not(#phx-y):not(#phx-x){--phx-own:1;--phx-keep:1;
-  --a0:#c48a33;--a1:#daa74e;--a2:#be842e;--a3:#aa7421;--a4:#aa7524;--a5:#dcae58;--a6:#9d6a21;--t1:#b6822b;--t3:#845a1a;--t5:#8a5f1c;--ts:rgba(75,45,8,.24);--tk:#83591a;--te:rgba(255,250,234,0)}
-html[data-phx-metal="antique"] body[data-theme="night"] #ingColophon .icol-word:not(#phx-z):not(#phx-y):not(#phx-x){--phx-own:1;--phx-keep:1;
-  --a0:#eec06a;--a1:#fde6b4;--a2:#e5b355;--a3:#b8802f;--a4:#ca953e;--a5:#e7bb65;--a6:#ce9b47;--t1:#b17f2c;--t3:#996d24;--t5:#815c1d;--ts:rgba(2,8,20,.62);--tk:rgba(0,0,0,0);--te:rgba(255,234,190,.5)}
-html[data-phx-metal="silver"] body:not([data-theme="night"]) #ingColophon .icol-word:not(#phx-z):not(#phx-y):not(#phx-x){--phx-own:1;--phx-keep:1;
-  --a0:#97907f;--a1:#b2ab9c;--a2:#928b7c;--a3:#9a9284;--a4:#827b6d;--a5:#d2ccc0;--a6:#746e62;--t1:#9f978a;--t3:#5d584e;--t5:#7b746a;--ts:rgba(40,40,40,.2);--tk:#6f695f;--te:rgba(255,255,255,0)}
-html[data-phx-metal="silver"] body[data-theme="night"] #ingColophon .icol-word:not(#phx-z):not(#phx-y):not(#phx-x){--phx-own:1;--phx-keep:1;
-  --a0:#e5e1d9;--a1:#fdfcf9;--a2:#dcd7cc;--a3:#a59d8f;--a4:#b7afa2;--a5:#dbd5ca;--a6:#bcb5a9;--t1:#978f83;--t3:#837c71;--t5:#6f6a60;--ts:rgba(2,8,20,.62);--tk:rgba(0,0,0,0);--te:rgba(255,255,255,.5)}
-/* 3.65: the top bar's name, crisp as well (her words, 23 December 2026: "the Phaistos title still looks really blurry and out of focus. It
-   lacks definition and sharpeness"). Its gold is unchanged; only its shadow changes, from a soft blur (1.2 to 1.4 pixels) round every
-   letter to one sharp hair line under it, in each look by Day and by Night, so the thin serifs keep a clean edge. */
-html body .phx-brandname:not(#phx-z):not(#phx-y):not(#phx-x){--phx-own:1;--phx-keep:1;filter:drop-shadow(0 1px 0 rgba(150,108,30,.2)) !important}
-html[data-phx-pal="sky"] body:not([data-theme="night"]) .phx-brandname:not(#phx-z):not(#phx-y):not(#phx-x){--phx-own:1;--phx-keep:1;filter:drop-shadow(0 1px 0 rgba(30,66,112,.16)) !important}
-html[data-phx-pal="blush"] body:not([data-theme="night"]) .phx-brandname:not(#phx-z):not(#phx-y):not(#phx-x){--phx-own:1;--phx-keep:1;filter:drop-shadow(0 1px 0 rgba(120,46,64,.15)) !important}
-html body[data-theme="night"] .phx-brandname:not(#phx-z):not(#phx-y):not(#phx-x){--phx-own:1;--phx-keep:1;filter:drop-shadow(0 1px 0 rgba(2,8,18,.72)) !important}
-html[data-phx-pal="blush"] body[data-theme="night"] .phx-brandname:not(#phx-z):not(#phx-y):not(#phx-x){--phx-own:1;--phx-keep:1;filter:drop-shadow(0 1px 0 rgba(18,2,3,.72)) !important}
+  background-image:linear-gradient(180deg,var(--c0) 0%,var(--c1) 52%,var(--c2) 100%) !important;background-size:100% 100% !important;
+  background-position:0 0 !important;background-repeat:no-repeat !important;-webkit-background-clip:text !important;background-clip:text !important;
+  color:transparent !important;-webkit-text-fill-color:transparent !important;-webkit-text-stroke:0 !important;filter:none !important;
+  transform:none !important;text-shadow:none !important;animation:none !important}
+html body #ingColophon .icol-word:not(#phx-z):not(#phx-y):not(#phx-x)::after{--phx-own:1;--phx-keep:1;content:none !important;display:none !important}
+/* each metal by Day (the door's deeper tones, so every edge stands clear of the pale page) and by Night (the door's own bright gold) */
+html body[data-theme="night"] #ingColophon .icol-word:not(#phx-z):not(#phx-y):not(#phx-x){--phx-own:1;--phx-keep:1;--c0:#f6da8c;--c1:#efc35a;--c2:#d6a23b}
+html[data-phx-metal="champagne"] body:not([data-theme="night"]) #ingColophon .icol-word:not(#phx-z):not(#phx-y):not(#phx-x){--phx-own:1;--phx-keep:1;--c0:#9a8052;--c1:#887046;--c2:#735f3a}
+html[data-phx-metal="champagne"] body[data-theme="night"] #ingColophon .icol-word:not(#phx-z):not(#phx-y):not(#phx-x){--phx-own:1;--phx-keep:1;--c0:#f5e8c4;--c1:#e7d29f;--c2:#ccb17b}
+html[data-phx-metal="antique"] body:not([data-theme="night"]) #ingColophon .icol-word:not(#phx-z):not(#phx-y):not(#phx-x){--phx-own:1;--phx-keep:1;--c0:#ab7726;--c1:#98661f;--c2:#7f5519}
+html[data-phx-metal="antique"] body[data-theme="night"] #ingColophon .icol-word:not(#phx-z):not(#phx-y):not(#phx-x){--phx-own:1;--phx-keep:1;--c0:#f5d08a;--c1:#e5b355;--c2:#ca953e}
+html[data-phx-metal="silver"] body:not([data-theme="night"]) #ingColophon .icol-word:not(#phx-z):not(#phx-y):not(#phx-x){--phx-own:1;--phx-keep:1;--c0:#89837a;--c1:#78726a;--c2:#625e58}
+html[data-phx-metal="silver"] body[data-theme="night"] #ingColophon .icol-word:not(#phx-z):not(#phx-y):not(#phx-x){--phx-own:1;--phx-keep:1;--c0:#f2f0eb;--c1:#dcd7cc;--c2:#b7afa2}
+/* the Phi at the foot of the page and the Phi in the top bar: no soft shadow round their strokes, in every look */
+html body #ingColophon > .phx-col-phi:not(#phx-z) .phx-gold-img:not(#phx-y),html body .ph-brand > .phx-gold-logo:not(#phx-z) .phx-gold-img:not(#phx-y){--phx-own:1;--phx-keep:1;filter:none !important}
+/* the top bar's name: its gold unchanged, with nothing under or round its letters (the hair line of the first look doubled their foot) */
+html body .phx-brandname:not(#phx-z):not(#phx-y):not(#phx-x){--phx-own:1;--phx-keep:1;filter:none !important}
