@@ -1175,7 +1175,10 @@ function engOpen(q){if(!ENG||!ewrap)return;try{ENG.show(ewrap,q||"");}catch(e){}
 function engShow(q){if(!engOk())return;showTab(addInt("engine").id);if(q)engOpen(String(q));}
 function engine(e){if(!e||typeof e.ok!=="function"||typeof e.show!=="function"||!e.name)return false;ENG=e;if(sec)paint();return true;}
 /* a link the engine opens: in a tab here, its tracking marks taken off; where there is no tab host, in the device's own browser */
-function openFrom(u){var s2=safe(u);if(!s2)return false;if(!hostable()){apart(clean(s2,false));return true;}openUrl(s2,{});return true;}
+function openFrom(u,o){var s2=safe(u);if(!s2)return false;if(!hostable()){apart(clean(s2,false));return true;}openUrl(s2,{private:!!(o&&o.private)});return true;}
+/* Clavis 208 (23 December 2026): a fare site, an airline or a train that Clavis's Travel opens privately comes to a private tab here,
+   where the tab host has them (openFrom's private, as openUrl's); canPrivate says whether it has them */
+function canPrivate(){return NATIVE&&!!FEAT.private;}
 
 /* ---------- in view, and out of it ---------- */
 function seen(){var on=!!(sec&&sec.classList.contains("active"));if(on===VIS)return;VIS=on;
@@ -1227,7 +1230,7 @@ W.IngBrowser={open:function(u){try{W.go("browser");}catch(e){}return openUrl(u,{
   /* 8.23 */
   show:showTab,close:closeTab,clean:function(u){return clean(u,true);},reopenLast:reopenLast,last:function(){return lastLeft();},customise:function(){var b=sec&&sec.querySelector(".nt-custom");if(b)customise(b);},
   read:{list:function(){return DATA.read.slice();},toggle:readToggle,has:isRead},
-  engine:engine,engineShow:engShow,engineOk:engOk,openFrom:openFrom,night:night};
+  engine:engine,engineShow:engShow,engineOk:engOk,openFrom:openFrom,canPrivate:canPrivate,night:night};
 })();
 ;try{window.__ingParts["p428"]="running";}catch(_){}
 </script>

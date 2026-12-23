@@ -80,16 +80,20 @@ function onload(){if(!frame)return;var cw=null;try{cw=frame.contentWindow;if(!cw
   if(pend){var q=pend;pend=null;search(q);}}
 /* what the browser lends Clavis: its links to a tab here, and the app's Day or Night (Clavis's own bridge, as on its tablet) */
 function out(u){var b=B();return !!(b&&b.openFrom&&b.openFrom(u));}
+/* Clavis 208 (23 December 2026): Travel opens fare sites, airlines and trains in private tabs, which keep nothing; here, in the
+   browser's own private tabs, where its tab host has them. Clavis asks through its bridge (browsePrivate, canPrivate), as on its tablet. */
+function canPriv(){var b=B();try{return !!(b&&typeof b.canPrivate==="function"&&b.canPrivate());}catch(e){return false;}}
+function outP(u){var b=B();return canPriv()&&!!(b.openFrom&&b.openFrom(u,{private:true}));}
 function lend(cw){
   /* the computer app's own bridge is the browser's alone: Clavis in its frame never greets the app's tab host itself (it would open a
      browser of its own inside this one); it lends its links to this one instead. Done as the frame's page finishes opening, before
      Clavis's own greeting runs (Clavis src/tabs.js waits for its load, then a moment) */
   try{delete cw.pywebview;}catch(e){}try{Object.defineProperty(cw,"pywebview",{configurable:false,get:function(){return undefined;},set:function(){}});}catch(e){}
-  try{cw.CarpeNative={browse:function(u){return out(u);},openUrl:function(u){out(u);},isNight:function(){return night();}};}catch(e){}
+  try{cw.CarpeNative={browse:function(u){return out(u);},browsePrivate:function(u){return outP(u);},canPrivate:function(){return canPriv();},openUrl:function(u){out(u);},isNight:function(){return night();}};}catch(e){}
   /* every link to another site, wherever Clavis draws it, comes to a tab of the browser, whatever Clavis's own build does with it (a copy
      older than Clavis 139 opened its links in place), and so does a page Clavis would open in a window of its own */
   try{cw.document.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0)return;var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a||a.hasAttribute("download"))return;
-      var href=a.getAttribute("href")||"";if(!/^https?:\/\//i.test(href))return;e.preventDefault();e.stopPropagation();out(href);},true);}catch(e){}
+      var href=a.getAttribute("href")||"";if(!/^https?:\/\//i.test(href))return;e.preventDefault();e.stopPropagation();if(a.getAttribute("data-private")==="1"&&outP(href))return;out(href);},true);}catch(e){}
   try{cw.open=function(u){if(u&&/^https?:\/\//i.test(String(u)))out(String(u));return null;};}catch(e){}
   try{var f=cw.document.getElementById("fabs");if(f)f.style.setProperty("display","none","important");}catch(e){}
   own(cw);dress();}
