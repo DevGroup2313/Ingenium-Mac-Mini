@@ -228,7 +228,7 @@ function sentences(t){return String(t||"").match(/[^.!?]+(?:[.!?]+["'”)]*|$)\s
 /* a live line for screen readers: what changed, said once */
 var live=null;
 function announce(msg){try{if(!live){live=mk("div","ih-sr",null,{id:"ihLive",role:"status","aria-live":"polite"});D.body.appendChild(live);}
-  live.textContent="";setTimeout(function(){live.textContent=msg;},40);}catch(e){}}
+  live.textContent="";setTimeout(function(){if(Array.isArray(msg)){live.textContent="";msg.forEach(function(x){if(x)live.appendChild(D.createTextNode(x));});}else live.textContent=msg;},40);}catch(e){}}
 
 /* ---------- the level ---------- */
 var ORDER=["new","some","expert"];
@@ -739,7 +739,11 @@ function entryOf(n){for(var i=0;i<WHAT.length;i++){try{if(n.matches(WHAT[i][0]))
 function labelOf(n){if(!n)return "";var t=n.getAttribute("aria-label")||n.getAttribute("title")||n.getAttribute("placeholder")||"";
   if(!t&&n.id){try{var l=D.querySelector('label[for="'+n.id+'"]');if(l)t=l.textContent;}catch(e){}}
   if(!t&&n.closest("label"))t=n.closest("label").textContent;if(!t)t=n.textContent||"";return String(t).replace(/\s+/g," ").trim().slice(0,70);}
-function wordsOf(e,lv){var t=e[2];if(lv==="expert")return firstSentence(t)+(e[4]?" "+e[4]:"");if(lv==="new"&&e[3])return t+" "+e[3];return t;}
+/* 8.75 (23 December 2026): a line joined from parts (the plainer sentence for someone new, the shortcut for an expert) is written as its
+   parts, each its own text, so the language chosen reads each part on its own. Joined into one text, the line matched no translation and
+   stayed in English at those two levels, though each part was translated. The line spoken for screen readers is written the same way. */
+function wordsList(e,lv){var t=e[2];if(lv==="expert")return e[4]?[firstSentence(t)," ",e[4]]:[firstSentence(t)];if(lv==="new"&&e[3])return [t," ",e[3]];return [t];}
+function parts(tag,cls,list,attrs){var n=mk(tag,cls,null,attrs);list.forEach(function(x){if(x)n.appendChild(D.createTextNode(x));});return n;}
 /* the deepest control with an explanation; a control without one inside an explained part says what part it sits in */
 function match(target){
   /* 6.7: a drop-down drawn by modules/r172.js stands for its select, whose help this is */
@@ -771,7 +775,7 @@ function fill(k){cur=k;var P=helpFor(k),lv=lvNow(),body=$i("ihBody");$i("ihTitle
   body.appendChild(mk("h3",null,"How help speaks to you"));body.appendChild(levelGroup("Your level for help and the tour"));
   body.appendChild(mk("p","ih-lvcap"));
   body.appendChild(mk("h3",null,"What it is for"));
-  body.appendChild(mk("p",null,lv==="expert"?firstSentence(P.what):P.what+(lv==="new"&&P.plain?" "+P.plain:"")));
+  body.appendChild(parts("p",null,lv==="expert"?[firstSentence(P.what)]:lv==="new"&&P.plain?[P.what," ",P.plain]:[P.what]));
   if(P.dos&&P.dos.length){body.appendChild(mk("h3",null,lv==="expert"?"What people do here":"What most people do here"));var ol=mk("ol","ih-dos");
     P.dos.forEach(function(d){var li=mk("li"),b=key(null,"ih-do");b.appendChild(mk("span","ih-dt",d[0]));if(lv!=="expert")b.appendChild(mk("span","ih-dd",d[1]));
       b.appendChild(mk("span","ih-show","Show me",{"aria-hidden":"true"}));b.setAttribute("aria-label",d[0]+". "+d[1]+" Press to show it on the page.");
@@ -784,7 +788,7 @@ function fill(k){cur=k;var P=helpFor(k),lv=lvNow(),body=$i("ihBody");$i("ihTitle
   body.appendChild(keys);
   /* every control on this page that has an explanation, each one opening its words in place */
   var list=controlsHere(k);if(list.length){var det=mk("details","ih-ctls"),sm=mk("summary",null,"Every control here, explained ("+list.length+")");det.appendChild(sm);
-    list.forEach(function(h,j){var wrap=mk("div","ih-ctl"),b=key(h.e[1],"sm",{"aria-expanded":"false","aria-controls":"ihCtl"+j}),t=mk("p","ih-ctl-t",wordsOf(h.e,lv),{id:"ihCtl"+j});t.hidden=true;
+    list.forEach(function(h,j){var wrap=mk("div","ih-ctl"),b=key(h.e[1],"sm",{"aria-expanded":"false","aria-controls":"ihCtl"+j}),t=parts("p","ih-ctl-t",wordsList(h.e,lv),{id:"ihCtl"+j});t.hidden=true;
       b.addEventListener("click",function(){var open=t.hidden;t.hidden=!open;b.setAttribute("aria-expanded",open?"true":"false");if(open)ring(h.el,true);});
       wrap.appendChild(b);wrap.appendChild(t);det.appendChild(wrap);});
     det.appendChild(mk("p","ih-note","The top bar, the side list and the side buttons are explained the same way: press What is this?, then press them."));body.appendChild(det);}
@@ -828,7 +832,7 @@ function closeBubble(quiet){if(!bubble||bubble.hidden)return;bubble.hidden=true;
   if(!quiet&&f&&f.focus&&D.contains(f)&&f.matches(INTERACTIVE))try{f.focus({preventScroll:true});}catch(e){}}
 function showBubble(n,e,byKey){if(!bubble){bubble=mk("div",null,null,{id:"ihBubble",role:"dialog","aria-labelledby":"ihBubT","aria-describedby":"ihBubP"});bubble.hidden=true;D.body.appendChild(bubble);}
   var lv=lvNow();bubble.innerHTML="";bubble.appendChild(mk("div","ih-eye","What is this?"));bubble.appendChild(mk("h4",null,e[1],{id:"ihBubT"}));
-  bubble.appendChild(mk("p",null,wordsOf(e,lv),{id:"ihBubP"}));
+  bubble.appendChild(parts("p",null,wordsList(e,lv),{id:"ihBubP"}));
   var ks=mk("div","ih-keys"),again=key("Explain another","sm"),done=key("Close","sm pri");
   again.addEventListener("click",function(){closeBubble(true);startAsk();});done.addEventListener("click",function(){closeBubble();});ks.appendChild(again);ks.appendChild(done);bubble.appendChild(ks);
   bubbleFor=n;bubble.hidden=false;ring(n,false);
@@ -837,7 +841,7 @@ function showBubble(n,e,byKey){if(!bubble){bubble=mk("div",null,null,{id:"ihBubb
   if(top+bh>vh-12)top=r.top-bh-12;if(top<12)top=Math.max(12,Math.min(vh-bh-12,r.top+12));
   bubble.style.left=Math.round(left)+"px";bubble.style.top=Math.round(top)+"px";
   bubble.classList.remove("lively");if(lively()){void bubble.offsetWidth;bubble.classList.add("lively");}
-  announce(e[1]+". "+wordsOf(e,lv));try{(byKey?done:again).focus({preventScroll:true});}catch(_){}}
+  announce([e[1],". "].concat(wordsList(e,lv)));try{(byKey?done:again).focus({preventScroll:true});}catch(_){}}
 /* while asking, a press reaches no control: it is caught before anything else hears it */
 function swallow(ev){if(!asking||mine(ev.target))return;ev.preventDefault();ev.stopPropagation();if(ev.stopImmediatePropagation)ev.stopImmediatePropagation();}
 ["pointerdown","mousedown","pointerup","mouseup","dblclick","contextmenu"].forEach(function(t){W.addEventListener(t,swallow,true);});

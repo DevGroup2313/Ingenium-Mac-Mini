@@ -2,6 +2,30 @@
   "_about": "Phaistos's own What is new, newest first, in Phaistos's own words (it names no other app). make_phaistos.py puts it in place of the list the page it is made from carries, and makes nothing when the version it makes has no line here, or a line names a later version.",
   "lines": [
     [
+      "3.69",
+      "The guided tour now reads in your language: all 87 of its cards, their titles, the chapter names and the lines between chapters, in French, Haitian Creole, Spanish, Portuguese, Italian, Dutch and German. At the Expert level, the short version of each card reads in your language too."
+    ],
+    [
+      "3.69",
+      "The help panel now reads in full in your language at every level. At New to this and at Expert, a line made of two parts was joined into one, and so it stayed in English. Each part is now written on its own, and each part reads in your language. Seventeen help lines had no translation in any language: on Code, Ingenia, Vocatio and the training cards. They now read in your language too, and so does Ingenia's Not sorted yet card, which one of them names."
+    ],
+    [
+      "3.69",
+      "Ask for sources in Spanish, Portuguese, Italian, Dutch or German, and Phaistos now hears it, as it already did in English, French and Haitian Creole: con fuentes, com fontes, con fonti, met bronnen or mit Quellen, for example. Before, only English words such as sources brought citations in those five languages."
+    ],
+    [
+      "3.69",
+      "More keys read in your language: Bring it up to date on Ingenia; the profile chips and the Draft an email for me key on Vocatio; the Just start chip on Vesta while its timer runs; the Environment, Outputs and Background tasks headings of a Code session; the words built in and installed on Mentes; and the Try it and save step of the builder that makes an AI of your own."
+    ],
+    [
+      "3.69",
+      "In French, the Just start key now has one name everywhere, Juste commencer, as on Vesta's own key. The tour also names Vesta's Done key as the key itself reads: Fait."
+    ],
+    [
+      "3.69",
+      "Keys named Clear now say what they do in every language: Effacer, Efase, Borrar, Limpar, Cancella, Wissen or Löschen. Before, they read as the sound level of the same English name (Clair in French, for example), which describes a sound and not a key that empties a field. The sound level beside the sliders still reads as before."
+    ],
+    [
       "3.68",
       "More of Phaistos now reads in your language: nearly 900 more lines in French, Haitian Creole, Spanish, Portuguese, Italian, Dutch and German. Among them are every screen of the sign-in and its ways back in (your password, your ten recovery words, your recovery key file and your computer's own sign-in), the sign-in card in Settings, the check that asks whether your ways back in are safe, the help panel and its What is this? key, the glossary and the tips, and common keys such as Cancel, Not now, Undo and Remove it. The help panel reads in full at the Some experience level; at New to this and Expert a few of its joined lines still show in English. The recovery key file keeps its English name. So that you can still find it, the words recovery key stay in English where a screen names the file."
     ],

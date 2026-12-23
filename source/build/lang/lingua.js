@@ -45,6 +45,12 @@
      always did. The place is looked up only for a word that has such a reading, so the rest of the page costs nothing more */
   var CXSEL = '.nav-btn[data-page],.grp-label,h1.page-title,.tour-entry-chap,.hx-key,.dp-label,[data-lang-cx="page"]', CXK = false;
   function cxOf(el) { if (typeof el === "string") return el; try { return el && el.nodeType === 1 && el.closest(CXSEL) ? "page" : ""; } catch (e) { return ""; } }
+  /* 8.75 (23 December 2026): a word that names a key may also describe something, as "Clear" empties a field on a key and is a sound's
+     level beside a slider. A language holds the key's reading as "key|<the English word>" in its x; the word reads so on a key (and in a
+     key's own tooltip or spoken name), and as it always did everywhere else. As for a page's name, the place is looked up only for a word
+     that has such a reading */
+  var KXSEL = 'button,[role="button"],[role="menuitem"],input[type="button"],input[type="submit"],input[type="reset"]', KXK = false;
+  function onKey(el) { if (typeof el === "string") return el === "key"; try { return !!(el && el.nodeType === 1 && el.closest(KXSEL)); } catch (e) { return false; } }
   /* a sentence ends at a block; any other element inside it (bold words, a link, a key, an icon, a line break) keeps its place */
   var BLOCK = { DIV: 1, P: 1, UL: 1, OL: 1, LI: 1, TABLE: 1, TBODY: 1, THEAD: 1, TFOOT: 1, TR: 1, TD: 1, TH: 1, SECTION: 1, ARTICLE: 1, HEADER: 1,
     FOOTER: 1, NAV: 1, ASIDE: 1, MAIN: 1, H1: 1, H2: 1, H3: 1, H4: 1, H5: 1, H6: 1, FORM: 1, FIELDSET: 1, DETAILS: 1, SUMMARY: 1, DL: 1, DT: 1,
@@ -62,11 +68,12 @@
   /* {w}: a person's own words in a line (a name they gave), kept exactly as written and never looked up */
   var PH = { "#": "(\\d+(?:[.,:\\u00a0\\u202f]\\d+)*)", n: "(\\d{1,3}(?:,\\d{3})*(?:\\.\\d+)?|\\d+(?:\\.\\d+)?)", s: "(.+?)", w: "(.+?)", l: "(.+?)", q: "([\\u201c\"\\u2018'][^\\u201d\"\\u2019]*[\\u201d\"\\u2019'])", d: null, t: "(\\d{1,2}:\\d{2}(?:\\s?[AaPp]\\.?[Mm]\\.?)?|\\d{1,2}\\s?[AaPp]\\.?[Mm]\\.?)" };
   function load(c) {
-    DATA = null; X = {}; G = {}; GS = []; SK = {}; PB = {}; PS = {}; PA = []; CACHE = new Map(); MISS = {}; CXK = false;
+    DATA = null; X = {}; G = {}; GS = []; SK = {}; PB = {}; PS = {}; PA = []; CACHE = new Map(); MISS = {}; CXK = false; KXK = false;
     if (c === "en") return;
     var d = read(c); if (!d) return;
     DATA = d; X = d.x || {}; G = d.g || {};
     CXK = Object.keys(X).some(function (k) { return k.indexOf("page|") === 0; });
+    KXK = Object.keys(X).some(function (k) { return k.indexOf("key|") === 0; });
     /* a sentence in pieces whose numbers change (a count, a size) is found by its shape, as a line is */
     GS = [];
     Object.keys(G).forEach(function (en) { if (!/\{[#n]\d*\}/.test(en)) return; var names = [];
@@ -219,6 +226,7 @@
     if (CUR === "en" || !DATA) return null;
     var k = norm(s); if (!k || !/[A-Za-z]{2}/.test(k)) return null;
     if (cx && CXK) { var rc = X["page|" + k]; if (rc != null && cxOf(cx) === "page") return appOut(rc); }
+    if (cx && KXK) { var rk = X["key|" + k]; if (rk != null && onKey(cx)) return appOut(rk); }
     if (PRE) { try { var p = norm(PRE(k)); if (p !== k) { var rp = look(p, 0); if (rp != null) return appOut(rp); k = p; } } catch (e) {} }
     var r = look(k, 0);
     if (r == null) MISS[k] = (MISS[k] || 0) + 1;
