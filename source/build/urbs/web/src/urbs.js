@@ -12,6 +12,7 @@ import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { N8AOPass } from 'n8ao';
+import { makePeople } from './people.js';
 
 THREE.Mesh.prototype.raycast = acceleratedRaycast;
 
@@ -1553,9 +1554,65 @@ const UCT = { value: 0 };                                           /* the cloud
 let renderer, scene, camera, sun, skyDay, daySky, nightSky, water, glows, flamesM, tripodsG = null, envDay, envNight, envSky, envGold, raf = 0;
 const T0 = Q.has('ct') ? qn('ct', 0) : Math.random() * 6400;      /* the clouds' clock starts at a moment of its own each visit */
 let clockFix = null;
+let people = null;                 /* the townspeople (people.js), made once the scene is */
+let peopleShadeAt = 0;
 const chunks = [], pool = [], waters = [];
 let LIGHTS = [], palms = null, scatters = [], plantsXZ = [], trees = [];
 const shadowAt = new THREE.Vector3(1e9, 0, 0);
+
+/* ---------------------------------------------------------------- the townspeople
+   Real people photographed in 3D (Renderpeople's scans, shared on Sketchfab under CC BY 4.0), dressed as Herodotus says the
+   Babylonians dressed (1.195: a linen tunic to the feet, a woollen tunic over it, a small white cloak, a turban, shoes of their
+   country), fitted with a skeleton and moved by recorded human movement (people.js). The page brings their figures
+   (window.URBS_PEOPLE: each a GLB in base64); a check may bring them from a folder instead (?people=<folder URL>). They stand where
+   people stand in a street: by the doors and along the house fronts, in twos, and walking its length. */
+/* who stands where (three's x and z; yaw turns a person to face (sin yaw, cos yaw)); a walker goes round its path at its own pace.
+   The Processional Way here runs north to the Ishtar Gate between house fronts some 67 m apart. */
+const CAST = [
+  /* a man and a woman in talk, a little ahead on the left of the way */
+  { who: 'eric', x: -62.0, z: -178.4, yaw: Math.PI / 2 - 0.35, clip: 'talk', t: 0.4 },
+  { who: 'sophia', x: -60.85, z: -178.65, yaw: -Math.PI / 2 + 0.35, clip: 'listen', t: 1.6 },
+  /* two men by the palms on the right, one telling, one listening */
+  { who: 'nathan', x: -36.2, z: -184.0, yaw: -Math.PI / 2 + 0.5, clip: 'talk', t: 2.1 },
+  { who: 'manuel', x: -37.25, z: -183.3, yaw: Math.PI / 2 + 0.6, clip: 'listen', t: 0.9 },
+  /* two women at the corner of the street on the left, near the gate */
+  { who: 'carla', x: -78.5, z: -196.5, yaw: 0.8, clip: 'talk', t: 1.1 },
+  { who: 'claudia', x: -77.7, z: -195.6, yaw: -2.3, clip: 'listen', t: 2.7 },
+  /* walking the way, to the gate and back */
+  { who: 'sophia', path: [[-50.5, -150], [-50.5, -204], [-47.5, -207], [-47.5, -150]], clip: 'walk', s: 30 },
+  { who: 'nathan', path: [[-66, -146], [-66, -206], [-69, -209], [-69, -146]], clip: 'walk', s: 85 },
+  { who: 'carla', path: [[-42, -152], [-42, -200], [-39, -203], [-39, -152]], clip: 'walk', s: 10, rate: 0.95 },
+  /* a man waiting by the house front on the right */
+  { who: 'eric', x: -27.5, z: -170.5, yaw: -Math.PI / 2 - 0.3, clip: 'idle', t: 1.7 },
+];
+async function placePeople() {
+  const src = window.URBS_PEOPLE || null, base = Q.get('people');
+  if ((!src && !base) || !people) return;
+  const bufs = {}, pace = Object.assign({}, src && src.pace);
+  const get = who => {
+    if (base) return base.replace(/\/?$/, '/') + who + '.glb';
+    if (!bufs[who]) {
+      const b = atob(src.glb[who]); const u = new Uint8Array(b.length);
+      for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+      bufs[who] = u.buffer;
+    }
+    return bufs[who];
+  };
+  if (base) {                                              /* each figure's note gives its walk's pace */
+    for (const who of new Set(CAST.map(c => c.who))) {
+      try { const n = await (await fetch(base.replace(/\/?$/, '/') + who + '.json')).json(); pace[who] = (n.clips.walk && n.clips.walk.pace) || 0; } catch (e) { /* not there */ }
+    }
+  }
+  for (const c of CAST) {
+    if (!base && !(src.glb && src.glb[c.who])) continue;
+    if (base && pace[c.who] === undefined) continue;
+    try { await people.add({ ...c, pace: pace[c.who] || 1, src: get(c.who) }); } catch (e) { console.warn('urbs: a person could not be placed', c.who, e); }
+    await nextFrame();
+  }
+  if (reduce) people.hold(true);                          /* for those who ask for less motion they stand still */
+  renderer.shadowMap.needsUpdate = true;
+  if (mode === 'live') { render(); wake(); }
+}
 
 async function build() {
   progress(0.04, 'Opening the city');
@@ -1574,6 +1631,7 @@ async function build() {
   const ANISO = Math.min(weak ? 8 : 16, renderer.capabilities.getMaxAnisotropy());
 
   scene = new THREE.Scene();
+  people = makePeople({ scene, groundAt });
   scene.fog = new THREE.FogExp2(0xffffff, 0.001);
   camera = new THREE.PerspectiveCamera(CFG.fov, innerWidth / innerHeight, 0.3, 6000);
   camera.rotation.order = 'YXZ';
@@ -1928,11 +1986,13 @@ async function build() {
   veil.classList.add('gone');
   showHint();
   wake();
+  placePeople();
 }
 
 /* ---------------------------------------------------------------- Day and Night */
 function applyLook(l, quiet) {
   const L = LOOKS[l];
+  if (people) people.look(l);
   nightSky.visible = l === 'night'; daySky.visible = l === 'day';
   scene.environment = l === 'day' ? envDay : envNight;
   scene.environmentIntensity = L.envI;
@@ -2144,6 +2204,7 @@ function step(dt) {
 }
 function update(dt) {
   let busy = false;
+  if (people) people.update(dt, W.pos);
   const k = 1 - Math.exp(-dt * 14);
   if (keys.has('arrowleft') || keys.has('q')) { W.tYaw += dt * 1.5; busy = true; }
   if (keys.has('arrowright') || keys.has('e')) { W.tYaw -= dt * 1.5; busy = true; }
@@ -2305,6 +2366,10 @@ function render() {
   U.uTime.value = performance.now() / 1000;
   UCT.value = clockFix ?? (reduce ? T0 : T0 + performance.now() / 1000);   /* the clouds keep still for those who ask for less motion */
   for (const p of pool) { const t = p.userData.target || 0; p.intensity += (t - p.intensity) * 0.12; }
+  if (people && !weak && people.folk.length) {
+    const t = performance.now();
+    if (t - peopleShadeAt > 66 && people.near(W.pos, 70)) { renderer.shadowMap.needsUpdate = true; peopleShadeAt = t; }
+  }
   if (composer) composer.render(); else renderer.render(scene, camera);
   if (NOPURPLE) noPurplePass();
 }
@@ -2411,6 +2476,37 @@ window.__urbs = {
   ground: (x, z) => groundAt(x, 120, z, 140),
   look: setLook,
   clock(t) { clockFix = t; if (mode === 'live') render(); },
+  /* for checks: townspeople added, held still at their own times, and the frame drawn again */
+  people: { add: p => people.add(p).then(() => { render(); return people.folk.length; }), hold: on => { people.hold(on); render(); },
+            step: dt => { people.step(dt); render(); }, clear: () => people.clear(), count: () => people.folk.length,
+            /* for checks: one person's garment as drawn (its shapes and its skeleton applied), its points in the city's metres */
+            shape(i, name) {
+              const f = people.folk[i]; if (!f) return null;
+              let m = null; f.o.updateMatrixWorld(true);
+              f.o.traverse(o => { if (!m && o.isMesh && (o.name === name || (o.material && o.material.name === name))) m = o; });
+              if (!m) return null;
+              const g = m.geometry, n = g.attributes.position.count, v = new THREE.Vector3(), pos = new Array(n * 3);
+              for (let k = 0; k < n; k++) { m.getVertexPosition(k, v); v.applyMatrix4(m.matrixWorld); pos[k * 3] = v.x; pos[k * 3 + 1] = v.y; pos[k * 3 + 2] = v.z; }
+              /* and the normal the shader starts from (before the skeleton turns it): the rest normal plus each shape's change, weighted */
+              const nrm = new Array(n * 3), MN = g.morphAttributes.normal || [], inf = m.morphTargetInfluences || [], u = new THREE.Vector3();
+              for (let k = 0; k < n; k++) {
+                v.fromBufferAttribute(g.attributes.normal, k);
+                for (let j = 0; j < MN.length; j++) if (inf[j]) v.addScaledVector(u.fromBufferAttribute(MN[j], k), inf[j]);
+                v.normalize(); nrm[k * 3] = v.x; nrm[k * 3 + 1] = v.y; nrm[k * 3 + 2] = v.z;
+              }
+              return { n, pos, nrm, index: g.index ? Array.from(g.index.array) : null, infl: m.morphTargetInfluences ? Array.from(m.morphTargetInfluences) : null,
+                       names: Object.keys(m.morphTargetDictionary || {}), mat: m.material.name, side: m.material.side, vc: !!m.material.vertexColors,
+                       normals: !!(g.morphAttributes.normal && g.morphAttributes.normal.length), relative: g.morphTargetsRelative };
+            } },
+  draw: () => render(),
+  /* for checks: the nearest wall or floor along a ray from o in the direction d (distance, point and the face's normal) */
+  ray(o, d, far) {
+    const r = new THREE.Raycaster(new THREE.Vector3(...o), new THREE.Vector3(...d).normalize(), 0, far || 30); r.firstHitOnly = true;
+    const hits = r.intersectObjects(chunksAt(o[0], o[2], far || 30), false).sort((a, b) => a.distance - b.distance);
+    if (!hits.length) return null;
+    const h = hits[0], n = h.face ? h.face.normal.clone().transformDirection(h.object.matrixWorld) : null;
+    return { d: h.distance, p: h.point.toArray(), n: n && n.toArray() };
+  },
 };
 
 build().catch(e => { console.warn('urbs: live start failed', e); useStill('none'); });

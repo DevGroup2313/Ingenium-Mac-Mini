@@ -1,6 +1,6 @@
 """Assemble the walkable Babylon's page (Urbs).
 
-python3 -I pack_urbs.py --mode files|app --out DIR [--stills DIR] [--grade nopurple]
+python3 -I pack_urbs.py --mode files|app --out DIR [--stills DIR] [--grade nopurple] [--people DIR]
 
 files : DIR/index.html with the code in it and DIR/data/ beside it (the city's buffers gzipped as .dat, its textures, its stills),
         for a preview whose files are published with it; the page keeps only what a frame gives (no doctype, html, head or body)
@@ -13,6 +13,10 @@ app   : one whole document, DIR/babylon_urbs_app.html, everything inside it (buf
         it and the softened edges included). Its textures are only ever seen through that grade. Its stills, shown as they are, are
         the ones drawn with the grade (DIR/still_day.png and still_night.png, from ?grade=nopurple), graded again here and kept
         without loss (WebP), since saving a JPEG stirs a dark navy across purple's edge; the app's own check must find none in them.
+
+--people DIR: the townspeople, each a GLB (its figure, skeleton and loops, packed with meshopt) with its note beside it (NAME.glb and
+        NAME.json, as tools in the people's own build write them); carried in the page as window.URBS_PEOPLE (the GLBs in base64,
+        each walk's pace from its note). A name the city's cast (CAST in urbs.js) has no GLB for is left out of the street.
 
 The bundle (web/dist/urbs.js) must be built first (esbuild). The city's buffers come from tools/export_city.py, prep_city.py,
 lod_palms.py and tools/sky/export_sky.py (out/), its textures from tools/prep_tex.py and prep_ground.py (assets/web/), its
@@ -80,6 +84,28 @@ def gz(b):
     return gzip.compress(b, 9, mtime=0)
 
 
+def people_block(d):
+    """the townspeople as the page carries them: <script>window.URBS_PEOPLE={glb:{name:"base64"},pace:{name:metres a second}}</script>"""
+    glb, pace = [], []
+    for f in sorted(os.listdir(d)):
+        n, e = os.path.splitext(f)
+        if e != '.glb' or not re.fullmatch(r'[a-z][a-z0-9_]*', n):
+            continue
+        note = os.path.join(d, n + '.json')
+        if not os.path.exists(note):
+            sys.exit('pack_urbs.py: %s has no note beside it (%s)' % (f, note))
+        b = open(os.path.join(d, f), 'rb').read()
+        if b[:4] != b'glTF':
+            sys.exit('pack_urbs.py: %s is not a GLB' % f)
+        clips = json.load(open(note)).get('clips', {})
+        glb.append('%s:"%s"' % (n, base64.b64encode(b).decode('ascii')))
+        pace.append('%s:%s' % (n, json.dumps(float((clips.get('walk') or {}).get('pace') or 0))))
+        print('  the townsperson %s: %d KB, loops %s' % (n, len(b) // 1024, ', '.join(sorted(clips))))
+    if not glb:
+        sys.exit('pack_urbs.py: no townspeople in %s' % d)
+    return '<script>window.URBS_PEOPLE={glb:{%s},pace:{%s}};</script>' % (','.join(glb), ','.join(pace))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--mode', choices=('files', 'app'), required=True)
@@ -87,6 +113,7 @@ def main():
     ap.add_argument('--stills', help='folder with still_day.jpg and still_night.jpg')
     ap.add_argument('--grade', choices=('nopurple',), help='app mode: the copy for an app that shows no purple')
     ap.add_argument('--np', help='with --grade nopurple: the folder holding the app\'s own purple check (no_purple.py)')
+    ap.add_argument('--people', help='folder of the townspeople: NAME.glb with NAME.json beside each')
     a = ap.parse_args()
     if a.grade:
         if a.mode != 'app' or not a.np or not os.path.exists(os.path.join(a.np, 'no_purple.py')):
@@ -101,6 +128,7 @@ def main():
     tag = '<script type="module" src="src/urbs.js"></script>'
     assert html.count(tag) == 1 and html.count('<!--DATA-->') == 1
     os.makedirs(a.out, exist_ok=True)
+    folk = people_block(a.people) if a.people else ''
     stills = {}
     if a.stills:
         for l in ('day', 'night'):
@@ -122,7 +150,7 @@ def main():
             shutil.copy(os.path.join(TREES, f), td)
         for l, p in stills.items():
             shutil.copy(p, os.path.join(dd, 'still_%s.jpg' % l))
-        page = html.replace('<!--DATA-->', '').replace('<!--HEAD-->', '<meta name="claude:search" content="%s">' % SEARCH)
+        page = html.replace('<!--DATA-->', folk).replace('<!--HEAD-->', '<meta name="claude:search" content="%s">' % SEARCH)
         page = page.replace(tag, '<script>\n' + js + '\n</script>')
         # a preview's frame gives the document round it: keep the title, the style, the markup and the script
         page = re.sub(r'<!doctype html>\s*', '', page, flags=re.I)
@@ -163,7 +191,7 @@ def main():
     tr = [uri(k, os.path.join(TREES, f), MIME[os.path.splitext(f)[1]]) for k, f in sorted(tj['tex'].items())]
     sk = [uri(k, os.path.join(SKYD, f), 'image/jpeg') for k, f in SKYS]
     data = '<script>window.URBS_DATA={%s,tex:{%s},treePics:{%s},clouds:{%s},stills:{%s}};</script>' % (
-        ','.join(parts), ','.join(tex), ','.join(tr), ','.join(sk), ','.join(st))
+        ','.join(parts), ','.join(tex), ','.join(tr), ','.join(sk), ','.join(st)) + folk
     head = '<meta name="description" content="%s">' % SEARCH
     if a.grade == 'nopurple':
         head += '\n<script>window.STREET_GRADE="nopurple";</script>'
