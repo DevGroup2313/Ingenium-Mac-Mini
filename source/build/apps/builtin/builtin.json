@@ -32,12 +32,12 @@
  "lakay": {
   "key": "lakay",
   "title": "Lakay",
-  "version": "28",
+  "version": "29",
   "build": "",
   "date": "2026-12-23",
   "color": "#5f67cc",
   "size": 2531724,
-  "sha256": "9e3dd39297a6a88c967a838b6bd2db25089f35d829f1eddcf3266f9c78d49238",
+  "sha256": "ac09345d86bdfab97348dccce97331fdef19a14ec5cddfa52cfa33bece3ed662",
   "name": "Lakay.html"
  },
  "clavis": {
