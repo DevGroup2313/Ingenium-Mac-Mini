@@ -55,6 +55,10 @@ def _her_ways():
     if not os.path.exists(p):
         return set()
     src = open(p, encoding="utf-8").read()
+    # a line that is also, word for word, in a line of What is new (modules/r222.js) is the app's own public text, not hers alone:
+    # one line of her list opens the What is new line of 7.53, which every edition has carried since 7.53
+    q = os.path.join(HERE, "modules", "r222.js")
+    wn = open(q, encoding="utf-8").read() if os.path.exists(q) else ""
     out = set()
     for name, at in (("HERS", 0), ("LATER", 1)):
         i = src.find("var %s=" % name)
@@ -64,7 +68,7 @@ def _her_ways():
         body = re.sub(r"/\*[\s\S]*?\*/", "", src[i + len(name) + 5:j + 1])
         for row in json.loads(body):
             t = re.sub(r"\s+", " ", str(row[at])).strip()
-            if len(t) >= 12:
+            if len(t) >= 12 and t not in wn and json.dumps(t, ensure_ascii=False)[1:-1] not in wn:
                 out.add(t)
     return out
 

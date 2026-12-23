@@ -31,7 +31,10 @@ const WAYS = (() => {
       const body = src.slice(i + name.length + 5, src.indexOf('];', i) + 1).replace(/\/\*[\s\S]*?\*\//g, '');
       return JSON.parse(body).map(r => String(r[at]).replace(/\s+/g, ' ').trim());
     };
-    return [...new Set(grab('HERS', 0).concat(grab('LATER', 1)))].filter(t => t.length >= 12);
+    // a line that is also, word for word, in a line of What is new (modules/r222.js) is the app's own public text, not hers alone:
+    // one line of her list opens the What is new line of 7.53, which every edition has carried since 7.53
+    let wn = ''; try { wn = fs.readFileSync(require('path').join(__dirname, '..', 'build', 'modules', 'r222.js'), 'utf8'); } catch (e) {}
+    return [...new Set(grab('HERS', 0).concat(grab('LATER', 1)))].filter(t => t.length >= 12 && !wn.includes(t) && !wn.includes(JSON.stringify(t).slice(1, -1)));
   } catch (e) { return null; }
 })();
 for (const pair of process.argv.slice(2)) {
