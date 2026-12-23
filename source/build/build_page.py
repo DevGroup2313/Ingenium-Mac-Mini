@@ -2078,11 +2078,13 @@ for _k in [k for k in ("forge", "inkwell", "cd", "lakay", "clavis") if k in _bi]
 #      builtin.json from now on, is named here with nothing in it (data-carried-from): carried.py makes its file beside the page,
 #      carried-ing-builtin-<key>.txt, from apps/builtin/<key>.html.gz when release.py writes the page into the repositories, as it
 #      moves every other app of hers beside the page. Her words: "there should be no limits". Checked here as the others are. ----
+import carried as _carried  # 8.77: an app's compressed page may be kept in parts (carried.library), Phaistos's from 3.70
 for _k in [k for k in _bi if k not in ("forge", "inkwell", "cd", "lakay", "clavis")]:
-    _p = os.path.join(HERE, "apps", "builtin", _k + ".html.gz")
-    if not os.path.exists(_p):
-        sys.exit("built-in " + _k + ": builtin.json names it, and apps/builtin/" + _k + ".html.gz is not there")
-    _raw = _gz.decompress(open(_p, "rb").read())
+    _zb = _carried.library(os.path.join(HERE, "apps", "builtin"), _k + ".html.gz")
+    if _zb is None:
+        sys.exit("built-in " + _k + ": builtin.json names it, and apps/builtin/" + _k + ".html.gz is not there, whole or in parts")
+    _raw = _gz.decompress(_zb)
+    _zb = None
     if len(_raw) != _bi[_k]["size"] or _hl.sha256(_raw).hexdigest() != _bi[_k]["sha256"]:
         sys.exit("built-in " + _k + ": its size or fingerprint does not match builtin.json")
     _raw = None
