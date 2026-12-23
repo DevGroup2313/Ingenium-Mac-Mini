@@ -127,7 +127,16 @@ if(typeof W.chatSystemPrompt==="function"){var oSP=W.chatSystemPrompt;
 var ASKS=/\b(sources?|citations?|cite|cited|citing|references?|bibliograph\w*|footnotes?|links?|urls?|where (?:did|does|do) (?:you|that|this|it) (?:get|come|find)|evidence for)\b/i;
 /* the same request written in the language chosen (8.36, with lang/lingua.js): French and Kreyòl words for sources are heard too */
 var ASKS_L={fr:/(?:^|[^\wÀ-ÿ])(r[eé]f[eé]rences?|citez|citer|citations?|bibliographie|notes? de bas de page|liens?|d['’]o[uù] (?:vient|viennent|sort|tenez|tirez))(?![\wÀ-ÿ])/i,
-  ht:/(?:^|[^\wÀ-ÿ])(sous|sitasyon|site sous|referans|lyen)(?![\wÀ-ÿ])/i};
+  ht:/(?:^|[^\wÀ-ÿ])(sous|sitasyon|site sous|referans|lyen)(?![\wÀ-ÿ])/i,
+  /* 8.75 (23 December 2026): the Spanish, Portuguese, Italian, Dutch and German words for them too, which the app's own help teaches in
+     each language ("con fuentes", "com fontes", "con fonti", "met bronnen", "mit Quellen"). Words that mostly mean something else are
+     left out (Spanish "cita" is also an appointment, German "Zitat" and Dutch "citaat" a quotation), and "where does it come from" is
+     heard only with its own verbs, so "¿de dónde eres?" asks for nothing. The English words above are heard in every language. */
+  es:/(?:^|[^\wÀ-ÿ])(fuentes?|citas|citar|referencias?|bibliograf[ií]a|notas? al pie|enlaces?|de d[oó]nde (?:viene|vienen|sale|salen|sacas|sacaste|sac[oó]|proviene|provienen))(?![\wÀ-ÿ])/i,
+  pt:/(?:^|[^\wÀ-ÿ])(fontes?|cita[çc][õo]es|cita[çc][ãa]o|citar|refer[êe]ncias?|bibliografia|notas? de rodap[ée]|de onde (?:vem|v[êe]m|veio|vieram|tirou|tiraste|sai|saiu))(?![\wÀ-ÿ])/i,
+  it:/(?:^|[^\wÀ-ÿ])(fonti|fonte|citazion[ei]|citare|cita|citami|riferimenti|bibliografia|note a pi[eè] di pagina|da dove (?:viene|vengono|arriva|arrivano|hai preso|prendi))(?![\wÀ-ÿ])/i,
+  nl:/(?:^|[^\wÀ-ÿ])(bronnen|bron|bronvermeldingen|bronvermelding|citeer|citeren|verwijzingen|referenties?|bibliografie|literatuurlijst|voetnoten?|waar (?:komt|komen|heb|haal|haalt)(?![\wÀ-ÿ]).{0,40}?vandaan)(?![\wÀ-ÿ])/i,
+  de:/(?:^|[^\wÀ-ÿ])(quellen?|quellenangaben?|zitiere|zitieren|zitierst|belege|literaturangaben|literaturverzeichnis|fu(?:ß|ss)noten?|woher (?:kommt|kommen|stammt|stammen|hast du|haben sie|wei(?:ß|ss)t du|wissen sie))(?![\wÀ-ÿ])/i};
 function asks(t){t=String(t||"");if(ASKS.test(t))return true;try{var c=W.IngLang&&W.IngLang.lang&&W.IngLang.lang(),r=c&&ASKS_L[c];return !!(r&&r.test(t));}catch(e){return false;}}
 W.ingAsksSources=function(t){return asks(t);};
 /* the instruction the web search gives the model (build_page.py 6.46 calls it in place of "Cite them by number") */
