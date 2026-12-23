@@ -40,7 +40,7 @@ const enter = async (p) => { await p.waitForFunction(() => window.__ingReady ===
   await p.waitForFunction((nm) => IngFolders.folders().some((f) => f.name === nm), app.name, { timeout: 60000 }).catch(() => {});
   const after = await p.evaluate((nm) => { const fs = IngFolders.folders(), f = fs.filter((x) => x.name === nm); const ch = (id) => (state.chats.filter((c) => c.id === id)[0] || {}).projectId || null;
     return { names: fs.map((x) => x.name), n: f.length, words: f[0] && f[0].app.words, a: ch('c771a'), b: ch('c771b'), fid: f[0] && f[0].id, carried: state.folders && state.folders.carried && Object.keys(state.folders.carried) }; }, app.name);
-  // since 8.39 the master page carries Clavis, Phaistos and Nexus: each app beyond the first five gets its own folder, so six plus that count
+  // since 8.39 the master page carries Clavis, Phaistos and Lares (first called Nexus): each app beyond the first five gets its own folder, so six plus that count
   const six = ['Carpe Diem', 'The Forge', 'Ingenium', 'Inkwell', 'Lakay', 'Offline Project'];
   ok(after.n === 1 && after.names.length === 6 + app.extra && six.every((n) => after.names.includes(n)), 'the next start: one folder for it, named as the library names it, one for each other carried app, the six as they were', { after, extra: app.extra });
   ok(after.a && after.a === after.fid, 'the conversation that names it moved into its folder', after);

@@ -3,7 +3,7 @@
 // own logo (modules/r108.js, r140.js, r107.js). Her words (7 December 2026): "I am still having some issues with the Lector page. It still
 // stacks up my apps together with their individual logos instead of the unified "The Offline Project" shield logo."
 // With all eight apps kept on the device (records made up for the test, nothing of hers), checked for two sets:
-//   all four with Clavis and Nexus: the master crest, Clavis and Nexus beside it, "The Offline Project, Clavis and Nexus";
+//   all four with Clavis and Lares: the master crest, Clavis and Lares beside it, "The Offline Project, Clavis and Lares";
 //   three of the four with Phaistos: the shield of three, Phaistos beside it;
 // on the brief and on every document's mark (the documents that carry a logo; the others keep none), never the four (or three) logos
 // one beside another; and the page raises no error.
@@ -42,11 +42,11 @@ const EIGHT = ['cd', 'forge', 'ingenium', 'inkwell', 'lakay', 'clavis', 'phaisto
     });
   };
   const A = await choose(['cd', 'forge', 'ingenium', 'inkwell', 'clavis', 'nexus']);
-  console.log('all four with Clavis and Nexus:', JSON.stringify({ apps: A.apps, name: A.name, kind: A.kind, also: A.also, marks: A.marks.length }));
-  ok(A.crest, 'all four with Clavis and Nexus: the brief wears the crest');
-  ok(A.also === 2, 'Clavis and Nexus stand beside the crest, each with its own logo', A.also);
-  ok(A.name === 'The Offline Project, Clavis and Nexus', 'its name: The Offline Project, Clavis and Nexus', A.name);
-  ok(/^All four, with Clavis and Nexus/i.test(A.kind.trim()), 'it is said to be all four, with Clavis and Nexus', A.kind);
+  console.log('all four with Clavis and Lares:', JSON.stringify({ apps: A.apps, name: A.name, kind: A.kind, also: A.also, marks: A.marks.length }));
+  ok(A.crest, 'all four with Clavis and Lares: the brief wears the crest');
+  ok(A.also === 2, 'Clavis and Lares stand beside the crest, each with its own logo', A.also);
+  ok(A.name === 'The Offline Project, Clavis and Lares', 'its name: The Offline Project, Clavis and Lares', A.name);
+  ok(/^All four, with Clavis and Lares/i.test(A.kind.trim()), 'it is said to be all four, with Clavis and Lares', A.kind);
   ok(A.marks.length > 0 && A.marks.every(m => m.crest === 1 && m.also === 2 && m.others === 0), 'every document\'s mark: the crest and the two beside it, never the four logos', A.marks);
   ok(A.bare.every(n => n === 0), 'the documents that carry no logo show none (as before)', A.bare);
   const T = await choose(['cd', 'forge', 'ingenium', 'phaistos']);
