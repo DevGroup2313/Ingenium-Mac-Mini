@@ -2,6 +2,14 @@
   "_about": "Phaistos's own What is new, newest first, in Phaistos's own words (it names no other app). make_phaistos.py puts it in place of the list the page it is made from carries, and makes nothing when the version it makes has no line here, or a line names a later version.",
   "lines": [
     [
+      "3.66",
+      "The language list is redrawn. One press on the flag opens every language at once, each in its own words with its name in your language beneath it. Rows rest flat and rise under the pointer. The chosen language sits on a soft seat in your palette's own pastel by Day and its own tint by Night, with no gold fill, and the seat glides to a new choice. Typing a letter finds a language, for example D for Deutsch or K for Kreyòl."
+    ],
+    [
+      "3.66",
+      "On the welcome door and in the terms, the flag now opens the same list, so nobody has to press through the languages one by one. The flag turns like a coin once a language is chosen."
+    ],
+    [
       "3.65",
       "At the foot of every page, the Phi and the name Phaistos are now in the same polished gold as the welcome door, in the gold you choose (Royal, Champagne, Antique or Silver), each with its own Day look and its own Night look. Before, the Phi there was a duller gold than the name, and the name was soft."
     ],
