@@ -1,6 +1,6 @@
 // node rig/t_836_apps.js <master page url> <outdir>
 // 8.36: every app Ingenium carries, at its latest build, kept in the app library on first start and listed wherever her apps are
-// listed, Phaistos and Nexus among them. Her words (6 December 2026): "The apps still have not been updated inside of Ingenium even
+// listed, Phaistos and Lares (first called Nexus) among them. Her words (6 December 2026): "The apps still have not been updated inside of Ingenium even
 // though I have made this request numerous times and Phaistos and Nexus are still missing from the apps list inside of the app".
 // The versions are read from the build's own record (apps/builtin/builtin.json), so the test follows the next build of each app.
 const pw = require('/opt/node-tools/node_modules/playwright');
@@ -10,7 +10,7 @@ const URL_ = process.argv[2], OUT = process.argv[3] || '/tmp/t836';
 fs.mkdirSync(OUT, { recursive: true });
 const BI = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'build', 'apps', 'builtin', 'builtin.json'), 'utf8'));
 const KEYS = Object.keys(BI);
-const NAMES = { cd: 'Carpe Diem', forge: 'The Forge', inkwell: 'Inkwell', lakay: 'Lakay', clavis: 'Clavis', phaistos: 'Phaistos', nexus: 'Nexus' };
+const NAMES = { cd: 'Carpe Diem', forge: 'The Forge', inkwell: 'Inkwell', lakay: 'Lakay', clavis: 'Clavis', phaistos: 'Phaistos', nexus: 'Lares' };
 let pass = 0, fail = 0;
 const ok = (c, m, d) => { console.log((c ? 'PASS ' : 'FAIL ') + m + (d !== undefined ? '  ' + String(d).slice(0, 400) : '')); c ? pass++ : fail++; };
 (async () => {
@@ -21,13 +21,13 @@ const ok = (c, m, d) => { console.log((c ? 'PASS ' : 'FAIL ') + m + (d !== undef
   await p.waitForFunction(() => window.__ingReady === true, null, { timeout: 300000 });
   await p.evaluate(() => { const b = [...document.querySelectorAll('button')].find(x => x.textContent.trim() === 'Enter' && x.offsetParent); if (b) b.click(); });
 
-  // 1. the page names each app, Phaistos and Nexus among them, and carries each one
+  // 1. the page names each app, Phaistos and Lares among them, and carries each one
   const named = await p.evaluate(() => ({ keys: LIB_KEYS.slice(), names: Object.assign({}, LIB_NAMES), ed: ING_EDITION,
     blocks: [...document.querySelectorAll('script[id^="ing-builtin-"]')].map(e => e.id.replace('ing-builtin-', '')),
     meta: Object.fromEntries(Object.entries(IngBuiltin.meta).map(([k, v]) => [k, v.version])) }));
   ok(named.ed === 'master', 'the master edition', named.ed);
-  ok(['phaistos', 'nexus'].every(k => named.keys.includes(k)) && named.names.phaistos === 'Phaistos' && named.names.nexus === 'Nexus',
-    'the app library names Phaistos and Nexus', JSON.stringify(named.keys));
+  ok(['phaistos', 'nexus'].every(k => named.keys.includes(k)) && named.names.phaistos === 'Phaistos' && named.names.nexus === 'Lares',
+    'the app library names Phaistos and Lares', JSON.stringify(named.keys));
   ok(KEYS.every(k => named.blocks.includes(k)), 'the page carries every app of builtin.json', JSON.stringify(named.blocks));
   ok(KEYS.every(k => named.meta[k] === BI[k].version), 'each at the build builtin.json names', JSON.stringify(named.meta));
 
@@ -46,10 +46,10 @@ const ok = (c, m, d) => { console.log((c ? 'PASS ' : 'FAIL ') + m + (d !== undef
       card: card.textContent, names: ['phaistos', 'nexus'].map(k => libName(k)),
       folders: window.IngCarriedFolders ? IngCarriedFolders.carried().map(a => a.key) : null };
   });
-  ok(['phaistos', 'nexus'].every(k => lists.libKeys.includes(k) && lists.apps.includes(k)), 'the library lists Phaistos and Nexus', JSON.stringify(lists.apps));
+  ok(['phaistos', 'nexus'].every(k => lists.libKeys.includes(k) && lists.apps.includes(k)), 'the library lists Phaistos and Lares', JSON.stringify(lists.apps));
   ok(KEYS.every(k => lists.apps.includes(k)), 'the library lists every app it carries', JSON.stringify(lists.apps));
-  ok(/Phaistos/.test(lists.card) && /Nexus/.test(lists.card), 'the Your apps card shows both', lists.card.slice(0, 300));
-  ok(lists.names[0] === 'Phaistos' && lists.names[1] === 'Nexus', 'each by its own name', JSON.stringify(lists.names));
+  ok(/Phaistos/.test(lists.card) && /Lares/.test(lists.card), 'the Your apps card shows both', lists.card.slice(0, 300));
+  ok(lists.names[0] === 'Phaistos' && lists.names[1] === 'Lares', 'each by its own name', JSON.stringify(lists.names));
   ok(lists.folders && ['phaistos', 'nexus'].every(k => lists.folders.includes(k)), 'Ingenia makes a folder for each', JSON.stringify(lists.folders));
   for (const [pg, sel] of [['lector', '#page-lector'], ['fabrica', '#page-fabrica']]) {
     await p.evaluate(x => { try { go(x); } catch (e) {} }, pg);
@@ -58,7 +58,7 @@ const ok = (c, m, d) => { console.log((c ? 'PASS ' : 'FAIL ') + m + (d !== undef
     if (pg === 'fabrica') await p.evaluate(() => { const b = [...document.querySelectorAll('#page-fabrica button')].find(x => /Bring one in/.test(x.textContent) && x.offsetParent); if (b) b.click(); });
     await p.waitForTimeout(1200);
     const txt = await p.evaluate(s => { const e = document.querySelector(s); return (e ? e.innerText : '') + '\n' + [...document.querySelectorAll('.f-sheet, [role="dialog"]')].map(d => d.innerText).join('\n'); }, sel);
-    ok(/Phaistos/.test(txt) && /Nexus/.test(txt), pg + ' lists Phaistos and Nexus', (txt.match(/(Phaistos|Nexus)[^\n]{0,40}/g) || []).slice(0, 4).join(' | '));
+    ok(/Phaistos/.test(txt) && /Lares/.test(txt), pg + ' lists Phaistos and Lares', (txt.match(/(Phaistos|Lares)[^\n]{0,40}/g) || []).slice(0, 4).join(' | '));
     await p.screenshot({ path: path.join(OUT, pg + '.png') });
     await p.keyboard.press('Escape');
   }

@@ -107,8 +107,10 @@ function dress(){if(state!=="ready"||!frame)return;try{var L=frame.contentWindow
   /* held for this visit only, as Clavis's own Day and Night key holds it: Clavis opened on its own still follows its own setting */
   L.S.dress=night()?"night":"day";L.S.dressHold=1;if(typeof L.dress==="function")L.dress();if(typeof L.emit==="function")L.emit("settings","dress");
   /* 8.36: Clavis speaks the language the app is shown in (lang/lingua.js) when it knows it (English, French, Haitian Creole): given once
-     to each frame and again when the app's language changes, so a theme change never undoes a language chosen in Clavis itself */
-  var g="";try{g=W.IngLang&&IngLang.lang?IngLang.lang():"";}catch(_){}if((g==="en"||g==="fr"||g==="ht")&&frame.__ingLang!==g){frame.__ingLang=g;if(typeof L.lang==="function"&&L.lang()!==g&&L.ui&&typeof L.ui.setLang==="function")L.ui.setLang(g);}}catch(e){}}
+     to each frame and again when the app's language changes, so a theme change never undoes a language chosen in Clavis itself.
+     8.69: in a language Clavis does not speak yet (Spanish, Portuguese, Italian, Dutch, German) it speaks English, so it never stays in
+     the language the app was shown in before */
+  var g="";try{g=W.IngLang&&IngLang.lang?IngLang.lang():"";}catch(_){}if(g&&g!=="en"&&g!=="fr"&&g!=="ht")g="en";if(g&&frame.__ingLang!==g){frame.__ingLang=g;if(typeof L.lang==="function"&&L.lang()!==g&&L.ui&&typeof L.ui.setLang==="function")L.ui.setLang(g);}}catch(e){}}
 W.addEventListener("ing-lang",function(){dress();});
 function search(q){if(!frame)return;try{var L=frame.contentWindow.LV;if(L&&L.ui&&typeof L.ui.submit==="function"){L.ui.submit(q);return;}
     if(L&&typeof L.go==="function"){L.go("search",{q:q,m:"everyday"});return;}}catch(e){}

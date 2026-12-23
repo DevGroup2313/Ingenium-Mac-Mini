@@ -67,15 +67,17 @@ body[data-theme="night"] #page-instrumenta.sk-on{--sk-ink1:#f3eefb;--sk-ink2:#d3
   --sk-edge0:#120d20;--sk-edge1:#0c0816;--sk-under:rgba(0,0,0,.6);--sk-under2:rgba(0,0,0,.36);--sk-under3:rgba(0,0,0,.1);
   --sk-paper:#2a2238;--sk-paper2:#221b2f;--sk-rule:rgba(205,184,240,.08);--sk-tab:#2f2640;--sk-paperink:#ece4f8;
   --sk-band0:#6f5d9c;--sk-band1:#4f3d7f;--sk-band2:#8d6ad6;--sk-stem0:#5a4c80;--sk-stem1:#221a39;--sk-bez-ink:rgba(10,4,26,.55);--sk-pearl:#e4d9f8;--sk-frame:rgba(205,184,240,.14);--sk-txt:rgba(236,228,248,.09)}
+/* Phaistos 3.62: the small grey notes by Day (--sk-ink3) were #6c7f95, about 4.0 to 1 on the cards; #56697e reads at 4.6 to 1 or more,
+   on the desk too, and stays lighter than the words above them (--sk-ink2) */
 html[data-phx-pal] #page-instrumenta.sk-on{--sk-serif:"Cormorant Garamond",Cormorant,"Iowan Old Style",Palatino,Georgia,serif;--sk-pa:#4a7fb0;--sk-pb:#2f5f8f;--sk-pedge:#1f4166;
-  --sk-ink1:#1d3350;--sk-ink2:#3f5874;--sk-ink3:#6c7f95;--sk-hair:rgba(29,51,80,.10);--sk-hair2:rgba(29,51,80,.06);--sk-acc:#3d6f9e;--sk-hi:#ffffff;--sk-lo:#f8fbfe;--sk-keyA:#ffffff;--sk-keyB:#f2f7fc;
+  --sk-ink1:#1d3350;--sk-ink2:#3f5874;--sk-ink3:#56697e;--sk-hair:rgba(29,51,80,.10);--sk-hair2:rgba(29,51,80,.06);--sk-acc:#3d6f9e;--sk-hi:#ffffff;--sk-lo:#f8fbfe;--sk-keyA:#ffffff;--sk-keyB:#f2f7fc;
   --sk-slab:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(28,52,84,.05),0 1px 0 rgba(28,52,84,.10),0 3px 0 rgba(28,52,84,.05),0 6px 12px rgba(28,52,84,.07),0 18px 36px rgba(28,52,84,.08);
   --sk-key:inset 0 -1.5px 0 rgba(28,52,84,.13),0 2px 0 rgba(28,52,84,.25),0 4px 5px rgba(28,52,84,.16),0 9px 14px rgba(28,52,84,.1);
   --sk-keyhi:inset 0 -1.5px 0 rgba(28,52,84,.13),0 3px 0 rgba(28,52,84,.25),0 6px 8px rgba(28,52,84,.18),0 13px 20px rgba(28,52,84,.12);
   --sk-press:inset 0 2px 5px rgba(28,52,84,.22),0 1px 1px rgba(28,52,84,.18);--sk-ring:rgba(40,80,130,.12);--sk-line:rgba(61,111,158,.3);
   --sk-gold:#b08a3e;--sk-gem:radial-gradient(circle at 35% 30%,#fff6dc,#d9b25e 58%,#a8843e);--sk-wash:rgba(61,111,158,.07);--sk-ok:#2f7d5b;--sk-desk:#dfeaf6}
 html[data-phx-pal="blush"] #page-instrumenta.sk-on{--sk-serif:"Cormorant Garamond",Cormorant,"Iowan Old Style",Palatino,Georgia,serif;--sk-pa:#4a7fb0;--sk-pb:#2f5f8f;--sk-pedge:#1f4166;
-  --sk-ink1:#1d3350;--sk-ink2:#3f5874;--sk-ink3:#6c7f95;--sk-hair:rgba(29,51,80,.10);--sk-hair2:rgba(29,51,80,.06);--sk-acc:#3d6f9e;--sk-hi:#ffffff;--sk-lo:#f8fbfe;--sk-keyA:#ffffff;--sk-keyB:#f2f7fc;
+  --sk-ink1:#1d3350;--sk-ink2:#3f5874;--sk-ink3:#56697e;--sk-hair:rgba(29,51,80,.10);--sk-hair2:rgba(29,51,80,.06);--sk-acc:#3d6f9e;--sk-hi:#ffffff;--sk-lo:#f8fbfe;--sk-keyA:#ffffff;--sk-keyB:#f2f7fc;
   --sk-slab:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(28,52,84,.05),0 1px 0 rgba(28,52,84,.10),0 3px 0 rgba(28,52,84,.05),0 6px 12px rgba(28,52,84,.07),0 18px 36px rgba(28,52,84,.08);
   --sk-key:inset 0 -1.5px 0 rgba(28,52,84,.13),0 2px 0 rgba(28,52,84,.25),0 4px 5px rgba(28,52,84,.16),0 9px 14px rgba(28,52,84,.1);
   --sk-keyhi:inset 0 -1.5px 0 rgba(28,52,84,.13),0 3px 0 rgba(28,52,84,.25),0 6px 8px rgba(28,52,84,.18),0 13px 20px rgba(28,52,84,.12);

@@ -1676,6 +1676,8 @@ function wireFrame(){var U=L7().ui;wireFolds();wireZoom();
   if(typeof ResizeObserver==="function"){var ro=new ResizeObserver(layoutSoon);ro.observe(root);}
   watchFollow();}
 window.addEventListener("resize",layoutSoon);
+/* 8.69: a new language gives the keys new widths (lang/lingua.js says so with the event ing-lang): the thumbs follow at once */
+window.addEventListener("ing-lang",layoutSoon);
 /* the theme changes the seals' faces; 6.1: whether or not Lector is open at the time, so it is never seen in the other look */
 try{new MutationObserver(function(){if($("lx7")){paintBrief();paintDoc();}}).observe(document.body,{attributes:true,attributeFilter:["data-theme"]});}catch(e){}
 

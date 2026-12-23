@@ -9,8 +9,8 @@ const BRIDGE = () => { if (window.top !== window) return; window.__INGENIUM_DEVI
   window.pywebview = { api: {
     engine_info: () => Promise.resolve({ available: true, platform: 'macos-arm64', version: 'llama.cpp b11321', gpu: 'Apple M4', devices: [], state: 'off', device: { ramGB: 64, cores: 10 } }),
     engine_status: () => Promise.resolve({ state: 'off' }), engine_load: () => Promise.resolve({ ok: false }), engine_unload: () => Promise.resolve(true),
-    engine_choice: () => { const E = window.__eng; return Promise.resolve({ choice: E.choice, proven: { available: true, version: 'llama.cpp b11321', kinds: 154 },
-      newer: E.newer ? { available: true, version: 'llama.cpp b12723', kinds: 190, only: ['inkling2', 'inkling2_loop', 'lfm3'] } : { available: false, version: '', kinds: null, only: [] }, running: null }); },
+    engine_choice: () => { const E = window.__eng; return Promise.resolve({ choice: E.choice, proven: { available: true, version: 'llama.cpp b11321', kinds: 153 },
+      newer: E.newer ? { available: true, version: 'llama.cpp b13581', kinds: 191, only: ['aion', 'beam', 'bienenelfe1', 'clef', 'clef-omni', 'clef2', 'clover_moe', 'cohere_asr_v2', 'deepseek41', 'domynedge', 'ergo', 'flint', 'gemma-embedding2', 'hy_v4_flash', 'inkling2', 'inkling2_loop', 'k2-horizon', 'kimi-k31', 'kokoro', 'kolibri1', 'lfm3', 'limite', 'maion-coder', 'metis16', 'minicpm5_moe', 'mistral-large4', 'moshi', 'muse-spark', 'nemochonk', 'quark', 'raon1', 'ricursive', 'sensenova_u1', 'tiny-voca', 'vllm-decision2', 'xing4_0', 'zaya1', 'zonos3'] } : { available: false, version: '', kinds: null, only: [] }, running: null }); },
     installed_models: () => Promise.resolve([]) } }; };
 (async () => {
   const b = await pw.chromium.launch(); const ctx = await b.newContext({ viewport: { width: 1440, height: 950 } }); await ctx.addInitScript(BRIDGE);
@@ -26,7 +26,7 @@ const BRIDGE = () => { if (window.top !== window) return; window.__INGENIUM_DEVI
   await p.evaluate(async () => { window.__eng.newer = true; await IngR385.ask(); IngR385.place(); go('models'); try { IngRooms.open('models', 'get'); } catch (e) {} renderLineup(); }); await p.waitForTimeout(1500);
   const o1 = await p.evaluate(() => { const t = document.querySelector('#lineupGrid .lu-tile[data-tier="oracle"]'); if (!t) return null; const rows = [...t.querySelectorAll('.lu-cd')];
     const sizes = rows.map(r => ING_LINEUP.models[r.getAttribute('data-cd')].size); return { n: rows.length, sorted: sizes.every((s, i) => !i || s >= sizes[i - 1]), state: t.querySelector('.lu-state').textContent, waits: t.querySelectorAll('.lu-cd-wait').length, left: /first Inkling/.test(t.textContent), key: !!t.querySelector('.mc-shelfkey') }; });
-  ok(o1 && o1.n === 12 && o1.sorted && /0 of 12 fit/.test(o1.state) && o1.waits === 12 && o1.left, 'Oracle: twelve models, smallest first, none fits 64 GB and each says it needs a stronger computer; the first Inkling is said to be left out', o1);
+  ok(o1 && o1.n === 13 && o1.sorted && /0 of 13 fit/.test(o1.state) && o1.waits === 13 && o1.left, 'Oracle: thirteen models (DeepSeek V4.1 Flash 1214 since 8.68), smallest first, none fits 64 GB and each says it needs a stronger computer; the first Inkling is said to be left out', o1);
   const o2 = await p.evaluate(async () => { window.__INGENIUM_DEVICE = { ramGB: 512 }; renderLineup(); await new Promise(r => setTimeout(r, 300)); const t = document.querySelector('#lineupGrid .lu-tile[data-tier="oracle"]');
     const out = { state: t.querySelector('.lu-state').textContent, installs: [...t.querySelectorAll('.lu-cd .btn.primary')].map(b => b.closest('.lu-cd').getAttribute('data-cd')) }; window.__INGENIUM_DEVICE = { ramGB: 64 }; renderLineup(); return out; });
   ok(/fit/.test(o2.state) && o2.installs.indexOf('inkling-2-small') >= 0 && o2.installs.indexOf('kimi-k3-best') < 0, 'on 512 GB the ones that fit install from their rows (Inkling 2 Small among them), the largest still waits', o2);

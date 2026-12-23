@@ -130,7 +130,10 @@
      and vibrant weighted gold curved Phi and not some digitally generated stand-in for the real", and "remove the dark stripes on the gold 3D
      Phaistos logo"): its frames turn it from one side to the other, so under the pointer it turns toward her, and it sways and settles with
      its weight; in silver it stays the silver Phi */
-  function phi3(k) { var t = goldTone(), P3 = GOLD.phi3; return (k || logoKey()) === "phi" && t && P3 && P3[t] ? P3[t] : ""; }
+  /* 3.64: by Night its own sheet, lit for a dark ground (a fine lit rim, a deeper edge); by Day a fine deeper edge that keeps it crisp
+     on a pale ground. dressAll dresses every logo again as the theme turns, so it follows Auto, and the app at rest, at once */
+  function phi3(k) { var t = goldTone(), P3 = GOLD.phi3; if ((k || logoKey()) !== "phi" || !t || !P3 || !P3[t]) return "";
+    return (D.body && D.body.getAttribute("data-theme") === "night" && P3[t + "_n"]) || P3[t]; }
   function goldLogo(size, label, tag, fixed, calm) {
     /* never a <button>: a page's own rules paint every button (by night, a dark square round the logo); it is a plain element that acts as a key */
     var el = D.createElement("span");
@@ -491,11 +494,27 @@
     while (sb.firstChild) sb.removeChild(sb.firstChild);
     sb.appendChild(goldLogo(Math.round(sb.getBoundingClientRect().width) || 88, "Phaistos"));
   }
+  /* 3.65 (23 December 2026): the foot of every page carries the same gold Phi as the top bar and the door. Her words: "The gold colour of
+     the Phaistos title and the logo looks different at the footer of Phaistos' pages, please fix that." Found: the colophon (modules/r189.js)
+     draws its seal on a canvas from the older gold picture (logo_1024), in one gold whatever the metal chosen in Display, and the same by
+     Day and by Night, while the top bar and the door show the cast Phi (renders/phi), in the chosen metal, with its own drawing by Night.
+     The canvas is put away (design.css hides it, so the older picture never shows, even for a moment) and the cast Phi laid in its place;
+     dressAll dresses it again as the theme or the metal turns, so it follows Auto at once. The name under it takes the door's polished
+     gold (design.css, 3.65), as one sharp face with nothing under it (the second copy of the word that once lay under it doubled every edge) */
+  function colophonMark() {
+    var f = D.getElementById("ingColophon"); if (!f) return;
+    var cv = f.querySelector(":scope > .icol-seal"); if (!cv) return;
+    var have = f.querySelector(":scope > .phx-col-phi"); if (have && have.nextElementSibling === cv) return;
+    if (have) have.remove();
+    var g = goldLogo(46, "Phaistos", "span"); g.classList.add("phx-col-phi"); g.setAttribute("aria-hidden", "true"); f.insertBefore(g, cv);
+  }
   /* 3.56: PHAISTOS on the door, cast in the Phi's gold and alive (design.css, 3.56): each letter its face, the metal's thickness under it
      and its place in the hop; the shadow of the whole word on the door; the Phi's own shadow beneath it. Pressed, the letters hop one
-     after another and the Phi bows; the Phi pressed, the letters ripple. Never a <button>: a page's own rules paint every button */
+     after another and the Phi bows; the Phi pressed, the letters ripple. Never a <button>: a page's own rules paint every button.
+     3.64 (22 December 2026): no light runs along the letters any more, at rest or under the pointer (her words: "I also want you to
+     remove the weird flash that goes across the apps title"), so the word no longer carries the class that started it */
   function wordmark(mk, phi) {
-    var w = D.createElement("span"); w.className = "phx-wl phx-wl-idle"; w.setAttribute("role", "button"); w.setAttribute("tabindex", "0");
+    var w = D.createElement("span"); w.className = "phx-wl"; w.setAttribute("role", "button"); w.setAttribute("tabindex", "0");
     w.setAttribute("aria-label", "Phaistos. Press it for fun.");
     var t = D.createElement("span"); t.className = "phx-wl-tilt"; t.setAttribute("aria-hidden", "true");
     var cast = D.createElement("span"); cast.className = "phx-wl-cast"; cast.textContent = "PHAISTOS"; t.appendChild(cast);
@@ -651,13 +670,26 @@
       var chips = box.querySelector(".phx-chips"), ta = box.querySelector(".phx-ask-in"), ask = box.querySelector(".phx-ask");
       STARTS.forEach(function (st) {
         var k = D.createElement("button"); k.type = "button"; k.className = "phx-chip"; k.textContent = st[0]; k.setAttribute("aria-label", st[0] + ": start the message with “" + st[1].trim() + "”");
-        k.addEventListener("click", function () { var v = ta.value || ""; ta.value = v.indexOf(st[1]) === 0 ? v : st[1] + v; ta.focus(); try { ta.setSelectionRange(ta.value.length, ta.value.length); } catch (e) {} ask.classList.add("phx-has");
+        /* 3.67 (23 December 2026): the words a chip starts the message with are written in the language the app is set to. Her words:
+           "there are still large sections of both apps that are still showing up in English when the app is set to another language,
+           please fix that". Until 3.66 each chip put its English start into the box in every language. */
+        var startOf = function () {
+          var en = st[1].trim();
+          try { if (W.IngLang && W.IngLang.lang() !== "en" && W.IngLang.has(en)) return W.IngLang.t(en) + " "; } catch (e) {}
+          return st[1];
+        };
+        k.addEventListener("click", function () { var v = ta.value || "", s1 = startOf(); ta.value = (v.indexOf(s1) === 0 || v.indexOf(st[1]) === 0) ? v : s1 + v; ta.focus(); try { ta.setSelectionRange(ta.value.length, ta.value.length); } catch (e) {} ask.classList.add("phx-has");
           k.classList.remove("phx-pop"); void k.offsetWidth; k.classList.add("phx-pop"); });
         chips.appendChild(k);
       });
       ta.addEventListener("input", function () { ask.classList.toggle("phx-has", !!ta.value.trim()); });
       ta.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); askSend(box); } });
       box.querySelector(".phx-ask-send").addEventListener("click", function () { askSend(box); });
+      /* 3.62: the usage key in the ask bar, beside the chips (modules/r451.js): how much of the answering service's limit is used, one press
+         away. Her words (22 December 2026): "in a small little section drop down panel from the chat textboxes and other locations where it
+         makes the most sense." */
+      (function usageKey(n) { try { if (W.IngUsage && typeof W.IngUsage.addKey === "function") { W.IngUsage.addKey(box.querySelector(".phx-ask-bar"), box.querySelector(".phx-ask-send")); return; } } catch (e) { return; }
+        if (n < 40) setTimeout(function () { usageKey(n + 1); }, 500); })(0);
       /* 3.16: the whole box answers the hand: under the pointer it rises (design.css); pressed, it sinks a little and puts the cursor in the
          box, as a text box does (her words, 2 December 2026: "I want the whole textbox card to be animated upon hover and be clickable") */
       ask.addEventListener("pointerdown", function (e) { if (e.target && e.target.closest && e.target.closest("button")) return; ask.classList.add("phx-ask-down"); });
@@ -1068,7 +1100,7 @@
     /* 3.31: a new palette (or metal) is drawn at once in every head in view, even at rest */
     try { new MutationObserver(function () { try { Fire.once(); } catch (e) {} }).observe(D.documentElement, { attributes: true, attributeFilter: ["data-phx-pal", "data-phx-metal"] }); } catch (e) {}
     /* the sign-in's own words change without new nodes now and then (a greeting at a new hour): the head is read again each second */
-    setInterval(function () { try { court(); } catch (e) {} try { browserMark(); } catch (e) {} try { custodiaMark(); } catch (e) {} }, 500);
+    setInterval(function () { try { court(); } catch (e) {} try { browserMark(); } catch (e) {} try { custodiaMark(); } catch (e) {} try { colophonMark(); } catch (e) {} }, 500);
     W.addEventListener("resize", function () { try { court(); } catch (e) {} });
     /* 3.33: a ring round a key only while the keyboard is in use: Tab turns the rings on, the pointer or a finger turns them off
        (design.css). Her rule: no rings round a key in use. The terms sheet put its chosen tab in focus as it opened, and the browser

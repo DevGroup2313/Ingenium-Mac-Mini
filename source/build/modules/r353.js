@@ -142,6 +142,8 @@ function wire(){var a=D.getElementById("ingAuthor");if(!a){setTimeout(wire,1500)
   new MutationObserver(soon).observe(a,{childList:true,subtree:true,attributes:true,attributeFilter:["aria-selected","aria-pressed","class","hidden"]});
   a.addEventListener("pointermove",onMove,{passive:true});a.addEventListener("pointerleave",onLeave);a.addEventListener("click",onPress,true);
   W.addEventListener("resize",function(){D.querySelectorAll("#ingAuthor .au-strip").forEach(placeStrip);});
+  /* 8.69: and after a new language (lang/lingua.js's event ing-lang), whose words give the keys new widths */
+  W.addEventListener("ing-lang",function(){requestAnimationFrame(function(){D.querySelectorAll("#ingAuthor .au-strip").forEach(placeStrip);});});
   dress();}
 if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",wire);else wire();
 W.IngAuthorRaised={dress:dress,_strips:function(){return D.querySelectorAll("#ingAuthor .au-strip").length;}};

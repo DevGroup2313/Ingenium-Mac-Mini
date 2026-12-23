@@ -54,12 +54,12 @@
  "phaistos": {
   "key": "phaistos",
   "title": "Phaistos",
-  "version": "3.61",
+  "version": "3.67",
   "build": "",
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "color": "#a8843e",
-  "size": 139674562,
-  "sha256": "615aeb9b0ce98149447cb21a66e1685f60f5e57475b83aaaacc2f5f3b8c09ce6",
+  "size": 145548340,
+  "sha256": "05c2fce88e6a96c905271a07699c803aedc0c73b690ff09a253a9a01bbb01edd",
   "name": "phaistos.html"
  },
  "nexus": {
