@@ -32,23 +32,23 @@
  "lakay": {
   "key": "lakay",
   "title": "Lakay",
-  "version": "27",
+  "version": "28",
   "build": "",
-  "date": "2026-11-28",
+  "date": "2026-12-23",
   "color": "#5f67cc",
-  "size": 2294388,
-  "sha256": "33d0f8f3c3603caca33e4385322d54d9a847fe2bff0019ab91f979fde97fc987",
+  "size": 2531724,
+  "sha256": "9e3dd39297a6a88c967a838b6bd2db25089f35d829f1eddcf3266f9c78d49238",
   "name": "Lakay.html"
  },
  "clavis": {
   "key": "clavis",
   "title": "Clavis",
-  "version": "207",
-  "build": "d33f4817e1",
-  "date": "2026-12-22",
+  "version": "208",
+  "build": "fae77b00a1",
+  "date": "2026-12-23",
   "color": "#b8862f",
-  "size": 20040690,
-  "sha256": "7140897f00164ffc5f9e6c4d93f9b9cbb03116b74deeabd92823bf7dfa042929",
+  "size": 20057551,
+  "sha256": "1a4e1789ec17e5342ef777bff4264fc6e9fb903fd58aa3d0ef7eef7919534663",
   "name": "clavis.html"
  },
  "phaistos": {
