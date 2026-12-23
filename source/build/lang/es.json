@@ -5112,7 +5112,29 @@
 "Each open app has a tab here.": "Cada app abierta tiene una pestaña aquí.",
 "The app itself, running inside Ingenium.": "La propia app, funcionando dentro de Ingenium.",
 "Home is where Ingenium opens.": "Inicio es donde se abre Ingenium.",
-"key|Clear": "Borrar"
+"key|Clear": "Borrar",
+"Describe a change": "Describe un cambio",
+"Set the environment": "Configura el entorno",
+"The gear beside Environment: network access, secrets for sites, a setup script and variables for the app.": "El engranaje junto a Entorno: el acceso a la red, secretos para los sitios, un script de preparación y variables para la app.",
+"A conversation in a folder starts from what the folder keeps, a few thousand words, instead of every conversation before it.": "Una conversación en una carpeta empieza desde lo que guarda la carpeta, unos pocos miles de palabras, en lugar de todas las conversaciones anteriores.",
+"Start from the apps your profile names: untick any you do not want.": "Parte de las apps que nombra tu perfil: desmarca las que no quieras.",
+"Where we left off is brought up to date when you press it: only the conversations not read yet are read.": "Donde lo dejamos se pone al día cuando lo pulsas: solo se leen las conversaciones que aún no se han leído.",
+"A conversation that names no app clearly waits under Not sorted yet; move it by hand.": "Una conversación que no nombra claramente ninguna app espera en Aún sin clasificar; muévela a mano.",
+"Vocatio helps with applications for jobs, PhD places, fellowships and grants: each application, the people you write to, and the step for today, in Diurna.": "Vocatio ayuda con las solicitudes de empleo, plazas de doctorado, becas de investigación y subvenciones: cada solicitud, las personas a las que escribes y el paso de hoy, en Diurna.",
+"It drafts from your profile and your notes alone; you read, change and send everything yourself.": "Vocatio redacta solo a partir de tu perfil y tus notas; tú lees, cambias y envías todo.",
+"One step at a time: Diurna shows the most urgent one, and the rest waits, folded.": "Paso a paso: Diurna muestra el más urgente, y el resto espera, plegado.",
+"Draft an email for me leaves what it does not know in square brackets, for you to fill in.": "Redáctame un correo deja entre corchetes lo que no sabe, para que tú lo completes.",
+"The jobs you saved on LinkedIn come in from LinkedIn's own copy of your data, one at a time.": "Los empleos que guardaste en LinkedIn llegan desde la propia copia de tus datos de LinkedIn, uno a uno.",
+"What this device can and cannot train, band by band, with the arithmetic and where each figure comes from.": "Lo que este dispositivo puede y no puede entrenar, nivel por nivel, con las cuentas y de dónde sale cada cifra.",
+"Text a model can learn from, made from your own chats, documents, notes and pages.": "Texto del que un modelo puede aprender, hecho con tus propios chats, documentos, notas y páginas.",
+"Text a model can learn from, made from your own chats, documents, notes and pages. You review every piece; exact duplicates are removed; emails and phone numbers can be hidden; a part is held back for measuring.": "Texto del que un modelo puede aprender, hecho con tus propios chats, documentos, notas y páginas. Revisas cada pieza; se quitan los duplicados exactos; los correos y los números de teléfono se pueden ocultar; una parte se aparta para medir.",
+"Small models that learn in this page, on any device: write like a text of yours, sort your notes or your pictures, find the words that sit together.": "Modelos pequeños que aprenden en esta página, en cualquier dispositivo: escribir como un texto tuyo, ordenar tus notas o tus imágenes, encontrar las palabras que van juntas.",
+"Small models that learn in this page, on any device: write like a text of yours, sort your notes or your pictures, find the words that sit together. Each lesson can be paused or stopped, and nothing is kept unless you keep it.": "Modelos pequeños que aprenden en esta página, en cualquier dispositivo: escribir como un texto tuyo, ordenar tus notas o tus imágenes, encontrar las palabras que van juntas. Cada lección se puede pausar o detener, y nada se guarda a menos que tú lo guardes.",
+"Not sorted yet": "Aún sin clasificar",
+"Conversations whose words did not clearly name one of your apps. Move each where it belongs, or leave it here.": "Conversaciones cuyas palabras no nombraban claramente ninguna de tus apps. Mueve cada una a su sitio, o déjala aquí.",
+"No conversation could be sorted by its words: move them by hand under Not sorted yet.": "Ninguna conversación se pudo clasificar por sus palabras: muévelas a mano a Aún sin clasificar.",
+"Move to…": "Mover a…",
+"Put it in…": "Guardar en…"
 },
 "g": {
 "Status: {1}. The app needs its engine once before models can run.": "Estado: {1}. La app necesita su motor una vez antes de que los modelos puedan funcionar.",
@@ -7773,6 +7795,10 @@
 [
 "{#1} parts to read again",
 "{#1} partes por releer"
+],
+[
+"Not sorted yet ({#1})",
+"Aún sin clasificar ({#1})"
 ]
 ]
 }

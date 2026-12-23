@@ -5096,7 +5096,29 @@
 "Each open app has a tab here.": "Elke open app heeft hier een tabblad.",
 "The app itself, running inside Ingenium.": "De app zelf, draaiend in Ingenium.",
 "Home is where Ingenium opens.": "Home is waar Ingenium opent.",
-"key|Clear": "Wissen"
+"key|Clear": "Wissen",
+"Describe a change": "Beschrijf een wijziging",
+"Set the environment": "Stel de omgeving in",
+"The gear beside Environment: network access, secrets for sites, a setup script and variables for the app.": "Het tandwiel naast Omgeving: netwerktoegang, geheimen voor sites, een voorbereidingsscript en variabelen voor de app.",
+"A conversation in a folder starts from what the folder keeps, a few thousand words, instead of every conversation before it.": "Een gesprek in een map begint bij wat de map bewaart, een paar duizend woorden, in plaats van bij elk eerder gesprek.",
+"Start from the apps your profile names: untick any you do not want.": "Begin bij de apps die je profiel noemt: vink uit wat je niet wilt.",
+"Where we left off is brought up to date when you press it: only the conversations not read yet are read.": "Waar we gebleven waren wordt bijgewerkt als je erop drukt: alleen de gesprekken die nog niet gelezen zijn, worden gelezen.",
+"A conversation that names no app clearly waits under Not sorted yet; move it by hand.": "Een gesprek dat geen app duidelijk noemt, wacht onder Nog niet ingedeeld; verplaats het met de hand.",
+"Vocatio helps with applications for jobs, PhD places, fellowships and grants: each application, the people you write to, and the step for today, in Diurna.": "Vocatio helpt bij sollicitaties voor banen, promotieplaatsen, beurzen en subsidies: elke sollicitatie, de mensen aan wie je schrijft, en de stap voor vandaag, in Diurna.",
+"It drafts from your profile and your notes alone; you read, change and send everything yourself.": "Vocatio schrijft alleen vanuit je profiel en je notities; je leest, wijzigt en verstuurt alles zelf.",
+"One step at a time: Diurna shows the most urgent one, and the rest waits, folded.": "Stap voor stap: Diurna toont de dringendste, en de rest wacht, ingeklapt.",
+"Draft an email for me leaves what it does not know in square brackets, for you to fill in.": "Schrijf een e-mail voor me laat wat het niet weet tussen vierkante haken staan, zodat jij het kunt invullen.",
+"The jobs you saved on LinkedIn come in from LinkedIn's own copy of your data, one at a time.": "De vacatures die je op LinkedIn hebt bewaard, komen binnen via LinkedIns eigen kopie van je gegevens, een voor een.",
+"What this device can and cannot train, band by band, with the arithmetic and where each figure comes from.": "Wat dit apparaat wel en niet kan trainen, niveau voor niveau, met de berekening en waar elk cijfer vandaan komt.",
+"Text a model can learn from, made from your own chats, documents, notes and pages.": "Tekst waarvan een model kan leren, gemaakt van je eigen chats, documenten, notities en pagina’s.",
+"Text a model can learn from, made from your own chats, documents, notes and pages. You review every piece; exact duplicates are removed; emails and phone numbers can be hidden; a part is held back for measuring.": "Tekst waarvan een model kan leren, gemaakt van je eigen chats, documenten, notities en pagina’s. Je bekijkt elk stuk; exacte dubbels worden verwijderd; e-mailadressen en telefoonnummers kunnen worden verborgen; een deel wordt achtergehouden om te meten.",
+"Small models that learn in this page, on any device: write like a text of yours, sort your notes or your pictures, find the words that sit together.": "Kleine modellen die leren op deze pagina, op elk apparaat: schrijven zoals een tekst van jou, je notities of je afbeeldingen sorteren, de woorden vinden die bij elkaar horen.",
+"Small models that learn in this page, on any device: write like a text of yours, sort your notes or your pictures, find the words that sit together. Each lesson can be paused or stopped, and nothing is kept unless you keep it.": "Kleine modellen die leren op deze pagina, op elk apparaat: schrijven zoals een tekst van jou, je notities of je afbeeldingen sorteren, de woorden vinden die bij elkaar horen. Elke les kan worden gepauzeerd of gestopt, en niets wordt bewaard tenzij jij het bewaart.",
+"Not sorted yet": "Nog niet ingedeeld",
+"Conversations whose words did not clearly name one of your apps. Move each where it belongs, or leave it here.": "Gesprekken waarvan de woorden niet duidelijk een van je apps noemden. Verplaats elk naar waar het hoort, of laat het hier.",
+"No conversation could be sorted by its words: move them by hand under Not sorted yet.": "Geen enkel gesprek kon op zijn woorden worden ingedeeld: verplaats ze met de hand onder Nog niet ingedeeld.",
+"Move to…": "Verplaatsen naar…",
+"Put it in…": "Zet in…"
 },
 "g": {
 "Status: {1}. The app needs its engine once before models can run.": "Status: {1}. De app heeft zijn engine één keer nodig voordat modellen kunnen draaien.",
@@ -7757,6 +7779,10 @@
 [
 "{#1} parts to read again",
 "{#1} delen opnieuw te lezen"
+],
+[
+"Not sorted yet ({#1})",
+"Nog niet ingedeeld ({#1})"
 ]
 ]
 }

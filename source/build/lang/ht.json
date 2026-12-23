@@ -5105,7 +5105,29 @@
 "Each open app has a tab here.": "Chak aplikasyon ki ouvè gen yon onglè la a.",
 "The app itself, running inside Ingenium.": "Aplikasyon an li menm, k ap mache anndan Ingenium.",
 "Home is where Ingenium opens.": "Akèy se kote Ingenium louvri.",
-"key|Clear": "Efase"
+"key|Clear": "Efase",
+"Describe a change": "Dekri yon chanjman",
+"Set the environment": "Regle anviwònman an",
+"The gear beside Environment: network access, secrets for sites, a setup script and variables for the app.": "Angrenaj ki bò Anviwònman an: aksè rezo, sekrè pou sit yo, yon script preparasyon ak varyab pou aplikasyon an.",
+"A conversation in a folder starts from what the folder keeps, a few thousand words, instead of every conversation before it.": "Yon konvèsasyon nan yon dosye kòmanse ak sa dosye a kenbe, kèk milye mo, olye tout konvèsasyon ki te vini anvan l.",
+"Start from the apps your profile names: untick any you do not want.": "Kòmanse ak aplikasyon pwofil ou nonmen yo: retire mak sou sa ou pa vle yo.",
+"Where we left off is brought up to date when you press it: only the conversations not read yet are read.": "Kote nou te rive a mete ajou lè ou peze l: se sèlman konvèsasyon ki poko li yo ki li.",
+"A conversation that names no app clearly waits under Not sorted yet; move it by hand.": "Yon konvèsasyon ki pa nonmen okenn aplikasyon klèman ap tann anba Poko klase; deplase l ak men ou.",
+"Vocatio helps with applications for jobs, PhD places, fellowships and grants: each application, the people you write to, and the step for today, in Diurna.": "Vocatio ede w ak aplikasyon pou travay, plas doktora, bous rechèch ak finansman: chak aplikasyon, moun ou ekri yo, ak etap jodi a, nan Diurna.",
+"It drafts from your profile and your notes alone; you read, change and send everything yourself.": "Vocatio ekri bouyon yo sèlman ak pwofil ou ak nòt ou; se ou menm ki li, chanje epi voye tout bagay.",
+"One step at a time: Diurna shows the most urgent one, and the rest waits, folded.": "Yon etap alafwa: Diurna montre sa ki pi ijan an, epi rès la ap tann, pliye.",
+"Draft an email for me leaves what it does not know in square brackets, for you to fill in.": "Ekri yon imèl pou mwen kite sa li pa konnen nan kwochè, pou ou ka ranpli l.",
+"The jobs you saved on LinkedIn come in from LinkedIn's own copy of your data, one at a time.": "Travay ou te sove sou LinkedIn yo antre apati pwòp kopi done ou LinkedIn bay la, youn alafwa.",
+"What this device can and cannot train, band by band, with the arithmetic and where each figure comes from.": "Sa aparèy sa a ka antrene ak sa li pa ka antrene, nivo pa nivo, ak kalkil la ak kote chak chif soti.",
+"Text a model can learn from, made from your own chats, documents, notes and pages.": "Tèks yon modèl ka aprann nan li, ki fèt ak pwòp chat ou yo, dokiman ou yo, nòt ou yo ak paj ou yo.",
+"Text a model can learn from, made from your own chats, documents, notes and pages. You review every piece; exact duplicates are removed; emails and phone numbers can be hidden; a part is held back for measuring.": "Tèks yon modèl ka aprann nan li, ki fèt ak pwòp chat ou yo, dokiman ou yo, nòt ou yo ak paj ou yo. Ou revize chak moso; yo retire sa ki an doub egzakteman; yo ka kache imèl ak nimewo telefòn; yo kenbe yon pati apa pou mezire.",
+"Small models that learn in this page, on any device: write like a text of yours, sort your notes or your pictures, find the words that sit together.": "Ti modèl ki aprann nan paj sa a, sou nenpòt aparèy: ekri tankou youn nan tèks ou yo, klase nòt ou yo oswa foto ou yo, jwenn mo ki mache ansanm.",
+"Small models that learn in this page, on any device: write like a text of yours, sort your notes or your pictures, find the words that sit together. Each lesson can be paused or stopped, and nothing is kept unless you keep it.": "Ti modèl ki aprann nan paj sa a, sou nenpòt aparèy: ekri tankou youn nan tèks ou yo, klase nòt ou yo oswa foto ou yo, jwenn mo ki mache ansanm. Ou ka mete chak leson an poz oswa kanpe l, epi anyen pa kenbe si ou pa kenbe l.",
+"Not sorted yet": "Poko klase",
+"Conversations whose words did not clearly name one of your apps. Move each where it belongs, or leave it here.": "Konvèsasyon ki pa t nonmen youn nan aplikasyon ou yo klèman. Deplase chak kote li dwe ye, oswa kite l isit la.",
+"No conversation could be sorted by its words: move them by hand under Not sorted yet.": "Pa gen okenn konvèsasyon ki te ka klase dapre mo li yo: deplase yo ak men ou anba Poko klase.",
+"Move to…": "Deplase nan…",
+"Put it in…": "Mete l nan…"
 },
 "g": {
 "Status: {1}. The app needs its engine once before models can run.": "Estati: {1}. Aplikasyon an bezwen motè li yon fwa anvan modèl yo ka mache.",
@@ -7754,6 +7776,10 @@
 [
 "{#1} parts to read again",
 "{#1} pati pou li ankò"
+],
+[
+"Not sorted yet ({#1})",
+"Poko klase ({#1})"
 ]
 ],
 "dnum": "{D}/{M}/{Y}",
