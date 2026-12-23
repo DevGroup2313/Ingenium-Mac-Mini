@@ -494,6 +494,21 @@
     while (sb.firstChild) sb.removeChild(sb.firstChild);
     sb.appendChild(goldLogo(Math.round(sb.getBoundingClientRect().width) || 88, "Phaistos"));
   }
+  /* 3.65 (23 December 2026): the foot of every page carries the same gold Phi as the top bar and the door. Her words: "The gold colour of
+     the Phaistos title and the logo looks different at the footer of Phaistos' pages, please fix that." Found: the colophon (modules/r189.js)
+     draws its seal on a canvas from the older gold picture (logo_1024), in one gold whatever the metal chosen in Display, and the same by
+     Day and by Night, while the top bar and the door show the cast Phi (renders/phi), in the chosen metal, with its own drawing by Night.
+     The canvas is put away (design.css hides it, so the older picture never shows, even for a moment) and the cast Phi laid in its place;
+     dressAll dresses it again as the theme or the metal turns, so it follows Auto at once. The name under it takes the door's polished
+     gold (design.css, 3.65): data-w carries the name for the polished face laid over the metal's thickness */
+  function colophonMark() {
+    var f = D.getElementById("ingColophon"); if (!f) return;
+    var w = f.querySelector(".icol-word"), nm = w ? w.textContent.trim() : ""; if (w && nm && w.getAttribute("data-w") !== nm) w.setAttribute("data-w", nm);
+    var cv = f.querySelector(":scope > .icol-seal"); if (!cv) return;
+    var have = f.querySelector(":scope > .phx-col-phi"); if (have && have.nextElementSibling === cv) return;
+    if (have) have.remove();
+    var g = goldLogo(46, "Phaistos", "span"); g.classList.add("phx-col-phi"); g.setAttribute("aria-hidden", "true"); f.insertBefore(g, cv);
+  }
   /* 3.56: PHAISTOS on the door, cast in the Phi's gold and alive (design.css, 3.56): each letter its face, the metal's thickness under it
      and its place in the hop; the shadow of the whole word on the door; the Phi's own shadow beneath it. Pressed, the letters hop one
      after another and the Phi bows; the Phi pressed, the letters ripple. Never a <button>: a page's own rules paint every button.
@@ -1078,7 +1093,7 @@
     /* 3.31: a new palette (or metal) is drawn at once in every head in view, even at rest */
     try { new MutationObserver(function () { try { Fire.once(); } catch (e) {} }).observe(D.documentElement, { attributes: true, attributeFilter: ["data-phx-pal", "data-phx-metal"] }); } catch (e) {}
     /* the sign-in's own words change without new nodes now and then (a greeting at a new hour): the head is read again each second */
-    setInterval(function () { try { court(); } catch (e) {} try { browserMark(); } catch (e) {} try { custodiaMark(); } catch (e) {} }, 500);
+    setInterval(function () { try { court(); } catch (e) {} try { browserMark(); } catch (e) {} try { custodiaMark(); } catch (e) {} try { colophonMark(); } catch (e) {} }, 500);
     W.addEventListener("resize", function () { try { court(); } catch (e) {} });
     /* 3.33: a ring round a key only while the keyboard is in use: Tab turns the rings on, the pointer or a finger turns them off
        (design.css). Her rule: no rings round a key in use. The terms sheet put its chosen tab in focus as it opened, and the browser

@@ -34,6 +34,12 @@ var BY="Designed and built by Yannie D. Forest",RIGHTS="© 2026 Yannie D. Forest
 var SCROLLS={"page-home":1,"page-focus":1,"page-models":1,"page-blend":1,"page-build":1,"page-notes":1,"page-guide":1,"page-settings":1,"page-folders":1,"page-browser":1};   /* 8.23: the browser too */
 /* 6.10.2: the rooms that fill the window end with it too, a short scroll below them */
 var ROOMS={"page-chat":1,"page-lector":1,"page-career":1,"page-fabrica":1};
+/* 8.71 (23 December 2026): every page ends with the colophon, and she can scroll down to it. Memoria, Opes and Custodia came after
+   the list above was written and were never added to it, so they ended without it. Now a page shows it unless it is named here:
+   only the apps on the Desk (Tabula and Abacus), which fill the window as an app does (and the Desk hides it in any case). A page
+   added later shows it too, without being listed */
+var NEVER={"page-tabula":1,"page-abacus":1};
+function ends(id){return !!id&&(SCROLLS[id]||ROOMS[id]||!NEVER[id]);}
 var foot=null,seal=null;
 function night(){return document.body.getAttribute("data-theme")==="night";}
 /* 8.30 (heat, at its root): the seal is drawn again only when it would look different (its size, day or night, or a new canvas); and the
@@ -51,7 +57,7 @@ function make(){var main=document.querySelector("main.main");if(!main)return nul
   if(foot.parentNode!==main||main.lastElementChild!==foot)main.appendChild(foot);
   seal=foot.querySelector(".icol-seal");return foot;}
 function place(){try{if(!make())return;var a=document.querySelector("main.main > .section.active");
-  var on=!!(a&&(SCROLLS[a.id]||ROOMS[a.id])&&!document.body.classList.contains("ing-desk-on"));
+  var on=!!(a&&ends(a.id)&&!document.body.classList.contains("ing-desk-on"));
   mark(foot,"data-on",on?"1":"0");mark(foot,"data-room",a&&ROOMS[a.id]?"1":"0");var w=foot.querySelector(".icol-word");if(w.textContent!==name())w.textContent=name();
   if(on)drawSeal();}catch(e){}}
 /* About ends with who made it, as Carpe Diem's does */
@@ -59,9 +65,12 @@ function credit(){try{var box=document.getElementById("modalBox");if(!box||!box.
   var close=box.querySelector("#aClose");var row=close&&close.parentNode;if(!row||row.parentNode!==box)return;
   var c=document.createElement("div");c.className="ab-credit";c.innerHTML='<div class="ab-by"></div><div class="ab-rights"></div>';
   c.firstChild.textContent=BY;c.lastChild.textContent=RIGHTS;box.insertBefore(c,row);}catch(e){}}
+function watch(s){if(!s||s.__r189w)return;s.__r189w=1;try{new MutationObserver(place).observe(s,{attributes:true,attributeFilter:["class"]});}catch(e){}}
 function start(){place();
   var g=window.go;if(typeof g==="function"&&!g.__r189){window.go=function(){var r=g.apply(this,arguments);place();return r;};window.go.__r189=1;}
-  try{[].forEach.call(document.querySelectorAll("main.main > .section"),function(s){new MutationObserver(place).observe(s,{attributes:true,attributeFilter:["class"]});});}catch(e){}
+  try{[].forEach.call(document.querySelectorAll("main.main > .section"),watch);}catch(e){}
+  /* 8.71: a page made after this started (Memoria, Opes, Custodia and others are made by their own parts) is watched as it comes */
+  try{var mm=document.querySelector("main.main");if(mm)new MutationObserver(function(rs){var any=false;rs.forEach(function(r){[].forEach.call(r.addedNodes||[],function(n){if(n.nodeType===1&&n.classList&&n.classList.contains("section")){watch(n);any=true;}});});if(any)place();}).observe(mm,{childList:true});}catch(e){}
   try{new MutationObserver(function(){place();drawSeal();}).observe(document.body,{attributes:true,attributeFilter:["data-theme","class"]});}catch(e){}
   try{var box=document.getElementById("modalBox");if(box)new MutationObserver(credit).observe(box,{childList:true});}catch(e){}
   try{var fn=document.getElementById("footName");if(fn)new MutationObserver(place).observe(fn,{childList:true,characterData:true,subtree:true});}catch(e){}}
