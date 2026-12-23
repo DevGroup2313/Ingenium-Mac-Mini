@@ -1109,6 +1109,15 @@ edit(r"""function schOn(){var s=state.search||{};return s.scholar!==false;}""",
 edit(r"""x.rel=schRel(words,x.title+" "+x.abstract);if(x.rel<0.34&&words.length>=2)return;""",
      r"""x.rel=schRel(words,x.title+" "+x.abstract);if(words.length>=2&&(x.rel<0.5||schRel(words,x.title)===0))return;   /* R207 */""",
      "R207 a scholarly record is kept only when it is about the question")
+# ---- R870 (Ingenium 8.70 and Phaistos 3.64, 22 December 2026): a web search that found nothing says why. The owner's words (22 December
+#      2026): "Phaistos does not seem to work and go online when I have web search on in the chat pages. To be more specific, when I
+#      request anything online it keeps on saying that the web search can't be reached and that no sources were found." Found: when
+#      every source failed, the reason each one gave was read from the sorted copy of the web results, which never carries it, so the
+#      note always said "no sources were found". The reason is now read from the search's own answer (modules/r452.js has the rest: the
+#      app names itself honestly to Wikipedia and DuckDuckGo, and DuckDuckGo is asked the way its own form asks). ----
+edit(r"""      if(!all.length)throw new Error([sc.partial,wb.partial].filter(Boolean).join("; ")||"no sources were found");""",
+     r"""      if(!all.length)throw new Error([sc.partial,rs[1].partial].filter(Boolean).join("; ")||"no sources were found");   /* R870 */""",
+     "R870 a web search that found nothing says why")
 # 6.9.4: a document kept on a reply that is only Ingenium's own notice (one made before r1Notice in modules/r101.js) is not shown as a
 # document card: her screenshot of 3 November 2026 showed "(This reply was cut off before it began: …)" as a Word and PDF document
 # ---- 6.9.5 (3 November 2026): a connected model for Lector and the Career Studio (modules/r108.js has the choice and its words).

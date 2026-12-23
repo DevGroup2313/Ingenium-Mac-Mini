@@ -3216,7 +3216,11 @@
 "A diamond turning slowly over its silver holder, Phaistos's Orrery open in the holder's seat with the engine logo at its heart; the light shoots through the diamond now and then": "Yon dyaman k ap vire dousman anwo sipò an ajan li, Orrery Phaistos la louvri nan plas pyè a nan sipò a, ak logo motè a nan kè l; detanzantan limyè a pase tou dwat nan dyaman an",
 "Phaistos's code, in this copy: as written. A scrambled copy of one of your own apps that comes back to you opens as written, from Fabrica. Keep the key's backup and its password safe, away from this device: without them no one can open a release's readable copy, though your sources stay readable where you keep them.": "Kòd Phaistos la, nan kopi sa a: jan li ekri a. Yon kopi brouye youn nan pwòp aplikasyon ou yo ki tounen jwenn ou louvri jan li ekri a, depi Fabrica. Kenbe sovgad kle a ak modpas li yon kote ki an sekirite, lwen aparèy sa a: san yo, pèsonn pa ka louvri kopi lizib yon piblikasyon, menm si sous ou yo rete lizib kote ou kenbe yo.",
 "In the Mac and Windows apps and the iPhone, iPad and Fire apps, a release you sign with your owner key is checked at every start: a copy changed by anyone else refuses to open, and says which file changed. Phaistos's Fire app is also signed with your Android key, so the tablet refuses an update signed with any other. A page opened in a browser is not checked.": "Nan aplikasyon Mac ak Windows yo ak nan aplikasyon iPhone, iPad ak Fire yo, yon piblikasyon ou siyen ak kle pwopriyetè ou verifye chak fwa li demare: yon kopi nenpòt lòt moun chanje refize louvri, epi li di ki fichye ki chanje. Aplikasyon Fire Phaistos la siyen tou ak kle Android ou, konsa tablèt la refize yon mizajou ki siyen ak nenpòt lòt kle. Yon paj ou louvri nan yon navigatè pa verifye.",
-"Programs are kept and run on your Mac or PC, in the Phaistos app.": "Pwogram yo kenbe epi yo mache sou Mac oswa PC ou, nan aplikasyon Phaistos la."
+"Programs are kept and run on your Mac or PC, in the Phaistos app.": "Pwogram yo kenbe epi yo mache sou Mac oswa PC ou, nan aplikasyon Phaistos la.",
+"DuckDuckGo asked to confirm that a person is searching, which an app cannot do": "DuckDuckGo mande pou konfime se yon moun k ap fè rechèch la, sa yon aplikasyon pa ka fè",
+"no sources were found": "nou pa jwenn okenn sous",
+"no results": "pa gen rezilta",
+"the request could not be made": "nou pa t kapab fè demann lan"
 },
 "g": {
 "Status: {1}. The app needs its engine once before models can run.": "Estati: {1}. Aplikasyon an bezwen motè li yon fwa anvan modèl yo ka mache.",
@@ -5119,6 +5123,42 @@
 [
 "(letters and digits with dots between, for example {s}; never Phaistos's own)",
 "(lèt ak chif ak pwen ant yo, pa egzanp {s}; pa janm sèvi ak pa Phaistos la)"
+],
+[
+"The web could not be reached ({s}), so this reply uses what the model knows.",
+"Nou pa t kapab rive sou entènèt la ({s}), kidonk repons sa a sèvi ak sa modèl la konnen."
+],
+[
+"Part of the search did not answer ({s}), so this reply rests on fewer sources.",
+"Yon pati nan rechèch la pa t reponn ({s}), kidonk repons sa a gen mwens sous."
+],
+[
+"Part of the web search did not answer ({s}), so this reply rests on fewer sources.",
+"Yon pati nan rechèch sou entènèt la pa t reponn ({s}), kidonk repons sa a gen mwens sous."
+],
+[
+"Part of the web search did not answer ({s}), so this reply rests on fewer sources. A Brave Search key in Settings, under Web search, makes searching dependable.",
+"Yon pati nan rechèch sou entènèt la pa t reponn ({s}), kidonk repons sa a gen mwens sous. Yon Kle Brave Search nan Reglaj, anba Rechèch sou entènèt, fè rechèch la pi serye."
+],
+[
+"DuckDuckGo answered {#}",
+"DuckDuckGo reponn {#}"
+],
+[
+"Wikipedia answered {#}",
+"Wikipedia reponn {#}"
+],
+[
+"Brave Search answered {#}",
+"Brave Search reponn {#}"
+],
+[
+"Brave Search answered {#} (check the key in Settings)",
+"Brave Search reponn {#} (verifye kle a nan Reglaj)"
+],
+[
+"answered {#}",
+"reponn {#}"
 ]
 ],
 "dnum": "{D}/{M}/{Y}",

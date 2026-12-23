@@ -3199,7 +3199,11 @@
 "Portuguese": "Portugais",
 "Italian": "Italien",
 "Dutch": "Néerlandais",
-"German": "Allemand"
+"German": "Allemand",
+"DuckDuckGo asked to confirm that a person is searching, which an app cannot do": "DuckDuckGo a demandé de confirmer qu’une personne fait la recherche, ce qu’une application ne peut pas faire",
+"no sources were found": "aucune source n’a été trouvée",
+"no results": "aucun résultat",
+"the request could not be made": "la requête n’a pas pu être faite"
 },
 "g": {
 "Status: {1}. The app needs its engine once before models can run.": "Statut : {1}. L’app a besoin de son moteur une fois avant que les modèles puissent fonctionner.",
@@ -5114,6 +5118,42 @@
 [
 "Your apps, on Lector's page, holds the family's apps. {l} travel inside Ingenium and are kept on this device on its first start, each checked against its fingerprint, beside a copy of this Ingenium itself. Lector reads any of them from end to end, and Fabrica opens them as repositories. A newer copy you add yourself always stays.",
 "Vos apps, sur la page de Lector, réunit les apps de la famille. {l} voyagent dans Ingenium et sont gardés sur cet appareil à son premier démarrage, chacun vérifié par rapport à son empreinte, à côté d’une copie de cet Ingenium lui-même. Lector lit chacune d’elles de bout en bout, et Fabrica les ouvre comme des dépôts. Une copie plus récente que vous ajoutez vous-même reste toujours."
+],
+[
+"The web could not be reached ({s}), so this reply uses what the model knows.",
+"Le web n’a pas pu être joint ({s}) ; cette réponse s’appuie donc sur ce que le modèle sait."
+],
+[
+"Part of the search did not answer ({s}), so this reply rests on fewer sources.",
+"Une partie de la recherche n’a pas répondu ({s}) ; cette réponse repose donc sur moins de sources."
+],
+[
+"Part of the web search did not answer ({s}), so this reply rests on fewer sources.",
+"Une partie de la recherche sur le web n’a pas répondu ({s}) ; cette réponse repose donc sur moins de sources."
+],
+[
+"Part of the web search did not answer ({s}), so this reply rests on fewer sources. A Brave Search key in Settings, under Web search, makes searching dependable.",
+"Une partie de la recherche sur le web n’a pas répondu ({s}) ; cette réponse repose donc sur moins de sources. Une clé Brave Search dans Réglages, sous Recherche sur le web, rend la recherche fiable."
+],
+[
+"DuckDuckGo answered {#}",
+"DuckDuckGo a répondu {#}"
+],
+[
+"Wikipedia answered {#}",
+"Wikipédia a répondu {#}"
+],
+[
+"Brave Search answered {#}",
+"Brave Search a répondu {#}"
+],
+[
+"Brave Search answered {#} (check the key in Settings)",
+"Brave Search a répondu {#} (vérifiez la clé dans Réglages)"
+],
+[
+"answered {#}",
+"a répondu {#}"
 ]
 ],
 "elide": [

@@ -130,7 +130,10 @@
      and vibrant weighted gold curved Phi and not some digitally generated stand-in for the real", and "remove the dark stripes on the gold 3D
      Phaistos logo"): its frames turn it from one side to the other, so under the pointer it turns toward her, and it sways and settles with
      its weight; in silver it stays the silver Phi */
-  function phi3(k) { var t = goldTone(), P3 = GOLD.phi3; return (k || logoKey()) === "phi" && t && P3 && P3[t] ? P3[t] : ""; }
+  /* 3.64: by Night its own sheet, lit for a dark ground (a fine lit rim, a deeper edge); by Day a fine deeper edge that keeps it crisp
+     on a pale ground. dressAll dresses every logo again as the theme turns, so it follows Auto, and the app at rest, at once */
+  function phi3(k) { var t = goldTone(), P3 = GOLD.phi3; if ((k || logoKey()) !== "phi" || !t || !P3 || !P3[t]) return "";
+    return (D.body && D.body.getAttribute("data-theme") === "night" && P3[t + "_n"]) || P3[t]; }
   function goldLogo(size, label, tag, fixed, calm) {
     /* never a <button>: a page's own rules paint every button (by night, a dark square round the logo); it is a plain element that acts as a key */
     var el = D.createElement("span");
@@ -493,9 +496,11 @@
   }
   /* 3.56: PHAISTOS on the door, cast in the Phi's gold and alive (design.css, 3.56): each letter its face, the metal's thickness under it
      and its place in the hop; the shadow of the whole word on the door; the Phi's own shadow beneath it. Pressed, the letters hop one
-     after another and the Phi bows; the Phi pressed, the letters ripple. Never a <button>: a page's own rules paint every button */
+     after another and the Phi bows; the Phi pressed, the letters ripple. Never a <button>: a page's own rules paint every button.
+     3.64 (22 December 2026): no light runs along the letters any more, at rest or under the pointer (her words: "I also want you to
+     remove the weird flash that goes across the apps title"), so the word no longer carries the class that started it */
   function wordmark(mk, phi) {
-    var w = D.createElement("span"); w.className = "phx-wl phx-wl-idle"; w.setAttribute("role", "button"); w.setAttribute("tabindex", "0");
+    var w = D.createElement("span"); w.className = "phx-wl"; w.setAttribute("role", "button"); w.setAttribute("tabindex", "0");
     w.setAttribute("aria-label", "Phaistos. Press it for fun.");
     var t = D.createElement("span"); t.className = "phx-wl-tilt"; t.setAttribute("aria-hidden", "true");
     var cast = D.createElement("span"); cast.className = "phx-wl-cast"; cast.textContent = "PHAISTOS"; t.appendChild(cast);

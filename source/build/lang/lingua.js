@@ -167,7 +167,11 @@
       if (k === "n") r = num(v, true);
       else if (k === "d") r = date(v);
       else if (k === "t") r = time(v);
-      else if (k === "s") { var tv = look(v, 1); r = tv != null ? tv : v; }
+      else if (k === "s") { var tv = look(v, 1);
+        /* 8.70: words made of reasons joined by "; " (a web search that did not answer gives one reason for each place it asked) are read
+           reason by reason, and each one known is written in the language chosen */
+        if (tv == null && v.indexOf("; ") > 0) { var sp = v.split("; "), sk2 = false; for (var si = 0; si < sp.length; si++) { var sv = look(sp[si], 1); if (sv != null) { sp[si] = sv; sk2 = true; } } if (sk2) tv = sp.join("; "); }
+        r = tv != null ? tv : v; }
       else if (k === "l") r = list(v);
       if (/\d\}$/.test(nm)) out = out.split(nm).join(r); else out = out.replace(nm, function () { return r; });
     });

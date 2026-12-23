@@ -3211,7 +3211,11 @@
 "Portuguese": "Português",
 "Italian": "Italiano",
 "Dutch": "Holandês",
-"German": "Alemão"
+"German": "Alemão",
+"DuckDuckGo asked to confirm that a person is searching, which an app cannot do": "o DuckDuckGo pediu para confirmar que quem pesquisa é uma pessoa, o que um aplicativo não pode fazer",
+"no sources were found": "nenhuma fonte foi encontrada",
+"no results": "nenhum resultado",
+"the request could not be made": "não foi possível fazer a solicitação"
 },
 "g": {
 "Status: {1}. The app needs its engine once before models can run.": "Status: {1}. O app precisa do seu motor uma vez antes que os modelos possam rodar.",
@@ -5126,6 +5130,42 @@
 [
 "Your apps, on Lector's page, holds the family's apps. {l} travel inside Ingenium and are kept on this device on its first start, each checked against its fingerprint, beside a copy of this Ingenium itself. Lector reads any of them from end to end, and Fabrica opens them as repositories. A newer copy you add yourself always stays.",
 "Seus apps, na página do Lector, reúne os apps da família. {l} viajam dentro do Ingenium e são guardados neste dispositivo na primeira inicialização dele, cada um verificado pela impressão digital, ao lado de uma cópia deste próprio Ingenium. O Lector lê qualquer um deles de ponta a ponta, e o Fabrica os abre como repositórios. Uma cópia mais recente que você adicionar sempre fica."
+],
+[
+"The web could not be reached ({s}), so this reply uses what the model knows.",
+"Não foi possível acessar a web ({s}), então esta resposta usa o que o modelo sabe."
+],
+[
+"Part of the search did not answer ({s}), so this reply rests on fewer sources.",
+"Uma parte da busca não respondeu ({s}), então esta resposta se baseia em menos fontes."
+],
+[
+"Part of the web search did not answer ({s}), so this reply rests on fewer sources.",
+"Uma parte da busca na web não respondeu ({s}), então esta resposta se baseia em menos fontes."
+],
+[
+"Part of the web search did not answer ({s}), so this reply rests on fewer sources. A Brave Search key in Settings, under Web search, makes searching dependable.",
+"Uma parte da busca na web não respondeu ({s}), então esta resposta se baseia em menos fontes. Uma chave do Brave Search em Configurações, em Busca na web, torna a busca confiável."
+],
+[
+"DuckDuckGo answered {#}",
+"o DuckDuckGo respondeu {#}"
+],
+[
+"Wikipedia answered {#}",
+"a Wikipédia respondeu {#}"
+],
+[
+"Brave Search answered {#}",
+"o Brave Search respondeu {#}"
+],
+[
+"Brave Search answered {#} (check the key in Settings)",
+"o Brave Search respondeu {#} (verifique a chave em Configurações)"
+],
+[
+"answered {#}",
+"respondeu {#}"
 ]
 ]
 }

@@ -3201,7 +3201,11 @@
 "Portuguese": "Portugees",
 "Italian": "Italiaans",
 "Dutch": "Nederlands",
-"German": "Duits"
+"German": "Duits",
+"DuckDuckGo asked to confirm that a person is searching, which an app cannot do": "DuckDuckGo vroeg te bevestigen dat er een mens zoekt, wat een app niet kan",
+"no sources were found": "er zijn geen bronnen gevonden",
+"no results": "geen resultaten",
+"the request could not be made": "het verzoek kon niet worden gedaan"
 },
 "g": {
 "Status: {1}. The app needs its engine once before models can run.": "Status: {1}. De app heeft zijn engine één keer nodig voordat modellen kunnen draaien.",
@@ -5116,6 +5120,42 @@
 [
 "Your apps, on Lector's page, holds the family's apps. {l} travel inside Ingenium and are kept on this device on its first start, each checked against its fingerprint, beside a copy of this Ingenium itself. Lector reads any of them from end to end, and Fabrica opens them as repositories. A newer copy you add yourself always stays.",
 "Je apps, op de pagina van Lector, bevat de apps van de familie. {l} reizen mee in Ingenium en worden bij de eerste start op dit apparaat bewaard, elk gecontroleerd aan de hand van de vingerafdruk, naast een kopie van deze Ingenium zelf. Lector leest elk ervan van begin tot eind, en Fabrica opent ze als repository’s. Een nieuwere kopie die je zelf toevoegt, blijft altijd."
+],
+[
+"The web could not be reached ({s}), so this reply uses what the model knows.",
+"Het web was niet bereikbaar ({s}), dus dit antwoord gebruikt wat het model weet."
+],
+[
+"Part of the search did not answer ({s}), so this reply rests on fewer sources.",
+"Een deel van de zoekopdracht gaf geen antwoord ({s}), dus dit antwoord steunt op minder bronnen."
+],
+[
+"Part of the web search did not answer ({s}), so this reply rests on fewer sources.",
+"Een deel van het zoeken op het web gaf geen antwoord ({s}), dus dit antwoord steunt op minder bronnen."
+],
+[
+"Part of the web search did not answer ({s}), so this reply rests on fewer sources. A Brave Search key in Settings, under Web search, makes searching dependable.",
+"Een deel van het zoeken op het web gaf geen antwoord ({s}), dus dit antwoord steunt op minder bronnen. Een Brave Search-sleutel in Instellingen, onder Zoeken op het web, maakt het zoeken betrouwbaar."
+],
+[
+"DuckDuckGo answered {#}",
+"DuckDuckGo antwoordde {#}"
+],
+[
+"Wikipedia answered {#}",
+"Wikipedia antwoordde {#}"
+],
+[
+"Brave Search answered {#}",
+"Brave Search antwoordde {#}"
+],
+[
+"Brave Search answered {#} (check the key in Settings)",
+"Brave Search antwoordde {#} (controleer de sleutel in Instellingen)"
+],
+[
+"answered {#}",
+"antwoordde {#}"
 ]
 ]
 }

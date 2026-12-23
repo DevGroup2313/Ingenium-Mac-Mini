@@ -3201,7 +3201,11 @@
 "Portuguese": "Portugiesisch",
 "Italian": "Italienisch",
 "Dutch": "Niederländisch",
-"German": "Deutsch"
+"German": "Deutsch",
+"DuckDuckGo asked to confirm that a person is searching, which an app cannot do": "DuckDuckGo bat um die Bestätigung, dass ein Mensch sucht, was eine App nicht kann",
+"no sources were found": "es wurden keine Quellen gefunden",
+"no results": "keine Ergebnisse",
+"the request could not be made": "die Anfrage konnte nicht gestellt werden"
 },
 "g": {
 "Status: {1}. The app needs its engine once before models can run.": "Status: {1}. Die App braucht ihre Engine einmal, bevor Modelle laufen können.",
@@ -5116,6 +5120,42 @@
 [
 "Your apps, on Lector's page, holds the family's apps. {l} travel inside Ingenium and are kept on this device on its first start, each checked against its fingerprint, beside a copy of this Ingenium itself. Lector reads any of them from end to end, and Fabrica opens them as repositories. A newer copy you add yourself always stays.",
 "Deine Apps, auf der Seite von Lector, versammelt die Apps der Familie. {l} reisen in Ingenium mit und werden bei seinem ersten Start auf diesem Gerät aufbewahrt, jede anhand des eigenen Fingerabdrucks geprüft, neben einer Kopie von diesem Ingenium selbst. Lector liest jede davon von Anfang bis Ende, und Fabrica öffnet sie als Repositorys. Eine neuere Kopie, die du selbst hinzufügst, bleibt immer."
+],
+[
+"The web could not be reached ({s}), so this reply uses what the model knows.",
+"Das Web war nicht erreichbar ({s}), daher stützt sich diese Antwort auf das Wissen des Modells."
+],
+[
+"Part of the search did not answer ({s}), so this reply rests on fewer sources.",
+"Ein Teil der Suche hat nicht geantwortet ({s}), daher stützt sich diese Antwort auf weniger Quellen."
+],
+[
+"Part of the web search did not answer ({s}), so this reply rests on fewer sources.",
+"Ein Teil der Websuche hat nicht geantwortet ({s}), daher stützt sich diese Antwort auf weniger Quellen."
+],
+[
+"Part of the web search did not answer ({s}), so this reply rests on fewer sources. A Brave Search key in Settings, under Web search, makes searching dependable.",
+"Ein Teil der Websuche hat nicht geantwortet ({s}), daher stützt sich diese Antwort auf weniger Quellen. Ein Brave-Search-Schlüssel in den Einstellungen, unter Websuche, macht die Suche zuverlässig."
+],
+[
+"DuckDuckGo answered {#}",
+"DuckDuckGo antwortete {#}"
+],
+[
+"Wikipedia answered {#}",
+"Wikipedia antwortete {#}"
+],
+[
+"Brave Search answered {#}",
+"Brave Search antwortete {#}"
+],
+[
+"Brave Search answered {#} (check the key in Settings)",
+"Brave Search antwortete {#} (prüfe den Schlüssel in den Einstellungen)"
+],
+[
+"answered {#}",
+"antwortete {#}"
 ]
 ]
 }

@@ -2187,20 +2187,55 @@ html body[data-theme="night"]{--phx-own:1;--phx-keep:1;--phx-dots-gold:radial-gr
    a soft shadow on the door beneath the whole word. The word leans toward the pointer (its layers part a little, as the seal's do), and
    lifts, its shadow spreading and softening; pressed, it settles into the door, its shadow tight; let go, the letters hop one after
    another, weighted (they overshoot a little and settle), and the Phi above bows. As the door opens the letters rise into place one by
-   one, and now and then a light runs along them, letter by letter. The Phi has the same shadow on the door, lifting and settling with it,
-   rises with the name, and when the Phi is pressed the letters ripple. By Day the shadows take the palette's own tint (blue, or rose in
-   Blush); by Night they are the night's own dark (navy, or wine in Blush), and the light along the letters is softer. Held still (Minimal
-   motion, or the device's reduced motion), the layers and the depth stay and nothing moves. */
-:root{--phx-n-x1:#a8802c;--phx-n-x2:#9e7828;--phx-n-x3:#947125;--phx-n-x4:#8a6921;--phx-n-x5:#81611d;--phx-n-x6:#775919;--phx-n-x7:#6d5216;--phx-n-x8:#634a12}
-:root[data-phx-metal="champagne"]{--phx-n-x1:#ab9259;--phx-n-x2:#a28a54;--phx-n-x3:#99824f;--phx-n-x4:#907a4a;--phx-n-x5:#867244;--phx-n-x6:#7d6a3f;--phx-n-x7:#74623a;--phx-n-x8:#6b5a35}
-:root[data-phx-metal="antique"]{--phx-n-x1:#94621c;--phx-n-x2:#8b5c1a;--phx-n-x3:#835718;--phx-n-x4:#7a5116;--phx-n-x5:#724b14;--phx-n-x6:#694512;--phx-n-x7:#614010;--phx-n-x8:#583a0e}
-:root[data-phx-metal="silver"]{--phx-n-x1:#7c7164;--phx-n-x2:#756a5e;--phx-n-x3:#6e6458;--phx-n-x4:#675d52;--phx-n-x5:#5f574d;--phx-n-x6:#585047;--phx-n-x7:#514a41;--phx-n-x8:#4a433b}
-html body #sioStage .phx-mark .phx-wl{--phx-own:1;--phx-keep:1;--rx:0deg;--ry:0deg;--wl:0px;--ws:1;--cast:rgba(40,72,112,.30);--cast-y:7px;--cast-b:4px;--cast-o:.85;--sheen:rgba(255,251,234,.92);
+   one. The Phi has the same shadow on the door, lifting and settling with it, rises with the name, and when the Phi is pressed the
+   letters ripple. By Day the shadows take the palette's own tint (blue, or rose in Blush); by Night they are the night's own dark (navy,
+   or wine in Blush). Held still (Minimal motion, or the device's reduced motion), the layers and the depth stay and nothing moves.
+   3.64 (22 December 2026). Her words: "Please also refine and improve the look of the Phaistos title and app logo on the introduction
+   door. It does not look like a sleek and refined metallic gold and texture. It looks weird and rusty and old. It does not match the
+   sleek and refined elevated look of the app and I also want you to remove the weird flash that goes across the apps title, it looks bad
+   and I don't like it." Found: the face was one flat gold over almost all of each letter (its lighter and darker parts fell above and
+   below the letters, where no letter is), and under it the metal's thickness was four points of dark brown, nearly as deep as the
+   letters' own strokes are wide, so the word read as tarnished brass. Now each letter's face is polished gold: a pale lit crown, a
+   luminous body, a fine clean line where the polish turns (as a polished metal mirrors the room), a deeper gold below it and a lit lip at
+   the foot. Its thickness is three and a half points of the same gold going deeper, never brown, so the letters stand proud and clean.
+   Each metal (Royal, Champagne, Antique, Silver) has its own Day look, and its own Night look, brighter and deeper on the night. The
+   light that ran along the letters (under the pointer, and now and then at rest) is gone. The weight, the lift, the press, the hop, the
+   rise and the ripple stay as they were.
+   Her words the next day (23 December 2026): "The Phaistos title and logo looks blurry still. I want it to be more crisp and defined."
+   Found: the face was lifted two points toward her in the word's 3D space, so it was drawn a little larger than the thickness under it
+   and never lay exactly on it, which doubled and softened every edge; a filter drew its lit top edge half a point high, which a screen
+   that is not a Retina one smears; its crown was a near white that melted into the pale door by Day; and the shadow under the word was
+   wide and soft, a haze round every letter. Now the face lies flat on its thickness, with no filter; by Day a fine outline in deep gold
+   edges each letter's top and sides, and by Night a lit line runs along its top; the crown is a firm gold; the thickness keeps its fine
+   steps (whole points showed as stripes); and the shadow sits close and firm, lengthening only as the title lifts. The Phi on the door
+   has a firm shadow close under it in place of the wide soft one, and the Phi itself is drawn again, sharper: by Day a fine deeper gold
+   runs along its edges, and by Night it has a drawing of its own with a fine lit rim (renders/phi/phi3n_*, chosen in runtime.js phi3).
+   The lift, the lean, the press, the hop, the rise and the ripple are as they were. */
+/* 3.64: the polished face (a0 crown, a1 lit, a2 body, a3 where the polish turns, a4 below it, a5 the lit lip, a6 the foot) and the
+   thickness (t1 to t7, the same gold going deeper), with the shadow under it (ts), the outline by Day (tk) and the lit top edge by Night (te) */
+html body #sioStage .phx-mark .phx-wl{--phx-own:1;--phx-keep:1;--a0:#e9c467;--a1:#fae5a2;--a2:#e6b84d;--a3:#b7811f;--a4:#c9952f;--a5:#e6bd59;--a6:#c8953a;
+  --t1:#c4922c;--t2:#ba8927;--t3:#b08023;--t4:#a5771f;--t5:#9a6e1c;--t6:#8f6519;--t7:#855d17;--ts:rgba(70,48,8,.22);--tk:#8e6417;--te:rgba(255,252,238,0)}
+html body #sioStage.night .phx-mark .phx-wl{--phx-own:1;--phx-keep:1;--a0:#f3d27b;--a1:#fff0c3;--a2:#efc35a;--a3:#c38d2a;--a4:#d6a23b;--a5:#f0ca68;--a6:#d7a545;
+  --t1:#b98a2b;--t2:#ae8026;--t3:#a37622;--t4:#976c1e;--t5:#8b621b;--t6:#7f5918;--t7:#745015;--ts:rgba(2,8,20,.62);--tk:rgba(0,0,0,0);--te:rgba(255,238,190,.55)}
+html[data-phx-metal="champagne"] body #sioStage .phx-mark .phx-wl{--phx-own:1;--phx-keep:1;--a0:#dcc590;--a1:#f7ecd0;--a2:#e0ca94;--a3:#b09154;--a4:#c2a66e;--a5:#dfc996;--a6:#c2a671;
+  --t1:#b39760;--t2:#a98e59;--t3:#9f8552;--t4:#957c4b;--t5:#8b7345;--t6:#816a3f;--t7:#77623a;--ts:rgba(70,55,25,.2);--tk:#86703f;--te:rgba(255,253,244,0)}
+html[data-phx-metal="champagne"] body #sioStage.night .phx-mark .phx-wl{--phx-own:1;--phx-keep:1;--a0:#ead7a6;--a1:#fdf5e0;--a2:#e7d29f;--a3:#bb9e65;--a4:#ccb17b;--a5:#e9d5a5;--a6:#cfb57e;
+  --t1:#ad9260;--t2:#a28859;--t3:#977e52;--t4:#8c744b;--t5:#816b45;--t6:#77623f;--t7:#6d5939;--ts:rgba(2,8,20,.62);--tk:rgba(0,0,0,0);--te:rgba(255,244,216,.5)}
+html[data-phx-metal="antique"] body #sioStage .phx-mark .phx-wl{--phx-own:1;--phx-keep:1;--a0:#e2b25b;--a1:#f6dc9f;--a2:#deaa4a;--a3:#aa7421;--a4:#bf8932;--a5:#dcae58;--a6:#be8a37;
+  --t1:#b6822b;--t2:#ab7927;--t3:#a07023;--t4:#956820;--t5:#8a5f1c;--t6:#7f5719;--t7:#745016;--ts:rgba(75,45,8,.24);--tk:#83591a;--te:rgba(255,250,234,0)}
+html[data-phx-metal="antique"] body #sioStage.night .phx-mark .phx-wl{--phx-own:1;--phx-keep:1;--a0:#eec06a;--a1:#fde6b4;--a2:#e5b355;--a3:#b8802f;--a4:#ca953e;--a5:#e7bb65;--a6:#ce9b47;
+  --t1:#b17f2c;--t2:#a57628;--t3:#996d24;--t4:#8d6420;--t5:#815c1d;--t6:#76541a;--t7:#6b4c17;--ts:rgba(2,8,20,.62);--tk:rgba(0,0,0,0);--te:rgba(255,234,190,.5)}
+html[data-phx-metal="silver"] body #sioStage .phx-mark .phx-wl{--phx-own:1;--phx-keep:1;--a0:#d7d3ca;--a1:#f7f5f0;--a2:#d5cfc3;--a3:#9a9284;--a4:#aca496;--a5:#d2ccc0;--a6:#b0a99c;
+  --t1:#9f978a;--t2:#968e82;--t3:#8d867a;--t4:#847d72;--t5:#7b746a;--t6:#726c62;--t7:#6a645b;--ts:rgba(40,40,40,.2);--tk:#6f695f;--te:rgba(255,255,255,0)}
+html[data-phx-metal="silver"] body #sioStage.night .phx-mark .phx-wl{--phx-own:1;--phx-keep:1;--a0:#e5e1d9;--a1:#fdfcf9;--a2:#dcd7cc;--a3:#a59d8f;--a4:#b7afa2;--a5:#dbd5ca;--a6:#bcb5a9;
+  --t1:#978f83;--t2:#8d867a;--t3:#837c71;--t4:#797368;--t5:#6f6a60;--t6:#666158;--t7:#5d5850;--ts:rgba(2,8,20,.62);--tk:rgba(0,0,0,0);--te:rgba(255,255,255,.5)}
+html body #sioStage .phx-mark .phx-wl{--phx-own:1;--phx-keep:1;--rx:0deg;--ry:0deg;--wl:0px;--ws:1;--cast:rgba(40,72,112,.30);--cast-y:5px;--cast-b:2.5px;--cast-o:.62;
   position:relative;display:inline-block;margin:6px 0 0;padding:0 0 4px .24em;cursor:pointer;perspective:520px;outline:none;
   font:600 40px/1 "Home Cormorant","Cormorant Garamond",Cormorant,"Iowan Old Style",Georgia,serif;letter-spacing:0;white-space:nowrap;
-  -webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:geometricPrecision}
 html[data-phx-pal="blush"] body #sioStage:not(.night) .phx-mark .phx-wl{--cast:rgba(120,48,70,.26)}
-html body #sioStage.night .phx-mark .phx-wl{--cast:rgba(2,8,18,.78);--sheen:rgba(255,236,190,.62)}
+html body #sioStage.night .phx-mark .phx-wl{--cast:rgba(2,8,18,.78)}
 html[data-phx-pal="blush"] body #sioStage.night .phx-mark .phx-wl{--cast:rgba(18,2,3,.78)}
 html body #sioStage .phx-mark .phx-wl-tilt{position:relative;display:block;transform-style:preserve-3d;
   transform:translateY(var(--wl)) rotateX(var(--rx)) rotateY(var(--ry)) scale(var(--ws));transition:transform .38s cubic-bezier(.2,.8,.2,1)}
@@ -2211,25 +2246,22 @@ html body #sioStage .phx-mark .phx-wl-cast{position:absolute;left:0;top:0;displa
 html body #sioStage .phx-mark .phx-wl-row{position:relative;display:inline-flex;transform-style:preserve-3d}
 html body #sioStage .phx-mark .phx-wl-l{position:relative;display:inline-block;margin-right:.24em;transform-style:preserve-3d;font-style:normal}
 html body #sioStage .phx-mark .phx-wl-l:last-child{margin-right:0}
-/* the metal's thickness, its four steps of shade under the face */
-html body #sioStage .phx-mark .phx-wl-s{display:block;font-weight:inherit;color:var(--phx-n-x1);-webkit-text-fill-color:var(--phx-n-x1);
-  text-shadow:0 .5px 0 var(--phx-n-x1),0 1px 0 var(--phx-n-x2),0 1.5px 0 var(--phx-n-x3),0 2px 0 var(--phx-n-x4),0 2.5px 0 var(--phx-n-x5),0 3px 0 var(--phx-n-x6),
-    0 3.5px 0 var(--phx-n-x7),0 4px 0 var(--phx-n-x8),0 4.6px 1.2px rgba(40,30,10,.28);transform:translateZ(0)}
-html body #sioStage.night .phx-mark .phx-wl-s{text-shadow:0 .5px 0 var(--phx-n-x2),0 1px 0 var(--phx-n-x3),0 1.5px 0 var(--phx-n-x4),0 2px 0 var(--phx-n-x5),0 2.5px 0 var(--phx-n-x6),
-    0 3px 0 var(--phx-n-x7),0 3.5px 0 var(--phx-n-x8),0 4px 0 var(--phx-n-x8),0 4.8px 1.4px rgba(0,0,0,.55)}
-/* its face: the Phi's gold from its crown to its foot, a fine lit edge along the top, and the light that runs along it */
+/* the metal's thickness (3.64): seven fine steps of the same gold going deeper, never brown (whole points showed as stripes on a Retina
+   screen), a short firm shadow under it, a fine deep gold outline along each letter's top and sides by Day, a lit top edge by Night */
+html body #sioStage .phx-mark .phx-wl-s{display:block;font-weight:inherit;color:var(--t1);-webkit-text-fill-color:var(--t1);
+  text-shadow:.5px 0 0 var(--tk),-.5px 0 0 var(--tk),0 -.5px 0 var(--tk),0 -.5px 0 var(--te),
+    0 .5px 0 var(--t1),0 1px 0 var(--t2),0 1.5px 0 var(--t3),0 2px 0 var(--t4),0 2.5px 0 var(--t5),0 3px 0 var(--t6),0 3.5px 0 var(--t7),0 4.5px 1.2px var(--ts)}
+/* its face (3.64): polished gold, in the same plane as its thickness, with no filter. The letters stand between about a fifth and four
+   fifths of the line, so the polish is laid there: a firm gold crown (by Day it stays gold against the pale door, where a near white crown
+   melted into it), the lit band, the body, the clean line where the polish turns, the deeper gold below it, the lit lip and the foot */
 html body #sioStage .phx-mark .phx-wl-f{position:absolute;left:0;top:0;display:block;font-weight:inherit;color:transparent;-webkit-text-fill-color:transparent;
-  background-image:linear-gradient(105deg,rgba(255,255,255,0) 38%,var(--sheen) 50%,rgba(255,255,255,0) 62%),
-    linear-gradient(180deg,var(--phx-n-hi) 0%,var(--phx-n-face) 34%,var(--phx-n-face) 72%,var(--phx-n-edge) 88%,var(--phx-n-foot) 100%);
-  background-size:320% 100%,100% 100%;background-position:130% 0,0 0;background-repeat:no-repeat;
-  -webkit-background-clip:text;background-clip:text;transform:translateZ(2px);
-  filter:drop-shadow(0 -.5px 0 rgba(255,250,232,.55))}
-html body #sioStage.night .phx-mark .phx-wl-f{filter:drop-shadow(0 -.5px 0 rgba(255,236,190,.28))}
-/* under the pointer: it lifts and leans toward her, its shadow spreading and softening; the light runs along it once */
-html body #sioStage .phx-mark .phx-wl.phx-wl-hov{--wl:-3px;--cast-y:11px;--cast-b:6px;--cast-o:.62}
-html body #sioStage .phx-mark .phx-wl.phx-wl-hov .phx-wl-f{animation:phxWlSheen 1.1s cubic-bezier(.45,0,.25,1) calc(var(--i) * 55ms) 1 both}
+  background-image:linear-gradient(180deg,var(--a0) 0%,var(--a0) 20%,var(--a1) 33%,var(--a2) 46%,var(--a3) 50%,var(--a4) 58%,var(--a5) 72%,var(--a6) 82%,var(--a6) 100%);
+  background-size:100% 100%;background-position:0 0;background-repeat:no-repeat;
+  -webkit-background-clip:text;background-clip:text}
+/* under the pointer: it lifts and leans toward her, its shadow spreading and softening */
+html body #sioStage .phx-mark .phx-wl.phx-wl-hov{--wl:-3px;--cast-y:9px;--cast-b:4.5px;--cast-o:.5}
 /* pressed: it settles into the door, its shadow tight */
-html body #sioStage .phx-mark .phx-wl.phx-wl-down{--wl:2px;--ws:.985;--cast-y:3px;--cast-b:2px;--cast-o:1}
+html body #sioStage .phx-mark .phx-wl.phx-wl-down{--wl:2px;--ws:.985;--cast-y:2px;--cast-b:1.5px;--cast-o:.9}
 html body #sioStage .phx-mark .phx-wl.phx-wl-down .phx-wl-tilt,html body #sioStage .phx-mark .phx-wl.phx-wl-down .phx-wl-cast{transition-duration:.08s}
 /* let go: the letters hop, one after another, and settle with their weight; a press on the Phi sends a smaller ripple along them */
 html body #sioStage .phx-mark .phx-wl.phx-wl-hop .phx-wl-l{animation:phxWlHop .72s cubic-bezier(.3,.7,.3,1) calc(var(--i) * 48ms) 1 both}
@@ -2237,14 +2269,13 @@ html body #sioStage .phx-mark .phx-wl.phx-wl-ripple .phx-wl-l{animation:phxWlRip
 /* as the door opens: the letters rise into place, one by one */
 html body #sioStage .phx-mark .phx-wl.phx-wl-rise .phx-wl-l{animation:phxWlRise .9s cubic-bezier(.2,.9,.25,1) calc(120ms + var(--i) * 60ms) 1 both}
 html body #sioStage .phx-mark .phx-wl.phx-wl-rise .phx-wl-cast{animation:phxWlCastIn 1.2s ease .2s 1 both}
-/* at rest, now and then, the light along the letters */
-html body #sioStage .phx-mark .phx-wl.phx-wl-idle:not(.phx-wl-hov) .phx-wl-f{animation:phxWlSheenIdle 11s cubic-bezier(.45,0,.25,1) calc(2.4s + var(--i) * 70ms) infinite both}
-@keyframes phxWlSheen{0%{background-position:130% 0,0 0}100%{background-position:-30% 0,0 0}}
-@keyframes phxWlSheenIdle{0%{background-position:130% 0,0 0}12%{background-position:-30% 0,0 0}100%{background-position:-30% 0,0 0}}
 @keyframes phxWlHop{0%{transform:translateY(0)}32%{transform:translateY(-10px)}58%{transform:translateY(1.5px)}78%{transform:translateY(-1.2px)}100%{transform:translateY(0)}}
 @keyframes phxWlRipple{0%{transform:translateY(0)}40%{transform:translateY(-4px)}70%{transform:translateY(.8px)}100%{transform:translateY(0)}}
 @keyframes phxWlRise{0%{transform:translateY(12px);opacity:0}55%{transform:translateY(-3px);opacity:1}78%{transform:translateY(.8px)}100%{transform:translateY(0);opacity:1}}
 @keyframes phxWlCastIn{0%{opacity:0}100%{opacity:var(--cast-o)}}
+html body #sioStage .phx-mark>.phx-gold .phx-gold-img{--phx-own:1;--phx-keep:1;filter:drop-shadow(0 calc(var(--g) * .012) calc(var(--g) * .018) rgba(40,72,112,.24))}
+html[data-phx-pal="blush"] body #sioStage:not(.night) .phx-mark>.phx-gold .phx-gold-img{--phx-own:1;--phx-keep:1;filter:drop-shadow(0 calc(var(--g) * .012) calc(var(--g) * .018) rgba(120,48,70,.22))}
+html body #sioStage.night .phx-mark>.phx-gold .phx-gold-img{--phx-own:1;--phx-keep:1;filter:drop-shadow(0 calc(var(--g) * .016) calc(var(--g) * .022) rgba(0,0,0,.6))}
 html body #sioStage .phx-mark .phx-wl:focus-visible .phx-wl-row{outline:2px solid var(--phx-n-edge);outline-offset:8px;border-radius:6px}
 /* the Phi's own shadow on the door: it lifts and settles with the Phi, and the Phi rises with the name */
 html body #sioStage .phx-mark{--pc-o:.8;--pc-s:1}

@@ -29,7 +29,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import no_purple as NP  # noqa: E402
 import send_gold as SG  # noqa: E402  (3.56: the medallions in the Send key's gold)
-VERSION = "3.63"  # (3.20 withdrawn) the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
+VERSION = "3.64"  # (3.20 withdrawn) the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
 LEDE = "Your quiet place on this device to talk, write code and choose the minds that help you."
 # (the lettering a neutral charcoal: a brown-black turned olive by night on the large dark surfaces it also coloured)
 INK, INK2, INK3, SHADE = "#252525", "#555452", "#868480", "60,50,30"
@@ -1075,12 +1075,14 @@ def build(gift, out, key="phi", log=print):
             frames[nm] = d
     # 3.31: the Phi in polished gold, turned in true 3D, one sheet for each of her three golds (phi_sleek.py: 41 frames from one side to the
     # other); every one there, or nothing is made
+    # 3.64: and each gold its own Night sheet (phi3n_<gold>.webp), lit for a dark ground: her words (23 December 2026), "The Phaistos
+    # title and logo looks blurry still. I want it to be more crisp and defined", and her standing rule, a Day look and a Night look
     phi3 = {}
     for tone in ("royal", "champagne", "antique"):
-        f3 = "phi3_%s.webp" % tone
-        if not os.path.exists(os.path.join(rd, f3)):
-            sys.exit("make_phaistos.py: the turned Phi is not all there (renders/%s/%s)" % (key, f3))
-        phi3[tone] = uri(f3, "image/webp")
+        for look, f3 in (("", "phi3_%s.webp" % tone), ("_n", "phi3n_%s.webp" % tone)):
+            if not os.path.exists(os.path.join(rd, f3)):
+                sys.exit("make_phaistos.py: the turned Phi is not all there (renders/%s/%s)" % (key, f3))
+            phi3[tone + look] = uri(f3, "image/webp")
     phi3.update({"n": 41, "mid": 20, "cols": 21})   # 480-pixel frames, sharp on a Retina screen, in two rows of 21
     # 3.31: the introduction door's profile circles: the face's engine-turned pattern (no gold rim: she asked for the rims to go)
     ring = {}
