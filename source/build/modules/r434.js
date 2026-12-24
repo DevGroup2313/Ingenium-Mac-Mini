@@ -49,7 +49,8 @@ function ensureCard(){var pg=$("page-settings");if(!pg||$("ingLangCard"))return;
   var h=mk("h2","sec","Language");h.id="ingLangH";card.appendChild(h);
   card.appendChild(mk("p","small muted","Ingenium's words in the language you choose: its pages, keys, help, the tour and the Guide. What you write, your files and your notes stay as you wrote them, and the models are asked to answer you in the language you choose."));
   var row=mk("div","lg-row");row.insertAdjacentHTML("beforeend",GLOBE);row.appendChild(sel("setLangSel"));card.appendChild(row);
-  card.appendChild(mk("p","small muted lg-note","Unless you choose one, Ingenium speaks this device's own language when it has it. The translations other than English have not yet been read by a native speaker."));
+  /* 8.80: the same line on native speakers is gone from this card too (her 24 December words on the language panel: "it is not necessary") */
+  card.appendChild(mk("p","small muted lg-note","Unless you choose one, Ingenium speaks this device's own language when it has it."));
   var first=pg.querySelector(".card");if(first&&first.parentNode)first.parentNode.insertBefore(card,first);else pg.appendChild(card);
   sync();}
 

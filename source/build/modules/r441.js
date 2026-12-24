@@ -218,7 +218,9 @@ function isOpen(){return !!(pop&&!pop.hidden&&!pop.classList.contains("lp-shut")
 function app(){return phx()?"Phaistos":"Ingenium";}
 function words(){title.textContent=T("Language");
   say.textContent=T(app()+"'s words in the language you choose");
-  foot.textContent=T("Unless you choose one, "+app()+" speaks this device's own language when it has it. The translations other than English have not yet been read by a native speaker.");}
+  /* 8.80 (24 December 2026): the line on native speakers is gone, at her word: "Please remove the " The translations other than
+     English have not yet been read by a native speaker." line from the language panel, it is not necessary." */
+  foot.textContent=T("Unless you choose one, "+app()+" speaks this device's own language when it has it.");}
 function build(){if(pop&&pop.isConnected)return pop;
   pop=D.createElement("div");pop.id="ingLangPop";pop.setAttribute("role","dialog");pop.setAttribute("aria-labelledby","ingLangPopT");pop.setAttribute("translate","no");pop.hidden=true;
   var head=D.createElement("div");head.className="ing-lp-head";head.insertAdjacentHTML("beforeend",GLOBE.replace("<svg ",'<svg class="ing-lp-globe" '));

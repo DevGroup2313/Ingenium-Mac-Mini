@@ -2,6 +2,14 @@
   "_about": "Phaistos's own What is new, newest first, in Phaistos's own words (it names no other app). make_phaistos.py puts it in place of the list the page it is made from carries, and makes nothing when the version it makes has no line here, or a line names a later version.",
   "lines": [
     [
+      "3.74",
+      "The language list no longer says that the translations other than English have not yet been read by a native speaker. Its note now says only that, unless you choose one, Phaistos speaks this device's own language when it has it. The Language card in Settings says the same."
+    ],
+    [
+      "3.74",
+      "More of this list now reads in your language, and the line on Clavis 209 no longer reads in English. In Haitian Creole, the line on the small pictures in the guided tour now says zetwal, as the rest of Phaistos does, where it said etwal."
+    ],
+    [
       "3.73",
       "The door where you choose your name has a new finish, by Day and by Night: a fine gold rule with a small diamond beneath the greeting, a soft pool of light behind the names (white by Day, the night's blue by Night) and, by Night, brighter blue keys for the names. The line at its foot that names who designed and built it is easier to read by Day, and in Blush by Night, where it was dark wine on near black. The Blush palette keeps its own door for now."
     ],
