@@ -29,10 +29,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import no_purple as NP  # noqa: E402
 import send_gold as SG  # noqa: E402  (3.56: the medallions in the Send key's gold)
-VERSION = "3.75"  # (3.20 withdrawn) the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
+VERSION = "3.76"  # (3.20 withdrawn) the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
 LEDE = "Your quiet place on this device to talk, write code and choose the minds that help you."
 # (the lettering a neutral charcoal: a brown-black turned olive by night on the large dark surfaces it also coloured)
-INK, INK2, INK3, SHADE = "#252525", "#555452", "#868480", "60,50,30"
+INK, INK2, INK3, SHADE = "#252525", "#555452", "#625f5b", "60,50,30"  # 3.76: INK3 deeper (#868480 read 3.7 to 1 on white; #625f5b reads 6.35), so that every small grey word by Day reads
 # her words (28 November): "gold to match the logo colour with some light pastel yellow colour accents and white acrylic design weaved into it":
 # a warm white ground, white acrylic surfaces, pastel yellow accents, and the logo's own polished gold (logos3.py's GOLD_FLAT)
 # (the pastel is champagne, cut from the logo's own gold hue, so every yellow agrees with the gold; by night, black lacquer)
@@ -79,7 +79,9 @@ def navy_night(css):
 
     def rule(m):
         sel, body = m.group(1), m.group(2)
-        bare = re.sub(r':not\(\[data-theme="?night"?\]\)', "", sel)   # 3.9: a rule for the day ("not night") is never a night rule
+        bare = re.sub(r':not\([^()]*night[^()]*\)', "", sel)   # 3.9: a rule for the day ("not night") is never a night rule
+        # (3.76: whichever way the rule names the night, :not([data-tc-night="1"]) as much as :not([data-theme="night"]), as blush_night
+        # has read it since 3.16: the Thoughts' small close mark by Day was taken for a night rule, and its grey made the night's slate)
         if "sticky-note" in sel or "data-sn-col" in sel or "data-paper-dot" in sel:
             return m.group(0)   # 3.9: Schedae's notes keep Ingenium's own template, by day and by night (her words: "You need to match Ingenium's template and format")
         if "--phx-own" in body or not re.search(r'data-theme="night"|data-theme=night|\.night\b|ib-night|ild-night|night="1"|-night\b|-dark\b', bare):
@@ -119,7 +121,7 @@ def navy_deep(css):
         sel, body = m.group(1), m.group(2)
         if sel.lstrip().startswith("@"):
             return m.group(0)
-        bare = re.sub(r':not\(\[data-theme="?night"?\]\)', "", sel)
+        bare = re.sub(r':not\([^()]*night[^()]*\)', "", sel)   # (3.76: a rule for the day, however it names the night, as in navy_night)
         if "sticky-note" in sel or "data-sn-col" in sel or "data-paper-dot" in sel or "data-sn-paper" in sel or "--phx-keep" in body:
             return m.group(0)   # 3.35: a rule marked --phx-keep (the Home head's keys, each its own colour) keeps its colours in every look
         if not re.search(r'data-theme="night"|data-theme=night|\.night\b|ib-night|ild-night|night="1"|-night\b|-dark\b', bare):

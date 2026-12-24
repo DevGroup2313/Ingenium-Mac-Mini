@@ -462,7 +462,12 @@
     /* 3.22 (heat): the mark is set or cleared only when it changes (a class added that is there already, or taken away that is not, is
        still a change to every watcher of the page; this ran at each movement of the pointer) */
     function on() { t = Date.now(); if (H.classList.contains("phx-rest")) H.classList.remove("phx-rest"); }
-    ["pointerdown", "pointermove", "keydown", "wheel", "touchstart", "focus"].forEach(function (ev) { W.addEventListener(ev, on, { passive: true, capture: true }); });
+    ["pointerdown", "pointermove", "keydown", "wheel", "touchstart", "focus", "click"].forEach(function (ev) { W.addEventListener(ev, on, { passive: true, capture: true }); });
+    /* 3.76: a click wakes the app as a touch does, in this rest and in the rest of the page Phaistos is made from (body.ing-rest), which
+       holds every moving part where it stands. A click that comes alone, with no touch, key or movement of the pointer before it, opened its
+       page while the page's own entrance (a fade from nothing) was held at its first frame, so the page stayed blank until the pointer moved.
+       The waking runs before the click reaches its key (capture), so the page that opens enters as it should. */
+    W.addEventListener("click", function () { try { if (W.IngStill && W.IngStill.on()) W.IngStill.touched(); } catch (e) {} }, { passive: true, capture: true });
     setInterval(function () {
       var away = D.hidden || (typeof D.hasFocus === "function" && !D.hasFocus());
       if ((away || Date.now() - t > 40000) && !H.classList.contains("phx-rest")) H.classList.add("phx-rest");

@@ -2560,3 +2560,28 @@ html:not([data-phx-pal="blush"]) body[data-theme="night"] .phx-left .phx-row .ph
 html[data-phx-pal="blush"] body[data-theme="night"] .phx-left .phx-row .phx-sw:not(#phx-z):not(#phx-z2){--phx-own:1;--phx-keep:1;
   background:radial-gradient(circle at 34% 28%,var(--px-au-glint) 0%,var(--px-au-hi) 30%,var(--px-au) 64%,var(--px-au-mid) 100%) !important;
   box-shadow:inset 0 1px 1px rgba(255,246,214,.5),0 0 0 .5px rgba(18,2,3,.7),0 0 6px rgba(240,182,92,.3),0 1px 2px rgba(18,2,3,.55) !important}
+/* ================= 3.76 (24 December 2026): every small coloured line readable, in both palettes, by Day and by Night. The owner's words
+   (24 December 2026): "There seems to be a lot of problems with the apps, please fix them all." A sweep of every page found these lines
+   below what small words need (4.5 to 1). Each reading below is the middle value over the cores of the letters, each against the ground
+   beneath it (the letters made clear, any halo kept), at 1440 by 900.
+   - By Day, the small line above each head's title (The Observatory, Learn): in the light blue palette's blue (#2f6a9c) 3.9 to 4.8, in
+     Blush's rose (#b5485f) 3.7 to 4.4. Each is a deeper shade of its own colour (#285d8a, #9c3a50): 4.8 to 5.8. In Blush by Day the
+     rose of the words that mark a choice (--px-acc) is the same deeper rose.
+   - By Day, Home's date (#9a7b42, 3.2 to 3.4; 4.0 even on white) and Concordia's step numerals (#94743a, 3.9) are a deeper gold (#765a20):
+     5.2 to 5.7 (6.5 on white).
+   - By Night, the gold line above the titles of Mentes and Concordia stood bare on each head's night picture (3.6 to 3.9; the Guide's and
+     Settings' 4.5 to 5.3). It has the soft dark halo the titles have, navy in the light blue palette and near black wine in Blush: 5.1 to
+     6.6. Home's date, haloed already, read 3.5 to 3.7; a closer halo under each letter brings it to 6.2, in the same gold.
+   - On Opes, Blush by Day wore the light blue palette's navy inks (the base gives both palettes #1d3350, #3f5874, #56697e); it now wears
+     Blush's wine and rose browns. The small line above its title (The Observatory · your tools, 3.8 and 3.9 in the two palettes) is
+     deeper in each. By Night both palettes keep their own inks, which read well. */
+html[data-phx-pal="sky"] body:not([data-theme="night"]):not(#phx-z){--phx-own:1;--phx-keep:1;--px-brow:#285d8a !important}
+html[data-phx-pal="blush"] body:not([data-theme="night"]):not(#phx-z){--phx-own:1;--phx-keep:1;--px-brow:#9c3a50 !important;--px-acc:#9c3a50 !important}
+html body:not([data-theme="night"]) #page-home .phx-eyebrow:not(#phx-z):not(#phx-z2){--phx-own:1;--phx-keep:1;color:#765a20 !important}
+html body:not([data-theme="night"]) #page-blend .bl-n:not(#phx-z):not(#phx-z2){--phx-own:1;--phx-keep:1;color:#765a20 !important}
+html:not([data-phx-pal="blush"]) body[data-theme="night"] :is(.tr-head,.bx-head,.phx-plaque.phx-full) .phx-eyebrow:not(#phx-z):not(#phx-z2){--phx-own:1;--phx-keep:1;text-shadow:0 0 14px rgba(2,8,18,.85),0 0 4px rgba(2,8,18,.75) !important}
+html[data-phx-pal="blush"] body[data-theme="night"] :is(.tr-head,.bx-head,.phx-plaque.phx-full) .phx-eyebrow:not(#phx-z):not(#phx-z2){--phx-own:1;--phx-keep:1;text-shadow:0 0 14px rgba(9,1,1,.85),0 0 4px rgba(9,1,1,.75) !important}
+html:not([data-phx-pal="blush"]) body[data-theme="night"] #page-home .phx-hero .phx-eyebrow:not(#phx-z):not(#phx-z2){--phx-own:1;--phx-keep:1;text-shadow:0 0 2px rgba(2,8,18,.95),0 0 5px rgba(2,8,18,.85),0 0 16px rgba(2,8,18,.8) !important}
+html[data-phx-pal="blush"] body[data-theme="night"] #page-home .phx-hero .phx-eyebrow:not(#phx-z):not(#phx-z2){--phx-own:1;--phx-keep:1;text-shadow:0 0 2px rgba(9,1,1,.95),0 0 5px rgba(9,1,1,.85),0 0 16px rgba(9,1,1,.8) !important}
+html:not([data-phx-pal="blush"]) body:not([data-theme="night"]) #page-instrumenta.sk-on:not(#phx-z):not(#phx-z2){--phx-own:1;--phx-keep:1;--sk-ink3:#44566b !important}
+html[data-phx-pal="blush"] body:not([data-theme="night"]) #page-instrumenta.sk-on:not(#phx-z):not(#phx-z2){--phx-own:1;--phx-keep:1;--sk-ink1:#53232b !important;--sk-ink2:#66404b !important;--sk-ink3:#6e4753 !important}
