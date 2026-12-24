@@ -34,8 +34,7 @@ from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))     # this folder's own tools (not the downloads)
 import olive_sprigs
 
-DL, OUT, TEX = sys.argv[-3], sys.argv[-2], sys.argv[-1]
-os.makedirs(TEX, exist_ok=True)
+DL = OUT = TEX = None      # set when run as a tool (below); tools/trees_plantcatalog.py (8.80) uses these functions and sets TEX itself
 
 # group, species, object, cards (near, mid, far), bark triangles (near, mid, far), small-branch triangles (near, mid), pictures, sprigs
 SPEC = [
@@ -479,4 +478,7 @@ def main():
     print('trees.bin %.2f MB; pictures %s' % (off / 1e6, tex))
 
 
-main()
+if __name__ == '__main__':
+    DL, OUT, TEX = sys.argv[-3], sys.argv[-2], sys.argv[-1]
+    os.makedirs(TEX, exist_ok=True)
+    main()

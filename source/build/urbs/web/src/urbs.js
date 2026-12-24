@@ -975,8 +975,12 @@ function plantMaterial(sway) {
 }
 
 /* ---------------------------------------------------------------- the trees: the header's own scans (tools/prep_trees.py)
-   The olives are the scan's gnarled trunks and boughs with olive sprigs for leaves (tools/olive_sprigs.py): narrow leaves in pairs,
-   dark grey-green above, silvery below. The cypresses and bushes keep their own leaves, made a living green.
+   8.80: where babylon7 planted olives and cypresses there now stand tamarisks and poplars, from PlantCatalog's scans (CC BY 4.0,
+   credited in the notices), made ready by tools/trees_plantcatalog.py with prep_trees.py's functions. Herodotus writes (1.193) that
+   the Babylonian land bears neither fig nor vine nor olive, and that its people's oil was made from sesame seed; the Euphrates poplar (Populus
+   euphratica) is in the Flora of Iraq, and an Akkadian poem, "Tamarisk and Palm", sets the tamarisk beside the date palm. The scans
+   are of their relatives (Tamarix gallica; the Lombardy and black poplars, Populus nigra), so no exact species is claimed. The
+   bushes (searsia, Poly Haven) keep their own leaves, made a living green.
    Light: each leaf, twig and piece of bark knows how open it is to the sky through its own crown (measured once, in the tools), so
    a crown is shaded inside and lit on its top, as a real one; a leaf with the sun behind it lets a little light through, yellower.
    Wind, in three parts, as a real tree moves: the whole tree leans and rocks with the slow swell of the wind (more the higher, and
@@ -2477,7 +2481,8 @@ async function build() {
       scatters.push({ im, mats, xz: per[v].map(i => [items[i][0], items[i][2]]), r2: radius * radius });
     });
   };
-  /* the trees: the olives, cypresses and bushes where babylon7 planted them, each kind its own scans, near and far */
+  /* the trees where babylon7 planted them (its groups 'olive', 'cypress' and 'bush': since 8.80 a tamarisk, a poplar and the searsia
+     bushes), each kind its own scans, near and far */
   const treeTex = {};
   await Promise.all(Object.entries(treeJson.tex).map(async ([k, f]) => {
     let im = null;
@@ -3166,6 +3171,7 @@ window.__urbs = {
     W.pos.y = groundAt(p.x, 120, p.z, 140) ?? 3.5;
     W.eyeY = W.pos.y + CFG.eye;
     W.yaw = W.tYaw = p.yaw || 0; W.pitch = W.tPitch = p.pitch || 0;
+    if (p.fov) W.fov = W.tFov = Math.min(CFG.fovMax, Math.max(CFG.fovMin, p.fov));   // checks only: a narrower view for close pictures
     W.vel.set(0, 0, 0); goal = null;
     placeShadow(); placeScatter(true); pickLamps(true); update(0); render(); wake();
     return this.state();

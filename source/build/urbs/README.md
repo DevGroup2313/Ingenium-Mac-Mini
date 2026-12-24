@@ -67,6 +67,30 @@ holders looks crappy, please fix that."
 - The jars and pots: sixteen sides, drawn smooth with a material of their own, where twelve flat facets made each look cut from card.
 - The stills are shot with `check/stills.js` (1920 by 1080, every key and panel hidden) from still_day and still_night.
 
+Ingenium 8.81 and Phaistos 3.78 (24 December 2026): the trees of the Hanging Gardens (the code's comments call this work 8.80, the
+number it was made for). The owner's words (19 December 2026): "The trees
+and trunk also look really fake and crappy and need to be fixed as well, not just the river." The palms have been a real date palm since
+8.76; the gardens' other trees were still stand-ins made from Poly Haven's scans: island trees given olive sprigs for leaves, and a
+succulent (Othonna cerarioides) standing for cypresses.
+
+- In their places now, from PlantCatalog's models on Sketchfab (CC BY 4.0, credited in the notices), made ready by
+  `tools/trees_plantcatalog.py` with the functions of `tools/prep_trees.py`: where babylon7 planted olives, tamarisks ("Realistic HD
+  French tamarisk" 15/20 and 20/20, Tamarix gallica), standing some 5.2 to 7.3 m as planted; where it planted cypresses, poplars
+  ("Realistic HD Lombardy poplar" 2/75 and "Realistic HD Black poplar" 2/105, Populus nigra), some 7 to 10 m. The bushes (searsia,
+  Poly Haven) are kept as they were.
+- Why these trees: Herodotus writes (1.193, in G. C. Macaulay's translation) that the Babylonian land "does not even attempt to bear"
+  trees, "either fig or vine or olive", and that its people use "no oil of olives, but only that which they make of sesame seed". The
+  Euphrates poplar (Populus euphratica) is in the Flora of Iraq, and an Akkadian poem of the eighteenth century BC, "Tamarisk and Palm",
+  sets the tamarisk beside the date palm. The scans are of their relatives, so no exact species is claimed.
+- Each leaf (a poplar's) or spray (a tamarisk's) is a card in its own plane, cut to its own box on its picture, in a random order, the
+  first part of them drawn further off, each grown so the crown stays as full; each knows how open it is to the sky through its own
+  crown; the bark is thinned in three levels. Each kind's leaf pictures stand side by side in one sheet, their colour turned a little
+  (`prep_trees.greener`): the poplars' yellow olive to a deeper living green, the tamarisks' grey green kept cool.
+- `check/shot_real.js` and `__urbs.go` take a field of view (`fov`), for checks only, so that the terraces can be photographed close.
+- The stills (the gate seen from its square) hold no tree of the gardens; they are shot again all the same, with `?strong` in the
+  address (`check/stills.js`): a machine with four processors or fewer counts as weak, and a weak one draws no shade where things
+  meet (N8AO), which the stills have always had.
+
 ## What is here
 
 - `web/src/urbs.js`: the city, drawn live with three.js (r187): walking and looking, the Places, Day and Night keys, the photographed
