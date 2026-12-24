@@ -2592,3 +2592,18 @@ html:not([data-phx-pal="blush"]) body[data-theme="night"] #page-home .phx-hero .
 html[data-phx-pal="blush"] body[data-theme="night"] #page-home .phx-hero .phx-eyebrow:not(#phx-z):not(#phx-z2){--phx-own:1;--phx-keep:1;text-shadow:0 0 2px rgba(9,1,1,.95),0 0 5px rgba(9,1,1,.85),0 0 16px rgba(9,1,1,.8) !important}
 html:not([data-phx-pal="blush"]) body:not([data-theme="night"]) #page-instrumenta.sk-on:not(#phx-z):not(#phx-z2){--phx-own:1;--phx-keep:1;--sk-ink3:#44566b !important}
 html[data-phx-pal="blush"] body:not([data-theme="night"]) #page-instrumenta.sk-on:not(#phx-z):not(#phx-z2){--phx-own:1;--phx-keep:1;--sk-ink1:#53232b !important;--sk-ink2:#66404b !important;--sk-ink3:#6e4753 !important}
+/* Phaistos 3.77: Opes in Blush by Day keeps no light blue. The Opes module gives Blush, by Day, the light blue palette's own values: its
+   blue (#3d6f9e) on the numerals of the four steps (I to IV), on the tools' round medallions and on the small drawings in them, blue grey
+   shadows under every card and key (rgba(28,52,84)), light blue key faces (#f2f7fc) and a light blue ground (#dfeaf6) where the
+   astrolabe is not drawn. 3.76 gave Blush its own inks for the words only. Here the rest is Blush's own: the deeper rose that Blush's
+   accent takes by Day (#9c3a50, 6.7 to 1 on white, 6.1 on the porcelain key faces), rose porcelain key faces, rose brown hairlines and
+   shadows, and a pale rose ground matched to the astrolabe's own Blush picture (#f8e4e9). The primary key runs from Blush's rose to
+   the deeper rose (white words 5.2 to 6.7). By Night Blush keeps the module's wine values, which already have no blue. */
+html[data-phx-pal="blush"] body:not([data-theme="night"]) #page-instrumenta.sk-on:not(#phx-z):not(#phx-z2){--phx-own:1;--phx-keep:1;
+  --sk-acc:#9c3a50 !important;--sk-pa:#b5485f !important;--sk-pb:#9c3a50 !important;--sk-pedge:#6e2530 !important;
+  --sk-hair:rgba(107,38,56,.10) !important;--sk-hair2:rgba(107,38,56,.06) !important;--sk-lo:#fffafb !important;--sk-keyB:#fcf1f3 !important;
+  --sk-slab:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(112,40,58,.05),0 1px 0 rgba(112,40,58,.10),0 3px 0 rgba(112,40,58,.05),0 6px 12px rgba(112,40,58,.07),0 18px 36px rgba(112,40,58,.08) !important;
+  --sk-key:inset 0 -1.5px 0 rgba(112,40,58,.13),0 2px 0 rgba(112,40,58,.25),0 4px 5px rgba(112,40,58,.16),0 9px 14px rgba(112,40,58,.1) !important;
+  --sk-keyhi:inset 0 -1.5px 0 rgba(112,40,58,.13),0 3px 0 rgba(112,40,58,.25),0 6px 8px rgba(112,40,58,.18),0 13px 20px rgba(112,40,58,.12) !important;
+  --sk-press:inset 0 2px 5px rgba(112,40,58,.22),0 1px 1px rgba(112,40,58,.18) !important;
+  --sk-ring:rgba(156,58,80,.12) !important;--sk-line:rgba(156,58,80,.3) !important;--sk-wash:rgba(156,58,80,.07) !important;--sk-desk:#f8e4e9 !important}
