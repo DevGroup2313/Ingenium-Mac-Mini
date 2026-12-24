@@ -95,7 +95,14 @@ function lend(cw){
   try{cw.document.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0)return;var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a||a.hasAttribute("download"))return;
       var href=a.getAttribute("href")||"";if(!/^https?:\/\//i.test(href))return;e.preventDefault();e.stopPropagation();if(a.getAttribute("data-private")==="1"&&outP(href))return;out(href);},true);}catch(e){}
   try{cw.open=function(u){if(u&&/^https?:\/\//i.test(String(u)))out(String(u));return null;};}catch(e){}
-  try{var f=cw.document.getElementById("fabs");if(f)f.style.setProperty("display","none","important");}catch(e){}
+  /* after 8.84, her words (24 December 2026): "I just want them temporarily hidden when Clavis is opened inside of one of my other apps
+     ... since they already have their own side emoji buttons ... I want them fully present inside of the Clavis app and all of its
+     pages and browsers as long as there is no conflict. The hosting app's main side emoji buttons should always take precedence."
+     Here the app's own side keys always stand beside Clavis's frame (8.27), so Clavis's are set aside, in this frame alone: its column
+     (#fabs) and its float key (#fab-float, which Clavis adds once one of its apps is open on its desk), by one rule of style in the
+     frame's own page, which holds for whatever Clavis draws later. Until now only the column was set aside, by its own style as it
+     stood when the frame opened, so the float key still stood among the app's keys. Clavis's own apps keep all their keys. */
+  try{var cd=cw.document;if(!cd.getElementById("ing-host-side")){var hs=cd.createElement("style");hs.id="ing-host-side";hs.textContent="#fabs,#fab-float{display:none!important}";(cd.head||cd.documentElement).appendChild(hs);}}catch(e){}
   own(cw);dress();}
 /* Phaistos speaks of no other app (her words, 28 November 2026: "I don't want any mention of Ingenium"): inside Phaistos, the few places
    Clavis's own page names Ingenium (its About, its focus clock, its sealing) name Phaistos, which has each of them too */
