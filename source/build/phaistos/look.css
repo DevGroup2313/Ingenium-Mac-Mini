@@ -6,7 +6,8 @@
 .ph-brand{display:inline-flex;align-items:center;gap:9px}
 .ph-brand .phl{width:46px;height:46px;margin:-7px 0 -7px -4px}
 .ph-word{height:19px;width:auto;fill:var(--ph-word);display:block}
-#page-guide .gd-newkey{display:none !important}
+/* 3.74: the Guide's What's new key is no longer hidden here. It was hidden on 28 November, when its list spoke of another app's versions;
+   since 3.7 it lists Phaistos's own (whats_new.json), and from 3.64, when this sheet went missing from the page, it has shown. */
 /* ---------- 3.7 (29 November 2026): the loading page in Phaistos's own light blue and 3D gold, with depth. Her words: "even when it is
    working and loading the colours on there are way too light and pale and does not really match the rest of the app's display the colours
    on the loading page need to be adjusted to better fit the app and not look so faded and flat on the screen". It was the page's own,

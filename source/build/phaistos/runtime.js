@@ -353,6 +353,21 @@
     /* a head on the screen: some part of its canvas inside the window */
     function inView(cv) { try { var r = cv.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.right > 0 && r.top < (W.innerHeight || 1e5) && r.left < (W.innerWidth || 1e5); } catch (e) { return true; } }
     function wake() { touched = Date.now(); if (!raf && live.length) ask(); }
+    /* 3.74 (heat): a head under a cover that fills the window cannot be seen, so it is not drawn: the loading screen while it is wholly up,
+       and the door where a person chooses their name. Until 3.73 the Home page's heads (the sky, the water, the tripod and its fire) drew
+       24 frames a second behind the door for as long as it stood open, and behind the loading screen while the page was still being read.
+       The heads still never rest while they can be seen (3.36, below) */
+    function fills(el) {
+      if (!el || el.hidden) return false; var r = el.getBoundingClientRect(), cs = getComputedStyle(el);
+      return r.left <= 0 && r.top <= 0 && r.right >= (W.innerWidth || 0) - 1 && r.bottom >= (W.innerHeight || 0) - 1 && cs.visibility !== "hidden" && +cs.opacity >= 1;
+    }
+    function covered() {
+      try {
+        var b = D.getElementById("ing-boot"); if (b && !b.classList.contains("ib-done") && !b.classList.contains("ib-gone") && fills(b)) return true;
+        if (D.body && D.body.classList.contains("intro-open") && fills(D.getElementById("introDoor"))) return true;
+      } catch (e) {}
+      return false;
+    }
     /* 3.38 (her words, 9 December 2026: "The home page header card is motionless and does not look 3D AT ALL. THE PICTURE DOES NOT MOVE";
        her Mac's About said: "The fire's loop: not started yet"). This loop asked for its first frame, that frame never came, and every
        later ask was skipped while it waited for it (raf stayed set), so the water, the sky, the tripod and the fire were each drawn once
@@ -386,6 +401,14 @@
       var seen = live.some(function (x) { return x.ctx && x.cv.offsetParent && inView(x.cv); });
       /* 3.16: a head shown again whose one canvas has gone to another head is drawn again (pool.js needs()) */
       if (still()) { why = "still (Reduce motion or Minimal motion): each drawing drawn once"; live.forEach(function (x) { if (x.ctx && x.cv.offsetParent && (!x.stillDrawn || (x.sky && x.sky.needs && x.sky.needs()))) { x.stillDrawn = 1; try { draw(x, 1.3); } catch (e) {} } }); return; }
+      /* 3.74: under a cover (covered, above) each head is drawn once, so that it stands ready when the cover goes, and then not again until
+         it goes: the loop looks four times a second (a few lookups, no drawing) and draws again at once when it has gone */
+      if (seen && !D.hidden && covered()) { why = "covered: the loading screen or the door fills the window";
+        var tc = (now - t0) / 1000;
+        live.forEach(function (x) { if (x.ctx && !x.coverDrawn && x.cv.offsetParent && inView(x.cv)) { x.coverDrawn = 1; try { draw(x, tc); } catch (e) {} } });
+        if (!look) look = setTimeout(function () { look = 0; if (!raf) ask(); }, 250);
+        return;
+      }
       if (D.hidden || !seen) { why = !seen ? "nothing in view" : "waiting: the window is hidden";
         /* hidden, behind another window, or no fire in view: nothing is drawn; a fire out of view is looked for again now and then (one
            look at a time; at rest, none: the first touch looks) */
@@ -736,7 +759,9 @@
     if (ul.__sig !== csig) {
       ul.__sig = csig; ul.innerHTML = "";
       if (!cs.length) ul.appendChild(emptyRow("No conversation yet: write one above, or open Chat.", "Start a conversation", "chat"));
-      cs.forEach(function (x) { ul.appendChild(row(x.c.kind === "code" ? "#ba9e69" : "#5f93c4", titleOf(x.c), whenWords(x.t), function () { openConv(x.c); }, "Open " + titleOf(x.c), x.c.kind === "code" ? "code" : "chat")); });
+      /* 3.74: every dot of this card in gold (the owner's words, 24 December 2026: "I also want the little light blue symbol on the \"Where
+         you left off\" card to be made gold"); design.css draws it in the chosen metal's gold in each look, and this is only its first colour */
+      cs.forEach(function (x) { ul.appendChild(row("#c9a04a", titleOf(x.c), whenWords(x.t), function () { openConv(x.c); }, "Open " + titleOf(x.c), x.c.kind === "code" ? "code" : "chat")); });
     }
     var mn = mindsNow(), live = !!(D.getElementById("enginePill") && D.getElementById("enginePill").classList.contains("live"));
     var msig = mn.list.map(function (m) { return m.id + (m.id === mn.act ? "*" : "") + (m.fileState || ""); }).join("|") + (live ? "L" : ""), um = box.querySelector(".phx-minds ul");
@@ -744,7 +769,9 @@
       um.__sig = msig; um.innerHTML = "";
       if (!mn.list.length) um.appendChild(emptyRow("No mind yet: bring one onto this device.", "Bring in a mind", "models"));
       mn.list.forEach(function (m) {
-        var on = m.id === mn.act, name = say(String(m.name || m.label || m.title || m.id));
+        /* 3.74: a mind's own name is kept as customName (as the side bar shows it); without it, the card showed the short code the mind is kept
+           under, such as "lineup-minicpm5-2b" */
+        var on = m.id === mn.act, name = say(String(m.customName || m.name || m.label || m.title || m.id));
         um.appendChild(row(on ? (live ? "#2ea05a" : "#d08a1e") : "#9fb6cf", name, on ? (live ? "In use" : "Chosen") : (m.fileState === "ready" ? "Ready" : ""), function () { go("models"); }, name + (on ? ", the mind in use" : ""), on ? (live ? "live" : "chosen") : "mind"));
       });
     }
@@ -1123,7 +1150,8 @@
       try { if (d && d.parts) {
         var ts = t3say(); d.parts.push(/^drawn live/.test(ts) ? "The golden tripod (" + ts + "): running" : "The golden tripod: " + ts);
         var fs = Fire.state() || "not started yet";
-        d.parts.push(/^(drawing|nothing in view|nothing to draw|waiting: the window is hidden)/.test(fs) ? "The fire's loop (" + fs + "): running" : "The fire's loop: " + fs);
+        /* 3.74: under the loading screen or the door (covered, in the loop) it is resting as it should, not at fault */
+        d.parts.push(/^(drawing|nothing in view|nothing to draw|waiting: the window is hidden|covered)/.test(fs) ? "The fire's loop (" + fs + "): running" : "The fire's loop: " + fs);
         if (W.IngCool && IngCool.frames) { var fr = IngCool.frames();
           d.parts.push("The frames (" + (fr.mode === "timer" ? "given by a timer: the screen stopped giving them" : "from the screen") + (fr.late ? "; " + fr.late + " came late and were given by a timer" : "") + "): running"); }
       } } catch (e) {}
