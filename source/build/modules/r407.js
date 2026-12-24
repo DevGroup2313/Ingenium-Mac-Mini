@@ -51,7 +51,9 @@ function place(box,items,order){if(!box||!items.length)return;var first=items.ma
 function keys(list,cur,label,pick){var sw=mk("div","r407-sw");sw.appendChild(mk("span",null,"Sort"));var seg=mk("div","r407-seg");seg.setAttribute("role","group");seg.setAttribute("aria-label",label);
   list.forEach(function(k){var b=mk("button");b.type="button";b.setAttribute("data-sort",k[0]);b.setAttribute("aria-pressed",k[0]===cur?"true":"false");b.innerHTML=svg(ICO[k[0]])+k[1];
     b.addEventListener("click",function(){pick(k[0]);tick();});seg.appendChild(b);});sw.appendChild(seg);return sw;}
-function pressed(sw,cur){if(!sw)return;[].forEach.call(sw.querySelectorAll("button[data-sort]"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-sort")===cur?"true":"false");});}
+/* 8.83: aria-pressed written only when it changes: the watch below writes it every 1.5 seconds, and each write made the browser
+   work out the page's styles again, at rest too */
+function pressed(sw,cur){if(!sw)return;[].forEach.call(sw.querySelectorAll("button[data-sort]"),function(b){var v=b.getAttribute("data-sort")===cur?"true":"false";if(b.getAttribute("aria-pressed")!==v)b.setAttribute("aria-pressed",v);});}
 /* ---------- Ingenia, Your apps: the drawer's own order (r279), the cards below in it too ---------- */
 function folders(){try{return W.IngFolders&&IngFolders.folders?IngFolders.folders()||[]:[];}catch(e){return [];}}
 function convs(p){try{return (W.state.chats||[]).filter(function(c){return c&&c.projectId===p.id;});}catch(e){return [];}}

@@ -47,7 +47,8 @@ function fit(force){try{
 window.addEventListener("resize",function(){fit(false);});
 try{window.addEventListener("orientationchange",function(){setTimeout(function(){fit(true);},250);});}catch(e){}
 /* a key that comes or goes (the desk, a window of its own) changes the count: looked at again every second, cheaply */
-setInterval(function(){fit(false);},1000);
+/* 8.83: but not while Ingenium rests (IngStill, r324), nor while the page is hidden; a new size still fits them at once */
+setInterval(function(){if(document.hidden||(window.IngStill&&IngStill.on()))return;fit(false);},1000);
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){fit(true);});else fit(true);
 window.IngSideFit={fit:function(){fit(true);}};
 })();

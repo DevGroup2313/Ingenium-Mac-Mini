@@ -38,7 +38,8 @@ function watch(){try{new MutationObserver(function(rs){for(var i=0;i<rs.length;i
   W.addEventListener("resize",function(){if(D.querySelector(".tour-card"))soon();});W.addEventListener("scroll",function(){if(D.querySelector(".tour-card"))soon();},{passive:true});}
 if(D.body)watch();else D.addEventListener("DOMContentLoaded",watch);
 /* and while a tour card shows, every 0.7 seconds: the stone's scene can appear after the tour's last change */
-setInterval(function(){if(D.querySelector(".tour-card"))try{place();}catch(e){}},700);
+/* 8.83: not while Ingenium rests (IngStill, r324): this look read the page every 0.7 seconds, tour card or not */
+setInterval(function(){if(!(W.IngStill&&IngStill.on())&&D.querySelector(".tour-card"))try{place();}catch(e){}},700);
 W.IngTourClear={place:place};
 })();
 ;try{window.__ingParts["p367"]="running";}catch(_){}

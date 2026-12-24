@@ -479,7 +479,9 @@ var tickN=0;
 /* 6.45: the safety net still reads every list a person can see each second (a value or an option chosen by code shows within a
    second), and measures their widths every other second, the dearer half of its work (her words, 6 November 2026: "Everything is
    moving slower inside of the app") */
-function tick(force){if(D.hidden)return;tickN++;try{prune();scan();
+/* 8.83: and not while Ingenium rests (IngStill, r324): each of its readings after a change made the browser work out the page's
+   styles again; a look asked for, tick(true), still runs */
+function tick(force){if(D.hidden||(force!==true&&W.IngStill&&IngStill.on()))return;tickN++;try{prune();scan();
   var want=[],seen=[];for(var i=0;i<ALL.length;i++){var I=ALL[i];if(!I.sel.isConnected)continue;var vis=I.combo.offsetParent!==null;if(tickN%5===0||vis)want.push(I);if(vis)seen.push(I);}
   syncAll(want);if(force===true||tickN%2===0)fitAll(seen);}catch(e){warn(e);}}
 var rz=0;
