@@ -2567,8 +2567,13 @@ html[data-phx-pal="blush"] body[data-theme="night"] .phx-left .phx-row .phx-sw:n
    - By Day, the small line above each head's title (The Observatory, Learn): in the light blue palette's blue (#2f6a9c) 3.9 to 4.8, in
      Blush's rose (#b5485f) 3.7 to 4.4. Each is a deeper shade of its own colour (#285d8a, #9c3a50): 4.8 to 5.8. In Blush by Day the
      rose of the words that mark a choice (--px-acc) is the same deeper rose.
-   - By Day, Home's date (#9a7b42, 3.2 to 3.4; 4.0 even on white) and Concordia's step numerals (#94743a, 3.9) are a deeper gold (#765a20):
-     5.2 to 5.7 (6.5 on white).
+   - By Day, Home's date (#9a7b42, 3.2 to 3.4; 4.0 even on white) and Concordia's step numerals (#94743a, 3.9) are a deeper gold: at
+     #765a20, 5.2 to 5.7 (6.5 on white); a second sweep, which reads each word against the middle of the ground in its whole box, still
+     found Home's date at 4.47 on the light sky of its picture, so the gold is #70551d (7.0 on white; 4.8 on that sky). The Guide's
+     numbered discs (the tour's chapters, --px-disc-ink #94743a, 3.8 to 4.3 on their porcelain) take the same gold, in both palettes.
+   - In Blush by Day the page's accent (--accent, resolved once at the root from the first --px-acc, so the deeper rose above did not
+     reach it) is the same deeper rose: the Guide's What is new version (4.16 on its chip) and the chosen order in a sort menu (Oldest,
+     4.39) read 5.4 and 5.7.
    - By Night, the gold line above the titles of Mentes and Concordia stood bare on each head's night picture (3.6 to 3.9; the Guide's and
      Settings' 4.5 to 5.3). It has the soft dark halo the titles have, navy in the light blue palette and near black wine in Blush: 5.1 to
      6.6. Home's date, haloed already, read 3.5 to 3.7; a closer halo under each letter brings it to 6.2, in the same gold.
@@ -2576,9 +2581,11 @@ html[data-phx-pal="blush"] body[data-theme="night"] .phx-left .phx-row .phx-sw:n
      Blush's wine and rose browns. The small line above its title (The Observatory · your tools, 3.8 and 3.9 in the two palettes) is
      deeper in each. By Night both palettes keep their own inks, which read well. */
 html[data-phx-pal="sky"] body:not([data-theme="night"]):not(#phx-z){--phx-own:1;--phx-keep:1;--px-brow:#285d8a !important}
-html[data-phx-pal="blush"] body:not([data-theme="night"]):not(#phx-z){--phx-own:1;--phx-keep:1;--px-brow:#9c3a50 !important;--px-acc:#9c3a50 !important}
-html body:not([data-theme="night"]) #page-home .phx-eyebrow:not(#phx-z):not(#phx-z2){--phx-own:1;--phx-keep:1;color:#765a20 !important}
-html body:not([data-theme="night"]) #page-blend .bl-n:not(#phx-z):not(#phx-z2){--phx-own:1;--phx-keep:1;color:#765a20 !important}
+html[data-phx-pal="blush"] body:not([data-theme="night"]):not(#phx-z){--phx-own:1;--phx-keep:1;--px-brow:#9c3a50 !important;--px-acc:#9c3a50 !important;
+  --accent:#9c3a50 !important;--accent-deep:#9c3a50 !important;--accent-bright:#9c3a50 !important}
+html body:not([data-theme="night"]):not(#phx-z){--phx-own:1;--phx-keep:1;--px-disc-ink:#70551d !important}
+html body:not([data-theme="night"]) #page-home .phx-eyebrow:not(#phx-z):not(#phx-z2){--phx-own:1;--phx-keep:1;color:#70551d !important}
+html body:not([data-theme="night"]) #page-blend .bl-n:not(#phx-z):not(#phx-z2){--phx-own:1;--phx-keep:1;color:#70551d !important}
 html:not([data-phx-pal="blush"]) body[data-theme="night"] :is(.tr-head,.bx-head,.phx-plaque.phx-full) .phx-eyebrow:not(#phx-z):not(#phx-z2){--phx-own:1;--phx-keep:1;text-shadow:0 0 14px rgba(2,8,18,.85),0 0 4px rgba(2,8,18,.75) !important}
 html[data-phx-pal="blush"] body[data-theme="night"] :is(.tr-head,.bx-head,.phx-plaque.phx-full) .phx-eyebrow:not(#phx-z):not(#phx-z2){--phx-own:1;--phx-keep:1;text-shadow:0 0 14px rgba(9,1,1,.85),0 0 4px rgba(9,1,1,.75) !important}
 html:not([data-phx-pal="blush"]) body[data-theme="night"] #page-home .phx-hero .phx-eyebrow:not(#phx-z):not(#phx-z2){--phx-own:1;--phx-keep:1;text-shadow:0 0 2px rgba(2,8,18,.95),0 0 5px rgba(2,8,18,.85),0 0 16px rgba(2,8,18,.8) !important}
