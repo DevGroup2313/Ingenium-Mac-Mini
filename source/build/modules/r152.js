@@ -39,7 +39,8 @@ var soon=0;function later(){clearTimeout(soon);soon=setTimeout(function(){try{se
 ["pointerup","keyup","resize"].forEach(function(t){window.addEventListener(t,later,true);});
 document.addEventListener("click",later,true);
 try{if(typeof window.go==="function"&&!window.go.__r152){var og=window.go,ng=function(){var r=og.apply(this,arguments);later();return r;};ng.__r152=true;Object.keys(og).forEach(function(k){ng[k]=og[k];});window.go=ng;try{go=ng;}catch(e){}}}catch(e){}
-setInterval(function(){if(!document.hidden)later();},2500);
+/* 8.83: the dividers' look every 2.5 seconds waits while Ingenium rests (IngStill, r324); a click, a key or a new size still brings it */
+setInterval(function(){if(!document.hidden&&!(window.IngStill&&IngStill.on()))later();},2500);
 later();
 window.IngA11y={names:names,seps:seps,icons:icons};
 })();

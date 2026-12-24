@@ -277,10 +277,13 @@ W.addEventListener("ing-lang",function(){if(CUR==="backup")requestAnimationFrame
 D.addEventListener("click",function(e){try{if(e.target.closest&&e.target.closest("#page-memoria #bkCard .bk-seg"))requestAnimationFrame(bkThumb);}catch(_){}},true);
 /* each room's line, from what it holds */
 function n(x,one,many){return x+" "+(x===1?one:many);}
-function stats(){try{var a=$("mmS-knows"),ch=D.querySelectorAll("#knHead .kh-chips .kn-chip");if(a)a.textContent=[].map.call(ch,function(c){return c.textContent.trim();}).filter(Boolean).join(" · ")||"About your apps and about you";}catch(e){}
-  try{var b=$("mmS-chats"),M=W.IngChatMemory&&IngChatMemory.state,L=M&&(M.items||M.list||M.mems)||[],w=L.filter?L.filter(function(x){return x&&(x.st==="waiting"||x.wait||x.pending);}).length:0;if(b)b.textContent=L.length?n(L.length-w,"memory kept","memories kept")+(w?" · "+w+" waiting for you":""):"Nothing remembered yet; it learns as you chat";}catch(e){}
-  try{var k=$("mmS-backup"),sc={};try{sc=JSON.parse(localStorage.getItem("ingenium_backup_schedule")||"{}")||{};}catch(_){}if(k)k.textContent=sc.last&&sc.last.ok?"Last scheduled backup "+new Date(sc.last.at).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"One file, restore points and backups on a schedule";}catch(e){}
-  try{var c=$("mmS-cloud"),S=W.IngCloud&&IngCloud.settings?IngCloud.settings():null,t=S&&Math.max(S.lastPull||0,S.lastPush||0);if(c)c.textContent=S&&(S.joined||t)?"On"+(t?" · last in step "+new Date(t).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):""):"Not set up on this device";}catch(e){}}
+/* 8.83: a counter's words written only when they change (a new text every two seconds made the browser work out the page's styles
+   again) */
+function setT(e,v){if(e&&e.textContent!==v)e.textContent=v;}
+function stats(){try{var a=$("mmS-knows"),ch=D.querySelectorAll("#knHead .kh-chips .kn-chip");if(a)setT(a,[].map.call(ch,function(c){return c.textContent.trim();}).filter(Boolean).join(" · ")||"About your apps and about you");}catch(e){}
+  try{var b=$("mmS-chats"),M=W.IngChatMemory&&IngChatMemory.state,L=M&&(M.items||M.list||M.mems)||[],w=L.filter?L.filter(function(x){return x&&(x.st==="waiting"||x.wait||x.pending);}).length:0;if(b)setT(b,L.length?n(L.length-w,"memory kept","memories kept")+(w?" · "+w+" waiting for you":""):"Nothing remembered yet; it learns as you chat");}catch(e){}
+  try{var k=$("mmS-backup"),sc={};try{sc=JSON.parse(localStorage.getItem("ingenium_backup_schedule")||"{}")||{};}catch(_){}if(k)setT(k,sc.last&&sc.last.ok?"Last scheduled backup "+new Date(sc.last.at).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"One file, restore points and backups on a schedule");}catch(e){}
+  try{var c=$("mmS-cloud"),S=W.IngCloud&&IngCloud.settings?IngCloud.settings():null,t=S&&Math.max(S.lastPull||0,S.lastPush||0);if(c)setT(c,S&&(S.joined||t)?"On"+(t?" · last in step "+new Date(t).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):""):"Not set up on this device");}catch(e){}}
 /* ---------- the head: the mind (r392), with the words of Ingenium's pages ---------- */
 function head(){var h=$("knHead"),s=$("mmHeadSlot");if(!h||!s||h.parentNode!==s)return;if(h.__mm)return;h.__mm=1;
   var e=h.querySelector(".kh-eye");if(e)e.textContent="What Ingenium knows and keeps";var t=h.querySelector("h2");if(t)t.textContent="Memoria";
