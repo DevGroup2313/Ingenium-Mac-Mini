@@ -10,6 +10,10 @@
       "Clavis, the search engine and browser inside Phaistos, is now its build 208. In its Travel, every fare site, airline and train opens in a private tab, which keeps no cookies or history, so that a site cannot recognise a search you repeat. This now works inside Phaistos's own browser as well, wherever it can open private tabs; where it cannot, its switch is greyed. Its key Check shows which country the fare sites see, and only when you press it does Clavis ask Cloudflare. Clavis's privacy notice is now in its second version, which names both, and Clavis asks you to agree to it again."
     ],
     [
+      "3.70",
+      "In the Guide, the What's new key now shows this version's own number, and its list no longer begins with a line saying that nothing changes in this edition. That line, and the number the key showed, belonged to a numbering that is not Phaistos's own."
+    ],
+    [
       "3.69",
       "The guided tour now reads in your language: all 87 of its cards, their titles, the chapter names and the lines between chapters, in French, Haitian Creole, Spanish, Portuguese, Italian, Dutch and German. At the Expert level, the short version of each card reads in your language too."
     ],

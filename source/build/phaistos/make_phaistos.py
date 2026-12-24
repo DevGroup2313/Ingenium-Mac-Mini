@@ -960,6 +960,19 @@ def build(gift, out, key="phi", log=print):
     if not m or m.group(1) != "gift":
         sys.exit("make_phaistos.py: Phaistos is made from the Gift edition alone (this page is %r)" % (m.group(1) if m else None))
     v = re.search(r'var ING_VERSION="([0-9.]+)"', s).group(1)
+    # 3.70 (24 December 2026): What is new measured against Phaistos's own version. Ingenium 8.61 added a line "Nothing changes in this
+    # edition" when no line is numbered as the page's version; read against the Gift edition's 8.x, Phaistos's 3.x lines never were, so
+    # from 3.55 to 3.69 its list began with that line, numbered 8.x, and the Guide's key showed 8.x. Ingenium 8.77's modules/r222.js reads
+    # PHX_VERSION first; a Gift edition older than 8.77 is given the same reading here.
+    _nn_old = 'av=String(typeof ING_VERSION!=="undefined"?ING_VERSION:"");'
+    _nn_new = 'av=String(W.PHX_VERSION||(typeof ING_VERSION!=="undefined"?ING_VERSION:""));'
+    if s.count(_nn_old) == 1 and _nn_new not in s:
+        s = s.replace(_nn_old, _nn_new)
+        log("  What is new measured against Phaistos's own version (the Gift edition's reading of 8.61 to 8.76 corrected)")
+    elif s.count(_nn_new) == 1 and _nn_old not in s:
+        log("  What is new measured against Phaistos's own version (as the Gift edition gives it)")
+    else:
+        sys.exit("make_phaistos.py: What is new's newNow() is in neither form known; Phaistos's list would start with a line numbered as Ingenium")
     # 3.27: the languages set aside before any word of the page is changed (put back as Phaistos's own by put_languages, at the end)
     s, lang_codes = lift_languages(s)
     if lang_codes:
