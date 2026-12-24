@@ -776,7 +776,7 @@ def home_help(s, log):
     Tripod), each "Show me" pointing at it. The page it is made from spoke of its own Home, hidden in Phaistos: rooms and apps Phaistos does
     not carry (Build and Focus; Tabula, Abacus, Imago, Scriba and Fontes), and every "Show me" pointed at a part that is not shown."""
     rx = (r'dos:\[\["Take your next step","The large key: bring in a model, load it, or start a chat\.","#heroNext"\],\s*'
-          r'\["Open a room","Chat, Code, Build and Focus each have a key\.","\.hx-work, \.hx-key"\],\s*'
+          r'\["Open a room","Chat, Code, (?:Build and Focus|Adamas and Vesta) each have a key\.","\.hx-work, \.hx-key"\],\s*'  # 3.72: the editions name Adamas and Vesta (8.79)
           r'\["Pick up where you left off","Your latest conversations, apps and documents, one press away\.","\.hx-recent"\],\s*'
           r'\["Open an app","Tabula, Abacus, Imago, Scriba and Fontes open on the Desk inside Ingenium\. Each can also open in a window of its own\.","\.hx-appsec, \.hx-app"\]\]')
     new = ('dos:[["Write to a mind","Write in the welcome card\'s box and press Enter: the conversation opens in Chat. Write, Explain, Code and Plan start your message for you.",".phx-ask"],'
