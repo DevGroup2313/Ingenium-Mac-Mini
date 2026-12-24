@@ -29,7 +29,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import no_purple as NP  # noqa: E402
 import send_gold as SG  # noqa: E402  (3.56: the medallions in the Send key's gold)
-VERSION = "3.77"  # (3.20 withdrawn) the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
+VERSION = "3.78"  # (3.20 withdrawn) the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
 LEDE = "Your quiet place on this device to talk, write code and choose the minds that help you."
 # (the lettering a neutral charcoal: a brown-black turned olive by night on the large dark surfaces it also coloured)
 INK, INK2, INK3, SHADE = "#252525", "#555452", "#625f5b", "60,50,30"  # 3.76: INK3 deeper (#868480 read 3.7 to 1 on white; #625f5b reads 6.35), so that every small grey word by Day reads
@@ -454,7 +454,17 @@ def fixed(p):
             ("#7a56c8", gold), ("179,155,234", rgbs("#f2d27a")), ("#b39bea", "#f2d27a"), ("42,20,80", SHADE), ("40,22,68", SHADE), ("34,26,46", SHADE),
             ("60,30,110", SHADE), ("59,32,102", SHADE), ("71,43,127", SHADE), ("#221a2e", INK), ("#2b2438", INK), ("#4a4358", INK2), ("#6c6579", INK3),
             ("#f5f3f7", bg), ("#efeaf4", "#f6f1e3"), ("#faf8fc", card), ("#eee8f4", "#fbf8ef"), ("#f4f0fa", card), ("#f9f7fc", "#fffdf8"),
-            ("#fbfafd", W), ("#efe9f7", key), ("#f3eefb", "#fffaea")]
+            ("#fbfafd", W), ("#efe9f7", key), ("#f3eefb", "#fffaea")] + KEEP_INK3_378
+
+
+# 3.78 (24 December 2026): the page Phaistos is made from (Ingenium 8.81, r454) gives the third ink of Adamas, Vesta, Fabrica, Opes,
+# Memoria and Concordia a deeper grey by Day (#564f64) and a lighter one by Night (#bbb0d1). Phaistos's own third ink already reads on
+# each of them since 3.76 (INK3, 6.35 to 1 on white; by Night the light grey that #a99cc1 becomes). Taken as they are, they would turn to
+# a cold grey by Day nearly as deep as Phaistos's second ink (#5a5a5a beside #555452), and the order of its three inks would be lost; so
+# Phaistos keeps its own: the Day grey becomes INK3, and the Night grey the lilac it replaced, which no_purple.py turns to the same light
+# grey as before (#b0afad). Read on every page of the dock in both palettes and both looks: these inks are the only words r454 would
+# have changed in Phaistos (on Concordia, three small lines), and with this they read exactly as in 3.77.
+KEEP_INK3_378 = [("#564f64", INK3), ("#bbb0d1", "#a99cc1")]
 
 
 def by_lightness(p, L):
