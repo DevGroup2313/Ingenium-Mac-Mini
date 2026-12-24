@@ -711,17 +711,29 @@ def put_languages(s, codes, log):
     own = sorted({w.strip().rstrip(":").strip() for w in re.findall(r'"([^"\\]*Clavis[^"\\]*)"', r430)} - {"Clavis"}, key=len, reverse=True)
     named = LB._named(s)
     absent = [w for w in LB.WATCH if w not in named and w != "Clavis"] + ["Ingenium", "INGENIUM"]
+    # 3.74: Ingenium's What is new is not Phaistos's (whats_new has put Phaistos's own in its place), so a line of it that Phaistos's
+    # page holds nowhere is left out: until 3.73 some 50 of them travelled, unseen, in each language (lang_build.unseen_news). And a
+    # line of Phaistos's own What is new keeps its translation though it names Clavis: Phaistos shows it, so until 3.73 the line of
+    # Clavis 209 read in English in every language
+    own_news = {x[1] for x in json.load(open(os.path.join(HERE, "whats_new.json"), encoding="utf-8"))["lines"]}
+    asked = set()
+    for code in codes:
+        asked |= set((LB.load(code) or {}).get("x") or {})
+    unseen = LB.unseen_news(s, said=to_phaistos, only=asked)
 
     def fit(k, v, el):
         """the line as Phaistos carries it, or None"""
         k2, v2 = to_phaistos(k), to_phaistos(v, el)
+        if k2 in unseen and k2 not in own_news:
+            return None
         if not LB._keep(k2 + v2, absent) or PURPLE_WORD.search(k2) or PURPLE_WORD.search(v2):
             return None
         # a line that still names it in other letters (a file's name, ingenium.html) is one Phaistos's page never shows: left out,
         # so no translation of it can name the app
         if re.search(r"(?i)ingenium", k2 + v2):
             return None
-        if ("Clavis" in k2 or "Clavis" in v2) and not any(k2 == o or k2.startswith(o + " ") or k2.startswith(o + ":") for o in own):
+        if ("Clavis" in k2 or "Clavis" in v2) and k2 not in own_news and not any(
+                k2 == o or k2.startswith(o + " ") or k2.startswith(o + ":") for o in own):
             return None
         return k2, v2
     for code in codes:

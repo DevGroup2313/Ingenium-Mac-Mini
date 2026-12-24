@@ -115,14 +115,57 @@ def _keep(text, absent):
     return not any(w in text for w in absent)
 
 
-def data_for(code, page, edition="master"):
+# 8.80 (24 December 2026): a line of What is new (modules/r222.js) that a page does not show is left out of that page's languages.
+# Since 8.79 What is new reads in every language, and the lines for her master alone (marked "master", which
+# editions._no_master_news takes out of the other editions' pages) travelled, unseen, in the full, gift and demo editions: 35 of
+# them in each of the seven languages in the full edition, 26 in the gift and the demo (none named her). Phaistos, which shows a What
+# is new of its own, carried some 50 of Ingenium's lines unseen in each language (make_phaistos.put_languages asks unseen_news too).
+# A line is left out only when the page holds its words nowhere, in any form the page could write them, so a line whose words are
+# also a label elsewhere keeps its translation.
+_NEWS_LINE = re.compile(r'\[\s*"\d+\.\d+(?:\.\d+)?"\s*,\s*"((?:[^"\\]|\\.)*)"')
+_NEWS = None
+
+
+def news():
+    """Ingenium's What is new, line by line: (its words, its words as modules/r222.js writes them)"""
+    global _NEWS
+    if _NEWS is None:
+        src = open(os.path.join(HERE, "modules", "r222.js"), encoding="utf-8").read()
+        i = src.find("var NEW=[")
+        j = src.find("];", i)
+        if i < 0 or j < 0:
+            sys.exit("lang_build: What is new (var NEW=[ in modules/r222.js) was not found")
+        _NEWS = [(json.loads('"%s"' % m.group(1)), m.group(1)) for m in _NEWS_LINE.finditer(src[i:j])]
+        if not _NEWS:
+            sys.exit("lang_build: What is new (modules/r222.js) has no line")
+    return _NEWS
+
+
+def unseen_news(page, said=None, only=None):
+    """the lines of What is new whose words the page holds nowhere, each in the words the page would say it in (said: Phaistos says
+    "Phaistos" where Ingenium says "Ingenium"); only: the lines worth asking about (those a language file translates)"""
+    said = said or (lambda t: t)
+    out = set()
+    for words, raw in news():
+        w = said(words)
+        if only is not None and words not in only and w not in only:
+            continue
+        if not any(f in page for f in (w, said(raw), json.dumps(w)[1:-1], json.dumps(w, ensure_ascii=False)[1:-1])):
+            out.add(w)
+    return out
+
+
+def data_for(code, page, edition="master", unseen=None):
     d = load(code)
     if d is None:
         return None
     check(code, d)
     absent = [w for w in WATCH if w not in _named(page)]
     mine = edition == "master"
-    out = {"x": {k: v for k, v in (d.get("x") or {}).items() if _keep(k + v, absent) and (mine or not OWNER.search(k))},
+    if unseen is None:
+        unseen = unseen_news(page, only=set(d.get("x") or {}))
+    out = {"x": {k: v for k, v in (d.get("x") or {}).items()
+                 if _keep(k + v, absent) and (mine or not OWNER.search(k)) and k not in unseen},
            "g": {k: v for k, v in (d.get("g") or {}).items() if _keep(k + v, absent) and (mine or not OWNER.search(k))},
            "p": [pr for pr in (d.get("p") or []) if _keep(pr[0] + pr[1], absent) and (mine or not OWNER.search(pr[0]))]}
     for k in ("num", "time", "dates", "pad", "elide", "dnum", "and", "andBefore"):
@@ -138,11 +181,17 @@ def _strip_comments(js):
 def insert(page, edition):
     langs = languages()
     offer, blocks = [], []
+    # the lines of What is new this page does not show, asked once for every language (each file is read again by data_for)
+    asked = set()
+    for L in langs:
+        d = load(L["c"]) if L["c"] != "en" else None
+        asked |= set((d or {}).get("x") or {})
+    unseen = unseen_news(page, only=asked)
     for L in langs:
         if L["c"] == "en":
             offer.append(L)
             continue
-        dd = data_for(L["c"], page, edition)
+        dd = data_for(L["c"], page, edition, unseen)
         if dd is None:
             continue
         offer.append(L)
