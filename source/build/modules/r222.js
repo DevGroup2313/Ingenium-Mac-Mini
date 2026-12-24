@@ -281,7 +281,7 @@ function help(){var P=W.IngHelp&&IngHelp.pages;if(!P||typeof P!=="object")return
 
 /* ================= 5. the Guide: what is new, Folders, the Career Studio, the models ================= */
 var NEW=[
-  ["8.80", "The language list no longer says that the translations other than English have not yet been read by a native speaker. Its note now says only that, unless you choose one, Ingenium speaks this device's own language when it has it. The Language card in Settings says the same."],
+  ["8.80", "The language list no longer says that the translations other than English have not yet been read by a native speaker. Its note now says only that, unless you choose one, Ingenium speaks this device's own language when it has it."],
   ["8.80", "More of this list now reads in your language: its lines from 8.54 back to 7.95, in French, Haitian Creole, Spanish, Portuguese, Italian, Dutch and German."],
   ["8.80", "Your app library carries Phaistos 3.74. Its language list no longer has the line on native speakers, more of its list of changes reads in your language, and its line on Clavis 209 no longer reads in English. In Haitian Creole, the line on Phaistos 3.73 and Clavis 209 now says zetwal, as the rest of Ingenium does, where it said etwal.", "master"],
   ["8.79", "On the Quiet Screen, the view now stays still. It used to sway very slowly, about half a degree from side to side and a little up and down, about once a minute; now the land, the walls and the houses stand still, and only the water, the sky, the trees, the lights and the lantern move."],
