@@ -2459,3 +2459,104 @@ html[data-phx-pal="blush"] body[data-theme="night"] #introStraightRow input:chec
    same hue (#7a735f, 4.3 to 1); in Blush by Night a soft rose (#b48a86, 6.4 to 1), as quiet as Sky's by Night */
 html body:not([data-theme="night"]).sio-on #introDoor.sio :is(.intro-credit,.intro-credit *):not(#phx-z){--phx-own:1;--phx-keep:1;color:#7a735f !important}
 html[data-phx-pal="blush"] body[data-theme="night"].sio-on #introDoor.sio :is(.intro-credit,.intro-credit *):not(#phx-z){--phx-own:1;--phx-keep:1;color:#b48a86 !important}
+/* ---------- 3.74 (24 December 2026): what ships of Blush's door, and its redesign held for the owner's approval. Asked whether Blush's door
+   should have the 3.73 redesign in Blush's colours, the owner answered "Redesign Blush door"; a new look is shown as a preview first, so its
+   rules wait below in a comment (the build drops comments) until the owner has seen and approved the preview. Three parts ship now, as fixes:
+   the light round the Phi by Night in gold (it was the light blue palette's grey blue, which the night pass had written into Blush's night
+   as well); the line at the foot that names who designed and built the app in a soft rose by Day (about 4.4 to 1 before, now more than 5 to
+   1); and the loading screen by Night on Blush's own wine (the ground of Home, #2e0507 to #160203) with a card of the app's card wine, in
+   place of the light blue palette's navy (make_phaistos.py puts every rule of the loading screen in the head). No colour here is purple:
+   each hue lies between 342 and 360 degrees, or is gold. ---------- */
+html[data-phx-pal="blush"] body #sioStage.night:not(#phx-z) .phx-mark::before{--phx-own:1;--phx-keep:1;background:radial-gradient(closest-side,rgba(211,165,67,.16),rgba(211,165,67,0)) !important}
+html[data-phx-pal="blush"] body:not([data-theme="night"]).sio-on #introDoor.sio :is(.intro-credit,.intro-credit *):not(#phx-z):not(#phx-z2){--phx-own:1;--phx-keep:1;color:#8a5a64 !important}
+html[data-phx-pal="blush"] #ing-boot.ib-night:not(#phx-z):not(#phx-z2){--phx-own:1;--phx-keep:1;
+  background:radial-gradient(1100px 660px at 50% 40%,#330609 0%,rgba(51,6,9,.6) 42%,rgba(51,6,9,0) 76%),radial-gradient(1400px 800px at 50% -10%,#2e0507,#160203 62%) !important}
+html[data-phx-pal="blush"] #ing-boot.ib-night:not(#phx-z):not(#phx-z2) .ib-card{--phx-own:1;--phx-keep:1;background:linear-gradient(180deg,#2a060a 0%,#1e0305 100%) !important;
+  box-shadow:inset 0 0 0 1px rgba(244,200,206,.16),inset 0 1px 0 rgba(255,255,255,.04),0 18px 44px rgba(12,1,3,.5) !important}
+/* HELD for the owner's approval of the preview (3.74, 24 December 2026): the rest of Blush's door redesign. By Day: the fine rule with
+   its small diamond in the day's muted gold under the greeting, and a soft pool of white light behind the names. By Night: the door on the
+   app's own wine, lifted in the middle towards the wine of the app's cards; the meander along the head and foot gilded in the title's gold;
+   the rule and its diamond in the logo's gold; a soft wine glow behind the names; brighter wine keys for the names, with a deeper shadow;
+   the quiet line under each name in a soft rose; and the foot's quiet card in the app's own card wine with a fine rose edge.
+html[data-phx-pal="blush"] body #sioStage.night:not(#phx-z):not(#phx-z2){--phx-own:1;--phx-keep:1;
+  background:radial-gradient(260px 220px at 50% 118px,rgba(211,165,67,.10),rgba(211,165,67,0) 72%),
+    radial-gradient(1100px 660px at 50% 40%,#330609 0%,rgba(51,6,9,.6) 42%,rgba(51,6,9,0) 76%),
+    radial-gradient(1400px 800px at 50% -10%,#2e0507,#160203 62%) !important}
+html[data-phx-pal="blush"] body #sioStage.night:not(#phx-z)::before,html[data-phx-pal="blush"] body #sioStage.night:not(#phx-z)::after{--phx-own:1;--phx-keep:1;opacity:.62 !important;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22' viewBox='0 0 44 22'%3E%3Cpath d='M0 20.5H6V4.5H22V16.5H12V10.5H17' fill='none' stroke='%23d3a543' stroke-width='1.3'/%3E%3Cpath d='M22 20.5H28V4.5H44' fill='none' stroke='%23d3a543' stroke-width='1.3'/%3E%3Cpath d='M0 1.2H44M0 20.8H44' stroke='%23b8913f' stroke-width='.8'/%3E%3C/svg%3E") repeat-x center/44px 22px !important}
+html[data-phx-pal="blush"] body #sioStage:not(.plate) .phx-sub{position:relative}
+html[data-phx-pal="blush"] body #sioStage:not(.plate) .phx-sub::after{content:"";position:absolute;left:50%;bottom:-40px;width:176px;height:12px;transform:translateX(-50%);pointer-events:none;--phx-own:1;--phx-keep:1;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='176' height='12' viewBox='0 0 176 12'%3E%3Cdefs%3E%3ClinearGradient id='a' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='78' y2='0'%3E%3Cstop offset='0' stop-color='%23a58b5c' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23a58b5c'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' gradientUnits='userSpaceOnUse' x1='176' y1='0' x2='98' y2='0'%3E%3Cstop offset='0' stop-color='%23a58b5c' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23a58b5c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 6H78' stroke='url(%23a)' stroke-width='1'/%3E%3Cpath d='M98 6H176' stroke='url(%23b)' stroke-width='1'/%3E%3Cpath d='M88 1.5L92.5 6L88 10.5L83.5 6Z' fill='%23a58b5c'/%3E%3C/svg%3E") center/176px 12px no-repeat}
+html[data-phx-pal="blush"] body #sioStage.night:not(.plate) .phx-sub::after{--phx-own:1;--phx-keep:1;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='176' height='12' viewBox='0 0 176 12'%3E%3Cdefs%3E%3ClinearGradient id='a' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='78' y2='0'%3E%3Cstop offset='0' stop-color='%23d3a543' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23d3a543'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' gradientUnits='userSpaceOnUse' x1='176' y1='0' x2='98' y2='0'%3E%3Cstop offset='0' stop-color='%23d3a543' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23d3a543'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 6H78' stroke='url(%23a)' stroke-width='1'/%3E%3Cpath d='M98 6H176' stroke='url(%23b)' stroke-width='1'/%3E%3Cpath d='M88 1.5L92.5 6L88 10.5L83.5 6Z' fill='%23d3a543'/%3E%3C/svg%3E") !important}
+html[data-phx-pal="blush"] body #sioStage .sio-box::before{content:"";position:absolute;left:50%;top:40%;width:calc(100% + 380px);height:320px;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;z-index:-1;--phx-own:1;--phx-keep:1;
+  background:radial-gradient(closest-side,rgba(255,255,255,.8),rgba(255,255,255,0))}
+html[data-phx-pal="blush"] body #sioStage.night .sio-box::before{--phx-own:1;--phx-keep:1;background:radial-gradient(closest-side,rgba(168,40,64,.30),rgba(168,40,64,0)) !important}
+html[data-phx-pal="blush"] body #sioStage.night .sio-ball:not(#phx-z):not(#phx-z2){--phx-own:1;--phx-keep:1;--phx-face:radial-gradient(circle at 38% 30%,#93283f 0%,#6a1628 45%,#3d0913 100%);--phx-lip:#1f0408;
+  box-shadow:0 2.5px 0 var(--phx-lip),0 14px 26px rgba(12,1,3,.5),0 30px 50px rgba(12,1,3,.34) !important}
+html[data-phx-pal="blush"] body #sioStage.night:not(#phx-z) .sio-orb .sio-st{--phx-own:1;--phx-keep:1;color:#c9a5a9 !important}
+html[data-phx-pal="blush"] body #sioStage:not(.night):not(#phx-z) .sio-orb .sio-st{--phx-own:1;--phx-keep:1;color:#8a6b70 !important}
+html[data-phx-pal="blush"] body[data-theme="night"].sio-on #introDoor.sio .intro-card:not(#phx-z){--phx-own:1;--phx-keep:1;--sio-line:rgba(244,200,206,.16);
+  background:linear-gradient(180deg,rgba(37,4,6,.94),rgba(30,3,5,.94)) !important;
+  box-shadow:inset 0 0 0 1px rgba(244,200,206,.16),inset 0 1px 0 rgba(255,255,255,.04),0 14px 28px rgba(12,1,3,.42),0 34px 60px rgba(12,1,3,.32) !important}
+   end of the held rules */
+
+/* (3.74) the small words at the door's foot by Day, in both palettes: the words beside the switch and the theme picker's two unchosen signs
+   were a neutral grey (134,132,128), at about 3.4 and 3.7 to 1 against the Day ground, and the credit line was at about 4.3 to 1 in both
+   palettes; each now reads at 5.2 to 1 or more, measured on the rendered door: a soft rose brown in Blush (the credit's own rule is in the
+   Blush door's block above), a slate blue and a deeper khaki in the light blue palette. By Night they already read at more than 5 to 1, and
+   keep their colours. */
+html[data-phx-pal="blush"] body:not([data-theme="night"]).sio-on #introDoor.sio :is(#introStraightRow>span,#introTheme .seg-btn:not(.active)):not(#phx-z):not(#phx-z2){--phx-own:1;--phx-keep:1;color:#7f5964 !important}
+html:not([data-phx-pal="blush"]) body:not([data-theme="night"]).sio-on #introDoor.sio :is(#introStraightRow>span,#introTheme .seg-btn:not(.active)):not(#phx-z):not(#phx-z2){--phx-own:1;--phx-keep:1;color:#4f6479 !important}
+html:not([data-phx-pal="blush"]) body:not([data-theme="night"]).sio-on #introDoor.sio :is(.intro-credit,.intro-credit *):not(#phx-z):not(#phx-z2){--phx-own:1;--phx-keep:1;color:#67614f !important}
+
+/* 3.74: the door's switch by Day without gold. The owner's words (24 December 2026): "The gold looks weird on the toggle on light mode,
+   please remove it." By Day its knob is now a soft white, raised on the palette's own pale well with an edge and a shadow of the palette's
+   own colour; switched on, its track takes the palette's own colour (light blue, or rose in Blush) and the knob stays white. By Night it
+   keeps the gold of 3.73. The app's other switches, which turn gold when on (3.52), are not changed here */
+html body:not([data-theme="night"]) #introStraightRow .etrack:not(#phx-z):not(#phx-z2)::before{--phx-own:1;--phx-keep:1;background:linear-gradient(180deg,#ffffff 0%,#f2f6fb 100%) !important;box-shadow:inset 0 0 0 1px rgba(31,59,87,.16),0 1px 2px rgba(31,59,87,.22),0 2px 6px rgba(31,59,87,.12) !important}
+html[data-phx-pal="blush"] body:not([data-theme="night"]) #introStraightRow .etrack:not(#phx-z):not(#phx-z2)::before{--phx-own:1;--phx-keep:1;background:linear-gradient(180deg,#ffffff 0%,#fcf2f4 100%) !important;box-shadow:inset 0 0 0 1px rgba(120,50,70,.16),0 1px 2px rgba(120,50,70,.22),0 2px 6px rgba(120,50,70,.12) !important}
+html body:not([data-theme="night"]) #introStraightRow input:checked+.etrack:not(#phx-z):not(#phx-z2):not(#phx-z3){--phx-own:1;--phx-keep:1;background:linear-gradient(180deg,#86afd8 0%,#6895c6 60%,#5684b8 100%) !important;border-color:rgba(31,59,87,.3) !important;box-shadow:inset 0 0 0 1px rgba(31,59,87,.26),inset 0 1px 2px rgba(20,45,75,.18),0 1px 3px rgba(31,59,87,.14) !important}
+html[data-phx-pal="blush"] body:not([data-theme="night"]) #introStraightRow input:checked+.etrack:not(#phx-z):not(#phx-z2):not(#phx-z3){--phx-own:1;--phx-keep:1;background:linear-gradient(180deg,#e6a3b2 0%,#d27e92 60%,#c46d83 100%) !important;border-color:rgba(120,50,70,.3) !important;box-shadow:inset 0 0 0 1px rgba(120,50,70,.26),inset 0 1px 2px rgba(90,30,45,.18),0 1px 3px rgba(120,50,70,.14) !important}
+html body:not([data-theme="night"]) #introStraightRow input:checked+.etrack:not(#phx-z):not(#phx-z2):not(#phx-z3)::before{--phx-own:1;--phx-keep:1;background:linear-gradient(180deg,#ffffff 0%,#f2f6fb 100%) !important;box-shadow:inset 0 0 0 1px rgba(31,59,87,.2),0 1px 2px rgba(20,45,75,.26),0 2px 6px rgba(20,45,75,.14) !important}
+html[data-phx-pal="blush"] body:not([data-theme="night"]) #introStraightRow input:checked+.etrack:not(#phx-z):not(#phx-z2):not(#phx-z3)::before{--phx-own:1;--phx-keep:1;background:linear-gradient(180deg,#ffffff 0%,#fcf2f4 100%) !important;box-shadow:inset 0 0 0 1px rgba(120,50,70,.2),0 1px 2px rgba(90,30,45,.26),0 2px 6px rgba(90,30,45,.14) !important}
+
+/* 3.74: Blush's keys for the names by Day, deeper. The owner's words (24 December 2026): "The profiles look really faded and washed out on
+   day/blush mode, please fix that." By Day in Blush each key was a near white porcelain (#ffffff to #f1c9d3) with a pale lip (#e3aebb), on a
+   ground nearly as pale, so it stood out by its shadow alone. Its face is now a rose porcelain that
+   deepens towards its edge (#fff6f8 to #e3a1b1), its lip a deeper rose (#c27f91) and its shadow a deeper rose; the light blue palette and
+   Blush by Night keep their keys. The lift under the pointer and the press are kept, since only the colours they use change */
+html[data-phx-pal="blush"] body #sioStage:not(.night) .sio-ball:not(#phx-z):not(#phx-z2),html[data-phx-pal="blush"] body.sio-on #profDoor.sio:not(.r344-night) .sio-ball:not(#phx-z):not(#phx-z2){--phx-own:1;--phx-keep:1;
+  --phx-face:radial-gradient(circle at 38% 30%,#fff6f8 0%,#fbe0e6 36%,#f2c0cb 72%,#e3a1b1 100%) !important;--phx-lip:#c27f91 !important;--phx-cast:112,34,56 !important}
+
+/* 3.74: the small words under the keys for the names by Day ("Opens straight away", "Add their profile"), in both palettes. They were a
+   neutral grey (128,128,128) at 12 px, at about 3.75 to 1 against the Day ground, and about 3.2 to 1 under the key for someone else, which
+   is dimmed (opacity .9); words this small need 4.5 to 1, and with the pale keys they made the names look faded (the owner's words, 24
+   December 2026: "The profiles look really faded and washed out on day/blush mode"). They now take the palette's own ink, the same as the
+   door's foot words: a rose brown in Blush and a slate blue in the light blue palette, at about 5.5 to 1 or more; under the dimmed key the
+   ink is deeper by as much as the key is dimmed, so that both read alike. By Night they keep their colours (more than 5 to 1). */
+html[data-phx-pal="blush"] body #sioStage:not(.night):not(#phx-z) .sio-orb .sio-st:not(#phx-z2){--phx-own:1;--phx-keep:1;color:#7f5964 !important}
+html[data-phx-pal="blush"] body #sioStage:not(.night):not(#phx-z) .sio-orb.dim .sio-st:not(#phx-z2){--phx-own:1;--phx-keep:1;color:#714754 !important}
+html:not([data-phx-pal="blush"]) body #sioStage:not(.night):not(#phx-z) .sio-orb .sio-st:not(#phx-z2){--phx-own:1;--phx-keep:1;color:#4f6479 !important}
+html:not([data-phx-pal="blush"]) body #sioStage:not(.night):not(#phx-z) .sio-orb.dim .sio-st:not(#phx-z2){--phx-own:1;--phx-keep:1;color:#3c536a !important}
+
+/* 3.74: the dots of "Where you left off" in gold. The owner's words (24 December 2026): "I also want the little light blue symbol on the
+   "Where you left off" card to be made gold instead to better compliment the app, I want that for both day and night mode and for the
+   blush/dark red look as well." Each line of the card begins with a small dot, which the page coloured light blue for a conversation
+   (#5f93c4; a rose in Blush since 3.51) and a muted gold for a conversation about code (#ba9e69). Every dot of the card is now a small
+   sphere of the chosen metal's gold (the gold of the Send key: royal, champagne or antique, as chosen), lit from above, with a look of its
+   own in each: by Day a full gold with a fine edge of the metal's deep gold and a soft shadow of the palette's own colour (slate blue in the
+   light blue palette, rose in Blush); by Night a brighter gold with a faint glow, on a dark edge of the night's own colour (midnight blue,
+   or wine in Blush). The dots of "Your minds" keep their meanings (the mind in use, the chosen mind, the minds at rest). */
+html:not([data-phx-pal="blush"]) body:not([data-theme="night"]) .phx-left .phx-row .phx-sw:not(#phx-z):not(#phx-z2){--phx-own:1;--phx-keep:1;
+  background:radial-gradient(circle at 34% 28%,var(--px-au-glint) 0%,var(--px-au-hi) 26%,var(--px-au) 58%,var(--px-au-deep) 100%) !important;
+  box-shadow:inset 0 0 0 .5px var(--px-au-deep),inset 0 1px 1px rgba(255,255,255,.55),0 1px 2px rgba(31,59,87,.28) !important}
+html[data-phx-pal="blush"] body:not([data-theme="night"]) .phx-left .phx-row .phx-sw:not(#phx-z):not(#phx-z2){--phx-own:1;--phx-keep:1;
+  background:radial-gradient(circle at 34% 28%,var(--px-au-glint) 0%,var(--px-au-hi) 26%,var(--px-au) 58%,var(--px-au-deep) 100%) !important;
+  box-shadow:inset 0 0 0 .5px var(--px-au-deep),inset 0 1px 1px rgba(255,255,255,.55),0 1px 2px rgba(112,48,70,.28) !important}
+html:not([data-phx-pal="blush"]) body[data-theme="night"] .phx-left .phx-row .phx-sw:not(#phx-z):not(#phx-z2){--phx-own:1;--phx-keep:1;
+  background:radial-gradient(circle at 34% 28%,var(--px-au-glint) 0%,var(--px-au-hi) 30%,var(--px-au) 64%,var(--px-au-mid) 100%) !important;
+  box-shadow:inset 0 1px 1px rgba(255,246,214,.5),0 0 0 .5px rgba(4,12,26,.7),0 0 6px rgba(240,182,92,.32),0 1px 2px rgba(2,8,18,.55) !important}
+html[data-phx-pal="blush"] body[data-theme="night"] .phx-left .phx-row .phx-sw:not(#phx-z):not(#phx-z2){--phx-own:1;--phx-keep:1;
+  background:radial-gradient(circle at 34% 28%,var(--px-au-glint) 0%,var(--px-au-hi) 30%,var(--px-au) 64%,var(--px-au-mid) 100%) !important;
+  box-shadow:inset 0 1px 1px rgba(255,246,214,.5),0 0 0 .5px rgba(18,2,3,.7),0 0 6px rgba(240,182,92,.3),0 1px 2px rgba(18,2,3,.55) !important}

@@ -29,7 +29,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import no_purple as NP  # noqa: E402
 import send_gold as SG  # noqa: E402  (3.56: the medallions in the Send key's gold)
-VERSION = "3.73"  # (3.20 withdrawn) the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
+VERSION = "3.74"  # (3.20 withdrawn) the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
 LEDE = "Your quiet place on this device to talk, write code and choose the minds that help you."
 # (the lettering a neutral charcoal: a brown-black turned olive by night on the large dark surfaces it also coloured)
 INK, INK2, INK3, SHADE = "#252525", "#555452", "#868480", "60,50,30"
@@ -298,6 +298,46 @@ def blush_day(css):
         return m.group(0) + lead + q + "{" + b2 + "}"
 
     return re.sub(r"([^{}]+)\{([^{}]*)\}", rule, css)
+
+
+def boot_rules(css):
+    """3.74: take the loading screen's rules (each top-level rule whose selector names #ing-boot) out of a sheet, in their order, for the
+    head. design.css stands near the end of the page, and the loading screen is shown while the page is still being read, so the colours
+    design.css gives it (Blush's rose by Day and wine by Night, the midnight of 3.71) came only at the very end of the wait. A rule of
+    the loading screen inside an @-block, or one whose selectors also name something else, cannot be moved whole, so it stops the build."""
+    keep, boot, i, n = [], [], 0, len(css)
+    while i < n:
+        j = css.find("{", i)
+        if j < 0:
+            keep.append(css[i:])
+            break
+        depth, k = 0, j
+        while k < n:
+            if css[k] == "{":
+                depth += 1
+            elif css[k] == "}":
+                depth -= 1
+                if depth == 0:
+                    break
+            k += 1
+        rule, pre = css[i:k + 1], css[i:j].strip()
+        if "#ing-boot" in pre and not pre.startswith("@"):
+            parts, d, a = [], 0, 0   # the selectors, split at the commas outside any brackets (:is(...), :not(...), [...])
+            for q, ch in enumerate(pre):
+                d += (ch in "([") - (ch in ")]")
+                if ch == "," and d == 0:
+                    parts.append(pre[a:q])
+                    a = q + 1
+            parts.append(pre[a:])
+            if any("#ing-boot" not in part for part in parts):
+                sys.exit("make_phaistos.py: a rule of the loading screen also names something else (%s): give it a rule of its own" % pre[:80])
+            boot.append(pre + rule[j - i:].strip())
+        else:
+            if pre.startswith("@") and "#ing-boot" in rule:
+                sys.exit("make_phaistos.py: a rule of the loading screen stands inside %s: write it at the top level" % pre[:40])
+            keep.append(rule)
+        i = k + 1
+    return "".join(keep), "\n".join(boot)
 
 
 def pool_stills():
@@ -655,6 +695,64 @@ def fixes_351(s, log):
             sys.exit("make_phaistos.py: a 3.51 fix was found %d times: %s" % (n, a[:70]))
         s = s.replace(a, b)
         log("  3.51: %-60s %d" % (a[:60], n))
+    return s
+
+
+def boot_hold(s, log):
+    """3.74: the loading screen lets go only once Phaistos's own script has run. Until 3.73 it let go as soon as the page it is made from was
+    ready (window.__ingReady), at about 40 MB of the page, while Phaistos's sheet and script stand at its very end: on a fast computer the
+    page then showed for two to three seconds what it came with (its terms under the other name, the door half dressed), and for longer on
+    a tablet. Its tick now also waits for window.__phxRun, set just after Phaistos's script (build, below), or else for the page to have
+    been read to its end (document.readyState). The three lines it says when it is slow or starts again name Phaistos."""
+    k = s.find("function tick(){if(finished)return;")
+    a = s.rfind("<script", 0, k) if k >= 0 else -1
+    b = s.find("</script>", k) if k >= 0 else -1
+    if k < 0 or a < 0 or b < 0:
+        sys.exit("make_phaistos.py: the loading screen's script was not found")
+    seg = s[a:b]
+    for old, new in (('if(window.__ingReady===true){done();return;}',
+                      'if(window.__ingReady===true&&(window.__phxRun===true||document.readyState!=="loading")){done();return;}'),
+                     ("press Refresh to start Ingenium again.", "press Refresh to start Phaistos again."),
+                     ('say("Ingenium did not finish starting.', 'say("Phaistos did not finish starting.'),
+                     ('"Starting Ingenium again. Your work is saved."', '"Starting Phaistos again. Your work is saved."')):
+        n = seg.count(old)
+        if n != 1:
+            sys.exit("make_phaistos.py: the loading screen: %r found %d times, not once" % (old[:44], n))
+        seg = seg.replace(old, new)
+    if "Ingenium" in seg:
+        sys.exit("make_phaistos.py: the loading screen's script still names Ingenium")
+    log("  the loading screen: it waits for Phaistos's own script, and its words name Phaistos")
+    return s[:a] + seg + s[b:]
+
+
+EARLY_CHOICES = "(function(h){var g=function(k){try{return localStorage.getItem(k);}catch(e){return null;}};"
+
+
+def choices_early(s, log):
+    """3.74: Phaistos's own choices (its colour, its metal, its Home keys and its side bar dots) are read as the page starts under the names
+    they are kept by. The page keeps its small store under its edition's name (the script ing-own-store puts "ing-gift:" before every name)
+    and each person's under their own (ing-profiles-boot puts "@p..." after it, for every person but the first). The page's first line,
+    which stands before both, asked for the bare "phx-pal" and found nothing, so every start began in the light blue palette with the royal
+    gold, and a person who chose Blush saw it only when Phaistos's own script ran, at the very end of the page. The reading now stands right
+    after those two scripts, so it asks through them, as Phaistos's own script does when it keeps a choice (choose, in runtime.js)."""
+    head = s[:s.find("</head>")]
+    a = head.find('<script id="phaistos-boot">')
+    z = head.find("</script>", a) if a >= 0 else -1
+    k0 = head.find(EARLY_CHOICES, a) if a >= 0 else -1
+    end = "})(document.documentElement);"
+    k1 = head.find(end, k0) if k0 >= 0 else -1
+    o = head.find('<script id="ing-own-store">')
+    p = head.find('<script id="ing-profiles-boot">')
+    q = head.find("</script>", p) if p >= 0 else -1
+    if min(a, z, k0, k1, o, p, q) < 0 or not (a < k0 < k1 < z < o < p < q):
+        sys.exit("make_phaistos.py: the first line's choices, or the store's two scripts after it, are not where they were")
+    early = head[k0:k1 + len(end)]
+    if early.count("localStorage") != 1 or 'data-phx-pal' not in early or "</script" in early:
+        sys.exit("make_phaistos.py: the first line's choices are not the reading they were")
+    s = s[:k0] + s[k1 + len(end):]
+    ins = q - len(early) + len("</script>")
+    s = s[:ins] + '\n<script id="phaistos-choices">' + early + "</script>" + s[ins:]
+    log("  the choices (colour, metal, Home keys, side bar dots) read after the store's own two scripts, under the names they are kept by")
     return s
 
 
@@ -1102,12 +1200,15 @@ def build(gift, out, key="phi", log=print):
     # other); every one there, or nothing is made
     # 3.64: and each gold its own Night sheet (phi3n_<gold>.webp), lit for a dark ground: her words (23 December 2026), "The Phaistos
     # title and logo looks blurry still. I want it to be more crisp and defined", and her standing rule, a Day look and a Night look
+    # 3.74: the loop's name is "face"; from 3.64 to 3.73 it was "look", which overwrote the text of look.css read just above, so the head
+    # carried a bare "_n" in its place: the top bar showed Ingenium's seal and words beside Phaistos's own (the name twice), and the loading
+    # screen showed the page's plain white or flat navy until design.css arrived, near the end of the page
     phi3 = {}
     for tone in ("royal", "champagne", "antique"):
-        for look, f3 in (("", "phi3_%s.webp" % tone), ("_n", "phi3n_%s.webp" % tone)):
+        for face, f3 in (("", "phi3_%s.webp" % tone), ("_n", "phi3n_%s.webp" % tone)):
             if not os.path.exists(os.path.join(rd, f3)):
                 sys.exit("make_phaistos.py: the turned Phi is not all there (renders/%s/%s)" % (key, f3))
-            phi3[tone + look] = uri(f3, "image/webp")
+            phi3[tone + face] = uri(f3, "image/webp")
     phi3.update({"n": 41, "mid": 20, "cols": 21})   # 480-pixel frames, sharp on a Retina screen, in two rows of 21
     # 3.31: the introduction door's profile circles: the face's engine-turned pattern (no gold rim: she asked for the rims to go)
     ring = {}
@@ -1134,6 +1235,8 @@ def build(gift, out, key="phi", log=print):
     design, look, court = navy_deep(design), navy_deep(look), navy_deep(court)      # 3.11: deeper, a true midnight blue
     design, look, court = blush_night(design), blush_night(look), blush_night(court)   # 3.11: Blush's own night, a deep wine plum
     design, look, court = blush_day(design), blush_day(look), blush_day(court)   # 3.16: and Blush's own day: no Light blue left under Blush
+    design, boot = boot_rules(design)   # 3.74: the loading screen's rules go in the head, so it wears its own colours from its first frame
+    log("  the loading screen: %d rules of design.css moved to the head" % boot.count("{"))
     s = navy_page(s, log)
     run = (run.replace("/*PHX_LOGO*/null", json.dumps(L)).replace('/*PHX_WORD*/""', json.dumps(word)).replace('/*PHX_LEDE*/""', json.dumps(LEDE))
            .replace("/*PHX_EMB*/null", json.dumps(emb, separators=(",", ":"))).replace("/*PHX_GOLD*/null", json.dumps(gold, separators=(",", ":"))))
@@ -1150,6 +1253,7 @@ def build(gift, out, key="phi", log=print):
     s = in_head(s, '<meta name="apple-mobile-web-app-title" content="Ingenium">', '<meta name="apple-mobile-web-app-title" content="Phaistos">', "the home screen's name")
     s = in_head(s, '<meta name="application-name" content="Ingenium">', '<meta name="application-name" content="Phaistos">', "the app's name")
     s = in_head(s, "<title>Ingenium</title>", "<title>Phaistos</title>", "the title")
+    s = boot_hold(s, log)
     s = in_head(s, '<meta name="ingenium-build" content="">',
              '<meta name="ingenium-build" content=""><meta name="version" content="%s"><meta name="phaistos-build" content="%s">' % (VERSION, VERSION) + icons, "the build's mark")
     # before anything of the page runs: what it is, and that it asks for the second person's tablet
@@ -1157,8 +1261,12 @@ def build(gift, out, key="phi", log=print):
     guard = open(os.path.join(HERE, "guard.js"), encoding="utf-8").read().replace("/*PHX_STOPS*/[]", stops)
     s = in_head(s, '<meta charset="utf-8">', '<meta charset="utf-8">\n<script id="phaistos-boot">window.ING_APP="phaistos";window.PHX_VERSION=' + json.dumps(VERSION) + ';window.ING_ORBIT_ADD=true;(function(h){var g=function(k){try{return localStorage.getItem(k);}catch(e){return null;}};h.setAttribute("data-phx-pal",g("phx-pal")==="blush"?"blush":"sky");var m=g("phx-metal");h.setAttribute("data-phx-metal",/^(royal|champagne|antique|silver)$/.test(m||"")?m:"royal");h.setAttribute("data-phx-keys",g("phx-keys")==="garden"?"garden":"fresco");h.setAttribute("data-phx-dots",g("phx-dots")==="gold"?"gold":"blue");h.setAttribute("data-phx-logo","phi");})(document.documentElement);\n'
                 + guard.replace("</script", "<\\/script") + '</script>', "the page's first line")
+    s = choices_early(s, log)
+    # 3.74: look.css must reach the head whole (from 3.64 to 3.73 a bare "_n" stood there instead, unseen by every check)
+    if ".ph-brand{" not in look or "#ing-boot" not in look or "#ing-boot" not in boot or re.search(r"(?m)^_n$", look):
+        sys.exit("make_phaistos.py: the head's look is not all there (look.css's top bar or loading screen, or design.css's loading screen)")
     i = s.find("</head>")
-    s = s[:i] + '<style id="phaistos-look">' + css + "\n" + look + "\n" + court + "</style>\n" + s[i:]
+    s = s[:i] + '<style id="phaistos-look">' + css + "\n" + look + "\n" + court + "\n" + boot + "</style>\n" + s[i:]
     i = s.rfind("</body>")
     # 3.9: Cambridge winter nights in the nature sounds (her words, 30 November 2026: "Cambridge Winter nights is missing from Phaistos nature
     # sounds from the Display panel, this needs to be fixed"): her own recording, which the Gift edition leaves out, carried here at her word,
@@ -1250,7 +1358,9 @@ def build(gift, out, key="phi", log=print):
     i = s.rfind("</body>")
     log("  Clavis %s: carried for the browser's search (%d KB), checked against builtin.json" % (cm["version"], len(cgz) // 1024))
     s = (s[:i] + '<style id="phaistos-design">' + design + '</style>\n<script id="phaistos-phl">' + phl.replace("</", "<\\/") + "</script>\n<script id=\"phaistos-run\">"
-         + run.replace("</script", "<\\/script") + "</script>\n" + s[i:])
+         + run.replace("</script", "<\\/script") + "</script>\n"
+         # 3.74: Phaistos's script has run (or stopped): the loading screen may let go (boot_hold)
+         + '<script id="phaistos-ready">window.__phxRun=true;</script>\n' + s[i:])
     s = put_languages(s, lang_codes, log)
     # 3.25 (4 December 2026): until 3.24 this guard took away every run of letters and digits before it looked (B64 matches any word),
     # so it could never find a name. Base64 is now taken away only in runs of 100 characters or more, as the pictures and packed files
