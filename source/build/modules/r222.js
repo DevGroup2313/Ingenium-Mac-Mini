@@ -281,6 +281,9 @@ function help(){var P=W.IngHelp&&IngHelp.pages;if(!P||typeof P!=="object")return
 
 /* ================= 5. the Guide: what is new, Folders, the Career Studio, the models ================= */
 var NEW=[
+  ["8.85", "More of this list now reads in your language: its lines from 7.86 back to 6.10, in French, Haitian Creole, Spanish, Portuguese, Italian, Dutch and German. Some of them still read in English for now."],
+  ["8.85", "In your own copy, three lines of this list still read in English, those of 7.54, 7.53 and 7.40, until you say how they should read.", "master"],
+  ["8.85", "Your app library carries Phaistos 3.80. All the lines of its list of changes from 3.80 back to 3.38 now read in your language, and it now does less while it rests, as Ingenium has done since 8.83.", "master"],
   ["8.84", "In this list, the line of 8.71 on the translations no longer ends by saying that a native speaker has not yet read them. The language list has not said so since 8.80."],
   ["8.84", "More of this list now reads in your language: its lines from 7.94 back to 7.87, in French, Haitian Creole, Spanish, Portuguese, Italian, Dutch and German."],
   ["8.84", "Your app library carries Phaistos 3.79. More of its list of changes reads in your language, its line of 3.65 on the translations no longer says that a native speaker has not yet read them, in Spanish two of its lines now say \"y Phaistos\" where they said \"e Phaistos\", and in German its line of 3.41 on getting Blender no longer reads in English.", "master"],
