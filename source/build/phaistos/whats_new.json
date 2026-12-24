@@ -2,6 +2,26 @@
   "_about": "Phaistos's own What is new, newest first, in Phaistos's own words (it names no other app). make_phaistos.py puts it in place of the list the page it is made from carries, and makes nothing when the version it makes has no line here, or a line names a later version.",
   "lines": [
     [
+      "3.72",
+      "On the Quiet Screen, the view now stays still. It used to sway very slowly, about half a degree from side to side and a little up and down, about once a minute; now the land, the walls and the houses stand still, and only the water, the sky, the trees, the lights and the lantern move."
+    ],
+    [
+      "3.72",
+      "More of Phaistos now reads in your language. On the Quiet Screen, the Walk in Babylon key, its back key, its cover and its tip read in Spanish, Portuguese, Italian, Dutch and German, where they still read in English. The Dock and Undock keys of the side pane and of the preview, Memoria's counts such as 1 app · 2 facts, and the shorter cards of the guided tour read in all seven languages. A help or tour card whose words change while it is open now stays in your language, where it fell back to English."
+    ],
+    [
+      "3.72",
+      "At the Expert level, the short version of a tour or help card now ends where its first sentence ends. A sentence that named the What is this? key was cut short just after that key's name."
+    ],
+    [
+      "3.72",
+      "In the guided tour, the small pictures beside some titles are now a four-pointed star and a tick in every language, as they already were in English, in place of green ones."
+    ],
+    [
+      "3.72",
+      "Clavis, the search engine and browser inside Phaistos, is now its build 209, and its Quiet Screen's view stays still too."
+    ],
+    [
       "3.71",
       "By Night, the door where you choose your name now stands on the same midnight blue as the rest of Phaistos, as Home does, in place of a blue so dark it was nearly black. Its gold light is kept to the Phi, the meander along its head and foot is gilded, and the line at its foot takes the colours of Phaistos's own cards. The loading screen before it has the same midnight blue."
     ],

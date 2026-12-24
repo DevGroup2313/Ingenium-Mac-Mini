@@ -29,7 +29,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import no_purple as NP  # noqa: E402
 import send_gold as SG  # noqa: E402  (3.56: the medallions in the Send key's gold)
-VERSION = "3.71"  # (3.20 withdrawn) the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
+VERSION = "3.72"  # (3.20 withdrawn) the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
 LEDE = "Your quiet place on this device to talk, write code and choose the minds that help you."
 # (the lettering a neutral charcoal: a brown-black turned olive by night on the large dark surfaces it also coloured)
 INK, INK2, INK3, SHADE = "#252525", "#555452", "#868480", "60,50,30"
@@ -693,7 +693,7 @@ def lift_languages(s):
     return LANG_BLOCK.sub(cut, s), codes
 
 
-# 3.71: the pictures runtime.js (SAY) draws in their place, the same in every language: no green picture in Phaistos
+# 3.72: the pictures runtime.js (SAY) draws in their place, the same in every language: no green picture in Phaistos
 GREEN_PICTURE = re.compile("[\U0001F331\U0001F33F\U0001F332\U0001F333\U0001F340\U0001F343\U0001F49A\U0001F7E2\U0001F96C]")
 
 
@@ -884,7 +884,7 @@ def whats_new(s, log):
         sys.exit("make_phaistos.py: whats_new.json speaks of %s, later than Phaistos %s" % (", ".join(later), VERSION))
     if any(re.search(r"ingenium", x[1], re.I) for x in L):
         sys.exit("make_phaistos.py: a line of whats_new.json names Ingenium")
-    # 3.71: no line names a page Phaistos does not carry (two lines of 3.69 named Vocatio, a page of the master and full editions only)
+    # 3.72: no line names a page Phaistos does not carry (two lines of 3.69 named Vocatio, a page of the master and full editions only)
     for word, page in (("Vocatio", "career"), ("Career Studio", "career"), ("Lector", "lector")):
         if 'id="page-%s"' % page in s:
             continue

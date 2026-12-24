@@ -1,5 +1,5 @@
 // NO LICENCE IS GRANTED. See LICENCE.txt.
-// 8.78 (Phaistos 3.71): two faults found when the help panel and the tour were read in seven languages on 23 December 2026.
+// 8.79 (Phaistos 3.72): two faults found when the help panel and the tour were read in seven languages on 23 December 2026.
 //  1. A line drawn in pieces (several texts in one element) whose first piece is written again by other code, in English (Phaistos's
 //     name check writes its name in the first half of a help line): until now only the piece written again was read, and the other
 //     pieces went back to English. Each piece must stay in the chosen language. This part runs lang/lingua.js itself on a page of its own.
@@ -19,7 +19,7 @@ let pass = 0, fail = 0; function ok(c, what, info) { if (c) pass++; else fail++;
   const data = { x: { [A]: 'Mentes contient les modèles, ceux de Phaistos.', [B]: 'Un modèle est un seul gros fichier.' }, g: {}, p: [] };
   const js = fs.readFileSync(path.join(BUILD, 'lang', 'lingua.js'), 'utf8')
     .replace('/*ING_LANGS*/[]', '[{"c":"en","n":"English"},{"c":"fr","n":"Français","h":"fr","l":"fr-FR"}]');
-  ok(js.indexOf('8.78: when one text of a sentence in pieces changes') >= 0, 'lingua.js carries the 8.78 reading of a line in pieces');
+  ok(js.indexOf('8.79: when one text of a sentence in pieces changes') >= 0, 'lingua.js carries the 8.79 reading of a line in pieces');
   const html = "<!doctype html><html><head><meta charset=utf-8><script>localStorage.setItem('ing_lang','fr');</script>" +
     '<script type="application/json" id="ing-lang-fr">' + JSON.stringify(data).replace(/</g, '\\u003c') + '</script></head><body><script>' +
     js.replace(/<\/script/gi, '<\\/script') + '</script></body></html>';

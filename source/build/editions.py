@@ -42,7 +42,7 @@ ING_HAS(part) in the page answers "author", "rename" and "ownerkey" (the master 
 Every edition keeps the copyright line and the licence. Each change here must find its text exactly as many times as it
 says, so a change to the page that moves one stops the build instead of leaving it undone."""
 import os, re, sys
-import names  # 8.78: the pages' names (Adamas, Vesta) for lines names.rename cannot meet
+import names  # 8.79: the pages' names (Adamas, Vesta) for lines names.rename cannot meet
 
 EDITIONS = ("master", "full", "gift", "demo")
 
@@ -556,7 +556,7 @@ def _public(ed):
          "Folders has a writing effort of its own, beside its model:", "Guide: effort, Folders alone", 1),
         ('"Apps made here can be kept in Fabrica, with every version.",', '', "help: Code keeps its own apps", 1),
         ("Chat, Code, Build, Fabrica and Focus each have a key.", "Chat, Code, %s and %s each have a key." % (names.A, names.V),
-         "help: Home's rooms (8.78: with the pages' names, which names.rename no longer meets in the shortened line)", 1),
+         "help: Home's rooms (8.79: with the pages' names, which names.rename no longer meets in the shortened line)", 1),
         # Folders, the Studio (modules/r208.js, r200.js, r201.js)
         ("Your profile names no apps yet (Vocatio's entries of projects). Name them here.", "No apps are named yet. Name them here.",
          "Folders: no Career Studio to read", 1),

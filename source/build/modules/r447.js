@@ -50,7 +50,7 @@ function $(id){return D.getElementById(id);}
 function block(){return $("ing-scene-babylon");}
 if(!block())return;
 function night(){return D.body.getAttribute("data-theme")==="night";}
-/* 8.78: the key, its back key, its cover and its tip in each of the seven languages (Spanish, Portuguese, Italian, Dutch and German read
+/* 8.79: the key, its back key, its cover and its tip in each of the seven languages (Spanish, Portuguese, Italian, Dutch and German read
    them in English until now) */
 function lang(){try{var c=W.IngLang&&IngLang.lang();return c&&T.hasOwnProperty(c)?c:"en";}catch(e){return "en";}}
 var T={en:{key:"Walk in Babylon",back:"Back to the Quiet screen",wait:"Opening Babylon\u2026",
