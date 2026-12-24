@@ -5118,7 +5118,26 @@
 "Conversations whose words did not clearly name one of your apps. Move each where it belongs, or leave it here.": "Gesprekken waarvan de woorden niet duidelijk een van je apps noemden. Verplaats elk naar waar het hoort, of laat het hier.",
 "No conversation could be sorted by its words: move them by hand under Not sorted yet.": "Geen enkel gesprek kon op zijn woorden worden ingedeeld: verplaats ze met de hand onder Nog niet ingedeeld.",
 "Move to…": "Verplaatsen naar…",
-"Put it in…": "Zet in…"
+"Put it in…": "Zet in…",
+"Dock": "Vastzetten",
+"Undock": "Losmaken",
+"🪟 Dock": "🪟 Vastzetten",
+"⛶ Undock": "⛶ Losmaken",
+"If you ever feel lost, come back here: the welcome card always has one small next step for you.": "Als je je ooit verloren voelt, kom dan hier terug: de welkomstkaart heeft altijd één kleine volgende stap voor je.",
+"Not sure what to do? Write a few words in the welcome card's box and press Enter.": "Weet je niet wat je moet doen? Schrijf een paar woorden in het vak van de welkomstkaart en druk op Enter.",
+"Opens a page from this device, or a sample.": "Opent een pagina van dit apparaat of een voorbeeld.",
+"Opens your apps, an app in Fabrica, or a file.": "Opent je apps, een app in Fabrica of een bestand.",
+"Your apps, an app in Fabrica, or a page from this device": "Je apps, een app in Fabrica, of een pagina van dit apparaat",
+"Your apps, an app in Fabrica, or a sample.": "Je apps, een app in Fabrica, of een voorbeeld.",
+"These keys open the main rooms: Chat, Code, Adamas and Vesta, each with a line saying what it is for. The Vesta key also shows the step you are working on, so it is waiting when you come back.": "Deze knoppen openen de belangrijkste ruimtes: Chat, Code, Adamas en Vesta, elk met een regel die zegt waarvoor die dient. De Vesta-knop toont ook de stap waaraan je werkt, zodat die op je wacht als je terugkomt.",
+"These keys open the main rooms: Chat, Code, Adamas and Vesta, each with a line saying what it is for. The Vesta key also shows the step you are working on, so it is waiting when you come back. Further down, Bring in a model opens Mentes, where you get a model or bring your own.": "Deze knoppen openen de belangrijkste ruimtes: Chat, Code, Adamas en Vesta, elk met een regel die zegt waarvoor die dient. De Vesta-knop toont ook de stap waaraan je werkt, zodat die op je wacht als je terugkomt. Verderop opent Een model binnenhalen Mentes, waar je een model haalt of je eigen model meebrengt.",
+"Concordia, Adamas and Code all use what is set here, so you can change it without going back to the chat.": "Concordia, Adamas en Code gebruiken allemaal wat hier is ingesteld, dus je kunt het wijzigen zonder terug te gaan naar de chat.",
+"When a thought arrives in the middle of work, catch it and let it go: press Ctrl and the full stop anywhere in the app, or the 💭 at the side, and a little cloud pops up for it. Keep sends it into the Inbox; − puts it away with the 💭, which shows a number like the bell's and reminds you later. In the Inbox each thought is filed under a part of your life (academic, professional, creative, personal), can ask to come back at a time, and goes where it belongs: to a note, into steps, to the chat, to a reminder, or done.": "Als er midden in het werk een gedachte opkomt, vang hem en laat hem gaan: druk overal in de app op Ctrl en de punt, of op de 💭 aan de zijkant, en er verschijnt een wolkje voor hem. Bewaren stuurt hem naar de inbox; − legt hem weg bij de 💭, die een getal toont zoals dat van de bel en je er later aan herinnert. In de inbox wordt elke gedachte opgeborgen onder een deel van je leven (academisch, professioneel, creatief, persoonlijk), kan hij vragen om op een tijdstip terug te komen, en gaat hij waar hij hoort: naar een notitie, in stappen, naar de chat, naar een herinnering, of als klaar.",
+"Everything that waits on you today, in one place: your step, your reminders, a thought that asked to come back, and your focus sessions. Each has its own key beside it.": "Alles wat vandaag op je wacht, op één plek: je stap, je herinneringen, een gedachte die vroeg om terug te komen, en je focussessies. Elk heeft een eigen knop ernaast.",
+"You have seen every room: Chat, Code, Mentes, Vesta, your other devices, the making tools, Ingenia, the scholarly sources, the side buttons, the top bar and Settings. The best way to learn the rest is to try it. Here are three good first steps:": "Je hebt elke kamer gezien: Chat, Code, Mentes, Vesta, je andere apparaten, de makersgereedschappen, Ingenia, de wetenschappelijke bronnen, de zijknoppen, de bovenbalk en Instellingen. De beste manier om de rest te leren is het te proberen. Hier zijn drie goede eerste stappen:",
+"You have seen every room: Home, Chat, Code, Mentes, Vesta, your other devices, the making tools, Ingenia, the scholarly sources, the side buttons, the top bar and Settings. The best way to learn the rest is to try it. Here are three good first steps:": "Je hebt elke kamer gezien: Home, Chat, Code, Mentes, Vesta, je andere apparaten, de makersgereedschappen, Ingenia, de wetenschappelijke bronnen, de zijknoppen, de bovenbalk en Instellingen. De beste manier om de rest te leren is het te proberen. Hier zijn drie goede eerste stappen:",
+"Your apps, on Lector's page, holds the family's apps. The Forge, Inkwell, Carpe Diem, Lakay, Clavis, Phaistos and Lares travel inside Ingenium and are kept on this device on its first start, each checked against its fingerprint, beside a copy of this Ingenium itself.": "Je apps, op de pagina van Lector, bevat de apps van de familie. The Forge, Inkwell, Carpe Diem, Lakay, Clavis, Phaistos en Lares reizen mee in Ingenium en worden bij de eerste start op dit apparaat bewaard, elk getoetst aan zijn vingerafdruk, naast een kopie van deze Ingenium zelf.",
+"Chat, Code, Adamas and Vesta each have a key.": "Chat, Code, Adamas en Vesta hebben elk een knop."
 },
 "g": {
 "Status: {1}. The app needs its engine once before models can run.": "Status: {1}. De app heeft zijn engine één keer nodig voordat modellen kunnen draaien.",
@@ -7783,6 +7802,18 @@
 [
 "Not sorted yet ({#1})",
 "Nog niet ingedeeld ({#1})"
+],
+[
+"{n1} apps · {n2} fact",
+"{n1} apps · {n2} feit"
+],
+[
+"{n1} app · {n2} facts",
+"{n1} app · {n2} feiten"
+],
+[
+"Show all {n}",
+"Alle {n} tonen"
 ]
 ]
 }

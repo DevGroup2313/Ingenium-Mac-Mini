@@ -5128,7 +5128,26 @@
 "Conversations whose words did not clearly name one of your apps. Move each where it belongs, or leave it here.": "Conversas cujas palavras não citavam claramente nenhum dos seus apps. Mova cada uma para o lugar dela, ou deixe-a aqui.",
 "No conversation could be sorted by its words: move them by hand under Not sorted yet.": "Nenhuma conversa pôde ser classificada pelas suas palavras: mova-as manualmente para Ainda não classificadas.",
 "Move to…": "Mover para…",
-"Put it in…": "Pôr em…"
+"Put it in…": "Pôr em…",
+"Dock": "Encaixar",
+"Undock": "Desencaixar",
+"🪟 Dock": "🪟 Encaixar",
+"⛶ Undock": "⛶ Desencaixar",
+"If you ever feel lost, come back here: the welcome card always has one small next step for you.": "Se algum dia você não souber por onde seguir, volte aqui: o cartão de boas-vindas sempre tem um pequeno próximo passo para você.",
+"Not sure what to do? Write a few words in the welcome card's box and press Enter.": "Não sabe o que fazer? Escreva algumas palavras na caixa do cartão de boas-vindas e pressione Enter.",
+"Opens a page from this device, or a sample.": "Abre uma página deste dispositivo ou um exemplo.",
+"Opens your apps, an app in Fabrica, or a file.": "Abre seus apps, um app do Fabrica ou um arquivo.",
+"Your apps, an app in Fabrica, or a page from this device": "Seus apps, um app do Fabrica, ou uma página deste dispositivo",
+"Your apps, an app in Fabrica, or a sample.": "Seus apps, um app no Fabrica ou um exemplo.",
+"These keys open the main rooms: Chat, Code, Adamas and Vesta, each with a line saying what it is for. The Vesta key also shows the step you are working on, so it is waiting when you come back.": "Estes botões abrem as salas principais: Chat, Código, Adamas e Vesta, cada uma com uma linha dizendo para que serve. O botão da Vesta também mostra o passo em que você está trabalhando, para que ele espere sua volta.",
+"These keys open the main rooms: Chat, Code, Adamas and Vesta, each with a line saying what it is for. The Vesta key also shows the step you are working on, so it is waiting when you come back. Further down, Bring in a model opens Mentes, where you get a model or bring your own.": "Estes botões abrem as salas principais: Chat, Código, Adamas e Vesta, cada uma com uma linha dizendo para que serve. O botão da Vesta também mostra o passo em que você está trabalhando, para que ele espere sua volta. Mais abaixo, Trazer um modelo abre o Mentes, onde você obtém um modelo ou traz o seu.",
+"Concordia, Adamas and Code all use what is set here, so you can change it without going back to the chat.": "Concordia, Adamas e Código usam o que está definido aqui, então você pode mudar sem voltar ao chat.",
+"When a thought arrives in the middle of work, catch it and let it go: press Ctrl and the full stop anywhere in the app, or the 💭 at the side, and a little cloud pops up for it. Keep sends it into the Inbox; − puts it away with the 💭, which shows a number like the bell's and reminds you later. In the Inbox each thought is filed under a part of your life (academic, professional, creative, personal), can ask to come back at a time, and goes where it belongs: to a note, into steps, to the chat, to a reminder, or done.": "Quando um pensamento chega no meio do trabalho, capture-o e deixe-o ir: pressione Ctrl e o ponto em qualquer lugar do app, ou o 💭 na lateral, e uma nuvenzinha aparece para ele. Manter o envia para a caixa de entrada; − o guarda com o 💭, que mostra um número como o do sino e lembra você dele depois. Na caixa de entrada, cada pensamento é arquivado numa parte da sua vida (acadêmica, profissional, criativa, pessoal), pode pedir para voltar num horário e vai para onde pertence: numa nota, em passos, no chat, num lembrete, ou como concluído.",
+"Everything that waits on you today, in one place: your step, your reminders, a thought that asked to come back, and your focus sessions. Each has its own key beside it.": "Tudo o que espera por você hoje, num só lugar: seu passo, seus lembretes, um pensamento que pediu para voltar e suas sessões de foco. Cada um tem seu próprio botão ao lado.",
+"You have seen every room: Chat, Code, Mentes, Vesta, your other devices, the making tools, Ingenia, the scholarly sources, the side buttons, the top bar and Settings. The best way to learn the rest is to try it. Here are three good first steps:": "Você viu todas as salas: Chat, Código, Mentes, Vesta, seus outros dispositivos, as ferramentas de criação, Ingenia, as fontes acadêmicas, os botões laterais, a barra superior e Configurações. A melhor forma de aprender o resto é experimentar. Aqui estão três bons primeiros passos:",
+"You have seen every room: Home, Chat, Code, Mentes, Vesta, your other devices, the making tools, Ingenia, the scholarly sources, the side buttons, the top bar and Settings. The best way to learn the rest is to try it. Here are three good first steps:": "Você viu todas as salas: Início, Chat, Código, Mentes, Vesta, seus outros dispositivos, as ferramentas de criação, Ingenia, as fontes acadêmicas, os botões laterais, a barra superior e Configurações. A melhor forma de aprender o resto é experimentar. Aqui estão três bons primeiros passos:",
+"Your apps, on Lector's page, holds the family's apps. The Forge, Inkwell, Carpe Diem, Lakay, Clavis, Phaistos and Lares travel inside Ingenium and are kept on this device on its first start, each checked against its fingerprint, beside a copy of this Ingenium itself.": "Seus apps, na página do Lector, reúne os apps da família. The Forge, Inkwell, Carpe Diem, Lakay, Clavis, Phaistos e Lares viajam dentro do Ingenium e são guardados neste dispositivo na primeira inicialização, cada um conferido com sua impressão digital, ao lado de uma cópia deste próprio Ingenium.",
+"Chat, Code, Adamas and Vesta each have a key.": "Chat, Código, Adamas e Vesta têm cada um um botão."
 },
 "g": {
 "Status: {1}. The app needs its engine once before models can run.": "Status: {1}. O app precisa do seu motor uma vez antes que os modelos possam rodar.",
@@ -7793,6 +7812,18 @@
 [
 "Not sorted yet ({#1})",
 "Ainda não classificadas ({#1})"
+],
+[
+"{n1} apps · {n2} fact",
+"{n1} apps · {n2} fato"
+],
+[
+"{n1} app · {n2} facts",
+"{n1} app · {n2} fatos"
+],
+[
+"Show all {n}",
+"Mostrar tudo ({n})"
 ]
 ]
 }

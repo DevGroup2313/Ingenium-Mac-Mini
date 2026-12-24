@@ -5127,7 +5127,26 @@
 "Conversations whose words did not clearly name one of your apps. Move each where it belongs, or leave it here.": "Konvèsasyon ki pa t nonmen youn nan aplikasyon ou yo klèman. Deplase chak kote li dwe ye, oswa kite l isit la.",
 "No conversation could be sorted by its words: move them by hand under Not sorted yet.": "Pa gen okenn konvèsasyon ki te ka klase dapre mo li yo: deplase yo ak men ou anba Poko klase.",
 "Move to…": "Deplase nan…",
-"Put it in…": "Mete l nan…"
+"Put it in…": "Mete l nan…",
+"Dock": "Remete anplas",
+"Undock": "Detache",
+"🪟 Dock": "🪟 Remete anplas",
+"⛶ Undock": "⛶ Detache",
+"If you ever feel lost, come back here: the welcome card always has one small next step for you.": "Si ou janm santi w pèdi, tounen isit la: kat akèy la toujou gen yon ti pwochen etap pou ou.",
+"Not sure what to do? Write a few words in the welcome card's box and press Enter.": "Ou pa konn sa pou w fè? Ekri kèk mo nan bwat kat akèy la epi peze Antre.",
+"Opens a page from this device, or a sample.": "Louvri yon paj ki sou aparèy sa a oswa yon egzanp.",
+"Opens your apps, an app in Fabrica, or a file.": "Louvri aplikasyon ou yo, yon aplikasyon nan Fabrica oswa yon fichye.",
+"Your apps, an app in Fabrica, or a page from this device": "Aplikasyon ou yo, yon aplikasyon nan Fabrica, oswa yon paj ki sou aparèy sa a",
+"Your apps, an app in Fabrica, or a sample.": "Aplikasyon ou yo, yon aplikasyon nan Fabrica, oswa yon egzanp.",
+"These keys open the main rooms: Chat, Code, Adamas and Vesta, each with a line saying what it is for. The Vesta key also shows the step you are working on, so it is waiting when you come back.": "Bouton sa yo louvri chanm prensipal yo: Chat, Kòd, Adamas ak Vesta, chak ak yon liy ki di pou kisa li sèvi. Bouton Vesta a montre tou etap w ap travay sou li a, konsa li la ap tann ou lè ou tounen.",
+"These keys open the main rooms: Chat, Code, Adamas and Vesta, each with a line saying what it is for. The Vesta key also shows the step you are working on, so it is waiting when you come back. Further down, Bring in a model opens Mentes, where you get a model or bring your own.": "Bouton sa yo louvri chanm prensipal yo: Chat, Kòd, Adamas ak Vesta, chak ak yon liy ki di pou kisa li sèvi. Bouton Vesta a montre tou etap w ap travay sou li a, konsa li la ap tann ou lè ou tounen. Pi ba, Pote yon modèl louvri Mentes, kote ou jwenn yon modèl oswa pote pa w.",
+"Concordia, Adamas and Code all use what is set here, so you can change it without going back to the chat.": "Concordia, Adamas ak Kòd tout sèvi ak sa ki regle isit la, kidonk ou ka chanje l san ou pa retounen nan chat la.",
+"When a thought arrives in the middle of work, catch it and let it go: press Ctrl and the full stop anywhere in the app, or the 💭 at the side, and a little cloud pops up for it. Keep sends it into the Inbox; − puts it away with the 💭, which shows a number like the bell's and reminds you later. In the Inbox each thought is filed under a part of your life (academic, professional, creative, personal), can ask to come back at a time, and goes where it belongs: to a note, into steps, to the chat, to a reminder, or done.": "Lè yon lide vini nan mitan travay, kenbe l epi kite l ale: peze Ctrl ak pwen an nenpòt kote nan aplikasyon an, oswa 💭 sou kote a, epi yon ti nwaj parèt pou li. Kenbe voye l nan Bwat la; − mete l sou kote ak 💭 a, ki montre yon chif tankou pa klòch la epi ki fè w sonje l pita. Nan Bwat la, chak lide klase anba yon pati nan lavi ou (akademik, pwofesyonèl, kreyatif, pèsonèl), li ka mande pou l tounen a yon lè, epi li ale kote li dwe ale: nan yon nòt, an etap, nan chat la, nan yon rapèl, oswa fini.",
+"Everything that waits on you today, in one place: your step, your reminders, a thought that asked to come back, and your focus sessions. Each has its own key beside it.": "Tout sa k ap tann ou jodi a, nan yon sèl kote: etap ou, rapèl ou yo, yon lide ki te mande pou l tounen, ak sesyon konsantrasyon ou yo. Chak gen pwòp bouton pa l bò kote l.",
+"You have seen every room: Chat, Code, Mentes, Vesta, your other devices, the making tools, Ingenia, the scholarly sources, the side buttons, the top bar and Settings. The best way to learn the rest is to try it. Here are three good first steps:": "Ou wè chak chanm: Chat, Kòd, Mentes, Vesta, lòt aparèy ou yo, zouti pou kreye yo, Ingenia, sous akademik yo, bouton akote yo, ba anlè a ak Reglaj. Pi bon fason pou aprann rès la se eseye l. Men twa bon premye etap:",
+"You have seen every room: Home, Chat, Code, Mentes, Vesta, your other devices, the making tools, Ingenia, the scholarly sources, the side buttons, the top bar and Settings. The best way to learn the rest is to try it. Here are three good first steps:": "Ou wè chak chanm: Akèy, Chat, Kòd, Mentes, Vesta, lòt aparèy ou yo, zouti pou kreye yo, Ingenia, sous akademik yo, bouton akote yo, ba anlè a ak Reglaj. Pi bon fason pou aprann rès la se eseye l. Men twa bon premye etap:",
+"Your apps, on Lector's page, holds the family's apps. The Forge, Inkwell, Carpe Diem, Lakay, Clavis, Phaistos and Lares travel inside Ingenium and are kept on this device on its first start, each checked against its fingerprint, beside a copy of this Ingenium itself.": "Aplikasyon ou yo, sou paj Lector la, kenbe aplikasyon fanmi an. The Forge, Inkwell, Carpe Diem, Lakay, Clavis, Phaistos ak Lares vwayaje andedan Ingenium epi yo kenbe yo sou aparèy sa a premye fwa li demare, chak verifye ak anprent li, bò kote yon kopi Ingenium sa a menm.",
+"Chat, Code, Adamas and Vesta each have a key.": "Chat, Kòd, Adamas ak Vesta chak gen yon bouton."
 },
 "g": {
 "Status: {1}. The app needs its engine once before models can run.": "Estati: {1}. Aplikasyon an bezwen motè li yon fwa anvan modèl yo ka mache.",
@@ -6531,7 +6550,7 @@
 ],
 [
 "{n1} app · {n2} fact",
-"{n1} aplikasyon · {n2} enfòmasyon"
+"{n1} aplikasyon · {n2} fè"
 ],
 [
 "{n1} conversations ({n2} messages) · {n3} notes · {n4} app folders · {n5} fact",
@@ -7780,6 +7799,18 @@
 [
 "Not sorted yet ({#1})",
 "Poko klase ({#1})"
+],
+[
+"{n1} apps · {n2} fact",
+"{n1} aplikasyon · {n2} fè"
+],
+[
+"{n1} app · {n2} facts",
+"{n1} aplikasyon · {n2} fè"
+],
+[
+"Show all {n}",
+"Montre tout {n} yo"
 ]
 ],
 "dnum": "{D}/{M}/{Y}",

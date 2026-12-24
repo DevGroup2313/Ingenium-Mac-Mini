@@ -222,8 +222,11 @@ function save(){try{if(typeof W.saveState==="function")W.saveState();}catch(e){}
 function warn(e){try{console.warn("Help and the tour:",e&&e.message||e);}catch(_){}}
 function seen(n){if(!n||!n.getBoundingClientRect)return false;var r=n.getBoundingClientRect();return r.width>2&&r.height>2;}
 function typing(){var a=D.activeElement;return !!a&&(/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a.isContentEditable);}
-function firstSentence(t){var m=String(t||"").match(/^[\s\S]*?[.!?](?=\s|$)/);return m?m[0]:String(t||"");}
-function sentences(t){return String(t||"").match(/[^.!?]+(?:[.!?]+["'”)]*|$)\s*/g)||[String(t||"")];}
+/* 8.78: a sentence ends at . ! or ? only where the next word does not begin with a small letter ("What is this? key" is one sentence) */
+function firstSentence(t){var m=String(t||"").match(/^[\s\S]*?[.!?](?=\s+(?![a-z])|$)/);return m?m[0]:String(t||"");}
+function sentences(t){t=String(t||"");var out=[],re=/[.!?]+["'”)]*(?:\s+|$)/g,last=0,m;
+  while((m=re.exec(t))){var end=m.index+m[0].length;if(end>=t.length||!/[a-z]/.test(t.charAt(end))){out.push(t.slice(last,end));last=end;}}
+  if(last<t.length)out.push(t.slice(last));return out.length?out:[t];}
 
 /* a live line for screen readers: what changed, said once */
 var live=null;

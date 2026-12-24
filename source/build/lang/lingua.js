@@ -391,7 +391,10 @@
           /* a sentence in pieces is read whole; when it is not one, each text in it is read alone, as walk() does, so a word drawn
              just before its chevron (the effort key) keeps its translation */
           if (ch.length > 1 && !doSeg(m.target)) for (var q = 0; q < ch.length; q++) if (ch[q].nodeType === 3) doText(ch[q]); } }
-        else if (m.type === "characterData") { var t = m.target, p = t.parentNode; if (p && p.nodeType === 1 && (SEGT.has(t) || p.childNodes.length > 1)) { SEGT.delete(t); if (!doSeg(p)) doText(t); } else doText(t); }
+        /* 8.78: when one text of a sentence in pieces changes and the whole is not a known line, every text in it is read alone again,
+           as walk() does, and not only the one that changed: Phaistos writes its name again in one half of a help line, and until
+           now the other half went back to English (the help panel, at New to this) */
+        else if (m.type === "characterData") { var t = m.target, p = t.parentNode; if (p && p.nodeType === 1 && (SEGT.has(t) || p.childNodes.length > 1)) { SEGT.delete(t); if (!doSeg(p)) { var cc = p.childNodes; for (var q2 = 0; q2 < cc.length; q2++) if (cc[q2].nodeType === 3) doText(cc[q2]); } } else doText(t); }
         else if (m.type === "attributes") doAttr(m.target, m.attributeName);
       }
     } catch (e) {}

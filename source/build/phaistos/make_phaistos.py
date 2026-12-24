@@ -693,9 +693,14 @@ def lift_languages(s):
     return LANG_BLOCK.sub(cut, s), codes
 
 
+# 3.71: the pictures runtime.js (SAY) draws in their place, the same in every language: no green picture in Phaistos
+GREEN_PICTURE = re.compile("[\U0001F331\U0001F33F\U0001F332\U0001F333\U0001F340\U0001F343\U0001F49A\U0001F7E2\U0001F96C]")
+
+
 def to_phaistos(t, elide=None):
     for a, b in elide or []:
         t = t.replace(a + "Ingenium", b + "Ingenium")
+    t = GREEN_PICTURE.sub("\u2726", t).replace("\u2705", "\u2713")
     return re.sub(r"\bINGENIUM\b", "PHAISTOS", re.sub(r"\bIngenium\b", "Phaistos", t))
 
 
@@ -879,6 +884,13 @@ def whats_new(s, log):
         sys.exit("make_phaistos.py: whats_new.json speaks of %s, later than Phaistos %s" % (", ".join(later), VERSION))
     if any(re.search(r"ingenium", x[1], re.I) for x in L):
         sys.exit("make_phaistos.py: a line of whats_new.json names Ingenium")
+    # 3.71: no line names a page Phaistos does not carry (two lines of 3.69 named Vocatio, a page of the master and full editions only)
+    for word, page in (("Vocatio", "career"), ("Career Studio", "career"), ("Lector", "lector")):
+        if 'id="page-%s"' % page in s:
+            continue
+        named = sorted({x[0] for x in L if re.search(r"\b%s\b" % re.escape(word), x[1])}, key=key)
+        if named:
+            sys.exit("make_phaistos.py: whats_new.json names %s, a page Phaistos does not carry (%s)" % (word, ", ".join(named)))
     body = json.dumps([[x[0], x[1]] for x in L], ensure_ascii=False)
     n = 0
     out, k = [], 0
