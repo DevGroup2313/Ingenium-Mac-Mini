@@ -2363,3 +2363,55 @@ html[data-phx-metal="silver"] body[data-theme="night"] #ingColophon .icol-word:n
 html body #ingColophon > .phx-col-phi:not(#phx-z) .phx-gold-img:not(#phx-y),html body .ph-brand > .phx-gold-logo:not(#phx-z) .phx-gold-img:not(#phx-y){--phx-own:1;--phx-keep:1;filter:none !important}
 /* the top bar's name: its gold unchanged, with nothing under or round its letters (the hair line of the first look doubled their foot) */
 html body .phx-brandname:not(#phx-z):not(#phx-y):not(#phx-x){--phx-own:1;--phx-keep:1;filter:none !important}
+
+/* 3.71: the door by Night in the app's own midnight blue. The owner's words (24 December 2026): "I want you to fix Phaistos's introduction
+   door navy blue colour, it looks way too dark and makes the entire page looks dull, it should match the same shade of midnight blue as the
+   actual app's layout rather than just looking super plain." Its night was written in black (court.css), which the night's navy turned to a
+   navy close to black, and the gold haze laid over it read as grey; Blush's night had been given the app's own ground, the navy's had not.
+   So the door, its sign-in plate and the loading screen before it stand on the app's own midnight ground, as on Home, lifted towards the
+   midnight of the app's cards where the words and the people stand; the gold light is kept to the Phi; the meander along the head and foot
+   is gilded in the title's gold, no longer grey; the foot's quiet line takes the app's own card and hairline in place of a cream line; the
+   line under each name and the credit take the app's quiet blue. Each colour is written as it is shown (--phx-keep, --phx-own: the night
+   passes leave it), and only in the light blue palette (Blush keeps its own wine night) */
+html:not([data-phx-pal="blush"]) body #sioStage.night:not(#phx-z){--phx-own:1;--phx-keep:1;
+  background:radial-gradient(260px 220px at 50% 118px,rgba(211,165,67,.10),rgba(211,165,67,0) 72%),
+    radial-gradient(1100px 660px at 50% 36%,#13295a 0%,rgba(19,41,90,.55) 42%,rgba(19,41,90,0) 74%),
+    radial-gradient(1400px 800px at 50% -10%,#0c234e,#051126 62%) !important}
+html:not([data-phx-pal="blush"]) body #sioStage.night:not(#phx-z)::before,html:not([data-phx-pal="blush"]) body #sioStage.night:not(#phx-z)::after{--phx-own:1;--phx-keep:1;opacity:.62 !important;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22' viewBox='0 0 44 22'%3E%3Cpath d='M0 20.5H6V4.5H22V16.5H12V10.5H17' fill='none' stroke='%23d3a543' stroke-width='1.3'/%3E%3Cpath d='M22 20.5H28V4.5H44' fill='none' stroke='%23d3a543' stroke-width='1.3'/%3E%3Cpath d='M0 1.2H44M0 20.8H44' stroke='%23b8913f' stroke-width='.8'/%3E%3C/svg%3E") repeat-x center/44px 22px !important}
+html:not([data-phx-pal="blush"]) body #sioStage.night:not(#phx-z) .phx-mark::before{--phx-own:1;--phx-keep:1;background:radial-gradient(closest-side,rgba(211,165,67,.16),rgba(211,165,67,0)) !important}
+html:not([data-phx-pal="blush"]) body #sioStage.night:not(#phx-z) .sio-orb .sio-st{--phx-own:1;--phx-keep:1;color:#a9bcd6 !important}
+html:not([data-phx-pal="blush"]) body[data-theme="night"].sio-on #introDoor.sio .intro-card:not(#phx-z){--phx-own:1;--phx-keep:1;--sio-line:rgba(156,195,230,.16);
+  background:linear-gradient(180deg,rgba(18,40,86,.94),rgba(11,29,62,.94)) !important;
+  box-shadow:inset 0 0 0 1px rgba(156,195,230,.16),inset 0 1px 0 rgba(255,255,255,.04),0 14px 28px rgba(2,8,20,.42),0 34px 60px rgba(2,8,20,.32) !important}
+html:not([data-phx-pal="blush"]) body[data-theme="night"].sio-on #introDoor.sio .intro-credit:not(#phx-z){--phx-own:1;--phx-keep:1;color:#8aa5cc !important}
+html:not([data-phx-pal="blush"]) #ing-boot.ib-night:not(#phx-z){--phx-own:1;--phx-keep:1;
+  background:radial-gradient(1100px 660px at 50% 36%,#13295a 0%,rgba(19,41,90,.55) 42%,rgba(19,41,90,0) 74%),radial-gradient(1400px 800px at 50% -10%,#0c234e,#051126 62%) !important}
+html:not([data-phx-pal="blush"]) #ing-boot.ib-night:not(#phx-z) .ib-card{--phx-own:1;--phx-keep:1;background:linear-gradient(180deg,#122852 0%,#0b1d3e 100%) !important;
+  box-shadow:inset 0 0 0 1px rgba(156,195,230,.16),inset 0 1px 0 rgba(255,255,255,.04),0 18px 44px rgba(2,8,20,.5) !important}
+/* 3.71: the door's Open straight to the app switch in gold. The owner's words (24 December 2026): "Instead of white, please make the toggle
+   that prompts to open straight to the Phaistos home page gold to match the rest of the app." It was Ingenium's own switch, a white knob
+   on a grey track by Day and by Night alike: 3.52 gave the app's switches the Send key's gold, and this one was left out. Its knob is now
+   the Send key's gold, raised on a quiet well in the look's own colour (light blue by Day, the app's navy by Night; rose and wine in
+   Blush); switched on, its track is the Send key's gold, as every switch of the app is when on, and its knob a paler polished gold that
+   stands clear of it. By Day the day's gold, by Night the night's */
+html body #introStraightRow .etrack:not(#phx-z){--phx-own:1;--phx-keep:1;background:linear-gradient(180deg,#d3e3f3 0%,#e6f0fa 100%) !important;
+  box-shadow:inset 0 1px 3px rgba(31,59,87,.24),inset 0 0 0 1px rgba(31,59,87,.10) !important}
+html body[data-theme="night"] #introStraightRow .etrack:not(#phx-z){--phx-own:1;--phx-keep:1;background:linear-gradient(180deg,#081833 0%,#0d2147 100%) !important;
+  box-shadow:inset 0 1px 3px rgba(2,8,20,.65),inset 0 0 0 1px rgba(156,195,230,.18) !important}
+html[data-phx-pal="blush"] body #introStraightRow .etrack:not(#phx-z){--phx-own:1;--phx-keep:1;background:linear-gradient(180deg,#f3d3db 0%,#fbe8ed 100%) !important;
+  box-shadow:inset 0 1px 3px rgba(120,50,70,.24),inset 0 0 0 1px rgba(120,50,70,.10) !important}
+html[data-phx-pal="blush"] body[data-theme="night"] #introStraightRow .etrack:not(#phx-z){--phx-own:1;--phx-keep:1;background:linear-gradient(180deg,#1a0304 0%,#2a070c 100%) !important;
+  box-shadow:inset 0 1px 3px rgba(10,0,2,.7),inset 0 0 0 1px rgba(216,174,72,.18) !important}
+html body #introStraightRow .etrack:not(#phx-z)::before{--phx-own:1;--phx-keep:1;background:linear-gradient(180deg,#f8e68b 0%,#e4c272 34%,#c89953 78%,#b38748 100%) !important;
+  box-shadow:inset 0 1px 0 rgba(255,249,222,.9),inset 0 -1px 0 rgba(109,78,38,.4),0 1px 0 #6d4e26,0 2px 5px rgba(70,48,14,.28) !important}
+html body[data-theme="night"] #introStraightRow .etrack:not(#phx-z)::before{--phx-own:1;--phx-keep:1;background:linear-gradient(180deg,#f4c16a 0%,#d0903f 45%,#a8652a 100%) !important;
+  box-shadow:inset 0 1px 0 rgba(255,222,160,.6),inset 0 -1px 0 rgba(40,18,4,.5),0 1px 0 #1e1006,0 2px 5px rgba(2,8,18,.55) !important}
+html body #introStraightRow input:checked+.etrack:not(#phx-z):not(#phx-z2){--phx-own:1;--phx-keep:1;background:linear-gradient(180deg,#f8e68b 0%,#e4c272 34%,#c89953 78%,#b38748 100%) !important;
+  box-shadow:inset 0 1px 0 rgba(255,249,222,.9),inset 0 -1px 0 rgba(109,78,38,.45),0 0 0 1px rgba(142,105,53,.55),0 1px 0 #6d4e26,0 3px 7px rgba(70,48,14,.22) !important}
+html body[data-theme="night"] #introStraightRow input:checked+.etrack:not(#phx-z):not(#phx-z2){--phx-own:1;--phx-keep:1;background:linear-gradient(180deg,#f4c16a 0%,#d0903f 38%,#a8652a 82%,#9a5a20 100%) !important;
+  box-shadow:inset 0 1px 0 rgba(255,222,160,.6),inset 0 -1px 0 rgba(40,18,4,.55),0 0 0 1px #2e1708,0 1px 0 #1e1006,0 3px 8px rgba(2,8,18,.5) !important}
+html body #introStraightRow input:checked+.etrack:not(#phx-z):not(#phx-z2)::before{--phx-own:1;--phx-keep:1;background:linear-gradient(180deg,#fdf0c6 0%,#f3d796 55%,#e2bd70 100%) !important;
+  box-shadow:inset 0 1px 0 rgba(255,250,232,.95),inset 0 -1px 0 rgba(142,105,53,.35),0 1px 0 #8e6935,0 2px 5px rgba(70,48,14,.32) !important}
+html body[data-theme="night"] #introStraightRow input:checked+.etrack:not(#phx-z):not(#phx-z2)::before{--phx-own:1;--phx-keep:1;background:linear-gradient(180deg,#fde9b8 0%,#f2cf86 55%,#dcae5c 100%) !important;
+  box-shadow:inset 0 1px 0 rgba(255,246,220,.9),inset 0 -1px 0 rgba(90,58,18,.4),0 1px 0 #5a3a12,0 2px 5px rgba(2,8,18,.5) !important}

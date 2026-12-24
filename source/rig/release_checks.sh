@@ -15,6 +15,7 @@ if [ "$WHAT" = master ]; then
   # the apps carry it (build/carried.py checks each file first), and the tests that open it served fetch the files as a browser does
   python3 build/carried.py whole "$PAGE" "$OUT/ingenium_whole.html" > "$OUT/whole.txt" 2>&1 && PAGE="$OUT/ingenium_whole.html" || { echo "carried.py could not make the page whole: $(tail -1 "$OUT/whole.txt")" >> "$R"; }
   run t_736_security "$U/ingenium.html" "$OUT/sec"   # alone: it measures the sign-in's timing
+  run t_878_lib_parts "$U/ingenium.html" --carried   # 8.78: alone too (it keeps pages of 110 MB): apps over 96 MB kept in parts
   for t in "${EXTRA[@]}"; do run "$t" "$U/ingenium.html" "$OUT/$t"; done
   pair run t_770_ask "$ROOT" "$OUT/ask"; run t_771_carried_folders "$U/ingenium.html"; wait
   pair run t_769_stage_kit "$PAGE"; run t_768_readable "$PAGE"; wait
