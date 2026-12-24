@@ -34,12 +34,14 @@ function day(t){try{return new Date(t).toLocaleDateString("en-GB",{day:"numeric"
 function name(k){try{if(typeof W.libName==="function")return W.libName(k);return (W.LIB_NAMES&&LIB_NAMES[k])||k;}catch(e){return k;}}  /* 6.42: any app, by its own name */
 function label(v){return (v.version?v.version:"Unnamed")+" · kept "+day(v.at);}
 /* a kept version's text, from the store, or from the computer app's copy when the store has lost it (as libText reads) */
-function readVer(ref){return W.libTx("readonly",function(s){return s.get(ref);}).catch(function(){return null;})
+function readVer(ref){
+  /* 8.78: read through the library's own libBytes, which opens a sealed version and joins one kept in parts (build_page.py) */
+  return (typeof W.libBytes==="function"?W.libBytes(ref):W.libTx("readonly",function(s){return s.get(ref);}).catch(function(){return null;})
   /* 6.32: a version sealed with the lock is opened first (the library's own libOpen, build_page.py) */
-  .then(function(b){return (b&&typeof W.libOpen==="function")?W.libOpen(b):b;}).then(function(b){
+  .then(function(b){return (b&&typeof W.libOpen==="function")?W.libOpen(b):b;})).then(function(b){
   if(b)return new TextDecoder().decode(b instanceof Uint8Array?b:new Uint8Array(b));
   var a=typeof W.libShell==="function"?W.libShell():null;if(!a||typeof a.big_get!=="function")return null;
-  return Promise.resolve(a.big_get(ref)).then(function(r){return r&&r.ok&&typeof r.text==="string"?r.text:null;},function(){return null;});});}
+  return Promise.resolve(a.big_get(ref)).then(function(r){return r&&r.ok&&typeof r.text==="string"&&!(typeof W.libPartsText==="function"&&W.libPartsText(r.text))?r.text:null;},function(){return null;});});}
 /* a line of several megabytes stands for a carried block: compared by its fingerprint, shown by its size */
 function digest(s){var e=new TextEncoder().encode(s);return crypto.subtle.digest("SHA-256",e).then(function(h){return [].map.call(new Uint8Array(h),function(x){return ("0"+x.toString(16)).slice(-2);}).join("").slice(0,12);});}
 /* each line's place: the nearest part above it that names itself (worked out in one pass, before the blocks are folded) */

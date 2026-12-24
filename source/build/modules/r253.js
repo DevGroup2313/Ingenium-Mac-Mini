@@ -43,8 +43,9 @@ function viaWorker(name,text,onStep){var w=make();if(!w)return Promise.reject(ne
 /* an app kept in the library goes to the worker as the bytes it is kept in, handed over whole (not copied), and is read as text there:
    the page then neither decodes 30 MB of text nor copies it (Carpe Diem; Ingenium's own page is 78 MB) */
 function bytesOf(k){try{var m=libState().apps[k];if(!m||!m.ref||typeof libTx!=="function")return Promise.resolve(null);var id=m.ref;
-    return libTx("readonly",function(st){return st.get(id);}).catch(function(){return null;})
-      .then(function(v){return v&&typeof libOpen==="function"?libOpen(v):v;})
+    /* 8.78: through libBytes where the page has it, which joins a page kept in parts (build_page.py) */
+    return (typeof libBytes==="function"?libBytes(id):libTx("readonly",function(st){return st.get(id);}).catch(function(){return null;})
+      .then(function(v){return v&&typeof libOpen==="function"?libOpen(v):v;}))
       .then(function(b){if(!b)return null;var u=b instanceof Uint8Array?b:(b instanceof ArrayBuffer?new Uint8Array(b):null);if(!u)return null;
         return (u.byteOffset===0&&u.byteLength===u.buffer.byteLength)?u:u.slice();});}catch(e){return Promise.resolve(null);}}
 function prepareKey(k,name){if(off)return Promise.resolve(null);

@@ -116,7 +116,8 @@ if(typeof W.libCardHtml==="function"){var oCard=W.libCardHtml;
       return any?box.innerHTML:h;}catch(e){return h;}};}
 /* copies kept before 7.62: each checked once, quietly, one after another, once the page is ready and after every Add your apps */
 function bytesOf(key){var m=W.libState().apps[key];if(!m||!m.ref)return Promise.resolve(null);var id=m.ref;
-  return Promise.resolve().then(function(){return typeof W.libTx==="function"?W.libTx("readonly",function(s){return s.get(id);}):null;}).then(null,function(){return null;})
+  /* 8.78: through libBytes where the page has it, which opens a sealed copy and joins one kept in parts (build_page.py) */
+  return Promise.resolve().then(function(){return typeof W.libBytes==="function"?W.libBytes(id):typeof W.libTx==="function"?W.libTx("readonly",function(s){return s.get(id);}):null;}).then(null,function(){return null;})
     .then(function(b){if(b)return b instanceof Uint8Array?b:new Uint8Array(b);
       return typeof W.libText==="function"?W.libText(key).then(function(t){return t?new TextEncoder().encode(t):null;}):null;});}
 var CHECKING=false;

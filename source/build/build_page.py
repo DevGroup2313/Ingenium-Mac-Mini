@@ -1469,6 +1469,55 @@ edit("""  if(cur&&cur.sha256===meta.sha256)return libText(key).then(""",
   if(cur&&cur.sha256===meta.sha256)return libText(key).then(""",
      "8.39 the same app again, when the page carries it, is checked by its count in the store, never read back through the bridge")
 
+# ---- 8.78 (24 December 2026): an app over 96 MB is kept in parts. A browser built on Chromium refuses to store one value over
+#      133,169,152 bytes ("The serialized keys and/or value are too large", measured with Chromium 158: 100 MB kept, 130 MB refused),
+#      and Phaistos's page is some 147 MB. Where no computer app's bridge takes it to the disk (the Android and Fire tablet apps), the
+#      library could not keep it at all. Such a page is now kept as parts of 16 MB, under its own name and "#part-001" on, each sealed
+#      with the lock as any page is (16 MB sealed is 16 MB: the lock adds no base64), and then a short record under its own name saying
+#      how many parts make it. That record is written last and taken away first, so a page the store counts (8.39 above) is a page
+#      whole in the store. A page of 96 MB or less is kept as one record, as before, and both kinds are read. The modules that read the
+#      store directly read through libBytes (r187, r253, r352), and the storage card and backups know the parts (r142, r143). ----
+edit("""function libPut(id,u8,text){/* a view into the whole zip would store the whole zip: keep only its own bytes */""",
+     """var LIB_ONE=100663296,LIB_PART=16777216,LIB_MARK="\\u0000ing-parts\\u0000";
+function libPartKey(id,i){return id+"#part-"+("00"+(i+1)).slice(-3);}
+function libPartsRange(id){return IDBKeyRange.bound(id+"#part-",id+"#part-\\uffff");}
+function libPartsText(t){return typeof t==="string"&&t.charCodeAt(0)===0&&t.slice(0,LIB_MARK.length)===LIB_MARK;}
+/* the record that stands for a page kept in parts: {v,n,size,part}, or null for any other record */
+function libPartsInfo(b){var u=b instanceof Uint8Array?b:(b instanceof ArrayBuffer?new Uint8Array(b):null);if(!u||u.length<=LIB_MARK.length||u.length>4096||u[0]!==0)return null;
+  try{var t=new TextDecoder().decode(u);if(!libPartsText(t))return null;var o=JSON.parse(t.slice(LIB_MARK.length));return o&&o.n>0&&o.size>0?o:null;}catch(e){return null;}}
+/* keeps a page's bytes in the store: one record, or its parts and then the record that names them */
+function libStore(id,u8){
+  if(u8.byteLength<=LIB_ONE)return libSeal(id,u8).then(function(v){return libTx("readwrite",function(s){try{s.delete(libPartsRange(id));}catch(e){}return s.put(v,id);});});
+  var n=Math.ceil(u8.byteLength/LIB_PART),i=0,mark=new TextEncoder().encode(LIB_MARK+JSON.stringify({v:1,n:n,size:u8.byteLength,part:LIB_PART}));
+  function next(){if(i>=n)return Promise.resolve();var k=libPartKey(id,i),part=u8.slice(i*LIB_PART,Math.min(u8.byteLength,(i+1)*LIB_PART));i++;
+    return libSeal(k,part).then(function(v){return libTx("readwrite",function(s){return s.put(v,k);});}).then(next);}
+  return libTx("readwrite",function(s){s.delete(id);try{s.delete(libPartsRange(id));}catch(e){}}).then(next)
+    .then(function(){return libSeal(id,mark);}).then(function(v){return libTx("readwrite",function(s){return s.put(v,id);});});}
+/* a page's bytes from the store, opened, its parts joined; null when it is not there whole */
+function libBytes(id){return libTx("readonly",function(s){return s.get(id);}).catch(function(){return null;}).then(libOpen).then(function(b){
+  if(!b)return null;var u=b instanceof Uint8Array?b:new Uint8Array(b),o=libPartsInfo(u);if(!o)return u;
+  var out;try{out=new Uint8Array(o.size);}catch(e){return null;}var at=0,i=0;
+  function next(){if(i>=o.n)return at===o.size?out:null;var k=libPartKey(id,i++);
+    return libTx("readonly",function(s){return s.get(k);}).catch(function(){return null;}).then(libOpen).then(function(p){
+      var q=p instanceof Uint8Array?p:(p instanceof ArrayBuffer?new Uint8Array(p):null);if(!q||at+q.length>o.size)return null;out.set(q,at);at+=q.length;return next();});}
+  return next();});}
+function libPut(id,u8,text){/* a view into the whole zip would store the whole zip: keep only its own bytes */""",
+     "8.78 a page over 96 MB is kept in parts: the helpers")
+edit("""  var p1=libSeal(id,u8).then(function(v){return libTx("readwrite",function(s){return s.put(v,id);});}).then(function(){return true;},function(){return false;});""",
+     """  var p1=libStore(id,u8).then(function(){return true;},function(){return false;});""",
+     "8.78 a page put in the library is kept in parts when it is over 96 MB")
+edit("""function libDel(id){if(!id)return;libTx("readwrite",function(s){return s.delete(id);}).catch(function(){});""",
+     """function libDel(id){if(!id)return;libTx("readwrite",function(s){try{s.delete(libPartsRange(id));}catch(e){}return s.delete(id);}).catch(function(){});""",
+     "8.78 a page taken out of the library goes with its parts")
+edit("""  return libTx("readonly",function(s){return s.get(id);}).catch(function(){return null;}).then(libOpen).then(function(b){
+    if(b){return new TextDecoder().decode(b instanceof Uint8Array?b:new Uint8Array(b));}""",
+     """  return libBytes(id).then(function(b){
+    if(b){return new TextDecoder().decode(b);}""",
+     "8.78 a page read from the library joins its parts")
+edit("""      var u8=new TextEncoder().encode(r.text);libSeal(id,u8).then(function(v){return libTx("readwrite",function(s){return s.put(v,id);});}).catch(function(){});return r.text;}""",
+     """      if(libPartsText(r.text))return null;var u8=new TextEncoder().encode(r.text);libStore(id,u8).catch(function(){});return r.text;}""",
+     "8.78 a page brought back from the disk copy is kept in parts when it is over 96 MB")
+
 # ---- 6.33 (6 November 2026): Reset everything leaves nothing of the earlier desk behind. Found by rig/t_700d_lock_backup.js, which
 #      failed once in a full sweep: a seal of the desk still on its way when Reset was pressed was written after the reset had removed
 #      the desk, and the lock record came back from the sealed desk's head, so the fresh copy opened to the sign-in. rig/t_633_reset.js

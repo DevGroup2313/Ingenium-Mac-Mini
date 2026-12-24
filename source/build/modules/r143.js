@@ -790,6 +790,9 @@ function apply(b,o){o=o||{};var mode=o.mode==="merge"?"merge":"replace",say=o.on
       if(b.kind!=="zip"||!m.disk||!m.disk.files)return;var js=m.disk.files.filter(function(f){return /\.json$/.test(f);});
       return seq(js,function(jp){var bp=jp.replace(/\.json$/,".bin");return Promise.all([b.zip.read(jp),m.disk.files.indexOf(bp)>=0?b.zip.read(bp):null]).then(function(x){var recs=unpack(x[0],x[1]);
         return seq(recs,function(r){var v=r.v||{};done++;prog(0.05+0.8*(total?done/total:1),"Long texts");
+          /* 8.78: a page over 96 MB goes into the library in parts, as the library keeps it (build_page.py, libStore) */
+          if(v.lib&&typeof window.libStore==="function"&&typeof window.LIB_ONE==="number"){var u0=TE.encode(String(v.t||""));if(u0.length>window.LIB_ONE)
+            return window.libStore(r.k,u0).then(function(){return api?Promise.resolve(api.big_put(r.k,String(v.t||""))).catch(function(){}):null;});}
           if(v.lib)return ensureDb("ingenium_apps",1,[{name:"b",keyPath:null}]).then(function(d){if(!d)return;var u=TE.encode(String(v.t||""));
             return writeRecs(d,"b",[{k:r.k,v:u}],mode).then(function(){d.close();return mirror(api,"ingenium_apps","b",[{k:r.k,v:u}]);},function(e){d.close();throw e;});});
           return (window.IngBig&&IngBig.put)?Promise.resolve(IngBig.put(r.k,String(v.t||""))):null;});});});})
@@ -822,7 +825,9 @@ function apply(b,o){o=o||{};var mode=o.mode==="merge"?"merge":"replace",say=o.on
 /* on a computer app, what goes into a store goes onto its disk as well, as the store's own code does */
 function mirror(api,db,sn,recs){if(!api)return Promise.resolve();
   if(db==="ingenium_big"&&sn==="t")return seq(recs,function(r){if(typeof r.k==="string"&&typeof r.v==="string"&&r.v.length<=BIG_DISK_MAX)return Promise.resolve(api.big_put(r.k,r.v)).catch(function(){});});
-  if(db==="ingenium_apps"&&sn==="b")return seq(recs,function(r){if(typeof r.k!=="string")return;var u=toU8(r.v);if(!u.length)return;return Promise.resolve(api.big_put(r.k,TD.decode(u))).catch(function(){});});
+  /* 8.78: a page kept in parts is not copied to the disk part by part, nor the record that names its parts: the disk keeps whole pages */
+  if(db==="ingenium_apps"&&sn==="b")return seq(recs,function(r){if(typeof r.k!=="string"||r.k.indexOf("#part-")>0)return;var u=toU8(r.v);if(!u.length)return;
+    if(typeof window.libPartsInfo==="function"&&window.libPartsInfo(u))return;return Promise.resolve(api.big_put(r.k,TD.decode(u))).catch(function(){});});
   return Promise.resolve();}
 function restore(file,o){o=o||{};return open(file,o).then(function(b){return apply(b,o).then(function(r){r.backup=b.manifest;return r;});});}
 
