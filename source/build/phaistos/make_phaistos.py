@@ -29,7 +29,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import no_purple as NP  # noqa: E402
 import send_gold as SG  # noqa: E402  (3.56: the medallions in the Send key's gold)
-VERSION = "3.74"  # (3.20 withdrawn) the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
+VERSION = "3.75"  # (3.20 withdrawn) the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
 LEDE = "Your quiet place on this device to talk, write code and choose the minds that help you."
 # (the lettering a neutral charcoal: a brown-black turned olive by night on the large dark surfaces it also coloured)
 INK, INK2, INK3, SHADE = "#252525", "#555452", "#868480", "60,50,30"
@@ -809,9 +809,9 @@ def put_languages(s, codes, log):
     own = sorted({w.strip().rstrip(":").strip() for w in re.findall(r'"([^"\\]*Clavis[^"\\]*)"', r430)} - {"Clavis"}, key=len, reverse=True)
     named = LB._named(s)
     absent = [w for w in LB.WATCH if w not in named and w != "Clavis"] + ["Ingenium", "INGENIUM"]
-    # 3.74: Ingenium's What is new is not Phaistos's (whats_new has put Phaistos's own in its place), so a line of it that Phaistos's
-    # page holds nowhere is left out: until 3.73 some 50 of them travelled, unseen, in each language (lang_build.unseen_news). And a
-    # line of Phaistos's own What is new keeps its translation though it names Clavis: Phaistos shows it, so until 3.73 the line of
+    # 3.75: Ingenium's What is new is not Phaistos's (whats_new has put Phaistos's own in its place), so a line of it that Phaistos's
+    # page holds nowhere is left out: until 3.74 some 50 of them travelled, unseen, in each language (lang_build.unseen_news). And a
+    # line of Phaistos's own What is new keeps its translation though it names Clavis: Phaistos shows it, so until 3.74 the line of
     # Clavis 209 read in English in every language
     own_news = {x[1] for x in json.load(open(os.path.join(HERE, "whats_new.json"), encoding="utf-8"))["lines"]}
     asked = set()
