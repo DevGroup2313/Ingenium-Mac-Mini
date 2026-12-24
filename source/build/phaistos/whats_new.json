@@ -2,6 +2,22 @@
   "_about": "Phaistos's own What is new, newest first, in Phaistos's own words (it names no other app). make_phaistos.py puts it in place of the list the page it is made from carries, and makes nothing when the version it makes has no line here, or a line names a later version.",
   "lines": [
     [
+      "3.79",
+      "In this list, the line of 3.65 on the translations no longer ends by saying that a native speaker has not yet read them. The language list has not said so since 3.75."
+    ],
+    [
+      "3.79",
+      "More of this list now reads in your language. All its lines from 3.79 back to 3.57, and those of 3.46 and 3.41, now read in French, Haitian Creole, Spanish, Portuguese, Italian, Dutch and German."
+    ],
+    [
+      "3.79",
+      "In Spanish, the help on the top bar's model key and the line of 3.69 on asking for sources now say \"y Phaistos\" where they said \"e Phaistos\": Spanish writes \"e\" in place of \"y\" (and) only before a word that begins with an i sound."
+    ],
+    [
+      "3.79",
+      "In German, the line of 3.41 on getting Blender now reads in German, where it read in English. German writes the possessive of a name that ends in s with an apostrophe after the s, as in \"in Phaistos’ eigenem Ordner\" (in Phaistos's own folder)."
+    ],
+    [
       "3.78",
       "In Walk in Babylon, the trees of the Hanging Gardens are now tamarisks and poplars, trees of Mesopotamia, made from scans of real trees. They stand where olives and cypresses stood, since Herodotus writes that the land of Babylon bore no olive. Each poplar leaf and each tamarisk spray is drawn on its own, the crowns are full, and the trees sway in the wind."
     ],
@@ -179,7 +195,7 @@
     ],
     [
       "3.65",
-      "More of Phaistos is in your language: about 350 more lines and 41 more sentence patterns in each of the seven languages, among them the model notes in Mentes, the usage panel and the memory figures under a chat. A native speaker has not yet read these translations."
+      "More of Phaistos is in your language: about 350 more lines and 41 more sentence patterns in each of the seven languages, among them the model notes in Mentes, the usage panel and the memory figures under a chat."
     ],
     [
       "3.64",

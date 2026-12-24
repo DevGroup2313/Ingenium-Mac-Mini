@@ -810,6 +810,10 @@ GREEN_PICTURE = re.compile("[\U0001F331\U0001F33F\U0001F332\U0001F333\U0001F340\
 def to_phaistos(t, elide=None):
     for a, b in elide or []:
         t = t.replace(a + "Ingenium", b + "Ingenium")
+    # 3.79: German and Dutch write the app's possessive as one word ("in Ingeniums eigenem Ordner"), which the rename below did not
+    # reach, so the line still named the app, fit() left it out, and it read in English (in German, the line of 3.41 on getting
+    # Blender). A name that ends in s takes an apostrophe there instead: "in Phaistos’ eigenem Ordner"
+    t = re.sub(r"\bIngeniums\b", "Phaistos\u2019", t)
     t = GREEN_PICTURE.sub("\u2726", t).replace("\u2705", "\u2713")
     return re.sub(r"\bINGENIUM\b", "PHAISTOS", re.sub(r"\bIngenium\b", "Phaistos", t))
 
