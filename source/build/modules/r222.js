@@ -281,6 +281,8 @@ function help(){var P=W.IngHelp&&IngHelp.pages;if(!P||typeof P!=="object")return
 
 /* ================= 5. the Guide: what is new, Folders, the Career Studio, the models ================= */
 var NEW=[
+  ["8.86", "Ingenium does less while it rests. Two of its parts searched the whole page for sticky notes every 0.7 seconds, one to dress each new note and one to give it the edges that resize it, and a third searched the page for the notes' writing areas after any change anywhere on it. Each now watches only the layer that holds the notes, and works only when a note comes into it. At rest, Ingenium's scripts now take about a third less time than before."],
+  ["8.86", "Inside Ingenium's own browser, only Ingenium's side keys stand beside Clavis. Clavis's own column of side keys and its floating key are now set aside there by one rule, which holds for whatever Clavis shows later. Before, its floating key was shown whenever one of Clavis's apps was open, and stayed out of sight only by chance, above the browser's top edge.", "master"],
   ["8.85", "More of this list now reads in your language: its lines from 7.86 back to 6.10, in French, Haitian Creole, Spanish, Portuguese, Italian, Dutch and German. Some of them still read in English for now."],
   ["8.85", "In your own copy, three lines of this list still read in English, those of 7.54, 7.53 and 7.40, until you say how they should read.", "master"],
   ["8.85", "Your app library carries Phaistos 3.80. All the lines of its list of changes from 3.80 back to 3.38 now read in your language, and it now does less while it rests, as Ingenium has done since 8.83.", "master"],

@@ -43,7 +43,11 @@ D.addEventListener("keyup",function(e){if(!isBody(e.target))return;if(e.key==="E
 D.addEventListener("focusin",function(e){if(isBody(e.target)&&sized(e.target))room(e.target);},true);
 /* a note resized by her keeps the right room */
 if(typeof ResizeObserver!=="undefined"){var RO=new ResizeObserver(function(es){es.forEach(function(x){var b=x.target;if(b.__room!=null)room(b);});});
-  new MutationObserver(function(){[].forEach.call(D.querySelectorAll(".sticky-note .sn-body"),function(b){if(!b.__r370){b.__r370=1;try{RO.observe(b);}catch(e){}}});}).observe(D.body||D.documentElement,{childList:true,subtree:true});}
+  /* 8.86: watched on the notes layer (#notesLayer, where makeStickyCard puts every note), not on the whole page: after any change
+     anywhere it searched the page for every note's writing area, at rest too. The notes already there are armed at once. */
+  var NL=D.getElementById("notesLayer")||D.body||D.documentElement;
+  var arm=function(){[].forEach.call(NL.querySelectorAll(".sticky-note .sn-body"),function(b){if(!b.__r370){b.__r370=1;try{RO.observe(b);}catch(e){}}});};
+  arm();new MutationObserver(arm).observe(NL,{childList:true,subtree:true});}
 W.IngNoteRoom={keep:keep,room:room,AT:AT};
 })();
 ;try{window.__ingParts["p370"]="running";}catch(_){}

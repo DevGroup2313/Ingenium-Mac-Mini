@@ -1987,6 +1987,80 @@ edit("""        'inset 0 2px 0 ' + LIT_TOP + ', inset 2px 0 0 ' + LIT_SIDE + ', 
      """        'inset 0 2px 0 ' + (night.l ? 'rgba(255,255,255,0.10)' : LIT_TOP) + ', inset 2px 0 0 ' + (night.l ? 'rgba(255,255,255,0.05)' : LIT_SIDE) + ', ' +""",
      "8.56 Moonstone and Black by night take a neutral lit edge")
 
+# 8.86 (24 December 2026): the sticky notes' two sweeps no longer search the page at rest, at the owner's words of 3 December 2026 (source/README.md)
+#      ("I think that Phaistos or Ingenium might be overheating my devices again, please find the issue and fix it at the root so that
+#      it doesn't happen again"). Measured on 24 December with the browser's own profiler, 20 seconds at rest on 8.84's built page: the
+#      tick of ing-note-dress (p13) and the sweep of ing-note-edges (p14) each searched the whole page for its notes every 0.7 seconds,
+#      some 16 to 19 ms of every 20 seconds each, at rest too. Every note is made by makeStickyCard and put in #notesLayer, and nothing
+#      else makes one, so each now watches that layer alone, as the night papers' script p15 already does, and reads only what comes
+#      into it; with no layer the old timer stays. modules/r370.js watches the same layer (8.86).
+edit("""  function boot() { tick(); setInterval(tick, 700); }
+""",
+     """  /* 8.86: the sweep runs when something comes into the notes layer, not every 0.7 seconds. Every note is made by
+     makeStickyCard, dressed by the hook above as it is made, and put in #notesLayer, so one watch on that layer (as the
+     night papers' script p15 keeps) catches a note that came any other way, at rest too, and the page is no longer
+     searched every 0.7 seconds for nothing. The hook is tried again only until it holds; with no layer the old timer stays. */
+  function dressAdded(muts) {
+    for (var i = 0; i < muts.length; i++) {
+      var added = muts[i].addedNodes;
+      for (var j = 0; j < added.length; j++) {
+        var n = added[j];
+        if (!n || n.nodeType !== 1) continue;
+        if (n.classList && n.classList.contains('sticky-note')) dress(n);
+        else if (n.querySelectorAll) {
+          var q = n.querySelectorAll('.sticky-note');
+          for (var k = 0; k < q.length; k++) dress(q[k]);
+        }
+      }
+    }
+  }
+
+  function boot() {
+    tick();
+    var layer = document.getElementById('notesLayer');
+    if (!layer || !window.MutationObserver) { setInterval(tick, 700); return; }
+    if (!window.__ingDressHooked) {
+      var hk = setInterval(function () { hookCards(); if (window.__ingDressHooked) clearInterval(hk); }, 700);
+    }
+    try { new MutationObserver(dressAdded).observe(layer, { childList: true, subtree: true }); }
+    catch (e) { setInterval(tick, 700); }
+  }
+""",
+     "8.86 the notes' dress watches the notes layer, not a timer")
+edit("""  sweep();
+  setInterval(sweep, 700);
+})();
+
+;try{window.__ingParts["p14"]="running";}catch(_){}""",
+     """  sweep();
+  /* 8.86: a new note's edges are fitted when it comes into the notes layer, not by a search of the page every 0.7 seconds:
+     every note is put in #notesLayer (makeStickyCard), so one watch on that layer catches each one, at rest too, and
+     outfit() still passes over a note already fitted. With no layer the old timer stays. */
+  (function () {
+    var layer = document.getElementById('notesLayer');
+    function fit(muts) {
+      for (var i = 0; i < muts.length; i++) {
+        var added = muts[i].addedNodes;
+        for (var j = 0; j < added.length; j++) {
+          var n = added[j];
+          if (!n || n.nodeType !== 1) continue;
+          if (n.classList && n.classList.contains('sticky-note')) outfit(n);
+          else if (n.querySelectorAll) {
+            var q = n.querySelectorAll('.sticky-note');
+            for (var k = 0; k < q.length; k++) outfit(q[k]);
+          }
+        }
+      }
+    }
+    if (!layer || !window.MutationObserver) { setInterval(sweep, 700); return; }
+    try { new MutationObserver(fit).observe(layer, { childList: true, subtree: true }); }
+    catch (e) { setInterval(sweep, 700); }
+  })();
+})();
+
+;try{window.__ingParts["p14"]="running";}catch(_){}""",
+     "8.86 the notes' edges watch the notes layer, not a timer")
+
 for old, new, label, times in EDITS:
     n = out.count(old)
     if n != times:

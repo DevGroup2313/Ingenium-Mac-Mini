@@ -2,6 +2,14 @@
   "_about": "Phaistos's own What is new, newest first, in Phaistos's own words (it names no other app). make_phaistos.py puts it in place of the list the page it is made from carries, and makes nothing when the version it makes has no line here, or a line names a later version.",
   "lines": [
     [
+      "3.81",
+      "Phaistos does less while it rests. Two of its parts searched the whole page for sticky notes every 0.7 seconds, one to dress each new note and one to give it the edges that resize it, and a third searched the page for the notes' writing areas after any change anywhere on it. Each now watches only the layer that holds the notes, and works only when a note comes into it."
+    ],
+    [
+      "3.81",
+      "Inside Phaistos's own browser, only Phaistos's side keys stand beside Clavis, the search engine and browser inside Phaistos. Clavis's own column of side keys and its floating key are now set aside there by one rule, which holds for whatever Clavis shows later. Before, its floating key was shown whenever one of Clavis's apps was open, and stayed out of sight only by chance, above the browser's top edge."
+    ],
+    [
       "3.80",
       "Phaistos does less while it rests. Three of its parts wrote again, every second or two, what had not changed (the order keys of Ingenia's Your apps, the label of the Memories key in Chat and Memoria's four counters), and each time the page's styles were worked out again; they now write only what changes. Four parts that looked over the page every second or so (at the drop-downs, the side keys, the separators and the tour's card) now wait while Phaistos rests."
     ],
