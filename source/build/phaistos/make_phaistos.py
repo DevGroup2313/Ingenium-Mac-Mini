@@ -29,10 +29,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import no_purple as NP  # noqa: E402
 import send_gold as SG  # noqa: E402  (3.56: the medallions in the Send key's gold)
-VERSION = "3.59"  # (3.20 withdrawn) the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
+VERSION = "3.84"  # (3.20 withdrawn) the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
 LEDE = "Your quiet place on this device to talk, write code and choose the minds that help you."
 # (the lettering a neutral charcoal: a brown-black turned olive by night on the large dark surfaces it also coloured)
-INK, INK2, INK3, SHADE = "#252525", "#555452", "#868480", "60,50,30"
+INK, INK2, INK3, SHADE = "#252525", "#555452", "#625f5b", "60,50,30"  # 3.76: INK3 deeper (#868480 read 3.7 to 1 on white; #625f5b reads 6.35), so that every small grey word by Day reads
 # her words (28 November): "gold to match the logo colour with some light pastel yellow colour accents and white acrylic design weaved into it":
 # a warm white ground, white acrylic surfaces, pastel yellow accents, and the logo's own polished gold (logos3.py's GOLD_FLAT)
 # (the pastel is champagne, cut from the logo's own gold hue, so every yellow agrees with the gold; by night, black lacquer)
@@ -79,7 +79,9 @@ def navy_night(css):
 
     def rule(m):
         sel, body = m.group(1), m.group(2)
-        bare = re.sub(r':not\(\[data-theme="?night"?\]\)', "", sel)   # 3.9: a rule for the day ("not night") is never a night rule
+        bare = re.sub(r':not\([^()]*night[^()]*\)', "", sel)   # 3.9: a rule for the day ("not night") is never a night rule
+        # (3.76: whichever way the rule names the night, :not([data-tc-night="1"]) as much as :not([data-theme="night"]), as blush_night
+        # has read it since 3.16: the Thoughts' small close mark by Day was taken for a night rule, and its grey made the night's slate)
         if "sticky-note" in sel or "data-sn-col" in sel or "data-paper-dot" in sel:
             return m.group(0)   # 3.9: Schedae's notes keep Ingenium's own template, by day and by night (her words: "You need to match Ingenium's template and format")
         if "--phx-own" in body or not re.search(r'data-theme="night"|data-theme=night|\.night\b|ib-night|ild-night|night="1"|-night\b|-dark\b', bare):
@@ -119,7 +121,7 @@ def navy_deep(css):
         sel, body = m.group(1), m.group(2)
         if sel.lstrip().startswith("@"):
             return m.group(0)
-        bare = re.sub(r':not\(\[data-theme="?night"?\]\)', "", sel)
+        bare = re.sub(r':not\([^()]*night[^()]*\)', "", sel)   # (3.76: a rule for the day, however it names the night, as in navy_night)
         if "sticky-note" in sel or "data-sn-col" in sel or "data-paper-dot" in sel or "data-sn-paper" in sel or "--phx-keep" in body:
             return m.group(0)   # 3.35: a rule marked --phx-keep (the Home head's keys, each its own colour) keeps its colours in every look
         if not re.search(r'data-theme="night"|data-theme=night|\.night\b|ib-night|ild-night|night="1"|-night\b|-dark\b', bare):
@@ -300,6 +302,46 @@ def blush_day(css):
     return re.sub(r"([^{}]+)\{([^{}]*)\}", rule, css)
 
 
+def boot_rules(css):
+    """3.74: take the loading screen's rules (each top-level rule whose selector names #ing-boot) out of a sheet, in their order, for the
+    head. design.css stands near the end of the page, and the loading screen is shown while the page is still being read, so the colours
+    design.css gives it (Blush's rose by Day and wine by Night, the midnight of 3.71) came only at the very end of the wait. A rule of
+    the loading screen inside an @-block, or one whose selectors also name something else, cannot be moved whole, so it stops the build."""
+    keep, boot, i, n = [], [], 0, len(css)
+    while i < n:
+        j = css.find("{", i)
+        if j < 0:
+            keep.append(css[i:])
+            break
+        depth, k = 0, j
+        while k < n:
+            if css[k] == "{":
+                depth += 1
+            elif css[k] == "}":
+                depth -= 1
+                if depth == 0:
+                    break
+            k += 1
+        rule, pre = css[i:k + 1], css[i:j].strip()
+        if "#ing-boot" in pre and not pre.startswith("@"):
+            parts, d, a = [], 0, 0   # the selectors, split at the commas outside any brackets (:is(...), :not(...), [...])
+            for q, ch in enumerate(pre):
+                d += (ch in "([") - (ch in ")]")
+                if ch == "," and d == 0:
+                    parts.append(pre[a:q])
+                    a = q + 1
+            parts.append(pre[a:])
+            if any("#ing-boot" not in part for part in parts):
+                sys.exit("make_phaistos.py: a rule of the loading screen also names something else (%s): give it a rule of its own" % pre[:80])
+            boot.append(pre + rule[j - i:].strip())
+        else:
+            if pre.startswith("@") and "#ing-boot" in rule:
+                sys.exit("make_phaistos.py: a rule of the loading screen stands inside %s: write it at the top level" % pre[:40])
+            keep.append(rule)
+        i = k + 1
+    return "".join(keep), "\n".join(boot)
+
+
 def pool_stills():
     """3.16: the heads' still pictures (renders/pool, made by pool_stills.js from pool.js itself): every head, in each palette, by day and by
     night; each read again for purple and recoloured where one is found, as every picture in Phaistos is"""
@@ -412,7 +454,17 @@ def fixed(p):
             ("#7a56c8", gold), ("179,155,234", rgbs("#f2d27a")), ("#b39bea", "#f2d27a"), ("42,20,80", SHADE), ("40,22,68", SHADE), ("34,26,46", SHADE),
             ("60,30,110", SHADE), ("59,32,102", SHADE), ("71,43,127", SHADE), ("#221a2e", INK), ("#2b2438", INK), ("#4a4358", INK2), ("#6c6579", INK3),
             ("#f5f3f7", bg), ("#efeaf4", "#f6f1e3"), ("#faf8fc", card), ("#eee8f4", "#fbf8ef"), ("#f4f0fa", card), ("#f9f7fc", "#fffdf8"),
-            ("#fbfafd", W), ("#efe9f7", key), ("#f3eefb", "#fffaea")]
+            ("#fbfafd", W), ("#efe9f7", key), ("#f3eefb", "#fffaea")] + KEEP_INK3_378
+
+
+# 3.78 (24 December 2026): the page Phaistos is made from (Ingenium 8.81, r454) gives the third ink of Adamas, Vesta, Fabrica, Opes,
+# Memoria and Concordia a deeper grey by Day (#564f64) and a lighter one by Night (#bbb0d1). Phaistos's own third ink already reads on
+# each of them since 3.76 (INK3, 6.35 to 1 on white; by Night the light grey that #a99cc1 becomes). Taken as they are, they would turn to
+# a cold grey by Day nearly as deep as Phaistos's second ink (#5a5a5a beside #555452), and the order of its three inks would be lost; so
+# Phaistos keeps its own: the Day grey becomes INK3, and the Night grey the lilac it replaced, which no_purple.py turns to the same light
+# grey as before (#b0afad). Read on every page of the dock in both palettes and both looks: these inks are the only words r454 would
+# have changed in Phaistos (on Concordia, three small lines), and with this they read exactly as in 3.77.
+KEEP_INK3_378 = [("#564f64", INK3), ("#bbb0d1", "#a99cc1")]
 
 
 def by_lightness(p, L):
@@ -648,10 +700,71 @@ FIXES_351 = [('e.style.background=INKS[s%INKS.length];return e;}',
 def fixes_351(s, log):
     for a, b in FIXES_351:
         n = s.count(a)
+        if n == 0 and s.count(b) == 1:   # 8.65: the page it is made from carries this mend already (modules/r374.js)
+            log("  3.51: %-60s already in the page" % a[:60])
+            continue
         if n != 1:
             sys.exit("make_phaistos.py: a 3.51 fix was found %d times: %s" % (n, a[:70]))
         s = s.replace(a, b)
         log("  3.51: %-60s %d" % (a[:60], n))
+    return s
+
+
+def boot_hold(s, log):
+    """3.74: the loading screen lets go only once Phaistos's own script has run. Until 3.73 it let go as soon as the page it is made from was
+    ready (window.__ingReady), at about 40 MB of the page, while Phaistos's sheet and script stand at its very end: on a fast computer the
+    page then showed for two to three seconds what it came with (its terms under the other name, the door half dressed), and for longer on
+    a tablet. Its tick now also waits for window.__phxRun, set just after Phaistos's script (build, below), or else for the page to have
+    been read to its end (document.readyState). The three lines it says when it is slow or starts again name Phaistos."""
+    k = s.find("function tick(){if(finished)return;")
+    a = s.rfind("<script", 0, k) if k >= 0 else -1
+    b = s.find("</script>", k) if k >= 0 else -1
+    if k < 0 or a < 0 or b < 0:
+        sys.exit("make_phaistos.py: the loading screen's script was not found")
+    seg = s[a:b]
+    for old, new in (('if(window.__ingReady===true){done();return;}',
+                      'if(window.__ingReady===true&&(window.__phxRun===true||document.readyState!=="loading")){done();return;}'),
+                     ("press Refresh to start Ingenium again.", "press Refresh to start Phaistos again."),
+                     ('say("Ingenium did not finish starting.', 'say("Phaistos did not finish starting.'),
+                     ('"Starting Ingenium again. Your work is saved."', '"Starting Phaistos again. Your work is saved."')):
+        n = seg.count(old)
+        if n != 1:
+            sys.exit("make_phaistos.py: the loading screen: %r found %d times, not once" % (old[:44], n))
+        seg = seg.replace(old, new)
+    if "Ingenium" in seg:
+        sys.exit("make_phaistos.py: the loading screen's script still names Ingenium")
+    log("  the loading screen: it waits for Phaistos's own script, and its words name Phaistos")
+    return s[:a] + seg + s[b:]
+
+
+EARLY_CHOICES = "(function(h){var g=function(k){try{return localStorage.getItem(k);}catch(e){return null;}};"
+
+
+def choices_early(s, log):
+    """3.74: Phaistos's own choices (its colour, its metal, its Home keys and its side bar dots) are read as the page starts under the names
+    they are kept by. The page keeps its small store under its edition's name (the script ing-own-store puts "ing-gift:" before every name)
+    and each person's under their own (ing-profiles-boot puts "@p..." after it, for every person but the first). The page's first line,
+    which stands before both, asked for the bare "phx-pal" and found nothing, so every start began in the light blue palette with the royal
+    gold, and a person who chose Blush saw it only when Phaistos's own script ran, at the very end of the page. The reading now stands right
+    after those two scripts, so it asks through them, as Phaistos's own script does when it keeps a choice (choose, in runtime.js)."""
+    head = s[:s.find("</head>")]
+    a = head.find('<script id="phaistos-boot">')
+    z = head.find("</script>", a) if a >= 0 else -1
+    k0 = head.find(EARLY_CHOICES, a) if a >= 0 else -1
+    end = "})(document.documentElement);"
+    k1 = head.find(end, k0) if k0 >= 0 else -1
+    o = head.find('<script id="ing-own-store">')
+    p = head.find('<script id="ing-profiles-boot">')
+    q = head.find("</script>", p) if p >= 0 else -1
+    if min(a, z, k0, k1, o, p, q) < 0 or not (a < k0 < k1 < z < o < p < q):
+        sys.exit("make_phaistos.py: the first line's choices, or the store's two scripts after it, are not where they were")
+    early = head[k0:k1 + len(end)]
+    if early.count("localStorage") != 1 or 'data-phx-pal' not in early or "</script" in early:
+        sys.exit("make_phaistos.py: the first line's choices are not the reading they were")
+    s = s[:k0] + s[k1 + len(end):]
+    ins = q - len(early) + len("</script>")
+    s = s[:ins] + '\n<script id="phaistos-choices">' + early + "</script>" + s[ins:]
+    log("  the choices (colour, metal, Home keys, side bar dots) read after the store's own two scripts, under the names they are kept by")
     return s
 
 
@@ -690,9 +803,18 @@ def lift_languages(s):
     return LANG_BLOCK.sub(cut, s), codes
 
 
+# 3.72: the pictures runtime.js (SAY) draws in their place, the same in every language: no green picture in Phaistos
+GREEN_PICTURE = re.compile("[\U0001F331\U0001F33F\U0001F332\U0001F333\U0001F340\U0001F343\U0001F49A\U0001F7E2\U0001F96C]")
+
+
 def to_phaistos(t, elide=None):
     for a, b in elide or []:
         t = t.replace(a + "Ingenium", b + "Ingenium")
+    # 3.79: German and Dutch write the app's possessive as one word ("in Ingeniums eigenem Ordner"), which the rename below did not
+    # reach, so the line still named the app, fit() left it out, and it read in English (in German, the line of 3.41 on getting
+    # Blender). A name that ends in s takes an apostrophe there instead: "in Phaistos’ eigenem Ordner"
+    t = re.sub(r"\bIngeniums\b", "Phaistos\u2019", t)
+    t = GREEN_PICTURE.sub("\u2726", t).replace("\u2705", "\u2713")
     return re.sub(r"\bINGENIUM\b", "PHAISTOS", re.sub(r"\bIngenium\b", "Phaistos", t))
 
 
@@ -703,17 +825,29 @@ def put_languages(s, codes, log):
     own = sorted({w.strip().rstrip(":").strip() for w in re.findall(r'"([^"\\]*Clavis[^"\\]*)"', r430)} - {"Clavis"}, key=len, reverse=True)
     named = LB._named(s)
     absent = [w for w in LB.WATCH if w not in named and w != "Clavis"] + ["Ingenium", "INGENIUM"]
+    # 3.75: Ingenium's What is new is not Phaistos's (whats_new has put Phaistos's own in its place), so a line of it that Phaistos's
+    # page holds nowhere is left out: until 3.74 some 50 of them travelled, unseen, in each language (lang_build.unseen_news). And a
+    # line of Phaistos's own What is new keeps its translation though it names Clavis: Phaistos shows it, so until 3.74 the line of
+    # Clavis 209 read in English in every language
+    own_news = {x[1] for x in json.load(open(os.path.join(HERE, "whats_new.json"), encoding="utf-8"))["lines"]}
+    asked = set()
+    for code in codes:
+        asked |= set((LB.load(code) or {}).get("x") or {})
+    unseen = LB.unseen_news(s, said=to_phaistos, only=asked)
 
     def fit(k, v, el):
         """the line as Phaistos carries it, or None"""
         k2, v2 = to_phaistos(k), to_phaistos(v, el)
+        if k2 in unseen and k2 not in own_news:
+            return None
         if not LB._keep(k2 + v2, absent) or PURPLE_WORD.search(k2) or PURPLE_WORD.search(v2):
             return None
         # a line that still names it in other letters (a file's name, ingenium.html) is one Phaistos's page never shows: left out,
         # so no translation of it can name the app
         if re.search(r"(?i)ingenium", k2 + v2):
             return None
-        if ("Clavis" in k2 or "Clavis" in v2) and not any(k2 == o or k2.startswith(o + " ") or k2.startswith(o + ":") for o in own):
+        if ("Clavis" in k2 or "Clavis" in v2) and k2 not in own_news and not any(
+                k2 == o or k2.startswith(o + " ") or k2.startswith(o + ":") for o in own):
             return None
         return k2, v2
     for code in codes:
@@ -747,7 +881,9 @@ def put_languages(s, codes, log):
                     seen.add(kv[0])
                     pats.append(list(kv))
         out["p"] = pats
-        for k in ("num", "time", "dates", "pad", "elide", "dnum"):
+        # 3.63: and the word that joins the last two names of a list ("et", "ak", "y"): until 3.62 Phaistos left it behind, so a list read
+        # "Clavis, Lares and Inkwell" inside a French line
+        for k in ("num", "time", "dates", "pad", "elide", "dnum", "and", "andBefore"):
             if k in d:
                 out[k] = d[k]
         j = json.dumps(out, ensure_ascii=False, separators=(",", ":"))
@@ -766,7 +902,7 @@ def home_help(s, log):
     Tripod), each "Show me" pointing at it. The page it is made from spoke of its own Home, hidden in Phaistos: rooms and apps Phaistos does
     not carry (Build and Focus; Tabula, Abacus, Imago, Scriba and Fontes), and every "Show me" pointed at a part that is not shown."""
     rx = (r'dos:\[\["Take your next step","The large key: bring in a model, load it, or start a chat\.","#heroNext"\],\s*'
-          r'\["Open a room","Chat, Code, Build and Focus each have a key\.","\.hx-work, \.hx-key"\],\s*'
+          r'\["Open a room","Chat, Code, (?:Build and Focus|Adamas and Vesta) each have a key\.","\.hx-work, \.hx-key"\],\s*'  # 3.72: the editions name Adamas and Vesta (8.79)
           r'\["Pick up where you left off","Your latest conversations, apps and documents, one press away\.","\.hx-recent"\],\s*'
           r'\["Open an app","Tabula, Abacus, Imago, Scriba and Fontes open on the Desk inside Ingenium\. Each can also open in a window of its own\.","\.hx-appsec, \.hx-app"\]\]')
     new = ('dos:[["Write to a mind","Write in the welcome card\'s box and press Enter: the conversation opens in Chat. Write, Explain, Code and Plan start your message for you.",".phx-ask"],'
@@ -794,6 +930,39 @@ def home_help(s, log):
 QUIET_CALL = 'var QS=QuietScreen.create({id:"ingQuiet",night:night,still:still,tc:inbox,world:"starlit",places:places,place:"city",'
 AURORA = (("vec3(1.0,0.76,0.97)", "vec3(1.0,0.90,0.70)"), ("vec3(0.36,0.33,0.98)", "vec3(0.30,0.46,0.86)"))
 VEC3 = re.compile(r"vec3\(\s*([0-9]*\.?[0-9]+)\s*,\s*([0-9]*\.?[0-9]+)\s*,\s*([0-9]*\.?[0-9]+)\s*\)")
+
+
+# 3.61 (22 December 2026): La Citadelle up close, the Quiet Screen's visit. Her words (19 December 2026), of its two pictures: "I approve of
+# the Citadelle previews, it finally looks right on Day mode. Please build it into the app and commit and push it everywhere on all of my
+# apps"; "I approve of the Citadelle previews on Night mode, everything looks great." (22 December 2026): "please finally build the new
+# Citadelle design into the app and commit and push". The Gift edition carries the two pictures and their motion map as the block
+# ing-scene-citadelle (build_page.py). Phaistos carries its own copy: their faint cool tint (the grey of the stone, the noise of the sky,
+# hue about 231 to 240, a few points of chroma) moved off purple's hues to the blue beside them (visit_blue.py), since the pass below
+# would turn those pixels gold: the clouds went yellow, the sky was speckled and the Night rock kept gold patches. The motion map holds
+# its data in red and green alone, so it is never purple and is carried as it is. The block goes beside the page (carried.py, at the end
+# of build()), as the street and the flowers do.
+VISITS = os.path.join(os.path.dirname(HERE), "thoughts", "quiet_v3", "visit")
+
+
+def visit(s, log):
+    sys.path.insert(0, os.path.join(os.path.dirname(HERE), "thoughts", "quiet_v3"))
+    import places as QP   # noqa: E402  (the same places.py build_page.py writes the block with)
+    import visit_blue as VB   # noqa: E402
+    if QP.visit_ready(VISITS) != ["citadelle"]:
+        sys.exit("make_phaistos.py: thoughts/quiet_v3/visit: La Citadelle's pictures are not all there")
+    gift = QP.visit_blocks("ing-scene", VISITS)
+    if s.count(gift) != 1:
+        sys.exit("make_phaistos.py: the Gift edition does not carry La Citadelle's visit, as its pictures make it, once")
+    pics, said = {}, []
+    for lk in ("day", "night"):
+        b, n, big = VB.picture(open(os.path.join(VISITS, "citadelle_%s.jpg" % lk), "rb").read())
+        if NP.purple_pixels(b)[0] or NP.recolour_picture(b, "image/webp") is not None:
+            sys.exit("make_phaistos.py: La Citadelle's %s picture still has purple in it" % lk)
+        pics[lk] = (b, "image/webp")
+        said.append("by %s %d pixels moved, none by more than %d of 255 (%d KB)" % ("Day" if lk == "day" else "Night", n, big, len(b) // 1024))
+    own = QP.visit_blocks("ing-scene", VISITS, {"citadelle": pics})
+    log("  La Citadelle up close: Phaistos's own two pictures, their cool tint moved off purple to blue: " + "; ".join(said))
+    return s.replace(gift, own)
 
 
 def quiet(s, log):
@@ -843,7 +1012,14 @@ def whats_new(s, log):
     # with an invisible word joiner inside the name (Inge\u2060nium), as modules/r449.js writes it, so runtime.js leaves it; the name
     # written plainly would be turned into Phaistos's on screen, and is still refused here
     if any(re.search(r"ingenium", x[1], re.I) for x in L):
-        sys.exit("make_phaistos.py: a line of whats_new.json names Ingenium in plain letters (write Inge\u2060nium where she asked for it)")
+        sys.exit("make_phaistos.py: a line of whats_new.json names Ingenium")
+    # 3.72: no line names a page Phaistos does not carry (two lines of 3.69 named Vocatio, a page of the master and full editions only)
+    for word, page in (("Vocatio", "career"), ("Career Studio", "career"), ("Lector", "lector")):
+        if 'id="page-%s"' % page in s:
+            continue
+        named = sorted({x[0] for x in L if re.search(r"\b%s\b" % re.escape(word), x[1])}, key=key)
+        if named:
+            sys.exit("make_phaistos.py: whats_new.json names %s, a page Phaistos does not carry (%s)" % (word, ", ".join(named)))
     body = json.dumps([[x[0], x[1]] for x in L], ensure_ascii=False)
     n = 0
     out, k = [], 0
@@ -925,6 +1101,19 @@ def build(gift, out, key="phi", log=print):
     if not m or m.group(1) != "gift":
         sys.exit("make_phaistos.py: Phaistos is made from the Gift edition alone (this page is %r)" % (m.group(1) if m else None))
     v = re.search(r'var ING_VERSION="([0-9.]+)"', s).group(1)
+    # 3.70 (24 December 2026): What is new measured against Phaistos's own version. Ingenium 8.61 added a line "Nothing changes in this
+    # edition" when no line is numbered as the page's version; read against the Gift edition's 8.x, Phaistos's 3.x lines never were, so
+    # from 3.55 to 3.69 its list began with that line, numbered 8.x, and the Guide's key showed 8.x. Ingenium 8.77's modules/r222.js reads
+    # PHX_VERSION first; a Gift edition older than 8.77 is given the same reading here.
+    _nn_old = 'av=String(typeof ING_VERSION!=="undefined"?ING_VERSION:"");'
+    _nn_new = 'av=String(W.PHX_VERSION||(typeof ING_VERSION!=="undefined"?ING_VERSION:""));'
+    if s.count(_nn_old) == 1 and _nn_new not in s:
+        s = s.replace(_nn_old, _nn_new)
+        log("  What is new measured against Phaistos's own version (the Gift edition's reading of 8.61 to 8.76 corrected)")
+    elif s.count(_nn_new) == 1 and _nn_old not in s:
+        log("  What is new measured against Phaistos's own version (as the Gift edition gives it)")
+    else:
+        sys.exit("make_phaistos.py: What is new's newNow() is in neither form known; Phaistos's list would start with a line numbered as Ingenium")
     # 3.27: the languages set aside before any word of the page is changed (put back as Phaistos's own by put_languages, at the end)
     s, lang_codes = lift_languages(s)
     if lang_codes:
@@ -981,6 +1170,7 @@ def build(gift, out, key="phi", log=print):
     s = papers(s, log)
     s = whats_new(s, log)
     s = quiet(s, log)
+    s = visit(s, log)
     # 3.7: About shows Phaistos's own version (it showed the number of the edition Phaistos is made from, so Phaistos read as a version
     # of another app); the build number beside it is Phaistos's own too (refresh_apps.py stamps 3.7.<day>.<run>)
     vl = 'function ingVersionLine(){var n=ingBuildNo();return "Version "+ING_VERSION+'
@@ -1039,12 +1229,17 @@ def build(gift, out, key="phi", log=print):
             frames[nm] = d
     # 3.31: the Phi in polished gold, turned in true 3D, one sheet for each of her three golds (phi_sleek.py: 41 frames from one side to the
     # other); every one there, or nothing is made
+    # 3.64: and each gold its own Night sheet (phi3n_<gold>.webp), lit for a dark ground: her words (23 December 2026), "The Phaistos
+    # title and logo looks blurry still. I want it to be more crisp and defined", and her standing rule, a Day look and a Night look
+    # 3.74: the loop's name is "face"; from 3.64 to 3.73 it was "look", which overwrote the text of look.css read just above, so the head
+    # carried a bare "_n" in its place: the top bar showed Ingenium's seal and words beside Phaistos's own (the name twice), and the loading
+    # screen showed the page's plain white or flat navy until design.css arrived, near the end of the page
     phi3 = {}
     for tone in ("royal", "champagne", "antique"):
-        f3 = "phi3_%s.webp" % tone
-        if not os.path.exists(os.path.join(rd, f3)):
-            sys.exit("make_phaistos.py: the turned Phi is not all there (renders/%s/%s)" % (key, f3))
-        phi3[tone] = uri(f3, "image/webp")
+        for face, f3 in (("", "phi3_%s.webp" % tone), ("_n", "phi3n_%s.webp" % tone)):
+            if not os.path.exists(os.path.join(rd, f3)):
+                sys.exit("make_phaistos.py: the turned Phi is not all there (renders/%s/%s)" % (key, f3))
+            phi3[tone + face] = uri(f3, "image/webp")
     phi3.update({"n": 41, "mid": 20, "cols": 21})   # 480-pixel frames, sharp on a Retina screen, in two rows of 21
     # 3.31: the introduction door's profile circles: the face's engine-turned pattern (no gold rim: she asked for the rims to go)
     ring = {}
@@ -1071,6 +1266,8 @@ def build(gift, out, key="phi", log=print):
     design, look, court = navy_deep(design), navy_deep(look), navy_deep(court)      # 3.11: deeper, a true midnight blue
     design, look, court = blush_night(design), blush_night(look), blush_night(court)   # 3.11: Blush's own night, a deep wine plum
     design, look, court = blush_day(design), blush_day(look), blush_day(court)   # 3.16: and Blush's own day: no Light blue left under Blush
+    design, boot = boot_rules(design)   # 3.74: the loading screen's rules go in the head, so it wears its own colours from its first frame
+    log("  the loading screen: %d rules of design.css moved to the head" % boot.count("{"))
     s = navy_page(s, log)
     run = (run.replace("/*PHX_LOGO*/null", json.dumps(L)).replace('/*PHX_WORD*/""', json.dumps(word)).replace('/*PHX_LEDE*/""', json.dumps(LEDE))
            .replace("/*PHX_EMB*/null", json.dumps(emb, separators=(",", ":"))).replace("/*PHX_GOLD*/null", json.dumps(gold, separators=(",", ":"))))
@@ -1087,6 +1284,7 @@ def build(gift, out, key="phi", log=print):
     s = in_head(s, '<meta name="apple-mobile-web-app-title" content="Ingenium">', '<meta name="apple-mobile-web-app-title" content="Phaistos">', "the home screen's name")
     s = in_head(s, '<meta name="application-name" content="Ingenium">', '<meta name="application-name" content="Phaistos">', "the app's name")
     s = in_head(s, "<title>Ingenium</title>", "<title>Phaistos</title>", "the title")
+    s = boot_hold(s, log)
     s = in_head(s, '<meta name="ingenium-build" content="">',
              '<meta name="ingenium-build" content=""><meta name="version" content="%s"><meta name="phaistos-build" content="%s">' % (VERSION, VERSION) + icons, "the build's mark")
     # before anything of the page runs: what it is, and that it asks for the second person's tablet
@@ -1094,8 +1292,12 @@ def build(gift, out, key="phi", log=print):
     guard = open(os.path.join(HERE, "guard.js"), encoding="utf-8").read().replace("/*PHX_STOPS*/[]", stops)
     s = in_head(s, '<meta charset="utf-8">', '<meta charset="utf-8">\n<script id="phaistos-boot">window.ING_APP="phaistos";window.PHX_VERSION=' + json.dumps(VERSION) + ';window.ING_ORBIT_ADD=true;(function(h){var g=function(k){try{return localStorage.getItem(k);}catch(e){return null;}};h.setAttribute("data-phx-pal",g("phx-pal")==="blush"?"blush":"sky");var m=g("phx-metal");h.setAttribute("data-phx-metal",/^(royal|champagne|antique|silver)$/.test(m||"")?m:"royal");h.setAttribute("data-phx-keys",g("phx-keys")==="garden"?"garden":"fresco");h.setAttribute("data-phx-dots",g("phx-dots")==="gold"?"gold":"blue");h.setAttribute("data-phx-logo","phi");})(document.documentElement);\n'
                 + guard.replace("</script", "<\\/script") + '</script>', "the page's first line")
+    s = choices_early(s, log)
+    # 3.74: look.css must reach the head whole (from 3.64 to 3.73 a bare "_n" stood there instead, unseen by every check)
+    if ".ph-brand{" not in look or "#ing-boot" not in look or "#ing-boot" not in boot or re.search(r"(?m)^_n$", look):
+        sys.exit("make_phaistos.py: the head's look is not all there (look.css's top bar or loading screen, or design.css's loading screen)")
     i = s.find("</head>")
-    s = s[:i] + '<style id="phaistos-look">' + css + "\n" + look + "\n" + court + "</style>\n" + s[i:]
+    s = s[:i] + '<style id="phaistos-look">' + css + "\n" + look + "\n" + court + "\n" + boot + "</style>\n" + s[i:]
     i = s.rfind("</body>")
     # 3.9: Cambridge winter nights in the nature sounds (her words, 30 November 2026: "Cambridge Winter nights is missing from Phaistos nature
     # sounds from the Display panel, this needs to be fixed"): her own recording, which the Gift edition leaves out, carried here at her word,
@@ -1187,7 +1389,9 @@ def build(gift, out, key="phi", log=print):
     i = s.rfind("</body>")
     log("  Clavis %s: carried for the browser's search (%d KB), checked against builtin.json" % (cm["version"], len(cgz) // 1024))
     s = (s[:i] + '<style id="phaistos-design">' + design + '</style>\n<script id="phaistos-phl">' + phl.replace("</", "<\\/") + "</script>\n<script id=\"phaistos-run\">"
-         + run.replace("</script", "<\\/script") + "</script>\n" + s[i:])
+         + run.replace("</script", "<\\/script") + "</script>\n"
+         # 3.74: Phaistos's script has run (or stopped): the loading screen may let go (boot_hold)
+         + '<script id="phaistos-ready">window.__phxRun=true;</script>\n' + s[i:])
     s = put_languages(s, lang_codes, log)
     # 3.25 (4 December 2026): until 3.24 this guard took away every run of letters and digits before it looked (B64 matches any word),
     # so it could never find a name. Base64 is now taken away only in runs of 100 characters or more, as the pictures and packed files
@@ -1220,11 +1424,16 @@ def build(gift, out, key="phi", log=print):
     # 3.47: the page in the repositories' form, the street beside it (carried.py); the page the apps carry is the two made whole again,
     # and that is the page whose fingerprint is printed (BUILD_INFO's), as every Phaistos build before 3.47 printed its one page's
     import carried as CR   # noqa: E402  (source/build/carried.py: the same code as tools/carried.py in each Phaistos repository, whose words name no other app)
-    rep, files = CR.split(s, base=os.path.join(HERE, "scenes"))
+    # 3.61: and its own copy of Clavis (wb-clavis-page, for the browser's search: modules/r430.js fetches it with ingFill before it reads
+    # it), beside the page too: with Clavis 207 inside it, the page alone was 101,209,959 bytes, past the guard below. The apps carry the
+    # page whole as before (each repository's tools/carried.py puts back every block that names its file, whatever its name)
+    rep, files = CR.split(s, base=os.path.join(HERE, "scenes"), also=("wb-clavis-page",))
     # 3.57: and the Quiet Screen's flowers (their pictures, ing-scene-qsc-flowers), beside the page too: the page alone would pass
     # GitHub's limit for one file with them inside it
-    if sorted(n for n, _ in files) != ["carried-ing-scene-babylon.txt", "carried-ing-scene-qsc-flowers.txt"]:
-        sys.exit("make_phaistos.py: the page would carry beside it %s, not the street and the flowers alone" % [n for n, _ in files])
+    # 3.61: and La Citadelle's visit (its pictures, ing-scene-citadelle)
+    if sorted(n for n, _ in files) != ["carried-ing-scene-babylon.txt", "carried-ing-scene-citadelle.txt", "carried-ing-scene-qsc-flowers.txt",
+                                       "carried-wb-clavis-page.txt"]:
+        sys.exit("make_phaistos.py: the page would carry beside it %s, not the street, the visit, the flowers and Clavis alone" % [n for n, _ in files])
     if len(rep.encode("utf-8")) > 100 * 1000 * 1000:
         sys.exit("make_phaistos.py: the page alone is %d bytes, too near GitHub's limit for one file" % len(rep.encode("utf-8")))
     whole = CR.whole(rep, dict(files))

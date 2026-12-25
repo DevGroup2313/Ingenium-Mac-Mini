@@ -120,7 +120,7 @@ function profileApps(){var out=[],seen={};function add(n,why){n=String(n||"").re
 function textOf(c){var t=[c.title||""];if(c.imported){t.push(c.imported.preview||"",c.imported.brief||"");}
   (c.messages||[]).slice(0,8).forEach(function(m){t.push(String(m.text||"").slice(0,1500));});return t.join("\n");}
 function countWord(text,w){w=String(w||"").trim();if(w.length<3)return 0;var re=new RegExp("(^|[^A-Za-z0-9])"+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?![A-Za-z0-9])","g"),n=0;while(re.exec(text))n++;return n;}
-function scoreFor(c,p){var title=String(c.title||""),body=textOf(c),s=0;(p.app.words||[]).forEach(function(w){s+=3*countWord(title,w)+countWord(body,w);});return s;}
+function scoreFor(c,p){var title=String(c.title||""),body=textOf(c),s=0;(p.app.words||[]).concat(p.app.alias||[]).forEach(function(w){s+=3*countWord(title,w)+countWord(body,w);});return s;}  /* 8.71: and the names it had before (r362), never shown */
 function sortAll(opt){opt=opt||{};var fs=folders(),n=0,by={};if(!fs.length)return {n:0,by:by};
   unsorted().forEach(function(c){var best=null,bs=0,second=0;fs.forEach(function(p){var s=scoreFor(c,p);if(s>bs){second=bs;bs=s;best=p;}else if(s>second)second=s;});
     if(best&&bs>=2&&bs>=second*1.5){c.projectId=best.id;c.sortedBy="folders";n++;by[best.name]=(by[best.name]||0)+1;}});
@@ -281,8 +281,7 @@ function bringCard(){var c=card("Bring in your work","Each is read on this devic
   var olA=shellApi(),olOn=!!(olA&&typeof olA.ollama_chats_find==="function");
   way("Ollama",(olOn?"Ollama's own app keeps your chats in a file on this computer. Ingenium reads a copy of it, on your press, shows you what it found, and brings in only what you choose; Ollama's file is never changed. ":"In the Ingenium app on your Mac or Windows computer, Ollama's chats come in with one press. ")+"A model you made in Ollama keeps its instructions in its Modelfile: paste it, and they become a way of working.",
     (olOn?[key("primary","Read Ollama's chats on this computer",readOllama)]:[]).concat([key("","Paste a Modelfile",ollamaBox),key("","Paste a conversation",pasteImport)]));
-  /* 8.65, her words: "I want Phaistos to be added under the list of providers to bring it work from under Ollama inside of the panel": the
-     other app of the family, under Ollama (modules/r449.js) */
+  /* 8.65 (r449): the other app of the family, its work brought in from this computer or from its export */
   try{if(W.IngSib&&typeof W.IngSib.way==="function")W.IngSib.way(way,key);}catch(e){}
   c.appendChild(ways);if(folders().length){var r=h("div","fld-row");r.style.marginTop="10px";r.appendChild(key("ghost","Sort into folders again",function(){var x=sortAll();say(sortWords(x));paint();},"Sorts every conversation not yet in a folder"));c.appendChild(r);}return c;}
 function convList(list,p){var ul=h("ul","fld-list");list.slice().sort(function(a,b){return stamp(b)-stamp(a);}).slice(0,300).forEach(function(c){var li=h("li"),t=h("div","fld-t");

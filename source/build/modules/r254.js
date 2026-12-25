@@ -49,13 +49,16 @@ var MODELS={en:["onnx-community/moonshine-base-ONNX","onnx-community/whisper-bas
   other:["onnx-community/whisper-base","onnx-community/whisper-tiny"]};
 /* the sizes measured on the release "speech-vendor" (source/speech/fetch_speech.mjs), for what is said before a first fetch */
 var SIZE={runtime:22,en:64,other:76};
-var LANGS=[["auto","Follow Ingenium's language, else this device's"],["en","English"],["fr","Français (French)"],["ht","Kreyòl ayisyen (Haitian Creole)"],["es","Español (Spanish)"]];
-var LANG_NAME={en:"English",fr:"French",ht:"Haitian Creole",es:"Spanish"};
+/* 8.69: and Portuguese, Italian, Dutch and German, the app's new languages, which Whisper base knows as it knows French and Spanish
+   (the same model, so nothing more is fetched) */
+var LANGS=[["auto","Follow Ingenium's language, else this device's"],["en","English"],["fr","Français (French)"],["ht","Kreyòl ayisyen (Haitian Creole)"],["es","Español (Spanish)"],
+  ["pt","Português (Portuguese)"],["it","Italiano (Italian)"],["nl","Nederlands (Dutch)"],["de","Deutsch (German)"]];
+var LANG_NAME={en:"English",fr:"French",ht:"Haitian Creole",es:"Spanish",pt:"Portuguese",it:"Italian",nl:"Dutch",de:"German"};
 function lang(){var l=String(S().lang||"auto");if(l!=="auto"&&LANG_NAME[l])return l;
   /* 8.36: "auto" follows the language Ingenium is shown in (lang/lingua.js), when dictation knows it; else this device's */
   try{var u=window.IngLang&&IngLang.lang&&IngLang.lang();if(u&&u!=="en"&&LANG_NAME[u])return u;}catch(e){}
   var n="";try{n=String(state.uiLang||state.lang||navigator.language||"en").toLowerCase();}catch(e){n=String(navigator.language||"en").toLowerCase();}
-  if(/^fr/.test(n))return "fr";if(/^ht/.test(n))return "ht";if(/^es/.test(n))return "es";return "en";}
+  var c=n.slice(0,2);return LANG_NAME[c]?c:"en";}
 function modelsFor(l){return l==="en"?MODELS.en:MODELS.other;}
 function SR(){return W.SpeechRecognition||W.webkitSpeechRecognition||null;}
 /* the editions without the Scriba app (gift, demo) say "Ingenium's own speech models": the same models, without a name they lack */
@@ -237,7 +240,7 @@ function put(t){var inp=$("chatInput");if(!inp)return;var v=inp.value;
   inp.value=v&&!/\s$/.test(v)?v+" "+t:(v+t);
   try{inp.dispatchEvent(new Event("input",{bubbles:true}));}catch(e){}
   try{inp.scrollTop=inp.scrollHeight;}catch(e){}}
-function listenWords(){return "Listening on this device ("+LANG_NAME[lang()]+"). Each phrase appears a moment after you pause. Press the microphone again to stop.";}
+function listenWords(){return "Scriba is listening on this device ("+LANG_NAME[lang()]+"). Each phrase appears a moment after you pause. Press the microphone again to stop.";}
 var LINE_TEXT="";
 function line(html,on){var ln=$("ingEarsLine");if(!ln){var bar=D.querySelector("#page-chat .composer-bar");if(!bar||!bar.parentNode)return;
     ln=el("div","ears-line");ln.id="ingEarsLine";ln.setAttribute("role","status");ln.setAttribute("aria-live","polite");bar.parentNode.insertBefore(ln,bar.nextSibling);}
@@ -251,8 +254,8 @@ function startListening(){var mb=key();if(REC||!mb)return;
     REC={stream:stream,ctx:ctx,src:src,proc:proc,sink:sink,parts:[],len:0,rate:ctx.sampleRate,scan:0,voiceAt:-1,lastVoice:-1,floor:0,timer:0};HEARD=0;
     proc.onaudioprocess=function(e){if(!REC)return;var d=e.inputBuffer.getChannelData(0);REC.parts.push(new Float32Array(d));REC.len+=d.length;};
     src.connect(proc);proc.connect(sink);sink.connect(ctx.destination);
-    REC.timer=setInterval(tick,250);
-    mb.classList.add("rec");mb.setAttribute("aria-pressed","true");mb.title="Listening on this device. Press to stop.";
+    REC.timer=(window.IngGate?IngGate.every:setInterval)(tick,250);
+    mb.classList.add("rec");mb.setAttribute("aria-pressed","true");mb.title="Scriba is listening on this device. Press to stop.";
     line(listenWords(),true);
     /* the engine and model are made ready while she speaks, so the first phrase waits as little as it can */
     ready(lang()).then(function(){idle();if(REC&&!BUSY)line(listenWords(),true);},function(){});
@@ -271,8 +274,11 @@ function stopListening(){var r=REC;if(!r)return;clearInterval(r.timer);
   stopUi();
   if(!BUSY&&!Q.length)line(HEARD?"":"Nothing was heard. Check that the right microphone is chosen on this device, then try again.",!HEARD);}
 function stopUi(){var mb=key();if(!mb)return;mb.classList.remove("rec");mb.setAttribute("aria-pressed","false");mb.title=keyTitle();}
-function keyTitle(){return browserChosen()?"Dictate with your browser's speech service (it may send the sound to Google, Microsoft or Apple; Settings, Search, eyes and ears)"
-  :"Dictate: Ingenium writes what you say on this device, with "+models()+". Your voice is never sent away.";}
+/* 8.89: the key carries Scriba's name, the app whose speech models write down what is said. The owner's words (25 December 2026):
+   "It still says "Dictate" when I hover over the microphone button inside of Ingenium and Phaistos's chat pages, I want you to fix
+   that and fully have Scriba wired in. I want to see the Scriba name when I hover over it" */
+function keyTitle(){return browserChosen()?"Scriba, through your browser's speech service (it may send the sound to Google, Microsoft or Apple; Settings, Search, eyes and ears)"
+  :"Scriba: speak, and Scriba writes what you say on this device, with its own speech models. Your voice is never sent away.";}
 
 /* ---------- the key: this device's model unless she chose the browser's service ---------- */
 function wire(){var mb=key();if(!mb||mb.__r254)return;mb.__r254=1;
@@ -292,7 +298,7 @@ function status(cb){Promise.all([localModels(),rtGet(CD_RT.key+"runtime/"+RT_VER
   return models.then(function(m){cb({beside:beside,engine:engine||beside,model:m||beside});});}).catch(function(){cb({beside:false,engine:false,model:false});});}
 function card(){var pg=$("page-settings");if(!pg||$("ingEarsCard"))return;
   var c=el("div","card");c.id="ingEarsCard";c.setAttribute("role","region");c.setAttribute("aria-labelledby","ingEarsH");
-  var h=el("h2","sec","Dictation: Ingenium's ears");h.id="ingEarsH";c.appendChild(h);
+  var h=el("h2","sec","Scriba: Ingenium's ears");h.id="ingEarsH";c.appendChild(h);
   c.appendChild(el("p","small muted","The microphone key in the message box writes what you say with "+models()+", here on this device. Your voice is never sent away. "+
     "The first time, the speech engine (about "+SIZE.runtime+" MB) and the model for your language (about "+SIZE.en+" MB for English, "+SIZE.other+" MB for French, Haitian Creole and Spanish) are fetched once and kept; from then on it works offline."));
   var r1=el("div","ears-row"),lb=el("label",null,"Language you speak"),sel=el("select");sel.id="earsLang";lb.htmlFor="earsLang";
@@ -301,7 +307,7 @@ function card(){var pg=$("page-settings");if(!pg||$("ingEarsCard"))return;
   var r2=el("div","ears-row"),get=el("button","btn small","Get it ready now"),st=el("span","ears-state");get.type="button";st.setAttribute("role","status");st.setAttribute("aria-live","polite");
   get.title="Fetch the speech engine and the model for your language now, while you are online, so dictation works later without the internet";
   get.onclick=function(){if(!deviceOk()){st.textContent="This browser cannot run the speech model on this device.";return;}get.disabled=true;st.textContent="Getting it ready…";
-    var t=setInterval(function(){var tot=0;for(var k in FILES)tot+=FILES[k];if(tot>1048576)st.textContent="Getting it ready: "+Math.round(tot/1048576)+" MB…";},500);
+    var t=(window.IngGate?IngGate.every:setInterval)(function(){var tot=0;for(var k in FILES)tot+=FILES[k];if(tot>1048576)st.textContent="Getting it ready: "+Math.round(tot/1048576)+" MB…";},500);
     ready(lang()).then(function(){idle();st.textContent="Ready on this device ("+LANG_NAME[lang()]+"): it works offline now.";},function(e){st.textContent="It could not be made ready: "+String(e&&e.message||e);})
       .then(function(){clearInterval(t);get.disabled=false;});};
   r2.appendChild(get);r2.appendChild(st);c.appendChild(r2);

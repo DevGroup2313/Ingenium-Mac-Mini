@@ -142,14 +142,17 @@ async function raised(p, sel) {
     // 6.3 (the owner's words, 23 October 2026: "I don't like how you made every button wide and flat") made the Guide's chapters keys
     // as wide as their words; 6.45, her words of 6 November 2026 on that very area: "I don't like the look of the Chapters area, it
     // still has that many clustered 3D buttons look that I said that I didn't like". So the chapters are a quiet contents list now
-    // (modules/r243.js): flat rows of one width, no shadow and no lift, two columns read downwards
+    // (modules/r243.js): flat rows of one width, no shadow and no lift, two columns read downwards. 8.65, her words of 14 December 2026:
+    // "They are currently flat and motionless upon hover ... I want that fixed": flat at rest still, raised under the pointer
     const gc = await p.evaluate((() => { const bs = [...document.querySelectorAll('#guideTour .tour-entry-chap')]; if (!bs.length) return { n: 0 };
       const r = bs.map(x => x.getBoundingClientRect()), w = r.map(x => Math.round(x.width)), half = Math.ceil(bs.length / 2);
       return { n: bs.length, list: !!document.querySelector('#guideTour.gt2 .gt2-chaps .tour-entry-chaps'), shadow: getComputedStyle(bs[0]).boxShadow, same: Math.max(...w) - Math.min(...w) <= 2,
         down: bs.length > 2 && Math.abs(r[1].left - r[0].left) < 2 && r[1].top > r[0].top && (bs.length <= half || r[half].left > r[0].left + 50) }; }));
     await p.hover('#guideTour .tour-entry-chap'); await p.waitForTimeout(250);
-    const lift = await p.evaluate(() => getComputedStyle(document.querySelector('#guideTour .tour-entry-chap')).transform);
-    ok(gc.list && gc.n >= 10 && gc.shadow === 'none' && gc.same && gc.down && (lift === 'none' || lift === 'matrix(1, 0, 0, 1, 0, 0)'), 'the Guide\'s chapters are a quiet contents list: flat rows of one width, no shadow and no lift, two columns read downwards (6.45)', { gc, lift });
+    await p.waitForTimeout(250);
+    const hov = await p.evaluate(() => { const s = getComputedStyle(document.querySelector('#guideTour .tour-entry-chap')); return { transform: s.transform, shadow: s.boxShadow }; });
+    const lift = hov.transform, up = /^matrix\(1, 0, 0, 1, 0, -[12](\.\d+)?\)$/.test(lift);
+    ok(gc.list && gc.n >= 10 && gc.shadow === 'none' && gc.same && gc.down && up && hov.shadow !== 'none', 'the Guide\'s chapters are a quiet contents list at rest: flat rows of one width, no shadow, two columns read downwards (6.45); under the pointer a row rises with a shadow (8.65)', { gc, hov });
     await p.mouse.move(2, 2);
     // 6.7.3: one Take the tour key on the Guide page, the guided tour card's own (the one under the heading is gone)
     const go = await raised(p, '#guideTour .tour-entry-row .btn.primary');
@@ -159,9 +162,11 @@ async function raised(p, sel) {
 
     // ---------------- 5 · help on every page ----------------
     const pages = await p.evaluate(() => [...document.querySelectorAll('.nav-btn[data-page]')].map(b => b.getAttribute('data-page')).filter(x => !/^(tabula|abacus|slides|scriba|fontes)$/.test(x)));
-    const seen = [];
+    const seen = [], full = [];
     for (const pg of pages) {
       await p.evaluate(pg => go(pg), pg); await p.waitForTimeout(350);
+      // the Browser fills the window (r428, 8.27): the app's top bar, with its Help key, is out of view and out of reach there by design
+      if (await p.evaluate(() => !!(window.IngBrowser && IngBrowser.full && IngBrowser.full()))) { full.push(pg); await p.evaluate(() => go('chat')); await p.waitForTimeout(300); continue; }
       const r = await p.evaluate(() => { const k = document.getElementById('ingHelpKey'); return { key: !!(k && k.offsetParent), label: k && k.getAttribute('aria-label') }; });
       await p.click('#ingHelpKey'); await p.waitForTimeout(300);
       const h = await p.evaluate(() => { const pn = document.getElementById('ihPanel'); return { open: !!(pn && !pn.hidden), title: (document.getElementById('ihTitle') || {}).textContent || '', n: (document.getElementById('ihBody') || { textContent: '' }).textContent.length, page: IngHelp.page() }; });
@@ -169,7 +174,7 @@ async function raised(p, sel) {
       await p.keyboard.press('Escape'); await p.waitForTimeout(150);
     }
     const bad = seen.filter(s => !s.key || !s.open || !s.title || s.n < 60 || !/^Help with /.test(s.label || ''));
-    ok(pages.length >= 10 && bad.length === 0, 'on every page (' + pages.length + ') the Help key is there, says which page it helps with, and opens help about that page', bad.length ? bad : seen.map(s => s.pg + ':' + s.title));
+    ok(seen.length >= 10 && bad.length === 0, 'on every page (' + seen.length + ') the Help key is there, says which page it helps with, and opens help about that page' + (full.length ? ' (' + full.join(', ') + ' fills the window, with no top bar, by design)' : ''), bad.length ? bad : seen.map(s => s.pg + ':' + s.title));
     await p.evaluate(() => go('chat')); await p.waitForTimeout(400);
     await p.keyboard.press('F1'); await p.waitForTimeout(300);
     const f1 = await p.evaluate(() => ({ open: !document.getElementById('ihPanel').hidden, title: document.getElementById('ihTitle').textContent }));

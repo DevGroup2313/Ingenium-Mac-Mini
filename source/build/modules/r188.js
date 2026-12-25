@@ -663,7 +663,7 @@ function busyNow(){if(RUN.busy){say("The studio is writing. Wait for it, or pres
 function needModel(){if(modelReady())return false;say("No model is ready on this device yet. Get one on the Models page: the studio writes with the model Lector uses."+(typeof lxCxReady==="function"&&lxCxReady()?" Or choose your connected model, "+lxCloudName()+", on the studio's first page.":""));return true;}
 function begin(opp,what){RUN.req=null;RUN.busy=true;RUN.stop=false;EXAM.last=null;RUN.what=what;RUN.live="";RUN.think="";RUN.t0=Date.now();RUN.opp=opp?opp.id:null;
   RUN.read=null;RUN.parts=null;RUN.kept=null;RUN.again=LASTPRESS&&Date.now()-LASTPRESS.at<3000?LASTPRESS:null;CS().ui.show="work";render();startTick();}
-var TICK=0;function startTick(){if(TICK)return;TICK=setInterval(function(){if(!RUN.busy){clearInterval(TICK);TICK=0;return;}paintLive();},1000);}
+var TICK=0;function startTick(){if(TICK)return;TICK=(window.IngGate?IngGate.every:setInterval)(function(){if(!RUN.busy){clearInterval(TICK);TICK=0;return;}paintLive();},1000);}
 function end(){RUN.busy=false;RUN.what="";RUN.live="";RUN.think="";RUN.opp=null;RUN.read=null;RUN.parts=null;render();
   var re=RUN.restart;RUN.restart=null;if(re){setTimeout(function(){try{LASTPRESS={fn:re.fn,b:re.b,at:Date.now()};re.fn(re.b);}catch(e){}},300);}}
 /* 7.75: the other way, for this task from now on; a run working now starts again that way */
@@ -2701,7 +2701,7 @@ function mockBox(o,q,pane){var box=h("div","c-mock");
 function clockLeft(){try{return pomoFmt(pomo.remaining);}catch(e){return "";}}
 function startMock(o,q){if(typeof pomoReset!=="function"||typeof pomoStart!=="function"){say("The Clepsydra is not in this copy of the page.");return;}try{if(pomo.running){say("The Clepsydra is running already: still it first.");return;}}catch(e){}
   MOCK={opp:o.id,q:q.id,prev:state.clep.focusLen,at:Date.now()};try{localStorage.setItem("ing_cs_mock",String(MOCK.prev));}catch(e){}state.clep.focusLen=2;pomoReset();pomoStart();render();
-  clearInterval(mockT);mockT=setInterval(function(){if(!MOCK){clearInterval(mockT);return;}var b=$("csMockLeft");if(b)b.textContent="The clock runs: "+clockLeft()+" left";},1000);}
+  clearInterval(mockT);mockT=(window.IngGate?IngGate.every:setInterval)(function(){if(!MOCK){clearInterval(mockT);return;}var b=$("csMockLeft");if(b)b.textContent="The clock runs: "+clockLeft()+" left";},1000);}
 function stopMock(){var m=MOCK;MOCK=null;clearInterval(mockT);try{if(m&&m.prev)state.clep.focusLen=m.prev;localStorage.removeItem("ing_cs_mock");pomoReset();}catch(e){}save();render();}
 (function(){try{var mp=+localStorage.getItem("ing_cs_mock");if(!mp)return;localStorage.removeItem("ing_cs_mock");
   if(state.clep&&state.clep.focusLen===2){state.clep.focusLen=mp;if(typeof pomo!=="undefined"&&!pomo.running&&pomo.phase==="focus")pomo.remaining=mp*60;saveState();}}catch(e){}})();
@@ -2988,7 +2988,7 @@ function talkApply(){var P=CS().profile,a=MT().ans,L=[];
   if(L.length)P.wants.looking=L.join("\n");["need","avoid","where","when"].forEach(function(k){var v=String(a[k]||"").trim();if(v)P.wants[k]=v;});P.at=Date.now();}
 /* the steps that use the model, one after another; each waits for the one before to end */
 var MSTOP=false;
-function waitRun(){return new Promise(function(res){var t=setInterval(function(){if(!RUN.busy){clearInterval(t);res();}},300);});}
+function waitRun(){return new Promise(function(res){var t=(window.IngGate?IngGate.every:setInterval)(function(){if(!RUN.busy){clearInterval(t);res();}},300);});}
 function runOne(fn){if(MSTOP)return Promise.reject(new Error("stopped"));fn();return waitRun().then(function(){if(MSTOP)throw new Error("stopped");});}
 /* both kinds of finding, kept together: entries from her CV and documents, then skills with their evidence */
 function readSources(){var P=CS().profile;

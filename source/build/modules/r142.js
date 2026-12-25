@@ -460,7 +460,13 @@ function delKeys(dbn,sn,keys){if(!keys.length)return Promise.resolve(0);return o
   var stores=(Array.isArray(sn)?sn:[sn]).filter(function(x){return d.objectStoreNames.contains(x);});if(!stores.length){d.close();return 0;}
   var t=d.transaction(stores,"readwrite");keys.forEach(function(k){stores.forEach(function(x){t.objectStore(x).delete(k);});});
   return txDone(t).then(function(){d.close();return keys.length;},function(e){try{d.close();}catch(_){}throw e;});});}
-function libBlobDel(ids){var a=shell();ids.forEach(function(id){if(a){try{Promise.resolve(a.big_del(id)).catch(function(){});}catch(e){}}});return delKeys("ingenium_apps","b",ids).catch(function(){return 0;});}
+function libBlobDel(ids){var a=shell();ids.forEach(function(id){if(a){try{Promise.resolve(a.big_del(id)).catch(function(){});}catch(e){}}});
+  /* 8.78: a page kept in parts (build_page.py, libStore) goes with its parts, "<its name>#part-001" on */
+  return delKeys("ingenium_apps","b",ids).then(function(n){return delParts(ids).then(function(){return n;},function(){return n;});}).catch(function(){return 0;});}
+function delParts(ids){ids=ids.filter(function(id){return typeof id==="string"&&id;});if(!ids.length)return Promise.resolve();
+  return openExisting("ingenium_apps").then(function(d){if(!d)return;if(!d.objectStoreNames.contains("b")){d.close();return;}var t=d.transaction("b","readwrite"),s=t.objectStore("b");
+    ids.forEach(function(id){s.delete(IDBKeyRange.bound(id+"#part-",id+"#part-\uffff"));});return txDone(t).then(function(){d.close();},function(){try{d.close();}catch(e){}});});}
+function partBase(k){var j=typeof k==="string"?k.indexOf("#part-"):-1;return j>0?k.slice(0,j):null;}
 
 /* ---------- the proof: everything that names a stored text, place by place ---------- */
 var BIG_RE=/big_[a-z0-9]{7,}/g;
@@ -527,8 +533,13 @@ function plan(){var N=keepN(),items=[],kept={newest:0,pinned:0,inN:0,used:0,pack
     /* 3. stored texts nothing names: in the long-text store and in the library's store */
       return [["ingenium_big","t","orphan"],["ingenium_apps","b","orphan-lib"]].reduce(function(p,x){return p.then(function(){return openExisting(x[0]).then(function(d){if(!d)return;
         return getAll(d,x[1],"keys").then(function(keys){var cand=keys.filter(function(k){if(typeof k!=="string")return false;if(idx.live[k])return false;if(!oldEnough(k)){if(idTime(k)!=null)kept.young++;return false;}return true;});
+          /* 8.78: a page kept in parts is one item, its parts' bytes counted with it; parts whose page record never came (a keeping cut
+             short) are one item under the page's name, freed by it (libBlobDel); a part is never an item of its own */
+          var parts={},have={};keys.forEach(function(k){if(typeof k!=="string")return;have[k]=1;var b=partBase(k);if(b)(parts[b]=parts[b]||[]).push(k);});
+          if(x[1]==="b")Object.keys(parts).forEach(function(b){if(!have[b]&&!idx.live[b]&&oldEnough(b))cand.push(b);});
           if(!cand.length){d.close();return;}
-          return new Promise(function(res){var t=d.transaction(x[1],"readonly"),s=t.objectStore(x[1]),sizes={};cand.forEach(function(k){var r=s.get(k);r.onsuccess=function(){sizes[k]=sizeOf(r.result);};});
+          return new Promise(function(res){var t=d.transaction(x[1],"readonly"),s=t.objectStore(x[1]),sizes={};cand.forEach(function(k){var r=s.get(k);r.onsuccess=function(){sizes[k]=(sizes[k]||0)+(r.result===undefined?0:sizeOf(r.result));};
+              (x[1]==="b"?parts[k]||[]:[]).forEach(function(pk){var q=s.get(pk);q.onsuccess=function(){sizes[k]=(sizes[k]||0)+sizeOf(q.result);};});});
             t.oncomplete=function(){d.close();cand.forEach(function(k){items.push({kind:x[2],id:k,label:(x[2]==="orphan"?"A stored text":"A stored app page")+" from "+day(idTime(k)),bytes:sizes[k]||0,at:idTime(k)});});res();};
             t.onerror=t.onabort=function(){try{d.close();}catch(e){}res();};});});});});},Promise.resolve());})
     .then(function(){var total=0;items.forEach(function(it){total+=it.bytes;});

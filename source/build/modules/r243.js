@@ -6,7 +6,7 @@
    keys and sixteen chapter keys of every width in one run (modules/r166.js had them wrap as they came). Now it has two parts side
    by side, each named: Take the tour (the sentence, the key, and the three levels stacked, each with its line) and The chapters
    (how many are seen, on a slim bar, and the sixteen as a book's contents: flat rows in two columns read downwards, a number, the
-   name, a hairline between rows, a soft lilac tint under the pointer and a tick at the same edge for each one seen; her second
+   name, a hairline between rows, a soft lilac tint under the pointer (8.65: a lift instead, below) and a tick at the same edge for each one seen; her second
    word on it: "I don't like the look of the Chapters area, it still has that many clustered 3D buttons look that I said that I
    didn't like", so no raised faces, no lift and no shadow there). Below about 1,050 pixels the two parts stand one above the
    other, and on a phone the contents are one column. 6.49: the rows at the app's one scale (13.5 px letters, 38 px tall at most;
@@ -43,6 +43,22 @@ body[data-theme="night"] #page-guide #guideTour.gt2 .gt2-chaps{box-shadow:0 1px 
 #page-guide #guideTour.gt2 .tour-entry-chaps .tour-entry-chap.ih-k:not(#ih-z):focus-visible{outline:2px solid var(--accent,#6a3fb5);outline-offset:-2px}
 #page-guide #guideTour.gt2 .tour-entry-chap .tour-mi-n{flex:0 0 22px;min-width:22px;text-align:right;font:600 12.5px/1 var(--sans);font-variant-numeric:tabular-nums;color:var(--accent,#6a3fb5);background:none;border-radius:0}
 #page-guide #guideTour.gt2 .tour-entry-chap .tour-mi-ok{margin-left:auto;padding-left:6px;color:var(--accent,#6a3fb5);font-weight:700;font-size:13px}
+/* 8.65 (21 December 2026). Her words (14 December 2026) on the Guide's Chapters: "They are currently flat and motionless upon hover,
+   they just have the clicky sounds but are flat and stiff and do not match the rest of the app and I want that fixed." Her words of
+   6 November 2026 still hold at rest ("I don't like the look of the Chapters area, it still has that many clustered 3D buttons look
+   that I said that I didn't like"): each row rests as a flat line of the contents, as before. Under the pointer it now rises as one
+   of the app's keys, on the key's own face (white by day, the night key's dark face by night) with the key's shadow beneath it, and its
+   number rises with it; pressed, it seats into the page. The lilac tint under the pointer is gone. The help keys' own Day and Night
+   values (modules/r144.js, on #guideTour) give each look its face and shadows. Minimal motion, and a device that asks for less
+   motion, keep the rows still. */
+#page-guide #guideTour.gt2 .tour-entry-chaps .tour-entry-chap.ih-k:not(#ih-z){position:relative;border-radius:10px;
+  transition:transform .22s var(--ih-spring,cubic-bezier(.34,1.35,.64,1)),box-shadow .2s ease,background-color .15s ease,color .15s ease,border-color .15s ease}
+#page-guide #guideTour.gt2 .tour-entry-chaps .tour-entry-chap.ih-k:not(#ih-z):hover:not(:disabled){transform:translateY(-2px);z-index:1;
+  background:linear-gradient(var(--ih-a,#fff),var(--ih-b,#f6f2fb));border-bottom-color:transparent;box-shadow:var(--ih-pophi);color:var(--ih-ink1,var(--ink-1))}
+#page-guide #guideTour.gt2 .tour-entry-chaps .tour-entry-chap.ih-k:not(#ih-z):active:not(:disabled),#page-guide #guideTour.gt2 .tour-entry-chaps .tour-entry-chap.ih-k.is-down:not(#ih-z){
+  transform:translateY(1px);background:linear-gradient(var(--ih-b,#f6f2fb),var(--ih-a,#fff));border-bottom-color:transparent;box-shadow:var(--ih-press);transition-duration:.06s}
+body[data-motion="minimal"] #page-guide #guideTour.gt2 .tour-entry-chaps .tour-entry-chap.ih-k:not(#ih-z):is(:hover,:active,.is-down){transform:none;transition:none}
+@media (prefers-reduced-motion:reduce){#page-guide #guideTour.gt2 .tour-entry-chaps .tour-entry-chap.ih-k:not(#ih-z):is(:hover,:active,.is-down){transform:none;transition:none}}
 </style>
 <script>try{(window.__ingParts=window.__ingParts||{})["p243"]="started";}catch(_){}
 /* R243 · the Guide's Start here: the tour's card in two named parts (the styles above say why) */

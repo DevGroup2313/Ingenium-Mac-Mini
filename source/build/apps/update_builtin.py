@@ -139,7 +139,25 @@ for path in args:
         info["date"] = dates[info["key"]]
     info.update(size=len(raw), sha256=hashlib.sha256(raw).hexdigest(), name=os.path.basename(path))
     gz = gzip.compress(raw, compresslevel=9, mtime=0)
-    open(os.path.join(OUT, info["key"] + ".html.gz"), "wb").write(gz)
+    # 8.77 (23 December 2026): GitHub keeps no file over 100 MiB, and Phaistos 3.69's copy was one file of 101,314,105 bytes (96.6 per
+    # cent of it). A copy longer than carried.py's LIMIT is written in parts, <key>.html.gz.1, .2 and on, each at most LIMIT bytes;
+    # carried.library() joins them for build_page.py and carried.py. Whichever form is written, the other is taken away.
+    sys.path.insert(0, os.path.dirname(HERE))
+    import carried
+    target = os.path.join(OUT, info["key"] + ".html.gz")
+    old = [target] + sorted(p for p in (os.path.join(OUT, f) for f in os.listdir(OUT)) if re.fullmatch(re.escape(target) + r"\.\d+", p))
+    for p in old:
+        if os.path.isfile(p):
+            os.remove(p)
+    if len(gz) > carried.LIMIT:
+        n = (len(gz) + carried.LIMIT - 1) // carried.LIMIT
+        for i in range(n):
+            open("%s.%d" % (target, i + 1), "wb").write(gz[i * carried.LIMIT:(i + 1) * carried.LIMIT])
+        if carried.library(OUT, info["key"] + ".html.gz") != gz:
+            sys.exit("%s: its parts do not join again into the compressed page" % info["key"])
+        print("%s is kept in %d parts (%s.html.gz.1 to .%d), each at most %d bytes" % (info["key"], n, info["key"], n, carried.LIMIT))
+    else:
+        open(target, "wb").write(gz)
     meta[info["key"]] = info
     print("%s %s (%s) %s: %d bytes, %d compressed" % (info["title"], info["version"], info["build"] or "-", info["date"] or "no date", len(raw), len(gz)))
 open(os.path.join(OUT, "builtin.json"), "w").write(json.dumps(meta, indent=1) + "\n")

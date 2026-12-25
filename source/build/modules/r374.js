@@ -156,6 +156,20 @@ html body[data-theme="night"] #ingEngine .ie-stop:not(:disabled){color:#f0a0ac}
 #lx7 .r374-who button:hover{transform:translateY(-1px)}
 body[data-motion="minimal"] #ingEngine,body[data-motion="minimal"] #ingEngine *{animation:none!important;transition:none!important}
 @media (prefers-reduced-motion:reduce){#ingEngine,#ingEngine *{animation:none!important;transition:none!important}}
+/* 8.59 (18 December 2026). Her words (14 December 2026): "Instead of the popped out 3D look at rest for the "On this device" section
+   of the Engine panel from the top bar, I want you to give it my signature raised upon hover popped out 3D look and effect to make it match
+   the rest of the app." Each model row now rests calm: its face, a fine rim and a light top edge, with no shadow beneath. It rises only under
+   the pointer and presses down when chosen; the one in use keeps its ring. By day the press is a soft hollow in the panel's violet grey, by
+   night a dark one. With motion set to Minimal, or when the device asks for less motion, the rows and their orbs keep still. */
+#ingEngine{--l-press:inset 0 2px 5px rgba(40,22,68,.16),0 1px 0 rgba(40,22,68,.06)}
+body[data-theme="night"] #ingEngine{--l-press:inset 0 2px 6px rgba(0,0,0,.55),0 1px 0 rgba(0,0,0,.35)}
+#ingEngine .mt:not(#ie-z){box-shadow:inset 0 1px 0 var(--l-bevel)}
+#ingEngine .mt:not(#ie-z):hover{transform:translateY(-2px);box-shadow:var(--l-slabhi)}
+#ingEngine .mt:not(#ie-z):active{transform:translateY(1px);box-shadow:var(--l-press);transition-duration:.06s}
+#ingEngine .mt[aria-checked="true"]:not(#ie-z){box-shadow:0 0 0 2px var(--l-ring),inset 0 1px 0 var(--l-bevel)}
+#ingEngine .mt[aria-checked="true"]:not(#ie-z):hover{box-shadow:0 0 0 2px var(--l-ring),var(--l-slabhi)}
+body[data-motion="minimal"] #ingEngine .mt:not(#ie-z):is(:hover,:active),body[data-motion="minimal"] #ingEngine .mt:hover .orb{transform:none}
+@media (prefers-reduced-motion:reduce){#ingEngine .mt:not(#ie-z):is(:hover,:active),#ingEngine .mt:hover .orb{transform:none}}
 </style>
 <script>try{(window.__ingParts=window.__ingParts||{})["p374"]="started";}catch(_){}
 /* R374 · the Engine panel, one model for all of Ingenium: see the note at the top of its styles. window.IngEnginePanel */
@@ -217,7 +231,7 @@ function stateCard(){var c=mk("div","ie-st");c.id="ieState";c.appendChild(gauge(
   else if(s==="loading"){chip.className="chip load";chip.innerHTML="<i></i>Loading";nm.textContent=ch?ch.customName:"The model";fine.textContent="Loading into this device's memory…";}
   else if(s==="error"){chip.className="chip bad";chip.innerHTML="<i></i>Stopped";nm.textContent=ch?ch.customName:"The model";var le="";try{le=Engine.lastError||"";}catch(e){}fine.textContent=le?("It could not load: "+le):"It could not load. Try Load again, or another model.";}
   else if(l){chip.innerHTML="<i></i>"+(s==="busy"?"Writing":"Running");nm.textContent=l.customName;fine.textContent=(l===ch?"Loaded and ready, for every page.":"Loaded for a page's work; "+(ch?ch.customName:"your model")+" is the app's model.")+(M&&gb(l)?" Its file is about "+gb(l).toFixed(1)+" GB of this device's "+Math.round(M)+" GB.":"");}
-  else{chip.className="chip off";chip.innerHTML="<i></i>Resting";nm.textContent="No model loaded";fine.textContent=ch?("Pages load "+ch.customName+" when they need it, or press Load."):"Choose a model below.";}
+  else{chip.className="chip off";chip.innerHTML="<i></i>Resting";nm.textContent="No model loaded";fine.textContent=ch?("Pages load "+(ch.customName||ch.name||"the model")+" when they need it, or press Load."):"Choose a model below.";}
   r.appendChild(chip);r.appendChild(nm);r.appendChild(fine);c.appendChild(r);
   var nd=c.querySelector(".needle"),frac=L?0:(l?Math.min(1,gb(l)/(M||16)):0);setTimeout(function(){if(nd)nd.style.transform="rotate("+(-90+180*frac)+"deg)";},30);
   /* the card leans toward the pointer; the needle gives a small mechanical nudge as the pointer arrives */

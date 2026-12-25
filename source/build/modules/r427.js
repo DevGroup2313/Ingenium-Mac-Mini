@@ -48,7 +48,8 @@ function tick(){make();if(!key)return;var t=tray();
   /* the key stands only where memory is in use */
   var on=!!t;if(key.hidden===on)key.hidden=!on;
   var n=count(),b=key.querySelector(".mem-count"),v=n?String(n):"";if(b&&b.textContent!==v)b.textContent=v;
-  key.setAttribute("aria-label",n?"Memories: "+n+" went with this answer":"Memories");
+  /* 8.83: the label written only when it changes (written every 1.2 seconds, it made the browser work out the page's styles again) */
+  var lab=n?"Memories: "+n+" went with this answer":"Memories";if(key.getAttribute("aria-label")!==lab)key.setAttribute("aria-label",lab);
   if(t&&t.classList.contains("mt-float"))place();}
 setInterval(tick,1200);try{tick();}catch(e){}
 window.addEventListener("resize",place);

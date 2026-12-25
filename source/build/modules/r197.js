@@ -305,11 +305,8 @@ function deskHeader(raw,st){var h={ing:"locked",v:1,__deskAt:0,theme:"day",look:
 function sealDesk(raw,st){return sealText(raw,"desk").then(function(body){var h=deskHeader(raw,st);h.body=body;return JSON.stringify(h);});}
 function sealDeskSync(raw,st){var h=deskHeader(raw,st);h.body=sealTextSync(raw,"desk");return JSON.stringify(h);}
 function openDesk(env){var h=deskHead(env);if(!h)return Promise.reject(new Error("not a sealed desk"));return openText(h.body,"desk");}
-/* 8.65: the other app's sealed desk on this computer (Phaistos's for Ingenium, Ingenium's for Phaistos), opened for Bring in your work
-   (modules/r449.js) with that app's own password or its ten words, which its header's lock record checks. Her words (21 December 2026):
-   "adding Ingenium into Phaistos' provider list and wiring that entire system in and do the same for Ingenium and add Phaistos to it as
-   a provider and everything else". This page's own keys are not touched and nothing is kept: the clear desk, and an opener for the long
-   texts its conversations name (sealed under the same key), are handed over once. */
+/* 8.65 (r449): the other app's sealed desk (Ingenium's in Phaistos, Phaistos's in Ingenium), opened once with that app's own password
+   or ten words, for Bring in your work. Nothing is kept: the secret opens the desk's key here, and the text goes to the import. */
 function openOther(env,secret){var h=deskHead(env);if(!h||!h.lock||!h.lock.kdf||!h.lock.dek)return Promise.reject(new Error("not a sealed desk"));
   if(!S())return Promise.reject(new Error("nosubtle"));var m=ENV.exec(String(h.body||""));if(!m)return Promise.reject(new Error("not sealed"));
   var pw=String(secret==null?"":secret),cw=checkWords(pw);
@@ -837,7 +834,7 @@ function lockNow(why){if(GOING||!on())return Promise.resolve(false);var busy=bus
     setTimeout(function(){try{location.reload();}catch(e){location.href=location.href;}},350);return true;});}
 function idleMs(){if(IDLE_MS!=null)return IDLE_MS;var m=REC&&typeof REC.idle==="number"?REC.idle:15;return m>0?m*60000:0;}
 function startIdle(){if(!ACT_ON){ACT_ON=true;["pointerdown","keydown","wheel","touchstart","mousemove"].forEach(function(ev){try{W_.addEventListener(ev,function(){ACT=Date.now();},{passive:true,capture:true});}catch(e){}});}
-  if(IDLE_T)clearInterval(IDLE_T);IDLE_T=setInterval(function(){var ms=idleMs();if(!ms||!on()||GOING)return;if(Date.now()-ACT>=ms)lockNow("idle");},IDLE_MS!=null?Math.max(100,Math.round(IDLE_MS/4)):15000);}
+  if(IDLE_T)clearInterval(IDLE_T);IDLE_T=(window.IngGate?IngGate.every:setInterval)(function(){var ms=idleMs();if(!ms||!on()||GOING)return;if(Date.now()-ACT>=ms)lockNow("idle");},IDLE_MS!=null?Math.max(100,Math.round(IDLE_MS/4)):15000);}
 
 /* ---------- 6.9.9 · the ways back in. Her words (3 November 2026): "I want a proper and strong and robust recovery system on Ingenium
    so that a user does not get locked out of their work ... I don't want to forget my password and 10 words and then get locked out

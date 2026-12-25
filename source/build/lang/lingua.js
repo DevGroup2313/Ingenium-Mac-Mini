@@ -39,6 +39,18 @@
   var SKIPT = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, TEXTAREA: 1, CODE: 1, PRE: 1, KBD: 1, SAMP: 1, VAR: 1, TEMPLATE: 1, IFRAME: 1, OBJECT: 1, CANVAS: 1, VIDEO: 1, AUDIO: 1, MATH: 1 };
   /* what the person wrote or chose to keep, and what a model wrote: never translated */
   var SKIPSEL = '[contenteditable]:not([contenteditable="false"]),[translate="no"],.notranslate,[data-no-lang],.cm-editor,.CodeMirror,.monaco-editor';
+  /* a page's own name (the side list and its group names, a page's title, the rooms on Home, the tour's chapters, the Display
+     panel's rows) may read otherwise than the same word elsewhere, as when a word that names a page also names a thing on another
+     page. A language that needs it holds the page's reading as "page|<the English name>" in its x; a word without one reads as it
+     always did. The place is looked up only for a word that has such a reading, so the rest of the page costs nothing more */
+  var CXSEL = '.nav-btn[data-page],.grp-label,h1.page-title,.tour-entry-chap,.hx-key,.dp-label,[data-lang-cx="page"]', CXK = false;
+  function cxOf(el) { if (typeof el === "string") return el; try { return el && el.nodeType === 1 && el.closest(CXSEL) ? "page" : ""; } catch (e) { return ""; } }
+  /* 8.75 (23 December 2026): a word that names a key may also describe something, as "Clear" empties a field on a key and is a sound's
+     level beside a slider. A language holds the key's reading as "key|<the English word>" in its x; the word reads so on a key (and in a
+     key's own tooltip or spoken name), and as it always did everywhere else. As for a page's name, the place is looked up only for a word
+     that has such a reading */
+  var KXSEL = 'button,[role="button"],[role="menuitem"],input[type="button"],input[type="submit"],input[type="reset"]', KXK = false;
+  function onKey(el) { if (typeof el === "string") return el === "key"; try { return !!(el && el.nodeType === 1 && el.closest(KXSEL)); } catch (e) { return false; } }
   /* a sentence ends at a block; any other element inside it (bold words, a link, a key, an icon, a line break) keeps its place */
   var BLOCK = { DIV: 1, P: 1, UL: 1, OL: 1, LI: 1, TABLE: 1, TBODY: 1, THEAD: 1, TFOOT: 1, TR: 1, TD: 1, TH: 1, SECTION: 1, ARTICLE: 1, HEADER: 1,
     FOOTER: 1, NAV: 1, ASIDE: 1, MAIN: 1, H1: 1, H2: 1, H3: 1, H4: 1, H5: 1, H6: 1, FORM: 1, FIELDSET: 1, DETAILS: 1, SUMMARY: 1, DL: 1, DT: 1,
@@ -56,10 +68,12 @@
   /* {w}: a person's own words in a line (a name they gave), kept exactly as written and never looked up */
   var PH = { "#": "(\\d+(?:[.,:\\u00a0\\u202f]\\d+)*)", n: "(\\d{1,3}(?:,\\d{3})*(?:\\.\\d+)?|\\d+(?:\\.\\d+)?)", s: "(.+?)", w: "(.+?)", l: "(.+?)", q: "([\\u201c\"\\u2018'][^\\u201d\"\\u2019]*[\\u201d\"\\u2019'])", d: null, t: "(\\d{1,2}:\\d{2}(?:\\s?[AaPp]\\.?[Mm]\\.?)?|\\d{1,2}\\s?[AaPp]\\.?[Mm]\\.?)" };
   function load(c) {
-    DATA = null; X = {}; G = {}; GS = []; SK = {}; PB = {}; PS = {}; PA = []; CACHE = new Map(); MISS = {};
+    DATA = null; X = {}; G = {}; GS = []; SK = {}; PB = {}; PS = {}; PA = []; CACHE = new Map(); MISS = {}; CXK = false; KXK = false;
     if (c === "en") return;
     var d = read(c); if (!d) return;
     DATA = d; X = d.x || {}; G = d.g || {};
+    CXK = Object.keys(X).some(function (k) { return k.indexOf("page|") === 0; });
+    KXK = Object.keys(X).some(function (k) { return k.indexOf("key|") === 0; });
     /* a sentence in pieces whose numbers change (a count, a size) is found by its shape, as a line is */
     GS = [];
     Object.keys(G).forEach(function (en) { if (!/\{[#n]\d*\}/.test(en)) return; var names = [];
@@ -145,6 +159,12 @@
       return it;
     });
     if (last == null || items.length < 2) return items.join(", ");
+    /* 8.69: a language may change its "and" before some sounds, as its file says ("andBefore": [[the start of the last name, the
+       word]]): Spanish writes "e" before an i sound (Clavis e Imago), Italian "ed" before an e */
+    var ab = (DATA && DATA.andBefore) || [];
+    for (var k = 0; k < ab.length; k++) {
+      try { if (new RegExp(ab[k][0]).test(items[items.length - 1])) { and = ab[k][1]; break; } } catch (e) {}
+    }
     return items.slice(0, -1).join(", ") + " " + and + " " + items[items.length - 1];
   }
   function fill(o, caps) {
@@ -154,7 +174,11 @@
       if (k === "n") r = num(v, true);
       else if (k === "d") r = date(v);
       else if (k === "t") r = time(v);
-      else if (k === "s") { var tv = look(v, 1); r = tv != null ? tv : v; }
+      else if (k === "s") { var tv = look(v, 1);
+        /* 8.70: words made of reasons joined by "; " (a web search that did not answer gives one reason for each place it asked) are read
+           reason by reason, and each one known is written in the language chosen */
+        if (tv == null && v.indexOf("; ") > 0) { var sp = v.split("; "), sk2 = false; for (var si = 0; si < sp.length; si++) { var sv = look(sp[si], 1); if (sv != null) { sp[si] = sv; sk2 = true; } } if (sk2) tv = sp.join("; "); }
+        r = tv != null ? tv : v; }
       else if (k === "l") r = list(v);
       if (/\d\}$/.test(nm)) out = out.split(nm).join(r); else out = out.replace(nm, function () { return r; });
     });
@@ -198,9 +222,11 @@
     CACHE.set(k, r);
     return r;
   }
-  function tr(s) {
+  function tr(s, cx) {
     if (CUR === "en" || !DATA) return null;
     var k = norm(s); if (!k || !/[A-Za-z]{2}/.test(k)) return null;
+    if (cx && CXK) { var rc = X["page|" + k]; if (rc != null && cxOf(cx) === "page") return appOut(rc); }
+    if (cx && KXK) { var rk = X["key|" + k]; if (rk != null && onKey(cx)) return appOut(rk); }
     if (PRE) { try { var p = norm(PRE(k)); if (p !== k) { var rp = look(p, 0); if (rp != null) return appOut(rp); k = p; } } catch (e) {} }
     var r = look(k, 0);
     if (r == null) MISS[k] = (MISS[k] || 0) + 1;
@@ -272,7 +298,7 @@
     if (skipEl(p)) return;
     var mine = MINE.get(t), en;
     if (mine !== undefined && cur === mine) en = ORIG.get(t); else { en = cur; ORIG.set(t, en); MINE.delete(t); }
-    var out = tr(en);
+    var out = tr(en, p);
     if (out == null) { if (mine !== undefined && cur === mine) { dSet(t, en); MINE.delete(t); } return; }
     var v = /^\s*/.exec(en)[0] + out + /\s*$/.exec(en)[0];
     if (v !== cur) { if (hot(t)) return; dSet(t, v); }
@@ -329,7 +355,7 @@
     var up = el.parentNode; if (up && up.nodeType === 1 && skipEl(up)) return;
     if (el.closest && el.closest('[translate="no"],.notranslate,[data-no-lang]')) return;
     var rec = AOR.get(el), mine = rec && rec[a], en = (mine && cur === mine.v) ? mine.en : cur;
-    var out = tr(en);
+    var out = tr(en, el);
     if (out == null) { if (mine && cur === mine.v) { NT.sa.call(el, a, en); delete rec[a]; } return; }
     if (out !== cur) { if (hot(el)) return; NT.sa.call(el, a, out); }
     if (!rec) { rec = {}; AOR.set(el, rec); }
@@ -361,8 +387,14 @@
     try {
       for (var i = 0; i < ms.length; i++) {
         var m = ms[i];
-        if (m.type === "childList") { for (var j = 0; j < m.addedNodes.length; j++) walk(m.addedNodes[j]); if (m.target && m.target.nodeType === 1 && m.addedNodes.length && !skipEl(m.target)) { var ch = m.target.childNodes; if (ch.length > 1) doSeg(m.target); } }
-        else if (m.type === "characterData") { var t = m.target, p = t.parentNode; if (p && p.nodeType === 1 && (SEGT.has(t) || p.childNodes.length > 1)) { SEGT.delete(t); if (!doSeg(p)) doText(t); } else doText(t); }
+        if (m.type === "childList") { for (var j = 0; j < m.addedNodes.length; j++) walk(m.addedNodes[j]); if (m.target && m.target.nodeType === 1 && m.addedNodes.length && !skipEl(m.target)) { var ch = m.target.childNodes;
+          /* a sentence in pieces is read whole; when it is not one, each text in it is read alone, as walk() does, so a word drawn
+             just before its chevron (the effort key) keeps its translation */
+          if (ch.length > 1 && !doSeg(m.target)) for (var q = 0; q < ch.length; q++) if (ch[q].nodeType === 3) doText(ch[q]); } }
+        /* 8.79: when one text of a sentence in pieces changes and the whole is not a known line, every text in it is read alone again,
+           as walk() does, and not only the one that changed: Phaistos writes its name again in one half of a help line, and until
+           now the other half went back to English (the help panel, at New to this) */
+        else if (m.type === "characterData") { var t = m.target, p = t.parentNode; if (p && p.nodeType === 1 && (SEGT.has(t) || p.childNodes.length > 1)) { SEGT.delete(t); if (!doSeg(p)) { var cc = p.childNodes; for (var q2 = 0; q2 < cc.length; q2++) if (cc[q2].nodeType === 3) doText(cc[q2]); } } else doText(t); }
         else if (m.type === "attributes") doAttr(m.target, m.attributeName);
       }
     } catch (e) {}
@@ -409,8 +441,8 @@
     info: function (c) { return known(c || CUR); },
     chosen: function () { return known(stored()) ? stored() : ""; },
     set: set,
-    t: function (s) { var r = tr(s); return r == null ? String(s) : r; },
-    has: function (s) { return tr(s) != null; },
+    t: function (s, cx) { var r = tr(s, cx); return r == null ? String(s) : r; },
+    has: function (s, cx) { return tr(s, cx) != null; },
     en: function (n) { return n ? (n.nodeType === 3 ? enOf(n) : enText(n)) : ""; },
     loc: function () { var L = known(CUR); return (L && L.l) || "en-GB"; },
     date: function (v) { return date(v); }, time: function (v) { return time(v); }, num: function (v) { return num(String(v), true); },

@@ -1,7 +1,7 @@
 """The owner's licence, version 3 (25 October 2026), for each of the owner's apps, from one text.
 
     python3 -I make_licence.py            writes LICENCE_<app>.txt beside this file for each app in APPS (Ingenium, the Forge,
-                                          Phaistos, Nexus and Clavis)
+                                          Phaistos, Lares and Clavis)
     python3 -I make_licence.py check      fails if any file differs from what this script writes
 
 The owner's words (24 October 2026): "The license and permission needs to be better written and better formatted and made
@@ -29,7 +29,7 @@ APPS = {
     "phaistos": {"name": "Phaistos", "file": "LICENCE_phaistos.txt",
                  "parts": "its guide, tour and help",
                  "made": "your own writing and code", "made_long": "their own writing, documents, data and code"},
-    "nexus": {"name": "Nexus", "file": "LICENCE_nexus.txt",
+    "lares": {"name": "Lares", "file": "LICENCE_lares.txt",
               "parts": "its guide, tour and help",
               "made": "your own files, backups, records and business papers",
               "made_long": "their own files, backups, records, business papers and data",

@@ -223,7 +223,8 @@ check(r.get("ok") and j["ok"] and j["n"] == 8 and j["N"] == 8 and j["out"].endsw
       and os.path.isfile(j["out"]), "a render: its samples read line by line, the picture kept beside the scene", (r, j))
 check(not g["_tools_show_847"]("/etc/passwd").get("ok"), "only a picture Opes made can be shown")
 log = g["_tools_read_847"]("opes_log.json", [])
-check(log and log[0]["title"] == "Rendered My scene", "the render is written in Opes's log", log[:1])
+# 8.66: with two Blenders kept (Blender 4.5 LTS beside Blender 5.3) the log also names the Blender that rendered
+check(log and re.fullmatch(r"Rendered My scene( with Blender [0-9.]+)?", log[0]["title"]), "the render is written in Opes's log", log[:1])
 g["_tools_ask_blend_847"] = lambda win: os.path.join(d, "notes.txt")
 check(g["_tools_render_847"](None, {}).get("why", "").startswith("that is not a Blender scene"), "only a .blend is rendered")
 g["_tools_ask_blend_847"] = lambda win: None

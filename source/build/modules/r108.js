@@ -943,7 +943,7 @@ function ensureRun(k,j){var f=runFor(k,j.depth),old=staleRun(k,j.depth);
 function readRun(run){if(run.status==="done")return Promise.resolve();
   if(job()&&(job().readModelId||job().modelId)&&!run.modelId)run.modelId=job().readModelId||job().modelId;
   return new Promise(function(res,rej){lxStart(run.id);var waited=0;
-    var t=setInterval(function(){waited++;if(LX.busy&&LX.runId===run.id)return;if(run.status==="done"){clearInterval(t);res();return;}
+    var t=(window.IngGate?IngGate.every:setInterval)(function(){waited++;if(LX.busy&&LX.runId===run.id)return;if(run.status==="done"){clearInterval(t);res();return;}
       if(LX.yielded===run.id&&!LX.stop)return;  /* paused for a message in the chat: it carries on by itself */
       if(LX.busy)return;clearInterval(t);rej(run.status==="error"?new Error(run.err||"stopped by an error"):stopErr());},700);});}
 function r7Run(){var j=job();if(!j||R7.running)return;if(LX.busy){ingToast("Lector is busy. Wait a moment.");return;}
@@ -1676,6 +1676,8 @@ function wireFrame(){var U=L7().ui;wireFolds();wireZoom();
   if(typeof ResizeObserver==="function"){var ro=new ResizeObserver(layoutSoon);ro.observe(root);}
   watchFollow();}
 window.addEventListener("resize",layoutSoon);
+/* 8.69: a new language gives the keys new widths (lang/lingua.js says so with the event ing-lang): the thumbs follow at once */
+window.addEventListener("ing-lang",layoutSoon);
 /* the theme changes the seals' faces; 6.1: whether or not Lector is open at the time, so it is never seen in the other look */
 try{new MutationObserver(function(){if($("lx7")){paintBrief();paintDoc();}}).observe(document.body,{attributes:true,attributeFilter:["data-theme"]});}catch(e){}
 

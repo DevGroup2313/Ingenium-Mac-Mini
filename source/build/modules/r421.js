@@ -50,7 +50,7 @@ D.addEventListener("pointerup",function(){var s=HELD;HELD=null;if(!s)return;s.cl
 D.addEventListener("pointercancel",function(){if(HELD)HELD.classList.remove("down");HELD=null;},{passive:true,capture:true});
 D.addEventListener("keydown",function(e){var s=e.target;if(!(s&&s.id==="fbWhSeal"&&s.classList.contains("f-key")))return;if((e.key==="Enter"||e.key===" ")&&!e.repeat){e.preventDefault();play(s,false);}},true);
 /* Fabrica draws the head again for each app it opens: the logo it draws is made a key each time */
-(function watch(n){var w=D.getElementById("fbWork");if(!w){if(n<480)setTimeout(function(){watch(n+1);},500);return;}dress();
+(function watch(n){var w=D.getElementById("fbWork");if(!w){if(n<480)(window.IngGate?IngGate.later:setTimeout)(function(){watch(n+1);},500);return;}dress();
   try{new MutationObserver(function(){dress();}).observe(w,{childList:true,subtree:true});}catch(e){}})(0);
 W.IngFabricaLogoKey={play:function(h){play(seal(),!!h);}};
 try{window.__ingParts["p421"]="running";}catch(_){}

@@ -309,7 +309,7 @@ function watch(){var fb=$("fb");if(!fb||fb.__r315)return false;fb.__r315=1;
   try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var t=ms[i].target;if(BAR&&(BAR.contains(t)||t===BAR))continue;if(NEXT&&(NEXT.contains(t)||t===NEXT))continue;if(t.closest&&t.closest(".r315-lesson,.r315-n"))continue;if(t.classList&&t.classList.contains("fr-room")&&[].every.call(ms[i].addedNodes,function(n){return n.classList&&n.classList.contains("r315-n");})&&[].every.call(ms[i].removedNodes,function(n){return n.classList&&n.classList.contains("r315-n");}))continue;paintSoon();var rm=room(),v=view();if(rm&&v)learn(rm+"/"+v);return;}}).observe(fb,{childList:true,subtree:true});}catch(e){}
   paint();return true;}
 var og=W.go;if(typeof og==="function")W.go=function(p){var r=og.apply(this,arguments);try{if(p==="fabrica")setTimeout(function(){watch();paint();},60);else closeAll();}catch(e){}return r;};
-function boot(){if(!watch())setTimeout(boot,1500);}
+function boot(){if(!watch())(window.IngGate?IngGate.later:setTimeout)(boot,1500);}
 if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",function(){setTimeout(boot,0);});else setTimeout(boot,0);
 W.IngFabricaWay={paint:paint,palette:palette,map:map,keys:keys,close:closeAll,next:nextStep,counts:counts,learned:function(){return Object.keys(LEARNED);},total:TOTAL,teach:function(on){if(on!=null){TEACH=!!on;try{localStorage.setItem(TK,TEACH?"1":"0");}catch(e){}paint();}return TEACH;}};
 })();

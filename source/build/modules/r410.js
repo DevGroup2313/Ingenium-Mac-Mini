@@ -327,9 +327,11 @@ D.addEventListener("click",function(e){try{var t=e.target&&e.target.closest?e.ta
    computer, 12 on a phone or tablet, or the window not in use), and at once when she comes back */
 var LT=0,LN=0;
 function resting(){try{return !!(W.IngStill&&W.IngStill.on());}catch(e){return false;}}
-function pace(){return WAS?(resting()?2000:250):(W.__ingReady===true&&!W.__ingLocked&&LN>40?2000:400);}
+/* 8.88 (heat, at its root): at rest every 30 seconds, the welcome up or not (it was every two seconds for ever once the welcome
+   was closed); a door that opens at rest (the idle lock) is answered at once by the watch on the door below */
+function pace(){return resting()?30000:(WAS?250:(W.__ingReady===true&&!W.__ingLocked&&LN>40?2000:400));}
 function arm(ms){if(LT)clearTimeout(LT);LT=setTimeout(run,ms);}
-function run(){LT=0;LN++;try{tick();}catch(e){warn(e);}arm(pace());if(WAS&&resting())try{W.IngStill.wake(back);}catch(e){}}
+function run(){LT=0;LN++;try{tick();}catch(e){warn(e);}arm(pace());if(resting())try{W.IngStill.wake(back);}catch(e){}}
 function back(){arm(0);}
 function fast(){if(WAS&&!resting())arm(250);}
 (function watch(){var d=$("introDoor");if(!d){setTimeout(watch,400);return;}try{new MutationObserver(function(){try{tick();}catch(e){warn(e);}if(WAS)fast();}).observe(d,{attributes:true,attributeFilter:["hidden"]});}catch(e){warn(e);}if(WAS)fast();})();

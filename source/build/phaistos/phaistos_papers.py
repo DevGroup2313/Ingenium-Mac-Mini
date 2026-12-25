@@ -112,19 +112,90 @@ STREET = """
     toned and made smaller for the web):
       textures: Clay Plaster, Clay Block Wall and Red Sandstone Pavement by
         Amal Kumar; Cracked Concrete Wall by Dimitrios Savva, with Rico
-        Cilliers; Brown Planks 03 and Dry Ground Rocks by Rob Tuytel; Palm
-        Bark, Forest Ground 06 and Leafy Grass by Charlotte Baglioni;
-      trees: Island Tree 01 and Island Tree 02 by Rob Tuytel and Rico
-        Cilliers; Othonna Cerarioides and Searsia Burchellii by James Ray
-        Cock and Jenelle van Heerden;
+        Cilliers; Brown Planks 03 and Dry Ground Rocks by Rob Tuytel;
+        Forest Ground 06 and Leafy Grass by Charlotte Baglioni;
+      the bushes: Searsia Burchellii by James Ray Cock and Jenelle van
+        Heerden;
       the sky: Kloofendal 48d Partly Cloudy (Pure Sky) by Greg Zaal, its
         sky edited by Jarod Guest. Its clouds are cut from its blue and
         drift over a clear sky.
     CC0 asks for no credit; it is given all the same, with thanks.
 
+    The palms: "Realistic HD Date palm (16/78)" by PlantCatalog, on
+      Sketchfab, https://sketchfab.com/3d-models/realistic-hd-date-palm-1678-2f34e3f54bef40eb8d94ca6507c2f822
+      (PlantCatalog: https://sketchfab.com/PlantCatalog), under the
+      Creative Commons Attribution 4.0 International licence (CC BY 4.0,
+      https://creativecommons.org/licenses/by/4.0/). It was changed: its
+      trunk made anew, round, after the model's own girth, and set to four
+      heights; its crown kept in three copies with fewer faces for the
+      distance (in the two farther copies each leaflet one flat, wider
+      piece); its pictures made smaller; and it sways in the wind. As its
+      author asks: This work is based on "Realistic HD Date palm (16/78)"
+      (https://sketchfab.com/3d-models/realistic-hd-date-palm-1678-2f34e3f54bef40eb8d94ca6507c2f822)
+      by PlantCatalog (https://sketchfab.com/PlantCatalog) licensed under
+      CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/).
+
+    The trees of the Hanging Gardens: four models by PlantCatalog, on
+      Sketchfab (PlantCatalog: https://sketchfab.com/PlantCatalog), each
+      under the Creative Commons Attribution 4.0 International licence
+      (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/):
+        "Realistic HD French tamarisk (15/20)",
+          https://sketchfab.com/3d-models/realistic-hd-french-tamarisk-1520-8b947e2199d44b148238bb7d7b13961c
+        "Realistic HD French tamarisk (20/20)",
+          https://sketchfab.com/3d-models/realistic-hd-french-tamarisk-2020-22a1d762dbb048b6b8d2221d6635b298
+        "Realistic HD Lombardy poplar (2/75)",
+          https://sketchfab.com/3d-models/realistic-hd-lombardy-poplar-275-538e02e6536e431d8a0fc9b764a4157d
+        "Realistic HD Black poplar (2/105)",
+          https://sketchfab.com/3d-models/realistic-hd-black-poplar-2105-645ca858c68d4bd589fa1f274dc315f2
+      They were changed: each leaf or spray made a flat card of its own,
+      fewer of them drawn further off; their bark made lighter in three
+      levels; their leaf pictures set side by side in one picture for each
+      kind, made smaller and their colour turned a little; their heights
+      set for the city; and they sway in the wind. As their author asks:
+      This work is based on "Realistic HD French tamarisk (15/20)"
+      (https://sketchfab.com/3d-models/realistic-hd-french-tamarisk-1520-8b947e2199d44b148238bb7d7b13961c)
+      by PlantCatalog (https://sketchfab.com/PlantCatalog) licensed under
+      CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/).
+      This work is based on "Realistic HD French tamarisk (20/20)"
+      (https://sketchfab.com/3d-models/realistic-hd-french-tamarisk-2020-22a1d762dbb048b6b8d2221d6635b298)
+      by PlantCatalog (https://sketchfab.com/PlantCatalog) licensed under
+      CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/).
+      This work is based on "Realistic HD Lombardy poplar (2/75)"
+      (https://sketchfab.com/3d-models/realistic-hd-lombardy-poplar-275-538e02e6536e431d8a0fc9b764a4157d)
+      by PlantCatalog (https://sketchfab.com/PlantCatalog) licensed under
+      CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/).
+      This work is based on "Realistic HD Black poplar (2/105)"
+      (https://sketchfab.com/3d-models/realistic-hd-black-poplar-2105-645ca858c68d4bd589fa1f274dc315f2)
+      by PlantCatalog (https://sketchfab.com/PlantCatalog) licensed under
+      CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/).
+
+    The sky by Night, as it stood over Babylon about 575 BC:
+      the stars: each a star of the Yale Bright Star Catalogue, 5th revised
+        edition (D. Hoffleit and W. H. Warren Jr., 1991), as the
+        Harvard-Smithsonian Center for Astrophysics's Telescope Data Center
+        gives it (http://tdc-www.harvard.edu/catalogs/bsc5.html), each
+        moved to where it stood then;
+      the Milky Way: from NASA's Scientific Visualization Studio, "Deep
+        Star Maps 2020" (its Milky Way background), visualizations by Ernie
+        Wright (USRA), https://svs.gsfc.nasa.gov/4851, made from the
+        Hipparcos-2, Tycho-2 and Gaia Data Release 2 (ESA) star catalogues,
+        with help from the Yale Bright Star Catalogue, UCAC3 and XHIP;
+      the moon: from NASA's Scientific Visualization Studio, "CGI Moon
+        Kit", by Ernie Wright (USRA), with Noah Petro (NASA/GSFC),
+        https://svs.gsfc.nasa.gov/4720, its colour map made from the
+        Lunar Reconnaissance Orbiter Camera's wide-angle pictures (LROC,
+        NASA and Arizona State University).
+      NASA is acknowledged as the source, as NASA's media guidelines ask
+      (https://www.nasa.gov/nasa-brand-center/images-and-media/). All three
+      were changed: turned and set for the city's sky and made smaller.
+
 (Number 18 was added in Phaistos 3.47, 17 December 2026, for the street of
 Babylon, and written anew in Phaistos 3.55, 19 December 2026, for the whole
-city that took the street's place in Phaistos 3.54. The city carries none
+city that took the street's place in Phaistos 3.54. The palms and the sky
+by Night were added to the city on 23 December 2026, and Palm Bark, no
+longer carried, taken out. The trees of the Hanging Gardens were added in
+Phaistos 3.78, 24 December 2026, and Island Tree 01, Island Tree 02 and
+Othonna Cerarioides, no longer carried, taken out. The city carries none
 of the street's head scans, bodies or passages.)"""
 
 
@@ -147,6 +218,34 @@ def quiet_pictures(src):
     b = L[i:j]
     while b and not b[-1].strip():
         b.pop()
+    # 3.57 (21 December 2026): the clouds' sky named as Phaistos numbers the street (18), as the repositories' notices have said since
+    sky = [k for k, l in enumerate(b) if l == "      the street of Babylon's). Only its clouds are carried, as one grey"]
+    if len(sky) != 1:
+        sys.exit("phaistos_papers: the clouds' line in the Quiet Screen's pictures is not as expected")
+    b[sky[0]] = "      Babylon's, in 18 above). Only its clouds are carried, as one grey"
+    return b
+
+
+def quiet_visit(src):
+    """3.61: La Citadelle up close, the Quiet Screen's visit, whose pictures phaistos.html carries (kept beside it in the repositories):
+    the source's own entries, word for word, from the first under its heading to the note that closes it, the SRTM's number said
+    as Phaistos numbers it (19, not the source's 23)."""
+    L = src.split("\n")
+    hits = [i for i, l in enumerate(L) if l.startswith("24. La Citadelle up close, the Quiet Screen's visit")]
+    if len(hits) != 1:
+        sys.exit("phaistos_papers: La Citadelle's visit was found %d times in %s" % (len(hits), SRC))
+    i = hits[0]
+    while i < len(L) and not L[i].startswith("    The ground's heights:"):
+        i += 1
+    j = i
+    while j < len(L) and not L[j].startswith("(Number 24 was added"):
+        j += 1
+    if i >= len(L) or j >= len(L) or L[i] != "    The ground's heights: NASA's SRTM, as in number 23.":
+        sys.exit("phaistos_papers: La Citadelle's visit is not as expected")
+    b = L[i:j]
+    while b and not b[-1].strip():
+        b.pop()
+    b[0] = "    The ground's heights: NASA's SRTM, as in number 19."
     return b
 
 
@@ -227,7 +326,16 @@ def notices():
     # 3.55 (19 December 2026): the Quiet Screen's gull (CC BY 4.0), filmed falls and mountain, which phaistos.html carries
     parts.append(head(19, "The Quiet Screen's pictures made from the work of others (inside phaistos.html, with the "
                           "Quiet Screen):") + "\n" + "\n".join(quiet_pictures(src))
-                 + "\n\n(Number 19 was added in Phaistos 3.55, 19 December 2026.)")
+                 + "\n\n(Number 19 was added in Phaistos 3.55, 19 December 2026; its clouds in\nPhaistos 3.57, 21 December 2026.)")
+    # 3.61 (22 December 2026): La Citadelle up close, the Quiet Screen's visit: its two pictures, by Day and by Night, which Phaistos
+    # carries beside its page, their faint cool tint moved off purple's hues to the blue beside them (visit_blue.py)
+    parts.append(head(20, "La Citadelle up close, the Quiet Screen's visit (carried with phaistos.html, kept beside it in "
+                          "these repositories as carried-ing-scene-citadelle.txt, and opened from the Quiet Screen's Visit "
+                          "La Citadelle key): two pictures of the fortress on its mountain, by Day and by Night, made for "
+                          "this app with Blender's path tracer (Blender was used as a tool only; nothing of it is carried), "
+                          "their faint cool tint moved from purple's hues to the blue beside them, and a map of where the "
+                          "wind bends its plants. They were made from:") + "\n" + "\n".join(quiet_visit(src))
+                 + "\n\n(Number 20 was added in Phaistos 3.61, 22 December 2026.)")
     text = base + "\n\n" + "\n\n".join(parts) + "\n"
     # the same length, so the licence blocks keep their lines: "Ingenium uses it under" becomes "Phaistos uses it under"
     text = text.replace("Ingenium uses it", "Phaistos uses it")

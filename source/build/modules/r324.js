@@ -71,7 +71,7 @@ var FRULE='@layer ing-rest{*:not(.ing-done),*:not(.ing-done-b)::before,*:not(.in
 function eachFrame(doc,fn,depth){depth=depth|0;if(depth>3)return;var l;try{l=doc.querySelectorAll("iframe,frame");}catch(e){return;}
   for(var i=0;i<l.length;i++){var d=null;try{d=l[i].contentDocument;}catch(e){}if(d&&d.documentElement){try{fn(d);}catch(e){}eachFrame(d,fn,depth+1);}}}
 function dressFrame(d){if(d.__ingStill)return;d.__ingStill={on:0,marks:[],sheet:null,el:null};
-  ["pointerdown","pointermove","keydown","wheel","touchstart","input","focusin","scroll"].forEach(function(k){d.addEventListener(k,touched,{capture:true,passive:true});});
+  ["pointerdown","pointermove","keydown","wheel","touchstart","input","focusin","scroll","click"].forEach(function(k){d.addEventListener(k,touched,{capture:true,passive:true});});
   d.addEventListener("load",loaded,true);}
 function restFrame(d,on){var s=d.__ingStill;if(!s||!!s.on===on)return;s.on=on?1:0;
   if(on){try{d.getAnimations().forEach(function(a){var ef=a.effect,t=ef&&ef.target;if(!t||!t.classList||!a.animationName||a.playState!=="finished")return;
@@ -90,6 +90,10 @@ function loaded(e){var f=e.target;if(!f||(f.tagName!=="IFRAME"&&f.tagName!=="FRA
 D.addEventListener("load",loaded,true);
 function frames(on){eachFrame(D,function(d){dressFrame(d);restFrame(d,on);});}
 function set(on){if(on===ON)return;ON=on;if(on){markEnded();holdScripted();}try{D.body.classList.toggle("ing-rest",on);}catch(e){}
+  /* 8.88 (heat, at its root): the timers rest with the page (IngGate, boot/gate.js, the page's first script): while it rests, every
+     repeating timer under a minute not kept runs once every 30 seconds, all together; at the first touch each is back on its own clock
+     before anything else wakes */
+  try{if(W.IngGate)W.IngGate.rest(on);}catch(e){}
   try{frames(on);}catch(e){}
   if(!on){freeScripted();repaint();}
   if(!on){var w=WAKE;WAKE=[];w.forEach(function(f){try{f();}catch(e){}});try{W.dispatchEvent(new CustomEvent("ing-wake"));}catch(e){}}}
@@ -97,7 +101,11 @@ function check(){T=0;if(ON)return;try{eachFrame(D,dressFrame);}catch(e){}var idl
   if(away()||idle>=AFTER){if(busy()){T=setTimeout(check,2000);return;}set(true);return;}
   T=setTimeout(check,Math.max(500,AFTER-idle+50));}
 function touched(){LAST=performance.now();if(ON)set(false);if(!T)T=setTimeout(check,AFTER+50);}
-["pointerdown","pointermove","keydown","wheel","touchstart","input","focusin"].forEach(function(k){D.addEventListener(k,touched,{capture:true,passive:true});});
+/* 8.81: a click wakes the page as a touch does. A click can come alone, with no touch, key or movement of the pointer before it (a
+   screen reader or Switch Control activating a key sends only the click); the page it opened entered while rest still held its
+   entrance (a fade from nothing) at the first frame, and stayed blank until the pointer moved. The click is heard before it reaches
+   its key (capture), so the page that opens enters as it should. Phaistos has woken on a click since its 3.76. */
+["pointerdown","pointermove","keydown","wheel","touchstart","input","focusin","click"].forEach(function(k){D.addEventListener(k,touched,{capture:true,passive:true});});
 D.addEventListener("scroll",touched,{capture:true,passive:true});
 D.addEventListener("visibilitychange",function(){if(D.hidden){clearTimeout(T);T=0;check();}else{touched();repaint();}});
 W.addEventListener("pageshow",repaint);

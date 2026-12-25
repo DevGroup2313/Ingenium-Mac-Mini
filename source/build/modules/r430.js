@@ -80,18 +80,29 @@ function onload(){if(!frame)return;var cw=null;try{cw=frame.contentWindow;if(!cw
   if(pend){var q=pend;pend=null;search(q);}}
 /* what the browser lends Clavis: its links to a tab here, and the app's Day or Night (Clavis's own bridge, as on its tablet) */
 function out(u){var b=B();return !!(b&&b.openFrom&&b.openFrom(u));}
+/* Clavis 208 (23 December 2026): Travel opens fare sites, airlines and trains in private tabs, which keep nothing; here, in the
+   browser's own private tabs, where its tab host has them. Clavis asks through its bridge (browsePrivate, canPrivate), as on its tablet. */
+function canPriv(){var b=B();try{return !!(b&&typeof b.canPrivate==="function"&&b.canPrivate());}catch(e){return false;}}
+function outP(u){var b=B();return canPriv()&&!!(b.openFrom&&b.openFrom(u,{private:true}));}
 function lend(cw){
   /* the computer app's own bridge is the browser's alone: Clavis in its frame never greets the app's tab host itself (it would open a
      browser of its own inside this one); it lends its links to this one instead. Done as the frame's page finishes opening, before
      Clavis's own greeting runs (Clavis src/tabs.js waits for its load, then a moment) */
   try{delete cw.pywebview;}catch(e){}try{Object.defineProperty(cw,"pywebview",{configurable:false,get:function(){return undefined;},set:function(){}});}catch(e){}
-  try{cw.CarpeNative={browse:function(u){return out(u);},openUrl:function(u){out(u);},isNight:function(){return night();}};}catch(e){}
+  try{cw.CarpeNative={browse:function(u){return out(u);},browsePrivate:function(u){return outP(u);},canPrivate:function(){return canPriv();},openUrl:function(u){out(u);},isNight:function(){return night();}};}catch(e){}
   /* every link to another site, wherever Clavis draws it, comes to a tab of the browser, whatever Clavis's own build does with it (a copy
      older than Clavis 139 opened its links in place), and so does a page Clavis would open in a window of its own */
   try{cw.document.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0)return;var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a||a.hasAttribute("download"))return;
-      var href=a.getAttribute("href")||"";if(!/^https?:\/\//i.test(href))return;e.preventDefault();e.stopPropagation();out(href);},true);}catch(e){}
+      var href=a.getAttribute("href")||"";if(!/^https?:\/\//i.test(href))return;e.preventDefault();e.stopPropagation();if(a.getAttribute("data-private")==="1"&&outP(href))return;out(href);},true);}catch(e){}
   try{cw.open=function(u){if(u&&/^https?:\/\//i.test(String(u)))out(String(u));return null;};}catch(e){}
-  try{var f=cw.document.getElementById("fabs");if(f)f.style.setProperty("display","none","important");}catch(e){}
+  /* after 8.84, her words (24 December 2026): "I just want them temporarily hidden when Clavis is opened inside of one of my other apps
+     ... since they already have their own side emoji buttons ... I want them fully present inside of the Clavis app and all of its
+     pages and browsers as long as there is no conflict. The hosting app's main side emoji buttons should always take precedence."
+     Here the app's own side keys always stand beside Clavis's frame (8.27), so Clavis's are set aside, in this frame alone: its column
+     (#fabs) and its float key (#fab-float, which Clavis adds once one of its apps is open on its desk), by one rule of style in the
+     frame's own page, which holds for whatever Clavis draws later. Until now only the column was set aside, by its own style as it
+     stood when the frame opened, so the float key still stood among the app's keys. Clavis's own apps keep all their keys. */
+  try{var cd=cw.document;if(!cd.getElementById("ing-host-side")){var hs=cd.createElement("style");hs.id="ing-host-side";hs.textContent="#fabs,#fab-float{display:none!important}";(cd.head||cd.documentElement).appendChild(hs);}}catch(e){}
   own(cw);dress();}
 /* Phaistos speaks of no other app (her words, 28 November 2026: "I don't want any mention of Ingenium"): inside Phaistos, the few places
    Clavis's own page names Ingenium (its About, its focus clock, its sealing) name Phaistos, which has each of them too */
@@ -107,8 +118,10 @@ function dress(){if(state!=="ready"||!frame)return;try{var L=frame.contentWindow
   /* held for this visit only, as Clavis's own Day and Night key holds it: Clavis opened on its own still follows its own setting */
   L.S.dress=night()?"night":"day";L.S.dressHold=1;if(typeof L.dress==="function")L.dress();if(typeof L.emit==="function")L.emit("settings","dress");
   /* 8.36: Clavis speaks the language the app is shown in (lang/lingua.js) when it knows it (English, French, Haitian Creole): given once
-     to each frame and again when the app's language changes, so a theme change never undoes a language chosen in Clavis itself */
-  var g="";try{g=W.IngLang&&IngLang.lang?IngLang.lang():"";}catch(_){}if((g==="en"||g==="fr"||g==="ht")&&frame.__ingLang!==g){frame.__ingLang=g;if(typeof L.lang==="function"&&L.lang()!==g&&L.ui&&typeof L.ui.setLang==="function")L.ui.setLang(g);}}catch(e){}}
+     to each frame and again when the app's language changes, so a theme change never undoes a language chosen in Clavis itself.
+     8.69: in a language Clavis does not speak yet (Spanish, Portuguese, Italian, Dutch, German) it speaks English, so it never stays in
+     the language the app was shown in before */
+  var g="";try{g=W.IngLang&&IngLang.lang?IngLang.lang():"";}catch(_){}if(g&&g!=="en"&&g!=="fr"&&g!=="ht")g="en";if(g&&frame.__ingLang!==g){frame.__ingLang=g;if(typeof L.lang==="function"&&L.lang()!==g&&L.ui&&typeof L.ui.setLang==="function")L.ui.setLang(g);}}catch(e){}}
 W.addEventListener("ing-lang",function(){dress();});
 function search(q){if(!frame)return;try{var L=frame.contentWindow.LV;if(L&&L.ui&&typeof L.ui.submit==="function"){L.ui.submit(q);return;}
     if(L&&typeof L.go==="function"){L.go("search",{q:q,m:"everyday"});return;}}catch(e){}

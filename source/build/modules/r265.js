@@ -194,7 +194,7 @@ function make(mk){if(mk.__r265)return;mk.__r265=1;
   mk.addEventListener("drop",function(e){mk.classList.remove("nl-drop");var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(!f)return;e.preventDefault();usePicture(mk,f);});}
 function all(){try{[].forEach.call(D.querySelectorAll("#fb .f-new-prev .f-ls.mark"),make);}catch(e){}}
 var tries=0;
-function boot(){var fb=D.getElementById("fb");if(!fb){if(++tries<200)setTimeout(boot,700);return;}if(fb.__r265)return;fb.__r265=1;all();
+function boot(){var fb=D.getElementById("fb");if(!fb){if(++tries<200)(window.IngGate?IngGate.later:setTimeout)(boot,700);return;}if(fb.__r265)return;fb.__r265=1;all();
   try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){if(ms[i].addedNodes&&ms[i].addedNodes.length){all();return;}}}).observe(fb,{childList:true,subtree:true});}catch(e){}}
 if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",boot);else boot();
 W.IngNewLogo={compose:compose,picture:function(mk){return mk&&mk.__pic||null;},use:usePicture,set:setPicture,press:press,square:square,

@@ -444,7 +444,8 @@ function find(){var c=$("cloudCard");if(c&&c.closest&&c.closest("#page-memoria")
 /* the room's tab opened again: it rises again */
 D.addEventListener("pointerdown",function(){var c=$("cloudCard");if(c)c.classList.remove("mr-pd");},true);
 D.addEventListener("click",function(e){var t=e.target&&e.target.closest&&e.target.closest("#page-memoria .fxp-tab");if(t){ROSE=false;setTimeout(soon,30);}},true);
-(function wait(n){find();if(!CARD||n<400)setTimeout(function(){wait(n+1);},CARD?3000:800);})(0);
+/* 8.88: the look for the card waits while Ingenium rests (IngGate.later), and goes on at the first touch */
+(function wait(n){find();if(!CARD||n<400)(window.IngGate?IngGate.later:setTimeout)(function(){wait(n+1);},CARD?3000:800);})(0);
 W.IngCloudRoom={arrange:arrange};
 try{window.__ingParts["p409"]="running";}catch(_){}
 })();

@@ -13,7 +13,7 @@ const [URL_, OUT] = process.argv.slice(2);
   const views = JSON.parse(process.env.VIEWS || '[]');
   for (const v of views) {
     await p.evaluate(l => window.__urbs.look(l), v.look || 'day');
-    await p.evaluate(v => window.__urbs.go({ name: v.name, x: v.x, z: v.z, yaw: v.yaw || 0, pitch: v.pitch || 0 }), v);
+    await p.evaluate(v => window.__urbs.go({ name: v.name, x: v.x, z: v.z, yaw: v.yaw || 0, pitch: v.pitch || 0, fov: v.fov || 0 }), v);
     await p.waitForTimeout(v.wait || 2500);
     await p.screenshot({ path: `${OUT}/${v.name}.png` });
     console.log(v.name, JSON.stringify(await p.evaluate(() => window.__urbs.state())));

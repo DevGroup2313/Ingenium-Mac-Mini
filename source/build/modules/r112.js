@@ -1443,6 +1443,8 @@ install();
 try{var og=go;go=function(p){var r=og.apply(this,arguments);try{document.body.classList.toggle("fb-on",p==="fabrica");/* R123: on a narrow screen Fabrica always opens on Your apps (the owner's word); choosing an app moves to its work */
     if(p==="fabrica"){S.panel="apps";if(one())setPanel("apps");S.home=false;S.seenSel=FBS().sel;render();setTimeout(fit,120);}}catch(e){try{console.error("R112",e);}catch(_){}}return r;};window.go=go;}catch(e){}
 window.addEventListener("resize",function(){if($("fb"))layoutSoon();});
+/* 8.69: a new language gives the keys new widths (lang/lingua.js says so with the event ing-lang): the thumbs follow at once */
+window.addEventListener("ing-lang",function(){if($("fb"))layoutSoon();});
 try{new MutationObserver(function(){if($("fb")&&$("page-fabrica").classList.contains("active"))paint();}).observe(document.body,{attributes:true,attributeFilter:["data-theme"]});}catch(e){}
 /* the engine's author line: her name on every version */
 try{var nm=(state&&state.profile&&state.profile.name)||(state&&state.userName)||"";if(nm)IngRepo.setAuthor({name:nm});}catch(e){}

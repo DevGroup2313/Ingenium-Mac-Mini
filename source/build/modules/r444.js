@@ -14,8 +14,14 @@
    modules/r441.js, whose own key and list are unchanged). The press sounds as the app's keys do, and the change is confirmed as the app
    confirms a choice.
    Also in 8.45 (found while this was made): a press on the door's empty sky no longer reaches the app hidden beneath it (a press at the
-   sky's left opened Vesta behind the door): modules/r410.js lets the stage take those presses. */
-
+   sky's left opened Vesta behind the door): modules/r410.js lets the stage take those presses.
+   ============ THE DOORS OPEN THE LIST (23 December 2026) ============
+   Her words (23 December 2026): "I want the introduction doors for Ingenium and Phaistos to have the language drop down panel instead of
+   just having the flags change when I click on it. It needs to become more seamless and not have non-English speakers taking ages to
+   continously keep on clicking until they find their spoken language." So her words of 9 December give way: the flag stays where it was
+   (beside the lock in the door card's corner, and in the head of the terms), and a press opens the top bar's own list (modules/r441.js),
+   which rises from the door's corner, or drops from the terms' head, with every language at once in its own words. The flag no longer
+   steps to the next language; it turns like a coin once a language is chosen. */
 /* ---------- the flag in the door card's left corner, beside the lock ---------- */
 #introDoor .intro-lockpill .ing-dl-seg{display:inline-flex;align-items:center;justify-content:center;padding:0 6px;perspective:120px}
 #introDoor .intro-lockpill .ing-dl-seg .ing-flag{width:19px;height:13px;border-radius:2.5px}
@@ -26,16 +32,7 @@ body.dl-tg-up #introDoor .intro-lockpill .ing-dl-seg{display:none}
   margin:0;padding:8px 11px;line-height:0;perspective:140px}
 .tg-veil .tg .ing-dl-tg .ing-flag{width:24px;height:16px;border-radius:3px}
 @media (max-width:520px){.tg-veil .tg .ing-dl-tg{top:16px;right:16px}}
-
-/* ---------- the flag itself: it lifts under the pointer, and turns like a coin to the next language ---------- */
-.ing-dl-key .ing-flag{transition:transform .3s cubic-bezier(.34,1.35,.64,1);backface-visibility:hidden}
-.ing-dl-key:hover .ing-flag{transform:translateY(-1px) scale(1.08)}
-.ing-dl-key:active .ing-flag{transform:translateY(.5px) scale(.96)}
-.ing-dl-key.dl-turn .ing-flag{animation:dlTurn .44s cubic-bezier(.3,.7,.3,1)}
-@keyframes dlTurn{0%{transform:rotateY(0deg) scale(1)}44%{transform:rotateY(88deg) scale(.92)}56%{transform:rotateY(-88deg) scale(.92)}100%{transform:rotateY(0deg) scale(1)}}
-@media (prefers-reduced-motion:reduce){.ing-dl-key .ing-flag{transition:none}.ing-dl-key.dl-turn .ing-flag{animation:none}}
-body[data-motion="minimal"] .ing-dl-key .ing-flag{transition:none}
-body[data-motion="minimal"] .ing-dl-key.dl-turn .ing-flag{animation:none}
+/* (the flag's lift, press and coin turn are every flag key's own: modules/r441.js) */
 </style>
 <script>
 (function r444(){"use strict";
@@ -44,31 +41,15 @@ var L=W.IngLang;if(!L||typeof L.langs!=="function")return;
 function T(s){try{return L.t(s);}catch(e){return s;}}
 function snd(r,o){try{if(W.IngSound&&IngSound.play)IngSound.play(r,o||{});}catch(e){}}
 function info(c){return L.info(c)||{c:c,n:c,e:c,h:c};}
-var GLOBE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.9 5.2 3.9 8.5s-1.3 6.1-3.9 8.5c-2.6-2.4-3.9-5.2-3.9-8.5s1.3-6.1 3.9-8.5z"/></svg>';
-/* the flags are the top bar's own (modules/r441.js), so a language looks the same at the door and in the app */
-function flag(c){try{if(W.IngLangKey&&typeof IngLangKey.flag==="function")return IngLangKey.flag(c);}catch(e){}
-  var s=D.createElement("span");s.className="ing-flag ing-flag-globe";s.setAttribute("aria-hidden","true");s.innerHTML=GLOBE;return s;}
-function reduced(){try{return W.matchMedia("(prefers-reduced-motion: reduce)").matches||D.body.getAttribute("data-motion")==="minimal";}catch(e){return false;}}
+var LK=function(){return W.IngLangKey&&typeof IngLangKey.key==="function"?IngLangKey:null;};
 
-/* the next language in the round the app carries */
-function next(){var list=L.langs(),cur=L.lang(),i=-1;for(var n=0;n<list.length;n++)if(list[n].c===cur){i=n;break;}
-  return list.length?list[(i+1)%list.length].c:cur;}
-
-/* ---------- the two flags: beside the door's lock, and in the head of the terms ---------- */
+/* ---------- the two flags: beside the door's lock, and in the head of the terms; each opens the list ---------- */
 var KEYS=[];
-function dress(k){var c=L.lang(),o=info(c),nx=info(next()),said=T("Language")+": "+o.n+(nx.c!==c?" → "+nx.n:"");
-  if(k.__c!==c){k.__c=c;k.textContent="";k.appendChild(flag(c));k.setAttribute("lang",o.h||c);}
+function dress(k){var o=info(L.lang()),said=T("Language")+": "+o.n;
   if(k.getAttribute("aria-label")!==said){k.setAttribute("aria-label",said);k.title=said;}}
-function press(k){var to=next();if(to===L.lang())return;
-  var go=function(){try{L.set(to);}catch(e){}KEYS.forEach(dress);snd("confirm");};
-  if(reduced()){go();return;}
-  k.classList.remove("dl-turn");void k.offsetWidth;k.classList.add("dl-turn");
-  clearTimeout(k.__t1);clearTimeout(k.__t2);
-  k.__t1=setTimeout(go,190);                                   /* the flag changes while it is edge on */
-  k.__t2=setTimeout(function(){k.classList.remove("dl-turn");},460);}
 function wire(k){k.type="button";k.classList.add("ing-dl-key");k.setAttribute("translate","no");k.setAttribute("data-snd-on","");
-  k.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();press(k);});
   k.addEventListener("pointerdown",function(e){if(e.button!=null&&e.button!==0)return;snd("keys",{event:e});});
+  var lk=LK();if(lk)lk.key(k);                                 /* the click opens the list beside this flag (modules/r441.js) */
   KEYS.push(k);dress(k);return k;}
 function segKey(){var pill=D.querySelector("#introDoor .intro-lockpill");if(!pill)return null;var k=pill.querySelector(".ing-dl-seg");if(k)return k;
   k=D.createElement("button");k.className="seg-btn ing-dl-seg";pill.appendChild(k);return wire(k);}
@@ -87,9 +68,11 @@ var iv=0;
 function doorUp(){var b=D.body;return !!(b&&(b.classList.contains("intro-open")||b.classList.contains("sio-on")||seen(D.querySelector(".tg-veil"))));}
 /* the body's classes are written only when they change: a class removed that was not there is still a change to the watcher below,
    which would call this again at once, for ever (found on 9 December 2026: the app stood frozen once the door had closed) */
-function tick(){if(doorUp()){keep();if(!iv)iv=setInterval(tick,600);}else{if(iv){clearInterval(iv);iv=0;}if(D.body&&D.body.classList.contains("dl-tg-up"))D.body.classList.remove("dl-tg-up");}}
+function tick(){if(doorUp()){keep();if(!iv)iv=setInterval(tick,600);}else{if(iv){clearInterval(iv);iv=0;}if(D.body&&D.body.classList.contains("dl-tg-up"))D.body.classList.remove("dl-tg-up");
+  var lk=LK(),f=lk&&lk.from();if(lk&&lk.isOpen()&&f&&KEYS.indexOf(f)>=0&&!seen(f))lk.close(false);}}
 function start(){tick();try{new MutationObserver(tick).observe(D.body,{attributes:true,attributeFilter:["class"],childList:true});}catch(e){}}
 if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",start);else start();
-W.IngDoorLang={next:function(){var k=KEYS[0];if(k)press(k);}};
+/* open: the list beside the flag in sight (the terms' while they are up, else the door's) */
+W.IngDoorLang={open:function(){var k=KEYS.filter(seen)[0];var lk=LK();if(k&&lk)lk.open(k);}};
 })();
 </script>

@@ -638,7 +638,7 @@ edit('var ch=trainChart(done.history);', 'var ch=trainChart(done.history,!!(done
 #      qualified statement, never an inflated one ----
 # going online: Ingenium makes no request by itself, and goes online only when the person asks for something that needs it
 edit('Nothing here asks for a connection, and nothing leaves it.</p>',
-     'Your work stays here. It goes online only when you ask for something that needs it: a cloud model, a search, a download or Dictate.</p>',
+     'Your work stays here. It goes online only when you ask for something that needs it: a cloud model, a search, a download, or Scriba through your browser\'s speech service if you choose it.</p>',
      "6.7 claims: the door says when Ingenium goes online (6.8.4: GitHub no longer named on the door, her request)")
 edit('<b>How full offline works here.</b> Two things need to live inside the app: your model (you upload it) and the engine that runs it (about 1 to 2 MB of compiled code, dropped in once on the Models page, or baked into a single copy of this file). After that one-time step, the app never requests anything. No connection, no services, no exceptions.',
      '<b>How offline works here.</b> The engine that runs your models is kept on this device: built into this page or into the app, or added once on the Models page. Each model is a file kept here too. Ingenium makes no request by itself. It goes online only when you ask for something that needs it: a model download, a cloud model, a web search, GitHub, a look-up of a reference, Dictate in some browsers, or Scriba\'s speech model the first time you record.',
@@ -682,7 +682,7 @@ edit('id="chatMicBtn" title="Dictate instead of typing (listens on this device o
      'id="chatMicBtn" title="Dictate instead of typing. Your browser\'s speech service writes it down, and in Chrome, Edge and Safari it may send the sound to Google, Microsoft or Apple to do so."',
      "6.7 claims: Dictate's key")
 edit('mb.title="Dictate instead of typing (listens on this device only; nothing is sent away)";}',
-     'mb.title="Dictate instead of typing. Your browser\'s speech service writes it down, and in Chrome, Edge and Safari it may send the sound to Google, Microsoft or Apple to do so.";}',
+     'mb.title="Scriba, through your browser\'s speech service: speak instead of typing. In Chrome, Edge and Safari it may send the sound to Google, Microsoft or Apple to write it down.";}',
      "6.7 claims: Dictate's key, again")
 edit('/* R50: dictate into the composer, the Forge\'s Scriba reduced to what a\n   studio needs: one key, the device\'s own speech, nothing uploaded. Hidden\n   where the device offers no speech recognition at all. */',
      '/* R50: dictate into the composer, the Forge\'s Scriba reduced to what a\n   studio needs: one key, the browser\'s own speech service (which in Chrome, Edge\n   and Safari may send the sound away; 6.7 says so). Hidden where the device\n   offers no speech recognition at all. */',
@@ -692,7 +692,7 @@ edit('/* R50: dictate into the composer, the Forge\'s Scriba reduced to what a\n
 #      app to another provider. I want everything kept in-house where possible." The page's own listener (R50) now acts only when
 #      she has chosen the browser's speech service in Settings; its key's words say what it does now. ----
 edit('id="chatMicBtn" title="Dictate instead of typing. Your browser\'s speech service writes it down, and in Chrome, Edge and Safari it may send the sound to Google, Microsoft or Apple to do so."',
-     'id="chatMicBtn" title="Dictate: Ingenium writes what you say on this device, with Scriba\'s speech models. Your voice is never sent away."',
+     'id="chatMicBtn" aria-label="Scriba: speak instead of typing" title="Scriba: speak, and Scriba writes what you say on this device, with its own speech models. Your voice is never sent away."',
      "6.56 the microphone key's words: this device's model")
 edit('  mb.addEventListener("click",function(){\n    if(live){off();return;}',
      '  mb.addEventListener("click",function(){\n    if(window.IngEarsBrowser&&!window.IngEarsBrowser())return;\n    if(live){off();return;}',
@@ -1109,6 +1109,15 @@ edit(r"""function schOn(){var s=state.search||{};return s.scholar!==false;}""",
 edit(r"""x.rel=schRel(words,x.title+" "+x.abstract);if(x.rel<0.34&&words.length>=2)return;""",
      r"""x.rel=schRel(words,x.title+" "+x.abstract);if(words.length>=2&&(x.rel<0.5||schRel(words,x.title)===0))return;   /* R207 */""",
      "R207 a scholarly record is kept only when it is about the question")
+# ---- R870 (Ingenium 8.70 and Phaistos 3.64, 22 December 2026): a web search that found nothing says why. The owner's words (22 December
+#      2026): "Phaistos does not seem to work and go online when I have web search on in the chat pages. To be more specific, when I
+#      request anything online it keeps on saying that the web search can't be reached and that no sources were found." Found: when
+#      every source failed, the reason each one gave was read from the sorted copy of the web results, which never carries it, so the
+#      note always said "no sources were found". The reason is now read from the search's own answer (modules/r452.js has the rest: the
+#      app names itself honestly to Wikipedia and DuckDuckGo, and DuckDuckGo is asked the way its own form asks). ----
+edit(r"""      if(!all.length)throw new Error([sc.partial,wb.partial].filter(Boolean).join("; ")||"no sources were found");""",
+     r"""      if(!all.length)throw new Error([sc.partial,rs[1].partial].filter(Boolean).join("; ")||"no sources were found");   /* R870 */""",
+     "R870 a web search that found nothing says why")
 # 6.9.4: a document kept on a reply that is only Ingenium's own notice (one made before r1Notice in modules/r101.js) is not shown as a
 # document card: her screenshot of 3 November 2026 showed "(This reply was cut off before it began: …)" as a Word and PDF document
 # ---- 6.9.5 (3 November 2026): a connected model for Lector and the Career Studio (modules/r108.js has the choice and its words).
@@ -1459,6 +1468,55 @@ edit("""  if(cur&&cur.sha256===meta.sha256)return libText(key).then(""",
     .then(function(n){return n>0?"same":libPut(cur.ref,u8,text).then(function(){return "kept";});},function(){return libPut(cur.ref,u8,text).then(function(){return "kept";});});
   if(cur&&cur.sha256===meta.sha256)return libText(key).then(""",
      "8.39 the same app again, when the page carries it, is checked by its count in the store, never read back through the bridge")
+
+# ---- 8.78 (24 December 2026): an app over 96 MB is kept in parts. A browser built on Chromium refuses to store one value over
+#      133,169,152 bytes ("The serialized keys and/or value are too large", measured with Chromium 158: 100 MB kept, 130 MB refused),
+#      and Phaistos's page is some 147 MB. Where no computer app's bridge takes it to the disk (the Android and Fire tablet apps), the
+#      library could not keep it at all. Such a page is now kept as parts of 16 MB, under its own name and "#part-001" on, each sealed
+#      with the lock as any page is (16 MB sealed is 16 MB: the lock adds no base64), and then a short record under its own name saying
+#      how many parts make it. That record is written last and taken away first, so a page the store counts (8.39 above) is a page
+#      whole in the store. A page of 96 MB or less is kept as one record, as before, and both kinds are read. The modules that read the
+#      store directly read through libBytes (r187, r253, r352), and the storage card and backups know the parts (r142, r143). ----
+edit("""function libPut(id,u8,text){/* a view into the whole zip would store the whole zip: keep only its own bytes */""",
+     """var LIB_ONE=100663296,LIB_PART=16777216,LIB_MARK="\\u0000ing-parts\\u0000";
+function libPartKey(id,i){return id+"#part-"+("00"+(i+1)).slice(-3);}
+function libPartsRange(id){return IDBKeyRange.bound(id+"#part-",id+"#part-\\uffff");}
+function libPartsText(t){return typeof t==="string"&&t.charCodeAt(0)===0&&t.slice(0,LIB_MARK.length)===LIB_MARK;}
+/* the record that stands for a page kept in parts: {v,n,size,part}, or null for any other record */
+function libPartsInfo(b){var u=b instanceof Uint8Array?b:(b instanceof ArrayBuffer?new Uint8Array(b):null);if(!u||u.length<=LIB_MARK.length||u.length>4096||u[0]!==0)return null;
+  try{var t=new TextDecoder().decode(u);if(!libPartsText(t))return null;var o=JSON.parse(t.slice(LIB_MARK.length));return o&&o.n>0&&o.size>0?o:null;}catch(e){return null;}}
+/* keeps a page's bytes in the store: one record, or its parts and then the record that names them */
+function libStore(id,u8){
+  if(u8.byteLength<=LIB_ONE)return libSeal(id,u8).then(function(v){return libTx("readwrite",function(s){try{s.delete(libPartsRange(id));}catch(e){}return s.put(v,id);});});
+  var n=Math.ceil(u8.byteLength/LIB_PART),i=0,mark=new TextEncoder().encode(LIB_MARK+JSON.stringify({v:1,n:n,size:u8.byteLength,part:LIB_PART}));
+  function next(){if(i>=n)return Promise.resolve();var k=libPartKey(id,i),part=u8.slice(i*LIB_PART,Math.min(u8.byteLength,(i+1)*LIB_PART));i++;
+    return libSeal(k,part).then(function(v){return libTx("readwrite",function(s){return s.put(v,k);});}).then(next);}
+  return libTx("readwrite",function(s){s.delete(id);try{s.delete(libPartsRange(id));}catch(e){}}).then(next)
+    .then(function(){return libSeal(id,mark);}).then(function(v){return libTx("readwrite",function(s){return s.put(v,id);});});}
+/* a page's bytes from the store, opened, its parts joined; null when it is not there whole */
+function libBytes(id){return libTx("readonly",function(s){return s.get(id);}).catch(function(){return null;}).then(libOpen).then(function(b){
+  if(!b)return null;var u=b instanceof Uint8Array?b:new Uint8Array(b),o=libPartsInfo(u);if(!o)return u;
+  var out;try{out=new Uint8Array(o.size);}catch(e){return null;}var at=0,i=0;
+  function next(){if(i>=o.n)return at===o.size?out:null;var k=libPartKey(id,i++);
+    return libTx("readonly",function(s){return s.get(k);}).catch(function(){return null;}).then(libOpen).then(function(p){
+      var q=p instanceof Uint8Array?p:(p instanceof ArrayBuffer?new Uint8Array(p):null);if(!q||at+q.length>o.size)return null;out.set(q,at);at+=q.length;return next();});}
+  return next();});}
+function libPut(id,u8,text){/* a view into the whole zip would store the whole zip: keep only its own bytes */""",
+     "8.78 a page over 96 MB is kept in parts: the helpers")
+edit("""  var p1=libSeal(id,u8).then(function(v){return libTx("readwrite",function(s){return s.put(v,id);});}).then(function(){return true;},function(){return false;});""",
+     """  var p1=libStore(id,u8).then(function(){return true;},function(){return false;});""",
+     "8.78 a page put in the library is kept in parts when it is over 96 MB")
+edit("""function libDel(id){if(!id)return;libTx("readwrite",function(s){return s.delete(id);}).catch(function(){});""",
+     """function libDel(id){if(!id)return;libTx("readwrite",function(s){try{s.delete(libPartsRange(id));}catch(e){}return s.delete(id);}).catch(function(){});""",
+     "8.78 a page taken out of the library goes with its parts")
+edit("""  return libTx("readonly",function(s){return s.get(id);}).catch(function(){return null;}).then(libOpen).then(function(b){
+    if(b){return new TextDecoder().decode(b instanceof Uint8Array?b:new Uint8Array(b));}""",
+     """  return libBytes(id).then(function(b){
+    if(b){return new TextDecoder().decode(b);}""",
+     "8.78 a page read from the library joins its parts")
+edit("""      var u8=new TextEncoder().encode(r.text);libSeal(id,u8).then(function(v){return libTx("readwrite",function(s){return s.put(v,id);});}).catch(function(){});return r.text;}""",
+     """      if(libPartsText(r.text))return null;var u8=new TextEncoder().encode(r.text);libStore(id,u8).catch(function(){});return r.text;}""",
+     "8.78 a page brought back from the disk copy is kept in parts when it is over 96 MB")
 
 # ---- 6.33 (6 November 2026): Reset everything leaves nothing of the earlier desk behind. Found by rig/t_700d_lock_backup.js, which
 #      failed once in a full sweep: a seal of the desk still on its way when Reset was pressed was written after the reset had removed
@@ -1929,6 +1987,140 @@ edit("""        'inset 0 2px 0 ' + LIT_TOP + ', inset 2px 0 0 ' + LIT_SIDE + ', 
      """        'inset 0 2px 0 ' + (night.l ? 'rgba(255,255,255,0.10)' : LIT_TOP) + ', inset 2px 0 0 ' + (night.l ? 'rgba(255,255,255,0.05)' : LIT_SIDE) + ', ' +""",
      "8.56 Moonstone and Black by night take a neutral lit edge")
 
+# 8.86 (24 December 2026): the sticky notes' two sweeps no longer search the page at rest, at the owner's words of 3 December 2026 (source/README.md)
+#      ("I think that Phaistos or Ingenium might be overheating my devices again, please find the issue and fix it at the root so that
+#      it doesn't happen again"). Measured on 24 December with the browser's own profiler, 20 seconds at rest on 8.84's built page: the
+#      tick of ing-note-dress (p13) and the sweep of ing-note-edges (p14) each searched the whole page for its notes every 0.7 seconds,
+#      some 16 to 19 ms of every 20 seconds each, at rest too. Every note is made by makeStickyCard and put in #notesLayer, and nothing
+#      else makes one, so each now watches that layer alone, as the night papers' script p15 already does, and reads only what comes
+#      into it; with no layer the old timer stays. modules/r370.js watches the same layer (8.86).
+edit("""  function boot() { tick(); setInterval(tick, 700); }
+""",
+     """  /* 8.86: the sweep runs when something comes into the notes layer, not every 0.7 seconds. Every note is made by
+     makeStickyCard, dressed by the hook above as it is made, and put in #notesLayer, so one watch on that layer (as the
+     night papers' script p15 keeps) catches a note that came any other way, at rest too, and the page is no longer
+     searched every 0.7 seconds for nothing. The hook is tried again only until it holds; with no layer the old timer stays. */
+  function dressAdded(muts) {
+    for (var i = 0; i < muts.length; i++) {
+      var added = muts[i].addedNodes;
+      for (var j = 0; j < added.length; j++) {
+        var n = added[j];
+        if (!n || n.nodeType !== 1) continue;
+        if (n.classList && n.classList.contains('sticky-note')) dress(n);
+        else if (n.querySelectorAll) {
+          var q = n.querySelectorAll('.sticky-note');
+          for (var k = 0; k < q.length; k++) dress(q[k]);
+        }
+      }
+    }
+  }
+
+  function boot() {
+    tick();
+    var layer = document.getElementById('notesLayer');
+    if (!layer || !window.MutationObserver) { setInterval(tick, 700); return; }
+    if (!window.__ingDressHooked) {
+      var hk = setInterval(function () { hookCards(); if (window.__ingDressHooked) clearInterval(hk); }, 700);
+    }
+    try { new MutationObserver(dressAdded).observe(layer, { childList: true, subtree: true }); }
+    catch (e) { setInterval(tick, 700); }
+  }
+""",
+     "8.86 the notes' dress watches the notes layer, not a timer")
+edit("""  sweep();
+  setInterval(sweep, 700);
+})();
+
+;try{window.__ingParts["p14"]="running";}catch(_){}""",
+     """  sweep();
+  /* 8.86: a new note's edges are fitted when it comes into the notes layer, not by a search of the page every 0.7 seconds:
+     every note is put in #notesLayer (makeStickyCard), so one watch on that layer catches each one, at rest too, and
+     outfit() still passes over a note already fitted. With no layer the old timer stays. */
+  (function () {
+    var layer = document.getElementById('notesLayer');
+    function fit(muts) {
+      for (var i = 0; i < muts.length; i++) {
+        var added = muts[i].addedNodes;
+        for (var j = 0; j < added.length; j++) {
+          var n = added[j];
+          if (!n || n.nodeType !== 1) continue;
+          if (n.classList && n.classList.contains('sticky-note')) outfit(n);
+          else if (n.querySelectorAll) {
+            var q = n.querySelectorAll('.sticky-note');
+            for (var k = 0; k < q.length; k++) outfit(q[k]);
+          }
+        }
+      }
+    }
+    if (!layer || !window.MutationObserver) { setInterval(sweep, 700); return; }
+    try { new MutationObserver(fit).observe(layer, { childList: true, subtree: true }); }
+    catch (e) { setInterval(sweep, 700); }
+  })();
+})();
+
+;try{window.__ingParts["p14"]="running";}catch(_){}""",
+     "8.86 the notes' edges watch the notes layer, not a timer")
+
+# ---- 8.88 (heat, at its root): IngGate (boot/gate.js, the page's first script) takes every repeating timer under a minute off its
+#      own clock while Ingenium rests or is hidden, and runs them all once every 30 seconds. These of the base page keep their own clock
+#      at rest (IngGate.every, a setInterval kept): Clepsydra, which counts its seconds by ticks; the clock in the top bar and on Focus;
+#      training and the line-up's jobs as they go; a chat that waits for an answer; the guided tour's typing. And the presence log,
+#      which looked every second so as to write once a minute, is now set once a minute, at the minute (one wake in place of sixty) ----
+_KEEP = '(window.IngGate?IngGate.every:setInterval)('
+for _old, _why in (
+        ('mer)clearInterval(pomo.timer);pomo.timer=setInterval(pomoTick', 'Clepsydra (it counts its seconds by ticks)'),
+        ('  setInterval(function(){supClock();', 'the clock in the top bar and on Focus'),
+        ('      stop();poll=setInterval(tick,1000)', 'training, as it goes'),
+        ('  trainWatchT=setInterval(function(){Promise.resolve(a.train_status())', 'training, its end'),
+        ('    var w=setInterval(function(){var ms=curMsgs(),m=ms[ms.length-1];', 'a chat that waits for an answer'),
+        ('    var tick=setInterval(function(){if(!lineupJobs[key]', "the line-up's jobs"),
+        ('    var iv=setInterval(function(){if(k>=TOUR_Q.length)', "the guided tour's typing"),
+        ('    var iv2=setInterval(function(){\n      if(i<th.length)', "the guided tour's thinking"),
+        ('    var iv3=setInterval(function(){if(k2<TOUR_STEPS_TEXT.length)', "the guided tour's steps"),
+        ):
+    edit(_old, _old.replace('setInterval(', _KEEP, 1), '8.88 kept at rest: ' + _why)
+edit('  __presTick=setInterval(function(){try{if(Date.now()%60000<1100){presenceAccrue();saveState();}}catch(e){}},1000);',
+     '  (function presMin(){__presTick=setTimeout(function(){try{presenceAccrue();saveState();}catch(e){}presMin();},60050-Date.now()%60000);})();',
+     '8.88 the presence log once a minute, at the minute')
+
+# ---- 8.89 (heat, at its root, the rest of it): Clepsydra running at rest still woke the page about 14 times a second (8.88's release
+#      checks, t_888_rest_wakes: 431 wakes in 30 seconds), because its tick wrote its time, its phase, its key and the clock in the top
+#      bar afresh each second, whole elements and classes included, and five watchers of new elements answered each write with a timer
+#      of their own. Now only what has changed is written, and the seconds go into their own text, which those watchers do not watch;
+#      the door's watch at the start and the apps' look in Settings (r187) wait at rest, as 8.88's other looks do ----
+edit('function pomoRender(){\n  var t=document.getElementById("pomo-time");if(t)t.textContent=pomoFmt(pomo.remaining);\n'
+     '  var ph=document.getElementById("pomo-phase");if(ph)ph.textContent=pomoPhaseLabel();\n',
+     '/* 8.89: Clepsydra writes only what has changed, and its seconds into their own text, so that the page\'s watchers of new\n'
+     '   elements do not wake each second while the clock runs at rest */\n'
+     'function ingTxt(e,s){if(!e)return;s=String(s);if(e.__ingT===s&&e.firstChild)return;e.__ingT=s;e.textContent=s;}\n'
+     'function ingNum(e,s){if(!e)return;s=String(s);var c=e.firstChild;if(c&&c.nodeType===3&&!c.nextSibling){if(c.data!==s)c.data=s;}else if(e.textContent!==s)e.textContent=s;}\n'
+     'function ingAttr(e,k,v){if(!e)return;v=String(v);if(e.getAttribute(k)!==v)e.setAttribute(k,v);}\n'
+     'function pomoRender(){\n  var t=document.getElementById("pomo-time");ingNum(t,pomoFmt(pomo.remaining));\n'
+     '  var ph=document.getElementById("pomo-phase");ingTxt(ph,pomoPhaseLabel());\n',
+     '8.89 Clepsydra: its time and phase written only when changed')
+edit('    fg.setAttribute("stroke-dashoffset",C*(1-pomo.remaining/total));\n'
+     '    fg.style.stroke=(pomo.phase==="focus")?"var(--accent)":"var(--gold-line)";}',
+     '    ingAttr(fg,"stroke-dashoffset",C*(1-pomo.remaining/total));\n'
+     '    var sk=(pomo.phase==="focus")?"var(--accent)":"var(--gold-line)";if(fg.__ingS!==sk){fg.__ingS=sk;fg.style.stroke=sk;}}',
+     '8.89 Clepsydra: its ring written only when changed')
+edit('  var tg=document.getElementById("pomo-toggle");if(tg)tg.textContent=pomo.running?"Pause":"Start";\n'
+     '  var dd=document.getElementById("pomo-dots");if(dd)dd.innerHTML=pomoDotsHTML();\n'
+     '  var td=document.getElementById("pomo-today");if(td)td.textContent=pomoTodayText();}',
+     '  var tg=document.getElementById("pomo-toggle");ingTxt(tg,pomo.running?"Pause":"Start");\n'
+     '  var dd=document.getElementById("pomo-dots");if(dd){var dh=pomoDotsHTML();if(dd.__ingH!==dh){dd.__ingH=dh;dd.innerHTML=dh;}}\n'
+     '  var td=document.getElementById("pomo-today");ingTxt(td,pomoTodayText());}',
+     '8.89 Clepsydra: its key, its sets and its day written only when changed')
+edit('function pomoPill(){\n  try{supClock();}catch(e){}\n  var fab=$("fabTimer");if(!fab)return;\n  fab.title=pomo.running?("Clepsydra: "+pomoFmt(pomo.remaining)+" left. Tap to still the water."):"Clepsydra: the focus clock";\n  fab.setAttribute("aria-label",fab.title);\n  fab.classList.remove("pomo-idle","pomo-live","pomo-dot");\n  var mode=pomo.running?(state.clep.fabLive?"live":"dot"):"idle";\n  fab.classList.add("pomo-"+mode);\n  var clock=\'<span class="glyph-only" style="font-size:36px;line-height:1;display:inline-block">⏳</span>\';\n  if(mode==="live"){\n    fab.innerHTML=clock+\'<svg class="horo-ring" width="46" height="46" viewBox="0 0 46 46"><circle class="track" cx="23" cy="23" r="20" fill="none" stroke-width="3"></circle><circle class="prog" id="horo-arc" cx="23" cy="23" r="20" fill="none" stroke-width="3" stroke-linecap="round" transform="rotate(-90 23 23)" stroke-dasharray="125.66" stroke-dashoffset="0"></circle></svg><span class="horo-num" id="horo-num"></span>\';\n    var total=pomoPhaseLen(pomo.phase)||1,arc=document.getElementById("horo-arc"),num=document.getElementById("horo-num");\n    if(arc)arc.setAttribute("stroke-dashoffset",125.66*(1-pomo.remaining/total));\n    if(num)num.textContent=pomoFmt(pomo.remaining);\n  }else if(mode==="dot"){\n    fab.innerHTML=clock+\'<span class="horo-dot"></span>\';\n  }else{\n    fab.innerHTML=clock;\n  }}\n',
+     'function pomoPill(){\n  try{supClock();}catch(e){}\n  var fab=$("fabTimer");if(!fab)return;\n  var tt=pomo.running?("Clepsydra: "+pomoFmt(pomo.remaining)+" left. Tap to still the water."):"Clepsydra: the focus clock";\n  if(fab.title!==tt)fab.title=tt;\n  var al=pomo.running?("Clepsydra: "+Math.ceil(pomo.remaining/60)+" min left. Tap to still the water."):"Clepsydra: the focus clock";\n  if(fab.__ingAl!==al){fab.__ingAl=al;fab.setAttribute("aria-label",al);}\n  var mode=pomo.running?(state.clep.fabLive?"live":"dot"):"idle";\n  if(fab.__ingMode!==mode||!fab.firstChild||!fab.classList.contains("pomo-"+mode)){fab.__ingMode=mode;\n    fab.classList.remove("pomo-idle","pomo-live","pomo-dot");\n    fab.classList.add("pomo-"+mode);\n    var clock=\'<span class="glyph-only" style="font-size:36px;line-height:1;display:inline-block">⏳</span>\';\n    if(mode==="live")fab.innerHTML=clock+\'<svg class="horo-ring" width="46" height="46" viewBox="0 0 46 46"><circle class="track" cx="23" cy="23" r="20" fill="none" stroke-width="3"></circle><circle class="prog" id="horo-arc" cx="23" cy="23" r="20" fill="none" stroke-width="3" stroke-linecap="round" transform="rotate(-90 23 23)" stroke-dasharray="125.66" stroke-dashoffset="0"></circle></svg><span class="horo-num" id="horo-num"></span>\';\n    else if(mode==="dot")fab.innerHTML=clock+\'<span class="horo-dot"></span>\';\n    else fab.innerHTML=clock;}\n  if(mode==="live"){var total=pomoPhaseLen(pomo.phase)||1;\n    ingAttr(document.getElementById("horo-arc"),"stroke-dashoffset",125.66*(1-pomo.remaining/total));\n    ingNum(document.getElementById("horo-num"),pomoFmt(pomo.remaining));}}\n',
+     '8.89 Clepsydra: its side key made again only when its kind changes; its arc and seconds in place')
+# (the base page's words: names.py makes Focus Vesta later, and its phrase '". Tap to open Focus."' stays whole here)
+edit('  t.textContent=s;p.title="The time"+(pomo&&pomo.running?", and your focus timer":"")+". Tap to open Focus.";}',
+     '  if(t.__ingT!==s||!t.firstChild){t.__ingT=s;t.textContent=s;}var tl="The time"+(pomo&&pomo.running?", and your focus timer":"")+". Tap to open Focus.";if(p.__ingL!==tl){p.__ingL=tl;p.title=tl;}}',
+     '8.89 the clock in the top bar written only when changed')
+edit('      if(Date.now()-t0>60000){H.classList.remove("ing-doorwait");return;}setTimeout(chk,250);}',
+     '      if(Date.now()-t0>60000){H.classList.remove("ing-doorwait");return;}(window.IngGate?IngGate.later:setTimeout)(chk,250);}',
+     '8.89 the door\'s watch at the start waits at rest')
+
 for old, new, label, times in EDITS:
     n = out.count(old)
     if n != times:
@@ -2069,11 +2261,13 @@ for _k in [k for k in ("forge", "inkwell", "cd", "lakay", "clavis") if k in _bi]
 #      builtin.json from now on, is named here with nothing in it (data-carried-from): carried.py makes its file beside the page,
 #      carried-ing-builtin-<key>.txt, from apps/builtin/<key>.html.gz when release.py writes the page into the repositories, as it
 #      moves every other app of hers beside the page. Her words: "there should be no limits". Checked here as the others are. ----
+import carried as _carried  # 8.77: an app's compressed page may be kept in parts (carried.library), Phaistos's from 3.70
 for _k in [k for k in _bi if k not in ("forge", "inkwell", "cd", "lakay", "clavis")]:
-    _p = os.path.join(HERE, "apps", "builtin", _k + ".html.gz")
-    if not os.path.exists(_p):
-        sys.exit("built-in " + _k + ": builtin.json names it, and apps/builtin/" + _k + ".html.gz is not there")
-    _raw = _gz.decompress(open(_p, "rb").read())
+    _zb = _carried.library(os.path.join(HERE, "apps", "builtin"), _k + ".html.gz")
+    if _zb is None:
+        sys.exit("built-in " + _k + ": builtin.json names it, and apps/builtin/" + _k + ".html.gz is not there, whole or in parts")
+    _raw = _gz.decompress(_zb)
+    _zb = None
     if len(_raw) != _bi[_k]["size"] or _hl.sha256(_raw).hexdigest() != _bi[_k]["sha256"]:
         sys.exit("built-in " + _k + ": its size or fingerprint does not match builtin.json")
     _raw = None
@@ -2294,7 +2488,14 @@ def _modtext(m):
         if t.count("/*ING_QUIET_WORDS*/{}") != 1:
             sys.exit("modules/r154.js: the place for the Quiet Screen's words is not there once")
         t = t.replace("/*ING_QUIET_WORDS*/{}", json.dumps(_qp.screen_words("ingenium"), ensure_ascii=False, separators=(",", ":")), 1)
-        t = t.replace("/*ING_QUIET_PLACES*/", _qp.js("ing-quiet", "false", _lands, "(window.IngLang&&IngLang.lang())"), 1) + "\n" + _qp.blocks("ing-quiet", _lands)
+        # 8.67: La Citadelle up close (the Quiet Screen 4.6's visit, her approval of 19 December 2026): its pictures (thoughts/quiet_v3/visit:
+        # the two pictures she approved, by Day and by Night, and their motion map, made by v49/visit/make_visit.py) as a block ing-scene-ID,
+        # which the master page carries beside it (carried.py), as it does the street of Babylon
+        _visits = os.path.join(HERE, "thoughts", "quiet_v3", "visit")
+        if _qp.visit_ready(_visits) != list(_qp.VISITS):
+            sys.exit("thoughts/quiet_v3/visit: the pictures of a visit are missing (%s ready of %s)" % (_qp.visit_ready(_visits), list(_qp.VISITS)))
+        t = (t.replace("/*ING_QUIET_PLACES*/", _qp.js("ing-quiet", "false", _lands, "(window.IngLang&&IngLang.lang())", "ing-scene"), 1) + "\n" + _qp.blocks("ing-quiet", _lands)
+             + "\n" + _qp.visit_blocks("ing-scene", _visits))
     if os.path.basename(m) == "r164.js":  # R164: the shared code editor (codeedit/, the Forge carries the same)
         t = open(os.path.join(HERE, "thoughts", "code_editor_core.html"), encoding="utf-8").read().rstrip("\n") + "\n" + t
     if os.path.basename(m) == "r163.js":  # R163: the shared opener of a window kept apart (the Forge carries the same)
@@ -2487,6 +2688,15 @@ if ED != "master":  # 6.8.1: and stores under its own name, first of all its scr
     if _hi < 0 or _hi > 4000:
         sys.exit("the page's character set line was not found near its start")
     out = out[:_hi + 22] + _ss.shim(ED) + out[_hi + 22:]
+# ---- 8.88 (heat, at its root): IngGate, one rest rule for every timer (boot/gate.js; its note says why and how). The very first
+#      script of every edition, before the storage shim and the profiles' boot, so that it reaches every timer the page sets ----
+_GATE = open(os.path.join(HERE, "boot", "gate.js"), encoding="utf-8").read().strip()
+if "</script" in _GATE.lower() or "<!--" in _GATE:
+    sys.exit("boot/gate.js: it must not hold </script or <!--")
+_hi = out.lower().find('<meta charset="utf-8">')
+if _hi < 0 or _hi > 4000:
+    sys.exit("the page's character set line was not found near its start (IngGate)")
+out = out[:_hi + 22] + '\n<script id="ing-gate">' + _GATE + '</script>' + out[_hi + 22:]
 # ---- R151: where each of the page's scripts begins, in thousandths of the page, for the loading page's bar. The page is
 #      walked as the browser reads it: a script ends at the first "</script" after it opens, so text inside a script that
 #      only looks like a tag is not counted ----

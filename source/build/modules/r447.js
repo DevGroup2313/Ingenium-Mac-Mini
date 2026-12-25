@@ -50,13 +50,25 @@ function $(id){return D.getElementById(id);}
 function block(){return $("ing-scene-babylon");}
 if(!block())return;
 function night(){return D.body.getAttribute("data-theme")==="night";}
-function lang(){try{var c=W.IngLang&&IngLang.lang();return c==="fr"||c==="ht"?c:"en";}catch(e){return "en";}}
+/* 8.79: the key, its back key, its cover and its tip in each of the seven languages (Spanish, Portuguese, Italian, Dutch and German read
+   them in English until now) */
+function lang(){try{var c=W.IngLang&&IngLang.lang();return c&&T.hasOwnProperty(c)?c:"en";}catch(e){return "en";}}
 var T={en:{key:"Walk in Babylon",back:"Back to the Quiet screen",wait:"Opening Babylon\u2026",
            fail:"Babylon could not open here: ",tip:"Babylon, live: walk through it by Day or by Night, look round, or go to one of its places"},
        fr:{key:"Marcher dans Babylone",back:"Retour \u00e0 l\u2019\u00e9cran calme",wait:"Babylone s\u2019ouvre\u2026",
            fail:"Babylone n\u2019a pas pu s\u2019ouvrir ici\u00a0: ",tip:"Babylone, en direct\u00a0: parcourez-la de jour ou de nuit, regardez autour de vous, ou rendez-vous en l\u2019un de ses lieux"},
        ht:{key:"Mache nan Babil\u00f2n",back:"Retounen nan ekran kalm",wait:"Babil\u00f2n ap louvri\u2026",
-           fail:"Babil\u00f2n pa t ka louvri isit la: ",tip:"Babil\u00f2n, an dir\u00e8k: mache ladan l lajounen oswa lannwit, gade toupatou, oswa ale nan youn nan kote li yo"}};
+           fail:"Babil\u00f2n pa t ka louvri isit la: ",tip:"Babil\u00f2n, an dir\u00e8k: mache ladan l lajounen oswa lannwit, gade toupatou, oswa ale nan youn nan kote li yo"},
+       es:{key:"Pasear por Babilonia",back:"Volver a la pantalla tranquila",wait:"Abriendo Babilonia\u2026",
+           fail:"Babilonia no se pudo abrir aqu\u00ed: ",tip:"Babilonia, en directo: rec\u00f3rrela de d\u00eda o de noche, mira a tu alrededor o ve a uno de sus lugares"},
+       pt:{key:"Passear pela Babil\u00f4nia",back:"Voltar \u00e0 tela calma",wait:"Abrindo a Babil\u00f4nia\u2026",
+           fail:"N\u00e3o foi poss\u00edvel abrir a Babil\u00f4nia aqui: ",tip:"Babil\u00f4nia, ao vivo: percorra-a de dia ou de noite, olhe ao redor ou v\u00e1 a um de seus lugares"},
+       it:{key:"Passeggia per Babilonia",back:"Torna allo schermo calmo",wait:"Apertura di Babilonia\u2026",
+           fail:"Non \u00e8 stato possibile aprire Babilonia qui: ",tip:"Babilonia, dal vivo: percorrila di giorno o di notte, guardati intorno o vai in uno dei suoi luoghi"},
+       nl:{key:"Door Babylon wandelen",back:"Terug naar het rustige scherm",wait:"Babylon wordt geopend\u2026",
+           fail:"Babylon kon hier niet openen: ",tip:"Babylon, live: wandel erdoorheen bij dag of bij nacht, kijk om je heen of ga naar een van zijn plekken"},
+       de:{key:"Durch Babylon spazieren",back:"Zur\u00fcck zum ruhigen Bildschirm",wait:"Babylon wird ge\u00f6ffnet \u2026",
+           fail:"Babylon konnte hier nicht ge\u00f6ffnet werden: ",tip:"Babylon, live: Durchstreife es bei Tag oder bei Nacht, schau dich um oder geh an einen seiner Orte"}};
 function t(k){var w=T[lang()]||T.en;return w[k]||T.en[k];}
 
 /* ---------- the street's page, unpacked once and kept for the session ---------- */

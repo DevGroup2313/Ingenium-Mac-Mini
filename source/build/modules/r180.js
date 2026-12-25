@@ -12,11 +12,11 @@
 (function r180Claims(){
 "use strict";
 if(window.__ingR180)return;window.__ingR180=true;
-var SAID="Dictate uses your browser's own speech service to write down what you say. In Chrome, Edge and Safari the sound may be sent to Google, Microsoft or Apple to do this. Type instead when your words must stay on this device.";
+var SAID="You chose your browser's own speech service for Scriba. It writes down what you say, but in Chrome, Edge and Safari the sound may be sent to Google, Microsoft or Apple to do this. Scriba's own speech models keep your voice on this device (Settings, Search, eyes and ears).";
 function told(){try{return !!(state.dictateToldAt);}catch(e){return false;}}
 function ask(mb){var box=null;
-  try{box=modalOpen('<h3>Before you dictate</h3><p class="small" id="r180Said"></p><div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px"><button class="btn" type="button" id="r180Not">Not now</button><button class="btn primary" type="button" id="r180Use">Use Dictate</button></div>');}catch(e){box=null;}
-  if(!box){try{if(window.confirm(SAID+"\n\nUse Dictate?")){state.dictateToldAt=Date.now();try{saveState();}catch(_){}mb.click();}}catch(e){}return;}
+  try{box=modalOpen('<h3>Before Scriba listens</h3><p class="small" id="r180Said"></p><div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px"><button class="btn" type="button" id="r180Not">Not now</button><button class="btn primary" type="button" id="r180Use">Use the browser\'s service</button></div>');}catch(e){box=null;}
+  if(!box){try{if(window.confirm(SAID+"\n\nUse the browser's service?")){state.dictateToldAt=Date.now();try{saveState();}catch(_){}mb.click();}}catch(e){}return;}
   box.querySelector("#r180Said").textContent=SAID;
   box.querySelector("#r180Not").onclick=function(){try{closeModal();}catch(e){}try{mb.focus();}catch(e){}};
   box.querySelector("#r180Use").onclick=function(){state.dictateToldAt=Date.now();try{saveState();}catch(e){}try{closeModal();}catch(e){}try{mb.focus();}catch(e){}mb.click();};

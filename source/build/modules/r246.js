@@ -271,7 +271,7 @@ function bringOpts(sh){if(!sh||sh.querySelector(".op-bring"))return;var end=sh.q
 function bringWatch(){var root=$("fb");if(!root||root.__opBring)return;root.__opBring=1;
   try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var a=ms[i].addedNodes;for(var j=0;j<a.length;j++){var n=a[j];if(n.nodeType!==1||!n.classList||!n.classList.contains("f-sheet-wrap"))continue;
       var sh=n.querySelector(".f-sheet"),h3=sh&&sh.querySelector("h3");if(h3&&/^Bring an app in$/.test(h3.textContent))bringOpts(sh);}}}).observe(root,{childList:true});}catch(e){warn(e);}}
-function boot(){if(!data())return;try{wrapApps();wrapPlus();}catch(e){warn(e);}var n=0;(function again(){if($("fbRepos")){watch();return;}if(++n<240)setTimeout(again,500);})();}
+function boot(){if(!data())return;try{wrapApps();wrapPlus();}catch(e){warn(e);}var n=0;(function again(){if($("fbRepos")){watch();return;}if(++n<240)(window.IngGate?IngGate.later:setTimeout)(again,500);})();}
 if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",boot);else boot();
 W.addEventListener("load",function(){setTimeout(boot,1200);});
 try{var og=W.go;if(typeof og==="function"&&!og.__r246){var ng=function(p){var r=og.apply(this,arguments);try{if(p==="fabrica")setTimeout(function(){watch();var old=$("fbOpRow");if(old)old.remove();if(ON)paintWork();},60);}catch(e){}return r;};ng.__r246=1;W.go=ng;try{go=ng;}catch(e){}}}catch(e){}

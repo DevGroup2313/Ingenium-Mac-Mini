@@ -157,7 +157,10 @@ DESKTOP = [("app_lite_62", "_window_page", ("mini", "intel", "win")), ("app_refr
            ("app_tabs_822", "_tabs_822", ("mini", "intel", "win")),  # 8.22: the browser, each site in a web view of its own (ing_tabs.py; modules/r428.js)
            ("app_tools_847", "_tools_847", ("mini", "intel", "win")),  # 8.47: Opes, the tools kept on this computer (modules/r433.js)
            ("app_desk_850", "_desk_sealed_head", ("mini", "intel", "win")),  # 8.50: a sealed earlier desk told as one, with its sign-in (R850)
-           ("app_sib_865", "_sib_desk", ("mini", "intel", "win"))]  # 8.65: Ingenium and Phaistos, each in the other: its work read on this computer (modules/r449.js)
+           ("app_sib_865", "_sib_desk", ("mini", "intel", "win")),  # 8.65: the other app of the family, its work read on this computer (r449)
+           ("app_tools_866", "_tools_rec_866", ("mini", "intel", "win")),  # 8.66: Blender 4.5 LTS on Opes, its own copy beside Blender (r433)
+           ("app_engine4_867", "_ENGINE_PROVEN_FAILED", ("mini", "intel", "win")),  # 8.68: the newer engine opens a model the proven one refuses
+           ("app_usage_868", "_usage_limits_868", ("mini", "intel", "win"))]  # 8.68: each answer's limits travel back to the Usage panel (r451)
 
 
 def desktop():

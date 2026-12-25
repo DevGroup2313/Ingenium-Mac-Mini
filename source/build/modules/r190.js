@@ -539,7 +539,7 @@ function chatUI(bot,onToken,onThink,stopped){return {token:onToken,think:onThink
   step:function(s){(bot.steps=bot.steps||[]).push(s);paintLive(bot);},
   plan:function(p){bot.plan={tasks:p.tasks.map(function(x){return Object.assign({},x);}),at:p.at};paintLive(bot);try{if(window.IngR215)IngR215.planChanged(bot);}catch(e){}},
   ask:function(info){return new Promise(function(res){var a={info:info,note:"",done:false};
-    var t=setInterval(function(){if(stopped())fin("stop");},400);
+    var t=(window.IngGate?IngGate.every:setInterval)(function(){if(stopped())fin("stop");},400);
     function fin(act){if(a.done)return;a.done=true;clearInterval(t);setHidden(bot,"ask",null);paintLive(bot);res({act:act,note:String(a.note||"").trim()});}
     a.answer=fin;setHidden(bot,"ask",a);paintLive(bot);});}};}
 function commitChat(ws,bot){var changed=ws.files.filter(function(f){return f.isNew||f.text!==f.orig;});if(!changed.length)return Promise.resolve(0);
@@ -724,7 +724,7 @@ function buildAsk(){if(BS.busy||!BS.el)return;var inp=BS.el.querySelector(".agb-
   var stopped=function(){return BS.stop!==stop0||!!(ab&&ab.aborted)||(mo.kind==="local"&&LSTOP!==l0);};
   var ui={token:function(t){said+=t;paint();},think:function(){},
     step:function(s){stepsEl.hidden=false;var li=document.createElement("li");if(s.bad)li.className="bad";else if(s.you)li.className="you";var i=document.createElement("span");i.className="ag-i";i.textContent=s.i||"·";li.appendChild(i);li.appendChild(document.createTextNode(s.t));stepsEl.appendChild(li);},
-    ask:function(info){return new Promise(function(res){var a={info:info,note:"",done:false};var t=setInterval(function(){if(stopped())a.answer("stop");},400);
+    ask:function(info){return new Promise(function(res){var a={info:info,note:"",done:false};var t=(window.IngGate?IngGate.every:setInterval)(function(){if(stopped())a.answer("stop");},400);
       a.answer=function(act){if(a.done)return;a.done=true;clearInterval(t);askEl.innerHTML="";res({act:act,note:String(a.note||"").trim()});};askEl.appendChild(askCard(a));});}};
   BS.before=text;BS.busy=true;buildPaint();inp.value="";
   var E=buildEffort(req,mo),ultra=!!(E&&E.ultra)&&way!=="guide",chk=ultra&&canRun(ws);

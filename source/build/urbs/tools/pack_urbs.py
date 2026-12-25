@@ -15,8 +15,9 @@ app   : one whole document, DIR/babylon_urbs_app.html, everything inside it (buf
         without loss (WebP), since saving a JPEG stirs a dark navy across purple's edge; the app's own check must find none in them.
 
 The bundle (web/dist/urbs.js) must be built first (esbuild). The city's buffers come from tools/export_city.py, prep_city.py,
-lod_palms.py and tools/sky/export_sky.py (out/), its textures from tools/prep_tex.py and prep_ground.py (assets/web/), its
-clouds from tools/sky/export_sky.py (assets/web/sky/).
+palm_plantcatalog.py (8.75: the palms, in place of lod_palms.py's), tools/sky/export_sky.py and tools/sky/night_sky.py (out/), its
+textures from tools/prep_tex.py, prep_ground.py and palm_plantcatalog.py (assets/web/), its clouds from tools/sky/export_sky.py and
+its Milky Way and moon from tools/sky/night_sky.py (assets/web/sky/).
 """
 import argparse, base64, gzip, hashlib, io, json, os, re, shutil, sys
 
@@ -58,14 +59,20 @@ TEX = os.path.join(U, 'assets', 'web')
 TREES = os.path.join(TEX, 'trees')                     # tools/prep_trees.py: the trees' bark and leaf sheets
 MIME = {'.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png'}
 BUFS = (('json', 'city_web.json', 'city_web.json.dat'), ('city', 'city_web.bin', 'city_web.dat'),
-        ('palms', 'palms.bin', 'palms.dat'), ('lod', 'palms_lod.bin', 'palms_lod.dat'), ('sky', 'sky_day.rgbe', 'sky_day.dat'),
+        ('palms', 'palms.bin', 'palms.dat'), ('sky', 'sky_day.rgbe', 'sky_day.dat'),
         ('treesJson', 'trees.json', 'trees.json.dat'), ('trees', 'trees.bin', 'trees.dat'),
-        ('skyClear', 'sky_clear.rgbe', 'sky_clear.dat'), ('skyJson', 'sky_photo.json', 'sky_photo.json.dat'))   # tools/sky/export_sky.py
+        ('skyClear', 'sky_clear.rgbe', 'sky_clear.dat'), ('skyJson', 'sky_photo.json', 'sky_photo.json.dat'),   # tools/sky/export_sky.py
+        ('stars', 'stars.bin', 'stars.dat'), ('nightJson', 'night_sky.json', 'night_sky.json.dat'))            # tools/sky/night_sky.py
 SKYD = os.path.join(TEX, 'sky')                        # tools/sky/export_sky.py: the photographed clouds, their light and their cover
-SKYS = (('c_hi', 'cloud_c_hi.jpg'), ('a_hi', 'cloud_a_hi.jpg'), ('c_lo', 'cloud_c_lo.jpg'), ('a_lo', 'cloud_a_lo.jpg'))
+SKYS = (('c_hi', 'cloud_c_hi.jpg'), ('a_hi', 'cloud_a_hi.jpg'), ('c_lo', 'cloud_c_lo.jpg'), ('a_lo', 'cloud_a_lo.jpg'),
+        ('mw', 'milkyway.jpg'), ('moon', 'moon.jpg'))   # tools/sky/night_sky.py: the Milky Way (NASA SVS 4851) and the moon (SVS 4720)
 TEXS = (('pla', 'plaster.jpg', 'image/jpeg'), ('plaN', 'plaster_n.jpg', 'image/jpeg'), ('lim', 'lime.jpg', 'image/jpeg'),
         ('limN', 'lime_n.jpg', 'image/jpeg'), ('trunk', 'trunk.jpg', 'image/jpeg'),
-        ('trunkN', 'trunk_n.jpg', 'image/jpeg'), ('wood', 'wood.jpg', 'image/jpeg'),
+        ('trunkN', 'trunk_n.jpg', 'image/jpeg'),
+        # 8.75: the date palm's crown (tools/palm_plantcatalog.py): its boots and their relief, its stalks, its three leaflets side by side
+        ('pCrown', 'palm_crown.jpg', 'image/jpeg'), ('pCrownN', 'palm_crown_n.jpg', 'image/jpeg'),
+        ('pStalk', 'palm_stalk.jpg', 'image/jpeg'), ('pLeaf', 'palm_leaf.jpg', 'image/jpeg'),
+        ('wood', 'wood.jpg', 'image/jpeg'),
         ('woodN', 'wood_n.jpg', 'image/jpeg'), ('bri', 'brick.jpg', 'image/jpeg'),
         ('briN', 'brick_n.jpg', 'image/jpeg'), ('gla', 'ishtar.png', 'image/png'), ('glaN', 'ishtar_n.png', 'image/png'),
         ('pav', 'pave.jpg', 'image/jpeg'), ('pavN', 'pave_n.jpg', 'image/jpeg'), ('ear', 'earth.jpg', 'image/jpeg'),

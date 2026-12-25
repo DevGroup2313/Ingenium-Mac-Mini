@@ -496,7 +496,7 @@ function paintJobs(box,L){box.innerHTML="";box.setAttribute("data-ids",L.map(fun
     if(j.stop){var x=mk("button","stop");x.type="button";x.title="Stop it";x.setAttribute("aria-label","Stop: "+j.title);x.onclick=function(){j.stop();setTimeout(function(){soonPanel();},200);};r.appendChild(x);}box.appendChild(r);});
   Q.forEach(function(q,i){var r=mk("div","ccp-row");r.appendChild(mk("span","ccp-ic","⏳"));var nm=mk("span","nm","Queued: “"+(q.text.length>60?q.text.slice(0,57)+"…":q.text)+"”");nm.title=q.text;r.appendChild(nm);
     var x=mk("button","stop");x.type="button";x.title="Take it off the queue";x.setAttribute("aria-label","Take off the queue: "+q.text.slice(0,60));x.onclick=function(){c.queue.splice(i,1);try{saveState();}catch(e){}paintQueue();soonPanel();};r.appendChild(x);box.appendChild(r);});
-  if(!jobTick&&L.length)jobTick=setInterval(tickJobs,1000);}
+  if(!jobTick&&L.length)jobTick=(window.IngGate?IngGate.every:setInterval)(tickJobs,1000);}
 
 /* ================= 4. the working clock, above the message box ================= */
 var work=null,t0=0,tick=null;
@@ -519,7 +519,7 @@ function sendFace(){var sb=$id("chatSend");if(!sb)return;var on=busy();
   sb.setAttribute("aria-label",on?"Stop writing":"Send");
   if(!sb.__r215){sb.__r215=1;sb.addEventListener("click",function(e){var eng="";try{eng=Engine.status;}catch(_){}
     if(busy()&&eng!=="busy"){e.preventDefault();e.stopImmediatePropagation();try{chatStop();}catch(_){}setTimeout(sendFace,0);}},true);}}
-function startWork(){t0=Date.now();clearInterval(tick);tick=setInterval(paintWork,1000);paintWork();}
+function startWork(){t0=Date.now();clearInterval(tick);tick=(window.IngGate?IngGate.every:setInterval)(paintWork,1000);paintWork();}
 function stopWork(){clearInterval(tick);tick=null;paintWork();}
 
 /* ================= 5. the queue: a message written while a reply is made waits for its end ================= */

@@ -24,7 +24,7 @@ const DIST = path.resolve('node_modules', '@huggingface', 'transformers', 'dist'
 // the same lists as the page (modules/r254.js): English with Moonshine base, every other language with Whisper base
 const MODELS = [
   { id: 'onnx-community/moonshine-base-ONNX', langs: ['en'] },
-  { id: 'onnx-community/whisper-base', langs: ['fr', 'ht', 'es'] },
+  { id: 'onnx-community/whisper-base', langs: ['fr', 'ht', 'es', 'pt', 'it', 'nl', 'de'] },
 ];
 const RUNTIME = ['transformers.min.js', 'ort-wasm-simd-threaded.jsep.mjs', 'ort-wasm-simd-threaded.jsep.wasm'];
 

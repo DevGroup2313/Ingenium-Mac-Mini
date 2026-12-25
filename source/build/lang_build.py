@@ -12,6 +12,8 @@ adding one is one more file. Each file holds its lines keyed by the English line
          time (both written as the language writes them), {l} a list of names (8.37: each name read as a line of its own, the
          last two joined by the file's "and"); two of a kind are numbered ({s1}, {s2}) and may change places
   and    the word that joins the last two names of a list ("et", "ak")
+  andBefore  (8.69) another word for it before some sounds, each [the start of the last name, as a pattern; the word]: Spanish "e"
+         before an i sound, Italian "ed" before an e
   num    how numbers are written (dec, grp, four: whether a four-figure number is grouped)
   time   how a time is written ({H}:{M})
   dates  the months, the days and the forms of a date ({W} {D} {M} {Y})
@@ -44,8 +46,45 @@ def load(code):
     return d
 
 
+# 8.74 (23 December 2026): her own list of ways of working (modules/r327.js, HERS and LATER) is hers alone. It is seeded in her master
+# copy only and stays in her own words, so no language file may hold a line of it. In 8.73 ten of its lines came into the seven files
+# with the rest of a batch, and so travelled into the full, gift and demo editions and into Phaistos. The list is read from r327 itself,
+# so this file never repeats it, and the build stops on any line of it.
+def _her_ways():
+    p = os.path.join(HERE, "modules", "r327.js")
+    if not os.path.exists(p):
+        return set()
+    src = open(p, encoding="utf-8").read()
+    # a line that is also, word for word, in a line of What is new (modules/r222.js) is the app's own public text, not hers alone:
+    # one line of her list opens the What is new line of 7.53, which every edition has carried since 7.53
+    q = os.path.join(HERE, "modules", "r222.js")
+    wn = open(q, encoding="utf-8").read() if os.path.exists(q) else ""
+    out = set()
+    for name, at in (("HERS", 0), ("LATER", 1)):
+        i = src.find("var %s=" % name)
+        if i < 0:
+            continue
+        j = src.find("];", i)
+        body = re.sub(r"/\*[\s\S]*?\*/", "", src[i + len(name) + 5:j + 1])
+        for row in json.loads(body):
+            t = re.sub(r"\s+", " ", str(row[at])).strip()
+            if len(t) >= 12 and t not in wn and json.dumps(t, ensure_ascii=False)[1:-1] not in wn:
+                out.add(t)
+    return out
+
+
+_HER_WAYS = None
+
+
 def check(code, d):
+    global _HER_WAYS
+    if _HER_WAYS is None:
+        _HER_WAYS = _her_ways()
     bad = []
+    keys = list((d.get("x") or {}).keys()) + list((d.get("g") or {}).keys()) + [pr[0] for pr in d.get("p") or [] if isinstance(pr, list) and pr]
+    hers = [k for k in keys if re.sub(r"\s+", " ", k).strip() in _HER_WAYS]
+    if hers:
+        bad.append("%d line(s) of her own list of ways of working (modules/r327.js): her list stays in her master, in her words" % len(hers))
     for k, v in (d.get("x") or {}).items():
         if not isinstance(v, str) or not v.strip():
             bad.append("x %r: empty" % k)
@@ -76,17 +115,60 @@ def _keep(text, absent):
     return not any(w in text for w in absent)
 
 
-def data_for(code, page, edition="master"):
+# 8.80 (24 December 2026): a line of What is new (modules/r222.js) that a page does not show is left out of that page's languages.
+# Since 8.79 What is new reads in every language, and the lines for her master alone (marked "master", which
+# editions._no_master_news takes out of the other editions' pages) travelled, unseen, in the full, gift and demo editions: 35 of
+# them in each of the seven languages in the full edition, 26 in the gift and the demo (none named her). Phaistos, which shows a What
+# is new of its own, carried some 50 of Ingenium's lines unseen in each language (make_phaistos.put_languages asks unseen_news too).
+# A line is left out only when the page holds its words nowhere, in any form the page could write them, so a line whose words are
+# also a label elsewhere keeps its translation.
+_NEWS_LINE = re.compile(r'\[\s*"\d+\.\d+(?:\.\d+)?"\s*,\s*"((?:[^"\\]|\\.)*)"')
+_NEWS = None
+
+
+def news():
+    """Ingenium's What is new, line by line: (its words, its words as modules/r222.js writes them)"""
+    global _NEWS
+    if _NEWS is None:
+        src = open(os.path.join(HERE, "modules", "r222.js"), encoding="utf-8").read()
+        i = src.find("var NEW=[")
+        j = src.find("];", i)
+        if i < 0 or j < 0:
+            sys.exit("lang_build: What is new (var NEW=[ in modules/r222.js) was not found")
+        _NEWS = [(json.loads('"%s"' % m.group(1)), m.group(1)) for m in _NEWS_LINE.finditer(src[i:j])]
+        if not _NEWS:
+            sys.exit("lang_build: What is new (modules/r222.js) has no line")
+    return _NEWS
+
+
+def unseen_news(page, said=None, only=None):
+    """the lines of What is new whose words the page holds nowhere, each in the words the page would say it in (said: Phaistos says
+    "Phaistos" where Ingenium says "Ingenium"); only: the lines worth asking about (those a language file translates)"""
+    said = said or (lambda t: t)
+    out = set()
+    for words, raw in news():
+        w = said(words)
+        if only is not None and words not in only and w not in only:
+            continue
+        if not any(f in page for f in (w, said(raw), json.dumps(w)[1:-1], json.dumps(w, ensure_ascii=False)[1:-1])):
+            out.add(w)
+    return out
+
+
+def data_for(code, page, edition="master", unseen=None):
     d = load(code)
     if d is None:
         return None
     check(code, d)
     absent = [w for w in WATCH if w not in _named(page)]
     mine = edition == "master"
-    out = {"x": {k: v for k, v in (d.get("x") or {}).items() if _keep(k + v, absent) and (mine or not OWNER.search(k))},
+    if unseen is None:
+        unseen = unseen_news(page, only=set(d.get("x") or {}))
+    out = {"x": {k: v for k, v in (d.get("x") or {}).items()
+                 if _keep(k + v, absent) and (mine or not OWNER.search(k)) and k not in unseen},
            "g": {k: v for k, v in (d.get("g") or {}).items() if _keep(k + v, absent) and (mine or not OWNER.search(k))},
            "p": [pr for pr in (d.get("p") or []) if _keep(pr[0] + pr[1], absent) and (mine or not OWNER.search(pr[0]))]}
-    for k in ("num", "time", "dates", "pad", "elide", "dnum", "and"):
+    for k in ("num", "time", "dates", "pad", "elide", "dnum", "and", "andBefore"):
         if k in d:
             out[k] = d[k]
     return out
@@ -99,11 +181,17 @@ def _strip_comments(js):
 def insert(page, edition):
     langs = languages()
     offer, blocks = [], []
+    # the lines of What is new this page does not show, asked once for every language (each file is read again by data_for)
+    asked = set()
+    for L in langs:
+        d = load(L["c"]) if L["c"] != "en" else None
+        asked |= set((d or {}).get("x") or {})
+    unseen = unseen_news(page, only=asked)
     for L in langs:
         if L["c"] == "en":
             offer.append(L)
             continue
-        dd = data_for(L["c"], page, edition)
+        dd = data_for(L["c"], page, edition, unseen)
         if dd is None:
             continue
         offer.append(L)

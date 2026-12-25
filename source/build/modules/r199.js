@@ -276,7 +276,7 @@ function msRun(c,a){var box=c.querySelector("#msRun");if(box)return box;box=att(
   txt.onchange=function(){paste.hidden=txt.value!=="paste";};
   function say(t,bad){out.textContent=t||"";out.className="ms-out small"+(bad?" bad":"");}
   function idle(){go.disabled=false;stop.hidden=true;if(MS.timer){clearInterval(MS.timer);MS.timer=0;}}
-  function poll(){if(MS.timer)clearInterval(MS.timer);MS.timer=setInterval(function(){Promise.resolve(a.train_perplexity_status()).then(function(st){if(!st)return;
+  function poll(){if(MS.timer)clearInterval(MS.timer);MS.timer=(window.IngGate?IngGate.every:setInterval)(function(){Promise.resolve(a.train_perplexity_status()).then(function(st){if(!st)return;
       if(st.state==="running"){say("Measuring\u2026 "+Math.round(st.elapsed||0)+" s so far. A larger model takes longer.");return;}
       idle();if(st.state==="done"){say("Perplexity "+(+st.ppl).toFixed(2)+(st.err!=null?" (\u00b1 "+(+st.err).toFixed(2)+")":"")+" on "+(+st.chars).toLocaleString("en-GB")+" characters"+(st.seconds?", in "+st.seconds+" s":"")+". Lower is better. It compares only models measured on this same text, models with the same kind of vocabulary, and it does not say whether an answer is true.");}
       else if(st.state==="cancelled")say("Stopped. Nothing was measured.");else say(st.error||"The measurement stopped.",true);},function(e){idle();say(String(e&&e.message||e),true);});},1000);}

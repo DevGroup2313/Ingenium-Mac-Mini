@@ -516,7 +516,7 @@ var T=0,LASTSIG="";
 function dress(){T=0;try{dressRepos();}catch(e){}try{addKey();}catch(e){}try{dressWork();}catch(e){}try{ingPart();}catch(e){}try{reviewKey();}catch(e){}
   var sig=repos().map(function(r){return r.id;}).join(",");if(sig!==LASTSIG){LASTSIG=sig;try{attachHub();}catch(e){}}}
 function soon(){if(!T)T=setTimeout(dress,30);}
-function boot(){var fb=$("fb");if(!fb){setTimeout(boot,800);return;}if(fb.__r280)return;fb.__r280=1;try{new MutationObserver(soon).observe(fb,{childList:true,subtree:true});}catch(e){}soon();}
+function boot(){var fb=$("fb");if(!fb){(window.IngGate?IngGate.later:setTimeout)(boot,800);return;}if(fb.__r280)return;fb.__r280=1;try{new MutationObserver(soon).observe(fb,{childList:true,subtree:true});}catch(e){}soon();}
 if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",boot);else boot();
 /* the computer app's bridge comes after the page: Fabrica reads its list again then, so the drive's repositories show at once */
 W.addEventListener("pywebviewready",function(){LIST=null;var x=X();if(x&&x.refresh&&$("fb"))x.refresh().then(function(){x.paint();},function(){});});

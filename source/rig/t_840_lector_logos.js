@@ -4,7 +4,7 @@
 // the fix. Also clicking on the apps logos on the "Your apps" section on the Lector page have no sound and just feel hollow and heavy, please
 // fix that as well."
 // Checked here, with all eight apps kept on the device (records made up for the test, nothing of hers):
-//   - Nexus and Phaistos stand in planes at depth (apps/more_marks.py), every plane's picture drawn, their sway running and moving,
+//   - Lares and Phaistos stand in planes at depth (apps/more_marks.py), every plane's picture drawn, their sway running and moving,
 //     each at its own moment;
 //   - a tile gives its tick under the pointer and the key's sound as it goes down (modules/r176.js);
 //   - a press shows at once (chosen or not), gives under the finger (its own movement), and the tile is kept: the same tile and logo stay
@@ -57,7 +57,7 @@ const EIGHT = ['cd', 'forge', 'ingenium', 'inkwell', 'lakay', 'clavis', 'phaisto
   }
   if (SHOT) { const g = await p.$('#lx7 .l-apps'); if (g) { await g.scrollIntoViewIfNeeded(); await g.screenshot({ path: SHOT }); } }
   const delays = await p.evaluate(() => ['cd', 'nexus', 'phaistos'].map(k => getComputedStyle(document.querySelector('#lx7 .l-app[data-k="' + k + '"] .ls-idle')).animationDelay));
-  ok(new Set(delays).size === 3, 'Nexus and Phaistos sway each at its own moment', delays);
+  ok(new Set(delays).size === 3, 'Lares and Phaistos sway each at its own moment', delays);
 
   // ---- a press: heard, shown at once, the tile and its logo kept ----
   const title = await p.evaluate(() => { const h = document.querySelector('#page-lector h1, #page-lector .page-title, #lx7 h3'); const r = h.getBoundingClientRect(); return [r.left + 6, r.top + r.height / 2]; });
@@ -97,7 +97,7 @@ const EIGHT = ['cd', 'forge', 'ingenium', 'inkwell', 'lakay', 'clavis', 'phaisto
   const gone = Date.now() - t1;
   ok(after.same && after.sameLogo, 'the tile and its logo are kept through the press (never taken away and put back)', after);
   ok(before.time != null && after.time != null && after.time >= before.time + gone - 250, 'the logo\'s sway goes on without starting again', { before: before.time, after: after.time, ms: gone });
-  ok(/Nexus/.test(after.set) === (after.pressed === 'true'), 'the rest of the brief follows: the set\'s name', after.set);
+  ok(/Lares/.test(after.set) === (after.pressed === 'true'), 'the rest of the brief follows: the set\'s name', after.set);
   // pressed again: back as it was
   await p.mouse.click(at[0], at[1]); await p.waitForTimeout(600);
   const back = await p.evaluate(() => document.querySelector('#lx7 .l-app[data-k="nexus"]').getAttribute('aria-pressed'));
@@ -106,14 +106,14 @@ const EIGHT = ['cd', 'forge', 'ingenium', 'inkwell', 'lakay', 'clavis', 'phaisto
   for (let i = 0; i < 3; i++) { await p.mouse.click(at[0], at[1]); await p.waitForTimeout(40); }
   await p.waitForTimeout(700);
   const q = await p.evaluate(() => ({ pressed: document.querySelector('#lx7 .l-app[data-k="nexus"]').getAttribute('aria-pressed'), set: (document.querySelector('#lx7 .l-setname b') || {}).textContent || '' }));
-  ok((q.pressed === 'true') !== (before.pressed === 'true') && /Nexus/.test(q.set) === (q.pressed === 'true'), 'three quick presses: chosen, and the brief agrees', q);
+  ok((q.pressed === 'true') !== (before.pressed === 'true') && /Lares/.test(q.set) === (q.pressed === 'true'), 'three quick presses: chosen, and the brief agrees', q);
 
   // ---- by night, the night planes ----
   const day = await p.evaluate(() => [...document.querySelectorAll('#lx7 .l-app[data-k="nexus"] img.ls-l')].map(i => i.src.slice(-40)).join('|'));
   await p.evaluate(() => document.body.setAttribute('data-theme', 'night'));
   await p.waitForTimeout(900);
   const nt = await p.evaluate(() => { const ims = [...document.querySelectorAll('#lx7 .l-app[data-k="nexus"] img.ls-l')]; return { n: ims.length, sig: ims.map(i => i.src.slice(-40)).join('|') }; });
-  ok(nt.n >= 5 && nt.sig !== day, 'by night Nexus stands in its night planes', nt.n);
+  ok(nt.n >= 5 && nt.sig !== day, 'by night Lares stands in its night planes', nt.n);
   await p.evaluate(() => document.body.setAttribute('data-theme', 'day'));
   await p.waitForTimeout(500);
   ok(errs.length === 0, 'the page raised no error', errs.slice(0, 3).join(' | '));

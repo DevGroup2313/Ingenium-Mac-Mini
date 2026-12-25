@@ -69,7 +69,8 @@ const SF = { results: [
   await tab(0); await p.waitForTimeout(300);
   let r = await rows();
   console.log('programs:', JSON.stringify(r));
-  ok(r.length === 6 && r[5].startsWith('MPFB | Needs Blender first'), 'Programs: the five, then MPFB, which needs Blender first', JSON.stringify(r));
+  // 8.66: Blender 4.5 LTS (beside Blender) and Python (after FFmpeg) join the Programs, beside the heads' five; MPFB stays last
+  ok(r.length === 8 && r[7].startsWith('MPFB | Needs Blender first'), 'Programs: the five, with Blender 4.5 LTS and Python beside them, then MPFB, which needs Blender first', JSON.stringify(r));
   const sets = await p.evaluate(() => document.querySelectorAll('#page-instrumenta .ins-set').length);
   ok(sets === 0 || sets === 5, 'the heads keep their five programs (MPFB rides with Blender)', sets);
   await pick('MPFB'); await p.waitForTimeout(300);
@@ -114,7 +115,8 @@ const SF = { results: [
   await tab(3); await p.waitForTimeout(300);
   r = await rows();
   console.log('libraries:', JSON.stringify(r));
-  ok(r.length === 3 && r[2] === 'Sketchfab | Free · CC BY · sketchfab.com', 'Libraries: Poly Haven, ambientCG, then Sketchfab', JSON.stringify(r));
+  // 8.66: NASA SRTM and Wikimedia Commons follow Sketchfab
+  ok(r.length === 5 && r[2] === 'Sketchfab | Free · CC BY · sketchfab.com', 'Libraries: Poly Haven, ambientCG, then Sketchfab (and the two of 8.66)', JSON.stringify(r));
   await pick('Sketchfab'); await p.waitForTimeout(300);
   ok(asked.length === 0, 'nothing is asked of Sketchfab before she presses');
   const sfsub = await p.evaluate(() => document.querySelector('#insDet .ins-top .sub').textContent);

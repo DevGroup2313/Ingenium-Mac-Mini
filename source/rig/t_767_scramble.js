@@ -85,6 +85,10 @@ const SELF = `<!doctype html>
 <body><script>var ING_EDITION="master";window.__ingParts={};function localSelf(){var keepThisLocalName=1;return keepThisLocalName;}localSelf();</script></body></html>
 `;
 const DIR = fs.mkdtempSync(path.join(os.tmpdir(), 't765-'));
+// 8.75: the folder goes when the test ends, however it ends (each run left about 224 MB behind, and 4 GB of them filled the disk on
+// 23 December 2026); removing it unlinks the page's link, never the page
+process.on('exit', () => { try { fs.rmSync(DIR, { recursive: true, force: true }); } catch (e) {} });
+for (const sg of ['SIGTERM', 'SIGINT']) process.on(sg, () => process.exit(143));
 fs.symlinkSync(path.resolve(PAGE), path.join(DIR, 'ingenium.html'));
 const serve = (port) => new Promise((res) => { const s = http.createServer((q, r) => { const f = path.join(DIR, decodeURIComponent(q.url.split('?')[0]));
   if (!f.startsWith(DIR)) { r.writeHead(403); r.end(); return; }
