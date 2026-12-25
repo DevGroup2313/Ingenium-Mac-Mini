@@ -15,10 +15,6 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: mac-speed-probe-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   probe:
     name: Turn the pages on a Mac (${{ matrix.chip }})
@@ -49,11 +45,12 @@ jobs:
 
       - name: The Phaistos page Ingenium carries
         run: |
-          python -I -c "import base64,gzip,sys; open(sys.argv[2],'wb').write(gzip.decompress(base64.b64decode(open(sys.argv[1]).read())))" carried-ing-builtin-phaistos.txt "$RUNNER_TEMP/phaistos.html"
+          python -I -c "import base64,glob,gzip,sys; t=''.join(open(f).read().strip() for f in sorted(glob.glob('carried-ing-builtin-phaistos*.txt'))); open(sys.argv[1],'wb').write(gzip.decompress(base64.b64decode(t)))" "$RUNNER_TEMP/phaistos.html"
           mkdir -p "$RUNNER_TEMP/phx" && mv "$RUNNER_TEMP/phaistos.html" "$RUNNER_TEMP/phx/"
           ls -l "$RUNNER_TEMP/phx"
 
       - name: Ingenium's page alone
+        if: always()
         timeout-minutes: 28
         run: SPEED_LABEL=ingenium SPEED_LIMIT=1560 python source/rig/mac_speed/speed.py "$RUNNER_TEMP/speed" "$GITHUB_WORKSPACE" ingenium.html || true
 
