@@ -1132,7 +1132,20 @@
     /* 3.31: a new palette (or metal) is drawn at once in every head in view, even at rest */
     try { new MutationObserver(function () { try { Fire.once(); } catch (e) {} }).observe(D.documentElement, { attributes: true, attributeFilter: ["data-phx-pal", "data-phx-metal"] }); } catch (e) {}
     /* the sign-in's own words change without new nodes now and then (a greeting at a new hour): the head is read again each second */
-    setInterval(function () { try { court(); } catch (e) {} try { browserMark(); } catch (e) {} try { custodiaMark(); } catch (e) {} try { colophonMark(); } catch (e) {} }, 500);
+    /* 3.82 (heat, at its root): this look woke the page twice a second for ever, at rest too. While Phaistos rests (IngStill, 30 seconds
+       without a touch on a computer, 12 on a phone or tablet) or is hidden, it looks once every 30 seconds, so a greeting at a new hour
+       still turns at rest, and at once on the first touch (IngStill.wake) or when the window is shown again */
+    var markT = 0;
+    function marks() { try { court(); } catch (e) {} try { browserMark(); } catch (e) {} try { custodiaMark(); } catch (e) {} try { colophonMark(); } catch (e) {} }
+    function markTick() {
+      markT = 0; marks();
+      var rest = D.hidden || !!(W.IngStill && IngStill.on());
+      if (rest && W.IngStill) { try { IngStill.wake(markSoon); } catch (e) {} }
+      markT = setTimeout(markTick, rest ? 30000 : 500);
+    }
+    function markSoon() { if (markT) clearTimeout(markT); markTick(); }
+    markTick();
+    D.addEventListener("visibilitychange", function () { if (!D.hidden) markSoon(); });
     W.addEventListener("resize", function () { try { court(); } catch (e) {} });
     /* 3.33: a ring round a key only while the keyboard is in use: Tab turns the rings on, the pointer or a finger turns them off
        (design.css). Her rule: no rings round a key in use. The terms sheet put its chosen tab in focus as it opened, and the browser
