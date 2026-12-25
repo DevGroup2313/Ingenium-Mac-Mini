@@ -2,11 +2,11 @@
  "cd": {
   "key": "cd",
   "title": "Carpe Diem",
-  "version": "1103",
-  "build": "528171103",
-  "date": "2026-12-22",
-  "size": 68455317,
-  "sha256": "3c2df2dd51b95746ba5f732f7c7dfd1e4f0364eb0b2c6fba799378bd383be3c2",
+  "version": "1112",
+  "build": "528171112",
+  "date": "2026-12-24",
+  "size": 68553357,
+  "sha256": "cb982cdfe22a002cd7959020eb53f311d087765fb4260369cad690d8d5ae0e54",
   "name": "carpe_diem.html"
  },
  "forge": {
@@ -22,11 +22,11 @@
  "inkwell": {
   "key": "inkwell",
   "title": "Inkwell",
-  "version": "7.53",
+  "version": "7.54",
   "build": "",
-  "date": "2026-11-28",
-  "size": 4152927,
-  "sha256": "f0a478e1d83a699486b80e5a442f70333710c7dfb8d699cefabdbbe8625ecc62",
+  "date": "2026-12-22",
+  "size": 4152925,
+  "sha256": "349a6f6fa97b57e29d4c55644910ba642b48cbe0b14bfc6cc26a5c0832a02ac2",
   "name": "Inkwell.html"
  },
  "lakay": {
