@@ -1,5 +1,5 @@
 {
-  "_about": "Phaistos's own What is new, newest first, in Phaistos's own words (it names no other app). make_phaistos.py puts it in place of the list the page it is made from carries, and makes nothing when the version it makes has no line here, or a line names a later version.",
+  "_about": "Phaistos's own What is new, newest first, in Phaistos's own words. It names no other app, except Ingenium where she asked for it (21 December 2026: \"adding Ingenium into Phaistos' provider list\"): there Ingenium's name is written with an invisible word joiner (U+2060) inside it, so that Phaistos's renaming of the name it came with (runtime.js) leaves it, and make_phaistos.py still refuses the name written plainly. make_phaistos.py puts this list in place of the list the page it is made from carries, and makes nothing when the version it makes has no line here, or a line names a later version.",
   "lines": [
     [
       "3.84",

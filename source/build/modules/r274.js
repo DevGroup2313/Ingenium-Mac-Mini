@@ -174,7 +174,8 @@ function base(addr){try{if(typeof W.lkBase==="function")return W.lkBase(addr);}c
 function codeOf(c){try{if(typeof W.lkCode==="function")return W.lkCode(c);}catch(e){}return String(c||"").toUpperCase().replace(/[^A-Z0-9]/g,"").replace(/^(.{4})(.+)$/,"$1-$2");}
 function merge(){var out=[],seen={};[].slice.call(arguments).forEach(function(l){(l||[]).forEach(function(b){b=String(b||"").replace(/\/v1\/?$/,"").replace(/\/+$/,"");if(b&&/^http:\/\//.test(b)&&!seen[b]){seen[b]=1;out.push(b);}});});return out.slice(0,10);}
 function hostOf(b){return String(b||"").replace(/^http:\/\//,"").replace(/:17860$/,"");}
-/* 8.65 (r449): a lender that is the other app of the family is named as that app ("Phaistos on this computer") */
+/* 8.65 (modules/r449.js): a computer where the other app of the family lends (Phaistos for Ingenium, Ingenium for Phaistos) is named
+   by that app: "Phaistos on this computer", "Phaistos on Mac-mini" */
 function nm(comp){try{var n=W.IngSib&&typeof W.IngSib.compName==="function"?W.IngSib.compName(comp):"";if(n)return n;}catch(e){}return (comp&&comp.name)||"Your computer";}
 function sibOf(comp){try{return !!(W.IngSib&&typeof W.IngSib.isSib==="function"&&W.IngSib.isSib(comp));}catch(e){return false;}}
 function active(){try{var c=W.state.cloud||{},src=typeof W.chatSource==="function"?W.chatSource():W.state.chatSource;if(src!=="cloud"||!c.on||c.provider!=="ingenium")return null;
@@ -234,7 +235,7 @@ function pair(addr,code,known,ask){var b=base(addr),c=ask?"":codeOf(code),h0=nul
       comp.name=String((p0&&p0.computer)||h0.computer||comp.name||"Your computer").slice(0,60);comp.kind=ICON[(p0&&p0.kind)||h0.kind]?((p0&&p0.kind)||h0.kind):(comp.kind||"laptop");
       comp.code=c||"ASKD-SEAL";comp.base=b;comp.runs=h0.runs?1:0;   /* 7.70: asked, sealed: no code (its requests go sealed, without one) */   /* 7.31: it runs Fabrica's jobs for her devices */
       comp.addrs=merge([b],comp.addrs,((p0&&p0.addresses)||h0.addresses||[]).map(base));comp.pair=h0.pair?1:0;
-      if(h0.name)comp.app=String(h0.name).slice(0,40);if(/^http:\/\/(?:127\.0\.0\.1|localhost)(?::\d+)?$/i.test(b))comp.here=1;
+      if(h0.name)comp.app=String(h0.name).slice(0,40);if(/^http:\/\/(?:127\.0\.0\.1|localhost)(?::\d+)?$/i.test(b))comp.here=1;   /* 8.65 (r449) */
       comp.models=list.map(function(m){return m.name;}).slice(0,60);comp.info=infoOf(list);if(!comp.model||comp.models.indexOf(comp.model)<0)comp.model=bestOf(list);
       delete comp.removed;comp.at=Date.now();OK[comp.id]=Date.now();setSt(comp.id,"ok");save();return comp;},function(e){throw new Error(e&&e.status?why(e,b):String(e&&e.message||e));});}
 
@@ -258,7 +259,7 @@ function reach(comp){var list=merge([comp.base],comp.addrs),i=0;
   return next();}
 function check(comp,opt){opt=opt||{};if(!comp)return Promise.resolve(false);if(CHK[comp.id])return CHK[comp.id];var id=comp.id;
   if(!ST[id]||ST[id].s!=="ok"||opt.loud)setSt(id,"re");
-  var p=reach(comp).then(function(r){if(r||!W.IngSib||typeof W.IngSib.reachHere!=="function")return r;return W.IngSib.reachHere(comp);})
+  var p=reach(comp).then(function(r){if(r||!W.IngSib||typeof W.IngSib.reachHere!=="function")return r;return W.IngSib.reachHere(comp);})   /* 8.65 (r449) */
     .then(function(r){if(r||!opt.find||!canFind())return r;return find().then(function(list){var f=list.filter(function(x){return x.id&&x.id===comp.id;})[0];
         if(!f)return null;comp.addrs=merge(comp.addrs,[base(f.address)],(f.addresses||[]).map(base));return reach(comp);});})
     .then(function(r){if(!r){setSt(id,"away");return false;}

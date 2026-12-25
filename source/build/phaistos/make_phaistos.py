@@ -1008,6 +1008,9 @@ def whats_new(s, log):
     later = sorted({v for v in vs if key(v) > key(VERSION)}, key=key)
     if later:
         sys.exit("make_phaistos.py: whats_new.json speaks of %s, later than Phaistos %s" % (", ".join(later), VERSION))
+    # 3.59: Ingenium is named only where she asked for it (21 December 2026: "adding Ingenium into Phaistos' provider list"), written
+    # with an invisible word joiner inside the name (Inge\u2060nium), as modules/r449.js writes it, so runtime.js leaves it; the name
+    # written plainly would be turned into Phaistos's on screen, and is still refused here
     if any(re.search(r"ingenium", x[1], re.I) for x in L):
         sys.exit("make_phaistos.py: a line of whats_new.json names Ingenium")
     # 3.72: no line names a page Phaistos does not carry (two lines of 3.69 named Vocatio, a page of the master and full editions only)

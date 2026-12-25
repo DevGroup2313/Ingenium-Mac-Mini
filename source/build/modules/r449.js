@@ -1,23 +1,26 @@
 <style id="r449-css">
-/* ============ R449 · INGENIUM AND PHAISTOS, EACH IN THE OTHER (Ingenium 8.65 and Phaistos 3.59, 21 December 2026) ============
+/* ============ R449 · INGENIUM AND PHAISTOS, EACH IN THE OTHER (Ingenium 8.65, Phaistos 3.59, 21 December 2026) ============
    Her words (21 December 2026): "I also want you to complete the requests of adding Ingenium into Phaistos' provider list and wiring
-   that entire system in and do the same for Ingenium and add Phaistos to it as a provider and everything else." Of the cards: "I want
-   the providers' cards to get the animated popped out 3D raised upon hover look", then "I don't want the cards popped out 3D at rest,
-   I only want them to be raised 3D upon hover".
-   One module, the same in both apps. It knows the app it runs in by the page's own name (meta application-name) and names the other.
-   - Connect a service (r244) lists the other app just under Ollama. It is found on this computer (the lending address, 17860 and the
-     nine after it) or at home (r274's search); paired once (Accept there, or its code; sealed end to end); then its model answers,
-     named "Phaistos on this computer" (or "Ingenium on ..." in Phaistos) in the menus (r191, r244, r274).
-   - Bring in your work (r208, in Folders) and Settings, Bring your chats from other assistants: the other app's own desk on this
-     computer (desktop/app_sib_865.py reads it and its long texts, never changing them; a sealed desk opens with that app's own password
-     or ten words, r197 openOther, kept by neither app), or the file the other app's Export your data makes on any device. What comes
-     in goes beside her own work, each piece marked with where it came from, so nothing comes in twice.
-   - In Phaistos, Ingenium's name is written with a word joiner inside it (Inge\u2060nium), so Phaistos's renaming leaves it there.
-   Day and Night: the rows rise as the raised cards do and take their colours (r428: --mr-keyA, --mr-keyB, --mr-sh-cardhi, --mr-sh-press),
-   each look its own; the waiting dots stand still under Minimal motion and reduced motion.
-   Restored on 21 December 2026 from the Phaistos 3.59 page made from 8.65's Gift edition: the session that wrote it paused before it
-   pushed its sources. The code is the page's own, line for line. */
+   that entire system in and do the same for Ingenium and add Phaistos to it as a provider and everything else." The same request in her
+   earlier words: "I also want you to build into Ingenium a path to bring in exported work and data from Phaistos to Ingenium's pages and
+   vice versa for Phaistos from Ingenium. I want a true pipeline built in for both apps and also for Phaistos to be offered as an option
+   inside of Ingenium next to the other providers such as Claude, ChatGPT, Ollama, and etc.", and "I want Phaistos to be added under the
+   list of providers to bring it work from under Ollama inside of the panel".
+   Two parts, the same in both apps (Phaistos is made from this page, and each names the other):
+   - Who answers: in Connect a service, under Ollama, the other app, its models lent on this computer or on another at home. It is found
+     by itself (on this computer at its own address, and on the Wi-Fi), paired once (her Accept there, or its code; sealed end to end, as
+     every pairing is: modules/r274.js, r319.js, r360.js), and then its models answer here, named by it in every menu ("Phaistos on this
+     computer"). Messages go only to that app, on her own computers.
+   - Bring in your work: in Ingenia's Bring in your work (under Ollama) and in Settings' card of chats from other assistants, the other
+     app's conversations, projects, notes, parked thoughts, reminders, ways of working and sources come in beside her own: on this computer
+     with one press (the computer apps read the other app's own desk and never change it: desktop/app_sib_865.py; a desk sealed by its
+     sign-in opens with that app's password or its ten words, kept by neither: modules/r197.js), or, on any device, from the file that
+     app's Export your data made. Nothing here is replaced, and what came in once does not come in twice.
+   In Phaistos, Ingenium's name is written with an invisible word joiner inside it, so that Phaistos's renaming of the name it came with
+   (phaistos/runtime.js) leaves it, as she asked: there, Ingenium is named in these places and nowhere else.
+   The sheet and the lists use the page's own colours, so they follow Day and Night as the rest of Connect a service does. */
 .sib-list{display:grid;gap:8px;margin:4px 2px 12px}
+/* each app found lies flat at rest and rises under the pointer, as the services do (r244, r271's material): no tint */
 .sib-row{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid var(--hairline);cursor:pointer;color:var(--ink-1);font:600 13px/1.3 var(--sans);
   background:var(--card-lo,transparent);box-shadow:none;transition:transform .5s cubic-bezier(.34,1.3,.64,1),box-shadow .3s ease,border-color .3s ease}
 .sib-row.mr-c3{background:var(--card-lo,transparent);box-shadow:none}
@@ -59,9 +62,11 @@ function clone(x){return JSON.parse(JSON.stringify(x));}
 function plural(n,one,many){return n+" "+(n===1?one:(many||one+"s"));}
 function day(t){try{return t?new Date(t).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}):"";}catch(e){return "";}}
 
+/* ---------- the two names: this app's, and the other's ---------- */
 var ING=["Inge","nium"].join(""),PHX="Phaistos";
 function me(){var m=null;try{m=D.head&&D.head.querySelector('meta[name="application-name"]');}catch(e){}return /phaistos/i.test((m&&m.getAttribute("content"))||"")?PHX:ING;}
 function sibIs(){return me()===ING?PHX:ING;}
+/* as it is shown: Ingenium's name, in Phaistos, with a word joiner (U+2060) inside it, which Phaistos's renaming does not match */
 function sibName(){return me()===ING?PHX:"Inge\u2060nium";}
 function meName(){return me()===ING?ING:PHX;}
 function same(a,b){return String(a||"").replace(/\u2060/g,"").toLowerCase()===String(b||"").replace(/\u2060/g,"").toLowerCase();}
@@ -73,6 +78,7 @@ function label(k){if(!k||k.provider!=="ingenium"||!isSib(k))return "";return sib
 function short(k){return k&&k.provider==="ingenium"&&isSib(k)?sibName():"";}
 function svc(){var N=sibName();return {n:N,mono:me()===ING?"\u03a6":"I",says:N+" lends you its own models, on this computer or on another at home"};}
 
+/* ---------- finding the other app: on this computer at its own address, and on the Wi-Fi ---------- */
 var PORTS=[17860,17861,17862,17863,17864,17865,17866,17867,17868,17869];
 function hello(addr,t){return W.netFetch("http://"+addr+"/ingenium/hello",{timeout:t||2}).then(function(r){if(!r.ok)throw new Error("answered "+r.status);return r.json();});}
 function findHere(){if(typeof W.netFetch!=="function")return Promise.resolve([]);
@@ -80,14 +86,16 @@ function findHere(){if(typeof W.netFetch!=="function")return Promise.resolve([])
     .then(function(l){return l.filter(Boolean);});}
 function findNet(){if(!W.IngLend||typeof W.IngLend.find!=="function")return Promise.resolve([]);
   return Promise.resolve(W.IngLend.find()).then(function(list){return Promise.all((list||[]).map(function(x){
-      if(x&&x.name)return same(x.name,sibIs())?{address:x.address,h:x}:null;
+      if(x&&x.name)return same(x.name,sibIs())?{address:x.address,h:x}:null;   /* the computer apps say which app answers (8.65) */
       return hello(x.address,3).then(function(h){return h&&same(h.name,sibIs())?{address:x.address,h:Object.assign({},x,h)}:null;},function(){return null;});}));})
     .then(function(l){return (l||[]).filter(Boolean);},function(){return [];});}
 function paired(){try{return (W.IngLend.state().computers||[]).filter(isSib);}catch(e){return [];}}
+/* a paired app on this computer whose port moved (each app lends on the first free one from 17860): found at its own address again */
 function reachHere(comp){if(!comp||!(comp.here||isSib(comp)&&here(comp)))return Promise.resolve(null);
   return Promise.all(PORTS.map(function(p){var a="127.0.0.1:"+p;return hello(a,1.5).then(function(h){return h&&h.app==="Ingenium"&&(!h.id||h.id===comp.id)&&(!comp.app||same(h.name,comp.app))?{b:"http://"+a,h:h}:null;},function(){return null;});}))
     .then(function(l){return l.filter(Boolean)[0]||null;});}
 
+/* ---------- Connect a service: the other app, in three steps ---------- */
 var SS=null;
 function open(){SS={step:"find",found:null,busy:false,err:"",target:null,code:"",comp:null,model:"",addr:"",asking:false};paint();try{W.openModal();}catch(e){}look();}
 function back(){SS=null;try{if(W.IngWho)W.IngWho.open();else W.closeModal();}catch(e){}}
@@ -169,13 +177,16 @@ function useIt(){var c=SS&&SS.comp,m=(SS&&SS.model)||((c&&c.models)||[])[0];if(!
   try{var cl=W.state.cloud||{};if(cl.lendId===c.id&&!cl.app){cl.app=c.app||sibIs();save();}}catch(e){}
   try{W.paintChatTop();}catch(e){}}
 
+/* ---------- bring in the other app's work ---------- */
 function canHere(){var a=shell();return !!(a&&typeof a.sib_desk==="function");}
+/* Ingenia's Bring in your work: its own way, under Ollama (modules/r208.js) */
 function way(wayFn,key){var N=sibName(),hOk=canHere();
   wayFn(N,(hOk?N+" keeps its own conversations, projects, notes and sources on this computer. "+meName()+" reads them there on your press, shows you what it found, and brings in only what you choose, beside your own work; "+N+"'s copy is never changed. "
       :"In the "+meName()+" app on your Mac or Windows computer, "+N+"'s work on that computer comes in with one press. ")+"On any device, bring in the file "+N+" makes in Settings, Your data, Export your data.",
     (hOk?[key("primary","Bring in "+N+"'s work from this computer",readHere)]:[]).concat([key(hOk?"":"primary","Bring in a "+N+" export",chooseFile)]));}
+/* Settings: the card of chats from other assistants (modules/r160.js) gains the other app */
 function importRow(c){if(!c)return;var hOk=canHere(),old=c.querySelector(".sib-imp");if(old){if(old.getAttribute("data-here")===String(hOk))return;old.remove();}
-  var N=sibName(),s=mk("div","sib-imp");s.setAttribute("data-here",String(hOk));
+  var N=sibName(),s=mk("div","sib-imp");s.setAttribute("data-here",String(hOk));   /* drawn again when the computer app's bridge comes (pywebview's comes after the page) */
   s.appendChild(mk("b",null,"From "+N));
   s.appendChild(mk("p","small muted",N+"'s conversations, projects, notes, parked thoughts, reminders, ways of working and sources, brought in beside your own: "+(hOk?"from "+N+" on this computer, or ":"")+"from the file "+N+"'s Export your data makes. "+N+"'s own copy is never changed."));
   var r=mk("div","imp-row");if(hOk)r.appendChild(btn("btn","Bring in "+N+"'s work from this computer…",readHere));r.appendChild(btn(hOk?"btn ghost":"btn","Bring in a "+N+" export…",chooseFile));s.appendChild(r);
@@ -229,9 +240,10 @@ function readFile(f){var N=sibName(),w=dlg("Bring in "+N+"'s work");if(!w)return
       if(Array.isArray(o)){show(w,gather({chats:o}),null,false);return;}readText(w,t,null,false);};
   rd.onerror=function(){w.sum.textContent="The file could not be read.";closeKey(w);};rd.readAsText(f);}
 
+/* what a desk holds that is her work */
 function gather(st){var o={chats:[],projects:[],notes:[],parked:[],reminders:[],skills:[],sources:[],left:0};if(!st||typeof st!=="object")return o;
   (Array.isArray(st.chats)?st.chats:[]).forEach(function(c){if(!c||typeof c!=="object"||c.__tour||!Array.isArray(c.messages))return;
-    if(c.imported&&!c.imported.adopted&&!c.messages.length){o.left++;return;}
+    if(c.imported&&!c.imported.adopted&&!c.messages.length){o.left++;return;}   /* brought there from another assistant and never opened: its words stay in that app's own store */
     o.chats.push(c);});
   o.projects=(Array.isArray(st.projects)?st.projects:[]).filter(function(p){return p&&p.id&&p.name;});
   o.notes=(Array.isArray(st.notes)?st.notes:[]).filter(function(n){return n&&typeof n.text==="string"&&n.text.trim();});
@@ -264,16 +276,18 @@ function stamp(c){var t=0;try{(c.messages||[]).forEach(function(m){var x=+(m.t||
 function sayMade(m){var N=sibName(),parts=[];KINDS.forEach(function(k){if(m[k[0]])parts.push(plural(m[k[0]],k[2],k[3]));});
   return parts.length?"From "+N+": "+parts.join(", ")+(m.texts?" (and "+plural(m.texts,"attached text")+")":"")+" are in your work now"+(m.again?"; "+m.again+" already here were left as they are":"")+".":"Nothing new came in from "+N+(m.again?": the "+m.again+" chosen were already here":"")+".";}
 
+/* ---------- beside her own work: new names for everything brought, nothing of hers replaced, nothing brought twice ---------- */
 function bring(o,pick,opener,onHere){var st=W.state,who=sibIs(),at=Date.now(),made={chats:0,projects:0,notes:0,parked:0,reminders:0,skills:0,sources:0,again:0,texts:0};
   try{
   st.chats=st.chats||[];st.projects=st.projects||[];
   function broughtIds(list){var s={};(list||[]).forEach(function(x){if(x&&x.brought&&same(x.brought.app,who)&&x.brought.id)s[x.brought.id]=1;});return s;}
   function ids(list){var s={};(list||[]).forEach(function(x){if(x&&x.id)s[x.id]=1;});return s;}
   function nid(p){return p+Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+  /* projects first: conversations name them */
   var pmap={},byName={},pb=broughtIds(st.projects);st.projects.forEach(function(p){if(p&&p.name)byName[String(p.name).trim().toLowerCase()]=p;});
   st.projects.forEach(function(p){if(p&&p.brought&&same(p.brought.app,who))pmap[p.brought.id]=p.id;});
   o.projects.forEach(function(p){if(pmap[p.id])return;var nm=String(p.name).trim().toLowerCase();
-    if(byName[nm]){pmap[p.id]=byName[nm].id;return;}
+    if(byName[nm]){pmap[p.id]=byName[nm].id;return;}             /* a folder of the same name is the same folder */
     if(!pick.projects)return;
     var q=clone(p);q.id=nid("p");q.brought={app:who,id:p.id,at:at};st.projects.push(q);byName[nm]=q;pmap[p.id]=q.id;made.projects++;});
   var newChats=[];
@@ -297,6 +311,7 @@ function bring(o,pick,opener,onHere){var st=W.state,who=sibIs(),at=Date.now(),ma
     o.sources.forEach(function(x){var k=fkey(x);if(fk[k])return void made.again++;var q=clone(x);if(q.id)q.id=nid("f");q.brought={app:who,at:at};st.fontes.items.push(q);fk[k]=1;made.sources++;});}
   }catch(e){return Promise.reject(e);}
   save();repaint();
+  /* the long texts the conversations name (attachments, pages): from the other app's own folder, on this computer */
   return texts(newChats,opener,onHere).then(function(n){made.texts=n;if(n)save();return made;},function(){return made;});}
 function texts(chats,opener,onHere){var a=shell(),B=W.IngBig;if(!onHere||!chats.length||!a||typeof a.sib_big_get!=="function"||!B||typeof B.put!=="function")return Promise.resolve(0);
   var want={},raw="";try{raw=JSON.stringify(chats);}catch(e){}var re=/"(big_[a-z0-9]{7,40})"/g,m;while((m=re.exec(raw)))want[m[1]]=1;
@@ -308,10 +323,12 @@ function texts(chats,opener,onHere){var a=shell(),B=W.IngBig;if(!onHere||!chats.
 function repaint(){["ccPaintSide","renderChat","renderStickyPins","updateNotesCount","bellRefresh","fxRenderPark","paintChatTop"].forEach(function(f){try{if(typeof W[f]==="function")W[f]();}catch(e){}});
   addRow();try{var c=$("ingImportCard");if(c&&c.__paint)c.__paint();}catch(e){}}
 
+/* the list of conversations: one brought from the other app says so, as one carried over from another assistant does (r160) */
 (function(){if(typeof W.ccRow!=="function"||W.ccRow.__r449)return;var o=W.ccRow;
   var n=function(c){var r=o.apply(this,arguments);try{if(c&&c.brought&&!c.imported&&r&&r.querySelector&&!r.querySelector(".cc-imp")){var s=mk("span","cc-imp",sibName());s.title="Brought in from "+sibName();r.appendChild(s);}}catch(e){}return r;};
   n.__r449=1;W.ccRow=n;try{ccRow=n;}catch(e){}})();
 
+/* the Settings card is made when the page is ready (r160), and again when Settings opens */
 if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",function(){setTimeout(addRow,0);});else setTimeout(addRow,0);
 W.addEventListener("pywebviewready",function(){setTimeout(addRow,50);});
 if(typeof W.go==="function"&&!W.go.__r449){var oGo=W.go,nGo=function(pg){var r=oGo.apply(this,arguments);if(pg==="settings")setTimeout(addRow,30);return r;};
