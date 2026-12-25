@@ -2061,6 +2061,28 @@ edit("""  sweep();
 ;try{window.__ingParts["p14"]="running";}catch(_){}""",
      "8.86 the notes' edges watch the notes layer, not a timer")
 
+# ---- 8.88 (heat, at its root): IngGate (boot/gate.js, the page's first script) takes every repeating timer under a minute off its
+#      own clock while Ingenium rests or is hidden, and runs them all once every 30 seconds. These of the base page keep their own clock
+#      at rest (IngGate.every, a setInterval kept): Clepsydra, which counts its seconds by ticks; the clock in the top bar and on Focus;
+#      training and the line-up's jobs as they go; a chat that waits for an answer; the guided tour's typing. And the presence log,
+#      which looked every second so as to write once a minute, is now set once a minute, at the minute (one wake in place of sixty) ----
+_KEEP = '(window.IngGate?IngGate.every:setInterval)('
+for _old, _why in (
+        ('mer)clearInterval(pomo.timer);pomo.timer=setInterval(pomoTick', 'Clepsydra (it counts its seconds by ticks)'),
+        ('  setInterval(function(){supClock();', 'the clock in the top bar and on Focus'),
+        ('      stop();poll=setInterval(tick,1000)', 'training, as it goes'),
+        ('  trainWatchT=setInterval(function(){Promise.resolve(a.train_status())', 'training, its end'),
+        ('    var w=setInterval(function(){var ms=curMsgs(),m=ms[ms.length-1];', 'a chat that waits for an answer'),
+        ('    var tick=setInterval(function(){if(!lineupJobs[key]', "the line-up's jobs"),
+        ('    var iv=setInterval(function(){if(k>=TOUR_Q.length)', "the guided tour's typing"),
+        ('    var iv2=setInterval(function(){\n      if(i<th.length)', "the guided tour's thinking"),
+        ('    var iv3=setInterval(function(){if(k2<TOUR_STEPS_TEXT.length)', "the guided tour's steps"),
+        ):
+    edit(_old, _old.replace('setInterval(', _KEEP, 1), '8.88 kept at rest: ' + _why)
+edit('  __presTick=setInterval(function(){try{if(Date.now()%60000<1100){presenceAccrue();saveState();}}catch(e){}},1000);',
+     '  (function presMin(){__presTick=setTimeout(function(){try{presenceAccrue();saveState();}catch(e){}presMin();},60050-Date.now()%60000);})();',
+     '8.88 the presence log once a minute, at the minute')
+
 for old, new, label, times in EDITS:
     n = out.count(old)
     if n != times:
@@ -2628,6 +2650,15 @@ if ED != "master":  # 6.8.1: and stores under its own name, first of all its scr
     if _hi < 0 or _hi > 4000:
         sys.exit("the page's character set line was not found near its start")
     out = out[:_hi + 22] + _ss.shim(ED) + out[_hi + 22:]
+# ---- 8.88 (heat, at its root): IngGate, one rest rule for every timer (boot/gate.js; its note says why and how). The very first
+#      script of every edition, before the storage shim and the profiles' boot, so that it reaches every timer the page sets ----
+_GATE = open(os.path.join(HERE, "boot", "gate.js"), encoding="utf-8").read().strip()
+if "</script" in _GATE.lower() or "<!--" in _GATE:
+    sys.exit("boot/gate.js: it must not hold </script or <!--")
+_hi = out.lower().find('<meta charset="utf-8">')
+if _hi < 0 or _hi > 4000:
+    sys.exit("the page's character set line was not found near its start (IngGate)")
+out = out[:_hi + 22] + '\n<script id="ing-gate">' + _GATE + '</script>' + out[_hi + 22:]
 # ---- R151: where each of the page's scripts begins, in thousandths of the page, for the loading page's bar. The page is
 #      walked as the browser reads it: a script ends at the first "</script" after it opens, so text inside a script that
 #      only looks like a tag is not counted ----

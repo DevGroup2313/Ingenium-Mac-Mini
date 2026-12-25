@@ -383,7 +383,9 @@
     }
     /* a look that itself came late found the page busy, not the screen silent: it waits for the next look */
     var lookedAt = Date.now();
-    setInterval(function () {
+    /* 3.83: this look keeps its own clock while the app rests (the gate before the page's scripts holds the others): the heads go on
+       while they are seen, at rest too, and a screen that stops giving frames is found at once */
+    (W.IngGate ? W.IngGate.every : setInterval)(function () {
       var n = Date.now(), lag = n - lookedAt - 1000; lookedAt = n;
       if (!raf || D.hidden || n - askedAt < 1000 || lag > 300) return;
       missed++; if (++missRun >= 2) byTimer = true;
@@ -470,7 +472,9 @@
     W.addEventListener("click", function () { try { if (W.IngStill && W.IngStill.on()) W.IngStill.touched(); } catch (e) {} }, { passive: true, capture: true });
     setInterval(function () {
       var away = D.hidden || (typeof D.hasFocus === "function" && !D.hasFocus());
-      if ((away || Date.now() - t > 40000) && !H.classList.contains("phx-rest")) H.classList.add("phx-rest");
+      /* 3.83 (heat): and as soon as the whole page rests (IngStill: 30 seconds without a touch on a computer, 12 on a phone or tablet) */
+      var rests = false; try { rests = !!(W.IngStill && W.IngStill.on()); } catch (e) {}
+      if ((away || rests || Date.now() - t > 40000) && !H.classList.contains("phx-rest")) H.classList.add("phx-rest");
     }, 2000);
   })();
   /* at rest, now and then, the light passes over the logo where it can be seen */

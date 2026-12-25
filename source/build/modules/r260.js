@@ -106,7 +106,7 @@ function watchCoin(root){try{new MutationObserver(function(ms){var seen=[];
 /* a coin drawn before its first change knows its first face */
 function knowCoins(){try{[].forEach.call(D.querySelectorAll("#fb .f-new-prev .f-ls.mark"),function(mk){if(mk.__sig===undefined)mk.__sig=String(mk.style.getPropertyValue("--mc")||"").trim()+"|"+String(mk.textContent||"").trim();});}catch(e){}}
 var tries=0;
-function boot(){var fb=D.getElementById("fb");if(!fb){if(++tries<200)setTimeout(boot,700);return;}if(fb.__r260)return;fb.__r260=1;watchCoin(fb);
+function boot(){var fb=D.getElementById("fb");if(!fb){if(++tries<200)(window.IngGate?IngGate.later:setTimeout)(boot,700);return;}if(fb.__r260)return;fb.__r260=1;watchCoin(fb);
   knowCoins();}
 if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",boot);else boot();
 W.IngFabricaDepth={still:still};

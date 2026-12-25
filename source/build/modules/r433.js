@@ -660,7 +660,7 @@ function getIt(t){if(!hasApp()){toast(phx()?"Open Phaistos on your Mac or PC to 
   call("tools_get",t.id).then(function(r){if(!r||!r.ok){delete APP.busy[t.id];detail();shelf();toast("It could not be got"+(r&&r.why?": "+r.why:"."));return;}watchGet(t);});}
 /* 8.47: a getting is watched until it ends, and found again after a reload (tools_state names it) */
 function watchGet(t){var b=APP.busy[t.id]=APP.busy[t.id]||{pct:0};if(b.iv)return;
-  b.iv=setInterval(function(){call("tools_progress",t.id).then(function(p){if(!p)return;b.pct=p.pct||0;var c=S.sel===t.id&&D.querySelector("#insPcs .ins-chip");
+  b.iv=(window.IngGate?IngGate.every:setInterval)(function(){call("tools_progress",t.id).then(function(p){if(!p)return;b.pct=p.pct||0;var c=S.sel===t.id&&D.querySelector("#insPcs .ins-chip");
       if(c)c.innerHTML='<span class="dot no"></span>'+(p.stage||"")+" · "+(p.pct||0)+"%";
       if(p.done){clearInterval(b.iv);delete APP.busy[t.id];refresh().then(function(){toast(p.ok?t.name+" is kept here, checked against its makers' fingerprint."
         :p.why==="stopped"?t.name+" was stopped; Get it carries on from where it stopped.":"It was not kept: "+(p.why||"the fingerprint did not match"));});}});},700);}
@@ -678,7 +678,7 @@ function renderCard(box,t){var c=mk("div","ins-card","");c.id="insRenderCard";c.
   box.appendChild(c);paintGo();ring();}
 function paintGo(){var g=$("insGo"),s=$("insShow");if(g)g.innerHTML=I.render+(RUN.job?" Stop the render":" Choose a scene and render");if(s)s.style.display=RUN.out&&!RUN.job?"":"none";}
 function ring(){var p=RUN.N?RUN.n/RUN.N:0;[].forEach.call(D.querySelectorAll("#page-instrumenta .ins-ring .fg"),function(x){x.setAttribute("stroke-dashoffset",String(138.2*(1-p)));});}
-function watchRender(){if(!RUN.job)return;(A3||AS).flourish();var iv=setInterval(function(){call("tools_job",RUN.job).then(function(j){if(!j)return;RUN.n=j.n||0;RUN.N=j.N||0;RUN.line=j.line||"";ring();
+function watchRender(){if(!RUN.job)return;(A3||AS).flourish();var iv=(window.IngGate?IngGate.every:setInterval)(function(){call("tools_job",RUN.job).then(function(j){if(!j)return;RUN.n=j.n||0;RUN.N=j.N||0;RUN.line=j.line||"";ring();
   [].forEach.call(D.querySelectorAll("#insLine,#insFeedLine"),function(l){l.textContent=RUN.line;});if(j.done){clearInterval(iv);RUN.job=null;RUN.out=j.ok?j.out||"":"";paintGo();toast(j.ok?"The render is done: "+(j.out||""):"The render stopped: "+(j.why||""));refresh();}});},900);}
 function connDetail(t,box){var on=connOn(t);var c=mk("div","ins-card",'<h4 style="justify-content:space-between">'+(on?"On":"Off")+'<button class="ins-sw" role="switch" aria-checked="'+(on?"true":"false")+'" aria-label="'+t.name+'"></button></h4>'+
     '<div class="line">Your choice is kept now. A model reaches '+(phx()?"its connections":"its connectors")+' from a later build, and each thing it does will ask you first.</div>');

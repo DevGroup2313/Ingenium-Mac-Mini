@@ -319,7 +319,7 @@ function canExport(){try{var ua=navigator.userAgent||"";
     return typeof window.open==="function";}catch(e){return false;}}
 function hold(win){try{var b=win.querySelector(".ing-fw-body");if(!b)return null;var v=document.createElement("div");v.className="ing-fw-veil";v.setAttribute("role","status");v.textContent="Opening in a window of its own…";b.appendChild(v);
     /* the new window reads the whole page before it can take the app: say how long it has been */
-    var t0=Date.now();v.__t=setInterval(function(){var s=Math.round((Date.now()-t0)/1000);if(s>=4)v.textContent="Opening in a window of its own… the new window is starting ("+s+" s)";},1000);return v;}catch(e){return null;}}
+    var t0=Date.now();v.__t=(window.IngGate?IngGate.every:setInterval)(function(){var s=Math.round((Date.now()-t0)/1000);if(s>=4)v.textContent="Opening in a window of its own… the new window is starting ("+s+" s)";},1000);return v;}catch(e){return null;}}
 function unhold(v){try{if(v){clearInterval(v.__t);v.remove();}}catch(e){}}
 function waitAck(tok,ms,gone){return new Promise(function(res){var t0=Date.now();(function look(){var v=null;try{v=localStorage.getItem("ing_lite_ack_"+tok);}catch(e){}
     if(v){try{localStorage.removeItem("ing_lite_ack_"+tok);}catch(e){}res(true);return;}if(Date.now()-t0>ms||(gone&&gone())){res(false);return;}setTimeout(look,200);})();});}
@@ -428,7 +428,10 @@ function hubStart(){var floor=+(state.__deskAt||0);
     /* the main window lays down what it holds, for windows that open later */
     if(!LITE){var all={};SYNC.forEach(function(k){all[k]=state[k];});hubWrite(all);}
     if(typeof saveState==="function"&&!saveState.__ingHub){var _ss=saveState;saveState=function(){var r=_ss.apply(this,arguments);pushSoon();return r;};saveState.__ingHub=1;window.saveState=saveState;}
+    /* 8.88 (heat): these two looks rest with the page (IngGate), each once every 30 seconds while the window rests; a window
+       that wakes (a touch, or the window brought forward) looks at once, so what another window changed or sent is there */
     setInterval(hubPull,1200);
+    window.addEventListener("ing-wake",function(){try{hubPull();}catch(e){}if(!LITE){try{drain();}catch(e){}}});
     window.addEventListener("storage",function(ev){if(!ev||!ev.key)return;if(ev.key===HUBK)hubPull();else if(!LITE&&ev.key.indexOf(QP)===0)drain();});
     if(!LITE){drain();setInterval(drain,1500);}});}
 /* what a window of its own asks of the main window: to show a page, or to take a thought to the chat or to Steps */
@@ -456,7 +459,7 @@ function liteSide(){
       post({kind:"place",key:pl.key,t:String(it.t||"")}).then(function(ok){toast(ok?(pl.key==="chat"?"Sent to the chat in Ingenium’s main window.":"Sent to Steps in Ingenium’s main window.")
         :"Ingenium’s main window could not be reached, so the thought stays in the Inbox.");});};});}catch(e){}
   setTimeout(function(){liteLive=true;},2500);
-  liteHomeKey();setInterval(liteCmds,1000);}
+  liteHomeKey();(window.IngGate?IngGate.every:setInterval)(liteCmds,1000);}
 
 /* ---------- the apps' requests: open another, close, a new window ---------- */
 function srcOf(ev){var r=null;if(desk)[].forEach.call(desk.querySelectorAll("iframe"),function(f){if(f.contentWindow===ev.source)r={kind:"desk",which:f.getAttribute("data-app")};});

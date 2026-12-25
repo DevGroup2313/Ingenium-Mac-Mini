@@ -64,7 +64,7 @@ function dial(){var s='<svg class="vq-dial" viewBox="0 0 118 118" role="img" ari
   return s+'<circle class="arc" cx="59" cy="59" r="48" transform="rotate(-90 59 59)" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="0"/><text x="59" y="64" text-anchor="middle">2:00</text><text class="lb" x="59" y="80" text-anchor="middle">TO ANSWER</text></svg>';}
 function fmt(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+(s%60<10?"0":"")+(s%60);}
 function show(svg,left){if(!svg)return;var t=svg.querySelector("text"),a=svg.querySelector(".arc");if(t)t.textContent=fmt(left);if(a)a.setAttribute("stroke-dashoffset",(C*(1-Math.max(0,left)/LEN)).toFixed(1));}
-function startClock(svg,onEnd){stopClock();var t0=Date.now();CLOCK={t0:t0,svg:svg,iv:setInterval(function(){var left=LEN-(Date.now()-t0)/1000;show(CLOCK&&CLOCK.svg,left);if(left<=0){var cb=onEnd;stopClock();if(cb)cb();}},250)};show(svg,LEN);}
+function startClock(svg,onEnd){stopClock();var t0=Date.now();CLOCK={t0:t0,svg:svg,iv:(window.IngGate?IngGate.every:setInterval)(function(){var left=LEN-(Date.now()-t0)/1000;show(CLOCK&&CLOCK.svg,left);if(left<=0){var cb=onEnd;stopClock();if(cb)cb();}},250)};show(svg,LEN);}
 function stopClock(){if(!CLOCK)return 0;clearInterval(CLOCK.iv);var secs=Math.round((Date.now()-CLOCK.t0)/1000);CLOCK=null;return secs;}
 /* ---------- the voice: r254's capture, copied as it stands ---------- */
 function listen(lvl,done){var E=W.IngEars;if(!E||!E.deviceOk||!E.deviceOk()){say("Scriba's ears are not on this device: write your answer instead.");return false;}

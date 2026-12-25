@@ -277,7 +277,7 @@ function openRepo(full,name,desc,btn){var a=A(),H=X();if(!a||!H||!W.IngRepo)retu
 function addKey(){var b=D.getElementById("fbBring");if(!b||D.getElementById("fbHubBring"))return;var k=key("f-btn","Everything from GitHub",function(){open();});k.id="fbHubBring";
   k.title="Bring every repository, with its whole history, issues, pull requests and releases, onto this computer";b.parentNode.insertBefore(k,b.nextSibling);}
 function boot(){addKey();var fb=D.getElementById("fb");if(fb&&!fb.__hbObs){fb.__hbObs=true;try{new MutationObserver(function(){if(!D.getElementById("fbHubBring"))addKey();}).observe(fb,{childList:true,subtree:true});}catch(e){}}
-  if(!fb)setTimeout(boot,800);}
+  if(!fb)(window.IngGate?IngGate.later:setTimeout)(boot,800);}
 if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",boot);else boot();
 /* bringing goes on in the background with Fabrica closed; its state is read again when the sheet opens */
 W.IngHubBring={open:open,close:close,logo:logo,famKey:famKey,record:record,openRepo:openRepo,state:function(){return {step:stepNow(),open:S.open,st:S.st,places:S.places,brought:S.brought};}};

@@ -254,7 +254,7 @@ function startListening(){var mb=key();if(REC||!mb)return;
     REC={stream:stream,ctx:ctx,src:src,proc:proc,sink:sink,parts:[],len:0,rate:ctx.sampleRate,scan:0,voiceAt:-1,lastVoice:-1,floor:0,timer:0};HEARD=0;
     proc.onaudioprocess=function(e){if(!REC)return;var d=e.inputBuffer.getChannelData(0);REC.parts.push(new Float32Array(d));REC.len+=d.length;};
     src.connect(proc);proc.connect(sink);sink.connect(ctx.destination);
-    REC.timer=setInterval(tick,250);
+    REC.timer=(window.IngGate?IngGate.every:setInterval)(tick,250);
     mb.classList.add("rec");mb.setAttribute("aria-pressed","true");mb.title="Listening on this device. Press to stop.";
     line(listenWords(),true);
     /* the engine and model are made ready while she speaks, so the first phrase waits as little as it can */
@@ -304,7 +304,7 @@ function card(){var pg=$("page-settings");if(!pg||$("ingEarsCard"))return;
   var r2=el("div","ears-row"),get=el("button","btn small","Get it ready now"),st=el("span","ears-state");get.type="button";st.setAttribute("role","status");st.setAttribute("aria-live","polite");
   get.title="Fetch the speech engine and the model for your language now, while you are online, so dictation works later without the internet";
   get.onclick=function(){if(!deviceOk()){st.textContent="This browser cannot run the speech model on this device.";return;}get.disabled=true;st.textContent="Getting it ready…";
-    var t=setInterval(function(){var tot=0;for(var k in FILES)tot+=FILES[k];if(tot>1048576)st.textContent="Getting it ready: "+Math.round(tot/1048576)+" MB…";},500);
+    var t=(window.IngGate?IngGate.every:setInterval)(function(){var tot=0;for(var k in FILES)tot+=FILES[k];if(tot>1048576)st.textContent="Getting it ready: "+Math.round(tot/1048576)+" MB…";},500);
     ready(lang()).then(function(){idle();st.textContent="Ready on this device ("+LANG_NAME[lang()]+"): it works offline now.";},function(e){st.textContent="It could not be made ready: "+String(e&&e.message||e);})
       .then(function(){clearInterval(t);get.disabled=false;});};
   r2.appendChild(get);r2.appendChild(st);c.appendChild(r2);

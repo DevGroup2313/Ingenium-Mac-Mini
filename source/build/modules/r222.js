@@ -111,13 +111,13 @@ function putBack(){if(!kept)return;try{var cs=ccState(),k=kept;
 /* the demonstrations: the request typed, then the reply written, the plan ticked, and the app run beside the conversation */
 function demoType(){codeChat("empty");var inp=$("chatInput");if(!inp)return;try{if(tourSaved.input===undefined)tourSaved.input=inp.value;}catch(e){}
   inp.value="";var k=0,live=lively();
-  var iv=setInterval(function(){if(k>=CODE_Q.length){clearInterval(iv);return;}inp.value+=CODE_Q.charAt(k++);},live?30:1);
+  var iv=(window.IngGate?IngGate.every:setInterval)(function(){if(k>=CODE_Q.length){clearInterval(iv);return;}inp.value+=CODE_Q.charAt(k++);},live?30:1);
   try{tourTimers.push(iv);}catch(e){}}
 function demoPlan(){var c=codeChat("empty");var inp=$("chatInput");if(inp)inp.value="";column("plan");
   var now=Date.now(),bot={role:"bot",text:"",live:true,at:now,plan:freshPlan()};c.messages=[{role:"me",text:CODE_Q,at:now},bot];
   try{renderChat();IngR215.planChanged(bot);}catch(e){}
   var full=codeText(),i=0,live=lively(),step=0,marks=[0.3,0.62,0.9];
-  var iv=setInterval(function(){i=Math.min(full.length,i+(live?Math.max(18,Math.round(full.length/90)):full.length));bot.text=full.slice(0,i);var T=bot.plan.tasks;
+  var iv=(window.IngGate?IngGate.every:setInterval)(function(){i=Math.min(full.length,i+(live?Math.max(18,Math.round(full.length/90)):full.length));bot.text=full.slice(0,i);var T=bot.plan.tasks;
     while(step<marks.length&&i>=full.length*marks[step]){T[step].s="done";T[step+1].s="doing";step++;bot.plan.at=Date.now();try{IngR215.planChanged(bot);}catch(e){}}
     if(i>=full.length){clearInterval(iv);delete bot.live;bot.done=Date.now();T[T.length-1].s="done";bot.plan.at=Date.now();
       /* Code's own hook reads the reply's edit: the page is written into the tour's app, kept as a version, and run beside the conversation */
@@ -250,7 +250,7 @@ function roomsLine(){var n=[];try{W.tourChapList().forEach(function(c){if(c.chap
    element the step names wears the ring again once the one it was drawn on is gone */
 var ringIv=null;
 function keepRing(sel){if(ringIv){clearInterval(ringIv);ringIv=null;}var sels=Array.isArray(sel)?sel:[sel],k=0;
-  ringIv=setInterval(function(){if(++k>48||!$("ingTour")){clearInterval(ringIv);ringIv=null;return;}
+  ringIv=(window.IngGate?IngGate.every:setInterval)(function(){if(++k>48||!$("ingTour")){clearInterval(ringIv);ringIv=null;return;}
     if(D.querySelector(".tour-ring"))return;
     sels.forEach(function(q){var e=null;try{e=D.querySelector(q);}catch(_){}if(e&&e.getBoundingClientRect().width>2){e.classList.add("tour-ring");try{if(tourLively())e.classList.add("tour-pulse");}catch(_){}}});},250);
   try{tourTimers.push(ringIv);}catch(e){}}
@@ -281,6 +281,8 @@ function help(){var P=W.IngHelp&&IngHelp.pages;if(!P||typeof P!=="object")return
 
 /* ================= 5. the Guide: what is new, Folders, the Career Studio, the models ================= */
 var NEW=[
+  ["8.88", "Ingenium asks far less of your device while it rests. Dozens of small timers each looked at the page every half second to two seconds, without end. Now one rule holds them all: while Ingenium rests or is hidden, they look once every 30 seconds, all together, and the first touch sets each going again at once. Clepsydra, the clock and work in progress keep their own time."],
+  ["8.88", "Your app library carries Carpe Diem 1112, with your own About page again, Les Misérables in its curriculum, a Night look for its book cards, and its shelf label in deep navy by Night. It also carries Inkwell 7.54, and Phaistos 3.82, which does less while it rests.", "master"],
   ["8.87", "Ingenium does a little less while it rests. Every 2 seconds it looked through the frames on the page, so that Ctrl and the full stop could catch a thought from each, and checked the 💭 key. This now waits while Ingenium rests or is hidden; a frame that opens is still made ready at once."],
   ["8.87", "Your app library carries Phaistos 3.81. It now does less while it rests, since its sticky notes are watched only in their own layer, and inside its own browser only its own side keys stand beside Clavis.", "master"],
   ["8.86", "Ingenium does less while it rests. Two of its parts searched the whole page for sticky notes every 0.7 seconds, one to dress each new note and one to give it the edges that resize it, and a third searched the page for the notes' writing areas after any change anywhere on it. Each now watches only the layer that holds the notes, and works only when a note comes into it. At rest, Ingenium's scripts now take about a third less time than before."],

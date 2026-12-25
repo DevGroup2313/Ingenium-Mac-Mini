@@ -90,6 +90,10 @@ function loaded(e){var f=e.target;if(!f||(f.tagName!=="IFRAME"&&f.tagName!=="FRA
 D.addEventListener("load",loaded,true);
 function frames(on){eachFrame(D,function(d){dressFrame(d);restFrame(d,on);});}
 function set(on){if(on===ON)return;ON=on;if(on){markEnded();holdScripted();}try{D.body.classList.toggle("ing-rest",on);}catch(e){}
+  /* 8.88 (heat, at its root): the timers rest with the page (IngGate, boot/gate.js, the page's first script): while it rests, every
+     repeating timer under a minute not kept runs once every 30 seconds, all together; at the first touch each is back on its own clock
+     before anything else wakes */
+  try{if(W.IngGate)W.IngGate.rest(on);}catch(e){}
   try{frames(on);}catch(e){}
   if(!on){freeScripted();repaint();}
   if(!on){var w=WAKE;WAKE=[];w.forEach(function(f){try{f();}catch(e){}});try{W.dispatchEvent(new CustomEvent("ing-wake"));}catch(e){}}}

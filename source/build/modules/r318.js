@@ -293,8 +293,8 @@ function whenFree(){var n=0;(function look(){if(n++>600)return;var busy=D.body.c
   if(busy){setTimeout(look,2000);return;}setTimeout(ask,1200);})();}
 
 /* ================= start ================= */
-function boot(){guardNet();guardDoor();guardClip();setInterval(function(){tick();},10000);
-  var n=0;(function wait(){if(W.__ingReady===true){addLog(lockActive()?"opened, locked":"opened");if(lockActive()&&!lockOn()){var t=setInterval(function(){if(lockOn()){clearInterval(t);flushLog();addLog("signed in");lsPut(FAILS,{n:0,until:0,at:[]});}},1500);}
+function boot(){guardNet();guardDoor();guardClip();(window.IngGate?IngGate.every:setInterval)(function(){tick();},10000);
+  var n=0;(function wait(){if(W.__ingReady===true){addLog(lockActive()?"opened, locked":"opened");if(lockActive()&&!lockOn()){var t=(window.IngGate?IngGate.every:setInterval)(function(){if(lockOn()){clearInterval(t);flushLog();addLog("signed in");lsPut(FAILS,{n:0,until:0,at:[]});}},1500);}
       card();paint();whenFree();
       try{var og=W.go;if(typeof og==="function"&&!og.__r318){var g=function(p){var r=og.apply(this,arguments);try{if(p==="settings")paint();}catch(e){}return r;};Object.keys(og).forEach(function(k){g[k]=og[k];});g.__r318=1;W.go=g;}}catch(e){}
       guardNet();return;}if(++n<600)setTimeout(wait,500);})();}

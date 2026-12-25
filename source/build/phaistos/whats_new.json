@@ -2,6 +2,10 @@
   "_about": "Phaistos's own What is new, newest first, in Phaistos's own words (it names no other app). make_phaistos.py puts it in place of the list the page it is made from carries, and makes nothing when the version it makes has no line here, or a line names a later version.",
   "lines": [
     [
+      "3.83",
+      "Phaistos asks far less of your device while it rests. Dozens of small timers each looked at the page every half second to two seconds, without end. Now one rule holds them all: while Phaistos rests or is hidden, they look once every 30 seconds, all together, and the first touch sets each going again at once. Clepsydra, the clock and work in progress keep their own time. The moving 3D pictures at the head of the pages go on while they are seen."
+    ],
+    [
       "3.82",
       "Phaistos does a little less while it rests. Every 2 seconds it looked through the frames on the page, so that Ctrl and the full stop could catch a thought from each, and checked the 💭 key. This now waits while Phaistos rests or is hidden; a frame that opens is still made ready at once. Another part looked twice a second, at rest too, to keep the sign-in screen's date and greeting current and to put the gold Φ back beside the browser's name, in Custodia and at the foot of each page. While Phaistos rests or is hidden, it now looks once every 30 seconds, so the greeting still changes at a new hour, and at once on the first touch."
     ],

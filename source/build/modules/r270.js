@@ -138,7 +138,7 @@ function boot(){var e=eng();if(!e||typeof e.on!=="function"||!D.body){setTimeout
   var ml=$("modelList");if(ml){try{new MutationObserver(function(){var p=pop();if(p){syncWho(p);schedule();}}).observe(ml,{childList:true});}catch(x){}}
   /* Who answers is one element, kept and shown again: each time it is shown, its section is put in */
   var seen=null;
-  function watch(){var p=$("waPop");if(!p){setTimeout(watch,800);return;}if(seen===p)return;seen=p;
+  function watch(){var p=$("waPop");if(!p){(window.IngGate?IngGate.later:setTimeout)(watch,800);return;}if(seen===p)return;seen=p;
     try{new MutationObserver(function(){var q=pop();if(q&&!q.querySelector(".tl-sec")){ASK=null;SAID={};section(q);syncWho(q);}}).observe(p,{attributes:true,attributeFilter:["hidden"],childList:true});}catch(x){}
     wireLean(p);if(pop()){section(p);syncWho(p);}}
   watch();

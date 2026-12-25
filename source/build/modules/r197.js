@@ -834,7 +834,7 @@ function lockNow(why){if(GOING||!on())return Promise.resolve(false);var busy=bus
     setTimeout(function(){try{location.reload();}catch(e){location.href=location.href;}},350);return true;});}
 function idleMs(){if(IDLE_MS!=null)return IDLE_MS;var m=REC&&typeof REC.idle==="number"?REC.idle:15;return m>0?m*60000:0;}
 function startIdle(){if(!ACT_ON){ACT_ON=true;["pointerdown","keydown","wheel","touchstart","mousemove"].forEach(function(ev){try{W_.addEventListener(ev,function(){ACT=Date.now();},{passive:true,capture:true});}catch(e){}});}
-  if(IDLE_T)clearInterval(IDLE_T);IDLE_T=setInterval(function(){var ms=idleMs();if(!ms||!on()||GOING)return;if(Date.now()-ACT>=ms)lockNow("idle");},IDLE_MS!=null?Math.max(100,Math.round(IDLE_MS/4)):15000);}
+  if(IDLE_T)clearInterval(IDLE_T);IDLE_T=(window.IngGate?IngGate.every:setInterval)(function(){var ms=idleMs();if(!ms||!on()||GOING)return;if(Date.now()-ACT>=ms)lockNow("idle");},IDLE_MS!=null?Math.max(100,Math.round(IDLE_MS/4)):15000);}
 
 /* ---------- 6.9.9 · the ways back in. Her words (3 November 2026): "I want a proper and strong and robust recovery system on Ingenium
    so that a user does not get locked out of their work ... I don't want to forget my password and 10 words and then get locked out
