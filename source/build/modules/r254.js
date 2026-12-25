@@ -240,7 +240,7 @@ function put(t){var inp=$("chatInput");if(!inp)return;var v=inp.value;
   inp.value=v&&!/\s$/.test(v)?v+" "+t:(v+t);
   try{inp.dispatchEvent(new Event("input",{bubbles:true}));}catch(e){}
   try{inp.scrollTop=inp.scrollHeight;}catch(e){}}
-function listenWords(){return "Listening on this device ("+LANG_NAME[lang()]+"). Each phrase appears a moment after you pause. Press the microphone again to stop.";}
+function listenWords(){return "Scriba is listening on this device ("+LANG_NAME[lang()]+"). Each phrase appears a moment after you pause. Press the microphone again to stop.";}
 var LINE_TEXT="";
 function line(html,on){var ln=$("ingEarsLine");if(!ln){var bar=D.querySelector("#page-chat .composer-bar");if(!bar||!bar.parentNode)return;
     ln=el("div","ears-line");ln.id="ingEarsLine";ln.setAttribute("role","status");ln.setAttribute("aria-live","polite");bar.parentNode.insertBefore(ln,bar.nextSibling);}
@@ -255,7 +255,7 @@ function startListening(){var mb=key();if(REC||!mb)return;
     proc.onaudioprocess=function(e){if(!REC)return;var d=e.inputBuffer.getChannelData(0);REC.parts.push(new Float32Array(d));REC.len+=d.length;};
     src.connect(proc);proc.connect(sink);sink.connect(ctx.destination);
     REC.timer=(window.IngGate?IngGate.every:setInterval)(tick,250);
-    mb.classList.add("rec");mb.setAttribute("aria-pressed","true");mb.title="Listening on this device. Press to stop.";
+    mb.classList.add("rec");mb.setAttribute("aria-pressed","true");mb.title="Scriba is listening on this device. Press to stop.";
     line(listenWords(),true);
     /* the engine and model are made ready while she speaks, so the first phrase waits as little as it can */
     ready(lang()).then(function(){idle();if(REC&&!BUSY)line(listenWords(),true);},function(){});
@@ -274,8 +274,11 @@ function stopListening(){var r=REC;if(!r)return;clearInterval(r.timer);
   stopUi();
   if(!BUSY&&!Q.length)line(HEARD?"":"Nothing was heard. Check that the right microphone is chosen on this device, then try again.",!HEARD);}
 function stopUi(){var mb=key();if(!mb)return;mb.classList.remove("rec");mb.setAttribute("aria-pressed","false");mb.title=keyTitle();}
-function keyTitle(){return browserChosen()?"Dictate with your browser's speech service (it may send the sound to Google, Microsoft or Apple; Settings, Search, eyes and ears)"
-  :"Dictate: Ingenium writes what you say on this device, with "+models()+". Your voice is never sent away.";}
+/* 8.89: the key carries Scriba's name, the app whose speech models write down what is said. The owner's words (25 December 2026):
+   "It still says "Dictate" when I hover over the microphone button inside of Ingenium and Phaistos's chat pages, I want you to fix
+   that and fully have Scriba wired in. I want to see the Scriba name when I hover over it" */
+function keyTitle(){return browserChosen()?"Scriba, through your browser's speech service (it may send the sound to Google, Microsoft or Apple; Settings, Search, eyes and ears)"
+  :"Scriba: speak, and Scriba writes what you say on this device, with its own speech models. Your voice is never sent away.";}
 
 /* ---------- the key: this device's model unless she chose the browser's service ---------- */
 function wire(){var mb=key();if(!mb||mb.__r254)return;mb.__r254=1;
@@ -295,7 +298,7 @@ function status(cb){Promise.all([localModels(),rtGet(CD_RT.key+"runtime/"+RT_VER
   return models.then(function(m){cb({beside:beside,engine:engine||beside,model:m||beside});});}).catch(function(){cb({beside:false,engine:false,model:false});});}
 function card(){var pg=$("page-settings");if(!pg||$("ingEarsCard"))return;
   var c=el("div","card");c.id="ingEarsCard";c.setAttribute("role","region");c.setAttribute("aria-labelledby","ingEarsH");
-  var h=el("h2","sec","Dictation: Ingenium's ears");h.id="ingEarsH";c.appendChild(h);
+  var h=el("h2","sec","Scriba: Ingenium's ears");h.id="ingEarsH";c.appendChild(h);
   c.appendChild(el("p","small muted","The microphone key in the message box writes what you say with "+models()+", here on this device. Your voice is never sent away. "+
     "The first time, the speech engine (about "+SIZE.runtime+" MB) and the model for your language (about "+SIZE.en+" MB for English, "+SIZE.other+" MB for French, Haitian Creole and Spanish) are fetched once and kept; from then on it works offline."));
   var r1=el("div","ears-row"),lb=el("label",null,"Language you speak"),sel=el("select");sel.id="earsLang";lb.htmlFor="earsLang";

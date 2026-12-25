@@ -93,7 +93,7 @@ function keys(){var box=D.getElementById("stxApps");if(!box||!W.IngStore)return;
     if((W.IngStore.versions(k)||[]).length<2)return;var b=D.createElement("button");b.className="btn small ghost r187-key";b.type="button";b.textContent="Compare versions";
     b.setAttribute("aria-label","Compare two versions of "+name(k));b.onclick=function(){open(k,b);};var h=app.querySelector("h4");if(h)h.appendChild(b);else app.insertBefore(b,app.firstChild);});}
 W.ingCompareVersions={open:open,compare:compare};
-(function watch(n){var box=D.getElementById("stxApps");if(!box){if(n<60)setTimeout(function(){watch(n+1);},1000);return;}
+(function watch(n){var box=D.getElementById("stxApps");if(!box){if(n<60)(window.IngGate?IngGate.later:setTimeout)(function(){watch(n+1);},1000);return;}  /* 8.89: waits at rest */
   keys();try{new MutationObserver(function(){keys();}).observe(box,{childList:true});}catch(e){}})(0);
 })();
 try{window.__ingParts["p107"]="running";}catch(_){}

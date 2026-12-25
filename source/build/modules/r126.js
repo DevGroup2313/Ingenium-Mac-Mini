@@ -527,7 +527,7 @@ function paintRecipe(body){body.appendChild(el("p","rx-note","The recipe is kept
     d.appendChild(el("div","rx-why","Supports: "+r.supports+(r.caution?" Caution: "+r.caution:"")));body.appendChild(d);});}
 
 /* keep the section in Lector's brief, whatever repaints it */
-(function watch(){var tries=0;(function wait(){var box=document.getElementById("l7Bf");if(!box){if(++tries<240)setTimeout(wait,500);return;}place();
+(function watch(){var tries=0;(function wait(){var box=document.getElementById("l7Bf");if(!box){if(++tries<240)(window.IngGate?IngGate.later:setTimeout)(wait,500);return;}place();
   try{new MutationObserver(function(){if(!document.getElementById("lxRxSec"))place();}).observe(box,{childList:true});}catch(e){}})();})();
 /* the tour: a card after Lector's "Your apps" */
 try{if(typeof ING_TOUR!=="undefined"&&Array.isArray(ING_TOUR)&&!ING_TOUR.some(function(c){return c&&c.r126;})){var at=-1;ING_TOUR.forEach(function(c,i){if(c&&c.chap==="Lector"&&c.sub==="Your apps")at=i;});

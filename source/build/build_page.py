@@ -638,7 +638,7 @@ edit('var ch=trainChart(done.history);', 'var ch=trainChart(done.history,!!(done
 #      qualified statement, never an inflated one ----
 # going online: Ingenium makes no request by itself, and goes online only when the person asks for something that needs it
 edit('Nothing here asks for a connection, and nothing leaves it.</p>',
-     'Your work stays here. It goes online only when you ask for something that needs it: a cloud model, a search, a download or Dictate.</p>',
+     'Your work stays here. It goes online only when you ask for something that needs it: a cloud model, a search, a download, or Scriba through your browser\'s speech service if you choose it.</p>',
      "6.7 claims: the door says when Ingenium goes online (6.8.4: GitHub no longer named on the door, her request)")
 edit('<b>How full offline works here.</b> Two things need to live inside the app: your model (you upload it) and the engine that runs it (about 1 to 2 MB of compiled code, dropped in once on the Models page, or baked into a single copy of this file). After that one-time step, the app never requests anything. No connection, no services, no exceptions.',
      '<b>How offline works here.</b> The engine that runs your models is kept on this device: built into this page or into the app, or added once on the Models page. Each model is a file kept here too. Ingenium makes no request by itself. It goes online only when you ask for something that needs it: a model download, a cloud model, a web search, GitHub, a look-up of a reference, Dictate in some browsers, or Scriba\'s speech model the first time you record.',
@@ -682,7 +682,7 @@ edit('id="chatMicBtn" title="Dictate instead of typing (listens on this device o
      'id="chatMicBtn" title="Dictate instead of typing. Your browser\'s speech service writes it down, and in Chrome, Edge and Safari it may send the sound to Google, Microsoft or Apple to do so."',
      "6.7 claims: Dictate's key")
 edit('mb.title="Dictate instead of typing (listens on this device only; nothing is sent away)";}',
-     'mb.title="Dictate instead of typing. Your browser\'s speech service writes it down, and in Chrome, Edge and Safari it may send the sound to Google, Microsoft or Apple to do so.";}',
+     'mb.title="Scriba, through your browser\'s speech service: speak instead of typing. In Chrome, Edge and Safari it may send the sound to Google, Microsoft or Apple to write it down.";}',
      "6.7 claims: Dictate's key, again")
 edit('/* R50: dictate into the composer, the Forge\'s Scriba reduced to what a\n   studio needs: one key, the device\'s own speech, nothing uploaded. Hidden\n   where the device offers no speech recognition at all. */',
      '/* R50: dictate into the composer, the Forge\'s Scriba reduced to what a\n   studio needs: one key, the browser\'s own speech service (which in Chrome, Edge\n   and Safari may send the sound away; 6.7 says so). Hidden where the device\n   offers no speech recognition at all. */',
@@ -692,7 +692,7 @@ edit('/* R50: dictate into the composer, the Forge\'s Scriba reduced to what a\n
 #      app to another provider. I want everything kept in-house where possible." The page's own listener (R50) now acts only when
 #      she has chosen the browser's speech service in Settings; its key's words say what it does now. ----
 edit('id="chatMicBtn" title="Dictate instead of typing. Your browser\'s speech service writes it down, and in Chrome, Edge and Safari it may send the sound to Google, Microsoft or Apple to do so."',
-     'id="chatMicBtn" title="Dictate: Ingenium writes what you say on this device, with Scriba\'s speech models. Your voice is never sent away."',
+     'id="chatMicBtn" aria-label="Scriba: speak instead of typing" title="Scriba: speak, and Scriba writes what you say on this device, with its own speech models. Your voice is never sent away."',
      "6.56 the microphone key's words: this device's model")
 edit('  mb.addEventListener("click",function(){\n    if(live){off();return;}',
      '  mb.addEventListener("click",function(){\n    if(window.IngEarsBrowser&&!window.IngEarsBrowser())return;\n    if(live){off();return;}',
@@ -2082,6 +2082,43 @@ for _old, _why in (
 edit('  __presTick=setInterval(function(){try{if(Date.now()%60000<1100){presenceAccrue();saveState();}}catch(e){}},1000);',
      '  (function presMin(){__presTick=setTimeout(function(){try{presenceAccrue();saveState();}catch(e){}presMin();},60050-Date.now()%60000);})();',
      '8.88 the presence log once a minute, at the minute')
+
+# ---- 8.89 (heat, at its root, the rest of it): Clepsydra running at rest still woke the page about 14 times a second (8.88's release
+#      checks, t_888_rest_wakes: 431 wakes in 30 seconds), because its tick wrote its time, its phase, its key and the clock in the top
+#      bar afresh each second, whole elements and classes included, and five watchers of new elements answered each write with a timer
+#      of their own. Now only what has changed is written, and the seconds go into their own text, which those watchers do not watch;
+#      the door's watch at the start and the apps' look in Settings (r187) wait at rest, as 8.88's other looks do ----
+edit('function pomoRender(){\n  var t=document.getElementById("pomo-time");if(t)t.textContent=pomoFmt(pomo.remaining);\n'
+     '  var ph=document.getElementById("pomo-phase");if(ph)ph.textContent=pomoPhaseLabel();\n',
+     '/* 8.89: Clepsydra writes only what has changed, and its seconds into their own text, so that the page\'s watchers of new\n'
+     '   elements do not wake each second while the clock runs at rest */\n'
+     'function ingTxt(e,s){if(!e)return;s=String(s);if(e.__ingT===s&&e.firstChild)return;e.__ingT=s;e.textContent=s;}\n'
+     'function ingNum(e,s){if(!e)return;s=String(s);var c=e.firstChild;if(c&&c.nodeType===3&&!c.nextSibling){if(c.data!==s)c.data=s;}else if(e.textContent!==s)e.textContent=s;}\n'
+     'function ingAttr(e,k,v){if(!e)return;v=String(v);if(e.getAttribute(k)!==v)e.setAttribute(k,v);}\n'
+     'function pomoRender(){\n  var t=document.getElementById("pomo-time");ingNum(t,pomoFmt(pomo.remaining));\n'
+     '  var ph=document.getElementById("pomo-phase");ingTxt(ph,pomoPhaseLabel());\n',
+     '8.89 Clepsydra: its time and phase written only when changed')
+edit('    fg.setAttribute("stroke-dashoffset",C*(1-pomo.remaining/total));\n'
+     '    fg.style.stroke=(pomo.phase==="focus")?"var(--accent)":"var(--gold-line)";}',
+     '    ingAttr(fg,"stroke-dashoffset",C*(1-pomo.remaining/total));\n'
+     '    var sk=(pomo.phase==="focus")?"var(--accent)":"var(--gold-line)";if(fg.__ingS!==sk){fg.__ingS=sk;fg.style.stroke=sk;}}',
+     '8.89 Clepsydra: its ring written only when changed')
+edit('  var tg=document.getElementById("pomo-toggle");if(tg)tg.textContent=pomo.running?"Pause":"Start";\n'
+     '  var dd=document.getElementById("pomo-dots");if(dd)dd.innerHTML=pomoDotsHTML();\n'
+     '  var td=document.getElementById("pomo-today");if(td)td.textContent=pomoTodayText();}',
+     '  var tg=document.getElementById("pomo-toggle");ingTxt(tg,pomo.running?"Pause":"Start");\n'
+     '  var dd=document.getElementById("pomo-dots");if(dd){var dh=pomoDotsHTML();if(dd.__ingH!==dh){dd.__ingH=dh;dd.innerHTML=dh;}}\n'
+     '  var td=document.getElementById("pomo-today");ingTxt(td,pomoTodayText());}',
+     '8.89 Clepsydra: its key, its sets and its day written only when changed')
+edit('function pomoPill(){\n  try{supClock();}catch(e){}\n  var fab=$("fabTimer");if(!fab)return;\n  fab.title=pomo.running?("Clepsydra: "+pomoFmt(pomo.remaining)+" left. Tap to still the water."):"Clepsydra: the focus clock";\n  fab.setAttribute("aria-label",fab.title);\n  fab.classList.remove("pomo-idle","pomo-live","pomo-dot");\n  var mode=pomo.running?(state.clep.fabLive?"live":"dot"):"idle";\n  fab.classList.add("pomo-"+mode);\n  var clock=\'<span class="glyph-only" style="font-size:36px;line-height:1;display:inline-block">⏳</span>\';\n  if(mode==="live"){\n    fab.innerHTML=clock+\'<svg class="horo-ring" width="46" height="46" viewBox="0 0 46 46"><circle class="track" cx="23" cy="23" r="20" fill="none" stroke-width="3"></circle><circle class="prog" id="horo-arc" cx="23" cy="23" r="20" fill="none" stroke-width="3" stroke-linecap="round" transform="rotate(-90 23 23)" stroke-dasharray="125.66" stroke-dashoffset="0"></circle></svg><span class="horo-num" id="horo-num"></span>\';\n    var total=pomoPhaseLen(pomo.phase)||1,arc=document.getElementById("horo-arc"),num=document.getElementById("horo-num");\n    if(arc)arc.setAttribute("stroke-dashoffset",125.66*(1-pomo.remaining/total));\n    if(num)num.textContent=pomoFmt(pomo.remaining);\n  }else if(mode==="dot"){\n    fab.innerHTML=clock+\'<span class="horo-dot"></span>\';\n  }else{\n    fab.innerHTML=clock;\n  }}\n',
+     'function pomoPill(){\n  try{supClock();}catch(e){}\n  var fab=$("fabTimer");if(!fab)return;\n  var tt=pomo.running?("Clepsydra: "+pomoFmt(pomo.remaining)+" left. Tap to still the water."):"Clepsydra: the focus clock";\n  if(fab.title!==tt)fab.title=tt;\n  var al=pomo.running?("Clepsydra: "+Math.ceil(pomo.remaining/60)+" min left. Tap to still the water."):"Clepsydra: the focus clock";\n  if(fab.__ingAl!==al){fab.__ingAl=al;fab.setAttribute("aria-label",al);}\n  var mode=pomo.running?(state.clep.fabLive?"live":"dot"):"idle";\n  if(fab.__ingMode!==mode||!fab.firstChild||!fab.classList.contains("pomo-"+mode)){fab.__ingMode=mode;\n    fab.classList.remove("pomo-idle","pomo-live","pomo-dot");\n    fab.classList.add("pomo-"+mode);\n    var clock=\'<span class="glyph-only" style="font-size:36px;line-height:1;display:inline-block">⏳</span>\';\n    if(mode==="live")fab.innerHTML=clock+\'<svg class="horo-ring" width="46" height="46" viewBox="0 0 46 46"><circle class="track" cx="23" cy="23" r="20" fill="none" stroke-width="3"></circle><circle class="prog" id="horo-arc" cx="23" cy="23" r="20" fill="none" stroke-width="3" stroke-linecap="round" transform="rotate(-90 23 23)" stroke-dasharray="125.66" stroke-dashoffset="0"></circle></svg><span class="horo-num" id="horo-num"></span>\';\n    else if(mode==="dot")fab.innerHTML=clock+\'<span class="horo-dot"></span>\';\n    else fab.innerHTML=clock;}\n  if(mode==="live"){var total=pomoPhaseLen(pomo.phase)||1;\n    ingAttr(document.getElementById("horo-arc"),"stroke-dashoffset",125.66*(1-pomo.remaining/total));\n    ingNum(document.getElementById("horo-num"),pomoFmt(pomo.remaining));}}\n',
+     '8.89 Clepsydra: its side key made again only when its kind changes; its arc and seconds in place')
+edit('  t.textContent=s;p.title="The time"+(pomo&&pomo.running?", and your focus timer":"")+". Tap to open Vesta.";}',
+     '  ingTxt(t,s);var tl="The time"+(pomo&&pomo.running?", and your focus timer":"")+". Tap to open Vesta.";if(p.__ingL!==tl){p.__ingL=tl;p.title=tl;}}',
+     '8.89 the clock in the top bar written only when changed')
+edit('      if(Date.now()-t0>60000){H.classList.remove("ing-doorwait");return;}setTimeout(chk,250);}',
+     '      if(Date.now()-t0>60000){H.classList.remove("ing-doorwait");return;}(window.IngGate?IngGate.later:setTimeout)(chk,250);}',
+     '8.89 the door\'s watch at the start waits at rest')
 
 for old, new, label, times in EDITS:
     n = out.count(old)
