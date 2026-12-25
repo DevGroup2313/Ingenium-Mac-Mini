@@ -124,7 +124,9 @@ function framesCatch(){[].slice.call(document.querySelectorAll("iframe")).forEac
 (function hooks(){var f=$("fabPark");if(f)f.onclick=null;
   if(typeof parkOpen==="function"){parkOpen=function(p){TC.open(p);};window.parkOpen=parkOpen;}
   quietKey();words();framesCatch();TC.wireFab();
-  setInterval(function(){try{framesCatch();TC.wireFab();}catch(e){}},2000);
+  /* 8.87: this look waits while the app rests (IngStill, r324) or is hidden, as 8.83's do (r152, r155); a frame that loads is
+     still caught 50 ms after, by the load listener below, and a touch ends the rest */
+  setInterval(function(){if(document.hidden||(window.IngStill&&IngStill.on()))return;try{framesCatch();TC.wireFab();}catch(e){}},2000);
   if(typeof saveState==="function"&&!saveState.__ingInbox){var _ss=saveState;saveState=function(){var r=_ss.apply(this,arguments);try{TC.badge();}catch(e){}return r;};saveState.__ingInbox=1;window.saveState=saveState;}
   document.addEventListener("load",function(e){if(e.target&&e.target.tagName==="IFRAME")setTimeout(framesCatch,50);},true);
   try{fxRenderPark();}catch(e){}})();

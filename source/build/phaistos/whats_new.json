@@ -2,6 +2,10 @@
   "_about": "Phaistos's own What is new, newest first, in Phaistos's own words (it names no other app). make_phaistos.py puts it in place of the list the page it is made from carries, and makes nothing when the version it makes has no line here, or a line names a later version.",
   "lines": [
     [
+      "3.82",
+      "Phaistos does a little less while it rests. Every 2 seconds it looked through the frames on the page, so that Ctrl and the full stop could catch a thought from each, and checked the 💭 key. This now waits while Phaistos rests or is hidden; a frame that opens is still made ready at once."
+    ],
+    [
       "3.81",
       "Phaistos does less while it rests. Two of its parts searched the whole page for sticky notes every 0.7 seconds, one to dress each new note and one to give it the edges that resize it, and a third searched the page for the notes' writing areas after any change anywhere on it. Each now watches only the layer that holds the notes, and works only when a note comes into it."
     ],
