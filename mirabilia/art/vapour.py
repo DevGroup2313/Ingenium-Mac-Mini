@@ -77,10 +77,10 @@ def march(T, W, H, eye, fw, rt, up, tx, ty, depth, P, B, sun, S, Q, spp, far, se
                 u = ((i + r1) / W * 2 - 1) * tx; v = (1 - (j + r2) / H * 2) * ty; dx = fw[0] + rt[0] * u + up[0] * v; dy = fw[1] + rt[1] * u + up[1] * v; dz = fw[2] + rt[2] * u + up[2] * v; n = math.sqrt(dx * dx + dy * dy + dz * dz); dx /= n; dy /= n; dz /= n; tm = min(far, zmax * n); t = Q[15] + r3 * 2; Tr = 1.0; cr = 0.0; cg = 0.0; cb = 0.0; it = 0
                 while t < tm and Tr > .01 and it < 900:
                     it += 1; x = eye[0] + dx * t; y = eye[1] + dy * t; z = eye[2] + dz * t; px = t * tx * 2 / W; oc = 6
-                    if px > .10: oc = 5
-                    if px > .45: oc = 4
-                    if px > 1.6: oc = 3
-                    if px > 5: oc = 2
+                    if px > .08: oc = 5
+                    if px > .22: oc = 4
+                    if px > .62: oc = 3
+                    if px > 3: oc = 2
                     d = field(T, x, y, z, P, B, oc)
                     if d <= 0:
                         if B.shape[0] == 0 and z > P[0] + P[1] * 1.6 + P[9] * 1.5 and dz >= 0: break
@@ -109,6 +109,8 @@ class Clouds:
         """Lay the clouds into a render: rgb premultiplied, alpha, depth along the view, camera as (eye, forward, right, up, tan x, tan y); bg is the sky behind."""
         T = tiles(); H, W = alpha.shape; eye, fw, rt, up, tx, ty = cam; a = lambda q: np.asarray(q, float); solid = alpha > .004; clear = alpha < .996; F = lambda d, q: march(T, W, H, a(eye), a(fw), a(rt), a(up), tx, ty, d.astype(np.float64), s.P, s.B, s.sun, None, s.Q, q, float(far), 1)
         full = F(np.where(clear, 1e9, -1.0), spp); front = F(np.where(solid, z, -1.0), spp); A = alpha[..., None]; col = rgb / np.maximum(A, 1e-4)
+        import cv2                                                     # where near and far meet in one point of the picture, the cloud's edge is shared out between them
+        zz = np.where(solid, z, 1e6).astype(np.float32); k = np.ones((3, 3), np.uint8); rim = cv2.dilate(((cv2.dilate(zz, k) > cv2.erode(zz, k) * 1.12) & solid).astype(np.uint8), k)[..., None].astype(np.float32); sw = cv2.GaussianBlur(solid.astype(np.float32), (0, 0), .8)[..., None]; front = front * (1 - rim) + rim * cv2.GaussianBlur(front, (0, 0), .8) / np.maximum(sw, 1e-3)
         back = full[..., :3] + (1 - full[..., 3:]) * bg; fore = front[..., :3] + (1 - front[..., 3:]) * col; s.full, s.front = full, front; return (fore * A + back * (1 - A)).astype(np.float32)
 
 

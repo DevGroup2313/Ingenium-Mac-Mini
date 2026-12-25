@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+pictures/*/*.png
+dist/
+mirabilia.html

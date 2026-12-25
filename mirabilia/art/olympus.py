@@ -30,6 +30,15 @@ def mount(night, stage=9, trees=1, lens=27.27):
     # the round basin where the water gathers, and the falls
     BX, BY, BZ = 14, F(14, 118) + 4, 116; s.carve(lambda x, y: (np.hypot(x - BX, y - BY) < 17.6) & (y < BY + 9), BZ); ring(BX, BY, 4, 17, BZ, 14, g(182), g(358), seed=2, wall='palace'); b = Build(5); b.lathe([(16.0, 0), (.01, 0)], pool_water('#38b3bb', '#157a92'), 0, 0, 0, 72, smooth=False); put_(b.done('pool')[0], BX, BY, BZ + .4, name='pool'); clear += [(BX, BY, BZ, 20)]
     waterfall((14, F(14, 182) - 2, 183), (14, BY - 1, BZ), 9, seed=1); waterfall((14, BY - 17, BZ + .6), (14, BY - 25, 50), 14, seed=2, spread=1.25, v0=3); waterfall((73, F(73, 174) - 1, 181), (75, F(75, 142) - 3, 141), 5, seed=3); waterfall((-112, 26, 122), (-114, 10, 60), 6, seed=4)
+    if night:                                                     # the gods keep their lamps lit
+        L = lambda x, y, z, e, c='#ffab5e', q=.5: lib.point((x, y, z), e, c, q); a = -.30
+        for u, v in [(k * 6.4 - 16, -30) for k in range(6)] + [(-15, k * 9 - 20) for k in range(6)] + [(15, k * 9 - 20) for k in range(6)]: L(24 + u * math.cos(a) - v * math.sin(a), 28 + u * math.sin(a) + v * math.cos(a), 191.5, 3600)
+        for x, y, z, e in ((-12, -28, 188.5, 2600), (59, -26, 188, 1500), (-168, 84, 154.5, 1900), (-58, -14, 150.6, 1500), (170, 44, 153, 2300), (194, 52, 152, 1300), (-2, -44, 186.5, 1500), (40, -44, 186.5, 1500)): L(x, y, z, e)
+        for f in low + [up, up2]:
+            for q in np.arange(3, f.L - 1, 8.5 if f in (up, up2) else 11): x, y, a = f.at(q); L(x - math.sin(a) * 2.6, y + math.cos(a) * 2.6, f.z + 2.7, 330, '#ffa04e', .3); L(x + math.sin(a) * 1.6, y - math.cos(a) * 1.6, f.z - 5.5, 420, '#ff9a48', .3)
+        for k, (x, y, z, w_) in enumerate(clear):
+            if w_ == 8.0 and (k % 3 == 0 or x < -40): L(x + 5.2, y - 4.4, z + .4, 150, '#ff9c46', .2)
+        L(BX, BY - 4, BZ + 3.2, 2600, '#5fd6e6', 3); L(BX, BY - 26, BZ - 22, 5200, '#8fd0f0', 3); L(14, F(14, 160) - 9, 150, 3600, '#9fd6f2', 3)
     if trees:
         cy, _ = real.sk('cipres'); [hanging(f, int(f.L / 6), k, bloom=('#c23a6a', '#e0648c') if k % 3 == 1 else None) for k, f in enumerate(low + [up, up2])]
         for (x, y, z, w, d, n) in ((24, 22, 184, 86, 116, 34), (-50, -6, 146, 36, 44, 16), (-166, 84, 150, 50, 40, 18), (176, 50, 148, 52, 46, 18)):
@@ -54,7 +63,7 @@ from place import View, mark
 LOW = 119.3                                                        # how far the terrace lies above the mountain's own nought
 
 
-@place.place('olympus', view=View((0, 0, 2.7), .22, 3.0), sea={**SEA, 'at': (0, 585, -LOW)}, sea_night=dict(scol=(.10, .15, .27), sky=(.010, .017, .038), low=(.006, .008, .016), farcol=(.02, .035, .08), sun=(-60, 42), power=1.0))
+@place.place('olympus', view=View((0, 0, 2.7), .22, 3.0), night=dict(moon=(.392, .150, .062), river=(27, -.10, .21), sun=.62), sea={**SEA, 'at': (0, 585, -LOW)}, sea_night=dict(scol=(.10, .15, .27), sky=(.010, .017, .038), low=(.006, .008, .016), farcol=(.02, .035, .08), sun=(-60, 42), power=1.0))
 def olympus(V, night):
     mount(night)
     for o in list(bpy.data.objects):

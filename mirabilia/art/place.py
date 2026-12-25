@@ -57,14 +57,12 @@ def starfield(W, H, seed=3, n=2600, up=1.0):
 
 
 def heavens(L, V, W, H, look):
-    """The sky behind the scene, photographed; by night with its stars, and a moon if there is one."""
-    c = photo.backdrop(true.hdri(L['sky'], L.get('res', '16k')), W, H, V.tup(), L.get('turn', 0), L.get('tilt', 0), L.get('zoom', 1), L.get('flip', False)) * L.get('gain', 1.0)
-    if L.get('tint') is not None: c = c * np.array(L['tint'], np.float32)
-    if L.get('stars'):
-        lum = c @ np.array([.21, .72, .07], np.float32); k = np.clip(1.25 - lum / max(1e-4, float(np.percentile(lum, 75))) * .55, 0, 1); hz = .5 + V.shift * .5; c = c + starfield(W, H, up=min(1, hz + .02)) * (k[..., None] * L['stars'])
-    if L.get('moon'):
-        u, v, rad = L['moon']; yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); d = np.hypot((xx - u * W), (yy - v * H)) / (rad * H); import noise as nz
-        disc = np.clip((1 - d) * rad * H, 0, 1); q = nz.fbm(xx / (rad * H), yy / (rad * H), 5, 1.4, 5); face = (.92 + .30 * q) * np.sqrt(np.clip(1.15 - d * d * .25, 0, 1)); halo = np.exp(-np.maximum(d - 1, 0) * 1.6) * .10 + np.exp(-np.maximum(d - 1, 0) * .35) * .035; c = c * (1 - disc[..., None]) + (disc * face)[..., None] * np.array([2.3, 2.25, 2.05], np.float32) + halo[..., None] * np.array([.55, .7, 1.0], np.float32) * (1 - disc[..., None])
+    """The sky behind the scene, photographed; by night the same clouds under the moon, with the river of stars."""
+    c = None if look == 'night' and L.get('own', True) else photo.backdrop(true.hdri(L['sky'], L.get('res', '16k')), W, H, V.tup(), L.get('turn', 0), L.get('tilt', 0), L.get('zoom', 1), L.get('flip', False)) * L.get('gain', 1.0)
+    if c is not None and L.get('tint') is not None: c = c * np.array(L['tint'], np.float32)
+    if look == 'night' and L.get('own', True):
+        import nightsky
+        hz = .5 + V.shift * .5; D = {**SKY['day'], **L.get('dusk', {})}; day = photo.backdrop(true.hdri(D['sky'], D.get('res', '16k')), W, H, V.tup(), D.get('turn', 0), D.get('tilt', 0), D.get('zoom', 1), D.get('flip', False)) if D.get('sky') else None; c = nightsky.night(day, W, H, L.get('seed', 3), L.get('river', (-32, .04, .20)), L.get('moon'), hz=hz, **L.get('air', {}))
     return c.astype(np.float32)
 
 
@@ -125,13 +123,15 @@ def drawnav(im, V, nav, marks):
 
 
 # ---------------------------------------------------------------- making it
-def make(id, look='day', W=3840, spp=48, crop=None, out=None, nav=True, show=False):
-    t0 = time.time(); P = PLACES[id]; night = look == 'night'; lib.reset(P.get('seed', 1), night); MARKS.clear(); V = P.get('view') or View(); H = round(W / V.aspect); L = {**SKY[look], **P.get('sky', {}), **P.get(look, {})}; out = out or os.path.join(PICS, id); os.makedirs(out, exist_ok=True)
-    if L.get('sky'): true.light(L['sky'], az=L['az'], el=L['el'], sun_=L['sun'], col=L['col'], s=L['s'], cap=L.get('cap', 6), tint=L.get('light'))
-    V.cam(); r = P['fn'](V, night) or {}; t1 = time.time(); print('built', round(t1 - t0, 1), flush=True)
-    data = dict(id=id, eye=[round(float(q), 3) for q in V.eye], ty=V.ty, aspect=V.aspect, shift=V.shift, yaw=round(V.yaw, 4), sun=[L['az'], L['el']], marks=list(MARKS))
-    if nav and not night and not crop: data['nav'] = feel(V, r.get('start', (0, 16)), **r.get('feel', {})); print('felt', round(time.time() - t1, 1), flush=True)
-    classes(); bpy.context.scene.view_layers[0].use_pass_object_index = True; exr = os.path.join(lib.CACHE, 'raw', f'{id}_{look}.exr'); os.makedirs(os.path.dirname(exr), exist_ok=True); lib.shoot(exr, W, H, spp, bounces=P.get('bounces', 5), crop=crop); print('shot', round(time.time() - t0, 1), flush=True)
+def make(id, look='day', W=3840, spp=48, crop=None, out=None, nav=True, show=False, redo=False):
+    t0 = time.time(); P = PLACES[id]; night = look == 'night'; lib.reset(P.get('seed', 1), night); MARKS.clear(); V = P.get('view') or View(); H = round(W / V.aspect); L = {**SKY[look], **P.get('sky', {}), **P.get(look, {})}; L['dusk'] = {**P.get('sky', {}), **P.get('day', {})}; out = out or os.path.join(PICS, id); os.makedirs(out, exist_ok=True)
+    exr = os.path.join(lib.CACHE, 'raw', f'{id}_{look}.exr')
+    if not redo:
+        if L.get('sky'): true.light(L['sky'], az=L['az'], el=L['el'], sun_=L['sun'], col=L['col'], s=L['s'], cap=L.get('cap', 6), tint=L.get('light'))
+        V.cam(); r = P['fn'](V, night) or {}; t1 = time.time(); print('built', round(t1 - t0, 1), flush=True)
+        data = dict(id=id, eye=[round(float(q), 3) for q in V.eye], ty=V.ty, aspect=V.aspect, shift=V.shift, yaw=round(V.yaw, 4), sun=[L['az'], L['el']], marks=list(MARKS))
+        if nav and not night and not crop: data['nav'] = feel(V, r.get('start', (0, 16)), **r.get('feel', {})); print('felt', round(time.time() - t1, 1), flush=True)
+        classes(); bpy.context.scene.view_layers[0].use_pass_object_index = True; os.makedirs(os.path.dirname(exr), exist_ok=True); lib.shoot(exr, W, H, spp, bounces=P.get('bounces', 5), crop=crop); print('shot', round(time.time() - t0, 1), flush=True)
     c, a, _ = paint.load(exr); z = paint.depth(exr); ix = index(exr); bg = heavens(L, V, W, H, look) if L.get('sky') and P.get('open', True) else np.zeros((H, W, 3), np.float32)
     if crop: x, y = round(crop[0] * W), round(crop[2] * H); bg = bg[y:y + a.shape[0], x:x + a.shape[1]]
     sky_ = 1 - a
@@ -140,11 +140,11 @@ def make(id, look='day', W=3840, spp=48, crop=None, out=None, nav=True, show=Fal
     im = true.develop(c, None, L['expo'], sharp=.35); from PIL import Image
     pic = Image.fromarray((im * 255 + .5).astype(np.uint8))
     if crop: pic.save(os.path.join(out, f'{look}_crop.png')); return pic
-    pic.save(os.path.join(out, f'{look}.png')); import cv2
+    pic.save(os.path.join(out, f'{look}.png')); pic.save(os.path.join(out, f'{look}.webp'), quality=88, method=6); import cv2
     if not night:
         w, h = W // 2, H // 2; d = np.where(a > .5, z, 1e9)[H // h // 2::2, ::2][:h, :w]; d = np.clip(np.log(np.maximum(d, NEAR) / NEAR) / math.log(FAR / NEAR), 0, 1); q = np.round(d * 255).astype(np.uint8); sk = cv2.resize(sky_.astype(np.float32), (w, h), interpolation=cv2.INTER_AREA); np.savez_compressed(os.path.join(lib.CACHE, 'raw', id + '_map.npz'), d=q, sky=(sk * 255).astype(np.uint8), ix=ix[::2, ::2][:h, :w]); q3 = np.stack([q, (np.round(sk * 15) * 17).astype(np.uint8), np.zeros_like(q)], -1); Image.fromarray(q3).save(os.path.join(out, 'depth.webp'), lossless=True, method=6)
-        m = [cv2.resize(cv2.GaussianBlur((v).astype(np.float32), (0, 0), 1.6), (w // 2, h // 2), interpolation=cv2.INTER_AREA) for v in ((ix == 1) * .55 + (ix == 3) * 1.0, ix == 4, ix == 5)]; Image.fromarray((np.clip(np.stack(m, -1), 0, 1) * 255).astype(np.uint8)).save(os.path.join(out, 'move.webp'), quality=72, method=6); json.dump(data, open(os.path.join(out, 'place.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
-    if show and 'nav' in data: drawnav(pic.copy(), V, data['nav'], data['marks']).save(os.path.join(out, 'check.png'))
+        m = [cv2.resize(cv2.GaussianBlur((v).astype(np.float32), (0, 0), 1.6), (w // 2, h // 2), interpolation=cv2.INTER_AREA) for v in ((ix == 1) * .55 + (ix == 3) * 1.0, ix == 4, ix == 5)]; Image.fromarray((np.clip(np.stack(m, -1), 0, 1) * 255).astype(np.uint8)).save(os.path.join(out, 'move.webp'), quality=72, method=6); redo or json.dump(data, open(os.path.join(out, 'place.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
+    if show and not redo and 'nav' in data: drawnav(pic.copy(), V, data['nav'], data['marks']).save(os.path.join(out, 'check.png'))
     print('done', id, look, round(time.time() - t0, 1), flush=True); return pic
 
 
@@ -153,4 +153,4 @@ if __name__ == '__main__':
     A = [a for a in sys.argv[1:] if '=' not in a]; K = dict(a.split('=') for a in sys.argv[1:] if '=' in a); mods = K.get('mod', 'olympus').split(',')
     import place as me                                              # (one module, whether it is run or imported)
     for m in mods: importlib.import_module(m)
-    me.make(A[0], A[1] if len(A) > 1 else 'day', int(A[2]) if len(A) > 2 else 3840, int(A[3]) if len(A) > 3 else 48, tuple(float(q) for q in K['crop'].split(',')) if 'crop' in K else None, K.get('out'), K.get('nav', '1') == '1', 'show' in K)
+    me.make(A[0], A[1] if len(A) > 1 else 'day', int(A[2]) if len(A) > 2 else 3840, int(A[3]) if len(A) > 3 else 48, tuple(float(q) for q in K['crop'].split(',')) if 'crop' in K else None, K.get('out'), K.get('nav', '1') == '1', 'show' in K, 'redo' in K)

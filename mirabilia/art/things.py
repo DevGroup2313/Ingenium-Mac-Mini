@@ -126,9 +126,16 @@ def potted(x, y, z=0, plant='bougain', s=1.0, h=1.5, kind=0, m='marble', rz=None
 PLANTS = {'bougain': ('sk', 'bougain', ('object_4',)), 'cipres': ('sk', 'cipres'), 'olive': ('sk', 'olive'), 'wisteria': ('sk', 'wisteria'), 'datepalm': ('sk', 'datepalm'), 'canary': ('sk', 'canary'), 'jacaranda': ('sk', 'jacaranda'), 'maple': ('sk', 'maple'), 'oak': ('sk', 'oak'), 'palm': ('sk', 'palm')}
 
 
+def bare(me, z=.035):
+    """A scan without the scrap of ground it was taken on."""
+    if me.get('bare'): return me
+    import bmesh
+    b = bmesh.new(); b.from_mesh(me); f = [f for f in b.faces if max(v.co.z for v in f.verts) < z]; bmesh.ops.delete(b, geom=f, context='FACES'); b.to_mesh(me); b.free(); me['bare'] = 1; return me
+
+
 def grow_(plant, x, y, z, h, rz=None, wide=1.0, part=None):
     """A plant h metres high."""
-    q = PLANTS.get(plant, ('ph', plant)); me = real.sk(q[1], drop=q[2] if len(q) > 2 else None)[0] if q[0] == 'sk' else phu(q[1], part=part); return put_(me, x, y, z, lib.R.uniform(0, TAU) if rz is None else rz, (h * wide, h * wide, h), name='tree')
+    q = PLANTS.get(plant, ('ph', plant)); me = real.sk(q[1], drop=q[2] if len(q) > 2 else None)[0] if q[0] == 'sk' else phu(q[1], part=part); me = bare(me) if plant == 'bougain' else me; return put_(me, x, y, z, lib.R.uniform(0, TAU) if rz is None else rz, (h * wide, h * wide, h), name='tree')
 
 
 # ---------------------------------------------------------------- statues, seats, water, cloth
@@ -151,7 +158,7 @@ def fountain(x, y, z=0, r=2.0, jets=6, seed=0, col='#38a8b0'):
     """A round basin, a bowl on a stem, and water falling from it all round."""
     b = Build(seed); m = stuff('marble'); b.lathe([(r + .5, 0), (r + .5, .14), (r + .22, .14), (r + .22, .20), (r + .14, .50), (r + .26, .56), (r + .26, .66), (r - .06, .66), (r - .10, .30), (.01, .30)], m, seg=80, smooth=False); b.lathe([(.55, .30), (.42, .42), (.20, .55), (.16, 1.0), (.26, 1.25), (.30, 1.35), (.95, 1.62), (1.12, 1.80), (1.12, 1.88), (1.0, 1.86), (.40, 1.70), (.001, 1.70)], m, seg=56, k=r / 2.0); b.lathe([(.14, 1.70), (.10, 1.9), (.08, 2.2), (.14, 2.3), (.34, 2.42), (.44, 2.54), (.44, 2.58), (.10, 2.52), (.05, 2.62), (.10, 2.72), (.001, 2.86)], m, seg=32, k=r / 2.0); put_(b.done('fountain')[0], x, y, z)
     b = Build(1); b.lathe([(r - .06, .54), (.001, .54)], pool_water(col, '#1c7d8e', .05, .5), seg=64, smooth=False); b.lathe([(1.02 * r / 2, 1.84 * r / 2), (.001, 1.84 * r / 2)], pool_water(col, '#1c7d8e', .05, .5), seg=40, smooth=False); put_(b.done('pool')[0], x, y, z, name='pool'); n = 10
-    for i in range(n): a = i * TAU / n; ox = (math.cos(a), math.sin(a)); waterfall((x + ox[0] * 1.10 * r / 2, y + ox[1] * 1.10 * r / 2, z + 1.86 * r / 2), (x + ox[0] * 1.42 * r / 2, y + ox[1] * 1.42 * r / 2, z + .54), .34 * r / 2, seed=i, out=ox, spread=1.1, v0=.9, thick=.012)
+    for i in range(n): a = i * TAU / n; ox = (math.cos(a), math.sin(a)); waterfall((x + ox[0] * 1.10 * r / 2, y + ox[1] * 1.10 * r / 2, z + 1.86 * r / 2), (x + ox[0] * 1.42 * r / 2, y + ox[1] * 1.42 * r / 2, z + .54), .34 * r / 2, seed=i, out=ox, spread=1.1, v0=.9, thick=.009, full=1.1)
     mark('water', x, y, z + .6, r=r)
 
 
