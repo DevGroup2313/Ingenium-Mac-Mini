@@ -49,25 +49,29 @@ jobs:
           mkdir -p "$RUNNER_TEMP/phx" && mv "$RUNNER_TEMP/phaistos.html" "$RUNNER_TEMP/phx/"
           ls -l "$RUNNER_TEMP/phx"
 
-      - name: Ingenium's page alone
-        if: always()
-        timeout-minutes: 28
-        run: SPEED_LABEL=ingenium SPEED_LIMIT=1560 python source/rig/mac_speed/speed.py "$RUNNER_TEMP/speed" "$GITHUB_WORKSPACE" ingenium.html || true
-
-      - name: Phaistos's page alone
+      # 26 December 2026: the first runs found where the time goes (the page's fade, gradients painted as tiles, Home's seventy twinkling
+      # stars, and with a large history the saves and the undo feature's comparison). Each page now runs twice on the same Mac, as it is
+      # and with the six fixes of 8.90 put in as it is served (rig/mac_speed/fixes_890.json, the same changes as the 8.90 sources), so the
+      # two can be compared turn by turn.
+      - name: Ingenium's page as it is (8.89)
         if: always()
         timeout-minutes: 22
-        run: SPEED_LABEL=phaistos SPEED_PORT=17954 SPEED_LIMIT=1200 python source/rig/mac_speed/speed.py "$RUNNER_TEMP/speed" "$RUNNER_TEMP/phx" phaistos.html || true
+        run: SPEED_LABEL=ingenium_889 SPEED_PLAN=short SPEED_MB=8 SPEED_LIMIT=1200 python source/rig/mac_speed/speed.py "$RUNNER_TEMP/speed" "$GITHUB_WORKSPACE" ingenium.html || true
 
-      - name: The Mac program itself, with its own bridge and its own way of saving
+      - name: Ingenium's page with the 8.90 fixes
         if: always()
-        timeout-minutes: 18
-        run: SPEED_LABEL=app SPEED_MODE=app SPEED_PLAN=short SPEED_LIMIT=960 python source/rig/mac_speed/speed.py "$RUNNER_TEMP/speed" "$GITHUB_WORKSPACE" ingenium.html || true
+        timeout-minutes: 22
+        run: SPEED_LABEL=ingenium_890 SPEED_PATCH=source/rig/mac_speed/fixes_890.json SPEED_PORT=17957 SPEED_PLAN=short SPEED_MB=8 SPEED_LIMIT=1200 python source/rig/mac_speed/speed.py "$RUNNER_TEMP/speed" "$GITHUB_WORKSPACE" ingenium.html || true
 
-      - name: Ingenium's page without 3D
+      - name: Phaistos's page as it is (3.84)
         if: always()
-        timeout-minutes: 12
-        run: SPEED_LABEL=ingenium_no3d SPEED_NOGL=1 SPEED_PORT=17956 SPEED_PLAN=short SPEED_MB=0 SPEED_LIMIT=640 python source/rig/mac_speed/speed.py "$RUNNER_TEMP/speed" "$GITHUB_WORKSPACE" ingenium.html || true
+        timeout-minutes: 20
+        run: SPEED_LABEL=phaistos_384 SPEED_PORT=17954 SPEED_PLAN=short SPEED_MB=8 SPEED_LIMIT=1080 python source/rig/mac_speed/speed.py "$RUNNER_TEMP/speed" "$RUNNER_TEMP/phx" phaistos.html || true
+
+      - name: Phaistos's page with the 8.90 fixes (Phaistos 3.85)
+        if: always()
+        timeout-minutes: 20
+        run: SPEED_LABEL=phaistos_385 SPEED_PATCH=source/rig/mac_speed/fixes_890.json SPEED_PORT=17958 SPEED_PLAN=short SPEED_MB=8 SPEED_LIMIT=1080 python source/rig/mac_speed/speed.py "$RUNNER_TEMP/speed" "$RUNNER_TEMP/phx" phaistos.html || true
 
       - name: What the Mac measured
         if: always()
