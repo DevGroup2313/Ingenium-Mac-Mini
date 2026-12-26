@@ -1,4 +1,4 @@
-/* Urbs · the city's words in the eight languages of the apps that carry it (Ingenium 8.91, Phaistos 3.86).
+/* Urbs · the city's words in the eight languages of the apps that carry it.
    A plain script set before the city's data, so that the veil, the keys and the hints read in the app's language from the
    first frame, while the city's files are still being read; the city's code (urbs.js) asks it for the rest: the steps
    while the city opens, the names of its places and the lines under them, and the line under its still picture.
