@@ -107,6 +107,12 @@ def main():
     assert '</script' not in js.lower(), 'the bundle would close its own script tag'
     tag = '<script type="module" src="src/urbs.js"></script>'
     assert html.count(tag) == 1 and html.count('<!--DATA-->') == 1
+    # the city's words in eight languages (Ingenium 8.91): a plain script before the data, so the veil reads in the app's language at once
+    wtag = '<script src="src/words.js"></script>'
+    words = open(os.path.join(WEB, 'src', 'words.js'), encoding='utf-8').read()
+    assert '</script' not in words.lower() and '<!--' not in words, 'the words would close their own script tag'
+    assert html.count(wtag) == 1 and html.index(wtag) < html.index('<!--DATA-->')
+    html = html.replace(wtag, '<script>\n' + words + '\n</script>')
     os.makedirs(a.out, exist_ok=True)
     stills = {}
     if a.stills:

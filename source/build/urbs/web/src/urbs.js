@@ -114,6 +114,9 @@ function toneJS(r, g, b, exposure, night) {
 const $ = id => document.getElementById(id);
 const root = document.documentElement;
 const EMBED = (typeof window.STREET_EMBED === 'object' && window.STREET_EMBED) || null;
+// the city's words in the app's language (src/words.js, set before the city's data); English where it is missing
+const WORDS = (typeof window.URBS_WORDS === 'object' && window.URBS_WORDS) || null;
+const say = (k, en) => (WORDS && WORDS.t(k)) || en;
 const touch = matchMedia('(hover: none)').matches || Q.has('touch');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const DATA = window.URBS_DATA || {};
@@ -162,7 +165,7 @@ if (EMBED) {
   if (EMBED.back) kBack.querySelector('span').textContent = String(EMBED.back);
 }
 kBack.addEventListener('click', leave);
-if (touch) { hint.querySelector('.mouse').hidden = true; hint.querySelector('.touchy').hidden = false; }
+if (touch) { hint.querySelector('.mouse').hidden = true; hint.querySelector('.touchy').hidden = false; root.classList.add('touch'); }
 
 function progress(f, text) {
   bar.style.width = Math.round(Math.max(0.02, Math.min(1, f)) * 100) + '%';
@@ -184,8 +187,8 @@ function useStill(why) {
   $('pad').hidden = true;
   $('still').hidden = false;
   $('still-img').src = stillSrc(look);
-  $('why').textContent = why === 'lost' ? 'The live city stopped on this device, so its picture is shown.'
-    : 'This device cannot draw the live city, so its picture is shown.';
+  $('why').textContent = why === 'lost' ? say('lost', 'The live city stopped on this device, so its picture is shown.')
+    : say('none', 'This device cannot draw the live city, so its picture is shown.');
   veil.classList.add('gone');
 }
 
@@ -2258,7 +2261,7 @@ let LIGHTS = [], palms = null, scatters = [], plantsXZ = [], trees = [];
 const shadowAt = new THREE.Vector3(1e9, 0, 0);
 
 async function build() {
-  progress(0.04, 'Opening the city');
+  progress(0.04, say('opening', 'Opening the city'));
   try {
     renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', stencil: false, alpha: false });
   } catch (e) { return useStill('none'); }
@@ -2280,9 +2283,9 @@ async function build() {
 
   /* the files */
   const json = JSON.parse(new TextDecoder().decode(await bytesOf('json', 'city_web.json.dat')));
-  progress(0.12, 'Reading the streets');
+  progress(0.12, say('streets', 'Reading the streets'));
   const city = await bytesOf('city', 'city_web.dat');
-  progress(0.34, 'Reading the palms');
+  progress(0.34, say('palms', 'Reading the palms'));
   const palmBuf = await bytesOf('palms', 'palms.dat');
   skyDay = skyTexture(await bytesOf('sky', 'sky_day.dat'));
   SKY.clear = skyTexture(await bytesOf('skyClear', 'sky_clear.dat'));
@@ -2304,7 +2307,7 @@ async function build() {
      shade pass, which curves the whole frame at its end), and as the screen shows it, laid over after the curve (without it) */
   { const [r, g, b] = skyDay.userData.horizon, k = LOOKS.day.skyK; LOOKS.day.fogLin.setRGB(r * k, g * k, b * k); }
   for (const L of [LOOKS.day, LOOKS.night]) { const c = L.fogLin; L.fog.copy(toneJS(c.r, c.g, c.b, L.exposure, L.night)); }
-  progress(0.46, 'Laying the brick and the plaster');
+  progress(0.46, say('brick', 'Laying the brick and the plaster'));
   const texFile = { pla: 'plaster.jpg', plaN: 'plaster_n.jpg', lim: 'lime.jpg', limN: 'lime_n.jpg', trunk: 'trunk.jpg', trunkN: 'trunk_n.jpg', pCrown: 'palm_crown.jpg', pCrownN: 'palm_crown_n.jpg', pStalk: 'palm_stalk.jpg', pLeaf: 'palm_leaf.jpg', wood: 'wood.jpg', woodN: 'wood_n.jpg', bri: 'brick.jpg', briN: 'brick_n.jpg', gla: 'ishtar.png', glaN: 'ishtar_n.png',
     pav: 'pave.jpg', pavN: 'pave_n.jpg', ear: 'earth.jpg', earN: 'earth_n.jpg', soi: 'soil.jpg', soiN: 'soil_n.jpg', gra: 'grass.jpg' };
   const ims = {};
@@ -2396,7 +2399,7 @@ async function build() {
   for (const [k, u] of [['lim', U.uLimM], ['wood', U.uWoodM], ['bri', U.uBriM], ['pav', U.uPavM], ['ear', U.uEarM], ['soi', U.uSoiM], ['gra', U.uGraM]]) if (ims[k]) u.value.copy(meanOf(ims[k]));
   await nextFrame();
   /* the city: 23 meshes of one material */
-  progress(0.52, 'Raising the walls');
+  progress(0.52, say('walls', 'Raising the walls'));
   const mat = cityMaterial();
   for (const c of json.chunks) {
     const g = new THREE.BufferGeometry();
@@ -2641,7 +2644,7 @@ async function build() {
   for (let i = 0; i < chunks.length; i++) {
     const g = chunks[i].geometry;
     g.boundsTree = new MeshBVH(g, { maxLeafSize: 12 });
-    progress(0.56 + 0.3 * (i + 1) / chunks.length, 'Paving the streets');
+    progress(0.56 + 0.3 * (i + 1) / chunks.length, say('paving', 'Paving the streets'));
     if (i % 3 === 2) await nextFrame();
   }
 
@@ -2651,7 +2654,7 @@ async function build() {
   W.eyeY = W.pos.y + CFG.eye;
   W.yaw = W.tYaw = CFG.start.yaw; W.pitch = W.tPitch = CFG.start.pitch;
 
-  progress(0.9, 'Lighting the city');
+  progress(0.9, say('lighting', 'Lighting the city'));
   applyLook(look, true);
   placeScatter(true);
   update(0);
@@ -2666,7 +2669,7 @@ async function build() {
   try { if ((renderer.info.programs || []).some(pr => pr && pr.diagnostics && pr.diagnostics.runnable === false)) return useStill('none'); } catch (e) { /* no record */ }
   makeComposer();
   scene.fog.color.copy(composer ? LOOKS[look].fogLin : LOOKS[look].fog);
-  progress(1, 'Ready');
+  progress(1, say('ready', 'Ready'));
   mode = 'live';
   renderer.shadowMap.needsUpdate = true;
   render();
@@ -3049,7 +3052,7 @@ PLACES.forEach(p => {
   const b = document.createElement('button');
   b.type = 'button'; b.className = 'key place';
   b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + SIGNS[p.sign] + '</svg><span><b></b><small></small></span>';
-  b.querySelector('b').textContent = p.name; b.querySelector('small').textContent = p.line;
+  b.querySelector('b').textContent = say('p_' + p.sign, p.name); b.querySelector('small').textContent = say('p_' + p.sign + '_line', p.line);
   b.addEventListener('click', () => { closePlaces(); goTo(p); });
   panel.appendChild(b);
 });

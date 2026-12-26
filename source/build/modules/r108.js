@@ -456,6 +456,10 @@ function sealEl(k){var L=LX7_LAYERS||{},key=night()&&L[k+"N"]?k+"N":k,ls=L[key];
 
 /* ---------------- the frame of the page ---------------- */
 function h(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
+/* 8.91: sentences set side by side, each in a block of its own, so the page's translation reads each sentence alone. The owner's
+   words (25 December 2026): "please make sure that everything in the apps are fully translated in all 8 languages". */
+function says(tag,cls,parts){var e=h(tag,cls);parts.filter(Boolean).forEach(function(p,i){if(i)e.appendChild(document.createTextNode(" "));
+  var d=document.createElement("div");d.style.display="inline";d.textContent=p;e.appendChild(d);});return e;}
 function btn(cls,label,on){var b=h("button","l-btn"+(cls?" "+cls:""));b.type="button";b.textContent=label;if(on)b.onclick=on;return b;}
 function build(){var host=$("lxHost");if(!host)return null;var pg=$("page-lector");if(pg)pg.classList.add("lx7-page");
   if($("lx7")&&$("lx7").parentNode===host)return $("lx7");
@@ -515,8 +519,8 @@ function howCard(busy){var B=L7().brief,o=modelPlan(),c=o.chosen,s=sec("How Lect
    ["thorough","Deep, thorough analysis","All of that, and every line of its own code with the functions declared by name, for the deepest documents. With it, Every function is written too."]].forEach(function(x){
     var row=h("label","l-doc"),r=document.createElement("input");r.type="radio";r.name="l7Depth";r.value=x[0];r.checked=(B.depth||"overview")===x[0];r.disabled=busy;
     r.onchange=function(){if(R7.running||!r.checked)return;B.depth=x[0];if(x[0]==="thorough"&&B.docs.functions==null)B.docs.functions=true;saveSoon();paintBrief();paintTabs();paintDoc();};
-    row.appendChild(r);var t=h("span","t");t.appendChild(h("b",null,esc(x[1])));var n=parts(x[0]),est=n?estimate(c,n,docs):"";
-    t.appendChild(h("small",null,esc(x[2]+(n==null?" Measuring your apps…":n?" "+n+" part"+(n===1?"":"s")+" to read"+(est?"; "+est.replace(/\.$/,"").toLowerCase():"")+".":" Already read: Lector writes from that reading."))));
+    row.appendChild(r);var t=h("span","t");t.appendChild(h("b",null,esc(x[1])));var n=parts(x[0]),est=n?estimate(c,n,docs):[];
+    t.appendChild(says("small",null,[x[2]].concat(n==null?["Measuring your apps…"]:n?[n+" part"+(n===1?"":"s")+" to read."].concat(est):["Already read: Lector writes from that reading."])));
     row.appendChild(t);g.appendChild(row);});
   s.appendChild(g);
   var mw=h("label","l-how-model");mw.appendChild(h("span",null,"Read and written by"));var sel=document.createElement("select");sel.id="l7HowModel";sel.disabled=busy;
@@ -708,9 +712,9 @@ function paintModel(){var box=$("l7Model");if(!box)return;var o=modelPlan(),B=L7
     var tot=0,known=true;B.apps.forEach(function(k){var r=runFor(k,B.depth);if(r&&r.status==="done")return;var n=partsOf(k,B.depth,c);if(n==null)known=false;else tot+=n;});
     var docs=KINDS.filter(function(d){return B.docs[d[0]];}).length,line=[];
     if(o.need&&o.spare)line.push("Needs about "+o.need.toFixed(1)+" GB of the "+o.spare.toFixed(1)+" GB "+devName(o.dev)+" can spare.");
-    line.push(known?(tot?"Reading "+tot+" parts":"Nothing left to read")+" and writing "+docs+" document"+(docs===1?"":"s")+".":"Measuring your apps…");
-    var est=estimate(c,tot,docs);if(est)line.push(est);
-    box.appendChild(h("div","need",esc(line.join(" "))));
+    line.push(known?(tot?"Reading "+tot+" part"+(tot===1?"":"s"):"Nothing left to read")+" and writing "+docs+" document"+(docs===1?"":"s")+".":"Measuring your apps…");
+    line=line.concat(estimate(c,tot,docs));
+    box.appendChild(says("div","need",line));
     if(o.need&&o.spare){var m=h("div","l-meter"),i=document.createElement("i");var f=Math.min(1,o.need/o.spare);i.style.width=Math.round(f*100)+"%";if(f>.85)i.className="tight";m.appendChild(i);box.appendChild(m);}
     if(!c&&o.spec){var gk=h("div","l-keys");gk.appendChild(btn("sm pri","Get "+o.spec.name+" ("+fmtBytes(o.spec.size)+")",function(){try{lineupInstall(o.key).then(function(){paintModel();},function(e){ingToast("It could not be fetched: "+(e&&e.message||e));});ingToast("Fetching "+o.spec.name+". Lector is ready to start when it arrives.");}catch(e){go("models");}}));box.appendChild(gk);}
     else if(o.spec&&!isRec&&!B.modelId){box.appendChild(h("div","need",esc("Ingenium's choice for Lector here is "+o.spec.name+" (Magister, Ingenium's larger general model for "+devName(o.dev)+"). Get it on the Models page; until then Lector uses "+name+".")));}
@@ -721,10 +725,13 @@ function paintModel(){var box=$("l7Model");if(!box)return;var o=modelPlan(),B=L7
     det.appendChild(h("div","need","Ingenium suggests Magister for the writing, and says when a larger model is ready here, as larger models usually write better; the notes may be taken by a quicker model when time matters more than nuance."));
     var ck2=lxCloudKeys(paintModel);if(ck2){box.appendChild(h("div","need",esc("Or let your connected model read and write: "+lxCloudName()+(lxCloudLeaves()?". What it reads is then sent to "+lxCloudWho()+".":"."))));box.appendChild(ck2);}
     box.appendChild(det);segThumbs(box);}}
-function estimate(m,parts,docs){if(!m)return "";var avg=null;if(LX.times&&LX.times.length)avg=LX.times.reduce(function(a,b){return a+b;},0)/LX.times.length;
+/* 8.91: the time as sentences of their own ("About 5 minutes." and, until the first part is read, "This is a rough guide until the
+   first part is read."); lxDur already says "about", so it no longer reads "About about 5 minutes." */
+function estimate(m,parts,docs){if(!m)return [];var avg=null;if(LX.times&&LX.times.length)avg=LX.times.reduce(function(a,b){return a+b;},0)/LX.times.length;
   if(avg==null){try{var p=paceEstimate(m);if(p&&p.lo>0){var tps=(p.lo+p.hi)/2,ctx=lxCtx(m),inTok=lxBudget(ctx,700,false)/3.2;avg=700/tps+inTok/(tps*8);}}catch(e){}}
-  if(avg==null)return "The time appears after the first part.";
-  var secs=parts*avg+docs*10*avg*1.3*(meticulous()?1.9:1);return "About "+lxDur(secs)+(LX.times&&LX.times.length?".":", as a rough guide until the first part is read.");}
+  if(avg==null)return ["The time appears after the first part."];
+  var secs=parts*avg+docs*10*avg*1.3*(meticulous()?1.9:1),d=String(lxDur(secs));d=d.charAt(0).toUpperCase()+d.slice(1)+".";
+  return LX.times&&LX.times.length?[d]:[d,"This is a rough guide until the first part is read."];}
 
 /* the steps and the main key */
 function phase(){var j=job();if(!j)return "choose";if(j.status==="done")return "done";if(j.status==="writing")return "write";return "read";}

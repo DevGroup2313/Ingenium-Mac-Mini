@@ -111,6 +111,12 @@ succulent (Othonna cerarioides) standing for cypresses.
 
 ## Making it
 
+Ingenium 8.91 and Phaistos 3.85 (26 December 2026): the city in eight languages. The owner's word (25 December 2026): "please make sure that everything in the apps are fully translated in all 8 languages".
+
+- `web/src/words.js` holds the city's words in English, French, Haitian Creole, Spanish, Portuguese, Italian, Dutch and German: the veil, the keys (Back, Places, Day, Night), the two hints, the steps while the city opens, the names of the places and the lines under them, and the line shown with the still picture. `tools/pack_urbs.py` sets it as a plain script before the city's data, so the veil reads in the app's language from the first frame; `src/urbs.js` asks it for the rest (`say(key, English)`).
+- The language comes from the app that opens the city (`STREET_EMBED.lang`, which Ingenium's modules/r447.js now gives), else from `?lang=` in the address, else from the browser; any other language reads in English.
+- On a phone or a tablet the hint stands above the walking pad, as wide as the screen allows (before, the two overlapped).
+
 The pictures and models it is made from (Poly Haven, CC0) are not kept here; `tools/fetch_ph.py` fetches them into `assets/`.
 
 ```

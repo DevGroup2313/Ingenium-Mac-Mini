@@ -6004,6 +6004,10 @@
 "Pages open faster. A new page now appears whole at once, without the quarter-second fade it came in with, and starts at its top at once instead of scrolling up to it. The soft colour blends on keys, cards and panels are now painted once each: a Mac painted many of them as repeated tiles. On Home, the seventy stars of the sky twinkle in five groups, so the page runs five animations for them instead of seventy.": "Pagina’s openen sneller. Een nieuwe pagina verschijnt nu in één keer helemaal, zonder de vervaging van een kwart seconde waarmee ze binnenkwam, en begint meteen bovenaan in plaats van ernaartoe te scrollen. De zachte kleurverlopen op knoppen, kaarten en panelen worden nu elk één keer geschilderd: een Mac schilderde er veel als herhaalde tegels. Op Home fonkelen de zeventig sterren aan de hemel in vijf groepen, zodat de pagina vijf animaties voor ze draait in plaats van zeventig.",
 "With a long history, saving is lighter. Recently deleted, which keeps what you remove so that you can bring it back, now compares only the parts of your desk that changed since the last save: it finds the same things as before, about three times faster. A desk larger than the browser's small store (about 5 MB) is no longer offered to it at every save only to be refused: it goes to the device's larger store, as before, and the small store is asked again once a minute, or as soon as the desk is smaller than the one it refused.": "Met een lange geschiedenis is opslaan lichter. Onlangs verwijderd, dat bewaart wat je weghaalt zodat je het terug kunt halen, vergelijkt nu alleen de delen van je bureau die sinds de laatste keer opslaan veranderd zijn: het vindt hetzelfde als eerst, ongeveer drie keer zo snel. Een bureau dat groter is dan de kleine opslag van de browser (ongeveer 5 MB) wordt daar niet meer bij elke keer opslaan aangeboden om dan geweigerd te worden: het gaat naar de grotere opslag van het apparaat, zoals eerst, en de kleine opslag wordt eens per minuut opnieuw geprobeerd, of zodra het bureau kleiner is dan het bureau dat ze weigerde.",
 "On the Quiet Screen, the words, keys, panels and hints, the names of the places and the lines said of them, and the visit to La Citadelle now read in Spanish, Portuguese, Italian, Dutch and German too, as they did in French and Haitian Creole. In the side bar, the title The Forge over the pages for making things now reads in those five languages as well: La Forja, A Forja, La Fucina, De Smederij and Die Schmiede.": "Op het Rustige scherm zijn de woorden, knoppen, panelen en tips, de namen van de plekken en de zinnen die erover gezegd worden, en het bezoek aan La Citadelle nu ook in het Spaans, Portugees, Italiaans, Nederlands en Duits te lezen, zoals al in het Frans en het Haïtiaans Creools. In de zijbalk staat de titel The Forge boven de pagina’s om te maken nu ook in die vijf talen: La Forja, A Forja, La Fucina, De Smederij en Die Schmiede.",
+"On Home, the next-step key and the line under it now read in your language: Load your model, Start a chat, Add the engine files and the lines shown while your first model downloads read in English before, whatever language you had chosen. In What's new, the lines that an edition words in its own way now read in your language too.": "Op Home zijn de knop voor de volgende stap en de regel eronder nu in je taal te lezen: ‘Laad je model’, ‘Begin een chat’, ‘Voeg de enginebestanden toe’ en de regels die verschijnen terwijl je eerste model wordt gedownload stonden eerst in het Engels, welke taal je ook had gekozen. In Wat is er nieuw zijn de regels die een editie op haar eigen manier verwoordt nu ook in je taal te lezen.",
+"Troubleshoot now reads in your language from top to bottom: each check and what it found, the parts of the page that did not start, the keys you keep and what the chat uses, and who serves the chat, in your order. The memory of this device is now called Device memory there, so that it is not mistaken for a model's Memory.": "Probleemoplossing is nu van begin tot eind in je taal te lezen: elke controle en wat die vond, de delen van de pagina die niet startten, de sleutels die je bewaart en wat de chat gebruikt, en wie de chat bedient, in jouw volgorde. Het geheugen van dit apparaat heet daar nu ‘Apparaatgeheugen’, zodat je het niet verwart met het ‘Geheugen’ van een model.",
+"In Lector, the card that reads your apps now reads in your language: what Lector will read, how many parts there are, about how long it will take and how much memory it needs. Two slips in the English are mended as well: About about 5 minutes now reads About 5 minutes, and Reading 1 parts reads Reading 1 part.": "In Lector is de kaart die je apps leest nu in je taal te lezen: wat Lector gaat lezen, hoeveel onderdelen er zijn, hoe lang het ongeveer duurt en hoeveel geheugen het nodig heeft. Ook twee fouten in de Engelse versie zijn verbeterd: daar stond ‘About about 5 minutes’ en ‘Reading 1 parts’.",
+"Walk in Babylon now reads in the language Ingenium shows, in all eight languages: the steps while the city opens, the Places, Day and Night keys, the hints, the names of the places and the lines under them, and the line shown with its picture where 3D cannot be drawn. On a phone or a tablet, the hint now stands above the walking pad; before, the two overlapped.": "Door Babylon wandelen is nu te lezen in de taal die Ingenium toont, in alle acht talen: de stappen terwijl de stad opent, de knoppen Plekken, Dag en Nacht, de tips, de namen van de plekken en de regels eronder, en de regel bij de afbeelding waar 3D niet getekend kan worden. Op een telefoon of tablet staat de tip nu boven het pad om te lopen; eerst overlapten ze elkaar.",
 "Your app library carries Carpe Diem 1113, whose window opens at the size you left it, and The Forge 669, which remembers its window's size and has the approved introduction door, a redesigned Guidebook and About, its round seal as the Mac icon with no grey square, and its anvil logo without the square shadow. It also carries Inkwell 7.55, which comes to the Mac as a plain zip instead of a disk image, opens as you left it and has the third design of its door; Phaistos 3.83, with one rest rule for all its timers; and Clavis 211, whose Mac icon is the astrolabe at full size with no grey square, and in whose Babylon the trees and gardens no longer sway.": "Je app-bibliotheek bevat Carpe Diem 1113, waarvan het venster opent op de grootte waarop je het liet, en The Forge 669, dat de grootte van zijn venster onthoudt en de goedgekeurde introductiedeur heeft, een opnieuw ontworpen Guidebook en Over, zijn ronde zegel als pictogram op de Mac zonder grijs vierkant, en zijn aambeeldlogo zonder de vierkante schaduw. Ze bevat ook Inkwell 7.55, dat als een gewone zip in plaats van een schijfkopie naar de Mac komt, opent zoals je het liet en het derde ontwerp van zijn deur heeft; Phaistos 3.83, met één rustregel voor al zijn timers; en Clavis 211, waarvan het pictogram op de Mac het astrolabium op volle grootte is zonder grijs vierkant, en in wiens Babylon de bomen en tuinen niet meer wiegen.",
 "Scriba: speak, and Scriba writes what you say on this device, with its own speech models. Your voice is never sent away.": "Scriba: spreek, en Scriba schrijft op dit apparaat wat je zegt, met zijn eigen spraakmodellen. Je stem wordt nooit verstuurd.",
 "Scriba, through your browser's speech service (it may send the sound to Google, Microsoft or Apple; Settings, Search, eyes and ears)": "Scriba, via de spraakdienst van je browser (die kan het geluid naar Google, Microsoft of Apple sturen; Instellingen, Zoeken, ogen en oren)",
@@ -6025,7 +6029,181 @@
 "Scriba is listening on this device (Dutch). Each phrase appears a moment after you pause. Press the microphone again to stop.": "Scriba luistert op dit apparaat (Nederlands). Elke zin verschijnt even nadat je pauzeert. Druk nogmaals op de microfoon om te stoppen.",
 "Scriba is listening on this device (German). Each phrase appears a moment after you pause. Press the microphone again to stop.": "Scriba luistert op dit apparaat (Duits). Elke zin verschijnt even nadat je pauzeert. Druk nogmaals op de microfoon om te stoppen.",
 "Your quiet room on this device: notes, hours, pages, numbers, and your models when you want them. Your work stays here. It goes online only when you ask for something that needs it: a cloud model, a search, a download, or Scriba through your browser's speech service if you choose it. Press your orb to enter.": "Je stille kamer op dit apparaat: notities, uren, pagina’s, getallen en je modellen wanneer je ze wilt. Je werk blijft hier. Het gaat alleen online als je vraagt om iets dat dat nodig heeft: een cloudmodel, een zoekopdracht, een download, of Scriba via de spraakdienst van je browser als je daarvoor kiest. Druk op je bol om binnen te gaan.",
-"The microphone key in Chat now carries Scriba's name. Hold the pointer over it and it says that Scriba writes what you say on this device, with its own speech models, and that your voice is never sent away; while it listens, it says that Scriba is listening. On the Quiet Screen, Babylon's trees, gardens and buildings no longer wave: the land stands still there and in every other place. The water, the sky, the clouds, the birds, the lights and the lantern still move. Clepsydra and the clock in the top bar now write only what has changed, so Phaistos is woken less often while it rests. On Concordia, the Next keys between the steps now take the page's own colour, as Run blend does: pale blue by Day and sapphire by Night, rose and garnet in Blush.": "De microfoonknop in Chat draagt nu de naam van Scriba. Houd de aanwijzer erboven en hij zegt dat Scriba op dit apparaat schrijft wat je zegt, met zijn eigen spraakmodellen, en dat je stem nooit wordt verstuurd; terwijl hij luistert, zegt hij dat Scriba luistert. Op het rustige scherm golven de bomen, tuinen en gebouwen van Babylon niet meer: het land staat stil, daar en op elke andere plaats. Het water, de lucht, de wolken, de vogels, de lichten en de lantaarn bewegen nog steeds. Clepsydra en de klok in de bovenbalk schrijven nu alleen wat veranderd is, zodat Phaistos in rust minder vaak wordt gewekt. In Concordia krijgen de Volgende-knoppen tussen de stappen nu de eigen kleur van de pagina, net als Mix uitvoeren: bleekblauw overdag en saffier 's nachts, roze en granaat in Blush."
+"The microphone key in Chat now carries Scriba's name. Hold the pointer over it and it says that Scriba writes what you say on this device, with its own speech models, and that your voice is never sent away; while it listens, it says that Scriba is listening. On the Quiet Screen, Babylon's trees, gardens and buildings no longer wave: the land stands still there and in every other place. The water, the sky, the clouds, the birds, the lights and the lantern still move. Clepsydra and the clock in the top bar now write only what has changed, so Phaistos is woken less often while it rests. On Concordia, the Next keys between the steps now take the page's own colour, as Run blend does: pale blue by Day and sapphire by Night, rose and garnet in Blush.": "De microfoonknop in Chat draagt nu de naam van Scriba. Houd de aanwijzer erboven en hij zegt dat Scriba op dit apparaat schrijft wat je zegt, met zijn eigen spraakmodellen, en dat je stem nooit wordt verstuurd; terwijl hij luistert, zegt hij dat Scriba luistert. Op het rustige scherm golven de bomen, tuinen en gebouwen van Babylon niet meer: het land staat stil, daar en op elke andere plaats. Het water, de lucht, de wolken, de vogels, de lichten en de lantaarn bewegen nog steeds. Clepsydra en de klok in de bovenbalk schrijven nu alleen wat veranderd is, zodat Phaistos in rust minder vaak wordt gewekt. In Concordia krijgen de Volgende-knoppen tussen de stappen nu de eigen kleur van de pagina, net als Mix uitvoeren: bleekblauw overdag en saffier 's nachts, roze en granaat in Blush.",
+"Your models are downloading": "Je modellen worden gedownload",
+"Get your first model": "Haal je eerste model op",
+"Add the engine files": "Voeg de enginebestanden toe",
+"Link your model's file again": "Koppel het bestand van je model opnieuw",
+"Load your model": "Laad je model",
+"Start a chat": "Begin een chat",
+"One download, about 2 GB, once. After that everything works with no internet.": "Eén download, ongeveer 2 GB, één keer. Daarna werkt alles zonder internet.",
+"Files and pages your chats, Code and Adamas hold": "Bestanden en pagina’s die je chats, Code en Adamas bewaren",
+"Files and pages your chats, Lector, Code and Adamas hold": "Bestanden en pagina’s die je chats, Lector, Code en Adamas bewaren",
+"Folders has a look of its own: your apps stand in a drawer, each folder with its tab, its papers and its app's own seal (Ingenium carries its own, by day and by night as your Display is; any other app has a coin with its first letter). Point at a folder and it lifts out of the drawer and says where you left off; press it and it opens as a spread, the inside of its cover on the left with where you left off and how you work on it, its papers on the right. Every folder is an index card with its seal, the ways of bringing in your work envelopes in a tray, and How I work a ruled sheet. Everything Folders did, it still does; where the window is narrow, Folders keeps its plain layout.": "Mappen heeft een eigen uiterlijk: je apps staan in een lade, elke map met zijn tab, zijn papieren en het eigen zegel van zijn app (Ingenium draagt het zijne, overdag en ’s nachts zoals je Weergave is; elke andere app heeft een munt met zijn eerste letter). Wijs een map aan en hij komt uit de lade en zegt waar je gebleven was; druk erop en hij opent als een dubbele pagina, de binnenkant van de kaft links met waar je gebleven was en hoe je eraan werkt, de papieren rechts. Elke map is een systeemkaart met zijn zegel, de manieren om je werk binnen te halen enveloppen in een bakje, en ‘Hoe ik werk’ een gelinieerd vel. Alles wat Mappen deed, doet het nog; waar het venster smal is, houdt Mappen zijn eenvoudige indeling.",
+"On a phone or a narrow window, Home, Blend and Folders now wear their new looks too. Home's rooms ride around Ingenium's seal on a gentler tilt, so no room's name passes under the seal. Blend's movement and Folders' drawer fit the screen's width, with words you can read at that size. On a wider screen nothing changes. On a phone the side buttons start laid down; they now stay laid down when the guided tour closes, so they no longer cover the page.": "Op een telefoon of in een smal venster dragen Home, Mix en Mappen nu ook hun nieuwe uiterlijk. De kamers van Home draaien om het zegel van Ingenium met een zachtere helling, zodat geen kamernaam onder het zegel door gaat. Het uurwerk van Mix en de lade van Mappen passen in de breedte van het scherm, met woorden die je op die grootte kunt lezen. Op een breder scherm verandert er niets. Op een telefoon beginnen de zijknoppen neergelegd; ze blijven nu neergelegd als de rondleiding sluit, zodat ze de pagina niet meer bedekken.",
+"Sealed: the desk (chats, notes, settings, projects, documents, Career) in this browser's store and its recovery shelf; the long texts (attachments, pages, documents), the conversations you brought in from elsewhere, and the signing keys in the larger store; and on the computer apps the copies on disk written from now on. A backup from the Backup page is sealed with its own password when you choose Seal the whole backup there (on by itself while Ingenium is locked). Not sealed: the carried apps' own documents in their frames, model files, and on the computer apps the earlier copies of the desk kept in desk-backups. While protection is on, a window of its own opened from an app does not share your notes and reminders with the main window (that shared copy would hold them in plain text).": "Verzegeld: het bureau (chats, notities, instellingen, projecten, documenten, Loopbaan) in de opslag van deze browser en op zijn herstelplank; de lange teksten (bijlagen, pagina’s, documenten), de gesprekken die je van elders hebt binnengehaald en de ondertekeningssleutels in de grotere opslag; en in de computer-apps de kopieën op schijf die vanaf nu worden geschreven. Een back-up van de back-uppagina wordt met een eigen wachtwoord verzegeld als je daar De hele back-up verzegelen kiest (vanzelf aan zolang Ingenium vergrendeld is). Niet verzegeld: de eigen documenten van de meegeleverde apps, in hun kaders, modelbestanden, en in de computer-apps de eerdere kopieën van het bureau die in desk-backups worden bewaard. Zolang de beveiliging aan staat, deelt een eigen venster dat vanuit een app is geopend je notities en herinneringen niet met het hoofdvenster (die gedeelde kopie zou ze als platte tekst bevatten).",
+"Sharing models between your devices is simple now. Your device finds the computer that lends its models by itself, on your computers, tablets and phones (a web browser types its address once). You type the computer's code once; then it is remembered, with every address the computer has, and found again by itself when Ingenium opens or the address changes.": "Modellen delen tussen je apparaten is nu eenvoudig. Je apparaat vindt zelf de computer die zijn modellen uitleent, op je computers, tablets en telefoons (een webbrowser typt zijn adres één keer). Je typt de code van de computer één keer; daarna wordt die onthouden, met elk adres dat de computer heeft, en vanzelf teruggevonden als Ingenium opent of het adres verandert.",
+"These apps open on the Desk; the instruments open over this page.": "Deze apps openen op het Bureau; de instrumenten openen boven deze pagina.",
+"Tabula (writing), Abacus (tables), Imago (slides), Scriba (recordings and notes) and Fontes (sources) are apps of their own, whole. Each opens full width with the Desk bar at the top; Desk brings Ingenium back.": "Tabula (schrijven), Abacus (tabellen), Imago (dia’s), Scriba (opnames en notities) en Fontes (bronnen) zijn zelfstandige apps, compleet. Elke app opent over de volle breedte met de Bureau-balk bovenaan; Bureau brengt Ingenium terug.",
+"The reckoning grid, whole, with its workbooks, formulas, formats and CSV in and out, kept on this device.": "Het rekenraster, compleet, met zijn werkmappen, formules, opmaak en csv in en uit, bewaard op dit apparaat.",
+"Your writing tablet, whole, with its documents, footnotes, letterheads, signatures and exports, kept on this device.": "Je schrijftablet, compleet, met de documenten, voetnoten, briefhoofden, handtekeningen en exports, bewaard op dit apparaat.",
+"The Career Studio's documents say logo too: each app's logo on a document.": "Ook de documenten van de Loopbaanstudio zeggen ‘logo’: het logo van elke app op een document.",
+"The Career Studio's documents and Tabula, Abacus and Imago say logo too: each app's logo on a document, the logo studio and Tabula's watermarks.": "Ook de documenten van de Loopbaanstudio en Tabula, Abacus en Imago zeggen ‘logo’: het logo van elke app op een document, de logostudio en de watermerken van Tabula.",
+"The keys of Lector, Fabrica and the Career Studio follow the same recipe, and Lector's Suggestions and Copy are keys now.": "De knoppen van Lector, Fabrica en de Loopbaanstudio volgen hetzelfde recept, en ‘Suggesties’ en ‘Kopiëren’ van Lector zijn nu knoppen.",
+"Look at your step in Vesta: just look": "Kijk naar je stap in Vesta: alleen kijken",
+"Purple words that can be pressed are underlined now, across Ingenium: a thin line in the word's own colour, a little below it, by day and by night; nothing else of them changes.": "Paarse woorden waarop je kunt drukken zijn nu onderstreept, in heel Ingenium: een dunne lijn in de eigen kleur van het woord, een beetje eronder, overdag en ’s nachts; verder verandert er niets aan.",
+"Your ways of working, on the Ingenia page, have a rule more: purple words that can be pressed are underlined. It is added once to the list you keep; remove it there if you ever wish.": "Je manieren van werken, op de pagina Ingenia, hebben een regel erbij: paarse woorden waarop je kunt drukken zijn onderstreept. Hij wordt één keer toegevoegd aan de lijst die je bijhoudt; haal hem daar weg als je dat ooit wilt.",
+"Your models and computers": "Je modellen en computers",
+"Parts": "Onderdelen",
+"The large store": "De grote opslag",
+"The small store": "De kleine opslag",
+"Room": "Ruimte",
+"Sign-in": "Aanmelden",
+"Ask a model to find why a part stopped as Ingenium started.": "Vraag een model uit te zoeken waarom een onderdeel stopte toen Ingenium startte.",
+"Open the page that did not open, then ask a model about the error it left in What went wrong.": "Open de pagina die niet openging en vraag een model dan naar de fout die ze achterliet in Wat er misging.",
+"Restart Ingenium. If it says so again, ask a model; your work is also kept in the small store.": "Start Ingenium opnieuw. Zegt het dat weer, vraag het dan een model; je werk wordt ook in de kleine opslag bewaard.",
+"Ingenium keeps your desk in the large store when this one refuses it.": "Ingenium bewaart je bureau in de grote opslag als deze het weigert.",
+"Free room in Mentes (models you no longer use), or keep large models on your Mac mini and use them from here.": "Maak ruimte vrij in Mentes (modellen die je niet meer gebruikt), of bewaar grote modellen op je Mac mini en gebruik ze van hier.",
+"Free room in Mentes (models you no longer use), or keep large models on another computer of yours and use them from here.": "Maak ruimte vrij in Mentes (modellen die je niet meer gebruikt), of bewaar grote modellen op een andere computer van je en gebruik ze van hier.",
+"Look at the script in Additions, Your layers; it can be turned off there.": "Bekijk het script in Toevoegingen, Je toevoegingen; daar kun je het uitzetten.",
+"Test the connector again in Settings, Connectors.": "Test de connector opnieuw in Instellingen, Connectoren.",
+"Reply": "Antwoord",
+"Graphics": "Grafische kaart",
+"Adamas stopped while it tried the moving stone.": "Adamas stopte terwijl het de bewegende steen probeerde.",
+"The mark Adamas leaves while it tries the moving stone is still there, so the last try before this start did not finish (the app may have closed).": "Het merkteken dat Adamas achterlaat terwijl het de bewegende steen probeert, staat er nog, dus de laatste poging vóór deze start is niet afgerond (de app is misschien gesloten).",
+"Adamas shows the still stone from now on, by itself. If it keeps happening, ask a model about it.": "Adamas toont vanaf nu uit zichzelf de stilstaande steen. Blijft het gebeuren, vraag het dan een model.",
+"Chosen by hand: the still stone.": "Met de hand gekozen: de stilstaande steen.",
+"Chosen by hand: the moving stone.": "Met de hand gekozen: de bewegende steen.",
+"Adamas measures this graphics card the first time it opens, and chooses the moving stone or the still one.": "Adamas meet deze grafische kaart de eerste keer dat het opent en kiest de bewegende steen of de stilstaande.",
+"Too slow for the moving stone: still mode.": "Te traag voor de bewegende steen: stilstaande modus.",
+"Nothing to do: the still stone is chosen for you.": "Niets te doen: de stilstaande steen wordt voor je gekozen.",
+"The moving stone (full).": "De bewegende steen (volledig).",
+"The moving stone (lite).": "De bewegende steen (licht).",
+"At rest": "In rust",
+"Scenes and animations pause when you leave Ingenium alone or look at another window, so the device stays cool. Not while a model is answering or loading.": "Scènes en animaties pauzeren als je Ingenium met rust laat of naar een ander venster kijkt, zodat het apparaat koel blijft. Niet terwijl een model antwoordt of laadt.",
+"Browsers report memory roughly, and none above 8 GB, so a 16 GB computer shows 8. A model runs in this memory; a larger one runs best on a computer with more.": "Browsers geven het geheugen ruwweg op, en nooit boven 8 GB, dus een computer van 16 GB toont 8. Een model draait in dit geheugen; een groter draait het best op een computer met meer.",
+"No computer paired: this device's models answer.": "Geen computer gekoppeld: de modellen van dit apparaat antwoorden.",
+"Pair your Mac mini and other computers in Settings, Your devices, to use their models from here.": "Koppel je Mac mini en andere computers in Instellingen, Je apparaten, om hun modellen van hier te gebruiken.",
+"Pair your other computers in Settings, Your devices, to use their models from here.": "Koppel je andere computers in Instellingen, Je apparaten, om hun modellen van hier te gebruiken.",
+"They are asked before a message, or when you press Ask them now.": "Ze worden gevraagd vóór een bericht, of wanneer je op Nu vragen drukt.",
+"Ask them now": "Nu vragen",
+"Check it is awake and on the same Wi-Fi. Nothing to change here.": "Controleer of hij wakker is en op dezelfde wifi zit. Hier niets te veranderen.",
+"None of your computers answered.": "Geen van je computers antwoordde.",
+"Each was asked at the addresses it gave. This device's own models answer meanwhile.": "Elk werd gevraagd op de adressen die hij gaf. Intussen antwoorden de modellen van dit apparaat.",
+"Wake your Mac mini or an HP laptop, on the same Wi-Fi, then press Ask them now.": "Maak je Mac mini of een HP-laptop wakker, op dezelfde wifi, en druk dan op Nu vragen.",
+"Wake your other computers, on the same Wi-Fi, then press Ask them now.": "Maak je andere computers wakker, op dezelfde wifi, en druk dan op Nu vragen.",
+"Sealed end to end.": "Van begin tot eind verzegeld.",
+"Not every device is sealed yet.": "Nog niet elk apparaat is verzegeld.",
+"Pair once more with each one marked so, in Settings, Your devices.": "Koppel opnieuw met elk apparaat dat zo gemarkeerd is, in Instellingen, Je apparaten.",
+"Model settings record": "Logboek van modelinstellingen",
+"Nothing was lost. If it happens again, ask a model where the wrong value came from.": "Er ging niets verloren. Gebeurt het weer, vraag een model waar de verkeerde waarde vandaan kwam.",
+"No change recorded yet.": "Nog geen wijziging vastgelegd.",
+"Reply, Memory and Effort for each model, with every change and any value refused, in Settings, Your Ingenium.": "Antwoord, Geheugen en Inspanning voor elk model, met elke wijziging en elke geweigerde waarde, in Instellingen, Jouw Ingenium.",
+"Asking…": "Bezig met vragen…",
+"Copied, with what you ticked: ready to send to Ingenium's author.": "Gekopieerd, met wat je aanvinkte: klaar om naar de maker van Ingenium te sturen.",
+"It could not be copied here.": "Het kon hier niet worden gekopieerd.",
+"The check": "De controle",
+"Ingenium's own page cannot be opened in Code from here.": "De eigen pagina van Ingenium kan hier niet in Code worden geopend.",
+"FINE": "GOED",
+"LOOK": "LET OP",
+"WRONG": "FOUT",
+"Checking: each page is opened in turn…": "Bezig met controleren: elke pagina wordt om beurten geopend…",
+"The full check not run yet": "De volledige controle is nog niet gedaan",
+"Pages open and close behind the studio; it takes a few seconds.": "Pagina’s openen en sluiten achter de studio; het duurt een paar seconden.",
+"Pages open and close behind Settings; it takes a few seconds.": "Pagina’s openen en sluiten achter Instellingen; het duurt een paar seconden.",
+"Check everything opens every page, tests both stores and the engine, and reads the rest. Shown now: what is known without it.": "Alles controleren opent elke pagina, test beide opslagen en de engine, en leest de rest. Nu getoond: wat zonder dat bekend is.",
+"Checking…": "Bezig met controleren…",
+"Shown after Check everything.": "Getoond na Alles controleren.",
+"Fine": "Goed",
+"Worth a look": "Het bekijken waard",
+"Wrong": "Fout",
+"Checking": "Bezig",
+"Why": "Waarom",
+"What to do:": "Wat te doen:",
+"Ask a model about this": "Een model hiernaar vragen",
+"Copy this line": "Deze regel kopiëren",
+"Nothing went wrong since Ingenium started.": "Er is niets misgegaan sinds Ingenium startte.",
+"Before this start": "Vóór deze start",
+"Ask a model to fix": "Een model laten herstellen",
+"The report could not be copied here.": "Het rapport kon hier niet worden gekopieerd.",
+"The checks": "De controles",
+"Press a line to see why, and what to do.": "Druk op een regel om te zien waarom, en wat te doen.",
+"What went wrong": "Wat er misging",
+"Every error since Ingenium started, newest first; the last 50 are kept across restarts.": "Elke fout sinds Ingenium startte, de nieuwste eerst; de laatste 50 blijven bewaard na een herstart.",
+"Say it in your own words": "Zeg het in je eigen woorden",
+"For what a check cannot see.": "Voor wat een controle niet kan zien.",
+"What happened?": "Wat is er gebeurd?",
+"For example: on my laptop, Adamas froze for a moment and then the app closed.": "Bijvoorbeeld: op mijn laptop bevroor Adamas even en daarna sloot de app.",
+"Hand to a model in Code": "Aan een model in Code geven",
+"Ingenium's own page opens in Code with this message ready. You read it before you send it.": "De eigen pagina van Ingenium opent in Code met dit bericht klaar. Je leest het voordat je het verstuurt.",
+"Copy it, with what you tick": "Kopiëren, met wat je aanvinkt",
+"Copied, ready to send to Ingenium's author. Nothing leaves this device unless you send it.": "Gekopieerd, klaar om naar de maker van Ingenium te sturen. Niets verlaat dit apparaat tenzij je het verstuurt.",
+"Sent with it": "Meegestuurd",
+"The report of the checks": "Het rapport van de controles",
+"The last ten errors": "De laatste tien fouten",
+"This device: graphics, memory, at rest": "Dit apparaat: grafische kaart, geheugen, rust",
+"The model settings record": "Het logboek van modelinstellingen",
+"Fixing safely": "Veilig herstellen",
+"Every change a model makes is a version you can undo, in Additions, Your page.": "Elke wijziging die een model maakt is een versie die je ongedaan kunt maken, in Toevoegingen, Je pagina.",
+"A changed page counts as working once it reports in; if it does not within half a minute, Ingenium goes back to the last version that worked, and says so.": "Een gewijzigde pagina telt als werkend zodra ze zich meldt; doet ze dat niet binnen een halve minuut, dan gaat Ingenium terug naar de laatste versie die werkte, en zegt dat.",
+"The built page is always one choice away.": "De gebouwde pagina is altijd één keuze verwijderd.",
+"Write what happened first, in your own words.": "Schrijf eerst op wat er gebeurde, in je eigen woorden.",
+"Find what is wrong and see why: Ingenium's own check of this device, what went wrong since it started, and a report to copy and send to Ingenium's author.": "Vind wat er mis is en zie waarom: de eigen controle van Ingenium op dit apparaat, wat er misging sinds de start, en een rapport om te kopiëren en naar de maker van Ingenium te sturen.",
+"Find what is wrong and see why. Every check runs on this device; nothing leaves it unless you copy the report and send it.": "Vind wat er mis is en zie waarom. Elke controle draait op dit apparaat; niets verlaat het tenzij je het rapport kopieert en verstuurt.",
+"Writes and reads back.": "Schrijft en leest terug.",
+"writes and reads back.": "schrijft en leest terug.",
+"What was written did not come back.": "Wat geschreven werd, kwam niet terug.",
+"what was written did not come back.": "wat geschreven werd, kwam niet terug.",
+"None kept; the chat uses this device.": "Geen bewaard; de chat gebruikt dit apparaat.",
+"none kept; the chat uses this device. Their keys stay on this device and are not in this report.": "geen bewaard; de chat gebruikt dit apparaat. Hun sleutels blijven op dit apparaat en staan niet in dit rapport.",
+"None added.": "Geen toegevoegd.",
+"none added.": "geen toegevoegd.",
+"on.": "aan.",
+"off.": "uit.",
+"Not carried.": "Niet meegeleverd.",
+"not carried.": "niet meegeleverd.",
+"None.": "Geen.",
+"none.": "geen.",
+"(not run yet)": "(nog niet gedaan)",
+"The apps": "De apps",
+"For an app meant for its owner alone: the owner's own copy of Ingenium makes it so; here, an app made that way opens with a permission from its owner.": "Voor een app die alleen voor de eigenaar bedoeld is: de eigen kopie van Ingenium van de eigenaar maakt hem zo; hier opent een app die zo gemaakt is met een toestemming van de eigenaar.",
+"Choose at least one app": "Kies minstens één app",
+"Keep this copy of Ingenium": "Deze kopie van Ingenium bewaren",
+"No app is added here yet. Name yours here, or add one in Fabrica first.": "Hier is nog geen app toegevoegd. Geef de jouwe hier een naam, of voeg er eerst een toe in Fabrica.",
+"Ingenium starts from the apps you have added here, in your app library and in Fabrica. Untick any that should have no folder, add any that is missing, then make them. You can add a folder for a new app at any time.": "Ingenium begint bij de apps die je hier hebt toegevoegd, in je app-bibliotheek en in Fabrica. Vink de apps uit die geen map moeten krijgen, voeg toe wat ontbreekt en maak ze dan. Je kunt op elk moment een map voor een nieuwe app toevoegen.",
+"Add your apps from the files you already have: each app's own page (.html), or the zip you install it from. Each is checked and kept on this device; nothing is sent anywhere.": "Voeg je apps toe vanuit de bestanden die je al hebt: de eigen pagina van elke app (.html), of de zip waarmee je hem installeert. Elke app wordt gecontroleerd en op dit apparaat bewaard; er wordt niets verstuurd.",
+"Lector will read your apps, part by part. You can watch it here, and press any note to see the part of the app it came from.": "Lector leest je apps, onderdeel voor onderdeel. Je kunt het hier volgen en op elke notitie drukken om het deel van de app te zien waar ze vandaan komt.",
+"Already: your Android and Fire packages are signed with your Android key (Fabrica, Ship), as Android requires, and an iPhone or iPad app with your Apple ID, through Sideloadly. The owner's own copy also signs every package with the owner key; here, Check a package (Fabrica, Ship) reads the signature any package carries.": "Al: je Android- en Fire-pakketten worden ondertekend met je Android-sleutel (Fabrica, Verzenden), zoals Android vereist, en een iPhone- of iPad-app met je Apple ID, via Sideloadly. De eigen kopie van de eigenaar ondertekent ook elk pakket met de eigenaarssleutel; hier leest Een pakket controleren (Fabrica, Verzenden) de handtekening die een pakket draagt.",
+"No apps in the library yet. Lector's Your apps card adds them.": "Nog geen apps in de bibliotheek. De kaart Je apps van Lector voegt ze toe.",
+"from the apps you choose": "uit de apps die je kiest",
+"No name yet": "Nog geen naam",
+"Word": "Word",
+"PDF": "PDF",
+"Releases": "Releases",
+"Actions": "Acties",
+"Wiki": "Wiki",
+"Its screens, its words, the notes in its code and how it is built.": "Zijn schermen, zijn woorden, de notities in zijn code en hoe hij gebouwd is.",
+"All of that, and every line of its own code with the functions declared by name, for the deepest documents. With it, Every function is written too.": "Dat alles, en elke regel van zijn eigen code met de functies bij naam gedeclareerd, voor de diepste documenten. Daarmee wordt ook het document Elke functie geschreven.",
+"Already read: Lector writes from that reading.": "Al gelezen: Lector schrijft vanuit die lezing.",
+"Measuring your apps…": "Je apps worden gemeten…",
+"this computer": "deze computer",
+"The time appears after the first part.": "De tijd verschijnt na het eerste onderdeel.",
+"Under a minute.": "Minder dan een minuut.",
+"This is a rough guide until the first part is read.": "Dit is een ruwe schatting tot het eerste onderdeel gelezen is.",
+"Device memory": "Apparaatgeheugen",
+"disconnected": "niet verbonden",
+"Disconnected": "Niet verbonden",
+"loading": "bezig met laden",
+"Loading": "Bezig met laden",
+"ready": "klaar",
+"busy": "bezig",
+"Busy": "Bezig",
+"error": "fout",
+"unknown": "onbekend",
+"unknown.": "onbekend.",
+"Unknown.": "Onbekend.",
+"nothing": "niets",
+"In your order:": "In jouw volgorde:"
 },
 "g": {
 "Status: {1}. The app needs its engine once before models can run.": "Status: {1}. De app heeft zijn engine één keer nodig voordat modellen kunnen draaien.",
@@ -8702,6 +8880,382 @@
 [
 "Show all {n}",
 "Alle {n} tonen"
+],
+[
+"Load {s} into the engine",
+"Laad {s} in de engine"
+],
+[
+"Talk to {s}",
+"Praat met {s}"
+],
+[
+"Step {#1} of {#2} · One-time setup. The build's bake normally does this for you; by hand it is one drop on the Mentes page.",
+"Stap {#1} van {#2} · Eenmalige instelling. Normaal doet de build dit voor je; met de hand is het één keer neerzetten op de pagina Mentes."
+],
+[
+"Step {#1} of {#2} · the model's card is kept; the file link lapses between sessions on some devices.",
+"Stap {#1} van {#2} · de kaart van het model blijft bewaard; op sommige apparaten vervalt de koppeling met het bestand tussen sessies."
+],
+[
+"Step {#1} of {#2} · {s}: One press. Small models settle in soon; large ones take patience.",
+"Stap {#1} van {#2} · {s}: één druk. Kleine modellen zijn snel klaar; grote vragen geduld."
+],
+[
+"Step {#1} of {#2} · {s} is running. Everything is running, and its answers are written on this device.",
+"Stap {#1} van {#2} · {s} draait. Alles draait, en de antwoorden worden op dit apparaat geschreven."
+],
+[
+"Step {#1} of {#2} · one press. Small models settle in soon; large ones take patience.",
+"Stap {#1} van {#2} · één druk. Kleine modellen zijn snel klaar; grote vragen geduld."
+],
+[
+"Step {#1} of {#2} · everything is running, and its answers are written on this device.",
+"Stap {#1} van {#2} · alles draait, en de antwoorden worden op dit apparaat geschreven."
+],
+[
+"Step {#1} of {#2}",
+"Stap {#1} van {#2}"
+],
+[
+"{#} fine",
+"{#} goed"
+],
+[
+"{#} worth a look",
+"{#} het bekijken waard"
+],
+[
+"{#} wrong",
+"{#} fout"
+],
+[
+"Checked at {t}. Press a line to see why.",
+"Gecontroleerd om {t}. Druk op een regel om te zien waarom."
+],
+[
+"Rests after {#} s; nothing moves at rest.",
+"Rust na {#} s; in rust beweegt niets."
+],
+[
+"About {#} GB or more, as the browser rounds it.",
+"Ongeveer {#} GB of meer, zoals de browser het afrondt."
+],
+[
+"About {#} GB, as the browser rounds it.",
+"Ongeveer {#} GB, zoals de browser het afrondt."
+],
+[
+"Adamas timed {#1} frames on this graphics card: about {#2} ms for a full frame. It shows the stone still, from its own strip, so the app does not freeze or close.",
+"Adamas mat {#1} beelden op deze grafische kaart: ongeveer {#2} ms voor een volledig beeld. Het toont de steen stil, uit zijn eigen strook, zodat de app niet bevriest of sluit."
+],
+[
+"Adamas timed {#1} frames on this graphics card: about {#2} s for a full frame. It shows the stone still, from its own strip, so the app does not freeze or close.",
+"Adamas mat {#1} beelden op deze grafische kaart: ongeveer {#2} s voor een volledig beeld. Het toont de steen stil, uit zijn eigen strook, zodat de app niet bevriest of sluit."
+],
+[
+"Adamas timed {#1} frames on this graphics card: about {#2} ms for a full frame.",
+"Adamas mat {#1} beelden op deze grafische kaart: ongeveer {#2} ms voor een volledig beeld."
+],
+[
+"{#} computer paired; not asked yet.",
+"{#} computer gekoppeld; nog niet gevraagd."
+],
+[
+"{#} computers paired; not asked yet.",
+"{#} computers gekoppeld; nog niet gevraagd."
+],
+[
+"{s} answers, first in your order.",
+"{s} antwoordt, eerste in jouw volgorde."
+],
+[
+"{s1} away; {s2} serves.",
+"{s1} weg; {s2} levert."
+],
+[
+"{s} serves.",
+"{s} levert."
+],
+[
+"{s1} did not answer at the addresses it gave. {s2} answers instead, as you set.",
+"{s1} antwoordde niet op de adressen die hij gaf. {s2} antwoordt in plaats daarvan, zoals je hebt ingesteld."
+],
+[
+"{s} answers instead, as you set.",
+"{s} antwoordt in plaats daarvan, zoals je hebt ingesteld."
+],
+[
+"Check {s} is awake and on the same Wi-Fi. Nothing to change here.",
+"Controleer of {s} wakker is en op dezelfde wifi zit. Hier niets te veranderen."
+],
+[
+"{#1} device sealed, {#2} paired before sealing",
+"{#1} apparaat verzegeld, {#2} gekoppeld vóór het verzegelen"
+],
+[
+"{#1} devices sealed, {#2} paired before sealing",
+"{#1} apparaten verzegeld, {#2} gekoppeld vóór het verzegelen"
+],
+[
+"{#1} of {#2} computer sealed end to end.",
+"{#1} van {#2} computer van begin tot eind verzegeld."
+],
+[
+"{#1} of {#2} computers sealed end to end.",
+"{#1} van {#2} computers van begin tot eind verzegeld."
+],
+[
+"{#} value refused in the last seven days; the kept one stayed.",
+"{#} waarde geweigerd in de afgelopen zeven dagen; de bewaarde bleef."
+],
+[
+"{#} values refused in the last seven days; the kept one stayed.",
+"{#} waarden geweigerd in de afgelopen zeven dagen; de bewaarde bleef."
+],
+[
+"No value lost; last change {t}.",
+"Geen waarde verloren; laatste wijziging om {t}."
+],
+[
+"And {#} older; Copy the report holds the last twelve.",
+"En {#} oudere; Het rapport kopiëren bevat de laatste twaalf."
+],
+[
+"All {#} loaded.",
+"Alle {#} geladen."
+],
+[
+"all {#} loaded.",
+"alle {#} geladen."
+],
+[
+"{#} opened.",
+"{#} geopend."
+],
+[
+"{#} opened. The apps on the Desk are pages of their own, and are not opened.",
+"{#} geopend. De apps op het Bureau zijn eigen pagina’s en worden niet geopend."
+],
+[
+"writes and reads back. Your desk is about {#} KB.",
+"schrijft en leest terug. Je bureau is ongeveer {#} KB."
+],
+[
+"Ingenium uses about {#1} GB of the {#2} GB the browser offers it here.",
+"Ingenium gebruikt ongeveer {#1} GB van de {#2} GB die de browser het hier biedt."
+],
+[
+"{#} (listed below).",
+"{#} (hieronder vermeld)."
+],
+[
+"One setting for each model, the same in {l}. Press a model's key to change it.",
+"Eén instelling voor elk model, dezelfde in {l}. Druk op de knop van een model om haar te wijzigen."
+],
+[
+"{s}: press to open",
+"{s}: druk om te openen"
+],
+[
+"{s}: press to fold it away",
+"{s}: druk om in te klappen"
+],
+[
+"Lector will read {l}, part by part. You can watch it here, and press any note to see the part of the app it came from.",
+"Lector leest {l}, onderdeel voor onderdeel. Je kunt het hier volgen en op elke notitie drukken om het deel van de app te zien waar ze vandaan komt."
+],
+[
+"{#} parts to read.",
+"{#} onderdelen te lezen."
+],
+[
+"{#} part to read.",
+"{#} onderdeel te lezen."
+],
+[
+"Needs about {n1} GB of the {n2} GB {s} can spare.",
+"Heeft ongeveer {n1} GB nodig van de {n2} GB die {s} kan missen."
+],
+[
+"Reading {#1} parts and writing {#2} documents.",
+"{#1} onderdelen te lezen en {#2} documenten te schrijven."
+],
+[
+"Reading {#1} parts and writing {#2} document.",
+"{#1} onderdelen te lezen en {#2} document te schrijven."
+],
+[
+"Reading {#1} part and writing {#2} documents.",
+"{#1} onderdeel te lezen en {#2} documenten te schrijven."
+],
+[
+"Reading {#1} part and writing {#2} document.",
+"{#1} onderdeel te lezen en {#2} document te schrijven."
+],
+[
+"Nothing left to read and writing {#} documents.",
+"Niets meer te lezen en {#} documenten te schrijven."
+],
+[
+"Nothing left to read and writing {#} document.",
+"Niets meer te lezen en {#} document te schrijven."
+],
+[
+"About {#} minute.",
+"Ongeveer {#} minuut."
+],
+[
+"About {#} minutes.",
+"Ongeveer {#} minuten."
+],
+[
+"About {#} hour.",
+"Ongeveer {#} uur."
+],
+[
+"About {#} hours.",
+"Ongeveer {#} uur."
+],
+[
+"About {#1} hour {#2} minute.",
+"Ongeveer {#1} uur en {#2} minuut."
+],
+[
+"About {#1} hour {#2} minutes.",
+"Ongeveer {#1} uur en {#2} minuten."
+],
+[
+"About {#1} hours {#2} minute.",
+"Ongeveer {#1} uur en {#2} minuut."
+],
+[
+"About {#1} hours {#2} minutes.",
+"Ongeveer {#1} uur en {#2} minuten."
+],
+[
+"{#1} of {#2} did not finish loading ({s}).",
+"{#1} van {#2} zijn niet klaar met laden ({s})."
+],
+[
+"{#1} of {#2} did not finish loading ({s}). Each is a part of the page that stopped with an error as Ingenium started.",
+"{#1} van {#2} zijn niet klaar met laden ({s}). Elk is een deel van de pagina dat met een fout stopte toen Ingenium startte."
+],
+[
+"1 did not open: {s}.",
+"1 ging niet open: {s}."
+],
+[
+"1 of {#} did not finish loading ({s}).",
+"1 van {#} is niet klaar met laden ({s})."
+],
+[
+"1 of {#} did not finish loading ({s}). Each is a part of the page that stopped with an error as Ingenium started.",
+"1 van {#} is niet klaar met laden ({s}). Elk is een deel van de pagina dat met een fout stopte toen Ingenium startte."
+],
+[
+"1 kept ({s1}); the chat uses {s2}. Their keys stay on this device and are not in this report.",
+"1 bewaard ({s1}); de chat gebruikt {s2}. Hun sleutels blijven op dit apparaat en staan niet in dit rapport."
+],
+[
+"1 kept ({s1}); the chat uses {s2}.",
+"1 bewaard ({s1}); de chat gebruikt {s2}."
+],
+[
+"{#} did not open: {s}.",
+"{#} gingen niet open: {s}."
+],
+[
+"{#1} opened, with {#2} error meanwhile (listed below).",
+"{#1} geopend, met intussen {#2} fout (hieronder vermeld)."
+],
+[
+"{#1} opened, with {#2} errors meanwhile (listed below).",
+"{#1} geopend, met intussen {#2} fouten (hieronder vermeld)."
+],
+[
+"{#1} opened, with {#2} error meanwhile (listed below). The apps on the Desk are pages of their own, and are not opened.",
+"{#1} geopend, met intussen {#2} fout (hieronder vermeld). De apps op het Bureau zijn eigen pagina’s en worden niet geopend."
+],
+[
+"{#1} opened, with {#2} errors meanwhile (listed below). The apps on the Desk are pages of their own, and are not opened.",
+"{#1} geopend, met intussen {#2} fouten (hieronder vermeld). De apps op het Bureau zijn eigen pagina’s en worden niet geopend."
+],
+[
+"{s}, in the computer app.",
+"{s}, in de computerapp."
+],
+[
+"{s}, in the page.",
+"{s}, in de pagina."
+],
+[
+"{s}, in the computer app. Models kept: {#1}, {#2} ready.",
+"{s}, in de computerapp. Bewaarde modellen: {#1}, klaar: {#2}."
+],
+[
+"{s}, in the page. Models kept: {#1}, {#2} ready.",
+"{s}, in de pagina. Bewaarde modellen: {#1}, klaar: {#2}."
+],
+[
+"None kept; the chat uses {s}.",
+"Geen bewaard; de chat gebruikt {s}."
+],
+[
+"none kept; the chat uses {s}. Their keys stay on this device and are not in this report.",
+"geen bewaard; de chat gebruikt {s}. Hun sleutels blijven op dit apparaat en staan niet in dit rapport."
+],
+[
+"{#} kept ({s1}); the chat uses {s2}.",
+"{#} bewaard ({s1}); de chat gebruikt {s2}."
+],
+[
+"{#} kept ({s1}); the chat uses {s2}. Their keys stay on this device and are not in this report.",
+"{#} bewaard ({s1}); de chat gebruikt {s2}. Hun sleutels blijven op dit apparaat en staan niet in dit rapport."
+],
+[
+"{#} added.",
+"{#} toegevoegd."
+],
+[
+"{#1} added, {#2} with an error at its last test ({s}).",
+"{#1} toegevoegd, {#2} met een fout bij de laatste test ({s})."
+],
+[
+"Ingenium {#} ({d}), the full edition.",
+"Ingenium {#} ({d}), de volledige editie."
+],
+[
+"Ingenium {#} ({d}), the master edition.",
+"Ingenium {#} ({d}), de hoofdeditie."
+],
+[
+"Ingenium {#} ({d}), the full edition. {s}",
+"Ingenium {#} ({d}), de volledige editie. {s}"
+],
+[
+"Ingenium {#} ({d}), the master edition. {s}",
+"Ingenium {#} ({d}), de hoofdeditie. {s}"
+],
+[
+"Latest: {s1} for {s2} was asked to be {s3} in {s4} ({t}); {s5} was kept.",
+"Laatste geval: {s3} werd gevraagd als {s1} voor {s2} in {s4} ({t}); {s5} werd bewaard."
+],
+[
+"Latest: {s1} for {s2} was asked to be {s3} ({t}); {s4} was kept.",
+"Laatste geval: {s3} werd gevraagd als {s1} voor {s2} ({t}); {s4} werd bewaard."
+],
+[
+"{#}. {w}: on.",
+"{#}. {w}: aan."
+],
+[
+"{#}. {w}: looking.",
+"{#}. {w}: zoekt."
+],
+[
+"{#}. {w}: away.",
+"{#}. {w}: weg."
 ]
 ]
 }

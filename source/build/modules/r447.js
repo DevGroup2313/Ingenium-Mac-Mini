@@ -91,7 +91,9 @@ function page(){if(text)return Promise.resolve(text);if(pending)return pending;
   return pending;}
 /* the street's page with the app's look and the words of its back key put first in its head (it reads them from STREET_EMBED as it
    starts), so it opens in the look the app shows and in the app's language */
-function dressed(html){var cfg="<script>window.STREET_EMBED="+JSON.stringify({look:look(),back:t("back")}).replace(/</g,"\\u003c")+";<\/script>";
+/* 8.91: the app's language goes with them (lang), so the city's own words (its veil, keys, hints, places and the lines under them)
+   read in the language the app shows, not in the browser's */
+function dressed(html){var cfg="<script>window.STREET_EMBED="+JSON.stringify({look:look(),back:t("back"),lang:lang()}).replace(/</g,"\\u003c")+";<\/script>";
   var at=html.indexOf("<head>");
   if(at>=0&&at<4000)return html.slice(0,at+6)+cfg+html.slice(at+6);
   return "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">"+cfg+"</head><body>"+html;}

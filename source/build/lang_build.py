@@ -115,6 +115,23 @@ def _keep(text, absent):
     return not any(w in text for w in absent)
 
 
+# 8.91 (26 December 2026): an edition without Lector (the gift and the demo, editions.has_lector) says "Reader" for every "Lector" in
+# its code (editions.strip, tools/strip_comments.js --word Lector=Reader), so its page shows "Reader" where the files' lines say
+# "Lector". Until 8.90 each such line was left out of that edition's languages (Lector is in WATCH, and the page names it nowhere), so
+# 34 lines of What is new read in English in the gift and demo editions, in every language, and so did a key or two of the page's own.
+# The owner's word (25 December 2026): "please make sure that everything in the apps are fully translated in all 8 languages". Such a
+# line now travels as the page shows it: Lector is Reader in its English and in its words, as the edition renames it, nothing else.
+RENAMED = ("Lector", "Reader")
+
+
+def said_for(page):
+    """how the page says a line of the files: as written, or, in a page that names no Lector, with Reader for Lector"""
+    a, b = RENAMED
+    if a in _named(page):
+        return lambda t: t
+    return lambda t: t.replace(a, b)
+
+
 # 8.80 (24 December 2026): a line of What is new (modules/r222.js) that a page does not show is left out of that page's languages.
 # Since 8.79 What is new reads in every language, and the lines for her master alone (marked "master", which
 # editions._no_master_news takes out of the other editions' pages) travelled, unseen, in the full, gift and demo editions: 35 of
@@ -155,19 +172,38 @@ def unseen_news(page, said=None, only=None):
     return out
 
 
-def data_for(code, page, edition="master", unseen=None):
+def data_for(code, page, edition="master", unseen=None, said=None):
     d = load(code)
     if d is None:
         return None
     check(code, d)
     absent = [w for w in WATCH if w not in _named(page)]
     mine = edition == "master"
+    said = said or said_for(page)
     if unseen is None:
-        unseen = unseen_news(page, only=set(d.get("x") or {}))
-    out = {"x": {k: v for k, v in (d.get("x") or {}).items()
-                 if _keep(k + v, absent) and (mine or not OWNER.search(k)) and k not in unseen},
-           "g": {k: v for k, v in (d.get("g") or {}).items() if _keep(k + v, absent) and (mine or not OWNER.search(k))},
-           "p": [pr for pr in (d.get("p") or []) if _keep(pr[0] + pr[1], absent) and (mine or not OWNER.search(pr[0]))]}
+        unseen = unseen_news(page, said=said, only=set(d.get("x") or {}))
+
+    def kept(part, extra=lambda k: True):
+        """the part's lines as the page says them; a line the page says as written stands over one renamed to the same English"""
+        out = {}
+        for renamed in (False, True):
+            for k, v in (d.get(part) or {}).items():
+                k2, v2 = said(k), said(v)
+                if (k2 != k) != renamed or k2 in out:
+                    continue
+                if _keep(k2 + v2, absent) and (mine or not OWNER.search(k2)) and extra(k2):
+                    out[k2] = v2
+        return out
+    pats, seen = [], set()
+    for renamed in (False, True):
+        for pr in d.get("p") or []:
+            k2, v2 = said(pr[0]), said(pr[1])
+            if (k2 != pr[0]) != renamed or k2 in seen:
+                continue
+            if _keep(k2 + v2, absent) and (mine or not OWNER.search(k2)):
+                pats.append([k2, v2])
+                seen.add(k2)
+    out = {"x": kept("x", lambda k: k not in unseen), "g": kept("g"), "p": pats}
     for k in ("num", "time", "dates", "pad", "elide", "dnum", "and", "andBefore"):
         if k in d:
             out[k] = d[k]
@@ -186,12 +222,13 @@ def insert(page, edition):
     for L in langs:
         d = load(L["c"]) if L["c"] != "en" else None
         asked |= set((d or {}).get("x") or {})
-    unseen = unseen_news(page, only=asked)
+    said = said_for(page)
+    unseen = unseen_news(page, said=said, only=asked)
     for L in langs:
         if L["c"] == "en":
             offer.append(L)
             continue
-        dd = data_for(L["c"], page, edition, unseen)
+        dd = data_for(L["c"], page, edition, unseen, said)
         if dd is None:
             continue
         offer.append(L)

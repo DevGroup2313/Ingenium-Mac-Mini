@@ -6011,6 +6011,10 @@
 "Pages open faster. A new page now appears whole at once, without the quarter-second fade it came in with, and starts at its top at once instead of scrolling up to it. The soft colour blends on keys, cards and panels are now painted once each: a Mac painted many of them as repeated tiles. On Home, the seventy stars of the sky twinkle in five groups, so the page runs five animations for them instead of seventy.": "Paj yo louvri pi vit. Kounye a, yon nouvo paj parèt tou antye yon sèl kou, san aparisyon dousman yon ka segonn li te konn genyen an, epi li kòmanse anwo nèt touswit olye l defile pou l monte. Degrade dous ki sou bouton, kat ak panno yo pentire yon sèl fwa chak kounye a: yon Mac te konn pentire anpil nan yo tankou kawo ki repete. Sou Akèy, swasanndis zetwal syèl la klere an senk gwoup, konsa paj la fè senk animasyon pou yo olye swasanndis.",
 "With a long history, saving is lighter. Recently deleted, which keeps what you remove so that you can bring it back, now compares only the parts of your desk that changed since the last save: it finds the same things as before, about three times faster. A desk larger than the browser's small store (about 5 MB) is no longer offered to it at every save only to be refused: it goes to the device's larger store, as before, and the small store is asked again once a minute, or as soon as the desk is smaller than the one it refused.": "Lè istwa a long, anrejistreman an pi lejè. Efase dènyèman, ki kenbe sa ou retire pou ou ka remete l, konpare sèlman pati nan biwo ou ki chanje depi dènye anrejistreman an kounye a: li jwenn menm bagay yo tankou anvan, anviwon twa fwa pi vit. Yon biwo ki pi gwo pase ti depo navigatè a (anviwon 5 MB) pa ofri ba li ankò nan chak anrejistreman pou l refize l: li ale nan pi gwo depo aparèy la, tankou anvan, epi ti depo a eseye ankò yon fwa chak minit, oswa depi biwo a vin pi piti pase sa li te refize a.",
 "On the Quiet Screen, the words, keys, panels and hints, the names of the places and the lines said of them, and the visit to La Citadelle now read in Spanish, Portuguese, Italian, Dutch and German too, as they did in French and Haitian Creole. In the side bar, the title The Forge over the pages for making things now reads in those five languages as well: La Forja, A Forja, La Fucina, De Smederij and Die Schmiede.": "Sou Ekran kalm nan, mo yo, bouton yo, panno yo ak endikasyon yo, non kote yo ak fraz ki di sou yo, ansanm ak vizit Sitadèl la, li an panyòl, pòtigè, italyen, olandè ak alman tou kounye a, jan yo te li an fransè ak kreyòl ayisyen. Nan ba sou kote a, tit Fòj la anwo paj pou kreye yo li nan senk lang sa yo tou kounye a: La Forja, A Forja, La Fucina, De Smederij ak Die Schmiede.",
+"On Home, the next-step key and the line under it now read in your language: Load your model, Start a chat, Add the engine files and the lines shown while your first model downloads read in English before, whatever language you had chosen. In What's new, the lines that an edition words in its own way now read in your language too.": "Sou Akèy, bouton pwochen etap la ak liy ki anba l la li nan lang ou kounye a: « Chaje modèl ou a », « Kòmanse yon chat », « Ajoute fichye motè yo » ak liy ki parèt pandan premye modèl ou a ap telechaje te li an angle anvan, kèlkeswa lang ou te chwazi a. Nan Sa ki nouvo, liy yon edisyon ekri pa fason pa l li nan lang ou tou kounye a.",
+"Troubleshoot now reads in your language from top to bottom: each check and what it found, the parts of the page that did not start, the keys you keep and what the chat uses, and who serves the chat, in your order. The memory of this device is now called Device memory there, so that it is not mistaken for a model's Memory.": "Depanaj li nan lang ou kounye a soti anwo rive anba: chak verifikasyon ak sa li jwenn, pati nan paj la ki pa t demare, kle ou kenbe yo ak sa chat la itilize, ak kiyès ki sèvi chat la, nan lòd ou. Memwa aparèy sa a rele « Memwa aparèy la » la kounye a, pou yo pa konfonn li ak « Memwa » yon modèl.",
+"In Lector, the card that reads your apps now reads in your language: what Lector will read, how many parts there are, about how long it will take and how much memory it needs. Two slips in the English are mended as well: About about 5 minutes now reads About 5 minutes, and Reading 1 parts reads Reading 1 part.": "Nan Lector, kat ki li aplikasyon ou yo a li nan lang ou kounye a: sa Lector pral li, konbyen pati genyen, anviwon konbyen tan sa ap pran ak konbyen memwa li bezwen. De erè nan vèsyon angle a korije tou: li te di « About about 5 minutes » ak « Reading 1 parts ».",
+"Walk in Babylon now reads in the language Ingenium shows, in all eight languages: the steps while the city opens, the Places, Day and Night keys, the hints, the names of the places and the lines under them, and the line shown with its picture where 3D cannot be drawn. On a phone or a tablet, the hint now stands above the walking pad; before, the two overlapped.": "Mache nan Babilòn li nan lang Ingenium montre a kounye a, nan tout uit lang yo: etap yo pandan vil la ap louvri, bouton Kote yo, Jou ak Lannwit, endikasyon yo, non kote yo ak liy ki anba yo, ansanm ak liy ki parèt ak foto li kote 3D pa ka desine. Sou yon telefòn oswa yon tablèt, endikasyon an kanpe anwo pad pou mache a kounye a; anvan, de yo te youn sou lòt.",
 "Your app library carries Carpe Diem 1113, whose window opens at the size you left it, and The Forge 669, which remembers its window's size and has the approved introduction door, a redesigned Guidebook and About, its round seal as the Mac icon with no grey square, and its anvil logo without the square shadow. It also carries Inkwell 7.55, which comes to the Mac as a plain zip instead of a disk image, opens as you left it and has the third design of its door; Phaistos 3.83, with one rest rule for all its timers; and Clavis 211, whose Mac icon is the astrolabe at full size with no grey square, and in whose Babylon the trees and gardens no longer sway.": "Bibliyotèk aplikasyon ou gen Carpe Diem 1113 ladan l, ki louvri fenèt li nan gwosè ou te kite l la, ak Fòj la vèsyon 669, ki sonje gwosè fenèt li, e ki gen pòt antre yo te apwouve a, yon Guidebook ak yon paj Konsènan ki fèt yon lòt jan, sele won li kòm ikòn sou Mac la san kare gri, ak logo anklim li san lonbraj kare a. Li gen Inkwell 7.55 tou, ki rive sou Mac la kòm yon zip senp olye yon imaj disk, ki louvri jan ou te kite l, e ki gen twazyèm desen pòt li; Phaistos 3.83, ak yon sèl règ repo pou tout kontè tan li yo; ak Clavis 211, ki gen astwolab la nan tout gwosè l kòm ikòn sou Mac la san kare gri, e nan Babilòn pa l, pyebwa ak jaden yo pa balanse ankò.",
 "Scriba: speak, and Scriba writes what you say on this device, with its own speech models. Your voice is never sent away.": "Scriba: pale, epi Scriba ekri sa w di sou aparèy sa a, ak pwòp modèl vwa li yo. Vwa ou pa janm voye ale.",
 "Scriba, through your browser's speech service (it may send the sound to Google, Microsoft or Apple; Settings, Search, eyes and ears)": "Scriba, atravè sèvis vwa navigatè ou (li ka voye son an bay Google, Microsoft oswa Apple; Reglaj, Rechèch, je ak zòrèy)",
@@ -6032,7 +6036,180 @@
 "Scriba is listening on this device (Dutch). Each phrase appears a moment after you pause. Press the microphone again to stop.": "Scriba ap koute sou aparèy sa a (olandè). Chak fraz parèt yon ti moman apre ou fè yon poz. Peze mikwo a ankò pou kanpe.",
 "Scriba is listening on this device (German). Each phrase appears a moment after you pause. Press the microphone again to stop.": "Scriba ap koute sou aparèy sa a (alman). Chak fraz parèt yon ti moman apre ou fè yon poz. Peze mikwo a ankò pou kanpe.",
 "Your quiet room on this device: notes, hours, pages, numbers, and your models when you want them. Your work stays here. It goes online only when you ask for something that needs it: a cloud model, a search, a download, or Scriba through your browser's speech service if you choose it. Press your orb to enter.": "Chanm trankil ou sou aparèy sa a: nòt, è, paj, chif, ak modèl ou yo lè w vle yo. Travay ou rete isit la. Li ale sou entènèt sèlman lè w mande yon bagay ki bezwen sa: yon modèl nan nwaj la, yon rechèch, yon telechajman, oswa Scriba atravè sèvis vwa navigatè ou si se sa ou chwazi. Peze boul ou pou antre.",
-"The microphone key in Chat now carries Scriba's name. Hold the pointer over it and it says that Scriba writes what you say on this device, with its own speech models, and that your voice is never sent away; while it listens, it says that Scriba is listening. On the Quiet Screen, Babylon's trees, gardens and buildings no longer wave: the land stands still there and in every other place. The water, the sky, the clouds, the birds, the lights and the lantern still move. Clepsydra and the clock in the top bar now write only what has changed, so Phaistos is woken less often while it rests. On Concordia, the Next keys between the steps now take the page's own colour, as Run blend does: pale blue by Day and sapphire by Night, rose and garnet in Blush.": "Bouton mikwo a nan Chat pote non Scriba kounye a. Mete flèch ou sou li, l ap di Scriba ekri sa w di sou aparèy sa a, ak pwòp modèl vwa li yo, e yo pa janm voye vwa ou ale; pandan l ap koute, l ap di Scriba ap koute. Sou ekran kalm lan, pyebwa, jaden ak bilding Babilòn yo pa balanse ankò: tè a rete trankil la, e nan tout lòt kote yo tou. Dlo a, syèl la, nyaj yo, zwazo yo, limyè yo ak fanal la toujou ap bouje. Kounye a Clepsydra ak revèy ki nan ba anlè a ekri sèlman sa ki chanje, kidonk Phaistos leve mwens souvan pandan l ap repoze. Sou Concordia, kounye a bouton Swivan yo ant etap yo pran pwòp koulè paj la, menm jan ak Lanse melanj lan: ble pal lajounen ak safi lannwit, wòz ak grena nan Blush."
+"The microphone key in Chat now carries Scriba's name. Hold the pointer over it and it says that Scriba writes what you say on this device, with its own speech models, and that your voice is never sent away; while it listens, it says that Scriba is listening. On the Quiet Screen, Babylon's trees, gardens and buildings no longer wave: the land stands still there and in every other place. The water, the sky, the clouds, the birds, the lights and the lantern still move. Clepsydra and the clock in the top bar now write only what has changed, so Phaistos is woken less often while it rests. On Concordia, the Next keys between the steps now take the page's own colour, as Run blend does: pale blue by Day and sapphire by Night, rose and garnet in Blush.": "Bouton mikwo a nan Chat pote non Scriba kounye a. Mete flèch ou sou li, l ap di Scriba ekri sa w di sou aparèy sa a, ak pwòp modèl vwa li yo, e yo pa janm voye vwa ou ale; pandan l ap koute, l ap di Scriba ap koute. Sou ekran kalm lan, pyebwa, jaden ak bilding Babilòn yo pa balanse ankò: tè a rete trankil la, e nan tout lòt kote yo tou. Dlo a, syèl la, nyaj yo, zwazo yo, limyè yo ak fanal la toujou ap bouje. Kounye a Clepsydra ak revèy ki nan ba anlè a ekri sèlman sa ki chanje, kidonk Phaistos leve mwens souvan pandan l ap repoze. Sou Concordia, kounye a bouton Swivan yo ant etap yo pran pwòp koulè paj la, menm jan ak Lanse melanj lan: ble pal lajounen ak safi lannwit, wòz ak grena nan Blush.",
+"Your models are downloading": "Modèl ou yo ap telechaje",
+"Get your first model": "Jwenn premye modèl ou a",
+"Add the engine files": "Ajoute fichye motè yo",
+"Link your model's file again": "Konekte fichye modèl ou a ankò",
+"Load your model": "Chaje modèl ou a",
+"Start a chat": "Kòmanse yon chat",
+"One download, about 2 GB, once. After that everything works with no internet.": "Yon sèl telechajman, apeprè 2 GB, yon sèl fwa. Apre sa, tout bagay mache san entènèt.",
+"Files and pages your chats, Code and Adamas hold": "Fichye ak paj chat ou yo, Code ak Adamas kenbe",
+"Files and pages your chats, Lector, Code and Adamas hold": "Fichye ak paj chat ou yo, Lector, Code ak Adamas kenbe",
+"Folders has a look of its own: your apps stand in a drawer, each folder with its tab, its papers and its app's own seal (Ingenium carries its own, by day and by night as your Display is; any other app has a coin with its first letter). Point at a folder and it lifts out of the drawer and says where you left off; press it and it opens as a spread, the inside of its cover on the left with where you left off and how you work on it, its papers on the right. Every folder is an index card with its seal, the ways of bringing in your work envelopes in a tray, and How I work a ruled sheet. Everything Folders did, it still does; where the window is narrow, Folders keeps its plain layout.": "Dosye gen yon aparans pa l: aplikasyon ou yo kanpe nan yon tiwa, chak dosye ak onglè li, papye li yo ak pwòp so aplikasyon li (Ingenium pote pa l, lajounen kou lannwit jan Afichaj ou ye; nenpòt lòt aplikasyon gen yon pyès lajan ak premye lèt li). Lonje pwentè a sou yon dosye epi li soti nan tiwa a epi li di kote ou te rete; peze l epi li louvri tankou de paj ouvè, anndan kouvèti li agoch ak kote ou te rete ak kijan ou travay sou li, papye li yo adwat. Chak dosye se yon fich ak so li, fason pou pote travay ou yo se anvlòp nan yon plato, epi « Kijan mwen travay » se yon fèy ki gen liy. Tout sa Dosye te konn fè, li toujou fè l; kote fenèt la etwat, Dosye kenbe aranjman senp li.",
+"On a phone or a narrow window, Home, Blend and Folders now wear their new looks too. Home's rooms ride around Ingenium's seal on a gentler tilt, so no room's name passes under the seal. Blend's movement and Folders' drawer fit the screen's width, with words you can read at that size. On a wider screen nothing changes. On a phone the side buttons start laid down; they now stay laid down when the guided tour closes, so they no longer cover the page.": "Sou yon telefòn oswa yon fenèt ki etwat, Akèy, Melanj ak Dosye mete nouvo aparans yo tou kounye a. Chanm Akèy yo vire otou so Ingenium nan sou yon panche ki pi dous, konsa okenn non chanm pa pase anba so a. Mouvman Melanj lan ak tiwa Dosye a antre nan lajè ekran an, ak mo ou ka li nan gwosè sa a. Sou yon ekran ki pi laj, anyen pa chanje. Sou yon telefòn, bouton bò kote yo kòmanse kouche; kounye a yo rete kouche lè vizit gide a fèmen, konsa yo pa kouvri paj la ankò.",
+"Sealed: the desk (chats, notes, settings, projects, documents, Career) in this browser's store and its recovery shelf; the long texts (attachments, pages, documents), the conversations you brought in from elsewhere, and the signing keys in the larger store; and on the computer apps the copies on disk written from now on. A backup from the Backup page is sealed with its own password when you choose Seal the whole backup there (on by itself while Ingenium is locked). Not sealed: the carried apps' own documents in their frames, model files, and on the computer apps the earlier copies of the desk kept in desk-backups. While protection is on, a window of its own opened from an app does not share your notes and reminders with the main window (that shared copy would hold them in plain text).": "Sa ki sele: biwo a (chat, nòt, reglaj, pwojè, dokiman, Karyè) nan depo navigatè sa a ak etajè rekiperasyon li; tèks long yo (atachman, paj, dokiman), konvèsasyon ou te pote soti lòt kote yo, ak kle siyati yo nan pi gwo depo a; epi, nan aplikasyon òdinatè yo, kopi sou disk yo ekri apati kounye a. Yon sovgad ki soti nan paj Sovgad la sele ak pwòp modpas li lè ou chwazi Sele tout sovgad la la a (li aktive poukont li pandan Ingenium bloke). Sa ki pa sele: pwòp dokiman aplikasyon Ingenium pote yo nan ankadreman yo, fichye modèl yo, epi, nan aplikasyon òdinatè yo, ansyen kopi biwo a yo kenbe nan desk-backups. Pandan pwoteksyon an aktive, yon fenèt apa ou louvri depi yon aplikasyon pa pataje nòt ak rapèl ou yo ak fenèt prensipal la (kopi pataje sa a ta kenbe yo an tèks klè).",
+"Sharing models between your devices is simple now. Your device finds the computer that lends its models by itself, on your computers, tablets and phones (a web browser types its address once). You type the computer's code once; then it is remembered, with every address the computer has, and found again by itself when Ingenium opens or the address changes.": "Pataje modèl ant aparèy ou yo senp kounye a. Aparèy ou jwenn poukont li òdinatè ki prete modèl li yo, sou òdinatè, tablèt ak telefòn ou yo (yon navigatè entènèt tape adrès li yon fwa). Ou tape kòd òdinatè a yon fwa; apre sa yo sonje l, ak chak adrès òdinatè a genyen, epi li jwenn li ankò poukont li lè Ingenium louvri oswa lè adrès la chanje.",
+"These apps open on the Desk; the instruments open over this page.": "Aplikasyon sa yo louvri sou Biwo a; enstriman yo louvri sou paj sa a.",
+"Tabula (writing), Abacus (tables), Imago (slides), Scriba (recordings and notes) and Fontes (sources) are apps of their own, whole. Each opens full width with the Desk bar at the top; Desk brings Ingenium back.": "Tabula (ekriti), Abacus (tablo), Imago (diapo), Scriba (anrejistreman ak nòt) ak Fontes (sous) se aplikasyon pa yo, nèt ale. Chak aplikasyon louvri sou tout lajè a ak ba Biwo a anwo; Biwo fè Ingenium tounen.",
+"The reckoning grid, whole, with its workbooks, formulas, formats and CSV in and out, kept on this device.": "Griy kalkil la, tout antye, ak kaye travay li yo, fòmil, fòma ak CSV k ap antre e k ap soti, kenbe sou aparèy sa a.",
+"Your writing tablet, whole, with its documents, footnotes, letterheads, signatures and exports, kept on this device.": "Tablèt ekriti ou, tout antye, ak dokiman li yo, nòt anba paj, antèt lèt, siyati ak ekspòtasyon li yo, kenbe sou aparèy sa a.",
+"The Career Studio's documents say logo too: each app's logo on a document.": "Dokiman Atelye karyè a di « logo » tou: logo chak aplikasyon sou yon dokiman.",
+"The Career Studio's documents and Tabula, Abacus and Imago say logo too: each app's logo on a document, the logo studio and Tabula's watermarks.": "Dokiman Atelye karyè a ak Tabula, Abacus ak Imago di « logo » tou: logo chak aplikasyon sou yon dokiman, atelye logo yo ak filigràn Tabula yo.",
+"The keys of Lector, Fabrica and the Career Studio follow the same recipe, and Lector's Suggestions and Copy are keys now.": "Bouton Lector, Fabrica ak Atelye karyè a swiv menm resèt la, epi « Sijesyon » ak « Kopye » Lector se bouton kounye a.",
+"Look at your step in Vesta: just look": "Gade etap ou nan Vesta: annik gade",
+"Purple words that can be pressed are underlined now, across Ingenium: a thin line in the word's own colour, a little below it, by day and by night; nothing else of them changes.": "Mo vyolèt ou ka peze yo souliye kounye a, nan tout Ingenium: yon ti liy fen nan pwòp koulè mo a, yon ti kras anba l, lajounen kou lannwit; anyen lòt pa chanje nan yo.",
+"Your ways of working, on the Ingenia page, have a rule more: purple words that can be pressed are underlined. It is added once to the list you keep; remove it there if you ever wish.": "Fason ou travay yo, sou paj Ingenia a, gen yon règ anplis: mo vyolèt ou ka peze yo souliye. Yo ajoute l yon sèl fwa nan lis ou kenbe a; retire l la si w ta vle yon jou.",
+"Your models and computers": "Modèl ou yo ak òdinatè ou yo",
+"Parts": "Pati yo",
+"The large store": "Gwo depo a",
+"The small store": "Ti depo a",
+"Room": "Espas",
+"Sign-in": "Koneksyon",
+"Ask a model to find why a part stopped as Ingenium started.": "Mande yon modèl chèche konnen poukisa yon pati te kanpe lè Ingenium t ap demare.",
+"Open the page that did not open, then ask a model about the error it left in What went wrong.": "Louvri paj ki pa t louvri a, epi mande yon modèl sou erè li kite nan Sa ki pa t mache.",
+"Restart Ingenium. If it says so again, ask a model; your work is also kept in the small store.": "Rekòmanse Ingenium. Si li di sa ankò, mande yon modèl; travay ou kenbe nan ti depo a tou.",
+"Ingenium keeps your desk in the large store when this one refuses it.": "Ingenium kenbe biwo ou nan gwo depo a lè sa a refize l.",
+"Free room in Mentes (models you no longer use), or keep large models on your Mac mini and use them from here.": "Libere espas nan Mentes (modèl ou pa itilize ankò), oswa kenbe gwo modèl yo sou Mac mini ou epi itilize yo depi isit la.",
+"Free room in Mentes (models you no longer use), or keep large models on another computer of yours and use them from here.": "Libere espas nan Mentes (modèl ou pa itilize ankò), oswa kenbe gwo modèl yo sou yon lòt òdinatè ou epi itilize yo depi isit la.",
+"Look at the script in Additions, Your layers; it can be turned off there.": "Gade script la nan Ajou, Kouch ou yo; ou ka fèmen l la a.",
+"Test the connector again in Settings, Connectors.": "Teste konektè a ankò nan Reglaj, Konektè.",
+"Reply": "Repons",
+"Graphics": "Kat grafik",
+"Adamas stopped while it tried the moving stone.": "Adamas te kanpe pandan l t ap eseye wòch k ap bouje a.",
+"The mark Adamas leaves while it tries the moving stone is still there, so the last try before this start did not finish (the app may have closed).": "Mak Adamas kite pandan l ap eseye wòch k ap bouje a toujou la, kidonk dènye esè anvan demaraj sa a pa t fini (aplikasyon an ka te fèmen).",
+"Adamas shows the still stone from now on, by itself. If it keeps happening, ask a model about it.": "Adamas montre wòch ki pa bouje a apati kounye a, poukont li. Si sa kontinye rive, mande yon modèl sou sa.",
+"Chosen by hand: the still stone.": "Chwazi alamen: wòch ki pa bouje a.",
+"Chosen by hand: the moving stone.": "Chwazi alamen: wòch k ap bouje a.",
+"Adamas measures this graphics card the first time it opens, and chooses the moving stone or the still one.": "Adamas mezire kat grafik sa a premye fwa li louvri, epi li chwazi wòch k ap bouje a oswa sa ki pa bouje a.",
+"Too slow for the moving stone: still mode.": "Twò dousman pou wòch k ap bouje a: mòd ki pa bouje.",
+"Nothing to do: the still stone is chosen for you.": "Pa gen anyen pou fè: yo chwazi wòch ki pa bouje a pou ou.",
+"The moving stone (full).": "Wòch k ap bouje a (konplè).",
+"The moving stone (lite).": "Wòch k ap bouje a (lejè).",
+"At rest": "An repo",
+"Scenes and animations pause when you leave Ingenium alone or look at another window, so the device stays cool. Not while a model is answering or loading.": "Sèn ak animasyon yo pran poz lè ou kite Ingenium trankil oswa ou gade yon lòt fenèt, pou aparèy la rete fre. Pa pandan yon modèl ap reponn oswa ap chaje.",
+"Browsers report memory roughly, and none above 8 GB, so a 16 GB computer shows 8. A model runs in this memory; a larger one runs best on a computer with more.": "Navigatè yo bay memwa a apeprè, e okenn pa depase 8 GB, kidonk yon òdinatè 16 GB montre 8. Yon modèl mache nan memwa sa a; yon pi gwo mache pi byen sou yon òdinatè ki gen plis.",
+"No computer paired: this device's models answer.": "Okenn òdinatè pa asosye: se modèl aparèy sa a ki reponn.",
+"Pair your Mac mini and other computers in Settings, Your devices, to use their models from here.": "Asosye Mac mini ou ak lòt òdinatè ou yo nan Reglaj, Aparèy ou yo, pou itilize modèl yo depi isit la.",
+"Pair your other computers in Settings, Your devices, to use their models from here.": "Asosye lòt òdinatè ou yo nan Reglaj, Aparèy ou yo, pou itilize modèl yo depi isit la.",
+"They are asked before a message, or when you press Ask them now.": "Yo mande yo anvan yon mesaj, oswa lè ou peze Mande yo kounye a.",
+"Ask them now": "Mande yo kounye a",
+"Check it is awake and on the same Wi-Fi. Nothing to change here.": "Tcheke si li reveye epi li sou menm Wi-Fi a. Pa gen anyen pou chanje isit la.",
+"None of your computers answered.": "Okenn nan òdinatè ou yo pa reponn.",
+"Each was asked at the addresses it gave. This device's own models answer meanwhile.": "Yo mande chak nan adrès li te bay yo. Pandan sa a, se pwòp modèl aparèy sa a ki reponn.",
+"Wake your Mac mini or an HP laptop, on the same Wi-Fi, then press Ask them now.": "Reveye Mac mini ou oswa yon laptop HP, sou menm Wi-Fi a, epi peze Mande yo kounye a.",
+"Wake your other computers, on the same Wi-Fi, then press Ask them now.": "Reveye lòt òdinatè ou yo, sou menm Wi-Fi a, epi peze Mande yo kounye a.",
+"Sealed end to end.": "Sele de bout an bout.",
+"Not every device is sealed yet.": "Se pa tout aparèy yo ki sele deja.",
+"Pair once more with each one marked so, in Settings, Your devices.": "Asosye yon lòt fwa ak chak aparèy ki make konsa, nan Reglaj, Aparèy ou yo.",
+"Model settings record": "Jounal reglaj modèl yo",
+"Nothing was lost. If it happens again, ask a model where the wrong value came from.": "Anyen pa t pèdi. Si sa rive ankò, mande yon modèl ki kote move valè a te soti.",
+"No change recorded yet.": "Poko gen okenn chanjman ki anrejistre.",
+"Reply, Memory and Effort for each model, with every change and any value refused, in Settings, Your Ingenium.": "Repons, Memwa ak Efò pou chak modèl, ak chak chanjman ak nenpòt valè yo refize, nan Reglaj, Ingenium pa w.",
+"Asking…": "Ap mande…",
+"Copied, with what you ticked: ready to send to Ingenium's author.": "Kopye, ak sa ou te tcheke: pare pou voye bay otè Ingenium nan.",
+"It could not be copied here.": "Li pa t ka kopye isit la.",
+"The check": "Tchèk la",
+"Ingenium's own page cannot be opened in Code from here.": "Pwòp paj Ingenium pa ka louvri nan Code depi isit la.",
+"FINE": "BYEN",
+"LOOK": "GADE",
+"WRONG": "MAL",
+"Checking: each page is opened in turn…": "Tchèk ap fèt: yo louvri chak paj youn apre lòt…",
+"The full check not run yet": "Tchèk konplè a poko fèt",
+"Pages open and close behind the studio; it takes a few seconds.": "Paj yo louvri epi fèmen dèyè atelye a; sa pran kèk segonn.",
+"Pages open and close behind Settings; it takes a few seconds.": "Paj yo louvri epi fèmen dèyè Reglaj; sa pran kèk segonn.",
+"Check everything opens every page, tests both stores and the engine, and reads the rest. Shown now: what is known without it.": "Tcheke tout louvri chak paj, teste de depo yo ak motè a, epi li rès la. Sa ki parèt kounye a: sa yo konnen san li.",
+"Checking…": "Ap tcheke…",
+"Shown after Check everything.": "Ap parèt apre Tcheke tout.",
+"Fine": "Byen",
+"Worth a look": "Merite yon koutje",
+"Wrong": "Mal",
+"Checking": "Ap tcheke",
+"Why": "Poukisa",
+"What to do:": "Sa pou fè:",
+"Ask a model about this": "Mande yon modèl sou sa",
+"Copy this line": "Kopye liy sa a",
+"Nothing went wrong since Ingenium started.": "Anyen pa t mal pase depi Ingenium demare.",
+"Before this start": "Anvan demaraj sa a",
+"Ask a model to fix": "Mande yon modèl ranje l",
+"The report could not be copied here.": "Rapò a pa t ka kopye isit la.",
+"The checks": "Tchèk yo",
+"Press a line to see why, and what to do.": "Peze yon liy pou wè poukisa, ak sa pou fè.",
+"What went wrong": "Sa ki pa t mache",
+"Every error since Ingenium started, newest first; the last 50 are kept across restarts.": "Chak erè depi Ingenium demare, sa ki pi resan an anvan; yo kenbe 50 dènye yo menm apre yon rekòmansman.",
+"Say it in your own words": "Di l ak pwòp mo pa w",
+"For what a check cannot see.": "Pou sa yon tchèk pa ka wè.",
+"What happened?": "Kisa k te pase?",
+"For example: on my laptop, Adamas froze for a moment and then the app closed.": "Pa egzanp: sou laptop mwen, Adamas te bloke yon ti moman epi aplikasyon an te fèmen.",
+"Hand to a model in Code": "Bay yon modèl nan Code",
+"Ingenium's own page opens in Code with this message ready. You read it before you send it.": "Pwòp paj Ingenium louvri nan Code ak mesaj sa a pare. Ou li l anvan ou voye l.",
+"Copy it, with what you tick": "Kopye l, ak sa ou tcheke",
+"Copied, ready to send to Ingenium's author. Nothing leaves this device unless you send it.": "Kopye, pare pou voye bay otè Ingenium nan. Anyen pa kite aparèy sa a si ou pa voye l.",
+"Sent with it": "Voye avè l",
+"The report of the checks": "Rapò tchèk yo",
+"The last ten errors": "Dis dènye erè yo",
+"This device: graphics, memory, at rest": "Aparèy sa a: grafik, memwa, repo",
+"The model settings record": "Jounal reglaj modèl yo",
+"Fixing safely": "Ranje san danje",
+"Every change a model makes is a version you can undo, in Additions, Your page.": "Chak chanjman yon modèl fè se yon vèsyon ou ka anile, nan Ajou, Paj ou.",
+"A changed page counts as working once it reports in; if it does not within half a minute, Ingenium goes back to the last version that worked, and says so.": "Yon paj ki chanje konte kòm k ap mache depi li fè konnen l la; si li pa fè sa nan mwatye yon minit, Ingenium retounen nan dènye vèsyon ki te mache a, epi li di sa.",
+"The built page is always one choice away.": "Paj ki bati a toujou a yon chwa sèlman.",
+"Write what happened first, in your own words.": "Ekri sa k te pase a anvan, ak pwòp mo pa w.",
+"Find what is wrong and see why: Ingenium's own check of this device, what went wrong since it started, and a report to copy and send to Ingenium's author.": "Jwenn sa ki pa bon epi wè poukisa: pwòp tchèk Ingenium sou aparèy sa a, sa ki pa t mache depi li demare, ak yon rapò pou kopye epi voye bay otè Ingenium nan.",
+"Find what is wrong and see why. Every check runs on this device; nothing leaves it unless you copy the report and send it.": "Jwenn sa ki pa bon epi wè poukisa. Chak tchèk fèt sou aparèy sa a; anyen pa kite l sof si ou kopye rapò a epi ou voye l.",
+"Writes and reads back.": "Ekri epi li ankò.",
+"writes and reads back.": "ekri epi li ankò.",
+"What was written did not come back.": "Sa ki te ekri a pa t tounen.",
+"what was written did not come back.": "sa ki te ekri a pa t tounen.",
+"None kept; the chat uses this device.": "Pa gen okenn ki kenbe; chat la itilize aparèy sa a.",
+"none kept; the chat uses this device. Their keys stay on this device and are not in this report.": "pa gen okenn ki kenbe; chat la itilize aparèy sa a. Kle yo rete sou aparèy sa a epi yo pa nan rapò sa a.",
+"None added.": "Pa gen okenn ki ajoute.",
+"none added.": "pa gen okenn ki ajoute.",
+"on.": "aktive.",
+"off.": "dezaktive.",
+"Not carried.": "Pa ladan l.",
+"not carried.": "pa ladan l.",
+"None.": "Okenn.",
+"none.": "okenn.",
+"(not run yet)": "(poko fèt)",
+"The apps": "Aplikasyon yo",
+"For an app meant for its owner alone: the owner's own copy of Ingenium makes it so; here, an app made that way opens with a permission from its owner.": "Pou yon aplikasyon ki fèt pou pwopriyetè l sèlman: se pwòp kopi Ingenium pwopriyetè a ki fè l konsa; isit la, yon aplikasyon ki fèt konsa louvri ak yon pèmisyon pwopriyetè l.",
+"Choose at least one app": "Chwazi omwen yon aplikasyon",
+"Keep this copy of Ingenium": "Kenbe kopi Ingenium sa a",
+"No app is added here yet. Name yours here, or add one in Fabrica first.": "Poko gen okenn aplikasyon ki ajoute isit la. Bay pa w la yon non isit la, oswa ajoute youn nan Fabrica anvan.",
+"Ingenium starts from the apps you have added here, in your app library and in Fabrica. Untick any that should have no folder, add any that is missing, then make them. You can add a folder for a new app at any time.": "Ingenium kòmanse ak aplikasyon ou te ajoute isit la, nan bibliyotèk aplikasyon ou ak nan Fabrica. Retire tchèk sou sa ki pa dwe gen dosye, ajoute sa ki manke, epi fè yo. Ou ka ajoute yon dosye pou yon nouvo aplikasyon nenpòt ki lè.",
+"Add your apps from the files you already have: each app's own page (.html), or the zip you install it from. Each is checked and kept on this device; nothing is sent anywhere.": "Ajoute aplikasyon ou yo apati fichye ou deja genyen: pwòp paj chak aplikasyon (.html), oswa zip ou enstale l la. Yo tcheke chak epi yo kenbe l sou aparèy sa a; anyen pa voye okenn kote.",
+"Lector will read your apps, part by part. You can watch it here, and press any note to see the part of the app it came from.": "Lector pral li aplikasyon ou yo, pati pa pati. Ou ka gade l isit la, epi peze nenpòt nòt pou wè pati aplikasyon an li soti.",
+"Already: your Android and Fire packages are signed with your Android key (Fabrica, Ship), as Android requires, and an iPhone or iPad app with your Apple ID, through Sideloadly. The owner's own copy also signs every package with the owner key; here, Check a package (Fabrica, Ship) reads the signature any package carries.": "Deja: pakè Android ak Fire ou yo siyen ak kle Android ou (Fabrica, Livre), jan Android mande sa, epi yon aplikasyon iPhone oswa iPad ak Apple ID ou, atravè Sideloadly. Pwòp kopi pwopriyetè a siyen chak pakè ak kle pwopriyetè a tou; isit la, Tcheke yon pakè (Fabrica, Livre) li siyati nenpòt pakè genyen.",
+"No apps in the library yet. Lector's Your apps card adds them.": "Poko gen aplikasyon nan bibliyotèk la. Kat Aplikasyon ou yo nan Lector ajoute yo.",
+"from the apps you choose": "apati aplikasyon ou chwazi yo",
+"No name yet": "Poko gen non",
+"Word": "Word",
+"PDF": "PDF",
+"Releases": "Vèsyon yo",
+"Wiki": "Wiki",
+"Its screens, its words, the notes in its code and how it is built.": "Ekran li yo, mo li yo, nòt nan kòd li ak fason li bati.",
+"All of that, and every line of its own code with the functions declared by name, for the deepest documents. With it, Every function is written too.": "Tout sa, ak chak liy nan pwòp kòd li ak fonksyon yo deklare pa non yo, pou dokiman ki pi fon yo. Avè l, dokiman Chak fonksyon an ekri tou.",
+"Already read: Lector writes from that reading.": "Deja li: Lector ekri apati lekti sa a.",
+"Measuring your apps…": "N ap mezire aplikasyon ou yo…",
+"this computer": "òdinatè sa a",
+"The time appears after the first part.": "Tan an parèt apre premye pati a.",
+"Under a minute.": "Mwens pase yon minit.",
+"This is a rough guide until the first part is read.": "Se yon estimasyon apeprè jiskaske yo li premye pati a.",
+"Device memory": "Memwa aparèy la",
+"disconnected": "dekonekte",
+"Disconnected": "Dekonekte",
+"loading": "ap chaje",
+"Loading": "Ap chaje",
+"ready": "pare",
+"busy": "okipe",
+"Busy": "Okipe",
+"error": "erè",
+"unknown": "enkoni",
+"unknown.": "enkoni.",
+"Unknown.": "Enkoni.",
+"nothing": "anyen",
+"In your order:": "Nan lòd ou:"
 },
 "g": {
 "Status: {1}. The app needs its engine once before models can run.": "Estati: {1}. Aplikasyon an bezwen motè li yon fwa anvan modèl yo ka mache.",
@@ -8697,6 +8874,382 @@
 [
 "Show all {n}",
 "Montre tout {n} yo"
+],
+[
+"Load {s} into the engine",
+"Chaje {s} nan motè a"
+],
+[
+"Talk to {s}",
+"Pale ak {s}"
+],
+[
+"Step {#1} of {#2} · One-time setup. The build's bake normally does this for you; by hand it is one drop on the Mentes page.",
+"Etap {#1} sou {#2} · Yon sèl fwa. Konstriksyon an fè sa pou ou nòmalman; alamen, se yon sèl depo sou paj Mentes la."
+],
+[
+"Step {#1} of {#2} · the model's card is kept; the file link lapses between sessions on some devices.",
+"Etap {#1} sou {#2} · yo kenbe kat modèl la; sou kèk aparèy, lyen fichye a pèdi ant de sesyon."
+],
+[
+"Step {#1} of {#2} · {s}: One press. Small models settle in soon; large ones take patience.",
+"Etap {#1} sou {#2} · {s}: yon sèl peze. Ti modèl yo enstale vit; gwo yo mande pasyans."
+],
+[
+"Step {#1} of {#2} · {s} is running. Everything is running, and its answers are written on this device.",
+"Etap {#1} sou {#2} · {s} ap mache. Tout bagay ap mache, e repons li yo ekri sou aparèy sa a."
+],
+[
+"Step {#1} of {#2} · one press. Small models settle in soon; large ones take patience.",
+"Etap {#1} sou {#2} · yon sèl peze. Ti modèl yo enstale vit; gwo yo mande pasyans."
+],
+[
+"Step {#1} of {#2} · everything is running, and its answers are written on this device.",
+"Etap {#1} sou {#2} · tout bagay ap mache, e repons li yo ekri sou aparèy sa a."
+],
+[
+"Step {#1} of {#2}",
+"Etap {#1} sou {#2}"
+],
+[
+"{#} fine",
+"{#} byen"
+],
+[
+"{#} worth a look",
+"{#} merite yon koutje"
+],
+[
+"{#} wrong",
+"{#} mal"
+],
+[
+"Checked at {t}. Press a line to see why.",
+"Tcheke a {t}. Peze yon liy pou wè poukisa."
+],
+[
+"Rests after {#} s; nothing moves at rest.",
+"Repoze apre {#} s; anyen pa bouje an repo."
+],
+[
+"About {#} GB or more, as the browser rounds it.",
+"Anviwon {#} GB oswa plis, jan navigatè a awondi l."
+],
+[
+"About {#} GB, as the browser rounds it.",
+"Anviwon {#} GB, jan navigatè a awondi l."
+],
+[
+"Adamas timed {#1} frames on this graphics card: about {#2} ms for a full frame. It shows the stone still, from its own strip, so the app does not freeze or close.",
+"Adamas te kwonometre {#1} imaj sou kat grafik sa a: anviwon {#2} ms pou yon imaj konplè. Li montre wòch la san li pa bouje, apati pwòp bann li, pou aplikasyon an pa bloke ni fèmen."
+],
+[
+"Adamas timed {#1} frames on this graphics card: about {#2} s for a full frame. It shows the stone still, from its own strip, so the app does not freeze or close.",
+"Adamas te kwonometre {#1} imaj sou kat grafik sa a: anviwon {#2} s pou yon imaj konplè. Li montre wòch la san li pa bouje, apati pwòp bann li, pou aplikasyon an pa bloke ni fèmen."
+],
+[
+"Adamas timed {#1} frames on this graphics card: about {#2} ms for a full frame.",
+"Adamas te kwonometre {#1} imaj sou kat grafik sa a: anviwon {#2} ms pou yon imaj konplè."
+],
+[
+"{#} computer paired; not asked yet.",
+"{#} òdinatè asosye; poko mande l."
+],
+[
+"{#} computers paired; not asked yet.",
+"{#} òdinatè asosye; poko mande yo."
+],
+[
+"{s} answers, first in your order.",
+"{s} reponn, premye nan lòd ou."
+],
+[
+"{s1} away; {s2} serves.",
+"{s1} pa la; {s2} ap sèvi."
+],
+[
+"{s} serves.",
+"{s} ap sèvi."
+],
+[
+"{s1} did not answer at the addresses it gave. {s2} answers instead, as you set.",
+"{s1} pa t reponn nan adrès li te bay yo. {s2} reponn pito, jan ou te regle l."
+],
+[
+"{s} answers instead, as you set.",
+"{s} reponn pito, jan ou te regle l."
+],
+[
+"Check {s} is awake and on the same Wi-Fi. Nothing to change here.",
+"Tcheke si {s} reveye epi li sou menm Wi-Fi a. Pa gen anyen pou chanje isit la."
+],
+[
+"{#1} device sealed, {#2} paired before sealing",
+"{#1} aparèy sele, {#2} asosye anvan sele a"
+],
+[
+"{#1} devices sealed, {#2} paired before sealing",
+"{#1} aparèy sele, {#2} asosye anvan sele a"
+],
+[
+"{#1} of {#2} computer sealed end to end.",
+"{#1} sou {#2} òdinatè sele de bout an bout."
+],
+[
+"{#1} of {#2} computers sealed end to end.",
+"{#1} sou {#2} òdinatè sele de bout an bout."
+],
+[
+"{#} value refused in the last seven days; the kept one stayed.",
+"{#} valè yo refize nan sèt dènye jou yo; sa ki te kenbe a rete."
+],
+[
+"{#} values refused in the last seven days; the kept one stayed.",
+"{#} valè yo refize nan sèt dènye jou yo; sa ki te kenbe a rete."
+],
+[
+"No value lost; last change {t}.",
+"Pa gen okenn valè ki pèdi; dènye chanjman {t}."
+],
+[
+"And {#} older; Copy the report holds the last twelve.",
+"Ak {#} ki pi ansyen; Kopye rapò a gen douz dènye yo."
+],
+[
+"All {#} loaded.",
+"Tout {#} yo chaje."
+],
+[
+"all {#} loaded.",
+"tout {#} yo chaje."
+],
+[
+"{#} opened.",
+"{#} louvri."
+],
+[
+"{#} opened. The apps on the Desk are pages of their own, and are not opened.",
+"{#} louvri. Aplikasyon ki sou Biwo a se paj pa yo, epi yo pa louvri yo."
+],
+[
+"writes and reads back. Your desk is about {#} KB.",
+"ekri epi li ankò. Biwo ou a anviwon {#} KB."
+],
+[
+"Ingenium uses about {#1} GB of the {#2} GB the browser offers it here.",
+"Ingenium itilize anviwon {#1} GB nan {#2} GB navigatè a ba li isit la."
+],
+[
+"{#} (listed below).",
+"{#} (nan lis ki anba a)."
+],
+[
+"One setting for each model, the same in {l}. Press a model's key to change it.",
+"Yon reglaj pou chak modèl, menm nan {l}. Peze bouton yon modèl pou chanje l."
+],
+[
+"{s}: press to open",
+"{s}: peze pou louvri"
+],
+[
+"{s}: press to fold it away",
+"{s}: peze pou pliye l"
+],
+[
+"Lector will read {l}, part by part. You can watch it here, and press any note to see the part of the app it came from.",
+"Lector pral li {l}, pati pa pati. Ou ka gade l isit la, epi peze nenpòt nòt pou wè pati aplikasyon an li soti."
+],
+[
+"{#} parts to read.",
+"{#} pati pou li."
+],
+[
+"{#} part to read.",
+"{#} pati pou li."
+],
+[
+"Needs about {n1} GB of the {n2} GB {s} can spare.",
+"Bezwen anviwon {n1} GB nan {n2} GB {s} ka bay."
+],
+[
+"Reading {#1} parts and writing {#2} documents.",
+"{#1} pati pou li ak {#2} dokiman pou ekri."
+],
+[
+"Reading {#1} parts and writing {#2} document.",
+"{#1} pati pou li ak {#2} dokiman pou ekri."
+],
+[
+"Reading {#1} part and writing {#2} documents.",
+"{#1} pati pou li ak {#2} dokiman pou ekri."
+],
+[
+"Reading {#1} part and writing {#2} document.",
+"{#1} pati pou li ak {#2} dokiman pou ekri."
+],
+[
+"Nothing left to read and writing {#} documents.",
+"Pa gen anyen ki rete pou li, epi {#} dokiman pou ekri."
+],
+[
+"Nothing left to read and writing {#} document.",
+"Pa gen anyen ki rete pou li, epi {#} dokiman pou ekri."
+],
+[
+"About {#} minute.",
+"Anviwon {#} minit."
+],
+[
+"About {#} minutes.",
+"Anviwon {#} minit."
+],
+[
+"About {#} hour.",
+"Anviwon {#} è."
+],
+[
+"About {#} hours.",
+"Anviwon {#} è."
+],
+[
+"About {#1} hour {#2} minute.",
+"Anviwon {#1} è {#2} minit."
+],
+[
+"About {#1} hour {#2} minutes.",
+"Anviwon {#1} è {#2} minit."
+],
+[
+"About {#1} hours {#2} minute.",
+"Anviwon {#1} è {#2} minit."
+],
+[
+"About {#1} hours {#2} minutes.",
+"Anviwon {#1} è {#2} minit."
+],
+[
+"{#1} of {#2} did not finish loading ({s}).",
+"{#1} sou {#2} pa t fin chaje ({s})."
+],
+[
+"{#1} of {#2} did not finish loading ({s}). Each is a part of the page that stopped with an error as Ingenium started.",
+"{#1} sou {#2} pa t fin chaje ({s}). Chak se yon pati nan paj la ki te kanpe ak yon erè lè Ingenium t ap demare."
+],
+[
+"1 did not open: {s}.",
+"1 pa t louvri: {s}."
+],
+[
+"1 of {#} did not finish loading ({s}).",
+"1 sou {#} pa t fin chaje ({s})."
+],
+[
+"1 of {#} did not finish loading ({s}). Each is a part of the page that stopped with an error as Ingenium started.",
+"1 sou {#} pa t fin chaje ({s}). Chak se yon pati nan paj la ki te kanpe ak yon erè lè Ingenium t ap demare."
+],
+[
+"1 kept ({s1}); the chat uses {s2}. Their keys stay on this device and are not in this report.",
+"1 kenbe ({s1}); chat la itilize {s2}. Kle yo rete sou aparèy sa a epi yo pa nan rapò sa a."
+],
+[
+"1 kept ({s1}); the chat uses {s2}.",
+"1 kenbe ({s1}); chat la itilize {s2}."
+],
+[
+"{#} did not open: {s}.",
+"{#} pa t louvri: {s}."
+],
+[
+"{#1} opened, with {#2} error meanwhile (listed below).",
+"{#1} louvri, ak {#2} erè pandan sa a (nan lis ki anba a)."
+],
+[
+"{#1} opened, with {#2} errors meanwhile (listed below).",
+"{#1} louvri, ak {#2} erè pandan sa a (nan lis ki anba a)."
+],
+[
+"{#1} opened, with {#2} error meanwhile (listed below). The apps on the Desk are pages of their own, and are not opened.",
+"{#1} louvri, ak {#2} erè pandan sa a (nan lis ki anba a). Aplikasyon ki sou Biwo a se paj pa yo, epi yo pa louvri yo."
+],
+[
+"{#1} opened, with {#2} errors meanwhile (listed below). The apps on the Desk are pages of their own, and are not opened.",
+"{#1} louvri, ak {#2} erè pandan sa a (nan lis ki anba a). Aplikasyon ki sou Biwo a se paj pa yo, epi yo pa louvri yo."
+],
+[
+"{s}, in the computer app.",
+"{s}, nan aplikasyon òdinatè a."
+],
+[
+"{s}, in the page.",
+"{s}, nan paj la."
+],
+[
+"{s}, in the computer app. Models kept: {#1}, {#2} ready.",
+"{s}, nan aplikasyon òdinatè a. Modèl ki kenbe: {#1}, pare: {#2}."
+],
+[
+"{s}, in the page. Models kept: {#1}, {#2} ready.",
+"{s}, nan paj la. Modèl ki kenbe: {#1}, pare: {#2}."
+],
+[
+"None kept; the chat uses {s}.",
+"Pa gen okenn ki kenbe; chat la itilize {s}."
+],
+[
+"none kept; the chat uses {s}. Their keys stay on this device and are not in this report.",
+"pa gen okenn ki kenbe; chat la itilize {s}. Kle yo rete sou aparèy sa a epi yo pa nan rapò sa a."
+],
+[
+"{#} kept ({s1}); the chat uses {s2}.",
+"{#} kenbe ({s1}); chat la itilize {s2}."
+],
+[
+"{#} kept ({s1}); the chat uses {s2}. Their keys stay on this device and are not in this report.",
+"{#} kenbe ({s1}); chat la itilize {s2}. Kle yo rete sou aparèy sa a epi yo pa nan rapò sa a."
+],
+[
+"{#} added.",
+"{#} ajoute."
+],
+[
+"{#1} added, {#2} with an error at its last test ({s}).",
+"{#1} ajoute, {#2} ak yon erè nan dènye tès li ({s})."
+],
+[
+"Ingenium {#} ({d}), the full edition.",
+"Ingenium {#} ({d}), edisyon konplè a."
+],
+[
+"Ingenium {#} ({d}), the master edition.",
+"Ingenium {#} ({d}), edisyon prensipal la."
+],
+[
+"Ingenium {#} ({d}), the full edition. {s}",
+"Ingenium {#} ({d}), edisyon konplè a. {s}"
+],
+[
+"Ingenium {#} ({d}), the master edition. {s}",
+"Ingenium {#} ({d}), edisyon prensipal la. {s}"
+],
+[
+"Latest: {s1} for {s2} was asked to be {s3} in {s4} ({t}); {s5} was kept.",
+"Dènye fwa: yo te mande {s3} kòm {s1} pou {s2} nan {s4} ({t}); yo te kenbe {s5}."
+],
+[
+"Latest: {s1} for {s2} was asked to be {s3} ({t}); {s4} was kept.",
+"Dènye fwa: yo te mande {s3} kòm {s1} pou {s2} ({t}); yo te kenbe {s4}."
+],
+[
+"{#}. {w}: on.",
+"{#}. {w}: limen."
+],
+[
+"{#}. {w}: looking.",
+"{#}. {w}: ap chèche."
+],
+[
+"{#}. {w}: away.",
+"{#}. {w}: pa la."
 ]
 ],
 "dnum": "{D}/{M}/{Y}",

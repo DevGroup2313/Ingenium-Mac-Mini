@@ -24,6 +24,7 @@ if [ "$WHAT" = master ]; then
   pair run t_762_sign_check "$U/ingenium.html" master; run t_763_owner_door "$U/ingenium.html" master; wait
   pair run t_626_guide "$U/ingenium.html" "$OUT/guide" master; run t_755_record "$U/ingenium.html"; wait
   pair run t_680_old_webview "$U/ingenium.html" "$OUT/old"; run t_765_clavis "$U/ingenium.html" "$OUT/clavis"; wait
+  run t_891_words "$U/ingenium.html" --allow-740   # 8.91: nothing left in English in the seven languages (What is new, Home, Lector, Troubleshoot)
 else
   E="$ROOT/editions"; EU="$U/editions"
   pair run t_627_editions "$OUT/ed" master="$U/ingenium.html" full="$EU/ingenium_full.html" gift="$EU/ingenium_gift.html" demo="$EU/ingenium_demo.html"
@@ -38,5 +39,7 @@ else
   TAG=_gift pair run t_771_carried_folders "$U/ingenium.html" "$EU/ingenium_gift.html"; wait
   run t_783_full_trouble full="$EU/ingenium_full.html" master="$U/ingenium.html" "$OUT/full_trouble"   # 7.83: Troubleshoot in the full edition
   TAG=_gift run t_888_rest_wakes "$EU/ingenium_gift.html" "$OUT/wakes_gift"   # 8.88: alone; the edition Phaistos is made from
+  TAG=_full pair run t_891_words "$EU/ingenium_full.html"; TAG=_gift run t_891_words "$EU/ingenium_gift.html"; wait   # 8.91
+  TAG=_demo run t_891_words "$EU/ingenium_demo.html"
 fi
 cat "$R"

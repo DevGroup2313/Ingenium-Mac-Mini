@@ -833,11 +833,13 @@ def put_languages(s, codes, log):
     asked = set()
     for code in codes:
         asked |= set((LB.load(code) or {}).get("x") or {})
-    unseen = LB.unseen_news(s, said=to_phaistos, only=asked)
+    # 3.86: the Gift edition says Reader for Lector (lang_build.said_for), so a line that names Lector travels as Phaistos's page says it
+    said = LB.said_for(s)
+    unseen = LB.unseen_news(s, said=lambda t: said(to_phaistos(t)), only=asked)
 
     def fit(k, v, el):
         """the line as Phaistos carries it, or None"""
-        k2, v2 = to_phaistos(k), to_phaistos(v, el)
+        k2, v2 = said(to_phaistos(k)), said(to_phaistos(v, el))
         if k2 in unseen and k2 not in own_news:
             return None
         if not LB._keep(k2 + v2, absent) or PURPLE_WORD.search(k2) or PURPLE_WORD.search(v2):

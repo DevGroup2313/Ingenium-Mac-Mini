@@ -6026,6 +6026,10 @@
 "Pages open faster. A new page now appears whole at once, without the quarter-second fade it came in with, and starts at its top at once instead of scrolling up to it. The soft colour blends on keys, cards and panels are now painted once each: a Mac painted many of them as repeated tiles. On Home, the seventy stars of the sky twinkle in five groups, so the page runs five animations for them instead of seventy.": "Las páginas se abren más rápido. Una página nueva aparece ahora entera de una vez, sin el fundido de un cuarto de segundo con el que llegaba, y empieza en su parte de arriba al instante en lugar de desplazarse hasta ella. Los degradados suaves de botones, tarjetas y paneles se pintan ahora una sola vez cada uno: un Mac pintaba muchos de ellos como mosaicos repetidos. En Inicio, las setenta estrellas del cielo titilan en cinco grupos, así que la página ejecuta cinco animaciones para ellas en lugar de setenta.",
 "With a long history, saving is lighter. Recently deleted, which keeps what you remove so that you can bring it back, now compares only the parts of your desk that changed since the last save: it finds the same things as before, about three times faster. A desk larger than the browser's small store (about 5 MB) is no longer offered to it at every save only to be refused: it goes to the device's larger store, as before, and the small store is asked again once a minute, or as soon as the desk is smaller than the one it refused.": "Con un historial largo, guardar es más ligero. Eliminados recientemente, que guarda lo que quitas para que puedas recuperarlo, compara ahora solo las partes de tu escritorio que cambiaron desde el último guardado: encuentra lo mismo que antes, unas tres veces más rápido. Un escritorio más grande que el almacén pequeño del navegador (unos 5 MB) ya no se le ofrece en cada guardado solo para ser rechazado: va al almacén más grande del dispositivo, como antes, y el almacén pequeño se vuelve a probar una vez por minuto, o en cuanto el escritorio es más pequeño que el que rechazó.",
 "On the Quiet Screen, the words, keys, panels and hints, the names of the places and the lines said of them, and the visit to La Citadelle now read in Spanish, Portuguese, Italian, Dutch and German too, as they did in French and Haitian Creole. In the side bar, the title The Forge over the pages for making things now reads in those five languages as well: La Forja, A Forja, La Fucina, De Smederij and Die Schmiede.": "En la Pantalla tranquila, las palabras, los botones, los paneles y las indicaciones, los nombres de los lugares y las frases que los acompañan, y la visita a La Citadelle se leen ahora también en español, portugués, italiano, neerlandés y alemán, como ya se leían en francés y criollo haitiano. En la barra lateral, el título The Forge sobre las páginas para crear se lee ahora también en esas cinco lenguas: La Forja, A Forja, La Fucina, De Smederij y Die Schmiede.",
+"On Home, the next-step key and the line under it now read in your language: Load your model, Start a chat, Add the engine files and the lines shown while your first model downloads read in English before, whatever language you had chosen. In What's new, the lines that an edition words in its own way now read in your language too.": "En Inicio, el botón del siguiente paso y la línea de debajo se leen ahora en tu idioma: «Carga tu modelo», «Empieza un chat», «Añade los archivos del motor» y las líneas que aparecen mientras se descarga tu primer modelo se leían en inglés, fuera cual fuera el idioma elegido. En Novedades, las líneas que una edición redacta a su manera se leen también en tu idioma.",
+"Troubleshoot now reads in your language from top to bottom: each check and what it found, the parts of the page that did not start, the keys you keep and what the chat uses, and who serves the chat, in your order. The memory of this device is now called Device memory there, so that it is not mistaken for a model's Memory.": "Solucionar problemas se lee ahora en tu idioma de principio a fin: cada comprobación y lo que encontró, las partes de la página que no arrancaron, las claves que guardas y lo que usa el chat, y quién atiende el chat, en tu orden. La memoria de este dispositivo se llama ahora allí «Memoria del dispositivo», para no confundirla con la «Memoria» de un modelo.",
+"In Lector, the card that reads your apps now reads in your language: what Lector will read, how many parts there are, about how long it will take and how much memory it needs. Two slips in the English are mended as well: About about 5 minutes now reads About 5 minutes, and Reading 1 parts reads Reading 1 part.": "En Lector, la tarjeta que lee tus apps se lee ahora en tu idioma: lo que Lector va a leer, cuántas partes hay, cuánto tardará más o menos y cuánta memoria necesita. También se corrigen dos errores de la versión inglesa: decía «About about 5 minutes» y «Reading 1 parts».",
+"Walk in Babylon now reads in the language Ingenium shows, in all eight languages: the steps while the city opens, the Places, Day and Night keys, the hints, the names of the places and the lines under them, and the line shown with its picture where 3D cannot be drawn. On a phone or a tablet, the hint now stands above the walking pad; before, the two overlapped.": "Pasear por Babilonia se lee ahora en el idioma que muestra Ingenium, en los ocho idiomas: los pasos mientras se abre la ciudad, los botones Lugares, Día y Noche, las indicaciones, los nombres de los lugares y las líneas de debajo, y la línea que acompaña a su imagen donde no se puede dibujar el 3D. En un teléfono o una tableta, la indicación queda ahora encima del mando para caminar; antes, los dos se solapaban.",
 "Your app library carries Carpe Diem 1113, whose window opens at the size you left it, and The Forge 669, which remembers its window's size and has the approved introduction door, a redesigned Guidebook and About, its round seal as the Mac icon with no grey square, and its anvil logo without the square shadow. It also carries Inkwell 7.55, which comes to the Mac as a plain zip instead of a disk image, opens as you left it and has the third design of its door; Phaistos 3.83, with one rest rule for all its timers; and Clavis 211, whose Mac icon is the astrolabe at full size with no grey square, and in whose Babylon the trees and gardens no longer sway.": "Tu biblioteca de apps incluye Carpe Diem 1113, cuya ventana se abre al tamaño en que la dejaste, y The Forge 669, que recuerda el tamaño de su ventana y tiene la puerta de entrada aprobada, un Guidebook y una página Acerca de rediseñados, su sello redondo como icono en el Mac sin cuadrado gris, y su logotipo del yunque sin la sombra cuadrada. También incluye Inkwell 7.55, que llega al Mac como un zip sencillo en lugar de una imagen de disco, se abre como lo dejaste y tiene el tercer diseño de su puerta; Phaistos 3.83, con una sola regla de reposo para todos sus temporizadores; y Clavis 211, cuyo icono en el Mac es el astrolabio a tamaño completo sin cuadrado gris, y en cuya Babilonia los árboles y los jardines ya no se balancean.",
 "Scriba: speak, and Scriba writes what you say on this device, with its own speech models. Your voice is never sent away.": "Scriba: habla, y Scriba escribe lo que dices en este dispositivo, con sus propios modelos de voz. Tu voz nunca se envía fuera.",
 "Scriba, through your browser's speech service (it may send the sound to Google, Microsoft or Apple; Settings, Search, eyes and ears)": "Scriba, a través del servicio de voz de tu navegador (puede enviar el sonido a Google, Microsoft o Apple; Ajustes, Búsqueda, ojos y oídos)",
@@ -6047,7 +6051,183 @@
 "Scriba is listening on this device (Dutch). Each phrase appears a moment after you pause. Press the microphone again to stop.": "Scriba está escuchando en este dispositivo (neerlandés). Cada frase aparece un momento después de que hagas una pausa. Pulsa el micrófono otra vez para detener.",
 "Scriba is listening on this device (German). Each phrase appears a moment after you pause. Press the microphone again to stop.": "Scriba está escuchando en este dispositivo (alemán). Cada frase aparece un momento después de que hagas una pausa. Pulsa el micrófono otra vez para detener.",
 "Your quiet room on this device: notes, hours, pages, numbers, and your models when you want them. Your work stays here. It goes online only when you ask for something that needs it: a cloud model, a search, a download, or Scriba through your browser's speech service if you choose it. Press your orb to enter.": "Tu espacio tranquilo en este dispositivo: notas, horas, páginas, números y tus modelos cuando los quieras. Tu trabajo se queda aquí. Solo se conecta a internet cuando pides algo que lo necesita: un modelo en la nube, una búsqueda, una descarga, o Scriba a través del servicio de voz de tu navegador si lo eliges. Pulsa tu orbe para entrar.",
-"The microphone key in Chat now carries Scriba's name. Hold the pointer over it and it says that Scriba writes what you say on this device, with its own speech models, and that your voice is never sent away; while it listens, it says that Scriba is listening. On the Quiet Screen, Babylon's trees, gardens and buildings no longer wave: the land stands still there and in every other place. The water, the sky, the clouds, the birds, the lights and the lantern still move. Clepsydra and the clock in the top bar now write only what has changed, so Phaistos is woken less often while it rests. On Concordia, the Next keys between the steps now take the page's own colour, as Run blend does: pale blue by Day and sapphire by Night, rose and garnet in Blush.": "El botón del micrófono en Chat lleva ahora el nombre de Scriba. Pasa el puntero por encima y dice que Scriba escribe lo que dices en este dispositivo, con sus propios modelos de voz, y que tu voz nunca se envía fuera; mientras escucha, dice que Scriba está escuchando. En la pantalla tranquila, los árboles, los jardines y los edificios de Babilonia ya no ondean: la tierra se queda quieta allí y en todos los demás lugares. El agua, el cielo, las nubes, los pájaros, las luces y el farol siguen moviéndose. Clepsydra y el reloj de la barra superior escriben ahora solo lo que ha cambiado, así que Phaistos se despierta menos a menudo mientras reposa. En Concordia, las teclas Siguiente entre los pasos toman ahora el color propio de la página, como Ejecutar mezcla: azul pálido de día y zafiro de noche, rosa y granate en Blush."
+"The microphone key in Chat now carries Scriba's name. Hold the pointer over it and it says that Scriba writes what you say on this device, with its own speech models, and that your voice is never sent away; while it listens, it says that Scriba is listening. On the Quiet Screen, Babylon's trees, gardens and buildings no longer wave: the land stands still there and in every other place. The water, the sky, the clouds, the birds, the lights and the lantern still move. Clepsydra and the clock in the top bar now write only what has changed, so Phaistos is woken less often while it rests. On Concordia, the Next keys between the steps now take the page's own colour, as Run blend does: pale blue by Day and sapphire by Night, rose and garnet in Blush.": "El botón del micrófono en Chat lleva ahora el nombre de Scriba. Pasa el puntero por encima y dice que Scriba escribe lo que dices en este dispositivo, con sus propios modelos de voz, y que tu voz nunca se envía fuera; mientras escucha, dice que Scriba está escuchando. En la pantalla tranquila, los árboles, los jardines y los edificios de Babilonia ya no ondean: la tierra se queda quieta allí y en todos los demás lugares. El agua, el cielo, las nubes, los pájaros, las luces y el farol siguen moviéndose. Clepsydra y el reloj de la barra superior escriben ahora solo lo que ha cambiado, así que Phaistos se despierta menos a menudo mientras reposa. En Concordia, las teclas Siguiente entre los pasos toman ahora el color propio de la página, como Ejecutar mezcla: azul pálido de día y zafiro de noche, rosa y granate en Blush.",
+"Your models are downloading": "Tus modelos se están descargando",
+"Get your first model": "Consigue tu primer modelo",
+"Add the engine files": "Añade los archivos del motor",
+"Link your model's file again": "Vuelve a enlazar el archivo de tu modelo",
+"Load your model": "Carga tu modelo",
+"Start a chat": "Empieza un chat",
+"One download, about 2 GB, once. After that everything works with no internet.": "Una sola descarga, de unos 2 GB, una vez. Después todo funciona sin internet.",
+"Files and pages your chats, Code and Adamas hold": "Los archivos y páginas que guardan tus chats, Código y Adamas",
+"Files and pages your chats, Lector, Code and Adamas hold": "Los archivos y páginas que guardan tus chats, Lector, Código y Adamas",
+"Folders has a look of its own: your apps stand in a drawer, each folder with its tab, its papers and its app's own seal (Ingenium carries its own, by day and by night as your Display is; any other app has a coin with its first letter). Point at a folder and it lifts out of the drawer and says where you left off; press it and it opens as a spread, the inside of its cover on the left with where you left off and how you work on it, its papers on the right. Every folder is an index card with its seal, the ways of bringing in your work envelopes in a tray, and How I work a ruled sheet. Everything Folders did, it still does; where the window is narrow, Folders keeps its plain layout.": "Carpetas tiene un aspecto propio: tus apps están en un cajón, cada carpeta con su pestaña, sus papeles y el sello propio de su app (Ingenium lleva el suyo, de día y de noche según tu Visualización; cualquier otra app tiene una moneda con su primera letra). Señala una carpeta y sale del cajón y dice dónde lo dejaste; púlsala y se abre como una doble página, el interior de su tapa a la izquierda con dónde lo dejaste y cómo trabajas en ella, sus papeles a la derecha. Cada carpeta es una ficha con su sello, las formas de traer tu trabajo sobres en una bandeja, y «Cómo trabajo» una hoja pautada. Todo lo que hacía Carpetas lo sigue haciendo; donde la ventana es estrecha, Carpetas conserva su disposición sencilla.",
+"On a phone or a narrow window, Home, Blend and Folders now wear their new looks too. Home's rooms ride around Ingenium's seal on a gentler tilt, so no room's name passes under the seal. Blend's movement and Folders' drawer fit the screen's width, with words you can read at that size. On a wider screen nothing changes. On a phone the side buttons start laid down; they now stay laid down when the guided tour closes, so they no longer cover the page.": "En un teléfono o una ventana estrecha, Inicio, Mezcla y Carpetas llevan ahora también su nuevo aspecto. Las salas de Inicio giran alrededor del sello de Ingenium con una inclinación más suave, así que ningún nombre de sala pasa bajo el sello. El mecanismo de Mezcla y el cajón de Carpetas caben en el ancho de la pantalla, con palabras legibles a ese tamaño. En una pantalla más ancha nada cambia. En un teléfono las teclas laterales empiezan tumbadas; ahora siguen tumbadas cuando se cierra la visita guiada, así que ya no tapan la página.",
+"Sealed: the desk (chats, notes, settings, projects, documents, Career) in this browser's store and its recovery shelf; the long texts (attachments, pages, documents), the conversations you brought in from elsewhere, and the signing keys in the larger store; and on the computer apps the copies on disk written from now on. A backup from the Backup page is sealed with its own password when you choose Seal the whole backup there (on by itself while Ingenium is locked). Not sealed: the carried apps' own documents in their frames, model files, and on the computer apps the earlier copies of the desk kept in desk-backups. While protection is on, a window of its own opened from an app does not share your notes and reminders with the main window (that shared copy would hold them in plain text).": "Sellado: el escritorio (chats, notas, ajustes, proyectos, documentos, Carrera) en el almacenamiento de este navegador y su estantería de recuperación; los textos largos (adjuntos, páginas, documentos), las conversaciones que trajiste de otros sitios y las claves de firma en el almacén grande; y, en las apps de ordenador, las copias en disco que se escriban a partir de ahora. Una copia de seguridad de la página de copias de seguridad se sella con su propia contraseña cuando eliges allí Sellar toda la copia de seguridad (activado por sí solo mientras Ingenium está bloqueado). No sellado: los documentos propios de las apps incluidas, en sus marcos, los archivos de modelos y, en las apps de ordenador, las copias anteriores del escritorio guardadas en desk-backups. Mientras la protección está activada, una ventana propia abierta desde una app no comparte tus notas y recordatorios con la ventana principal (esa copia compartida los guardaría sin cifrar).",
+"Sharing models between your devices is simple now. Your device finds the computer that lends its models by itself, on your computers, tablets and phones (a web browser types its address once). You type the computer's code once; then it is remembered, with every address the computer has, and found again by itself when Ingenium opens or the address changes.": "Compartir modelos entre tus dispositivos es sencillo ahora. Tu dispositivo encuentra por sí solo el ordenador que presta sus modelos, en tus ordenadores, tabletas y teléfonos (un navegador web escribe su dirección una vez). Escribes el código del ordenador una vez; luego se recuerda, con cada dirección que tiene el ordenador, y se vuelve a encontrar solo cuando Ingenium se abre o la dirección cambia.",
+"These apps open on the Desk; the instruments open over this page.": "Estas apps se abren en el Escritorio; los instrumentos se abren sobre esta página.",
+"Tabula (writing), Abacus (tables), Imago (slides), Scriba (recordings and notes) and Fontes (sources) are apps of their own, whole. Each opens full width with the Desk bar at the top; Desk brings Ingenium back.": "Tabula (escritura), Abacus (tablas), Imago (diapositivas), Scriba (grabaciones y notas) y Fontes (fuentes) son apps propias, completas. Cada una se abre a todo lo ancho con la barra Escritorio arriba; Escritorio trae de vuelta Ingenium.",
+"The reckoning grid, whole, with its workbooks, formulas, formats and CSV in and out, kept on this device.": "La cuadrícula de cálculo, entera, con sus libros, fórmulas, formatos y CSV de entrada y salida, guardada en este dispositivo.",
+"Your writing tablet, whole, with its documents, footnotes, letterheads, signatures and exports, kept on this device.": "Tu tablilla de escritura, entera, con sus documentos, notas al pie, membretes, firmas y exportaciones, guardada en este dispositivo.",
+"The Career Studio's documents say logo too: each app's logo on a document.": "Los documentos del Estudio de carrera también dicen «logo»: el logo de cada app en un documento.",
+"The Career Studio's documents and Tabula, Abacus and Imago say logo too: each app's logo on a document, the logo studio and Tabula's watermarks.": "Los documentos del Estudio de carrera y Tabula, Abacus e Imago también dicen «logo»: el logo de cada app en un documento, el estudio de logos y las marcas de agua de Tabula.",
+"The keys of Lector, Fabrica and the Career Studio follow the same recipe, and Lector's Suggestions and Copy are keys now.": "Las teclas de Lector, Fabrica y el Estudio de carrera siguen la misma receta, y «Sugerencias» y «Copiar» de Lector ahora son teclas.",
+"Look at your step in Vesta: just look": "Mira tu paso en Vesta: solo mirar",
+"Purple words that can be pressed are underlined now, across Ingenium: a thin line in the word's own colour, a little below it, by day and by night; nothing else of them changes.": "Las palabras moradas que se pueden pulsar van ahora subrayadas, en todo Ingenium: una línea fina del color de la propia palabra, un poco por debajo, de día y de noche; nada más cambia en ellas.",
+"Your ways of working, on the Ingenia page, have a rule more: purple words that can be pressed are underlined. It is added once to the list you keep; remove it there if you ever wish.": "Tus formas de trabajar, en la página Ingenia, tienen una regla más: las palabras moradas que se pueden pulsar van subrayadas. Se añade una sola vez a la lista que llevas; quítala de allí si algún día quieres.",
+"console": "consola",
+"code": "código",
+"Your models and computers": "Tus modelos y ordenadores",
+"Parts": "Partes",
+"The large store": "El almacén grande",
+"The small store": "El almacén pequeño",
+"Room": "Espacio",
+"Sign-in": "Inicio de sesión",
+"Ask a model to find why a part stopped as Ingenium started.": "Pide a un modelo que averigüe por qué una parte se detuvo al arrancar Ingenium.",
+"Open the page that did not open, then ask a model about the error it left in What went wrong.": "Abre la página que no se abrió y luego pregunta a un modelo por el error que dejó en Qué salió mal.",
+"Restart Ingenium. If it says so again, ask a model; your work is also kept in the small store.": "Reinicia Ingenium. Si vuelve a decirlo, pregunta a un modelo; tu trabajo también se guarda en el almacén pequeño.",
+"Ingenium keeps your desk in the large store when this one refuses it.": "Ingenium guarda tu escritorio en el almacén grande cuando este lo rechaza.",
+"Free room in Mentes (models you no longer use), or keep large models on your Mac mini and use them from here.": "Libera espacio en Mentes (modelos que ya no usas), o guarda los modelos grandes en tu Mac mini y úsalos desde aquí.",
+"Free room in Mentes (models you no longer use), or keep large models on another computer of yours and use them from here.": "Libera espacio en Mentes (modelos que ya no usas), o guarda los modelos grandes en otro de tus ordenadores y úsalos desde aquí.",
+"Look at the script in Additions, Your layers; it can be turned off there.": "Mira el script en Añadidos, Tus añadidos; allí se puede desactivar.",
+"Test the connector again in Settings, Connectors.": "Vuelve a probar el conector en Ajustes, Conectores.",
+"Reply": "Respuesta",
+"Graphics": "Gráficos",
+"Adamas stopped while it tried the moving stone.": "Adamas se detuvo mientras probaba la piedra en movimiento.",
+"The mark Adamas leaves while it tries the moving stone is still there, so the last try before this start did not finish (the app may have closed).": "La marca que Adamas deja mientras prueba la piedra en movimiento sigue ahí, así que el último intento antes de este arranque no terminó (puede que la app se cerrara).",
+"Adamas shows the still stone from now on, by itself. If it keeps happening, ask a model about it.": "Adamas muestra a partir de ahora la piedra quieta, por sí solo. Si sigue pasando, pregunta a un modelo.",
+"Chosen by hand: the still stone.": "Elegido a mano: la piedra quieta.",
+"Chosen by hand: the moving stone.": "Elegido a mano: la piedra en movimiento.",
+"Adamas measures this graphics card the first time it opens, and chooses the moving stone or the still one.": "Adamas mide esta tarjeta gráfica la primera vez que se abre y elige la piedra en movimiento o la quieta.",
+"Too slow for the moving stone: still mode.": "Demasiado lenta para la piedra en movimiento: modo quieto.",
+"Nothing to do: the still stone is chosen for you.": "Nada que hacer: la piedra quieta se elige por ti.",
+"The moving stone (full).": "La piedra en movimiento (completa).",
+"The moving stone (lite).": "La piedra en movimiento (ligera).",
+"At rest": "En reposo",
+"Scenes and animations pause when you leave Ingenium alone or look at another window, so the device stays cool. Not while a model is answering or loading.": "Las escenas y animaciones se pausan cuando dejas Ingenium tranquilo o miras otra ventana, para que el dispositivo se mantenga fresco. No mientras un modelo responde o se carga.",
+"Browsers report memory roughly, and none above 8 GB, so a 16 GB computer shows 8. A model runs in this memory; a larger one runs best on a computer with more.": "Los navegadores informan de la memoria a grandes rasgos, y ninguno por encima de 8 GB, así que un ordenador de 16 GB muestra 8. Un modelo funciona en esta memoria; uno más grande va mejor en un ordenador con más.",
+"No computer paired: this device's models answer.": "Ningún ordenador emparejado: responden los modelos de este dispositivo.",
+"Pair your Mac mini and other computers in Settings, Your devices, to use their models from here.": "Empareja tu Mac mini y tus otros ordenadores en Ajustes, Tus dispositivos, para usar sus modelos desde aquí.",
+"Pair your other computers in Settings, Your devices, to use their models from here.": "Empareja tus otros ordenadores en Ajustes, Tus dispositivos, para usar sus modelos desde aquí.",
+"They are asked before a message, or when you press Ask them now.": "Se les pregunta antes de un mensaje, o cuando pulsas Preguntarles ahora.",
+"Ask them now": "Preguntarles ahora",
+"Check it is awake and on the same Wi-Fi. Nothing to change here.": "Comprueba que está despierto y en la misma wifi. Nada que cambiar aquí.",
+"None of your computers answered.": "Ninguno de tus ordenadores respondió.",
+"Each was asked at the addresses it gave. This device's own models answer meanwhile.": "A cada uno se le preguntó en las direcciones que dio. Mientras tanto responden los modelos de este dispositivo.",
+"Wake your Mac mini or an HP laptop, on the same Wi-Fi, then press Ask them now.": "Despierta tu Mac mini o un portátil HP, en la misma wifi, y pulsa Preguntarles ahora.",
+"Wake your other computers, on the same Wi-Fi, then press Ask them now.": "Despierta tus otros ordenadores, en la misma wifi, y pulsa Preguntarles ahora.",
+"Sealed end to end.": "Sellado de extremo a extremo.",
+"Not every device is sealed yet.": "Aún no todos los dispositivos están sellados.",
+"Pair once more with each one marked so, in Settings, Your devices.": "Vuelve a emparejar cada uno de los marcados así, en Ajustes, Tus dispositivos.",
+"Model settings record": "Registro de ajustes de los modelos",
+"Nothing was lost. If it happens again, ask a model where the wrong value came from.": "No se perdió nada. Si vuelve a pasar, pregunta a un modelo de dónde vino el valor equivocado.",
+"No change recorded yet.": "Aún no hay cambios registrados.",
+"Reply, Memory and Effort for each model, with every change and any value refused, in Settings, Your Ingenium.": "Respuesta, Memoria y Esfuerzo de cada modelo, con cada cambio y cualquier valor rechazado, en Ajustes, Tu Ingenium.",
+"Asking…": "Preguntando…",
+"Copied, with what you ticked: ready to send to Ingenium's author.": "Copiado, con lo que marcaste: listo para enviar al autor de Ingenium.",
+"It could not be copied here.": "No se pudo copiar aquí.",
+"The check": "La comprobación",
+"Ingenium's own page cannot be opened in Code from here.": "La página propia de Ingenium no se puede abrir en Código desde aquí.",
+"FINE": "BIEN",
+"LOOK": "OJO",
+"WRONG": "MAL",
+"Checking: each page is opened in turn…": "Comprobando: cada página se abre por turno…",
+"The full check not run yet": "La comprobación completa aún no se ha hecho",
+"Pages open and close behind the studio; it takes a few seconds.": "Las páginas se abren y se cierran detrás del estudio; tarda unos segundos.",
+"Pages open and close behind Settings; it takes a few seconds.": "Las páginas se abren y se cierran detrás de Ajustes; tarda unos segundos.",
+"Check everything opens every page, tests both stores and the engine, and reads the rest. Shown now: what is known without it.": "Comprobarlo todo abre cada página, prueba los dos almacenes y el motor, y lee el resto. Se muestra ahora: lo que se sabe sin ello.",
+"Checking…": "Comprobando…",
+"Shown after Check everything.": "Se muestra tras Comprobarlo todo.",
+"Fine": "Bien",
+"Worth a look": "Merece una mirada",
+"Wrong": "Mal",
+"Checking": "Comprobando",
+"Why": "Por qué",
+"What to do:": "Qué hacer:",
+"Ask a model about this": "Preguntar a un modelo sobre esto",
+"Copy this line": "Copiar esta línea",
+"Nothing went wrong since Ingenium started.": "Nada ha salido mal desde que arrancó Ingenium.",
+"Before this start": "Antes de este arranque",
+"Ask a model to fix": "Pedir a un modelo que lo arregle",
+"The report could not be copied here.": "El informe no se pudo copiar aquí.",
+"The checks": "Las comprobaciones",
+"Press a line to see why, and what to do.": "Pulsa una línea para ver por qué y qué hacer.",
+"What went wrong": "Qué salió mal",
+"Every error since Ingenium started, newest first; the last 50 are kept across restarts.": "Cada error desde que arrancó Ingenium, el más reciente primero; los 50 últimos se guardan entre reinicios.",
+"Say it in your own words": "Dilo con tus propias palabras",
+"For what a check cannot see.": "Para lo que una comprobación no puede ver.",
+"What happened?": "¿Qué pasó?",
+"For example: on my laptop, Adamas froze for a moment and then the app closed.": "Por ejemplo: en mi portátil, Adamas se congeló un momento y luego la app se cerró.",
+"Hand to a model in Code": "Pasar a un modelo en Código",
+"Ingenium's own page opens in Code with this message ready. You read it before you send it.": "La página propia de Ingenium se abre en Código con este mensaje listo. Lo lees antes de enviarlo.",
+"Copy it, with what you tick": "Copiarlo, con lo que marques",
+"Copied, ready to send to Ingenium's author. Nothing leaves this device unless you send it.": "Copiado, listo para enviar al autor de Ingenium. Nada sale de este dispositivo si no lo envías.",
+"Sent with it": "Se envía con ello",
+"The report of the checks": "El informe de las comprobaciones",
+"The last ten errors": "Los diez últimos errores",
+"This device: graphics, memory, at rest": "Este dispositivo: gráficos, memoria, reposo",
+"The model settings record": "El registro de ajustes de los modelos",
+"Fixing safely": "Arreglar con seguridad",
+"Every change a model makes is a version you can undo, in Additions, Your page.": "Cada cambio que hace un modelo es una versión que puedes deshacer, en Añadidos, Tu página.",
+"A changed page counts as working once it reports in; if it does not within half a minute, Ingenium goes back to the last version that worked, and says so.": "Una página cambiada cuenta como que funciona en cuanto da señales; si no lo hace en medio minuto, Ingenium vuelve a la última versión que funcionó, y lo dice.",
+"The built page is always one choice away.": "La página construida está siempre a una elección.",
+"Write what happened first, in your own words.": "Escribe primero lo que pasó, con tus propias palabras.",
+"Find what is wrong and see why: Ingenium's own check of this device, what went wrong since it started, and a report to copy and send to Ingenium's author.": "Encuentra lo que falla y ve por qué: la comprobación propia de Ingenium en este dispositivo, lo que salió mal desde que arrancó y un informe para copiar y enviar al autor de Ingenium.",
+"Find what is wrong and see why. Every check runs on this device; nothing leaves it unless you copy the report and send it.": "Encuentra lo que falla y ve por qué. Cada comprobación se hace en este dispositivo; nada sale de él a menos que copies el informe y lo envíes.",
+"Writes and reads back.": "Escribe y vuelve a leer.",
+"writes and reads back.": "escribe y vuelve a leer.",
+"What was written did not come back.": "Lo escrito no volvió.",
+"what was written did not come back.": "lo escrito no volvió.",
+"None kept; the chat uses this device.": "Ninguna guardada; el chat usa este dispositivo.",
+"none kept; the chat uses this device. Their keys stay on this device and are not in this report.": "ninguna guardada; el chat usa este dispositivo. Sus claves se quedan en este dispositivo y no están en este informe.",
+"None added.": "Ninguno añadido.",
+"none added.": "ninguno añadido.",
+"on.": "activado.",
+"off.": "desactivado.",
+"Not carried.": "No incluido.",
+"not carried.": "no incluido.",
+"None.": "Ninguno.",
+"none.": "ninguno.",
+"(not run yet)": "(aún no hecho)",
+"The apps": "Las apps",
+"For an app meant for its owner alone: the owner's own copy of Ingenium makes it so; here, an app made that way opens with a permission from its owner.": "Para una app pensada solo para su dueño: la copia de Ingenium del dueño la hace así; aquí, una app hecha de ese modo se abre con un permiso de su dueño.",
+"Choose at least one app": "Elige al menos una app",
+"Keep this copy of Ingenium": "Conservar esta copia de Ingenium",
+"No app is added here yet. Name yours here, or add one in Fabrica first.": "Aún no hay ninguna app añadida aquí. Nombra la tuya aquí o añade una en Fabrica primero.",
+"Ingenium starts from the apps you have added here, in your app library and in Fabrica. Untick any that should have no folder, add any that is missing, then make them. You can add a folder for a new app at any time.": "Ingenium parte de las apps que has añadido aquí, en tu biblioteca de apps y en Fabrica. Desmarca las que no deban tener carpeta, añade las que falten y luego créalas. Puedes añadir una carpeta para una app nueva en cualquier momento.",
+"Add your apps from the files you already have: each app's own page (.html), or the zip you install it from. Each is checked and kept on this device; nothing is sent anywhere.": "Añade tus apps desde los archivos que ya tienes: la página propia de cada app (.html) o el zip desde el que la instalas. Cada una se comprueba y se guarda en este dispositivo; no se envía nada a ninguna parte.",
+"Lector will read your apps, part by part. You can watch it here, and press any note to see the part of the app it came from.": "Lector leerá tus apps, parte por parte. Puedes verlo aquí y pulsar cualquier nota para ver la parte de la app de la que salió.",
+"Already: your Android and Fire packages are signed with your Android key (Fabrica, Ship), as Android requires, and an iPhone or iPad app with your Apple ID, through Sideloadly. The owner's own copy also signs every package with the owner key; here, Check a package (Fabrica, Ship) reads the signature any package carries.": "Ya: tus paquetes de Android y Fire se firman con tu clave de Android (Fabrica, Enviar), como exige Android, y una app de iPhone o iPad con tu ID de Apple, mediante Sideloadly. La copia del dueño también firma cada paquete con la clave del dueño; aquí, Comprobar un paquete (Fabrica, Enviar) lee la firma que lleve cualquier paquete.",
+"No apps in the library yet. Lector's Your apps card adds them.": "Aún no hay apps en la biblioteca. La tarjeta Tus apps de Lector las añade.",
+"from the apps you choose": "a partir de las apps que elijas",
+"No name yet": "Aún sin nombre",
+"Word": "Word",
+"PDF": "PDF",
+"Releases": "Versiones",
+"Actions": "Acciones",
+"Wiki": "Wiki",
+"Its screens, its words, the notes in its code and how it is built.": "Sus pantallas, sus palabras, las notas de su código y cómo está construida.",
+"All of that, and every line of its own code with the functions declared by name, for the deepest documents. With it, Every function is written too.": "Todo eso, y cada línea de su propio código con las funciones declaradas por su nombre, para los documentos más profundos. Con ello, también se escribe el documento Cada función.",
+"Already read: Lector writes from that reading.": "Ya leído: Lector escribe a partir de esa lectura.",
+"Measuring your apps…": "Midiendo tus apps…",
+"this computer": "este ordenador",
+"The time appears after the first part.": "El tiempo aparece tras la primera parte.",
+"Under a minute.": "Menos de un minuto.",
+"This is a rough guide until the first part is read.": "Es una guía aproximada hasta que se lea la primera parte.",
+"Device memory": "Memoria del dispositivo",
+"disconnected": "desconectado",
+"Disconnected": "Desconectado",
+"loading": "cargando",
+"Loading": "Cargando",
+"ready": "listo",
+"busy": "ocupado",
+"Busy": "Ocupado",
+"error": "error",
+"unknown": "desconocido",
+"unknown.": "desconocido.",
+"Unknown.": "Desconocido.",
+"nothing": "nada",
+"In your order:": "En tu orden:"
 },
 "g": {
 "Status: {1}. The app needs its engine once before models can run.": "Estado: {1}. La app necesita su motor una vez antes de que los modelos puedan funcionar.",
@@ -8724,6 +8904,382 @@
 [
 "Show all {n}",
 "Mostrar todo ({n})"
+],
+[
+"Load {s} into the engine",
+"Carga {s} en el motor"
+],
+[
+"Talk to {s}",
+"Habla con {s}"
+],
+[
+"Step {#1} of {#2} · One-time setup. The build's bake normally does this for you; by hand it is one drop on the Mentes page.",
+"Paso {#1} de {#2} · Configuración única. La compilación normalmente lo hace por ti; a mano basta con soltarlo en la página Mentes."
+],
+[
+"Step {#1} of {#2} · the model's card is kept; the file link lapses between sessions on some devices.",
+"Paso {#1} de {#2} · la ficha del modelo se conserva; en algunos dispositivos el enlace al archivo se pierde entre sesiones."
+],
+[
+"Step {#1} of {#2} · {s}: One press. Small models settle in soon; large ones take patience.",
+"Paso {#1} de {#2} · {s}: una pulsación. Los modelos pequeños se instalan pronto; los grandes piden paciencia."
+],
+[
+"Step {#1} of {#2} · {s} is running. Everything is running, and its answers are written on this device.",
+"Paso {#1} de {#2} · {s} está en marcha. Todo está en marcha, y sus respuestas se escriben en este dispositivo."
+],
+[
+"Step {#1} of {#2} · one press. Small models settle in soon; large ones take patience.",
+"Paso {#1} de {#2} · una pulsación. Los modelos pequeños se instalan pronto; los grandes piden paciencia."
+],
+[
+"Step {#1} of {#2} · everything is running, and its answers are written on this device.",
+"Paso {#1} de {#2} · todo está en marcha, y sus respuestas se escriben en este dispositivo."
+],
+[
+"Step {#1} of {#2}",
+"Paso {#1} de {#2}"
+],
+[
+"{#} fine",
+"{#} bien"
+],
+[
+"{#} worth a look",
+"{#} merecen una mirada"
+],
+[
+"{#} wrong",
+"{#} mal"
+],
+[
+"Checked at {t}. Press a line to see why.",
+"Comprobado a las {t}. Pulsa una línea para ver por qué."
+],
+[
+"Rests after {#} s; nothing moves at rest.",
+"Reposa tras {#} s; nada se mueve en reposo."
+],
+[
+"About {#} GB or more, as the browser rounds it.",
+"Unos {#} GB o más, según redondea el navegador."
+],
+[
+"About {#} GB, as the browser rounds it.",
+"Unos {#} GB, según redondea el navegador."
+],
+[
+"Adamas timed {#1} frames on this graphics card: about {#2} ms for a full frame. It shows the stone still, from its own strip, so the app does not freeze or close.",
+"Adamas cronometró {#1} fotogramas en esta tarjeta gráfica: unos {#2} ms por fotograma completo. Muestra la piedra quieta, desde su propia tira, para que la app no se congele ni se cierre."
+],
+[
+"Adamas timed {#1} frames on this graphics card: about {#2} s for a full frame. It shows the stone still, from its own strip, so the app does not freeze or close.",
+"Adamas cronometró {#1} fotogramas en esta tarjeta gráfica: unos {#2} s por fotograma completo. Muestra la piedra quieta, desde su propia tira, para que la app no se congele ni se cierre."
+],
+[
+"Adamas timed {#1} frames on this graphics card: about {#2} ms for a full frame.",
+"Adamas cronometró {#1} fotogramas en esta tarjeta gráfica: unos {#2} ms por fotograma completo."
+],
+[
+"{#} computer paired; not asked yet.",
+"{#} ordenador emparejado; aún sin preguntar."
+],
+[
+"{#} computers paired; not asked yet.",
+"{#} ordenadores emparejados; aún sin preguntar."
+],
+[
+"{s} answers, first in your order.",
+"{s} responde, primero en tu orden."
+],
+[
+"{s1} away; {s2} serves.",
+"{s1} no está; {s2} sirve."
+],
+[
+"{s} serves.",
+"{s} sirve."
+],
+[
+"{s1} did not answer at the addresses it gave. {s2} answers instead, as you set.",
+"{s1} no respondió en las direcciones que dio. {s2} responde en su lugar, como lo configuraste."
+],
+[
+"{s} answers instead, as you set.",
+"{s} responde en su lugar, como lo configuraste."
+],
+[
+"Check {s} is awake and on the same Wi-Fi. Nothing to change here.",
+"Comprueba que {s} está despierto y en la misma wifi. Nada que cambiar aquí."
+],
+[
+"{#1} device sealed, {#2} paired before sealing",
+"{#1} dispositivo sellado, {#2} emparejados antes del sellado"
+],
+[
+"{#1} devices sealed, {#2} paired before sealing",
+"{#1} dispositivos sellados, {#2} emparejados antes del sellado"
+],
+[
+"{#1} of {#2} computer sealed end to end.",
+"{#1} de {#2} ordenador sellado de extremo a extremo."
+],
+[
+"{#1} of {#2} computers sealed end to end.",
+"{#1} de {#2} ordenadores sellados de extremo a extremo."
+],
+[
+"{#} value refused in the last seven days; the kept one stayed.",
+"{#} valor rechazado en los últimos siete días; el guardado se quedó."
+],
+[
+"{#} values refused in the last seven days; the kept one stayed.",
+"{#} valores rechazados en los últimos siete días; el guardado se quedó."
+],
+[
+"No value lost; last change {t}.",
+"Ningún valor perdido; último cambio a las {t}."
+],
+[
+"And {#} older; Copy the report holds the last twelve.",
+"Y {#} más antiguos; Copiar el informe incluye los doce últimos."
+],
+[
+"All {#} loaded.",
+"Las {#} cargadas."
+],
+[
+"all {#} loaded.",
+"las {#} cargadas."
+],
+[
+"{#} opened.",
+"{#} abiertas."
+],
+[
+"{#} opened. The apps on the Desk are pages of their own, and are not opened.",
+"{#} abiertas. Las apps del Escritorio son páginas propias y no se abren."
+],
+[
+"writes and reads back. Your desk is about {#} KB.",
+"escribe y vuelve a leer. Tu escritorio ocupa unos {#} KB."
+],
+[
+"Ingenium uses about {#1} GB of the {#2} GB the browser offers it here.",
+"Ingenium usa unos {#1} GB de los {#2} GB que el navegador le ofrece aquí."
+],
+[
+"{#} (listed below).",
+"{#} (en la lista de abajo)."
+],
+[
+"One setting for each model, the same in {l}. Press a model's key to change it.",
+"Un ajuste para cada modelo, el mismo en {l}. Pulsa la tecla de un modelo para cambiarlo."
+],
+[
+"{s}: press to open",
+"{s}: pulsa para abrir"
+],
+[
+"{s}: press to fold it away",
+"{s}: pulsa para plegarlo"
+],
+[
+"Lector will read {l}, part by part. You can watch it here, and press any note to see the part of the app it came from.",
+"Lector leerá {l}, parte por parte. Puedes verlo aquí y pulsar cualquier nota para ver la parte de la app de la que salió."
+],
+[
+"{#} parts to read.",
+"{#} partes por leer."
+],
+[
+"{#} part to read.",
+"{#} parte por leer."
+],
+[
+"Needs about {n1} GB of the {n2} GB {s} can spare.",
+"Necesita unos {n1} GB de los {n2} GB que {s} puede dedicar."
+],
+[
+"Reading {#1} parts and writing {#2} documents.",
+"{#1} partes por leer y {#2} documentos por escribir."
+],
+[
+"Reading {#1} parts and writing {#2} document.",
+"{#1} partes por leer y {#2} documento por escribir."
+],
+[
+"Reading {#1} part and writing {#2} documents.",
+"{#1} parte por leer y {#2} documentos por escribir."
+],
+[
+"Reading {#1} part and writing {#2} document.",
+"{#1} parte por leer y {#2} documento por escribir."
+],
+[
+"Nothing left to read and writing {#} documents.",
+"Nada más que leer y {#} documentos por escribir."
+],
+[
+"Nothing left to read and writing {#} document.",
+"Nada más que leer y {#} documento por escribir."
+],
+[
+"About {#} minute.",
+"Alrededor de {#} minuto."
+],
+[
+"About {#} minutes.",
+"Alrededor de {#} minutos."
+],
+[
+"About {#} hour.",
+"Alrededor de {#} hora."
+],
+[
+"About {#} hours.",
+"Alrededor de {#} horas."
+],
+[
+"About {#1} hour {#2} minute.",
+"Alrededor de {#1} hora y {#2} minuto."
+],
+[
+"About {#1} hour {#2} minutes.",
+"Alrededor de {#1} hora y {#2} minutos."
+],
+[
+"About {#1} hours {#2} minute.",
+"Alrededor de {#1} horas y {#2} minuto."
+],
+[
+"About {#1} hours {#2} minutes.",
+"Alrededor de {#1} horas y {#2} minutos."
+],
+[
+"{#1} of {#2} did not finish loading ({s}).",
+"{#1} de {#2} no terminaron de cargarse ({s})."
+],
+[
+"{#1} of {#2} did not finish loading ({s}). Each is a part of the page that stopped with an error as Ingenium started.",
+"{#1} de {#2} no terminaron de cargarse ({s}). Cada una es una parte de la página que se detuvo con un error al arrancar Ingenium."
+],
+[
+"1 did not open: {s}.",
+"1 no se abrió: {s}."
+],
+[
+"1 of {#} did not finish loading ({s}).",
+"1 de {#} no terminó de cargarse ({s})."
+],
+[
+"1 of {#} did not finish loading ({s}). Each is a part of the page that stopped with an error as Ingenium started.",
+"1 de {#} no terminó de cargarse ({s}). Cada una es una parte de la página que se detuvo con un error al arrancar Ingenium."
+],
+[
+"1 kept ({s1}); the chat uses {s2}. Their keys stay on this device and are not in this report.",
+"1 guardada ({s1}); el chat usa {s2}. Sus claves se quedan en este dispositivo y no están en este informe."
+],
+[
+"1 kept ({s1}); the chat uses {s2}.",
+"1 guardada ({s1}); el chat usa {s2}."
+],
+[
+"{#} did not open: {s}.",
+"{#} no se abrieron: {s}."
+],
+[
+"{#1} opened, with {#2} error meanwhile (listed below).",
+"{#1} abiertas, con {#2} error mientras tanto (en la lista de abajo)."
+],
+[
+"{#1} opened, with {#2} errors meanwhile (listed below).",
+"{#1} abiertas, con {#2} errores mientras tanto (en la lista de abajo)."
+],
+[
+"{#1} opened, with {#2} error meanwhile (listed below). The apps on the Desk are pages of their own, and are not opened.",
+"{#1} abiertas, con {#2} error mientras tanto (en la lista de abajo). Las apps del Escritorio son páginas propias y no se abren."
+],
+[
+"{#1} opened, with {#2} errors meanwhile (listed below). The apps on the Desk are pages of their own, and are not opened.",
+"{#1} abiertas, con {#2} errores mientras tanto (en la lista de abajo). Las apps del Escritorio son páginas propias y no se abren."
+],
+[
+"{s}, in the computer app.",
+"{s}, en la app para ordenador."
+],
+[
+"{s}, in the page.",
+"{s}, en la página."
+],
+[
+"{s}, in the computer app. Models kept: {#1}, {#2} ready.",
+"{s}, en la app para ordenador. Modelos guardados: {#1}, listos: {#2}."
+],
+[
+"{s}, in the page. Models kept: {#1}, {#2} ready.",
+"{s}, en la página. Modelos guardados: {#1}, listos: {#2}."
+],
+[
+"None kept; the chat uses {s}.",
+"Ninguna guardada; el chat usa {s}."
+],
+[
+"none kept; the chat uses {s}. Their keys stay on this device and are not in this report.",
+"ninguna guardada; el chat usa {s}. Sus claves se quedan en este dispositivo y no están en este informe."
+],
+[
+"{#} kept ({s1}); the chat uses {s2}.",
+"{#} guardadas ({s1}); el chat usa {s2}."
+],
+[
+"{#} kept ({s1}); the chat uses {s2}. Their keys stay on this device and are not in this report.",
+"{#} guardadas ({s1}); el chat usa {s2}. Sus claves se quedan en este dispositivo y no están en este informe."
+],
+[
+"{#} added.",
+"{#} añadidos."
+],
+[
+"{#1} added, {#2} with an error at its last test ({s}).",
+"{#1} añadidos, {#2} con un error en su última prueba ({s})."
+],
+[
+"Ingenium {#} ({d}), the full edition.",
+"Ingenium {#} ({d}), la edición completa."
+],
+[
+"Ingenium {#} ({d}), the master edition.",
+"Ingenium {#} ({d}), la edición maestra."
+],
+[
+"Ingenium {#} ({d}), the full edition. {s}",
+"Ingenium {#} ({d}), la edición completa. {s}"
+],
+[
+"Ingenium {#} ({d}), the master edition. {s}",
+"Ingenium {#} ({d}), la edición maestra. {s}"
+],
+[
+"Latest: {s1} for {s2} was asked to be {s3} in {s4} ({t}); {s5} was kept.",
+"Último caso: se pidió {s3} como {s1} para {s2} en {s4} ({t}); se mantuvo {s5}."
+],
+[
+"Latest: {s1} for {s2} was asked to be {s3} ({t}); {s4} was kept.",
+"Último caso: se pidió {s3} como {s1} para {s2} ({t}); se mantuvo {s4}."
+],
+[
+"{#}. {w}: on.",
+"{#}. {w}: encendido."
+],
+[
+"{#}. {w}: looking.",
+"{#}. {w}: buscando."
+],
+[
+"{#}. {w}: away.",
+"{#}. {w}: ausente."
 ]
 ]
 }
