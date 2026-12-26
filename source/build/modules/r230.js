@@ -243,6 +243,10 @@ function refreshKey(){if(!KEY)return;var v=newest(),ve=KEY.querySelector(".gd-ve
   /* What is new lives in the key now: its card leaves the rooms (kept, folded, for anything that still reads it) */
   var c=$("wnGuide");if(c&&POP&&c.parentNode!==POP){c.hidden=true;POP.appendChild(c);}
   var gf=D.querySelector("#page-guide > .guide-foot");if(gf&&POP){gf.hidden=true;POP.appendChild(gf);}}
+/* 8.92 (Phaistos 3.85): a folded version shows its line's first words in the language the app shows: the line is put in that language first and
+   cut after (before, the English line was cut, and a cut line is in no language's words). The owner's words (25 December 2026): "please make
+   sure that everything in the apps are fully translated in all 8 languages" */
+function firstOf(t){try{if(window.IngLang&&IngLang.t)t=IngLang.t(t)||t;}catch(e){}return t.replace(/^(.{0,64}\S*).*$/,"$1")+(t.length>64?"…":"");}
 function paintPop(){if(!POP)return;var g=groups(),v=g.length?g[0].v:newest();
   POP.querySelectorAll(".gd-pop-h,.gd-pop-sub,.gd-pop-list,.gd-run").forEach(function(e){e.remove();});
   var h=mk("div","gd-pop-h");h.innerHTML='<span class="gd-spark">'+SPARK+'</span><h2 id="gdNewTitle">What’s new</h2>';
@@ -251,7 +255,7 @@ function paintPop(){if(!POP)return;var g=groups(),v=g.length?g[0].v:newest();
   var list=mk("div","gd-pop-list");
   g.forEach(function(grp,i){var sec=mk("section","gd-v"+(i===0?" open":""));var b=mk("button","gd-vh");b.type="button";b.setAttribute("aria-expanded",i===0?"true":"false");
     b.innerHTML='<b></b><span class="n"></span><i>'+CHEV+'</i>';b.querySelector("b").textContent=grp.v;
-    b.querySelector(".n").textContent=i===0?"The newest":(grp.items.length===1?grp.items[0].replace(/^(.{0,64}\S*).*$/,"$1")+(grp.items[0].length>64?"…":""):grp.items.length+" changes");
+    b.querySelector(".n").textContent=i===0?"The newest":(grp.items.length===1?firstOf(grp.items[0]):grp.items.length+" changes");
     var ul=mk("ul");grp.items.forEach(function(t){ul.appendChild(mk("li",null,t));});
     b.addEventListener("click",function(){var on=!sec.classList.contains("open");sec.classList.toggle("open",on);b.setAttribute("aria-expanded",on?"true":"false");});
     sec.appendChild(b);sec.appendChild(ul);if(i===1)list.appendChild(mk("p","gd-earlier","Earlier versions"));list.appendChild(sec);});

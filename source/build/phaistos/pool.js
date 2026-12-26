@@ -383,6 +383,7 @@
     var slot = D.createElement("div"); slot.className = "phx-pool phx-pool-slot"; slot.setAttribute("aria-hidden", "true"); slot.setAttribute("data-k", kind);
     host.insertBefore(slot, host.firstChild);
     var V = VIEWS[kind] || VIEWS.ridge, look = "", CAM = null, sizeKey = "", medSrc = "", foot = [0.4, 0], lastRing = 0, drawnAt = 0, dirty = true, T3 = null, tcv = null, WATER = -1.372;
+    var under = false;   /* 3.85: in a narrower window the words stand under the medallion, where its mirror would run through them: no mirror there */
     var me = { slot: slot }, gen = -1, shored = false;
     /* 3.35: Home's city: shown once its planes are loaded; TURN: how far the eye has walked round the tripod (radians, to the left), where it is
        going, and the drag that moves it */
@@ -484,7 +485,7 @@
         var dd = TURN.to - TURN.a; TURN.a = st || Math.abs(dd) < 0.0004 ? TURN.to : TURN.a + dd * (TURN.drag ? 0.55 : 0.25);
         if (TURN.a !== TURN.at) { try { T3.orbit(TURN.a); TURN.at = TURN.a; } catch (e) {} dirty = true; }
       }
-      if (key !== sizeKey || dirty) { if (layout(P)) { sizeKey = key; } }
+      if (key !== sizeKey || dirty) { if (layout(P)) { sizeKey = key; } var wd = host.querySelector(".phx-pl-words,.tr-words,.bx-words"); under = !!wd && getComputedStyle(wd).display === "contents"; }
       if (!shored) shored = shore(P);
       if (!CAM || !shored) return;
       /* still after 30 seconds untouched (her rule), and under Minimal motion: drawn once, again only when something changes */
@@ -502,7 +503,7 @@
         P.setMedal(tcv); P.medal({ cx: br.left - cr.left + br.width / 2, cy: br.top - cr.top + br.height / 2, r: br.width / 2, rh: br.height / 2, wy: wl[1], k: 30, a: nt ? 0.75 : 0.62 });
       } else {
         var im = host.querySelector(".phx-pl-art .phx-gold-pic");
-        if (im && im.complete && im.naturalWidth) {
+        if (!under && im && im.complete && im.naturalWidth) {
           if (im.src !== medSrc) { medSrc = im.src; P.setMedal(im); }
           var mr = im.getBoundingClientRect(), cr2 = host.getBoundingClientRect(), w2 = project(CAM, CAM.medFoot);
           P.medal({ cx: mr.left - cr2.left + mr.width / 2, cy: mr.top - cr2.top + mr.height / 2, r: mr.width / 2, rh: mr.height / 2, wy: w2[1], k: 22, a: night() ? 0.7 : 0.6 });

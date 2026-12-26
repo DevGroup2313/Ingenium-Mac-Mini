@@ -913,12 +913,17 @@ html body[data-theme="night"] .phx-slide:not(#phx-z){--phx-own:1;color:#eef3fa !
   html body #page-models .tr-head:not(#phx-z) .tr-words>.tr-keys{grid-area:keys;margin-top:12px}
   html body #page-models .tr-head:not(#phx-z) .tr-words>.tr-now{grid-area:now;margin-top:14px;max-width:none}
   html body #page-blend .bx-head:not(#phx-z) .bx-words>.rm-bar{grid-area:bar;margin-top:12px}
-  html body #page-blend .bx-head:not(#phx-z)>.bx-count{grid-area:count !important}
+  html body #page-blend .bx-head:not(#phx-z)>.bx-count{grid-area:count !important;padding-left:0 !important;padding-right:0 !important}
   .phx-plaque.phx-full:not(#phx-z)>.phx-pl-art,html body #page-models .tr-head:not(#phx-z)>.phx-pl-art,html body #page-blend .bx-head:not(#phx-z)>.phx-pl-art{grid-area:art !important;order:0 !important;
     width:clamp(84px,13vw,168px) !important;height:clamp(84px,13vw,168px) !important;min-height:0 !important;aspect-ratio:auto !important;justify-self:start !important;align-self:center !important;margin:0 !important}
   .phx-plaque.phx-full:not(#phx-z)>.phx-pl-art>.phx-gold,html body #page-models .tr-head:not(#phx-z)>.phx-pl-art>.phx-gold,html body #page-blend .bx-head:not(#phx-z)>.phx-pl-art>.phx-gold{--g:clamp(80px,12.2vw,158px) !important}
   html body #page-models .tr-head:not(#phx-z),html body #page-blend .bx-head:not(#phx-z),.phx-plaque.phx-full:not(#phx-z){min-height:0 !important;padding-top:26px !important;padding-bottom:24px !important}
   .phx-plaque.phx-full:not(#phx-z) .phx-lede,html body #page-models .tr-head:not(#phx-z) .tr-words>.lede,html body #page-blend .bx-head:not(#phx-z) .bx-words>.lede{font-size:15px;line-height:1.6}
+  /* 3.85: here the words leave their box (display:contents above), and with it lost their place above the head's picture: since the pool came
+     (3.15, 1 December 2026) its water lay over the title and the paragraph in every window up to 1300 points wide, and on every phone and
+     tablet, and only the medallion and the keys were seen (the owner's words: "The 3D headers for the Mentes, Concordia, Guide and Settings
+     pages are blank and empty and only show the gold medaillon on the Windows app"). Each word now keeps that place itself. */
+  .phx-plaque.phx-full:not(#phx-z) .phx-pl-words>*,html body #page-models .tr-head:not(#phx-z) .tr-words>*,html body #page-blend .bx-head:not(#phx-z) .bx-words>*{position:relative;z-index:2}
 }
 /* a phone: the head's two keys stay side by side, a little smaller */
 @media (max-width:480px){html body #page-models .tr-keys:not(#phx-z) .btn{padding:7px 10px !important;font-size:11.5px !important}html body #page-models .tr-keys:not(#phx-z){gap:6px !important}}
