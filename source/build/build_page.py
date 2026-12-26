@@ -2121,6 +2121,22 @@ edit('      if(Date.now()-t0>60000){H.classList.remove("ing-doorwait");return;}s
      '      if(Date.now()-t0>60000){H.classList.remove("ing-doorwait");return;}(window.IngGate?IngGate.later:setTimeout)(chk,250);}',
      '8.89 the door\'s watch at the start waits at rest')
 
+# ---- 8.90 (speed, 26 December 2026): a new page starts at its top at once. Since 6.45 the page went back to its top with a smooth scroll
+#      when it had been scrolled down, a third of a second during which the new page was painted again at every frame; the owner's words
+#      (25 December 2026): "the apps are still lagging and take a while to go to a new page or paint a page". Notes and the parked
+#      thoughts still glide into view (they are not a change of page). ----
+edit('  requestAnimationFrame(function(){if((window.scrollY||document.documentElement.scrollTop||0)>0)window.scrollTo({top:0,behavior:state.motion==="minimal"?"auto":"smooth"});});}\nwindow.go=go;',
+     '  requestAnimationFrame(function(){if((window.scrollY||document.documentElement.scrollTop||0)>0)window.scrollTo({top:0,behavior:"auto"});});}\nwindow.go=go;',
+     "8.90 a new page starts at its top at once")
+# ---- 8.90 (speed): a desk too large for the browser's small store (about 5 MB) is no longer offered to it at every save. Each save turned
+#      the whole desk into text and offered it to the small store twice; both refused, at 8 to 9 ms each with an eight-megabyte desk
+#      (measured in Chromium), and the desk then went to the larger store, as it still does. Once refused, a desk as large or larger is
+#      sent straight to the larger store (and to the app's copy on disk), and the small store is asked again once a minute, or as soon
+#      as a smaller desk is saved. A refused write left the old copy in the small store; so does a write not offered. ----
+edit('  var lsOk=true;\n  if(HAS_LS){try{localStorage.setItem(KEY,raw);ingNoteSnapshot(raw);}\n    catch(e1){try{SNAPRING.forEach(function(k){localStorage.removeItem(k);});localStorage.setItem(KEY,raw);}catch(e2){lsOk=false;ingStoreFull();}}}\n  else memStore[KEY]=raw;',
+     '  var lsOk=true;\n  if(HAS_LS&&raw.length>=saveState._full&&Date.now()-saveState._fullAt<60000)lsOk=false;\n  else if(HAS_LS){try{localStorage.setItem(KEY,raw);ingNoteSnapshot(raw);saveState._full=Infinity;}\n    catch(e1){try{SNAPRING.forEach(function(k){localStorage.removeItem(k);});localStorage.setItem(KEY,raw);saveState._full=Infinity;}\n      catch(e2){lsOk=false;saveState._full=Math.min(saveState._full||Infinity,raw.length);saveState._fullAt=Date.now();ingStoreFull();}}}\n  else memStore[KEY]=raw;',
+     "8.90 a desk the small store refused is not offered to it at every save")
+
 for old, new, label, times in EDITS:
     n = out.count(old)
     if n != times:

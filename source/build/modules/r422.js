@@ -87,11 +87,39 @@ function prune(B){var now=Date.now();for(var i=B.length-1;i>=0;i--)if(now-(B[i].
   while(B.length>MAX_N)B.shift();var size=0;for(var j=B.length-1;j>=0;j--){try{size+=JSON.stringify(B[j]).length;}catch(e){}if(size>MAX_BYTES){B.splice(0,j+1);break;}}}
 function save(){busy=true;try{if(typeof W.saveState==="function")W.saveState();}catch(e){}busy=false;}
 
+/* 8.90 (speed, 26 December 2026): the desk remembered part by part, as text. Until 8.89 each comparison turned the whole desk into text,
+   read it back whole and walked every part of it, then, when something had gone, turned it into text and read it back once more: with a
+   large history (eight megabytes, measured in Chromium) a few tenths of a second each time, a second or so after every save, and often
+   while the owner was typing or opening a page. The owner's words (25 December 2026): "the apps are still lagging ... it feels really slow
+   and glitchy". Now each part of the desk is kept as its text (a list of things with names, such as the conversations, one text for
+   each of them), the next save is turned into text once, and only the parts whose text changed are read back and compared, exactly as
+   before; a part whose text is the same holds nothing removed. What is found removed, and when, is unchanged. */
+function snap(s){var o={order:[],keys:{}};
+  for(var key in s){if(!Object.prototype.hasOwnProperty.call(s,key)||key.charAt(0)==="_"||SKIP[key])continue;
+    var v=s[key];if(v===undefined||typeof v==="function")continue;
+    if(!v||typeof v!=="object"){o.order.push(key);o.keys[key]={t:"p"};continue;}
+    var e;
+    if(Array.isArray(v)&&v.length&&v.every(hasId)){var ids=[],strs=[];for(var i=0;i<v.length;i++){ids.push(v[i].id);strs.push(JSON.stringify(v[i]));}e={t:"a",ids:ids,strs:strs};}
+    else{var tx=JSON.stringify(v);if(tx===undefined)continue;e={t:"o",str:tx};}
+    o.order.push(key);o.keys[key]=e;}
+  return o;}
+function whole(e){return JSON.parse(e.t==="a"?"["+e.strs.join(",")+"]":e.str);}
+function list(pe,ne,path,out){   /* walk()'s own reading of a list of things with names, from their texts */
+  var ids={},had={},added=0,gone=[],i;for(i=0;i<ne.ids.length;i++)ids[String(ne.ids[i])]=i;
+  for(i=0;i<pe.ids.length;i++)had[String(pe.ids[i])]=1;for(i=0;i<ne.ids.length;i++)if(!had[String(ne.ids[i])])added++;
+  for(i=0;i<pe.ids.length;i++){var k=String(pe.ids[i]);
+    if(!(k in ids))gone.push({item:JSON.parse(pe.strs[i]),idx:i,after:i>0?pe.ids[i-1]:null});
+    else if(pe.strs[i]!==ne.strs[ids[k]])walk(JSON.parse(pe.strs[i]),JSON.parse(ne.strs[ids[k]]),path.concat([{id:pe.ids[i]}]),out,2);}
+  if(gone.length&&!(gone.length>=3&&added>=3))gone.forEach(function(g){out.push({path:path,idx:g.idx,after:g.after,item:g.item});});}
+function cmp(P,N,out){for(var x=0;x<P.order.length;x++){var key=P.order[x],pe=P.keys[key],ne=N.keys[key];
+    if(!ne||pe.t==="p"||ne.t==="p")continue;
+    if(pe.t==="a"&&ne.t==="a"){list(pe,ne,[{k:key}],out);continue;}
+    if(pe.t==="o"&&ne.t==="o"&&pe.str===ne.str)continue;
+    walk(whole(pe),whole(ne),[{k:key}],out,1);}}
 function diff(){timer=0;first=0;var s=st();if(!s||W.__ingLocked||W.__ingResetting)return;
-  var raw;try{raw=JSON.stringify(s);}catch(e){return;}
-  var next;try{next=JSON.parse(raw);}catch(e){return;}
+  var next;try{next=snap(s);}catch(e){return;}
   if(!prev||prevRef!==s){prev=next;prevRef=s;return;}
-  var out=[];try{walk(prev,next,[],out,0);}catch(e){out=[];}
+  var out=[];try{cmp(prev,next,out);}catch(e){out=[];}
   prev=next;
   if(!out.length)return;
   if(out.length>40||Date.now()-lastAct>6000)return;   /* a desk changed for another profile, or the app tidying itself: not a removal of yours */
@@ -101,7 +129,7 @@ function diff(){timer=0;first=0;var s=st();if(!s||W.__ingLocked||W.__ingResettin
     else{e.idx=o.idx;e.after=o.after;e.item=clone(o.item);e.kind=kindOf(lastKey(o.path));e.title=titleOf(o.item)||e.kind;}
     B.push(e);made.push(e);});
   prune(B);save();
-  try{prev=JSON.parse(JSON.stringify(s));}catch(e){}
+  try{prev=snap(s);}catch(e){}
   toast(made);}
 function soon(){if(busy)return;var now=Date.now();if(!first)first=now;clearTimeout(timer);timer=setTimeout(diff,now-first>MAX_WAIT?0:QUIET);}
 
@@ -116,7 +144,7 @@ function restore(id,quiet){var B=bin(),i,e=null;for(i=0;i<B.length;i++)if(B[i].i
   else{if(!Array.isArray(c)){say("Its place is gone: bring back what held it first.");return false;}
     var dup=false;for(var j=0;j<c.length;j++)if(c[j]&&c[j].id===e.item.id){dup=true;break;}
     if(!dup){var at=Math.min(e.idx||0,c.length);if(e.after!=null){for(var k=0;k<c.length;k++)if(c[k]&&c[k].id===e.after){at=k+1;break;}}c.splice(at,0,clone(e.item));}}
-  B.splice(i,1);save();try{prev=JSON.parse(JSON.stringify(st()));prevRef=st();}catch(_){}
+  B.splice(i,1);save();try{prev=snap(st());prevRef=st();}catch(_){}
   refresh();if(!quiet)say("Brought back: "+(e.title||e.kind)+".");paintBin();return true;}
 function forget(id){var B=bin();for(var i=0;i<B.length;i++)if(B[i].id===id){B.splice(i,1);save();break;}paintBin();}
 function refresh(){var p=curPage();try{if(p&&typeof W.go==="function")W.go(p);}catch(e){}try{W.dispatchEvent(new CustomEvent("ing:restored"));}catch(e){}}
@@ -172,7 +200,7 @@ D.addEventListener("keydown",function(ev){if(!(ev.ctrlKey||ev.metaKey)||ev.shift
 
 /* the desk's own save, watched */
 function hook(){if(typeof W.saveState!=="function"||W.saveState.__r422)return false;var o=W.saveState;var f=function(){var r=o.apply(this,arguments);try{soon();}catch(e){}return r;};f.__r422=1;W.saveState=f;return true;}
-var tries=0,iv=setInterval(function(){tries++;var ok=hook();entry();if(W.__ingReady&&!prev){var s=st();if(s){try{prev=JSON.parse(JSON.stringify(s));prevRef=s;}catch(e){}}}if((ok||W.saveState&&W.saveState.__r422)&&prev&&D.getElementById("r422Open"))clearInterval(iv);if(tries>400)clearInterval(iv);},250);
+var tries=0,iv=setInterval(function(){tries++;var ok=hook();entry();if(W.__ingReady&&!prev){var s=st();if(s){try{prev=snap(s);prevRef=s;}catch(e){}}}if((ok||W.saveState&&W.saveState.__r422)&&prev&&D.getElementById("r422Open"))clearInterval(iv);if(tries>400)clearInterval(iv);},250);
 try{new MutationObserver(function(){entry();}).observe(D.body,{childList:true,subtree:true});}catch(e){}
 
 W.IngBin={list:function(f){var B=bin().slice();return typeof f==="function"?B.filter(f):B;},restore:function(id){return restore(id);},forget:forget,open:openBin,

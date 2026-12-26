@@ -17,6 +17,8 @@ For an app's build:
 """
 import base64, json, os
 
+import words_more as _WM   # 8.90: the screen's words in Spanish, Portuguese, Italian, Dutch and German (beside this file)
+
 # id, night, names and the line said about the city (before the breathing words), in English and in French; where the
 # night's line would be wrong in the sun, its own line by day (dlen, dlfr)
 PLACES = [
@@ -306,10 +308,17 @@ _OWN = dict(en=dict(name="Quiet screen", big="Nothing needs doing right now.", b
 
 
 def screen_words(app):
-    """every word the screen says, in English, French and Haitian Creole, for an app that speaks with Ingenium's words"""
+    """every word the screen says, in the eight languages (8.90; until then in English, French and Haitian Creole), for an app that
+    speaks with Ingenium's words. A word one of them lacks stops the build: it would be read in English there"""
     out = words(app)
     for lang in ("en", "fr", "ht"):
         out[lang].update(_OWN[lang])
+    for lang, w in _WM.words(app).items():
+        out[lang] = w
+    for lang, w in out.items():
+        lost = [k for k in out["en"] if not str(w.get(k) or "").strip()]
+        if lost:
+            raise SystemExit("places: the Quiet Screen's words in %s lack %s" % (lang, ", ".join(lost)))
     return out
 
 def land(pre):
@@ -393,19 +402,23 @@ def visit_blocks(vprefix, visit_dir, pics=None):
 
 def js(prefix, fr_test="fr()", land_dir=None, lang=None, vprefix=None):
     """the wiring's part (ES5): PLACES, the blocks read once each, and places() in the app's language. fr_test: the app's own
-    way of asking whether it is in French; lang (3.3): instead, the app's own way of asking for its language's code ("en", "fr"
-    or "ht"), each city then named and spoken of in that language (in English where a line is missing).
+    way of asking whether it is in French; lang (3.3): instead, the app's own way of asking for its language's code ("en", "fr",
+    "ht" and, since 8.90, "es", "pt", "it", "nl" and "de"), each city then named and spoken of in that language.
     vprefix (4.6): the start of the id of a visit's block (VPREFIX-ID; PREFIX-visit if not given); a place brings its visit only where
     that block is in the page."""
     def row(p):
         v = dict(id=p["id"], world=p["world"], en=p["en"], fr=p["fr"], ht=p.get("ht", p["en"]),
                  len=p["len"], lfr=p["lfr"], lht=p.get("lht", p["len"]),
                  dlen=p.get("dlen", p["len"]), dlfr=p.get("dlfr", p["lfr"]), dlht=p.get("dlht", p.get("lht", p.get("dlen", p["len"]))))
-        return "{" + ",".join("%s:%s" % (k, json.dumps(v[k], ensure_ascii=False)) for k in
-                              ("id", "world", "en", "fr", "ht", "len", "lfr", "lht", "dlen", "dlfr", "dlht")) + "}"
+        ks = ["id", "world", "en", "fr", "ht", "len", "lfr", "lht", "dlen", "dlfr", "dlht"]
+        for c in (_WM.MORE if lang else ()):
+            w = _WM.PLACES[p["id"]][c]
+            v[c], v["l" + c], v["dl" + c] = w[0], w[1], w[-1]
+            ks += [c, "l" + c, "dl" + c]
+        return "{" + ",".join("%s:%s" % (k, json.dumps(v[k], ensure_ascii=False)) for k in ks) + "}"
     rows = ",\n    ".join(row(p) for p in (ready(land_dir) if land_dir else PLACES))
     if lang:
-        pick = ("  function places() { var c = String(" + lang + " || 'en'); if (c !== 'fr' && c !== 'ht') c = 'en'; "
+        pick = ("  function places() { var c = String(" + lang + " || 'en'); if (" + json.dumps(["en", "fr", "ht"] + list(_WM.MORE)) + ".indexOf(c) < 0) c = 'en'; "
                 "return PLACES.map(function (p) { return { id: p.id, world: p.world, name: p[c] || p.en, "
                 "line: p['l' + c] || p.len, dayLine: p['dl' + c] || p.dlen, land: function () { return placeLand(p.id); }, "
                 "visit: placeVisit(p.id, c) }; }); }\n")
@@ -419,10 +432,10 @@ def js(prefix, fr_test="fr()", land_dir=None, lang=None, vprefix=None):
             "  var PLACE_LANDS = {};\n"
             "  function placeLand(id) { if (!PLACE_LANDS.hasOwnProperty(id)) { PLACE_LANDS[id] = null; try { var n = document.getElementById('" + prefix +
             "-place-' + id); if (n) PLACE_LANDS[id] = JSON.parse(n.textContent); } catch (e) { PLACE_LANDS[id] = null; } } return PLACE_LANDS[id]; }\n"
-            + visit_js(vprefix or (prefix + "-visit")) + pick)
+            + visit_js(vprefix or (prefix + "-visit"), bool(lang)) + pick)
 
 
-def visit_js(vprefix):
+def visit_js(vprefix, more=False):
     """4.6: the visits' words, and each visit's pictures read from its block (a block the page carries beside it is fetched
     first, by the page's own ingFill, which checks it) only when the visit is opened"""
     words = {}
@@ -430,6 +443,11 @@ def visit_js(vprefix):
         words[pid] = dict(w=v["w"], h=v["h"])
         for lang in ("en", "fr", "ht"):
             words[pid][lang] = v[lang]
+        for lang in (_WM.MORE if more else ()):
+            w = _WM.VISITS[pid][lang]
+            if len(w["paras"]) != len(v["en"]["paras"]) or len(w["note"]) != len(v["en"]["note"]) or set(w) != set(v["en"]):
+                raise SystemExit("places: the card of %s in %s does not say what it says in English" % (pid, lang))
+            words[pid][lang] = w
     return ("  /* 4.6: the places that can be visited, and their pictures, read from their own block only when the visit is opened */\n"
             "  var VISITS = " + json.dumps(words, ensure_ascii=False, separators=(",", ":")) + ";\n"
             "  var VISIT_PICS = {};\n"

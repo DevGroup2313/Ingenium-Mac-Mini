@@ -44,7 +44,11 @@ body[data-theme="night"] #page-home #hx.ox-on .hx-head{background:radial-gradien
 #hx:not(.ox-on) .ox-deco,#hx:not(.ox-on) .ox-scene,#hx:not(.ox-on) .ox-shadow{display:none}
 /* the sky, the rings and the words under them */
 #page-home #hx.ox-on .ox-stars{position:absolute;inset:0;z-index:0;pointer-events:none}
-#page-home #hx.ox-on .ox-stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:var(--ox-star);opacity:var(--ox-starop);animation:oxTw 5s ease-in-out infinite}
+/* 8.90 (speed, 26 December 2026): the seventy stars twinkle in five groups, each group at its own point of the same five-second cycle:
+   five animations in place of seventy. Measured on GitHub's Mac, Home kept 121 animations running while it was in use, and the Mac's
+   window server spent a third of a processor core drawing them (6 per cent for Phaistos, which keeps 4). */
+#page-home #hx.ox-on .ox-stars .ox-tw{position:absolute;inset:0;display:block;opacity:var(--ox-starop);animation:oxTw 5s ease-in-out infinite}
+#page-home #hx.ox-on .ox-stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:var(--ox-star)}
 @keyframes oxTw{0%,100%{opacity:.15}50%{opacity:.7}}
 #page-home #hx.ox-on .ox-chart{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 #page-home #hx.ox-on .ox-chart g{fill:none;stroke:var(--ox-chart);stroke-width:.6}
@@ -161,10 +165,10 @@ body[data-theme="night"] #page-home #hx.ox-on .oxo-ico{filter:drop-shadow(calc(v
 #page-home #hx.ox-on .oxo.down{--cdl:calc(var(--S) * .05);--cds:.96}
 #page-home #hx.ox-on .oxo.down .oxo-tilt{transition-duration:.08s}
 #page-home #hx.ox-on .oxo.down .oxo-cast{opacity:1;transform:translateZ(calc(var(--S) * -.12)) scale(1.04)}
-body[data-motion="minimal"] #page-home #hx.ox-on .oxo-idle,body[data-motion="minimal"] #page-home #hx.ox-on .ox-stars i,
+body[data-motion="minimal"] #page-home #hx.ox-on .oxo-idle,body[data-motion="minimal"] #page-home #hx.ox-on .ox-stars .ox-tw,
 body[data-motion="minimal"] #page-home #hx.ox-on .hx-next{animation:none}
 body[data-motion="minimal"] #page-home #hx.ox-on .oxo-tilt{transform:none}
-@media (prefers-reduced-motion:reduce){#page-home #hx.ox-on .oxo-idle,#page-home #hx.ox-on .ox-stars i,#page-home #hx.ox-on .hx-next{animation:none}
+@media (prefers-reduced-motion:reduce){#page-home #hx.ox-on .oxo-idle,#page-home #hx.ox-on .ox-stars .ox-tw,#page-home #hx.ox-on .hx-next{animation:none}
   #page-home #hx.ox-on .oxo-tilt{transition:none}}
 @media (forced-colors:active){#page-home #hx.ox-on .hx-head{border:1px solid CanvasText}}
 /* ---------- 6.93: the orbs and the engine as one family (her words, 12 November 2026: "I also want the orbs from the Home page to be
@@ -323,8 +327,8 @@ function near(p,v){if(v){if(hold&&hold!==p)near(hold,false);hold=p;
 /* the sky and the rings: the larger ring round the seal stays, in purple, with no circle hugging the seal */
 function decorate(){if(head.querySelector(".ox-stars"))return;
   var s=D.createElement("div");s.className="ox-stars ox-deco";s.setAttribute("aria-hidden","true");
-  for(var i=0;i<70;i++){var t=D.createElement("i");t.style.left=(Math.random()*100).toFixed(2)+"%";t.style.top=(Math.random()*100).toFixed(2)+"%";
-    t.style.animationDelay=(-Math.random()*5).toFixed(2)+"s";s.appendChild(t);}
+  var tw=[];for(var g=0;g<5;g++){var gb=D.createElement("b");gb.className="ox-tw";gb.style.animationDelay=(-g).toFixed(2)+"s";s.appendChild(gb);tw.push(gb);}
+  for(var i=0;i<70;i++){var t=D.createElement("i");t.style.left=(Math.random()*100).toFixed(2)+"%";t.style.top=(Math.random()*100).toFixed(2)+"%";tw[i%5].appendChild(t);}
   var c=D.createElementNS(SVG,"svg");c.setAttribute("class","ox-chart ox-deco");c.setAttribute("viewBox","0 0 1200 660");c.setAttribute("preserveAspectRatio","none");c.setAttribute("aria-hidden","true");
   c.innerHTML='<g><path d="M80 520 L210 470 L300 500 L420 430"/><path d="M880 140 L960 210 L1060 190 L1120 260"/><circle cx="600" cy="420" r="560" stroke-dasharray="2 10"/></g>';
   stage=D.createElement("div");stage.className="ox-stage ox-deco";stage.setAttribute("aria-hidden","true");

@@ -34,11 +34,11 @@ function inbox(){try{if(window.IngSupport&&!IngSupport.sc.on("inbox"))return nul
 /* the cities for the far shore (thoughts/quiet_v3/places.py writes this part at each build, and the cities' pictures after this
    module, each read only when it is shown) */
 /*ING_QUIET_PLACES*/
-/* 8.37: the screen's own words in the language chosen (English, French or Haitian Creole; thoughts/quiet_v3/places.py writes them
-   at each build): the breathing words, the last words and the city key's, set each time it opens, so a language chosen meanwhile is
+/* 8.37: the screen's own words in the language chosen (8.90: any of the app's eight; until then English, French or Haitian Creole;
+   thoughts/quiet_v3/places.py and words_more.py write them at each build): the breathing words, the last words and the city key's, set each time it opens, so a language chosen meanwhile is
    followed; the cities' names and lines follow it too (places above) */
 var QW=/*ING_QUIET_WORDS*/{};
-function qlang(){try{var c=window.IngLang&&IngLang.lang();return c==="fr"||c==="ht"?c:"en";}catch(e){return "en";}}
+function qlang(){try{var c=window.IngLang&&IngLang.lang();return c&&QW.hasOwnProperty(c)?c:"en";}catch(e){return "en";}}
 function qwords(){try{var c=qlang(),w=QW[c]||QW.en;if(!w||!QS||!QS.words)return;for(var k in w)if(w.hasOwnProperty(k))QS.words[k]=w[k];
   /* once built, its keys keep the words they were made with: they are given the language chosen since */
   var r=$("ingQuiet");if(!r||r.__qlang===c)return;r.__qlang=c;r.setAttribute("aria-label",w.name);
