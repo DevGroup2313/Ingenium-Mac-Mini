@@ -29,7 +29,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import no_purple as NP  # noqa: E402
 import send_gold as SG  # noqa: E402  (3.56: the medallions in the Send key's gold)
-VERSION = "3.85"  # (3.20 withdrawn) the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
+VERSION = "3.86"  # (3.20 withdrawn) the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
 LEDE = "Your quiet place on this device to talk, write code and choose the minds that help you."
 # (the lettering a neutral charcoal: a brown-black turned olive by night on the large dark surfaces it also coloured)
 INK, INK2, INK3, SHADE = "#252525", "#555452", "#625f5b", "60,50,30"  # 3.76: INK3 deeper (#868480 read 3.7 to 1 on white; #625f5b reads 6.35), so that every small grey word by Day reads
@@ -1429,13 +1429,18 @@ def build(gift, out, key="phi", log=print):
     # 3.61: and its own copy of Clavis (wb-clavis-page, for the browser's search: modules/r430.js fetches it with ingFill before it reads
     # it), beside the page too: with Clavis 207 inside it, the page alone was 101,209,959 bytes, past the guard below. The apps carry the
     # page whole as before (each repository's tools/carried.py puts back every block that names its file, whatever its name)
-    rep, files = CR.split(s, base=os.path.join(HERE, "scenes"), also=("wb-clavis-page",))
+    # 3.86: and the Quiet Screen's three largest lands, the elven valley's and Velaris's with their filmed falls and the quiet scenes' lake
+    # (ing-quiet-place-vale, -city and -lake: the screen's wiring fetches each with ingFill the first time it is wanted, places.py); with them
+    # inside it and the translations of Ingenium 8.90 and 8.91, the page alone would pass 101 MB
+    LANDS_BESIDE = ("ing-quiet-place-vale", "ing-quiet-place-city", "ing-quiet-place-lake")
+    rep, files = CR.split(s, base=os.path.join(HERE, "scenes"), also=("wb-clavis-page",) + LANDS_BESIDE)
     # 3.57: and the Quiet Screen's flowers (their pictures, ing-scene-qsc-flowers), beside the page too: the page alone would pass
     # GitHub's limit for one file with them inside it
     # 3.61: and La Citadelle's visit (its pictures, ing-scene-citadelle)
-    if sorted(n for n, _ in files) != ["carried-ing-scene-babylon.txt", "carried-ing-scene-citadelle.txt", "carried-ing-scene-qsc-flowers.txt",
+    if sorted(n for n, _ in files) != ["carried-ing-quiet-place-city.txt", "carried-ing-quiet-place-lake.txt", "carried-ing-quiet-place-vale.txt",
+                                       "carried-ing-scene-babylon.txt", "carried-ing-scene-citadelle.txt", "carried-ing-scene-qsc-flowers.txt",
                                        "carried-wb-clavis-page.txt"]:
-        sys.exit("make_phaistos.py: the page would carry beside it %s, not the street, the visit, the flowers and Clavis alone" % [n for n, _ in files])
+        sys.exit("make_phaistos.py: the page would carry beside it %s, not the street, the visit, the flowers, three lands and Clavis alone" % [n for n, _ in files])
     if len(rep.encode("utf-8")) > 100 * 1000 * 1000:
         sys.exit("make_phaistos.py: the page alone is %d bytes, too near GitHub's limit for one file" % len(rep.encode("utf-8")))
     whole = CR.whole(rep, dict(files))
