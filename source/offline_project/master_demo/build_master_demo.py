@@ -227,8 +227,9 @@ for dv in DEVICES:
         IMG["devices"]["%s_%s" % (dv, t)] = "data:image/jpeg;base64," + base64.b64encode(open(dp, "rb").read()).decode("ascii")
 
 # 3. THE APPS, each with its character set and its own corner of the storage
-SHIM = r"""<script id="op-shim">/* THE OFFLINE PROJECT'S MASTER DEMONSTRATION: the four apps share one web address here, so each keeps its storage in
-   a corner of its own (keys and databases named op:<app>:), and none installs a service worker that would answer for the others.
+SHIM = r"""<script id="op-shim">/* THE OFFLINE PROJECT'S MASTER DEMONSTRATION: the apps share one web address here, so each keeps its storage and its
+   signals between windows in a corner of its own (keys, databases and channels named op:<app>:), and none installs a service worker that would
+   answer for the others.
    The frames an app makes inside itself (from text, or blank and filled from outside) are given the same corner, as they share
    the app's own storage at home. */
 (function S(P){var H=Object.prototype.hasOwnProperty;
@@ -247,6 +248,10 @@ if(I.databases){var ds=I.databases.bind(I);I.databases=function(){return ds().th
 try{var C=W.caches;if(C){var co=C.open.bind(C),cx=C["delete"].bind(C),ch=C.has.bind(C),ck=C.keys.bind(C);C.open=function(n){return co(P+n);};C["delete"]=function(n){return cx(P+n);};C.has=function(n){return ch(P+n);};
 C.keys=function(){return ck().then(function(a){return a.filter(function(x){return x.indexOf(P)===0;}).map(function(x){return x.slice(P.length);});});};}}catch(e){}
 try{if(W.navigator.serviceWorker)W.navigator.serviceWorker.register=function(){return new Promise(function(){});};}catch(e){}
+/* 27 December 2026: each app's signals between its own windows (BroadcastChannel) in its own corner too, as its storage is: on this one
+   address The Forge (and the Carpe Diem it carries) and Carpe Diem's own room spoke on the same channel names, so Night could cross from one
+   room to another (her rule of 27 December 2026: each app stands on its own). Within one app, its windows still hear each other. */
+try{var BC=W.BroadcastChannel;if(BC&&!BC.__opP){var NB=function(n){return new BC(P+String(n));};NB.prototype=BC.prototype;NB.__opP=P;W.BroadcastChannel=NB;}}catch(e){}
 try{var IP=W.HTMLIFrameElement&&W.HTMLIFrameElement.prototype;if(IP&&!H.call(IP,"__opP")){Object.defineProperty(IP,"__opP",{value:P});
 var F=Object.getOwnPropertyDescriptor(IP,"srcdoc"),CW=Object.getOwnPropertyDescriptor(IP,"contentWindow"),CD=Object.getOwnPropertyDescriptor(IP,"contentDocument");
 if(F&&F.set){var TAG="<scr"+"ipt>("+S.toString()+")("+JSON.stringify(P)+");</scr"+"ipt>";Object.defineProperty(IP,"srcdoc",{configurable:true,enumerable:F.enumerable,get:F.get,set:function(v){v=String(v);if(v.indexOf("function S(P)")<0){var m=/^\s*<!doctype[^>]*>/i.exec(v);v=m?v.slice(0,m[0].length)+TAG+v.slice(m[0].length):TAG+v;}F.set.call(this,v);}});}
