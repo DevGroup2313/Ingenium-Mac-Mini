@@ -5,7 +5,7 @@
 # Found: 8.36 carried each of the two as one flat picture (builtin/phaistos_mark.json and nexus_mark.json, one layer at depth 0). Its sway
 # turned a flat card: nothing of it stood forward and no edge showed, where Carpe Diem, The Forge, Ingenium, Inkwell, Lakay and Clavis
 # stand in four to sixteen planes. Now each stands in planes at depth, as they do (Lector, Fabrica and Ingenia draw every app's planes):
-#   Phaistos: the Carved Phi as Phaistos itself builds it in depth (phaistos/logos3.json, "phi"): the letter's edge in six planes behind
+#   Phaistos: the Carved Phi as Phaistos itself builds it in depth (Ingenium's own copy of its layers, apps/phaistos_logo_layers.json, taken from Phaistos's logos3.json): the letter's edge in six planes behind
 #     it, the bowl, the stem's sides in four planes and the stem standing proud of the bowl. The bowl and the stem are cut from the gold
 #     Phi that Ingenium carries now (its seal), so it keeps the gold she knows; the edge and the stem's sides are that gold, darker, as a
 #     metal's sides are. Its depths are half as deep again as Phaistos's own, so that the letter stands near the depth of Ingenium's own
@@ -111,7 +111,7 @@ def b64png(b64):
 
 # ---------------- Phaistos: the Carved Phi ----------------
 P = json.load(open(os.path.join(BI, "phaistos_mark.json"), encoding="utf-8"))
-logos = json.load(open(os.path.join(HERE, "..", "phaistos", "logos3.json"), encoding="utf-8"))
+logos = json.load(open(os.path.join(HERE, "phaistos_logo_layers.json"), encoding="utf-8"))   # 27 December 2026: Ingenium's own copy of the Phi's layers
 phi = logos["phi"]["layers"]
 edges = [l for l in phi if l.get("flat") and float(l["z"]) < 0]
 sides = [l for l in phi if l.get("flat") and float(l["z"]) > 0]

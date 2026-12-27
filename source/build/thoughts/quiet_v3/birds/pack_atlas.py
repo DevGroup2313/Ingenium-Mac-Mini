@@ -1,6 +1,6 @@
 """The rendered bird cells packed for the Quiet Screen (4.4).
 Each cell is cut to the bird (plus a pixel) and the cells are laid in rows. Two pictures are written, both grey, so that no pixel
-of either can be read as a colour, let alone purple (Phaistos's guard, phaistos/no_purple.py, checks every picture):
+of either can be read as a colour, let alone purple (Phaistos's guard, of which quiet_v3/no_purple.py is Ingenium's own copy, checks every picture):
   <kind>_c.webp   the bird's own lightness (its colours as grey) and how much of each pixel it covers
   <kind>_n.webp   four grey planes, one under another, at half the size: which way each pixel faces (across, then up, as seen),
                   how much of the sky reaches it, and how much of the bill's colour it has (the one colour of a white bird:
@@ -10,7 +10,7 @@ usage: pack_atlas.py <atlas_dir> <out_dir> <kind> [quality_c quality_n] [scale: 
 import sys, os, io, json
 import numpy as np
 from PIL import Image
-sys.path.insert(0, "/home/user/Ingenium-Mac-Mini/source/build/phaistos")
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")))   # quiet_v3/no_purple.py, Ingenium's own copy
 import no_purple
 d, out, kind = sys.argv[1:4]
 qc, qn = (int(sys.argv[4]), int(sys.argv[5])) if len(sys.argv) > 5 else (80, 76)

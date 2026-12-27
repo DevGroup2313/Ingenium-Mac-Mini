@@ -1,4 +1,8 @@
-"""No purple in Phaistos (28 November 2026).
+"""Ingenium's own copy (27 December 2026), for the Quiet Screen's picture tools (haiti/export_band.py, birds/pack_atlas.py): they keep
+every picture free of what Phaistos's purple guard would see, since Phaistos carries the Quiet Screen too. The guard itself is Phaistos's
+(its repository, source/make/no_purple.py); Ingenium never reads it from there.
+
+No purple in Phaistos (28 November 2026).
 
 Her words: "I don't want to see any purple inside of Phaistos, please take this seriously!"
 
