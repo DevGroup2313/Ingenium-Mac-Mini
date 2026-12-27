@@ -15,7 +15,7 @@ multiplied by the coverage; <tag>_dist.npy: metres from the eye) and writes, as 
 Each picture passes through the same curve: hable(x * 2.6 * expo) / hable(11.2), then ** (1 / 2.2), its exposure set so that
 the brightest land (its 99th percentile, the strongest channel) is 0.200 by night and 0.86 by day.
 
-No picture holds a pixel that Phaistos's purple guard (phaistos/no_purple.py) would see as purple: colours inside purple's
+No picture holds a pixel that Phaistos's purple guard (Ingenium's own copy, quiet_v3/no_purple.py) would see as purple: colours inside purple's
 hues are moved to its edges before encoding, and each JPEG is decoded and checked with the guard's own test; where JPEG's
 rounding carried a pixel back inside, that block is greyed a little and the picture encoded again. A JPEG the guard finds
 clean is kept as a JPEG by Phaistos (otherwise it would store it again as a much larger PNG)."""
@@ -24,9 +24,7 @@ import numpy as np
 from PIL import Image, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-for cand in (os.path.join(HERE, "..", "..", "..", "phaistos"), "/home/user/Ingenium-Mac-Mini/source/build/phaistos"):
-    if os.path.exists(os.path.join(cand, "no_purple.py")):
-        sys.path.insert(0, os.path.abspath(cand)); break
+sys.path.insert(0, os.path.abspath(os.path.join(HERE, "..")))   # quiet_v3/no_purple.py: Ingenium's own copy of the guard (27 December 2026)
 import no_purple
 
 PXD, AZ, FOOT = 45.5, 40.0, -0.75

@@ -23,6 +23,13 @@ page (`build/modules/r297.js`), so every conversation about Ingenium there carri
 - Nothing Chrome 83 lacks (no `Element.replaceChildren`, no `:has()`): the Fire tablet's web view (`rig/t_680_old_webview.js`).
 - The four repositories are public: no profile, document, plan or private note of hers in any of them; tests use invented people.
 - Never release a version number another branch has used, even without a build.
+- **Each app stands on its own** (her words, 27 December 2026: "I want my apps to not have any dependencies on any other apps, not even
+  the ones that I make. Everything should always be optional and the apps be self sustained."). Ingenium needs no other app to open,
+  run, build or update; the apps it carries are copies, and it works in full without them. Phaistos is no longer built from this
+  repository: its tools moved that day to Phaistos-Mac (`source/make`, with its notes and its own checks), and Ingenium keeps its own
+  copies of the three things it took from them (`build/vendor/three.min.js`, `build/apps/phaistos_logo_layers.json`,
+  `build/thoughts/quiet_v3/no_purple.py`). A check
+  of another app lives in that app's own repository. The whole rule is in CLAUDE.md at the top of each repository.
 
 ## The sources
 

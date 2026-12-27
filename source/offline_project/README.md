@@ -1,5 +1,14 @@
 # The Offline Project: how Carpe Diem 1052 and The Forge 631 were made
 
+**27 December 2026: Carpe Diem's and The Forge's scripts moved to their own repositories.** At the owner's rule that each app stands
+on its own ("I want my apps to not have any dependencies on any other apps, not even the ones that I make"), Carpe Diem's passes 1052
+to 1058, with the French layer of 1052's studio, are now in Carpe Diem's repository (Carpe-Diem-Gift, `source`), and The Forge's
+passes 631 to 656 in The Forge's (Forge-Mac, `source/passes`), each app with its own copies of the helpers they shared
+(`forge_fit.py`, `mac_start_check.py`, `no_build_dates.py`, `shared_swap.py` and `shared_prev_61` to `64`). This page stays as the record
+it was; the paths it names below are where those scripts were. Two things stay here, because Ingenium's own build uses them:
+`forge_demo` (the recipe Ingenium's app library uses for its demonstration of The Forge, `build/apps/demos/make_demos.py`, and its check
+`rig/t_677_demos_expect.py`) and `master_demo` (the Offline Project's site and its Author Studio).
+
 This folder keeps the build scripts behind Carpe Diem 1052 (both demo editions) and The Forge 631, written on
 17 and 18 October 2026. It is a record and a handoff note for whoever works on the owner's master copy of Carpe Diem
 next. No app loads anything from here. Each app carries everything it needs inside its own page.

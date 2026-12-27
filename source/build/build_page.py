@@ -2551,14 +2551,15 @@ def _modtext(m):
             sys.exit("modules/r357.js: its place for the reading keys is not there once")
         t = t.replace("/*ING_READING_KEYS*/[]", _reading_keys_js(), 1)
     return t
-# ---- R443 (Ingenium 8.44, 9 December 2026): Opes's astrolabe in 3D. three.js r128 (MIT licence, kept whole with its notice) is the copy
-#      Phaistos has carried since its 3.8 (phaistos/vendor/three.min.js); the page carries it once, just before r443, and make_phaistos.py
-#      no longer adds a second. The astrolabe's pictures: the globe's lands (opes/land.png, Natural Earth 1:110m land, public domain) and
+# ---- R443 (Ingenium 8.44, 9 December 2026): Opes's astrolabe in 3D. three.js r128 (MIT licence, kept whole with its notice), the same
+#      copy Phaistos has carried since its 3.8; the page carries it once, just before r443. Since 27 December 2026 (her rule that each app
+#      stands on its own) Ingenium reads its own copy, vendor/three.min.js, and no longer Phaistos's folder, which moved to Phaistos's own
+#      repository. The astrolabe's pictures: the globe's lands (opes/land.png, Natural Earth 1:110m land, public domain) and
 #      Ingenium's seal by day and by night (its own icons, icons/apple_touch_*.png); Phaistos puts its Phi in place of the seal ----
 def _three_block():
-    three = open(os.path.join(HERE, "phaistos", "vendor", "three.min.js"), encoding="utf-8").read()
+    three = open(os.path.join(HERE, "vendor", "three.min.js"), encoding="utf-8").read()
     if "SPDX-License-Identifier: MIT" not in three[:400] or 'const e="128"' not in three[:3000]:
-        sys.exit("phaistos/vendor/three.min.js: not three.js r128 with its licence notice")
+        sys.exit("vendor/three.min.js: not three.js r128 with its licence notice")
     return '<script id="ing-three">' + three.replace("</script", "<\\/script") + "</script>"
 def _opes_pics_js():
     import base64 as _b64
