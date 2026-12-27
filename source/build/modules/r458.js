@@ -17,8 +17,8 @@ body[data-theme="night"]{--ipg-gold:#e0bb63;--ipg-slate:#b9c6d8;--ipg-soft:#d4ce
   background:linear-gradient(#ffffff,#f6f2fb);box-shadow:0 16px 36px rgba(36,28,51,.20),0 3px 8px rgba(36,28,51,.12),inset 0 1px 0 #fff}
 #ipgBar[hidden]{display:none}
 #ipgLook{flex-direction:column;align-items:stretch;padding:10px 12px}
-.ipg-what{margin:0 8px 0 4px;font:600 12px/1.2 inherit;color:#4b4258;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ipg-k{margin:3px;padding:6px 11px;border:0;border-radius:11px;font:600 13px/1.2 inherit;color:#241c33;cursor:pointer;background:linear-gradient(#ffffff,#f4f0f9);
+.ipg-what{margin:0 6px 0 4px;font:600 12px/1.2 inherit;color:#4b4258;max-width:168px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ipg-k{margin:3px 2px;padding:6px 9px;border:0;border-radius:11px;font:600 13px/1.2 inherit;color:#241c33;cursor:pointer;background:linear-gradient(#ffffff,#f4f0f9);
   box-shadow:0 2px 0 rgba(36,28,51,.10),0 3px 8px rgba(36,28,51,.08),inset 0 1px 0 #fff;transition:transform .12s ease,box-shadow .12s ease}
 .ipg-k:hover{transform:translateY(-2px);box-shadow:0 4px 0 rgba(36,28,51,.08),0 9px 18px rgba(36,28,51,.14),inset 0 1px 0 #fff}
 .ipg-k:active{transform:translateY(1px);box-shadow:inset 0 2px 5px rgba(36,28,51,.18)}
@@ -177,7 +177,7 @@ function lookOpen(el){lookClose();var cur={size:el.getAttribute("data-ipg-size")
       b.addEventListener("click",function(ev){ev.preventDefault();ev.stopPropagation();var next=clone(cur);next[row[0]]=c[0];var v=view();did(Object.assign({t:"look",path:pathOf(el,v),sig:sig(el),style:next},about(el,"New look")),"Look of "+name(el),"Look changed.");lookOpen(el);});r.appendChild(b);});
     box.appendChild(r);});
   D.body.appendChild(box);S.look=box;var lim=right();box.style.maxWidth=Math.max(240,lim-24)+"px";var r=S.bar?S.bar.getBoundingClientRect():el.getBoundingClientRect();
-  box.style.top=Math.round(Math.min(W.innerHeight-box.offsetHeight-8,r.bottom+8))+"px";box.style.left=Math.round(Math.max(8,Math.min(lim-box.offsetWidth-12,r.left)))+"px";}
+  /* below the bar where there is room, else above it, so it never covers the bar's keys */var hgt=box.offsetHeight,below=r.bottom+8,above=r.top-hgt-8;box.style.top=Math.round(below+hgt<=W.innerHeight-8?below:(above>=8?above:Math.max(8,W.innerHeight-hgt-8)))+"px";box.style.left=Math.round(Math.max(8,Math.min(lim-box.offsetWidth-12,r.left)))+"px";}
 /* on and off: the studio docks at the right, so Ingenium stays in view beside it */
 function onMove(e){if(!S.on)return;var pop=D.getElementById("auPop");if(pop&&!pop.hidden)return;if(D.activeElement&&D.activeElement.getAttribute&&D.activeElement.getAttribute("contenteditable"))return;lift(part(e.target));}
 function onClick(e){if(!S.on)return;if(e.target.closest&&e.target.closest("#ipgBar,#ipgLook,#ingAuthor,#auPop,[contenteditable]"))return;var p=part(e.target),v=view();

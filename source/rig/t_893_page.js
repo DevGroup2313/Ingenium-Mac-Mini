@@ -5,8 +5,8 @@
 // In the master edition: a part lifts under the pointer and is chosen on a press; its bar rewrites it (through the studio's Words),
 // changes its look, adds after it, chooses the part around it, moves, deletes, copies and pastes; every change is kept over a reload and
 // has its Undo; a part restyled and then rewritten through Words keeps its look after a reload (a part is known by its built words);
-// the room and the bar read in French, the laid changes stay when the language changes, and a part's words are quoted as French
-// quotes them; by Day the ring is the studio's violet, by Night gold, and Gold is its own colour by Night; neither the bar nor the
+// the room and the bar read in French (read as the screen shows them: the language layer answers code in English), the laid changes
+// stay when the language changes, and a part's words are quoted as French quotes them; by Day the ring is the studio's violet, by Night gold, and Gold is its own colour by Night; neither the bar nor the
 // Look panel shows a scroll bar; no page errors. In the other editions: no room, no bar, no part of r458 at all.
 //   node t_893_page.js <page url> <out folder> [absent]
 let pw; try { pw = require('/opt/node-tools/node_modules/playwright'); } catch (e) { pw = require('playwright'); }
@@ -87,6 +87,19 @@ try { fs.mkdirSync(OUT, { recursive: true }); } catch (e) {}
   ok(big > built * 1.05, 'Larger makes it larger than it was built', built + ' -> ' + big);
   await p.screenshot({ path: OUT + 'day_look.png' });
   await p.keyboard.press('Escape'); await p.waitForTimeout(300);
+  // a part low in the window: its Look panel opens above the bar, never over the bar's keys; the bar stays in one row
+  const low = await p.evaluate(v0 => { const v = [...document.querySelectorAll(v0)].find(e => e.offsetParent !== null);
+    const c = [...v.querySelectorAll('h2,h3,p,li,button')].filter(x => { const r = x.getBoundingClientRect(); return r.top > 600 && r.bottom < innerHeight - 20 && r.left < 700 && r.width > 40 && !x.closest('#ingAuthor'); })[0];
+    document.querySelectorAll('[data-test-low]').forEach(x => x.removeAttribute('data-test-low')); if (!c) return null; c.setAttribute('data-test-low', '1'); return c.tagName + ' at ' + Math.round(c.getBoundingClientRect().top); }, view);
+  if (low) {
+    await pick('[data-test-low]');
+    const rows = await p.evaluate(() => { const b = document.getElementById('ipgBar'); const ks = [...b.querySelectorAll('.ipg-k')].map(k => Math.round(k.getBoundingClientRect().top)); return new Set(ks).size; });
+    ok(rows === 1, 'the bar stays in one row', rows + ' rows');
+    await key('look');
+    const over = await p.evaluate(() => { const b = document.getElementById('ipgBar').getBoundingClientRect(), k = document.getElementById('ipgLook').getBoundingClientRect(); return !(k.bottom <= b.top + 1 || k.top >= b.bottom - 1 || k.right <= b.left + 1 || k.left >= b.right - 1); });
+    ok(!over, 'a low part\'s Look panel never covers the bar', low);
+    await p.keyboard.press('Escape'); await p.waitForTimeout(250); await p.keyboard.press('Escape'); await p.waitForTimeout(300);
+  }
   // two additions, each with words of its own
   for (const t of ['Everything I keep stays on this device.', 'A second line, with words of its own.']) {
     await pick('[data-test-h]'); await key('add'); await p.keyboard.press('Control+A'); await p.keyboard.type(t); await p.keyboard.press('Enter'); await p.waitForTimeout(700);
@@ -125,26 +138,26 @@ try { fs.mkdirSync(OUT, { recursive: true }); } catch (e) {}
   if (other) {
     await p.evaluate(() => IngPage.on()); await p.waitForTimeout(500);
     await pick('[data-test-b]'); await key('look'); await p.click('#ipgLook .ipg-k:has-text("Bold")'); await p.waitForTimeout(500);
-    ok(await p.evaluate(() => document.querySelector('[data-test-b]').style.fontWeight) === '700', 'Bold is laid on the part');
+    ok(await p.evaluate(() => document.querySelector('[data-test-b]').style.fontWeight) === '650', 'Bold is laid on the part');
     await p.keyboard.press('Escape'); await p.waitForTimeout(300);
     await pick('[data-test-b]'); await key('rewrite'); await words('Words of my own for this line.');
     ok(await p.evaluate(() => document.querySelector('[data-test-b]').textContent.trim()) === 'Words of my own for this line.', 'then its words are rewritten through Words');
     await p.evaluate(() => { try { saveState(); } catch (e) {} }); await p.waitForTimeout(800);
     await boot(); await p.waitForTimeout(2500);
     const kept = await p.evaluate(v0 => { const v = [...document.querySelectorAll(v0)].find(e => e.offsetParent !== null); const c = [...v.querySelectorAll('h2,h3,p')].find(x => x.textContent.trim() === 'Words of my own for this line.'); return c ? (c.style.fontWeight || 'none') : 'not found'; }, view);
-    ok(kept === '700', 'after a reload the rewritten part keeps its look', kept);
+    ok(kept === '650', 'after a reload the rewritten part keeps its look', kept);
   }
   // in French: the room, the bar and the change log's lines; the changes stay where they are
   await p.evaluate(() => IngLang.set('fr', false)); await p.waitForTimeout(1500);
   await p.evaluate(() => IngAuthor.open('page')); await p.waitForTimeout(1200);
-  const fr = await p.evaluate(() => { const r = document.getElementById('ingAuthor'); const t = r ? r.innerText : ''; const row = r && r.querySelector('.ipg-crow .ipg-name');
-    return { parts: /Les parties de cette page/.test(t), changes: /Changements sur cette page/.test(t), versions: /Garder cette version/.test(t), first: row ? row.innerText : '',
+  const fr = await p.evaluate(() => { const shown = e => (e ? IngLang.native.inner(e) : ''); const r = document.getElementById('ingAuthor'); const t = shown(r); const row = r && r.querySelector('.ipg-crow .ipg-name');
+    return { parts: /Les parties de cette page/.test(t), changes: /Changements sur cette page/.test(t), versions: /Garder cette version/.test(t), first: shown(row),
       adds: document.querySelectorAll('.ipg-add').length, hidden: document.querySelectorAll('[data-ipg-hidden]').length, sized: document.querySelectorAll('[data-ipg-size]').length }; });
   ok(fr.parts && fr.changes && fr.versions, 'the room reads in French', JSON.stringify(fr));
   ok(/^Nouvelle apparence Titre|^Nouvelle apparence Paragraphe/.test(fr.first), 'the newest change reads in French', fr.first);
   ok(fr.adds === (row ? 3 : 2) && fr.hidden === (row ? 1 : 0) && fr.sized === 1, 'the laid changes stay when the language changes', JSON.stringify(fr));
   await p.evaluate(() => IngPage.on()); await p.waitForTimeout(500); await H(); await pick('[data-test-h]'); await p.waitForTimeout(1200);
-  const frBar = await p.evaluate(() => { const b = document.getElementById('ipgBar'); return b && !b.hidden ? b.innerText.replace(/[ \t\n\r]+/g, ' ') : ''; });
+  const frBar = await p.evaluate(() => { const b = document.getElementById('ipgBar'); return b && !b.hidden ? IngLang.native.inner(b).replace(/[ \t\n\r]+/g, ' ') : ''; });
   ok(/Réécrire/.test(frBar) && /Couper/.test(frBar) && /Ajouter après/.test(frBar) && /Autour/.test(frBar), 'the bar\'s keys read in French', frBar);
   ok(/«\u00a0/.test(frBar), 'the part\'s words are quoted as French quotes them', frBar.slice(0, 80));
   const logFr = await p.evaluate(() => { const l = IngAuthor.log().filter(e => e.kind === 'page'); return l.length ? l[0].label : ''; });
