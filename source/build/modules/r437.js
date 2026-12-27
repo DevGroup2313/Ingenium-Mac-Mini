@@ -28,9 +28,11 @@ function label(d,s){var l=d.querySelector('.grp-label[data-r437="'+s.name+'"]');
 function put(x,after){if(after.nextElementSibling!==x)after.parentNode.insertBefore(x,after.nextSibling);return x;}
 /* Studio's own pages first (Vesta after the Browser), then each pair under its label */
 function arrange(){var d=dock();if(!d||phx())return false;var st=studio(d);if(!st)return false;st.setAttribute("data-r437-studio","1");
-  var br=key(d,"browser"),ve=key(d,"focus"),after=null;
-  if(br&&ve)put(ve,br);
-  after=ve||br;if(!after||after.parentNode!==st.parentNode)return false;
+  /* 8.94: The web (modules/r428.js, her words: "Under Studio") stands just under Studio's keys: Vesta stays in Studio, after Code; then
+     The web, the Browser and Clavis's key (modules/r430.js); the pairs after them. Without The web's label, the Browser as before */
+  var br=key(d,"browser"),ve=key(d,"focus"),cd=key(d,"code")||key(d,"chat"),web=d.querySelector('.grp-label[data-web]'),en=key(d,"engine"),after=null;
+  if(ve&&cd)put(ve,cd);after=ve||cd||br;
+  if(web&&br){after=put(web,after);after=put(br,after);if(en)after=put(en,after);}else if(br&&after!==br)after=put(br,after);if(!after||after.parentNode!==st.parentNode)return false;
   SETS.forEach(function(s){var ks=s.pages.map(function(p){return key(d,p);}).filter(Boolean);var l=label(d,s);
     if(!ks.length){if(l.parentNode)l.parentNode.removeChild(l);return;}
     after=put(l,after);ks.forEach(function(k){after=put(k,after);});
