@@ -29,7 +29,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import no_purple as NP  # noqa: E402
 import send_gold as SG  # noqa: E402  (3.56: the medallions in the Send key's gold)
-VERSION = "3.86"  # (3.20 withdrawn) the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
+VERSION = "3.87"  # (3.20 withdrawn) the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
 LEDE = "Your quiet place on this device to talk, write code and choose the minds that help you."
 # (the lettering a neutral charcoal: a brown-black turned olive by night on the large dark surfaces it also coloured)
 INK, INK2, INK3, SHADE = "#252525", "#555452", "#625f5b", "60,50,30"  # 3.76: INK3 deeper (#868480 read 3.7 to 1 on white; #625f5b reads 6.35), so that every small grey word by Day reads
@@ -1412,6 +1412,12 @@ def build(gift, out, key="phi", log=print):
             sys.exit("make_phaistos.py: %s is named in the app (%r); Phaistos carries nothing of hers"
                      % (w, src[max(0, hit.start() - 60):hit.start() + 40]))
     s = street(s, log)
+    # 3.87: the heads of Mentes, Concordia, the Guide and Settings stand before their cities, their keys folded into one corner key, and
+    # each carries the instrument chosen of three of Phaistos's own, drawn live (heads/heads_build.py); put in before the checks below, so
+    # that their words, colours and pictures are checked as the rest of the page is
+    sys.path.insert(0, os.path.join(HERE, "heads"))
+    import heads_build   # noqa: E402
+    s = heads_build.heads_into(s, os.path.join(HERE, "pool.js"), log)
     gl = quiet_check(s)
     if gl:
         for what, at in gl[:20]:
