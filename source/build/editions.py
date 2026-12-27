@@ -76,6 +76,7 @@ def skip_modules(ed):
     if ed != "full":
         out |= {"r381.js"}  # 7.83: the full edition's check and error list for Troubleshoot (its own room in Settings)
     out |= {"r353.js"}  # 7.62: the Author Studio raised, the master's alone, as the studio is
+    out |= {"r458.js"}  # 8.93: The page, the Author Studio's room for the page itself, the master's alone, as the studio is
     out |= {"r246.js"}  # 6.48: the Offline Project made from her apps in Fabrica, the master's alone (it gathers her four apps)
     out |= {"r268.js"}  # 6.77: the demonstrations the master edition carries for it (her apps' demos), the master's alone
     out |= {"r420.js"}  # 8.11: every edition of her apps made in Fabrica, from the recipes the master edition alone carries

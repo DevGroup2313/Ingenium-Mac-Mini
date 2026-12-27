@@ -159,10 +159,10 @@ var PEN=svg('<path d="M4 20l4.2-1 10.6-10.6a2.1 2.1 0 0 0-3-3L5.2 16 4 20z"/><pa
 
 /* ---------- the store: state.author, in the desk ---------- */
 function A(){var s=W.state;if(!s)return null;var a=s.author;if(!a||typeof a!=="object")a=s.author={};
-  if(!Array.isArray(a.words))a.words=[];if(!a.names||typeof a.names!=="object")a.names={};if(!a.look||typeof a.look!=="object")a.look={};if(!Array.isArray(a.log))a.log=[];if(!a.side||typeof a.side!=="object")a.side={};a.v=1;return a;}
+  if(!Array.isArray(a.words))a.words=[];if(!a.names||typeof a.names!=="object")a.names={};if(!a.look||typeof a.look!=="object")a.look={};if(!Array.isArray(a.log))a.log=[];if(!a.side||typeof a.side!=="object")a.side={};if(!Array.isArray(a.page))a.page=[];a.v=1;return a;}
 var kept=0;
 function save(){try{W.saveState();}catch(e){}kept++;var k=$("auKept");if(k){k.classList.add("flash");setTimeout(function(){k.classList.remove("flash");},700);paintKept();}}
-function count(){var a=A();if(!a)return 0;var n=a.words.length+Object.keys(a.look).length+sideCount(a);Object.keys(a.names).forEach(function(p){n+=Object.keys(a.names[p]||{}).length;});return n;}
+function count(){var a=A();if(!a)return 0;var n=a.words.length+Object.keys(a.look).length+sideCount(a)+(a.page||[]).length;Object.keys(a.names).forEach(function(p){n+=Object.keys(a.names[p]||{}).length;});return n;}
 function paintKept(){var k=$("auKept");if(!k)return;var n=count();k.querySelector("b").textContent=n?"All changes kept · "+n+(n===1?" change":" changes"):"All changes kept";}
 /* every change goes into one log, each undoable: {id, at, kind, key, label, before, after, undone} */
 function log(kind,k,label,before,after){var a=A();if(!a)return;a.log.unshift({id:uid(),at:Date.now(),kind:kind,key:k,label:label,before:before===undefined?null:before,after:after===undefined?null:after});if(a.log.length>400)a.log.length=400;}
@@ -258,20 +258,21 @@ function undo(id){var a=A();if(!a)return;var e=a.log.filter(function(x){return x
   else if(e.kind==="look"){lookSet(e.key,e.before||"",true);}
   else if(e.kind==="lookall"){a.look=JSON.parse(JSON.stringify(e.before||{}));applyLook();}
   else if(e.kind==="side"){a.side=JSON.parse(JSON.stringify(e.before||{}));applySide();}
-  else if(e.kind==="reset"||e.kind==="import"){var b=e.before||{};a.words=b.words||[];a.names=b.names||{};a.look=b.look||{};a.side=b.side||{};if(W.state&&b.layers)W.state.layers=b.layers;if(b.appName!==undefined)appNameSet(b.appName||"",true);applyAll();}
+  else if(e.kind==="reset"||e.kind==="import"){var b=e.before||{};a.words=b.words||[];a.names=b.names||{};a.look=b.look||{};a.side=b.side||{};if(Array.isArray(b.page))a.page=b.page;if(W.state&&b.layers)W.state.layers=b.layers;if(b.appName!==undefined)appNameSet(b.appName||"",true);applyAll();if(W.IngPage)IngPage.sync();}
+  else if(e.kind==="page"){a.page=JSON.parse(JSON.stringify(e.before||[]));if(W.IngPage)IngPage.sync();}
   e.undone=Date.now();save();paintRoom();toast("Undone: "+e.label);}
-function snapshot(){var a=A();return {words:JSON.parse(JSON.stringify(a.words)),names:JSON.parse(JSON.stringify(a.names)),look:JSON.parse(JSON.stringify(a.look)),side:JSON.parse(JSON.stringify(a.side||{})),layers:W.state&&W.state.layers?JSON.parse(JSON.stringify(W.state.layers)):null,appName:(W.state&&W.state.appName)||""};}
-function exportAll(){var a=A();if(!a)return;var data={kind:"ingenium-author",v:1,made:new Date().toISOString(),version:(function(){try{return W.ING_VERSION||"";}catch(e){return "";}})(),author:{words:a.words,names:a.names,look:a.look,side:a.side||{}},appName:(W.state&&W.state.appName)||"",layers:(W.state&&W.state.layers)||null};
+function snapshot(){var a=A();return {words:JSON.parse(JSON.stringify(a.words)),names:JSON.parse(JSON.stringify(a.names)),look:JSON.parse(JSON.stringify(a.look)),side:JSON.parse(JSON.stringify(a.side||{})),page:JSON.parse(JSON.stringify(a.page||[])),layers:W.state&&W.state.layers?JSON.parse(JSON.stringify(W.state.layers)):null,appName:(W.state&&W.state.appName)||""};}
+function exportAll(){var a=A();if(!a)return;var data={kind:"ingenium-author",v:1,made:new Date().toISOString(),version:(function(){try{return W.ING_VERSION||"";}catch(e){return "";}})(),author:{words:a.words,names:a.names,look:a.look,side:a.side||{},page:a.page||[]},appName:(W.state&&W.state.appName)||"",layers:(W.state&&W.state.layers)||null};
   var text=JSON.stringify(data,null,1),d=new Date(),name="Ingenium author studio "+d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")+".json";
   try{if(typeof W.saveFileNative==="function"){Promise.resolve(W.saveFileNative(name,"application/json",text)).then(function(){toast("Exported: "+name);});return text;}}catch(e){}
   var l=mk("a");l.href=URL.createObjectURL(new Blob([text],{type:"application/json"}));l.download=name;D.body.appendChild(l);l.click();setTimeout(function(){URL.revokeObjectURL(l.href);l.remove();},4000);return text;}
 function importText(text){var d=null;try{d=JSON.parse(text);}catch(e){}if(!d||d.kind!=="ingenium-author"||!d.author){toast("This file is not an Author Studio export.");return false;}
-  var a=A(),before=snapshot();a.words=Array.isArray(d.author.words)?d.author.words.filter(function(w){return w&&w.from&&w.to;}):[];a.names=d.author.names&&typeof d.author.names==="object"?d.author.names:{};a.look=d.author.look&&typeof d.author.look==="object"?d.author.look:{};a.side=d.author.side&&typeof d.author.side==="object"?d.author.side:{};
+  var a=A(),before=snapshot();a.words=Array.isArray(d.author.words)?d.author.words.filter(function(w){return w&&w.from&&w.to;}):[];a.names=d.author.names&&typeof d.author.names==="object"?d.author.names:{};a.look=d.author.look&&typeof d.author.look==="object"?d.author.look:{};a.side=d.author.side&&typeof d.author.side==="object"?d.author.side:{};a.page=Array.isArray(d.author.page)?d.author.page:[];
   if(d.layers&&W.state)W.state.layers=d.layers;if(typeof d.appName==="string")appNameSet(d.appName,true);
-  log("import","all","Imported the studio's changes from a file ("+a.words.length+" words, "+Object.keys(a.names).length+" pages named, "+Object.keys(a.look).length+" looks)",before,null);applyAll();save();paintRoom();return true;}
+  log("import","all","Imported the studio's changes from a file ("+a.words.length+" words, "+Object.keys(a.names).length+" pages named, "+Object.keys(a.look).length+" looks)",before,null);applyAll();if(W.IngPage)IngPage.sync();save();paintRoom();return true;}
 function importAll(){var f=mk("input");f.type="file";f.accept=".json,application/json";f.style.display="none";D.body.appendChild(f);f.addEventListener("change",function(){var file=f.files&&f.files[0];f.remove();if(!file)return;
   var r=new FileReader();r.onload=function(){if(importText(String(r.result||"")))toast("Imported. Every change from the file is in place.");};r.readAsText(file);});f.click();}
-function resetAll(){var a=A();if(!a)return;var go=function(){var before=snapshot();a.words=[];a.names={};a.look={};a.side={};appNameSet("",true);log("reset","all","Reset all: Ingenium as it was built",before,null);applyAll();save();paintRoom();toast("Ingenium is as it was built. Undo is in the change log.");};
+function resetAll(){var a=A();if(!a)return;var go=function(){var before=snapshot();a.words=[];a.names={};a.look={};a.side={};a.page=[];appNameSet("",true);log("reset","all","Reset all: Ingenium as it was built",before,null);applyAll();if(W.IngPage)IngPage.sync();save();paintRoom();toast("Ingenium is as it was built. Undo is in the change log.");};
   try{if(W.ingConfirm){Promise.resolve(W.ingConfirm("Reset all of the studio's changes? Every rewritten word, name and look goes back to how Ingenium was built. Your layers stay. The change log keeps the reset, and Undo brings it all back.",null,{yes:"Reset all",no:"Keep them"})).then(function(ok){if(ok)go();});return;}}catch(e){}
   if(W.confirm("Reset all of the studio's changes? Undo in the change log brings them back."))go();}
 function applyAll(){try{applyLook();}catch(e){}try{applyNames();}catch(e){}try{applySide();}catch(e){}try{applyWords();}catch(e){}try{if(W.IngWorkshop&&IngWorkshop.apply)IngWorkshop.apply();}catch(e){}}
@@ -329,6 +330,7 @@ function paintSide(body){var a=A(),sd=a.side||{},hid=sd.hidden||[];
 var ROOMS=[
   {k:"trouble",t:"Troubleshoot",i:svg('<path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17v3h3l5.2-5.2a4 4 0 0 0 5.3-5.3l-2.4 2.4-2.6-.6-.6-2.6z"/>'),h:"Troubleshoot",s:"Find what is wrong, see why, and fix it with a model, one step at a time. Every check runs on this device; nothing leaves it unless you hand it to a model you chose."},   /* 7.42 (r329) */
   {k:"editor",t:"The Editor",i:svg('<path d="M4 7h16M4 12h10M4 17h7"/><circle cx="18" cy="16" r="3"/>'),h:"The Editor",s:"Where to begin: choose what you are changing, and the Editor hands you the room that changes it."},
+  {k:"page",t:"The page",i:svg('<rect x="4" y="3.5" width="12" height="15" rx="2"/><path d="M7.5 8h5M7.5 11h3"/><path d="M13.5 13.5l6.5 2.6-2.8 1-1 2.8z"/>'),h:"The page",s:"Lift any part of Ingenium, choose it, and rewrite, copy, move, add or restyle it, right on the page. Every change is kept, with its Undo."},
   {k:"words",t:"Words",i:svg('<path d="M5 6h14M9 6v12M15 10h4M17 10v8"/>'),h:"Words",s:"Every word Ingenium says is yours to change. Press words on the page and rewrite them, or find them here; restoring always brings back the words it was built with."},
   {k:"names",t:"Names",i:svg('<path d="M20 12l-8 8-8-8V4h8z"/><circle cx="8.5" cy="8.5" r="1.5"/>'),h:"Names",s:"Ingenium's own name, and each page's name in the side bar, its title and the line under it."},
   {k:"side",t:"Side bar",i:svg('<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M9 4.5v15M5.8 8.5h1.4M5.8 11.5h1.4M5.8 14.5h1.4"/>'),h:"Side bar",s:"The order of the pages in the side bar, and which of them it shows. Home and Settings always stay."},
@@ -350,7 +352,7 @@ function build(){if($("ingAuthor"))return $("ingAuthor");var r=mk("div");r.id="i
   var body=mk("div","au-room-body");body.id="auRoom";pane.appendChild(body);shell.appendChild(rail);shell.appendChild(pane);r.appendChild(shell);
   /* what the Workshop held (Check Ingenium, Errors, Your layers, Your page) lives in its own room, whole */
   var hold=mk("div");hold.id="auChecksHold";hold.hidden=true;r.appendChild(hold);
-  r.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("auPop").hidden){return;}if(e.key==="Escape"&&!PICK){e.preventDefault();close();}});
+  r.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("auPop").hidden){return;}if(e.key==="Escape"&&W.IngPage&&IngPage.escape()){e.preventDefault();return;}if(e.key==="Escape"&&!PICK){e.preventDefault();close();}});
   D.body.appendChild(r);
   var pop=mk("div");pop.id="auPop";pop.hidden=true;pop.setAttribute("role","dialog");pop.setAttribute("aria-label","Rewrite these words");D.body.appendChild(pop);
   var hi=mk("div");hi.id="auHi";D.body.appendChild(hi);
@@ -363,7 +365,7 @@ function railTips(){var r=$("ingAuthor");if(!r)return;var narrow=r.classList.con
 try{var MQ=W.matchMedia("(max-width:820px)");if(MQ.addEventListener)MQ.addEventListener("change",railTips);else if(MQ.addListener)MQ.addListener(railTips);}catch(e){}
 function setDock(on){var r=build();r.classList.toggle("au-dock",!!on);D.documentElement.classList.toggle("au-docked",!!on);var k=$("auDockKey");if(k)k.textContent=on?"The whole studio":"Show Ingenium beside";railTips();}
 function open(rm){var r=build();if(rm)CUR=rm;r.hidden=false;railTips();D.documentElement.classList.add("au-open");room(CUR);paintKept();try{setTimeout(function(){var b=$("auR-"+CUR);if(b)b.focus();},30);}catch(e){}}
-function close(){pickMode(false);var r=$("ingAuthor");if(!r)return;r.hidden=true;setDock(false);D.documentElement.classList.remove("au-open");popClose();putBack();}
+function close(){pickMode(false);try{if(W.IngPage)IngPage.off();}catch(e){}var r=$("ingAuthor");if(!r)return;r.hidden=true;setDock(false);D.documentElement.classList.remove("au-open");popClose();putBack();}
 /* the Workshop's body (modules/r226.js paints it by its id, wherever it is) */
 /* the Workshop's own styles were written under #wsStudio (its room of Settings): the same rules are given to the studio's Checks room */
 function wsStyles(){if($("r236-ws"))return;var css="";["r226-css","r227-css"].forEach(function(id){var st=$(id);if(st)css+=st.textContent.replace(/#wsStudio\b/g,"#auChecks")+"\n";});if(!css)return;var s=mk("style");s.id="r236-ws";s.textContent=css;D.head.appendChild(s);}
@@ -377,7 +379,7 @@ function room(k){CUR=k;var R=ROOMS.filter(function(x){return x.k===k;})[0]||ROOM
 function counts(){var a=A();if(!a)return;var n={words:a.words.length,names:Object.keys(a.names).reduce(function(s,p){return s+Object.keys(a.names[p]).length;},0)+((W.state&&W.state.appName)?1:0),look:Object.keys(a.look).length,side:sideCount(a),log:a.log.filter(function(e){return !e.undone;}).length};
   Object.keys(n).forEach(function(k){var e=$("auN-"+k);if(e)e.textContent=n[k]?String(n[k]):"";});}
 function paintRoom(){var body=$("auRoom");if(!body)return;putBack();body.innerHTML="";counts();paintKept();
-  if(CUR==="trouble"){if(W.IngTrouble)IngTrouble.paint(body);else CUR="editor";}if(CUR==="editor")paintEditor(body);else if(CUR==="words")paintWords(body);else if(CUR==="names")paintNames(body);else if(CUR==="side")paintSide(body);else if(CUR==="look")paintLook(body);else if(CUR==="checks")takeChecks(body);else if(CUR==="log")paintLog(body);}
+  if(CUR==="trouble"){if(W.IngTrouble)IngTrouble.paint(body);else CUR="editor";}if(CUR==="page"){if(W.IngPage)IngPage.paint(body);else CUR="editor";}if(CUR==="editor")paintEditor(body);else if(CUR==="words")paintWords(body);else if(CUR==="names")paintNames(body);else if(CUR==="side")paintSide(body);else if(CUR==="look")paintLook(body);else if(CUR==="checks")takeChecks(body);else if(CUR==="log")paintLog(body);}
 function card(title,lede){var c=mk("div","au-card");if(title)c.appendChild(mk("h3",null,title));if(lede)c.appendChild(mk("p",null,lede));return c;}
 function paintEditor(body){var c=card("What are you changing","Choose the kind of change, and the Editor opens the room that makes it. Every room is also in the rail on the left, so when you know where to go, go straight there.");
   var g=mk("div","au-kinds");[["words","The words it says","Every sentence Ingenium speaks: its pages, its keys, its help. Press them on the page, or find them."],["names","Its names","Ingenium's own name, and the name of each page, its title and its first line."],["side","Its side bar","The order of its pages in each group, and which of them the side bar shows."],
@@ -428,7 +430,7 @@ function onClick(e){if(!PICK)return;if(e.target&&e.target.closest&&e.target.clos
   var t=target(e.clientX,e.clientY);if(!t)return;var o=ORIG.get(t.n),now=clean(t.n.nodeValue),from=o?clean(o.raw):now;popOpen(from,scopeOf(t.el),t.el,from!==now?now:"");}
 function onKey(e){if(e.key==="Escape"&&PICK&&$("auPop").hidden){e.preventDefault();pickMode(false);}}
 function swallow(e){if(!PICK)return;if(e.target&&e.target.closest&&e.target.closest("#ingAuthor,#auPop,#auPickBar"))return;e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();}
-function pickMode(on){on=!!on;if(on===PICK)return;PICK=on;var bar=$("auPickBar"),hi=$("auHi");build();
+function pickMode(on){on=!!on;if(on===PICK)return;if(on){try{if(W.IngPage)IngPage.off();}catch(e){}}PICK=on;var bar=$("auPickBar"),hi=$("auHi");build();
   if(on){setDock(true);D.documentElement.classList.add("au-picking");$("auPickBar").hidden=false;D.addEventListener("mousemove",onMove,true);D.addEventListener("click",onClick,true);D.addEventListener("mousedown",swallow,true);D.addEventListener("mouseup",swallow,true);D.addEventListener("keydown",onKey,true);}
   else{D.documentElement.classList.remove("au-picking");if(bar)bar.hidden=true;if(hi)hi.style.display="none";D.removeEventListener("mousemove",onMove,true);D.removeEventListener("click",onClick,true);D.removeEventListener("mousedown",swallow,true);D.removeEventListener("mouseup",swallow,true);D.removeEventListener("keydown",onKey,true);}}
 function popOpen(from,scope,el,cur){var p=$("auPop")||(build(),$("auPop"));p.innerHTML="";var a=A(),ex=a.words.filter(function(w){return w.from===from&&(w.scope===scope||w.scope==="all");})[0];
@@ -459,7 +461,14 @@ if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",boot);else boo
 (function later(){var n=0;(function wait(){boot();if(W.__ingReady===true){setTimeout(boot,800);setTimeout(applyAll,2500);return;}if(++n<400)setTimeout(wait,500);})();})();
 W.IngAuthor={open:open,close:close,room:function(k){open(k);},pick:pickMode,dock:setDock,
   words:{set:wordsSet,list:function(){var a=A();return a?a.words.slice():[];},apply:applyWords},names:{set:nameSet,app:appNameSet,apply:applyNames,built:builtOf},look:{set:lookSet,preset:lookPreset,apply:applyLook,css:function(){var a=A();return a?lookCss(a.look):"";}},
-  log:function(){var a=A();return a?a.log.slice():[];},undo:undo,exportAll:exportAll,importText:importText,resetAll:resetAll,applyAll:applyAll,count:count,scopeOf:scopeOf};
+  log:function(){var a=A();return a?a.log.slice():[];},undo:undo,
+  /* 8.93 (R458, The page): the studio parts The page uses */
+  _page:{A:A,save:save,log:function(label,before){log("page","",label,before,null);save();},repaint:function(){if(CUR==="page")paintRoom();},cur:function(){return CUR;},
+    isOpen:function(){var r=$("ingAuthor");return !!(r&&!r.hidden);},dock:setDock,pickOff:function(){pickMode(false);},snapshot:snapshot,
+    restore:function(b,label){var a=A();if(!a||!b)return;var before=snapshot();a.words=b.words||[];a.names=b.names||{};a.look=b.look||{};a.side=b.side||{};a.page=Array.isArray(b.page)?b.page:[];log("import","all",label,before,null);applyAll();save();if(W.IngPage)IngPage.sync();paintRoom();},
+    rewrite:function(el){if(!el)return false;var tw=D.createTreeWalker(el,NodeFilter.SHOW_TEXT,null,false),n=null,t;while((t=tw.nextNode())){if(clean(t.nodeValue)){n=t;break;}}if(!n)return false;
+      var o=ORIG.get(n),now=clean(n.nodeValue),from=o?clean(o.raw):now;popOpen(from,scopeOf(el),el,from!==now?now:"");return true;},
+    built:function(el){var s="";if(!el)return s;try{var tw=D.createTreeWalker(el,NodeFilter.SHOW_TEXT,null,false),t;while((t=tw.nextNode())){var o=ORIG.get(t);s+=o?o.raw:t.nodeValue;}}catch(e){return String(el.textContent||"");}return s;}},exportAll:exportAll,importText:importText,resetAll:resetAll,applyAll:applyAll,count:count,scopeOf:scopeOf};
 })();
 ;try{window.__ingParts["p236"]="running";}catch(_){}
 </script>

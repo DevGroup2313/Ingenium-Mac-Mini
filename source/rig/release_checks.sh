@@ -25,6 +25,7 @@ if [ "$WHAT" = master ]; then
   pair run t_626_guide "$U/ingenium.html" "$OUT/guide" master; run t_755_record "$U/ingenium.html"; wait
   pair run t_680_old_webview "$U/ingenium.html" "$OUT/old"; run t_765_clavis "$U/ingenium.html" "$OUT/clavis"; wait
   run t_891_words "$U/ingenium.html" --allow-740   # 8.91: nothing left in English in the seven languages (What is new, Home, Lector, Troubleshoot)
+  run t_893_page "$U/ingenium.html" "$OUT/page893"   # 8.93: The page, the Author Studio's room for the page itself, by Day, by Night and in French
 else
   E="$ROOT/editions"; EU="$U/editions"
   pair run t_627_editions "$OUT/ed" master="$U/ingenium.html" full="$EU/ingenium_full.html" gift="$EU/ingenium_gift.html" demo="$EU/ingenium_demo.html"
@@ -41,5 +42,7 @@ else
   TAG=_gift run t_888_rest_wakes "$EU/ingenium_gift.html" "$OUT/wakes_gift"   # 8.88: alone; the edition Phaistos is made from
   TAG=_full pair run t_891_words "$EU/ingenium_full.html"; TAG=_gift run t_891_words "$EU/ingenium_gift.html"; wait   # 8.91
   TAG=_demo run t_891_words "$EU/ingenium_demo.html"
+  TAG=_full pair run t_893_page "$EU/ingenium_full.html" "$OUT/page_full" absent; TAG=_gift run t_893_page "$EU/ingenium_gift.html" "$OUT/page_gift" absent; wait   # 8.93: the master's alone
+  TAG=_demo run t_893_page "$EU/ingenium_demo.html" "$OUT/page_demo" absent
 fi
 cat "$R"
