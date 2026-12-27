@@ -1035,13 +1035,18 @@ function head(HD, o) {
      wakes it where it was. Phaistos keeps its own rule: its heads move while they are seen (3.36, her answer: "Never rest") */
   function resting() { try { return !!(W.IngStill && W.IngStill.on()); } catch (e) { return false; } }
   function back() { if (!me.dead && api && shown()) wake(); }
+  /* 8.95, her answer (27 December 2026) to calming Opes's astrolabe, Vesta and the logo: "Yes, calm them" (her words of the same day:
+     "please also make sure that these new 3D animations and designs are not overheating my devices and making my fans go louder").
+     While it is only seen, the astrolabe draws at most 24 pictures a second, as Phaistos's cities do (20 on a screen that shows 60 a
+     second, 24 on one that shows 120); under the pointer, in a press or a drag, and while a part it set moving still turns, 30 as before. Each picture is the same: only fewer are drawn when nothing asks for more */
+  var HOT = 0;
   function loop(t) {
     if (!running) return; if (!live()) { pause(); return; }
     /* Phaistos: its heads move while they are seen (3.36); Ingenium: still after thirty seconds untouched, or at the app's rest; both
        still under Minimal */
     var keep = isPhx && MOT !== "minimal";
     if (!keep && resting() && api && !api.busy()) { rest(); try { W.IngStill.wake(back); } catch (e) {} return; }
-    if (t - lastDraw >= 1000 / 30 - 2) { lastDraw = t; draw(true); if (pace) pace.tick(t); placeLabel(); }
+    if (t - lastDraw >= (t - HOT < 1500 || (api && api.busy()) ? 1000 / 30 : 1000 / 24) - 2) { lastDraw = t; draw(true); if (pace) pace.tick(t); placeLabel(); }
     if (!keep && t > wakeUntil && api && !api.busy()) { rest(); return; }
     raf = requestAnimationFrame(loop);
   }
@@ -1074,13 +1079,13 @@ function head(HD, o) {
   function local(e) { var r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
   function pressRole(h) { return h && h.kind === "seal" && !isPhx ? "paper" : "keys"; }
   function hook() {
-    cv.addEventListener("pointerdown", function (e) { if (!api || (e.button != null && e.button !== 0)) return; ptrs[e.pointerId] = local(e); var n = Object.keys(ptrs).length;
+    cv.addEventListener("pointerdown", function (e) { HOT = performance.now(); if (!api || (e.button != null && e.button !== 0)) return; ptrs[e.pointerId] = local(e); var n = Object.keys(ptrs).length;
       if (n === 2) { var k = Object.keys(ptrs), a = ptrs[k[0]], b = ptrs[k[1]]; pinch0 = Math.hypot(a.x - b.x, a.y - b.y); zoom0 = api.zoomed(); api.cancel(now()); down = null; return; }
       var p = local(e), h = api.pick(p.x, p.y);
       down = { x: p.x, y: p.y, t: performance.now(), moved: false, lx: p.x, ly: p.y, lt: performance.now(), h: h };
       try { cv.setPointerCapture(e.pointerId); } catch (x) {}
       api.touch(); if (h) { api.press(h, now()); snd(pressRole(h)); } wake(); });
-    cv.addEventListener("pointermove", function (e) { if (!api) return; var p = local(e); if (ptrs[e.pointerId]) ptrs[e.pointerId] = p;
+    cv.addEventListener("pointermove", function (e) { HOT = performance.now(); if (!api) return; var p = local(e); if (ptrs[e.pointerId]) ptrs[e.pointerId] = p;
       var k = Object.keys(ptrs); if (k.length === 2 && pinch0) { var a = ptrs[k[0]], b = ptrs[k[1]], d = Math.hypot(a.x - b.x, a.y - b.y); api.zoom(zoom0 * pinch0 / Math.max(20, d)); wake(); return; }
       if (down) { var dx = p.x - down.lx, dy = p.y - down.ly, t = performance.now();
         if (!down.moved && Math.hypot(p.x - down.x, p.y - down.y) > 6) { down.moved = true; api.cancel(now()); api.grab(); cv.classList.add("dr"); showLabel(-1); api.hover(null); api.hoverSeal(false); hoverI = -1; hoverK = ""; }

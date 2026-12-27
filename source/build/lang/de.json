@@ -6301,7 +6301,9 @@
 "Everything is running, and its answers are written on this device.": "Alles läuft, und seine Antworten entstehen auf diesem Gerät.",
 "The side bar has a group of its own for the web: The web, just under Studio, holds the Browser and Clavis. Clavis's key opens the browser with Clavis's tab in front, and the group folds away as the others do.": "Die Seitenleiste hat eine eigene Gruppe für das Web: Das Web, direkt unter Studio, enthält den Browser und Clavis. Die Taste von Clavis öffnet den Browser mit dem Tab von Clavis vorn, und die Gruppe klappt sich ein wie die anderen.",
 "The side bar has a group of its own for the web: The web, just under Studio, holds the Browser, and folds away as the other groups do.": "Die Seitenleiste hat eine eigene Gruppe für das Web: Das Web, direkt unter Studio, enthält den Browser und klappt sich ein wie die anderen Gruppen.",
-"Home's third and fourth steps now read whole in each of the eight languages.": "Der dritte und der vierte Schritt der Startseite lesen sich jetzt in jeder der acht Sprachen vollständig."
+"Home's third and fourth steps now read whole in each of the eight languages.": "Der dritte und der vierte Schritt der Startseite lesen sich jetzt in jeder der acht Sprachen vollständig.",
+"In Troubleshoot, the line that lists your computers in your order now reads whole in each of the eight languages.": "In der Fehlerbehebung ist die Zeile, die deine Computer in deiner Reihenfolge auflistet, jetzt in jeder der acht Sprachen ganz zu lesen.",
+"While Opes's astrolabe is only looked at, it draws fewer pictures each second, 20 to 24 against 30, so your computer works less; under the pointer, in a press or a drag, and while a part still turns, it draws 30 as before.": "Solange das Astrolabium von Opes nur angesehen wird, zeichnet es weniger Bilder pro Sekunde, 20 bis 24 statt 30, sodass dein Computer weniger arbeitet; unter dem Zeiger, bei einem Druck oder Ziehen und solange sich ein Teil noch dreht, zeichnet es wie bisher 30."
 },
 "g": {
 "Status: {1}. The app needs its engine once before models can run.": "Status: {1}. Die App braucht ihre Engine einmal, bevor Modelle laufen können.",
@@ -6355,6 +6357,22 @@
 "{1} your password and your ten words. One more, kept somewhere else, makes being locked out very unlikely.": "{1} dein Passwort und deine zehn Wörter. Ein weiterer, anderswo aufbewahrt, macht es sehr unwahrscheinlich, dass du ausgesperrt wirst."
 },
 "p": [
+[
+"In your order: {r}.",
+"In deiner Reihenfolge: {r}."
+],
+[
+"{#}. {w}: on",
+"{#}. {w}: an"
+],
+[
+"{#}. {w}: looking",
+"{#}. {w}: sucht"
+],
+[
+"{#}. {w}: away",
+"{#}. {w}: weg"
+],
 [
 "© {#} {s}. All rights reserved.",
 "© {#} {s}. Alle Rechte vorbehalten."

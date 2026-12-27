@@ -66,7 +66,7 @@
     try { return JSON.parse(tcGet(e)); } catch (x) { return null; }
   }
   /* {w}: a person's own words in a line (a name they gave), kept exactly as written and never looked up */
-  var PH = { "#": "(\\d+(?:[.,:\\u00a0\\u202f]\\d+)*)", n: "(\\d{1,3}(?:,\\d{3})*(?:\\.\\d+)?|\\d+(?:\\.\\d+)?)", s: "(.+?)", w: "(.+?)", l: "(.+?)", q: "([\\u201c\"\\u2018'][^\\u201d\"\\u2019]*[\\u201d\"\\u2019'])", d: null, t: "(\\d{1,2}:\\d{2}(?:\\s?[AaPp]\\.?[Mm]\\.?)?|\\d{1,2}\\s?[AaPp]\\.?[Mm]\\.?)" };
+  var PH = { "#": "(\\d+(?:[.,:\\u00a0\\u202f]\\d+)*)", n: "(\\d{1,3}(?:,\\d{3})*(?:\\.\\d+)?|\\d+(?:\\.\\d+)?)", s: "(.+?)", w: "(.+?)", l: "(.+?)", r: "(.+?)", q: "([\\u201c\"\\u2018'][^\\u201d\"\\u2019]*[\\u201d\"\\u2019'])", d: null, t: "(\\d{1,2}:\\d{2}(?:\\s?[AaPp]\\.?[Mm]\\.?)?|\\d{1,2}\\s?[AaPp]\\.?[Mm]\\.?)" };
   function load(c) {
     DATA = null; X = {}; G = {}; GS = []; SK = {}; PB = {}; PS = {}; PA = []; CACHE = new Map(); MISS = {}; CXK = false; KXK = false;
     if (c === "en") return;
@@ -83,8 +83,8 @@
       var en = pr[0], to = pr[1];
       /* a line whose only changing parts are numbers is found at once by its shape */
       if (/^[^{}]*(?:\{[#n]\d*\}[^{}]*)+$/.test(en) && !/\d/.test(en.replace(/\{[#n]\d*\}/g, ""))) { SK[en.replace(/\{[#n]\d*\}/g, "\u0001")] = { en: en, to: to, names: (en.match(/\{[#n]\d*\}/g) || []) }; return; }
-      var names = [], rx = "^" + en.split(/(\{[#nsqdtwl]\d*\})/).map(function (part) {
-        var m = /^\{([#nsqdtwl])(\d*)\}$/.exec(part); if (!m) return esc(part);
+      var names = [], rx = "^" + en.split(/(\{[#nsqdtwlr]\d*\})/).map(function (part) {
+        var m = /^\{([#nsqdtwlr])(\d*)\}$/.exec(part); if (!m) return esc(part);
         names.push(part); return m[1] === "d" ? "(" + DATE_RX + ")" : PH[m[1]];
       }).join("") + "$";
       var o; try { o = { rx: new RegExp(rx), names: names, to: to }; } catch (e) { return; }
@@ -167,6 +167,14 @@
     }
     return items.slice(0, -1).join(", ") + " " + and + " " + items[items.length - 1];
   }
+  /* 8.95: {r}, parts the page joins by "; " (Troubleshoot's computers in your order: "1. Mac mini: on; 2. Studio: away"), each read as
+     a line of its own, its changing parts included, and joined as the language writes a semicolon (the file's "semi"; French puts a
+     no-break space before it). Only a pattern that says {r} reads its parts so: a name or a title in {s} is never read as the app's */
+  function parts(v) {
+    var sp = v.split("; ");
+    for (var i = 0; i < sp.length; i++) { var t = look(sp[i], 0); if (t != null) sp[i] = t; }
+    return sp.join((DATA && DATA.semi) || "; ");
+  }
   function fill(o, caps) {
     var out = o.to;
     o.names.forEach(function (nm, i) {
@@ -180,6 +188,7 @@
         if (tv == null && v.indexOf("; ") > 0) { var sp = v.split("; "), sk2 = false; for (var si = 0; si < sp.length; si++) { var sv = look(sp[si], 1); if (sv != null) { sp[si] = sv; sk2 = true; } } if (sk2) tv = sp.join("; "); }
         r = tv != null ? tv : v; }
       else if (k === "l") r = list(v);
+      else if (k === "r") r = parts(v);
       if (/\d\}$/.test(nm)) out = out.split(nm).join(r); else out = out.replace(nm, function () { return r; });
     });
     return out;

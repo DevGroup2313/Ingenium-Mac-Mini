@@ -31,7 +31,7 @@ WATCH = ["Lector", "Clavis", "Carpe Diem", "The Forge", "Forge", "Inkwell", "Lak
 # where the edition's page names them otherwise: until 8.39 the master's lines "Pair your Mac mini (and your other computers) ..." and
 # the like travelled, unseen, in the French and Kreyol of the full, gift and demo editions (editions._HER_DEVICES words them for others)
 OWNER = re.compile(r"\b[Yy]our (?:Mac mini|MacBook|HP laptop|Fire tablet)\b|on the HP laptop|Offline Project's apps")
-PH = re.compile(r"\{(?:[#nsqdtwl]\d*|\d+)\}")
+PH = re.compile(r"\{(?:[#nsqdtwlr]\d*|\d+)\}")
 
 
 def languages():

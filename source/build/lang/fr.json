@@ -6296,7 +6296,9 @@
 "Everything is running, and its answers are written on this device.": "Tout fonctionne, et ses réponses s’écrivent sur cet appareil.",
 "The side bar has a group of its own for the web: The web, just under Studio, holds the Browser and Clavis. Clavis's key opens the browser with Clavis's tab in front, and the group folds away as the others do.": "La barre latérale a un groupe à elle pour le Web : Le Web, juste sous Atelier, réunit Internet et Clavis. La touche de Clavis ouvre le navigateur avec l’onglet de Clavis devant, et le groupe se replie comme les autres.",
 "The side bar has a group of its own for the web: The web, just under Studio, holds the Browser, and folds away as the other groups do.": "La barre latérale a un groupe à elle pour le Web : Le Web, juste sous Atelier, réunit Internet et se replie comme les autres groupes.",
-"Home's third and fourth steps now read whole in each of the eight languages.": "Les troisième et quatrième étapes de l’Accueil se lisent désormais en entier dans chacune des huit langues."
+"Home's third and fourth steps now read whole in each of the eight languages.": "Les troisième et quatrième étapes de l’Accueil se lisent désormais en entier dans chacune des huit langues.",
+"In Troubleshoot, the line that lists your computers in your order now reads whole in each of the eight languages.": "Dans Dépannage, la ligne qui liste vos ordinateurs dans votre ordre se lit désormais en entier dans chacune des huit langues.",
+"While Opes's astrolabe is only looked at, it draws fewer pictures each second, 20 to 24 against 30, so your computer works less; under the pointer, in a press or a drag, and while a part still turns, it draws 30 as before.": "Tant que l’astrolabe d’Opes est seulement regardé, il dessine moins d’images par seconde, de 20 à 24 au lieu de 30, et votre ordinateur travaille moins ; sous le pointeur, pendant un appui ou un glissement, et tant qu’une pièce tourne encore, il en dessine 30 comme avant."
 },
 "g": {
 "Status: {1}. The app needs its engine once before models can run.": "Statut : {1}. L’app a besoin de son moteur une fois avant que les modèles puissent fonctionner.",
@@ -6350,6 +6352,22 @@
 "{1} your password and your ten words. One more, kept somewhere else, makes being locked out very unlikely.": "{1} votre mot de passe et vos dix mots. Un moyen de plus, gardé ailleurs, rend une perte d’accès très peu probable."
 },
 "p": [
+[
+"In your order: {r}.",
+"Dans votre ordre : {r}."
+],
+[
+"{#}. {w}: on",
+"{#}. {w} : allumé"
+],
+[
+"{#}. {w}: looking",
+"{#}. {w} : en recherche"
+],
+[
+"{#}. {w}: away",
+"{#}. {w} : absent"
+],
 [
 "© {#} {s}. All rights reserved.",
 "© {#} {s}. Tous droits réservés."
@@ -9378,5 +9396,6 @@
 ]
 ],
 "dnum": "{D}/{M}/{Y}",
-"and": "et"
+"and": "et",
+"semi": " ; "
 }

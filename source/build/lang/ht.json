@@ -6306,7 +6306,9 @@
 "Everything is running, and its answers are written on this device.": "Tout bagay ap mache, e repons li yo ekri sou aparèy sa a.",
 "The side bar has a group of its own for the web: The web, just under Studio, holds the Browser and Clavis. Clavis's key opens the browser with Clavis's tab in front, and the group folds away as the others do.": "Ba bò a gen yon gwoup pa li pou wèb la: Wèb la, jis anba Atelye, gen Entènèt ak Clavis. Bouton Clavis la louvri navigatè a ak onglè Clavis la devan, epi gwoup la pliye tankou lòt yo.",
 "The side bar has a group of its own for the web: The web, just under Studio, holds the Browser, and folds away as the other groups do.": "Ba bò a gen yon gwoup pa li pou wèb la: Wèb la, jis anba Atelye, gen Entènèt, epi li pliye tankou lòt gwoup yo.",
-"Home's third and fourth steps now read whole in each of the eight languages.": "Twazyèm ak katriyèm etap Akèy la li nèt kounye a nan chak nan uit lang yo."
+"Home's third and fourth steps now read whole in each of the eight languages.": "Twazyèm ak katriyèm etap Akèy la li nèt kounye a nan chak nan uit lang yo.",
+"In Troubleshoot, the line that lists your computers in your order now reads whole in each of the eight languages.": "Nan Depanaj, liy ki bay lis òdinatè ou yo nan lòd ou a li an antye kounye a nan chak nan uit lang yo.",
+"While Opes's astrolabe is only looked at, it draws fewer pictures each second, 20 to 24 against 30, so your computer works less; under the pointer, in a press or a drag, and while a part still turns, it draws 30 as before.": "Pandan w ap gade astwolab Opes la sèlman, li desine mwens imaj chak segonn, 20 a 24 olye de 30, kidonk òdinatè ou travay mwens; anba kurseur la, lè w peze oswa trennen, epi pandan yon pyès toujou ap vire, li desine 30 tankou anvan."
 },
 "g": {
 "Status: {1}. The app needs its engine once before models can run.": "Estati: {1}. Aplikasyon an bezwen motè li yon fwa anvan modèl yo ka mache.",
@@ -6360,6 +6362,22 @@
 "{1} your password and your ten words. One more, kept somewhere else, makes being locked out very unlikely.": "{1} modpas ou ak dis mo ou yo. Yon lòt ankò, ou kenbe yon lòt kote, fè li prèske enposib pou w rete bloke deyò."
 },
 "p": [
+[
+"In your order: {r}.",
+"Nan lòd ou: {r}."
+],
+[
+"{#}. {w}: on",
+"{#}. {w}: limen"
+],
+[
+"{#}. {w}: looking",
+"{#}. {w}: ap chèche"
+],
+[
+"{#}. {w}: away",
+"{#}. {w}: pa la"
+],
 [
 "© {#} {s}. All rights reserved.",
 "© {#} {s}. Tout dwa rezève."

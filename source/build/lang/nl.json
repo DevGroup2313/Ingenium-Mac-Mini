@@ -6300,7 +6300,9 @@
 "Everything is running, and its answers are written on this device.": "Alles draait, en de antwoorden worden op dit apparaat geschreven.",
 "The side bar has a group of its own for the web: The web, just under Studio, holds the Browser and Clavis. Clavis's key opens the browser with Clavis's tab in front, and the group folds away as the others do.": "De zijbalk heeft een eigen groep voor het web: Het web, vlak onder Studio, bevat de Browser en Clavis. De knop van Clavis opent de browser met het tabblad van Clavis vooraan, en de groep klapt in zoals de andere.",
 "The side bar has a group of its own for the web: The web, just under Studio, holds the Browser, and folds away as the other groups do.": "De zijbalk heeft een eigen groep voor het web: Het web, vlak onder Studio, bevat de Browser en klapt in zoals de andere groepen.",
-"Home's third and fourth steps now read whole in each of the eight languages.": "De derde en vierde stap op Home lezen nu volledig in elk van de acht talen."
+"Home's third and fourth steps now read whole in each of the eight languages.": "De derde en vierde stap op Home lezen nu volledig in elk van de acht talen.",
+"In Troubleshoot, the line that lists your computers in your order now reads whole in each of the eight languages.": "In Probleemoplossing is de regel die je computers in jouw volgorde opsomt nu in elk van de acht talen helemaal te lezen.",
+"While Opes's astrolabe is only looked at, it draws fewer pictures each second, 20 to 24 against 30, so your computer works less; under the pointer, in a press or a drag, and while a part still turns, it draws 30 as before.": "Zolang het astrolabium van Opes alleen bekeken wordt, tekent het minder beelden per seconde, 20 tot 24 in plaats van 30, zodat je computer minder werkt; onder de aanwijzer, bij een druk of een sleep, en zolang een onderdeel nog draait, tekent het er 30 zoals voorheen."
 },
 "g": {
 "Status: {1}. The app needs its engine once before models can run.": "Status: {1}. De app heeft zijn engine één keer nodig voordat modellen kunnen draaien.",
@@ -6354,6 +6356,22 @@
 "{1} your password and your ten words. One more, kept somewhere else, makes being locked out very unlikely.": "{1} je wachtwoord en je tien woorden. Nog een, ergens anders bewaard, maakt buitengesloten raken heel onwaarschijnlijk."
 },
 "p": [
+[
+"In your order: {r}.",
+"In jouw volgorde: {r}."
+],
+[
+"{#}. {w}: on",
+"{#}. {w}: aan"
+],
+[
+"{#}. {w}: looking",
+"{#}. {w}: zoekt"
+],
+[
+"{#}. {w}: away",
+"{#}. {w}: weg"
+],
 [
 "© {#} {s}. All rights reserved.",
 "© {#} {s}. Alle rechten voorbehouden."

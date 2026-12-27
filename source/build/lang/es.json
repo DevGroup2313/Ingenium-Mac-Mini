@@ -6324,7 +6324,9 @@
 "Everything is running, and its answers are written on this device.": "Todo está en marcha, y sus respuestas se escriben en este dispositivo.",
 "The side bar has a group of its own for the web: The web, just under Studio, holds the Browser and Clavis. Clavis's key opens the browser with Clavis's tab in front, and the group folds away as the others do.": "La barra lateral tiene un grupo propio para la web: La web, justo debajo de Estudio, reúne el Navegador y Clavis. La tecla de Clavis abre el navegador con la pestaña de Clavis delante, y el grupo se pliega como los demás.",
 "The side bar has a group of its own for the web: The web, just under Studio, holds the Browser, and folds away as the other groups do.": "La barra lateral tiene un grupo propio para la web: La web, justo debajo de Estudio, reúne el Navegador y se pliega como los demás grupos.",
-"Home's third and fourth steps now read whole in each of the eight languages.": "Los pasos tercero y cuarto de Inicio se leen ahora completos en cada uno de los ocho idiomas."
+"Home's third and fourth steps now read whole in each of the eight languages.": "Los pasos tercero y cuarto de Inicio se leen ahora completos en cada uno de los ocho idiomas.",
+"In Troubleshoot, the line that lists your computers in your order now reads whole in each of the eight languages.": "En Solucionar problemas, la línea que enumera tus ordenadores en tu orden ahora se lee entera en cada uno de los ocho idiomas.",
+"While Opes's astrolabe is only looked at, it draws fewer pictures each second, 20 to 24 against 30, so your computer works less; under the pointer, in a press or a drag, and while a part still turns, it draws 30 as before.": "Mientras el astrolabio de Opes solo se mira, dibuja menos imágenes por segundo, de 20 a 24 en lugar de 30, así que tu ordenador trabaja menos; bajo el puntero, al pulsar o arrastrar, y mientras una pieza aún gira, dibuja 30 como antes."
 },
 "g": {
 "Status: {1}. The app needs its engine once before models can run.": "Estado: {1}. La app necesita su motor una vez antes de que los modelos puedan funcionar.",
@@ -6378,6 +6380,22 @@
 "{1} your password and your ten words. One more, kept somewhere else, makes being locked out very unlikely.": "{1} tu contraseña y tus diez palabras. Una más, guardada en otro sitio, hace muy improbable que te quedes fuera."
 },
 "p": [
+[
+"In your order: {r}.",
+"En tu orden: {r}."
+],
+[
+"{#}. {w}: on",
+"{#}. {w}: encendido"
+],
+[
+"{#}. {w}: looking",
+"{#}. {w}: buscando"
+],
+[
+"{#}. {w}: away",
+"{#}. {w}: ausente"
+],
 [
 "© {#} {s}. All rights reserved.",
 "© {#} {s}. Todos los derechos reservados."
