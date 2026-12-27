@@ -153,6 +153,16 @@ lifting under the pointer; and the language key with a list of its own, which gr
   1080 (Public sample), The Forge 656 (its demonstration), Ingenium 8.91 (demo edition), Inkwell 7.55 and Clavis 212. Carpe Diem
   and The Forge are the pages the site already carried, with the hall's dressing taken off; their newest demonstrations are still
   to be made.
+* **Built again on 27 December 2026 (evening)** with every app's newest demonstration, at the owner's words "Please make sure that
+  the Offline Project contains all of the most updated versions of every apps' demos": Carpe Diem 1093 (its Public sample, the newest
+  there is: Carpe Diem's passes since 1093 were made for the owner's edition alone), The Forge 673 (`forge_demo/forge_demo_673.py`,
+  671's recipe run on 673, which reads Inkwell's version from its code, as the site's builder does, since the comment at the top of
+  Inkwell's page still says 7.53), Ingenium 8.94 (its demo edition), Inkwell 7.56 and Clavis 214, and `clavis/` at Clavis 214.
+  The Forge's demonstration carrying Ingenium 8.94's demo edition is about 122 MB, more than GitHub takes in one file, so the
+  builder now lets a page over 95 MB travel in parts in site mode too, as in the preview; its loader wears the hall's Day and Night
+  and its French, and nothing on it moves by itself. Its script had a real line break inside a string, so it stopped at once; the
+  preview never used it, since the hall joins the parts itself there. Checked in Chromium on the site as GitHub Pages serves it:
+  40 of 40.
 
 ## The Offline Project's site, as a web app and as one file (19 October 2026)
 

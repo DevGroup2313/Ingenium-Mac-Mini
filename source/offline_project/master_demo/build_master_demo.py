@@ -29,7 +29,8 @@ is a T. Its icons are drawn from that crest (--shield).
 
 --mode preview  writes index.html without its document skeleton (the Artifact host adds one); each app travels as script
                 parts (apps/<slug>.partN.js), which any viewer that runs the page can load, read as files where it can
---mode site     writes a whole document, for a web host such as GitHub Pages, and never splits a page (--max-file 0); with
+--mode site     writes a whole document, for a web host such as GitHub Pages, and splits a page only when it is larger than
+                the host takes (over 95 MB: GitHub refuses a file over 100 MB), as the preview does (27 December 2026); with
                 its manifest and offline keeper (sw.js) it installs as a web app and opens offline once visited
 --mode app      writes "OUT_DIR/The Offline Project.html": one self-contained file, every app (and Inkwell's word lists, styles
                 and PDF reader) compressed inside it, that opens on any device with no connection and nothing beside it
@@ -87,6 +88,10 @@ if A.inkwell_vendor and not A.inkwell:
 MAX = A.max_file if A.max_file is not None else (15000000 if A.mode == "preview" else 0)
 if A.mode != "preview":
     MAX = 0
+# 27 December 2026: a web host takes no file over 100 MB (GitHub refuses one in a push), and The Forge 673's demonstration carrying
+# Ingenium 8.94's demo edition is 122 MB. In site mode a page over HOST_MAX travels in parts, as in the preview: its loader stands at
+# apps/<slug>.html, so a room's frame and "Open on its own" open it as they open any page, and the keeper keeps each part as it comes.
+HOST_MAX = 95000000 if A.mode == "site" else 0
 INSIDE = []  # the one-file app: each app's page, compressed, in a block of the page
 OUT = A.out
 for d in ("assets/seals", "assets/devices", "apps"):
@@ -313,19 +318,29 @@ NOBARS = ('<style id="op-no-bars">' + NOBARS_CSS + '</style><script id="op-no-ba
 LOADER = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>__TITLE__</title>
-<style>html,body{height:100%;margin:0}body{display:grid;place-items:center;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#f5f3f7;color:#221a2e}
-@media (prefers-color-scheme:dark){body{background:#110d18;color:#f3eefb}}.w{text-align:center;padding:16px}.b{width:220px;height:4px;border-radius:2px;background:rgba(127,127,127,.25);overflow:hidden;margin:12px auto 0}
-.b i{display:block;height:100%;width:0;background:#b08a3e;transition:width .25s}.e{max-width:36ch;margin:10px auto 0;color:#a33}</style></head>
-<body><div class="w"><div>__TITLE__</div><div class="b"><i id="b"></i></div><div class="e" id="e" hidden></div></div>
+<style>html,body{height:100%;margin:0}body{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;-webkit-box-pack:center;justify-content:center;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#f8f5ef;color:#1d1828}
+.w{text-align:center;padding:16px}.t{font-size:17px}.p{margin-top:6px;color:#423b52}.e{max-width:36ch;margin:10px auto 0;color:#8f2a2a}
+html.dk body{background:#12101a;color:#f3eefb}html.dk .p{color:#d6cce6}html.dk .e{color:#f1a3a3}</style></head>
+<body><div class="w"><div class="t">__TITLE__</div><div class="p" id="p"></div><div class="e" id="e" hidden></div></div>
 <script>
 /* This demonstration is larger than one file of the host allows, so it travels in parts. Each part is a small script
    that hands its share of the page to this one (a page may always load its own scripts); where a script cannot come,
-   the part is read as a file instead. The parts are joined and written into this page, and the app runs as it is. */
-(function(){window.__opLoader=true;var parts=__PARTS__,sizes=__SIZES__,total=__TOTAL__,got=0,txt=[],slug=__SLUG__;
+   the part is read as a file instead. The parts are joined and written into this page, and the app runs as it is.
+   It wears the hall's light (Day, Night, or Auto with the device) and language, as the hall's own loading page does, and,
+   as there, nothing moves by itself: the words say how much has come. (27 December 2026: its line breaks are written "\\\\n" in
+   this builder, so the script reads them; before, a real line break stood inside a string, the script stopped at once, and only
+   the hall's own way of joining the parts, which the preview uses, could open a page in parts.) */
+(function(){var d=document.documentElement,th="",fr=false;try{th=localStorage.getItem("op:theme")||"";}catch(e){}
+if(th==="dark"||(th!=="light"&&!!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)))d.className="dk";
+try{var l=localStorage.getItem("op:lang");fr=l?l==="fr":(navigator.language||"").slice(0,2)==="fr";}catch(e){fr=(navigator.language||"").slice(0,2)==="fr";}
+if(fr)d.setAttribute("lang","fr");
+var W=fr?{p:"Ouverture de la d\\u00e9monstration\\u2026 {n}\\u202f%",e:"Cette d\\u00e9monstration n\\u2019a pas pu s\\u2019ouvrir ici ({w})."}:{p:"Opening the demonstration\\u2026 {n}%",e:"This demonstration could not be opened here ({w})."};
+window.__opLoader=true;var parts=__PARTS__,sizes=__SIZES__,total=__TOTAL__,got=0,txt=[],slug=__SLUG__;
+function show(){document.getElementById("p").textContent=W.p.replace("{n}",Math.round(100*got/total));}show();
 function done(){window.__opLoader=false;var h=txt.join("");txt=null;document.open();document.write(h);document.close();}
-function fail(e){var x=document.getElementById("e");x.hidden=false;x.textContent="This demonstration could not be opened here ("+(e&&e.message||e)+").";}
-function have(i,s){txt[i]=s;got+=sizes[i];document.getElementById("b").style.width=Math.round(100*got/total)+"%";step(i+1);}
-function byFile(i){fetch(parts[i]).then(function(r){if(!r.ok)throw new Error("part "+(i+1)+": "+r.status);return r.text();}).then(function(s){var a=s.indexOf("\n"),b=s.lastIndexOf("\n)");have(i,JSON.parse(s.slice(a+1,b)));}).catch(fail);}
+function fail(e){var x=document.getElementById("e");x.hidden=false;x.textContent=W.e.replace("{w}",(e&&e.message)||e);}
+function have(i,s){txt[i]=s;got+=sizes[i];show();step(i+1);}
+function byFile(i){fetch(parts[i]).then(function(r){if(!r.ok)throw new Error("part "+(i+1)+": "+r.status);return r.text();}).then(function(s){var a=s.indexOf("\\n"),b=s.lastIndexOf("\\n)");have(i,JSON.parse(s.slice(a+1,b)));}).catch(fail);}
 window.__opPart=function(sl,i,s){if(sl===slug&&typeof s==="string"&&txt[i]===undefined)have(i,s);};
 function step(i){if(i>=parts.length){done();return;}var sc=document.createElement("script"),t=setTimeout(function(){sc.onerror();},120000);sc.src=parts[i];
 sc.onload=function(){clearTimeout(t);if(txt[i]===undefined)byFile(i);};sc.onerror=function(){clearTimeout(t);sc.onerror=sc.onload=null;if(txt[i]===undefined)byFile(i);};document.head.appendChild(sc);}
@@ -393,10 +408,10 @@ for slug, key, path, title, label in APPS:
         INSIDE.append('<script type="op/gz64" id="op-app-%s">%s</script>' % (slug, base64.b64encode(z).decode("ascii")))
         how = "inside the page (%d bytes compressed)" % len(z)
         parts = None
-    elif MAX:
+    elif MAX or (HOST_MAX and len(b) > HOST_MAX):
         # each part is a script that hands its share of the page to the page that asks (__opPart), so a viewer that
         # refuses to read files beside the page still loads them; written as a string, a part grows, so they are smaller
-        n = max(1, -(-len(b) // min(MAX, 7000000)))
+        n = max(1, -(-len(b) // min(MAX or 7000000, 7000000)))
         step = -(-len(s) // n)
         names, sizes = [], []
         for i in range(n):
