@@ -44,16 +44,31 @@ The owner's words (25 October 2026), and what each asks of the build:
      shown only when the page is opened on its own (never inside the hall's frame), back to the hall.
   "Add a loading page telling the user the page is still being painted": the site.html side, with the shield drawn here.
 
-usage: build_master_demo.py --seal SEAL_PREVIEW.html --images DIR [--cd-sample F] --cd-committee F --forge-demo F
-                            --ingenium F [--inkwell F [--inkwell-vendor DIR]] --out DIR [--mode preview|site|app] [--max-file BYTES]"""
+The owner's words (26 and 27 December 2026), on the new page (site_src/, joined into site.html by site_src/assemble.py):
+  "I approve of the preview, please build it into the apps": the hall for doctoral committees, the seals still until the pointer
+     comes to them and popped out under it (her signature lift), one slim bar for Author, the language and the light, Clavis in
+     the crest's orbit with a room of its own (--clavis), and Phaistos's Phi beside Ingenium;
+  "Absent; only my own copies carry it" (the Author Studio, her answer H2): every build leaves the studio out (its script and its
+     styles, between their markers) unless --author is given, for a copy of her own; BUILD.author says which;
+  the loading page wears the shield by Day and by Night (the night shield in place of LOADSEALN); every seal's picture comes from
+     seals/ beside this script: the four struck seals by Day and by Night (as the approved preview of the master seal gave them, so
+     --seal is no longer needed; given, its seals are used instead) and the objects' seals (Clavis's astrolabe by Day and by Night,
+     Phaistos's Phi).
+
+usage: build_master_demo.py --images DIR [--seal SEAL_PREVIEW.html] [--cd-sample F] [--cd-committee F] --forge-demo F
+                            --ingenium F [--inkwell F [--inkwell-vendor DIR]] [--clavis F] [--author] --out DIR
+                            [--mode preview|site|app] [--max-file BYTES]"""
 import argparse, base64, gzip, hashlib, io, json, os, re, shutil
 
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ap = argparse.ArgumentParser()
-for a in ("seal", "images", "forge-demo", "ingenium", "out"):
+for a in ("images", "forge-demo", "ingenium", "out"):
     ap.add_argument("--" + a, required=True)
+ap.add_argument("--seal", help="the approved preview of the master seal (its seals kept beside the page; the page draws them itself)")
+ap.add_argument("--clavis", help="Clavis's page (left out: Clavis's seal leads to its card, with no room)")
+ap.add_argument("--author", action="store_true", help="a copy of the owner's own: the Author Studio stays in (left out: it is taken out)")
 ap.add_argument("--cd-committee", help="Carpe Diem's Committee demo (since 1 November 2026 the site shows its Public sample, --cd-sample)")
 ap.add_argument("--cd-sample", help="Carpe Diem's Public sample, offered beside the Committee demo (left out: the Committee demo alone)")
 ap.add_argument("--inkwell", help="Inkwell's page (left out: the site of three apps)")
@@ -79,13 +94,26 @@ for d in ("assets/seals", "assets/devices", "apps"):
 OUTSIDE = re.compile(r"<script[^>]+src=[\"']https?://[^\"']*(claude\.ai|claudeusercontent\.com)", re.I)
 
 # 1. THE SEALS, from the approved preview of the master seal (its FLAT table of the four seals, day and night)
-seal_src = open(A.seal, encoding="utf-8").read()
-m = re.search(r"var FLAT = (\{.*?\});", seal_src, re.S)
-if not m:
-    raise SystemExit("the preview of the master seal does not hold its table of seals (var FLAT)")
-FLAT = json.loads(m.group(1))
+FLAT = {}
+if A.seal:
+    seal_src = open(A.seal, encoding="utf-8").read()
+    m = re.search(r"var FLAT = (\{.*?\});", seal_src, re.S)
+    if not m:
+        raise SystemExit("the preview of the master seal does not hold its table of seals (var FLAT)")
+    FLAT = json.loads(m.group(1))
 IMG = {"seals": {}, "devices": {}}
-for k in ("cd", "cdN", "forge", "forgeN", "ingenium", "ingeniumN", "inkwell", "inkwellN"):
+# the objects' seals (Clavis's astrolabe by Day and by Night, Phaistos's Phi): pictures beside this script, kept beside the page and
+# inside it (the one-file app has nothing beside it)
+# and the four struck seals by Day and by Night, which the crest wears in its quarters, from the same folder when no preview is given
+ROUND = ("cd", "cdN", "forge", "forgeN", "ingenium", "ingeniumN", "inkwell", "inkwellN")
+for k in ("clavis", "clavisN", "phaistos") + (() if FLAT else ROUND):
+    im = Image.open(os.path.join(HERE, "seals", k + ".png")).convert("RGBA")
+    if max(im.size) > 640:
+        im.thumbnail((640, 640), Image.LANCZOS)
+    im.save(os.path.join(OUT, "assets/seals/%s.png" % k), optimize=True)
+    buf = io.BytesIO(); im2 = im.copy(); im2.thumbnail((512, 512), Image.LANCZOS); im2.save(buf, "WEBP", quality=92, method=6)
+    IMG["seals"][k] = "data:image/webp;base64," + base64.b64encode(buf.getvalue()).decode("ascii")
+for k in (("cd", "cdN", "forge", "forgeN", "ingenium", "ingeniumN", "inkwell", "inkwellN") if FLAT else ()):
     v = FLAT.get(k, "")
     if not v.startswith("data:image/png;base64,"):
         raise SystemExit("the seal %s is missing from the preview" % k)
@@ -306,9 +334,10 @@ APPS = [
     ("the-forge", "forge", A.forge_demo, "The Forge · Demo", None),
     ("ingenium", "ingenium", A.ingenium, "Ingenium", None),
     ("inkwell", "inkwell", A.inkwell, "Inkwell", None),
+    ("clavis", "clavis", A.clavis, "Clavis", None),
 ]
 CHECK = {"carpe-diem": 'edition:"Public sample"', "carpe-diem-committee": 'edition:"Committee demo"', "the-forge": 'edition:"Demo"',
-         "ingenium": "ING_VERSION=\"", "inkwell": "<!-- BUILD='"}
+         "ingenium": "ING_VERSION=\"", "inkwell": "<!-- BUILD='", "clavis": '<meta name="version" content="'}
 APPS = [x for x in APPS if x[2]]
 build = {"preview": A.mode == "preview", "apps": {}}
 if not A.inkwell:
@@ -345,7 +374,10 @@ for slug, key, path, title, label in APPS:
     if slug == "ingenium":
         versions["ingenium"] = re.search(r'ING_VERSION="([0-9.]+)"', s).group(1)
     if slug == "inkwell":
-        versions["inkwell"] = re.search(r"<!-- BUILD='([\d.]+)'", s).group(1)
+        # its code says its build (const BUILD='7.55 · ...'); the comment at its top can lag a pass behind (7.55 still said 7.53)
+        versions["inkwell"] = (re.search(r"const BUILD='([\d.]+)", s) or re.search(r"<!-- BUILD='([\d.]+)'", s)).group(1)
+    if slug == "clavis":
+        versions["clavis"] = re.search(r'<meta name="version" content="(\d+)"', s).group(1)
     b = s.encode("utf-8")
     page = os.path.join(OUT, "apps", slug + ".html")
     for old in os.listdir(os.path.join(OUT, "apps")):
@@ -396,7 +428,8 @@ for slug, key, path, title, label in APPS:
     print("  %-22s %10d bytes, %s" % (slug, len(b), how))
 build["versions"] = versions
 build["cdEdition"] = "Public sample" if A.cd_sample else "Committee demo"
-build["line"] = "Carpe Diem %s · The Forge %s · Ingenium %s" % (versions["cd"], versions["forge"], versions["ingenium"]) + (" · Inkwell %s" % versions["inkwell"] if A.inkwell else "")
+build["line"] = ("Carpe Diem %s · The Forge %s · Ingenium %s" % (versions["cd"], versions["forge"], versions["ingenium"]) + (" · Inkwell %s" % versions["inkwell"] if A.inkwell else "")
+                 + (" · Clavis %s" % versions["clavis"] if A.clavis else ""))
 
 # 3b. INKWELL'S VENDOR FILES: its page asks for vendor/<file> beside itself (the dictionary for spelling, the word lists
 #     for verb forms and meanings, the citation styles, the PDF reader). The neural grammar engine (ort-wasm, 21 MB, and
@@ -445,6 +478,15 @@ try{var W=window.Worker;if(W){var NW=function(u,o){var n=nm(u),b=n&&blob(n);retu
 site = open(os.path.join(HERE, "site.html"), encoding="utf-8").read()
 if site.count("/*@@BUILD@@*/{}") != 1:
     raise SystemExit("site.html: the place for the build was not found")
+# the Author Studio (her answer H2: "Absent; only my own copies carry it"): its script and its styles stand between markers, and
+# every copy but her own leaves them out
+for m0, m1 in (("/*@@AUTHOR-START@@*/", "/*@@AUTHOR-END@@*/"), ("/*@@AUTHOR-CSS-START@@*/", "/*@@AUTHOR-CSS-END@@*/")):
+    if site.count(m0) != 1 or site.count(m1) != 1:
+        raise SystemExit("site.html: the Author Studio's markers (%s) are not there exactly once" % m0)
+    if not A.author:
+        i0 = site.index(m0); i1 = site.index(m1, i0) + len(m1)
+        site = site[:i0] + site[i1:]
+build["author"] = bool(A.author)
 build["img"] = IMG
 if A.inkwell_vendor and A.mode != "site":
     build["vendorTag"] = VENDOR_TAG
@@ -465,17 +507,21 @@ buf = io.BytesIO(); shield_square(240).save(buf, "WEBP", quality=90, method=6)
 if site.count('/*@@LOADSEAL@@*/""') != 1:
     raise SystemExit("site.html: the place for the loading page's shield was not found")
 site = site.replace('/*@@LOADSEAL@@*/""', json.dumps("data:image/webp;base64," + base64.b64encode(buf.getvalue()).decode("ascii")))
+# and by Night (the page chooses it before anything is painted, when the visitor's light is Night)
+buf = io.BytesIO(); shield_square(240, night=True).save(buf, "WEBP", quality=90, method=6)
+if site.count('/*@@LOADSEALN@@*/""') != 1:
+    raise SystemExit("site.html: the place for the loading page's night shield was not found")
+site = site.replace('/*@@LOADSEALN@@*/""', json.dumps("data:image/webp;base64," + base64.b64encode(buf.getvalue()).decode("ascii")))
 if site.count("<title>The Offline Project</title>") != 1:
     raise SystemExit("site.html: the title was not found")
 site = site.replace("<title>The Offline Project</title>", "<title>The Offline Project</title>" + ICON_LINKS, 1)
 if not A.inkwell:
     d0 = 'content="Carpe Diem, The Forge, Ingenium and Inkwell: four apps that live on your own device, each with its live demonstration."'
-    if site.count(d0) != 1:
-        raise SystemExit("site.html: the description was not found")
-    site = site.replace(d0, 'content="Carpe Diem, The Forge and Ingenium: three apps that live on your own device, each with its live demonstration."')
+    if site.count(d0) == 1:  # the page of October said "four apps"; the new page names no number, and keeps its words
+        site = site.replace(d0, 'content="Carpe Diem, The Forge and Ingenium: three apps that live on your own device, each with its live demonstration."')
 if A.mode in ("site", "app"):
     head = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
-            '<meta name="theme-color" content="#f5f3f7" media="(prefers-color-scheme: light)">\n<meta name="theme-color" content="#110d18" media="(prefers-color-scheme: dark)">\n'
+            '<meta name="theme-color" content="#f8f5ef" media="(prefers-color-scheme: light)">\n<meta name="theme-color" content="#12101a" media="(prefers-color-scheme: dark)">\n'
             '<meta name="application-name" content="The Offline Project">\n')
     if A.mode == "site":
         head += '<link rel="manifest" href="manifest.webmanifest">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-title" content="The Offline Project">\n'
@@ -495,13 +541,14 @@ if A.mode == "site":
     # 5. THE WEB APP: it installs from the browser, and once visited it opens with no connection (each app is kept the first
     #    time it is opened)
     man = {"name": "The Offline Project", "short_name": "The Offline Project", "start_url": "./", "scope": "./", "display": "standalone",
-           "background_color": "#f5f3f7", "theme_color": "#f5f3f7", "description": "Four apps that live on your own device.",
+           "background_color": "#f8f5ef", "theme_color": "#f8f5ef",
+           "description": "A study of reading, attention and artificial intelligence, and the apps built as its instruments, each with its live demonstration.",
            "icons": [{"src": "assets/icons/shield-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
                      {"src": "assets/icons/shield-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
                      {"src": "assets/icons/shield-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
                      {"src": "assets/icons/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"}]}
     open(os.path.join(OUT, "manifest.webmanifest"), "w", encoding="utf-8").write(json.dumps(man, indent=1))
-    ver = "-".join([versions["cd"], versions["forge"], versions["ingenium"]] + ([versions["inkwell"]] if A.inkwell else []))
+    ver = "-".join([versions["cd"], versions["forge"], versions["ingenium"]] + ([versions["inkwell"]] if A.inkwell else []) + ([versions["clavis"]] if A.clavis else []))
     # the keep's name also carries a short fingerprint of the site's files: a rebuild of the same versions (a fix to the
     # hall or to an app's dressing) is then a new build too, and nobody keeps the earlier one
     fp = hashlib.sha256()

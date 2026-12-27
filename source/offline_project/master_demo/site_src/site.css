@@ -1,0 +1,355 @@
+@font-face{font-family:"OP Display";src:url(assets/fonts/cormorant-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"OP Display";src:url(assets/fonts/cormorant-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"OP Display";src:url(assets/fonts/cormorant-500i.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:"OP Display";src:url(assets/fonts/cormorant-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"OP Caps";src:url(assets/fonts/cinzel-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"OP Text";src:url(assets/fonts/Gelasio-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"OP Text";src:url(assets/fonts/Gelasio-Italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"OP Text";src:url(assets/fonts/Gelasio-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+
+/* The look comes from the family's apps: paper faces with a fine rim, keys that stand on a thin lip (Clavis), small cards
+   raised on an edge that lift under the pointer and sink when pressed (Ingenium's signature lift), cards that lean a little
+   toward the pointer (Clavis's Home), and seals that rise, sway, turn toward the pointer, sink and knock (the family's seal keys).
+   Nothing glows and nothing lights up. Chrome 83: no inset, no aspect-ratio, no flex gap, no color-mix. */
+
+/* ---------- Day ---------- */
+:root{
+  --paper:#f8f5ef;--paper-2:#f1ece3;--card:#fffdf9;--well:#efe9df;
+  --ink-1:#1d1828;--ink-2:#423b52;--ink-3:#6a6375;
+  --accent:#5b36a3;--accent-deep:#47288a;--gold:#836325;
+  --hair:rgba(40,28,64,.10);--hair-2:rgba(40,28,64,.16);--gilt:rgba(156,116,41,.38);
+  --hi:inset 0 1px 0 rgba(255,255,255,.75);
+  --edge:rgba(96,62,150,.20);--edge-card:rgba(96,62,150,.12);
+  --drop:0 5px 10px rgba(60,34,110,.09);--drop-hi:0 10px 18px rgba(60,34,110,.14);--drop-down:0 2px 4px rgba(60,34,110,.1);
+  --key-face:linear-gradient(180deg,#fffefb,#f6f1e6);--key-line:rgba(150,116,52,.32);--key-lip:#d9cba9;--key-in:inset 0 1px 0 rgba(255,255,255,.85);
+  --key-drop:0 3px 8px -3px rgba(28,22,10,.2);--key-drop-hi:0 5px 14px -4px rgba(28,22,10,.28);
+  --pri-face:linear-gradient(180deg,#7348be,#5d37a1);--pri-line:#4b2a86;--pri-lip:#38206a;--pri-in:inset 0 1px 0 rgba(255,255,255,.18);
+  --chip-face:#f4effd;--chip-ink:#35265e;--chip-line:rgba(106,63,181,.18);--dot:#6a3fb5;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  /* the apps' own fields, as the crest's quarters have them */
+  --cd-a:#3483a9;--cd-b:#1b5a7a;--cd-ink:#f4f8fb;--cd-role:#f3e3b0;
+  --fg-a:#fbf5e6;--fg-b:#e9dcb9;--fg-ink:#3b2f17;--fg-role:#8a6526;
+  --in-a:#f6f2fd;--in-b:#ddd1f3;--in-ink:#2c1d4f;--in-role:#6a3fb5;
+  --iw-a:#24607d;--iw-b:#143a4d;--iw-ink:#f2f6f8;--iw-role:#f0d48e;
+  --cl-a:#fbf7ee;--cl-b:#ece2cc;--cl-ink:#1c1a17;--cl-role:#8a6526;
+  --ph-a:#eef3fa;--ph-b:#d9e4f2;--ph-ink:#14284a;--ph-role:#9a7426;
+  --rim:linear-gradient(160deg,#ecd9a0,#c8a35a 38%,#90703a 72%,#58401a);
+}
+/* ---------- Night ---------- */
+:root[data-theme="night"],:root[data-theme="dark"]{
+  --paper:#12101a;--paper-2:#17131f;--card:#1d1827;--well:#100d16;
+  --ink-1:#f3eefb;--ink-2:#d6cce6;--ink-3:#aa9ec2;
+  --accent:#c7abf4;--accent-deep:#dcc8fb;--gold:#dcbb70;
+  --hair:rgba(205,184,240,.12);--hair-2:rgba(205,184,240,.2);--gilt:rgba(220,187,112,.3);
+  --hi:inset 0 1px 0 rgba(255,255,255,.05);
+  --edge:rgba(0,0,0,.55);--edge-card:rgba(0,0,0,.5);
+  --drop:0 5px 10px rgba(0,0,0,.35);--drop-hi:0 10px 18px rgba(0,0,0,.45);--drop-down:0 2px 4px rgba(0,0,0,.4);
+  --key-face:linear-gradient(180deg,#2c2836,#221e2b);--key-line:rgba(240,220,170,.16);--key-lip:#07060a;--key-in:inset 0 1px 0 rgba(255,255,255,.06);
+  --key-drop:0 3px 8px -3px rgba(0,0,0,.6);--key-drop-hi:0 5px 14px -4px rgba(0,0,0,.72);
+  --pri-face:linear-gradient(180deg,#7a56c8,#5b3aa1);--pri-line:#2c1956;--pri-lip:#120826;--pri-in:inset 0 1px 0 rgba(255,255,255,.14);
+  --chip-face:#2a2238;--chip-ink:#e6dcf7;--chip-line:rgba(183,156,230,.2);--dot:#c7abf4;
+  --cd-a:#1f5f80;--cd-b:#0f3346;--cd-ink:#eaf3f8;--cd-role:#f0d48e;
+  --fg-a:#4b4233;--fg-b:#2e281d;--fg-ink:#f3e9cf;--fg-role:#e2c27a;
+  --in-a:#3d3160;--in-b:#251d3c;--in-ink:#ece4fb;--in-role:#c9b2f5;
+  --iw-a:#174459;--iw-b:#0a2230;--iw-ink:#eaf2f6;--iw-role:#f0d48e;
+  --cl-a:#2a292f;--cl-b:#141417;--cl-ink:#f2e8cf;--cl-role:#d9b866;
+  --ph-a:#16243c;--ph-b:#0b1424;--ph-ink:#eef2fa;--ph-role:#e8cf8c;
+  --rim:linear-gradient(160deg,#e9d295,#c19c52 38%,#896730 72%,#4a3512);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{width:0;height:0;background:transparent}
+body{margin:0;background:var(--paper);color:var(--ink-2);font:400 17px/1.68 "OP Text",Georgia,"Times New Roman",serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;transition:background-color .35s ease,color .35s ease;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--accent-deep)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 32px}
+.caps{font:600 11.5px/1.4 "OP Caps",Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+h1,h2,h3{font-family:"OP Display",Georgia,serif;color:var(--ink-1);font-weight:600;margin:0}
+h2{font-size:40px;line-height:1.1}
+h3{font-size:24px;line-height:1.2}
+p{margin:0 0 14px}
+.cite{font-size:.9em;color:var(--ink-3)}
+
+/* ---------- keys: a slim capsule standing on a thin lip, lifting 2 px on a spring and seating into its lip when pressed ---------- */
+.key{-webkit-appearance:none;appearance:none;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;max-width:100%;
+  min-height:34px;padding:6px 15px;border-radius:999px;border:1px solid var(--key-line);background:var(--key-face);color:var(--ink-1);
+  font:600 13.5px/1.2 var(--sans);letter-spacing:.005em;white-space:nowrap;text-decoration:none;cursor:pointer;
+  box-shadow:0 2px 0 var(--key-lip),var(--key-drop),var(--key-in);
+  transition:transform .16s cubic-bezier(.34,1.35,.64,1),box-shadow .16s ease,color .16s ease}
+.key:hover{color:var(--ink-1);transform:translateY(-2px);box-shadow:0 2px 0 var(--key-lip),var(--key-drop-hi),var(--key-in)}
+.key:active{transform:translateY(2px);box-shadow:0 0 0 var(--key-lip),0 1px 2px rgba(28,22,10,.14),var(--key-in);transition-duration:.04s}
+.key.pri{background:var(--pri-face);border-color:var(--pri-line);color:#fff;text-shadow:0 1px 1px rgba(30,10,60,.35);box-shadow:0 2px 0 var(--pri-lip),var(--key-drop),var(--pri-in)}
+.key.pri:hover{color:#fff;box-shadow:0 2px 0 var(--pri-lip),var(--key-drop-hi),var(--pri-in)}
+.key.pri:active{box-shadow:0 0 0 var(--pri-lip),0 1px 2px rgba(20,8,40,.3),var(--pri-in)}
+.key svg{width:15px;height:15px;margin-right:7px;flex:0 0 auto}
+.key .arr{margin-left:6px;font-size:12px;opacity:.85}
+.keys{display:flex;flex-wrap:wrap;align-items:center;margin:16px -5px -5px}
+.keys .key{margin:5px}
+
+/* ---------- the bar ---------- */
+.bar{position:-webkit-sticky;position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--hair);transition:background-color .35s ease}
+.bar-in{max-width:1196px;margin:0 auto;padding:10px 32px;display:flex;align-items:center;min-height:62px}
+.brand{display:flex;align-items:center;text-decoration:none;color:var(--ink-1);flex:0 0 auto}
+.brand .mark{width:30px;height:40px;margin-right:12px;flex:0 0 auto}
+.brand b{font:600 14px/1 "OP Caps",Georgia,serif;letter-spacing:.17em;white-space:nowrap}
+.nav{display:flex;flex-wrap:nowrap;margin:0 auto;padding:0 18px}
+.nav a{margin:0 2px;padding:7px 11px;border-radius:999px;color:var(--ink-2);text-decoration:none;font-size:15px;white-space:nowrap;transition:color .2s}
+.nav a:hover{color:var(--ink-1);text-decoration:underline;text-underline-offset:6px}
+.nav a.on{color:var(--accent);text-decoration:underline;text-underline-offset:6px}
+.bar .themekey{margin-left:auto;flex:0 0 auto}
+
+/* ---------- small raised things: chips and badges stand on an edge, lift under the pointer and sink when pressed ---------- */
+.chips{display:flex;flex-wrap:wrap;margin:26px -5px 0}
+.chip{margin:5px;padding:7px 14px 7px 12px;border-radius:999px;background:var(--chip-face);border:1px solid var(--chip-line);color:var(--chip-ink);font:500 14.5px/1.35 "OP Text",Georgia,serif;
+  box-shadow:var(--hi),0 2px 0 var(--edge),0 5px 10px rgba(60,34,110,.1);transform:translateY(0);transition:transform .2s cubic-bezier(.2,.9,.3,1.3),box-shadow .2s;cursor:default}
+.chip:hover{transform:translateY(-2px);box-shadow:var(--hi),0 4px 0 var(--edge),0 10px 18px rgba(60,34,110,.15)}
+.chip:active{transform:translateY(1px);box-shadow:var(--hi),0 1px 0 var(--edge),0 2px 4px rgba(60,34,110,.1);transition-duration:.06s}
+:root[data-theme="night"] .chip,:root[data-theme="dark"] .chip{box-shadow:var(--hi),0 2px 0 var(--edge),0 5px 10px rgba(0,0,0,.35)}
+:root[data-theme="night"] .chip:hover,:root[data-theme="dark"] .chip:hover{box-shadow:var(--hi),0 4px 0 var(--edge),0 10px 18px rgba(0,0,0,.42)}
+.chip i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--dot);margin-right:9px;vertical-align:1px}
+
+/* ---------- cards: a paper face with a fine rim, raised on an edge; under the pointer each pops up on a spring and leans to it ---------- */
+.card{position:relative;padding:24px 24px 22px;border-radius:14px;background:var(--card);border:1px solid var(--hair);
+  box-shadow:var(--hi),0 2px 0 var(--edge-card),var(--drop);
+  -webkit-transform:perspective(1000px) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg)) translateY(var(--ly,0px));transform:perspective(1000px) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg)) translateY(var(--ly,0px));
+  transition:transform .5s cubic-bezier(.34,1.45,.64,1),box-shadow .22s ease,background-color .35s ease}
+.card:hover{--ly:-2px;box-shadow:var(--hi),0 4px 0 var(--edge-card),var(--drop-hi)}
+.card.lean-live{transition:transform .12s ease-out,box-shadow .22s ease,background-color .35s ease}
+.card h3{margin:0 0 10px}
+.card p:last-child{margin-bottom:0}
+.num{display:block;margin:0 0 12px;font:600 15px/1 "OP Caps",Georgia,serif;letter-spacing:.12em;color:var(--gold)}
+.num::after{content:"";display:inline-block;width:26px;height:1px;background:var(--gilt);vertical-align:middle;margin-left:10px}
+
+/* ---------- the question ---------- */
+.hero{padding:64px 0 76px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-column-gap:56px;align-items:center}
+.title-line{margin:14px 0 0;font:500 italic 23px/1.2 "OP Display",Georgia,serif;color:var(--gold)}
+.hero h1{font-size:44px;line-height:1.12;letter-spacing:-.006em;margin:16px 0 24px}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.lede{font-size:19.5px;line-height:1.58;color:var(--ink-1);margin-bottom:12px}
+.lede b{font-weight:700}
+.subq{margin:6px 0 16px;padding-left:22px;color:var(--ink-2);font-size:16px;line-height:1.55}
+.subq li{margin:3px 0;padding-left:4px}
+.subq li::marker{color:var(--gold);font-family:"OP Caps",Georgia,serif}
+.sub{color:var(--ink-2);max-width:640px}
+
+/* the crest at the centre, the instruments' seals going round it */
+.stage{position:relative;width:100%;max-width:440px;margin:0 auto}
+.stage::before{content:"";display:block;padding-top:100%}
+.stage .crest{position:absolute;left:50%;top:50%;-webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%)}
+.orbit{position:absolute;top:0;left:0;right:0;bottom:0;animation:turn 140s linear infinite;pointer-events:none}
+.orbit .o{position:absolute;left:50%;top:50%;width:0;height:0}
+.orbit .o-up{position:absolute;animation:turn 140s linear infinite reverse;pointer-events:auto}
+.stage:hover .orbit,.stage:hover .o-up,.stage:focus-within .orbit,.stage:focus-within .o-up{animation-play-state:paused}
+@keyframes turn{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.claim{margin-top:30px;padding:22px 24px}
+.claim q{display:block;font:500 italic 23px/1.35 "OP Display",Georgia,serif;color:var(--ink-1);quotes:none}
+.claim .caps{display:block;margin-bottom:8px}
+
+/* ---------- sections ---------- */
+section.band{padding:80px 0}
+section,.hero{scroll-margin-top:64px}
+.icard,.companion{scroll-margin-top:84px}
+section.alt{background:var(--paper-2);border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-column-gap:56px;align-items:end;margin-bottom:38px}
+.head p{margin:0;color:var(--ink-2)}
+.head .caps{display:block;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:22px}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.lead-in{font-size:15px;color:var(--ink-3);margin:24px 0 0}
+
+/* ---------- the instruments: each card wears its app's own field, as its quarter of the crest does ---------- */
+.icard{padding:0;overflow:visible}
+.ihead{display:flex;align-items:center;padding:16px 20px 16px 16px;border-radius:13px 13px 0 0;border-bottom:1px solid var(--gilt);
+  background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 1px,transparent 1px 10px),linear-gradient(135deg,var(--fa),var(--fb));color:var(--fi)}
+.ihead .sb{flex:0 0 auto;margin-right:16px}
+.ihead h3{color:var(--fi);font-size:26px;margin:0}
+.ihead .role{display:block;margin-top:3px;font:600 11px/1.4 "OP Caps",Georgia,serif;letter-spacing:.17em;text-transform:uppercase;color:var(--fr)}
+.ibody{padding:18px 22px 22px}
+.ibody p{margin:0 0 12px}
+.app-cd{--fa:var(--cd-a);--fb:var(--cd-b);--fi:var(--cd-ink);--fr:var(--cd-role)}
+.app-forge{--fa:var(--fg-a);--fb:var(--fg-b);--fi:var(--fg-ink);--fr:var(--fg-role)}
+.app-ingenium{--fa:var(--in-a);--fb:var(--in-b);--fi:var(--in-ink);--fr:var(--in-role)}
+.app-inkwell{--fa:var(--iw-a);--fb:var(--iw-b);--fi:var(--iw-ink);--fr:var(--iw-role)}
+.app-clavis{--fa:var(--cl-a);--fb:var(--cl-b);--fi:var(--cl-ink);--fr:var(--cl-role)}
+.app-phaistos{--fa:var(--ph-a);--fb:var(--ph-b);--fi:var(--ph-ink);--fr:var(--ph-role)}
+.wide{grid-column:1/-1}
+.wide .ibody{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-column-gap:28px;align-items:start}
+.companion{display:flex;align-items:center;padding:12px 16px 12px 12px;border-radius:12px;border:1px solid var(--hair);
+  background-image:linear-gradient(135deg,var(--ph-a),var(--ph-b));color:var(--ph-ink);box-shadow:var(--hi),0 2px 0 var(--edge-card),var(--drop);
+  transform:translateY(0);transition:transform .2s cubic-bezier(.2,.9,.3,1.3),box-shadow .2s}
+.companion:hover{transform:translateY(-2px);box-shadow:var(--hi),0 4px 0 var(--edge-card),var(--drop-hi)}
+.companion .sb{flex:0 0 auto;margin-right:14px}
+.companion p{margin:0;font-size:15.5px;line-height:1.5;color:var(--ph-ink)}
+.companion b{font-family:"OP Display",Georgia,serif;font-size:20px;font-weight:600}
+.companion .role{display:block;font:600 10.5px/1.4 "OP Caps",Georgia,serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ph-role);margin-bottom:2px}
+
+/* ---------- the seals: each rises into place, sways so its depth shows, turns toward the pointer, lifts, sinks when pressed and
+   knocks; a struck seal stands on a gilt edge of its own (no plate behind it) ---------- */
+.sb{--S:84px;--sby:0px;--rx:0deg;--ry:0deg;position:relative;display:block;width:var(--S);height:var(--S);-webkit-perspective:calc(var(--S) * 4);perspective:calc(var(--S) * 4);
+  cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;text-decoration:none;border-radius:50%}
+.sb-cast{position:absolute;left:14%;right:14%;bottom:-8%;height:14%;border-radius:50%;background:radial-gradient(closest-side,rgba(28,16,4,.38),rgba(28,16,4,0));
+  -webkit-filter:blur(calc(var(--S) * .035));filter:blur(calc(var(--S) * .035));opacity:.85;transition:opacity .3s ease,transform .3s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.sb.night .sb-cast{background:radial-gradient(closest-side,rgba(0,0,0,.78),rgba(0,0,0,0))}
+.sb-tilt,.sb-knock,.sb-idle{position:absolute;top:0;left:0;right:0;bottom:0;display:block;-webkit-transform-style:preserve-3d;transform-style:preserve-3d}
+.sb-tilt{transform:rotateX(var(--rx)) rotateY(var(--ry)) translateY(var(--sby));transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.sb-idle{animation:sbSway 7s ease-in-out infinite}
+.sb-edge{position:absolute;top:var(--ei,3.4%);left:var(--ei,3.4%);right:var(--ei,3.4%);bottom:var(--ei,3.4%);border-radius:50%;display:block;background:var(--rim);box-shadow:inset 0 0 0 1px rgba(60,40,10,.35)}
+.sb-edge.z0{transform:translateZ(0)}
+.sb-edge.z1{transform:translateZ(calc(var(--S) * .025))}
+.sb-edge.z2{transform:translateZ(calc(var(--S) * .05))}
+.sb-edge.z3{transform:translateZ(calc(var(--S) * .072))}
+.sb-face{position:absolute;top:0;left:0;right:0;bottom:0;display:block;transform:translateZ(calc(var(--S) * .09))}
+.sb-face svg,.sb-face img{width:100%;height:100%;display:block;overflow:visible;-webkit-filter:drop-shadow(0 calc(var(--S) * .016) calc(var(--S) * .02) rgba(30,18,4,.3));filter:drop-shadow(0 calc(var(--S) * .016) calc(var(--S) * .02) rgba(30,18,4,.3))}
+.sb.obj .sb-face img{object-fit:contain;transform:scale(1.14)}
+.sb.night .sb-face svg,.sb.night .sb-face img{-webkit-filter:drop-shadow(0 calc(var(--S) * .016) calc(var(--S) * .024) rgba(0,0,0,.7));filter:drop-shadow(0 calc(var(--S) * .016) calc(var(--S) * .024) rgba(0,0,0,.7))}
+.sb.hover{--sby:calc(var(--S) * -.04)}
+.sb.hover .sb-cast{opacity:.55;transform:translateY(calc(var(--S) * .035)) scale(1.12)}
+.sb.hover .sb-idle{animation-play-state:paused}
+.sb.down{--sby:calc(var(--S) * .025)}
+.sb.down .sb-tilt{transition-duration:.07s}
+.sb.down .sb-cast{opacity:1;transform:scale(.9);transition-duration:.07s}
+.sb.knock .sb-knock{animation:sbKnock .5s cubic-bezier(.3,.7,.3,1)}
+.sb.rise{animation:sbRise .9s cubic-bezier(.2,.9,.25,1) both}
+.sb:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+@keyframes sbSway{0%,100%{transform:rotateY(-18deg) rotateX(5deg)}50%{transform:rotateY(18deg) rotateX(-5deg)}}
+@keyframes sbKnock{0%{transform:translateY(calc(var(--S) * .03))}45%{transform:translateY(calc(var(--S) * -.04))}75%{transform:translateY(calc(var(--S) * .008))}100%{transform:translateY(0)}}
+@keyframes sbRise{0%{opacity:0;transform:scale(.86)}60%{opacity:1;transform:scale(1.03)}100%{opacity:1;transform:scale(1)}}
+
+/* each seal moves as its own app moves it (Carpe Diem breathes and stamps, the Forge's sparks glint, Ingenium's star turns and its
+   heart beats, Inkwell's wax breathes and knocks) */
+.q .body{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.q .lamp{opacity:0;transition:opacity .3s}
+.ms[data-hot="cd"] .q-cd .lamp,.ms[data-hot="forge"] .q-forge .lamp,.ms[data-hot="ingenium"] .q-ingenium .lamp,.ms[data-hot="inkwell"] .q-inkwell .lamp{opacity:1}
+.ms[data-hot="cd"] .q-cd .body,.ms[data-hot="forge"] .q-forge .body,.ms[data-hot="ingenium"] .q-ingenium .body,.ms[data-hot="inkwell"] .q-inkwell .body{transform:scale(1.05)}
+.q-cd .halo{animation:qHalo 4.5s ease-in-out infinite}
+@keyframes qHalo{0%,100%{opacity:.16;transform:scale(.97)}50%{opacity:.66;transform:scale(1.09)}}
+.q-cd .ripple{opacity:0}
+.q-cd.press .ripple{animation:qStamp .55s ease-out}
+@keyframes qStamp{0%{opacity:.95;transform:scale(.92)}100%{opacity:0;transform:scale(1.55)}}
+.q-forge .glint{transform-box:fill-box;transform-origin:center;animation:qGlint 3.2s ease-in-out infinite}
+.q-forge .glint.g2{animation-delay:1.6s}
+@keyframes qGlint{0%,100%{opacity:.25;transform:scale(.6)}50%{opacity:1;transform:scale(1.15)}}
+.q-forge .sheen{animation:qSheen 8s cubic-bezier(.45,0,.25,1) 1.4s infinite}
+@keyframes qSheen{0%{transform:translateX(-120px)}24%,100%{transform:translateX(120px)}}
+.q-forge.press .glint{animation:qBurst .5s ease-out}
+@keyframes qBurst{0%{opacity:1;transform:scale(1)}50%{opacity:1;transform:scale(1.9)}100%{opacity:.4;transform:scale(1)}}
+.q-ingenium .spin{animation:qEngine 9s cubic-bezier(.45,.05,.55,.95) infinite}
+@keyframes qEngine{0%{transform:rotate(0deg)}22%{transform:rotate(90deg)}44%{transform:rotate(180deg)}66%{transform:rotate(270deg)}88%,100%{transform:rotate(360deg)}}
+.q-ingenium .beat{animation:qBeat 3.2s ease-in-out infinite}
+@keyframes qBeat{0%,100%{transform:scale(1)}14%{transform:scale(1.18)}28%{transform:scale(1.04)}42%{transform:scale(1.12)}56%{transform:scale(1)}}
+.q-inkwell .glow{animation:qGlow 6s ease-in-out infinite}
+@keyframes qGlow{0%,100%{opacity:.08}50%{opacity:.6}}
+.q.press .body{animation:qKnock .5s cubic-bezier(.34,1.56,.64,1)}
+.q-cd.press .body{animation:none}
+@keyframes qKnock{0%{transform:scale(.9)}45%{transform:scale(1.12) rotate(-4deg)}100%{transform:scale(1) rotate(0deg)}}
+
+/* ---------- the crest (the approved master seal): its layers stand at their own depths and sway ---------- */
+.ms{position:relative;width:var(--W,300px);height:calc(var(--W,300px) * 4 / 3);-webkit-perspective:calc(var(--W,300px) * 4);perspective:calc(var(--W,300px) * 4);--rx:0deg;--ry:0deg;--lift:0px;--sc:1;--part:1;flex:0 0 auto;touch-action:manipulation}
+.ms-tilt,.ms-idle,.ms-l{position:absolute;top:0;left:0;right:0;bottom:0;display:block;-webkit-transform-style:preserve-3d;transform-style:preserve-3d;pointer-events:none}
+.ms-tilt{transform:rotateX(var(--rx)) rotateY(var(--ry)) translateY(var(--lift)) scale(var(--sc));transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.ms-idle{animation:msSway 7s ease-in-out infinite}
+.ms-l{transform:translateZ(calc(var(--W,300px) * var(--z) * var(--part))) scale(calc(1 - var(--z) * var(--part) / 4))}
+.ms-l > svg{position:absolute;top:0;left:0;width:100%;height:100%;display:block;overflow:visible}
+.ms-cast{position:absolute;left:14%;right:14%;bottom:-3%;height:8%;border-radius:50%;background:radial-gradient(closest-side,rgba(42,20,80,.30),rgba(42,20,80,0));-webkit-filter:blur(4px);filter:blur(4px);transform:translateZ(calc(var(--W,300px) * -.06))}
+.ms.night .ms-cast{background:radial-gradient(closest-side,rgba(0,0,0,.6),rgba(0,0,0,0))}
+.ms.hov{--lift:calc(var(--W,300px) * -.03);--sc:1.02}
+.ms.down{--lift:calc(var(--W,300px) * .012);--sc:.985}
+.ms.small .ms-idle{animation-duration:9s}
+@keyframes msSway{0%,100%{transform:rotateY(-18deg) rotateX(5deg)}50%{transform:rotateY(18deg) rotateX(-5deg)}}
+.ms-doors{pointer-events:none}
+.ms-door{position:absolute;border-radius:50%;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ms-door:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.ms-door.book{border-radius:6px}
+
+/* ---------- principles ---------- */
+.tile{padding:20px 18px}
+.tile h3{font-size:20.5px}
+.tile p{font-size:15.5px;line-height:1.55}
+.glyph{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;background:var(--chip-face);border:1px solid var(--chip-line);color:var(--accent);
+  box-shadow:var(--hi),0 2px 0 var(--edge),0 4px 8px rgba(60,34,110,.1);transition:transform .2s cubic-bezier(.2,.9,.3,1.3),box-shadow .2s}
+.tile:hover .glyph{transform:translateY(-2px);box-shadow:var(--hi),0 4px 0 var(--edge),0 8px 14px rgba(60,34,110,.14)}
+:root[data-theme="night"] .glyph,:root[data-theme="dark"] .glyph{box-shadow:var(--hi),0 2px 0 var(--edge),0 4px 8px rgba(0,0,0,.35)}
+.glyph svg{width:20px;height:20px}
+
+/* ---------- demonstrations: one row each ---------- */
+.demos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:18px}
+.demo{display:flex;align-items:center;padding:16px 18px}
+.demo .sb{flex:0 0 auto;margin-right:16px}
+.demo h3{font-size:21px;margin:0 0 2px}
+.demo p{margin:0;font-size:15px;line-height:1.5;color:var(--ink-3)}
+.demo .keys{margin-top:10px}
+
+/* ---------- references and the foot ---------- */
+.refs{margin:0;padding:0;list-style:none;font-size:15px;color:var(--ink-2)}
+.refs li{padding:10px 0;border-top:1px solid var(--hair)}
+.foot{padding:54px 0 62px;border-top:1px solid var(--hair);background:var(--paper-2)}
+.foot .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-column-gap:40px;align-items:start}
+.family{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:12px}
+.family a{display:block;padding:13px 15px;border-radius:12px;text-decoration:none;color:var(--ink-1);background:var(--card);border:1px solid var(--hair);
+  box-shadow:var(--hi),0 2px 0 var(--edge-card),var(--drop);transform:translateY(0);transition:transform .2s cubic-bezier(.2,.9,.3,1.3),box-shadow .2s}
+.family a:hover{transform:translateY(-2px);box-shadow:var(--hi),0 4px 0 var(--edge-card),var(--drop-hi)}
+.family a:active{transform:translateY(1px);box-shadow:var(--hi),0 1px 0 var(--edge-card),var(--drop-down);transition-duration:.06s}
+.family a b{display:block;font:600 19px/1.2 "OP Display",Georgia,serif}
+.family a span{font-size:13.5px;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.family a.here{background:var(--well);box-shadow:inset 0 1px 3px rgba(0,0,0,.14);transform:none}
+.small{font-size:14px;color:var(--ink-3)}
+.toast{position:fixed;left:50%;bottom:22px;z-index:40;max-width:min(560px,calc(100% - 32px));padding:10px 16px;border-radius:12px;background:var(--card);color:var(--ink-1);border:1px solid var(--hair-2);
+  box-shadow:var(--hi),0 2px 0 var(--edge-card),var(--drop-hi);font:500 14px/1.45 var(--sans);transform:translate(-50%,24px);opacity:0;pointer-events:none;transition:transform .3s cubic-bezier(.34,1.35,.64,1),opacity .25s}
+.toast.on{transform:translate(-50%,0);opacity:1}
+
+@media (prefers-reduced-motion:reduce){
+  .orbit,.orbit .o-up,.sb-idle,.ms-idle,.sb.rise,.sb.knock .sb-knock,.q *{animation:none !important}
+  .card,.key,.chip,.sb-tilt,.ms-tilt,.companion,.family a,.glyph{transition:none !important}
+}
+
+/* ---------- narrower screens ---------- */
+@media (max-width:1240px){
+  .nav a{padding:7px 7px;font-size:14.5px}
+}
+@media (max-width:1120px){
+  .nav{display:none}
+}
+@media (max-width:1000px){
+  .nav{display:none}
+  .hero .wrap,.head,.foot .wrap{grid-template-columns:minmax(0,1fr)}
+  .head>p{margin-top:16px}
+  .stage{max-width:380px;margin-top:44px}
+  .grid.three,.grid.five{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero h1{font-size:39px}
+  h2{font-size:34px}
+}
+@media (max-width:860px){
+  .grid,.demos{grid-template-columns:minmax(0,1fr)}
+  .wide .ibody{display:block}
+  .companion{margin-top:16px}
+}
+@media (max-width:640px){
+  .wrap,.bar-in{padding-left:20px;padding-right:20px}
+  .grid.three,.grid.five,.family{grid-template-columns:minmax(0,1fr)}
+  .hero{padding:40px 0 56px}
+  .hero h1{font-size:32px}
+  .lede{font-size:18px}
+  .stage{max-width:330px}
+  .ihead h3{font-size:23px}
+  .brand b{font-size:12.5px;letter-spacing:.14em}
+  .demo{align-items:flex-start}
+  section.band{padding:60px 0}
+}
+@media (max-width:380px){
+  .brand b{font-size:11.5px;letter-spacing:.12em}
+  .bar .themekey .word{display:none}
+  .bar .themekey svg{margin-right:0}
+}
+/* printed for a committee: plain pages, no keys */
+@media print{
+  :root{--paper:#fff;--paper-2:#fff;--card:#fff;--ink-1:#000;--ink-2:#111;--ink-3:#333;--accent:#000}
+  .bar,.keys,.stage,.toast{display:none!important}
+  .card,.chip{box-shadow:none!important;border:1px solid #bbb;break-inside:avoid;transform:none!important}
+  section.band{padding:24px 0}
+  a{color:#000}
+  a[href^="http"]::after{content:" (" attr(href) ")";font-size:12px}
+}

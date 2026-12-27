@@ -1,0 +1,385 @@
+/* ============================== the Author Studio (the author's own copy only) ==============================
+   Her answer (26 December 2026, H4): "The look of my apps' Author Studio, by Day and by Night". So it is the family's Author Studio
+   (Ingenium, modules/r236.js), docked at the right with the page live beside it: a top bar with the studio's seal, its serif name,
+   the All changes kept pill and raised keys; a narrow rail of rooms; raised cards. Day: Ingenium's paper and amethyst.
+   Night: Ingenium's night, with its lighter amethyst. Raised as Ingenium's own studio is (r353), with no purple shade under the
+   pointer (r329), and silent (her words of 27 December 2026: see the end of these styles). */
+#opStudio,#opTools,#opLockAsk{
+  --s-bg:#f5f3f7;--s-card:#faf8fc;--s-hi:#ffffff;--s-line:rgba(34,26,46,.10);--s-line2:rgba(34,26,46,.06);
+  --s-ink:#221a2e;--s-ink-2:#4a4358;--s-ink-3:#6c6579;--s-mark:#6a3fb5;--s-deep:#4e2c8a;--s-soft:rgba(106,63,181,.14);--s-softer:rgba(106,63,181,.06);
+  --s-fill-hi:#8a63d2;--s-fill-mid:#6a3fb5;--s-fill-lo:#4e2c8a;--s-field:rgba(34,26,46,.03);--s-ok:#3f8f5e;--s-ok-soft:rgba(63,143,94,.08);--s-ok-line:rgba(63,143,94,.28);
+  --s-warn:#b8433f;--s-amber:#8f5d10;--s-glass:rgba(255,255,255,.92);--s-drop:rgba(40,22,68,.08);--s-lip:rgba(40,20,70,.12);--s-shine:rgba(255,255,255,.65);
+  --s-serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--s-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+html[data-theme="dark"] #opStudio,html[data-theme="dark"] #opTools,html[data-theme="dark"] #opLockAsk{
+  --s-bg:#110d18;--s-card:#1c1626;--s-hi:#2a2239;--s-line:rgba(205,184,240,.12);--s-line2:rgba(205,184,240,.07);
+  --s-ink:#f3eefb;--s-ink-2:#d3c9e3;--s-ink-3:#a99cc1;--s-mark:#b79ce6;--s-deep:#9a7ad8;--s-soft:rgba(183,156,230,.17);--s-softer:rgba(183,156,230,.08);
+  --s-fill-hi:#8a68d6;--s-fill-mid:#6a46bd;--s-fill-lo:#432778;--s-field:rgba(10,6,18,.34);--s-ok:#6cc08e;--s-ok-soft:rgba(108,192,142,.1);--s-ok-line:rgba(108,192,142,.32);
+  --s-warn:#f0a29e;--s-amber:#e7b866;--s-glass:rgba(28,22,38,.94);--s-drop:rgba(0,0,0,.42);--s-lip:rgba(0,0,0,.5);--s-shine:rgba(255,255,255,.07)}
+#opStudio{position:fixed;top:0;right:0;bottom:0;z-index:900;width:440px;display:flex;flex-direction:column;background:var(--s-bg);color:var(--s-ink);
+  border-left:1px solid var(--s-line);box-shadow:-12px 0 32px rgba(30,16,60,.12);font:13px/1.55 var(--s-sans);-webkit-font-smoothing:antialiased}
+html[data-theme="dark"] #opStudio{box-shadow:-12px 0 32px rgba(0,0,0,.5)}
+#opStudio[hidden]{display:none}
+#opStudio *,#opTools *{box-sizing:border-box}
+
+/* ---------- the top bar ---------- */
+.ops-top{display:flex;flex-wrap:wrap;align-items:center;min-height:44px;padding:8px 12px;border-bottom:1px solid var(--s-line);background:var(--s-glass)}
+.ops-brand{display:flex;align-items:center;margin-right:auto;padding-right:6px}
+.ops-seal{display:inline-flex;flex:none;width:24px;height:24px;align-items:center;justify-content:center;margin-right:9px;border-radius:7px;color:#fff;
+  background:linear-gradient(180deg,var(--s-fill-hi),var(--s-fill-lo));box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 1px 2px var(--s-lip)}
+.ops-seal svg{width:14px;height:14px}
+.ops-name{font:600 16.5px/1.2 var(--s-serif);letter-spacing:.02em;white-space:nowrap}
+.ops-keys{display:flex;flex-wrap:wrap;align-items:center}
+.ops-keys .ops-k{margin:2px 0 2px 6px}
+.ops-line2{flex:1 0 100%;display:flex;flex-wrap:wrap;align-items:center;margin-top:6px;font-size:12px;color:var(--s-ink-3)}
+.ops-kept{display:inline-flex;align-items:center;height:22px;padding:0 9px;margin:0 8px 0 0;border-radius:999px;border:1px solid var(--s-ok-line);background:var(--s-ok-soft);
+  font:600 11px/1 var(--s-sans);color:var(--s-ink-2);white-space:nowrap;transition:background .3s ease}
+.ops-kept i{flex:none;width:6px;height:6px;margin-right:6px;border-radius:50%;background:var(--s-ok)}
+.ops-kept.flash{background:rgba(63,143,94,.24)}
+.ops-kept.due{border-color:rgba(143,93,16,.38);background:rgba(143,93,16,.08)}
+.ops-kept.due i{background:var(--s-amber)}
+.ops-kept.warn{border-color:rgba(184,67,63,.38);background:rgba(184,67,63,.08);color:var(--s-warn)}
+.ops-kept.warn i{background:var(--s-warn)}
+.ops-ver b{margin-left:5px;padding:1px 9px;border-radius:999px;background:var(--s-softer);color:var(--s-deep);font:600 11.5px/1.7 var(--s-sans)}
+html[data-theme="dark"] .ops-ver b{color:var(--s-mark)}
+
+/* ---------- keys: small pills raised on a lip, as in Ingenium's studio; they lift under the pointer and sink when pressed ---------- */
+.ops-k{display:inline-flex;align-items:center;justify-content:center;height:26px;padding:0 11px;border-radius:999px;border:1px solid var(--s-line);background:var(--s-hi);color:var(--s-ink-2);
+  font:600 12px/1 var(--s-sans);cursor:pointer;white-space:nowrap;
+  box-shadow:inset 0 1px 0 var(--s-shine),inset 0 -1.5px 0 var(--s-lip),0 1px 0 var(--s-lip),0 2px 5px var(--s-drop);
+  transition:transform .14s cubic-bezier(.2,.8,.2,1),box-shadow .14s ease,color .14s ease}
+.ops-k:hover{color:var(--s-ink);transform:translateY(-1px);box-shadow:inset 0 1px 0 var(--s-shine),inset 0 -1.5px 0 var(--s-lip),0 2px 0 var(--s-lip),0 7px 14px var(--s-drop)}
+.ops-k:active{transform:translateY(1px);box-shadow:inset 0 1px 3px var(--s-lip)}
+.ops-k:focus-visible,.ops-rail button:focus-visible,.ops-seg button:focus-visible,.ops-sw:focus-visible{outline:2px solid var(--s-mark);outline-offset:2px}
+.ops-k.pri{background:linear-gradient(180deg,var(--s-fill-hi),var(--s-fill-mid));border-color:var(--s-fill-lo);color:#fff}
+.ops-k.del{color:var(--s-warn)}
+.ops-k[disabled]{opacity:.5;cursor:default;transform:none}
+.ops-fold{display:none}
+
+/* ---------- the rail of rooms and the pane ---------- */
+/* the top bar, the question about other versions and the note keep their height; the rooms take what is left */
+.ops-top,#opsProp,.ops-note{flex:none}
+.ops-shell{flex:1 1 0;display:flex;min-height:0}
+.ops-rail{flex:0 0 54px;display:flex;flex-direction:column;align-items:center;padding:10px 6px;border-right:1px solid var(--s-line);overflow-y:auto;scrollbar-width:none}
+.ops-rail::-webkit-scrollbar,.ops-body::-webkit-scrollbar{display:none}
+.ops-rail button{position:relative;display:flex;flex:none;align-items:center;justify-content:center;width:40px;height:38px;margin:0 0 3px;border:0;border-radius:10px;background:transparent;color:var(--s-ink-3);cursor:pointer;
+  transition:background .15s ease,color .15s ease,transform .14s ease}
+.ops-rail button:hover{background:var(--s-softer);color:var(--s-ink);transform:translateY(-1px)}
+.ops-rail button:active{transform:translateY(1px)}
+.ops-rail svg{width:18px;height:18px}
+.ops-rail .n{position:absolute;top:1px;right:1px;min-width:15px;padding:0 4px;border-radius:999px;background:var(--s-fill-mid);color:#fff;font:600 9.5px/15px var(--s-sans)}
+.ops-rail .n:empty{display:none}
+.ops-body{flex:1 1 auto;min-width:0;overflow-y:auto;scrollbar-width:none;padding:14px 14px 40px}
+.ops-kick{font:700 10.5px/1.4 var(--s-sans);letter-spacing:.14em;text-transform:uppercase;color:var(--s-mark)}
+.ops-h{margin:2px 0 4px;font:600 19px/1.3 var(--s-serif);color:var(--s-ink)}
+.ops-sub{margin:0 0 12px;color:var(--s-ink-2);font-size:13px}
+.ops-card{margin:0 0 12px;padding:14px;border-radius:14px;border:1px solid var(--s-line2);background:var(--s-hi);box-shadow:0 1px 0 var(--s-drop),0 2px 6px var(--s-drop),0 12px 30px var(--s-drop)}
+.ops-card h4{margin:0 0 4px;font:600 15px/1.4 var(--s-serif);color:var(--s-ink)}
+.ops-card > p{margin:0 0 8px;color:var(--s-ink-3);font-size:12.5px}
+.ops-row{display:flex;flex-wrap:wrap;align-items:center;margin:2px -3px 4px}
+.ops-row .ops-k{margin:3px}
+.ops-msg{font-size:12.5px;color:var(--s-mark);margin:0 0 10px}
+.ops-msg.warn{color:var(--s-warn)}
+.ops-msg:empty{display:none}
+.ops-muted{color:var(--s-ink-3);font-size:12.5px;margin:6px 0}
+.ops-chosen{padding:9px 11px;margin:0 0 8px;border-radius:12px;border:1px solid var(--s-line);background:var(--s-softer)}
+.ops-chosen b{margin-right:4px;color:var(--s-mark)}
+.ops-ask{padding:10px 12px;margin:0 0 10px;border-radius:12px;border:1px solid rgba(184,67,63,.32);background:rgba(184,67,63,.06)}
+.ops-ask p{margin:0 0 6px;color:var(--s-ink)}
+.ops-prop{margin:8px 12px 0;padding:9px 11px;border-radius:12px;border:1px solid var(--s-line);background:var(--s-hi);box-shadow:0 2px 6px var(--s-drop);font-size:12.5px}
+.ops-prop p{margin:0 0 4px}
+.ops-prop label{display:flex;align-items:center;margin:3px 0;color:var(--s-ink-2)}
+.ops-prop input{margin:0 7px 0 0}
+
+/* ---------- fields ---------- */
+.ops-field{display:block;margin:8px 0}
+.ops-field > span{display:block;margin:0 0 3px;font-size:12px;color:var(--s-ink-2)}
+.ops-field input[type=text],.ops-field input[type=url],.ops-field input[type=date],.ops-field input[type=password],.ops-field select,.ops-field textarea{
+  width:100%;min-height:32px;padding:5px 10px;border-radius:9px;border:1px solid var(--s-line);background:var(--s-field);color:var(--s-ink);font:13px/1.45 var(--s-sans)}
+.ops-field textarea{min-height:76px;resize:vertical}
+.ops-field input:focus,.ops-field select:focus,.ops-field textarea:focus{outline:2px solid var(--s-soft);border-color:var(--s-mark)}
+.ops-field input[type=file]{width:100%;font-size:12px;color:var(--s-ink-2)}
+.ops-field input[type=range]{width:100%}
+.ops-check{display:flex;align-items:center;margin:6px 0;font-size:12.5px;color:var(--s-ink-2)}
+.ops-check input{margin:0 8px 0 0}
+.ops-text{width:100%;min-height:110px;padding:8px;border-radius:10px;border:1px solid var(--s-line);background:var(--s-field);color:var(--s-ink);font:12px/1.4 ui-monospace,Menlo,Consolas,monospace}
+.ops-colours{display:grid;grid-template-columns:minmax(0,1fr) 54px 54px;grid-gap:6px 10px;align-items:center;font-size:12.5px}
+.ops-colours .hd{font:600 11px/1 var(--s-sans);color:var(--s-ink-3);text-align:center}
+.ops-colours input[type=color]{width:50px;height:28px;padding:2px;border-radius:7px;border:1px solid var(--s-line);background:var(--s-hi);cursor:pointer}
+.ops-colours .prop{grid-column:1/-1;margin:-2px 0 2px;font-size:11.5px;color:var(--s-amber)}
+.ops-seg{display:inline-flex;flex-wrap:wrap;padding:3px;margin:2px 0 8px;border-radius:999px;border:1px solid var(--s-line);background:var(--s-field)}
+.ops-seg button{height:26px;padding:0 11px;border:0;border-radius:999px;background:transparent;color:var(--s-ink-2);font:600 12px/1 var(--s-sans);cursor:pointer;transition:transform .14s ease}
+.ops-seg button:hover{color:var(--s-ink)}
+.ops-seg button[aria-pressed="true"]{background:var(--s-hi);color:var(--s-mark);box-shadow:0 1px 0 var(--s-lip),0 2px 5px var(--s-drop)}
+.ops-sw{display:inline-flex;align-items:center;height:28px;padding:0 11px;margin:3px;border-radius:999px;border:1px solid var(--s-line);background:var(--s-hi);color:var(--s-ink);
+  font:600 12px/1 var(--s-sans);cursor:pointer;box-shadow:inset 0 1px 0 var(--s-shine),0 1px 0 var(--s-lip),0 2px 5px var(--s-drop);transition:transform .14s ease}
+.ops-sw:hover{transform:translateY(-1px)}
+.ops-sw:active{transform:translateY(1px)}
+.ops-sw i{flex:none;width:11px;height:11px;margin-right:7px;border-radius:50%;box-shadow:0 0 0 1px var(--s-line)}
+
+/* ---------- the outline, the versions, the log and the checks ---------- */
+.ops-outline,.ops-log,.ops-vers{list-style:none;margin:0;padding:0}
+.ops-outline li{display:flex;align-items:center;padding:5px 6px;border-radius:10px;border:1px solid transparent;cursor:grab;font-size:12.5px;transition:background .12s ease}
+.ops-outline li.sec{margin-top:6px;font-weight:600}
+.ops-outline li.blk{padding-left:20px}
+.ops-outline li.off .tx{color:var(--s-ink-3);text-decoration:line-through}
+.ops-outline .kd{flex:none;margin-right:7px;padding:0 7px;border-radius:999px;background:var(--s-softer);color:var(--s-deep);font:600 10.5px/1.7 var(--s-sans)}
+html[data-theme="dark"] .ops-outline .kd{color:var(--s-mark)}
+.ops-outline .tx{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--s-ink)}
+.ops-outline .mv{flex:none;width:26px;height:24px;margin-left:3px;padding:0;border-radius:8px;border:1px solid var(--s-line);background:var(--s-hi);color:var(--s-ink-2);
+  font:600 12px/1 var(--s-sans);cursor:pointer;box-shadow:0 1px 0 var(--s-lip);transition:transform .14s ease}
+.ops-outline .mv:hover{color:var(--s-mark);transform:translateY(-1px)}
+.ops-outline .mv svg{width:13px;height:13px;vertical-align:middle}
+.ops-outline li.drop-before{box-shadow:inset 0 2px 0 var(--s-mark)}
+.ops-outline li.drop-after{box-shadow:inset 0 -2px 0 var(--s-mark)}
+.ops-log li,.ops-vers li{padding:9px 0;border-top:1px solid var(--s-line2);font-size:12.5px}
+.ops-log li:first-child,.ops-vers li:first-child{border-top:0}
+.ops-log .when,.ops-vers .vm{display:block;font-size:11.5px;color:var(--s-ink-3)}
+.ops-log li.lost{opacity:.75}
+.ops-log .lostnote{display:block;font-size:11.5px;color:var(--s-amber)}
+.ops-vers .vn{font:600 14px/1.35 var(--s-serif);color:var(--s-ink)}
+.ops-vers .now{margin-left:7px;padding:1px 8px;border-radius:999px;background:var(--s-soft);color:var(--s-mark);font:600 10.5px/1.6 var(--s-sans)}
+.ops-tab{width:100%;border-collapse:collapse;font-size:12.5px}
+.ops-tab td{padding:5px 4px;border-top:1px solid var(--s-line2);color:var(--s-ink)}
+.ops-tab td.n{text-align:right;white-space:nowrap;color:var(--s-ink-2)}
+.ops-hit{display:block;width:100%;margin:4px 0;padding:6px 9px;border-radius:9px;border:1px solid var(--s-line);background:var(--s-field);color:var(--s-ink);font:12.5px/1.45 var(--s-sans);text-align:left;cursor:pointer;transition:border-color .14s ease,transform .14s ease}
+.ops-hit:hover{border-color:var(--s-mark);transform:translateY(-1px)}
+.ops-hit em{font-style:normal;font-weight:700;color:var(--s-warn)}
+.ops-good{color:var(--s-ok);font-weight:600}
+.ops-note{margin:0;padding:8px 14px;border-top:1px solid var(--s-line);background:var(--s-glass);font-size:11.5px;color:var(--s-ink-3)}
+
+/* ---------- on the page: the part under the pointer, the chosen part, and the small keys beside it ---------- */
+#opSel,#opHov{position:absolute;z-index:880;display:none;pointer-events:none;border-radius:6px}
+#opSel b{position:absolute;left:-2px;top:-24px;padding:2px 9px;border-radius:999px;background:#6a3fb5;color:#fff;font:600 11px/1.6 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;white-space:nowrap}
+html[data-theme="dark"] #opSel b{background:#b79ce6;color:#1b1328}
+#opTools{position:fixed;z-index:910;display:flex;flex-wrap:wrap;align-items:center;max-width:660px;padding:6px;border-radius:13px;background:var(--s-fill-lo);color:#fff;
+  box-shadow:0 8px 24px rgba(30,16,60,.3);font:600 12px/1.3 var(--s-sans)}
+html[data-theme="dark"] #opTools{box-shadow:0 8px 24px rgba(0,0,0,.6)}
+#opTools[hidden]{display:none}
+#opTools .ops-k{margin:2px;border:1px solid rgba(255,255,255,.38);background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 1px 0 rgba(0,0,0,.28)}
+#opTools .ops-k:hover{background:rgba(255,255,255,.25)}
+#opTools .ops-k.pri{border-color:#fff;background:#fff;color:var(--s-fill-lo)}
+#opTools .ops-k.del{color:#ffd3cf}
+#opTools .ask{margin:0 6px 0 4px;font-weight:600}
+#opTools input{height:26px;min-width:150px;margin:2px;padding:0 10px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;font:12px var(--s-sans)}
+#opTools input::placeholder{color:rgba(255,255,255,.72)}
+#opTools .sw{width:22px;height:22px;margin:2px;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.75);cursor:pointer;box-shadow:0 1px 0 rgba(0,0,0,.3);transition:transform .14s ease}
+#opTools .sw:hover{transform:translateY(-1px)}
+[data-op][contenteditable="true"]{outline:2px dashed #6a3fb5;outline-offset:4px;border-radius:4px;cursor:text}
+html[data-theme="dark"] [data-op][contenteditable="true"]{outline-color:#b79ce6}
+/* a part this version leaves out, shown faded while the author edits (her answer D6: every hidden part shown while she edits) */
+html.op-authoring .op-hid,html.op-authoring .op-hid-app{opacity:.36;outline:1px dashed rgba(106,63,181,.55);outline-offset:3px}
+html.op-authoring[data-theme="dark"] .op-hid,html.op-authoring[data-theme="dark"] .op-hid-app{outline-color:rgba(183,156,230,.55)}
+
+/* ---------- the page beside the studio ---------- */
+@media (min-width:1000px){html.op-authoring body{margin-right:440px}}
+/* while the studio is open the bar's menu takes a row of its own, so that it stays in view and can be edited at every width */
+html.op-authoring .bar-in{flex-wrap:wrap}
+html.op-authoring .nav{display:flex !important;order:3;flex:1 0 100%;margin:2px 0 0;padding:0;overflow-x:auto;scrollbar-width:none}
+html.op-authoring .nav::-webkit-scrollbar{display:none}
+/* the pen key in the bar (the author's own copy) */
+.key.pen svg{width:15px;height:15px}
+
+/* ---------- the studio's passphrase, asked before it opens (her answer H1) ---------- */
+#opLockAsk{position:fixed;left:50%;top:50%;z-index:960;width:360px;max-width:calc(100vw - 24px);padding:18px;border-radius:16px;border:1px solid var(--s-line);background:var(--s-hi);color:var(--s-ink);
+  transform:translate(-50%,-50%);box-shadow:0 1px 0 var(--s-drop),0 16px 40px rgba(30,16,60,.25);font:13px/1.5 var(--s-sans)}
+#opLockAsk[hidden]{display:none}
+#opLockAsk h4{margin:0 0 4px;font:600 16px/1.3 var(--s-serif)}
+#opLockAsk input{width:100%;height:34px;margin:8px 0;padding:0 12px;border-radius:9px;border:1px solid var(--s-line);background:var(--s-field);color:var(--s-ink);font:14px var(--s-sans)}
+
+/* ---------- a reader's view of a locked version: the page's own paper, a raised card and the project's shield ---------- */
+#opLock{position:fixed;top:0;left:0;right:0;bottom:0;z-index:950;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--paper)}
+#opLock[hidden]{display:none}
+#opLock .card{width:100%;max-width:420px;padding:30px 26px;text-align:center}
+#opLock img{display:block;width:92px;height:auto;margin:0 auto 10px}
+#opLock h2{margin:0 0 6px;font:600 27px/1.2 var(--fd),Georgia,serif;color:var(--ink-1)}
+#opLock p{margin:0 0 12px;font-size:15.5px;color:var(--ink-2)}
+#opLock input{width:100%;height:42px;margin:0 0 12px;padding:0 16px;border-radius:999px;border:1px solid var(--hair);background:var(--paper);color:var(--ink-1);font:16px var(--ft),Georgia,serif;text-align:center}
+#opLock .why{min-height:1.4em;font-size:13.5px;color:var(--accent)}
+#opLock .note{margin-top:14px;font-size:12.5px;color:var(--ink-3)}
+#opLock .keys{justify-content:center}
+
+/* ---------- phones and small tablets: the studio is a sheet at the foot of the screen, and folds down when a part is chosen ---------- */
+@media (max-width:999px){
+  #opStudio{top:auto;left:0;width:auto;height:52vh;border-left:0;border-top:1px solid var(--s-line);border-radius:18px 18px 0 0;box-shadow:0 -10px 30px var(--s-drop)}
+  html.op-authoring body{padding-bottom:52vh}
+  .ops-fold{display:inline-flex}
+  .ops-shell{flex-direction:column}
+  .ops-rail{flex:none;flex-direction:row;justify-content:space-between;padding:6px 8px;overflow-x:auto;overflow-y:hidden;border-right:0;border-bottom:1px solid var(--s-line)}
+  .ops-rail button{width:36px;height:34px;margin:0 2px}
+  #opStudio.folded{height:auto}
+  #opStudio.folded .ops-shell,#opStudio.folded .ops-note,#opStudio.folded .ops-prop{display:none}
+  /* on a phone the kept pill says it already; the note gives its room to the rooms */
+  .ops-note{display:none}
+  html.op-authoring.ops-fold body{padding-bottom:120px}
+  #opTools{max-width:calc(100vw - 16px)}
+}
+@media (prefers-reduced-motion:reduce){#opStudio *,#opTools *{transition:none !important}}
+
+/* ---------- the studio, raised, with no purple shade (her words, 27 December 2026: "By shading I meant the light purple shading
+   that is applied to sections when I hover over it with my clicker, I hate that and how flat everything inside of the Author
+   Studio looks, this goes against my ways of working and standards, please fix it"). So it takes Ingenium's own studio as she
+   approved it there: raised (r353, Ingenium 7.62, after her words "flat, stiff and rigid ... give them the animation and 3D look")
+   and with no purple shade under the pointer (r329, Ingenium 7.42). Cards are raised slabs; keys, swatches and the small keys of a
+   row are raised keys that lift under the pointer and sink when pressed; the rows of the outline, the change log, the versions and
+   the checks are raised plates that lift; fields are lit wells; a group of choices is a well whose chosen part is a raised key; the
+   room you are in, and the part you have chosen in the outline, sit pressed into their place, an engraved slot, in the accent;
+   under the pointer a room glides and its mark tilts. On the page, the part under the pointer pops out with her signature lift,
+   and the chosen part stays raised with a fine amethyst ring. Nothing sounds. By Day and by Night; reduced motion keeps
+   everything raised but still. ---------- */
+#opStudio,#opTools,#opLockAsk{--s-h1:#ffffff;--s-h2:#f6f2fb;--s-hair:rgba(34,26,46,.10);
+  --s-well:inset 0 1px 2.5px rgba(40,22,68,.10);--s-wellbg:rgba(34,26,46,.04);
+  --s-pop:inset 0 -1.5px 0 rgba(40,22,68,.13),0 2px 0 rgba(40,22,68,.25),0 4px 5px rgba(40,22,68,.16),0 9px 14px rgba(40,22,68,.10);
+  --s-pophi:inset 0 -1.5px 0 rgba(40,22,68,.13),0 3px 0 rgba(40,22,68,.25),0 6px 8px rgba(40,22,68,.18),0 13px 20px rgba(40,22,68,.12);
+  --s-popsm:inset 0 -1px 0 rgba(40,22,68,.12),0 1.5px 0 rgba(40,22,68,.22),0 3px 5px rgba(40,22,68,.12);
+  --s-press:inset 0 1px 2px rgba(40,22,68,.16),0 1px 0 rgba(40,22,68,.18);
+  --s-slab:inset 0 1px 0 rgba(255,255,255,.85),0 1px 0 rgba(40,22,68,.06),0 2px 6px rgba(40,22,68,.05),0 12px 30px rgba(40,22,68,.07);
+  --s-slabhi:inset 0 1px 0 rgba(255,255,255,.85),0 1px 0 rgba(40,22,68,.07),0 4px 10px rgba(40,22,68,.07),0 18px 38px rgba(40,22,68,.10);
+  --s-key:linear-gradient(#8f66d3,#6a3fb5 55%,#5d37a1);--s-keysh:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1.5px 0 rgba(0,0,0,.18),0 2px 0 #3a2070,0 4px 8px rgba(40,22,68,.28);
+  --s-slot:rgba(60,40,90,.06);--s-slotsh:inset 0 1px 2px rgba(40,22,68,.18),inset 0 0 0 1px rgba(40,22,68,.05),0 1px 0 rgba(255,255,255,.85);
+  --s-bar:linear-gradient(#5b34a0,#4e2c8a);
+  --s-out:cubic-bezier(.2,.8,.2,1);--s-spring:cubic-bezier(.34,1.56,.64,1);--s-ease:cubic-bezier(.34,1.35,.64,1)}
+html[data-theme="dark"] #opStudio,html[data-theme="dark"] #opTools,html[data-theme="dark"] #opLockAsk{--s-h1:#2a2239;--s-h2:#231c31;--s-hair:rgba(205,184,240,.11);
+  --s-well:inset 0 1px 3px rgba(0,0,0,.45);--s-wellbg:rgba(10,6,18,.35);
+  --s-pop:inset 0 1px 0 rgba(255,255,255,.07),inset 0 -2px 0 rgba(0,0,0,.45),0 2px 0 rgba(0,0,0,.75),0 4px 5px rgba(0,0,0,.5),0 9px 14px rgba(0,0,0,.36);
+  --s-pophi:inset 0 1px 0 rgba(255,255,255,.08),inset 0 -2px 0 rgba(0,0,0,.45),0 3px 0 rgba(0,0,0,.75),0 6px 8px rgba(0,0,0,.52),0 13px 20px rgba(0,0,0,.4);
+  --s-popsm:inset 0 1px 0 rgba(255,255,255,.06),inset 0 -1.5px 0 rgba(0,0,0,.4),0 1.5px 0 rgba(0,0,0,.7),0 3px 5px rgba(0,0,0,.42);
+  --s-press:inset 0 1px 3px rgba(0,0,0,.55),0 1px 0 rgba(0,0,0,.5);
+  --s-slab:inset 0 1px 0 rgba(255,255,255,.06),0 1px 0 rgba(0,0,0,.4),0 2px 6px rgba(0,0,0,.3),0 12px 30px rgba(0,0,0,.34);
+  --s-slabhi:inset 0 1px 0 rgba(255,255,255,.07),0 1px 0 rgba(0,0,0,.45),0 4px 10px rgba(0,0,0,.36),0 18px 38px rgba(0,0,0,.42);
+  --s-keysh:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1.5px 0 rgba(0,0,0,.3),0 2px 0 #170b30,0 4px 8px rgba(0,0,0,.45);
+  --s-slot:rgba(0,0,0,.28);--s-slotsh:inset 0 2px 3px rgba(0,0,0,.55),inset 0 0 0 1px rgba(0,0,0,.25),0 1px 0 rgba(255,255,255,.05);
+  --s-bar:linear-gradient(#4f2d8c,#3d236e)}
+/* cards: raised slabs */
+.ops-card{background:linear-gradient(var(--s-h1),var(--s-h2));border:1px solid var(--s-hair);box-shadow:var(--s-slab);transition:transform .24s var(--s-out),box-shadow .24s ease}
+.ops-card:hover{transform:translateY(-2px);box-shadow:var(--s-slabhi)}
+.ops-prop{background:linear-gradient(var(--s-h1),var(--s-h2));border:1px solid var(--s-hair);box-shadow:var(--s-slab)}
+/* keys: raised keys that lift and sink */
+.ops-k{position:relative;border:1px solid var(--s-hair);background:linear-gradient(var(--s-h1),var(--s-h2));box-shadow:var(--s-popsm);transition:transform .18s var(--s-spring),box-shadow .18s ease,color .15s ease}
+.ops-k::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px}
+.ops-k:hover{color:var(--s-ink);transform:translateY(-2px);box-shadow:var(--s-pop)}
+.ops-k:active{transform:translateY(1px);box-shadow:var(--s-press);transition-duration:.08s}
+.ops-k.pri{background:var(--s-key);border-color:rgba(58,32,112,.6);color:#fff;box-shadow:var(--s-keysh)}
+.ops-k.pri:hover{color:#fff;box-shadow:var(--s-keysh),0 6px 12px rgba(40,22,68,.22)}
+.ops-k.pri:active{box-shadow:var(--s-press)}
+.ops-k[disabled],.ops-k[disabled]:hover{transform:none;box-shadow:var(--s-popsm)}
+.ops-file{overflow:hidden;cursor:pointer}
+.ops-file input{position:absolute;left:0;top:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.ops-kept{box-shadow:var(--s-well)}
+/* the rail: no purple shade under the pointer; the room you are in sits pressed into the rail; a room glides and its mark tilts */
+.ops-rail button{background:transparent;box-shadow:none;transition:transform .3s cubic-bezier(.2,.9,.25,1.2),color .2s ease,box-shadow .25s ease}
+.ops-rail button svg{transition:transform .35s var(--s-ease)}
+.ops-rail button:hover{background:transparent;color:var(--s-ink);transform:translateX(4px)}
+.ops-rail button:hover svg{transform:rotate(-10deg) scale(1.12)}
+.ops-rail button:active{transform:translateX(4px) translateY(1px)}
+.ops-rail button[aria-selected="true"],.ops-rail button[aria-selected="true"]:hover{background:var(--s-slot);box-shadow:var(--s-slotsh);color:var(--s-mark)}
+.ops-rail button[aria-selected="true"]:hover{transform:translateX(2px)}
+@media (max-width:999px){.ops-rail button:hover{transform:translateY(-2px)}.ops-rail button:active{transform:translateY(1px)}.ops-rail button[aria-selected="true"]:hover{transform:none}}
+/* the chosen part, in the Editor: pressed into its place */
+.ops-chosen{background:var(--s-slot);border-color:transparent;box-shadow:var(--s-slotsh)}
+/* rows: raised plates that lift under the pointer; the chosen row sits pressed into the list */
+.ops-outline li{margin:6px 0 0;padding:6px 7px;border:1px solid var(--s-hair);border-radius:12px;background:linear-gradient(var(--s-h1),var(--s-h2));box-shadow:var(--s-popsm);transition:transform .2s var(--s-out),box-shadow .2s ease}
+.ops-outline li:first-child{margin-top:0}
+.ops-outline li:hover{transform:translateY(-2px);box-shadow:var(--s-pop)}
+.ops-outline li.on,.ops-outline li.on:hover{background:var(--s-slot);border-color:transparent;box-shadow:var(--s-slotsh);transform:none}
+.ops-outline li.on .tx{color:var(--s-mark)}
+.ops-outline li.drop-before{box-shadow:var(--s-popsm),inset 0 2px 0 var(--s-mark)}
+.ops-outline li.drop-after{box-shadow:var(--s-popsm),inset 0 -2px 0 var(--s-mark)}
+.ops-outline .mv{border:1px solid var(--s-hair);background:linear-gradient(var(--s-h1),var(--s-h2));box-shadow:var(--s-popsm);transition:transform .2s var(--s-spring),box-shadow .2s ease,color .15s ease}
+.ops-outline .mv:hover{color:var(--s-mark);transform:translateY(-2px);box-shadow:var(--s-pop)}
+.ops-outline .mv:active{transform:translateY(1px);box-shadow:var(--s-press);transition-duration:.08s}
+.ops-log li,.ops-vers li,.ops-log li:first-child,.ops-vers li:first-child{margin:7px 0 0;padding:9px 12px;border:1px solid var(--s-hair);border-radius:12px;background:linear-gradient(var(--s-h1),var(--s-h2));box-shadow:var(--s-popsm);transition:transform .2s var(--s-out),box-shadow .2s ease}
+.ops-log li:first-child,.ops-vers li:first-child{margin-top:0}
+.ops-log li:hover,.ops-vers li:hover{transform:translateY(-2px);box-shadow:var(--s-pop)}
+.ops-hit{border:1px solid var(--s-hair);background:linear-gradient(var(--s-h1),var(--s-h2));box-shadow:var(--s-popsm);transition:transform .2s var(--s-out),box-shadow .2s ease}
+.ops-hit:hover{border-color:var(--s-hair);transform:translateY(-2px);box-shadow:var(--s-pop)}
+/* fields: lit wells */
+.ops-field input[type=text],.ops-field input[type=url],.ops-field input[type=date],.ops-field input[type=password],.ops-field select,.ops-field textarea,.ops-text{
+  background:var(--s-wellbg);border:1px solid var(--s-hair);box-shadow:var(--s-well);transition:box-shadow .2s ease,border-color .2s ease}
+.ops-field input:focus,.ops-field select:focus,.ops-field textarea:focus,.ops-text:focus{outline:none;border-color:var(--s-mark);box-shadow:var(--s-well),0 0 0 3px var(--s-soft)}
+.ops-colours input[type=color]{border:1px solid var(--s-hair);background:linear-gradient(var(--s-h1),var(--s-h2));box-shadow:var(--s-popsm);transition:transform .2s var(--s-spring),box-shadow .2s ease}
+.ops-colours input[type=color]:hover{transform:translateY(-2px);box-shadow:var(--s-pop)}
+/* a group of choices: a well, its chosen part a raised key */
+.ops-seg{background:var(--s-wellbg);border:1px solid var(--s-hair);box-shadow:var(--s-well)}
+.ops-seg button{transition:transform .2s var(--s-spring),box-shadow .2s ease,color .15s ease}
+.ops-seg button:hover{color:var(--s-ink);transform:translateY(-1px)}
+.ops-seg button[aria-pressed="true"]{background:linear-gradient(var(--s-h1),var(--s-h2));color:var(--s-mark);box-shadow:var(--s-pop)}
+.ops-seg button:active{transform:translateY(1px);transition-duration:.08s}
+.ops-sw{border:1px solid var(--s-hair);background:linear-gradient(var(--s-h1),var(--s-h2));box-shadow:var(--s-popsm);transition:transform .2s var(--s-spring),box-shadow .2s ease}
+.ops-sw:hover{transform:translateY(-2px);box-shadow:var(--s-pop)}
+.ops-sw:active{transform:translateY(1px);box-shadow:var(--s-press);transition-duration:.08s}
+.ops-sw i{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 1px 2px rgba(0,0,0,.3)}
+/* the keys above a chosen part: a raised bar of raised keys */
+#opTools{background:var(--s-bar);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 0 rgba(20,8,40,.35),0 10px 26px rgba(30,16,60,.32)}
+html[data-theme="dark"] #opTools{box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 2px 0 rgba(0,0,0,.6),0 10px 26px rgba(0,0,0,.6)}
+#opTools .ops-k{background:linear-gradient(rgba(255,255,255,.24),rgba(255,255,255,.1));border:1px solid rgba(255,255,255,.4);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -1.5px 0 rgba(0,0,0,.2),0 2px 0 rgba(20,8,40,.38),0 3px 6px rgba(20,8,40,.25)}
+#opTools .ops-k:hover{color:#fff;transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1.5px 0 rgba(0,0,0,.2),0 3px 0 rgba(20,8,40,.38),0 7px 12px rgba(20,8,40,.32)}
+#opTools .ops-k:active{transform:translateY(1px);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+#opTools .ops-k.pri,#opTools .ops-k.pri:hover{background:linear-gradient(#ffffff,#f1eafb);border-color:#fff;color:var(--s-fill-lo)}
+#opTools .ops-k.del{color:#ffd3cf}
+#opTools input{background:rgba(0,0,0,.16);box-shadow:inset 0 1px 2px rgba(0,0,0,.3)}
+/* a colour on the purple bar keeps a white ring, so that the amethyst swatch shows on the amethyst bar */
+#opTools .sw{border:2px solid #fff;box-shadow:0 0 0 1px rgba(20,8,40,.35),0 2px 0 rgba(20,8,40,.38);transition:transform .2s var(--s-spring),box-shadow .2s ease}
+#opTools .sw:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(20,8,40,.35),0 3px 0 rgba(20,8,40,.38),0 7px 12px rgba(0,0,0,.3)}
+/* on the page: the part under the pointer pops out with her signature lift; the chosen part stays raised, with a fine amethyst
+   ring. No purple shade. A part drawn as a picture (the crest, a seal, the shelf of devices) lifts on its own shadow. */
+html.op-authoring{--op-face:#ffffff;--op-acc:#6a3fb5;
+  --op-pop:0 4px 0 rgba(40,20,70,.10),0 10px 17px rgba(40,20,70,.14),0 20px 36px rgba(40,20,70,.10);
+  --op-popw:0 4px 0 10px rgba(40,20,70,.10),0 10px 17px 10px rgba(40,20,70,.14),0 20px 36px 10px rgba(40,20,70,.10);
+  --op-shape:drop-shadow(0 4px 0 rgba(40,20,70,.12)) drop-shadow(0 12px 14px rgba(40,20,70,.20))}
+html.op-authoring[data-theme="dark"]{--op-face:#272135;--op-acc:#b79ce6;
+  --op-pop:0 4px 0 rgba(0,0,0,.46),0 11px 20px rgba(0,0,0,.50),0 24px 40px rgba(0,0,0,.42);
+  --op-popw:0 4px 0 10px rgba(0,0,0,.46),0 11px 20px 10px rgba(0,0,0,.50),0 24px 40px 10px rgba(0,0,0,.42);
+  --op-shape:drop-shadow(0 4px 0 rgba(0,0,0,.5)) drop-shadow(0 12px 16px rgba(0,0,0,.6))}
+html.op-authoring .op-rel{position:relative}
+html.op-authoring .op-up,html.op-authoring .op-chosen{z-index:6;transition:transform .32s cubic-bezier(.34,1.35,.64,1),box-shadow .22s ease,background-color .22s ease,-webkit-filter .22s ease,filter .22s ease}
+html.op-authoring .op-up:not(.op-still),html.op-authoring .op-chosen:not(.op-still){-webkit-transform:translateY(-3px);transform:translateY(-3px)}
+html.op-authoring .op-up{box-shadow:var(--op-pop)}
+html.op-authoring .op-up.op-face{background-color:var(--op-face);border-radius:10px;box-shadow:0 0 0 10px var(--op-face),var(--op-popw)}
+html.op-authoring .op-chosen{box-shadow:0 0 0 2px var(--op-acc),var(--op-pop)}
+html.op-authoring .op-chosen.op-face{background-color:var(--op-face);border-radius:10px;box-shadow:0 0 0 10px var(--op-face),0 0 0 12px var(--op-acc),var(--op-popw)}
+html.op-authoring .op-up.op-shape,html.op-authoring .op-chosen.op-shape{box-shadow:none;background-color:transparent;-webkit-filter:var(--op-shape);filter:var(--op-shape)}
+#opHov{display:none !important}
+#opSel{border:0;box-shadow:none}
+#opSel.face b{left:-12px;top:-38px}
+@media (min-width:1000px){html[data-theme="dark"] #opStudio{box-shadow:-12px 0 32px rgba(0,0,0,.5)}}
+@media (prefers-reduced-motion:reduce){
+  .ops-k:hover,.ops-k:active,.ops-rail button:hover,.ops-rail button:active,.ops-rail button:hover svg,.ops-card:hover,.ops-seg button:hover,.ops-sw:hover,.ops-outline li:hover,.ops-outline .mv:hover,
+  .ops-log li:hover,.ops-vers li:hover,.ops-hit:hover,.ops-colours input[type=color]:hover,#opTools .ops-k:hover,#opTools .sw:hover,html.op-authoring .op-up,html.op-authoring .op-chosen{transform:none !important}
+}
+
+/* ---------- the Outline and the Rooms: flat at rest, popped out under the pointer (her words, 27 December 2026: "I preferred the
+   flat look for the Rooms page and the Outline list page, please bring that back and the lift and animated popped out look upon
+   hover into those pages"). Their cards, rows, choices, fields and small keys lie flat, each on its own pale ground and hairline;
+   under the pointer each pops out: a white face, the raised shadow, a lift on a spring; pressed, it sinks back. No purple shade.
+   The chosen row and the room you are in stay pressed into their place. The other rooms keep their raised look. ---------- */
+#opStudio{--s-rest:#faf8fc;--s-fpop:0 0 0 .5px rgba(40,22,68,.14),0 2px 0 rgba(40,22,68,.08),0 6px 10px rgba(40,22,68,.09),0 12px 22px rgba(40,22,68,.07);
+  --s-fpophi:inset 0 1px 0 rgba(255,255,255,.9),0 4px 0 rgba(40,20,70,.06),0 10px 17px rgba(40,20,70,.12),0 20px 36px rgba(40,20,70,.09)}
+html[data-theme="dark"] #opStudio{--s-rest:#1e1829;--s-fpop:0 0 0 .5px rgba(0,0,0,.55),0 2px 0 rgba(0,0,0,.42),0 6px 12px rgba(0,0,0,.42),0 12px 24px rgba(0,0,0,.32);
+  --s-fpophi:inset 0 1px 0 rgba(255,255,255,.10),0 4px 0 rgba(0,0,0,.46),0 11px 20px rgba(0,0,0,.50),0 24px 40px rgba(0,0,0,.40)}
+#opStudio[data-room="outline"] .ops-card,#opStudio[data-room="rooms"] .ops-card{background:var(--s-rest);border-color:var(--s-line);box-shadow:none;
+  transition:transform .32s var(--s-ease),box-shadow .22s ease,background-color .22s ease}
+#opStudio[data-room="outline"] .ops-card:hover,#opStudio[data-room="rooms"] .ops-card:hover{background:var(--s-hi);transform:translateY(-3px);box-shadow:var(--s-fpophi)}
+#opStudio[data-room="outline"] .ops-outline li,#opStudio[data-room="rooms"] .ops-outline li{margin:2px 0 0;padding:5px 6px;border:1px solid transparent;border-radius:10px;background:transparent;box-shadow:none;
+  transition:transform .3s var(--s-ease),box-shadow .2s ease,background-color .2s ease,border-color .2s ease}
+#opStudio[data-room="outline"] .ops-outline li:first-child,#opStudio[data-room="rooms"] .ops-outline li:first-child{margin-top:0}
+#opStudio[data-room="outline"] .ops-outline li:hover,#opStudio[data-room="rooms"] .ops-outline li:hover{background:var(--s-hi);border-color:var(--s-line);transform:translateY(-2px);box-shadow:var(--s-fpop)}
+#opStudio[data-room="outline"] .ops-outline li.on,#opStudio[data-room="outline"] .ops-outline li.on:hover{background:var(--s-slot);border-color:transparent;box-shadow:var(--s-slotsh);transform:none}
+#opStudio[data-room="outline"] .ops-outline li.drop-before{box-shadow:inset 0 2px 0 var(--s-mark)}
+#opStudio[data-room="outline"] .ops-outline li.drop-after{box-shadow:inset 0 -2px 0 var(--s-mark)}
+#opStudio[data-room="outline"] .ops-outline .mv,#opStudio[data-room="rooms"] .ops-outline .mv,#opStudio[data-room="rooms"] .ops-k,#opStudio[data-room="rooms"] .ops-sw{
+  background:var(--s-rest);border-color:var(--s-line);box-shadow:none;transition:transform .3s var(--s-ease),box-shadow .2s ease,background-color .2s ease,color .15s ease}
+#opStudio[data-room="outline"] .ops-outline .mv:hover,#opStudio[data-room="rooms"] .ops-outline .mv:hover,#opStudio[data-room="rooms"] .ops-k:hover,#opStudio[data-room="rooms"] .ops-sw:hover{
+  background:var(--s-hi);transform:translateY(-2px);box-shadow:var(--s-fpop)}
+#opStudio[data-room="outline"] .ops-outline .mv:active,#opStudio[data-room="rooms"] .ops-outline .mv:active,#opStudio[data-room="rooms"] .ops-k:active,#opStudio[data-room="rooms"] .ops-sw:active{transform:translateY(0);transition-duration:.08s}
+#opStudio[data-room="rooms"] .ops-k.pri{background:var(--s-pri,#6a3fb5);border-color:var(--s-pri,#6a3fb5);color:#fff}
+#opStudio[data-room="rooms"] .ops-seg{background:var(--s-field);border-color:var(--s-line);box-shadow:none}
+#opStudio[data-room="rooms"] .ops-seg button[aria-pressed="true"]{background:var(--s-hi);box-shadow:inset 0 0 0 1px var(--s-line)}
+#opStudio[data-room="rooms"] .ops-seg button:hover{background:var(--s-hi);transform:translateY(-2px);box-shadow:var(--s-fpop)}
+#opStudio[data-room="rooms"] .ops-field input[type=text],#opStudio[data-room="rooms"] .ops-field input[type=url],#opStudio[data-room="rooms"] .ops-field select,#opStudio[data-room="rooms"] .ops-field textarea{
+  background:var(--s-field);border-color:var(--s-line);box-shadow:none}
+#opStudio[data-room="rooms"] .ops-field input:focus,#opStudio[data-room="rooms"] .ops-field select:focus,#opStudio[data-room="rooms"] .ops-field textarea:focus{border-color:var(--s-mark);box-shadow:0 0 0 3px var(--s-soft)}
+@media (prefers-reduced-motion:reduce){
+  #opStudio[data-room="outline"] .ops-card:hover,#opStudio[data-room="rooms"] .ops-card:hover,#opStudio[data-room="outline"] .ops-outline li:hover,#opStudio[data-room="rooms"] .ops-outline li:hover,
+  #opStudio[data-room="outline"] .ops-outline .mv:hover,#opStudio[data-room="rooms"] .ops-outline .mv:hover,#opStudio[data-room="rooms"] .ops-k:hover,#opStudio[data-room="rooms"] .ops-seg button:hover{transform:none !important}
+}

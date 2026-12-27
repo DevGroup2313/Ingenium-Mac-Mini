@@ -121,6 +121,30 @@ Inkwell 7.48 and its own lean page; nothing else in the Forge changes but its bu
 demonstration, with Carpe Diem's Public sample and Inkwell, or Carpe Diem alone). Ingenium 5.8 carries The Forge 640
 (lean), Carpe Diem 1057 and Inkwell 7.48.
 
+## The Offline Project's new site, its Author Studio and Clavis's room (27 December 2026)
+
+The owner approved the new site and its Author Studio on 27 December 2026 ("I approve of the previews, please build it into the
+app"), after these words of hers the same day: one slim bar at the top for Author, the language and the light; no sounds; nothing
+that moves by itself; no light purple shade under the pointer; her signature lift (flat at rest, popped out under the pointer) on
+the site's cards; raised keys; the Author Studio raised as Ingenium's own (r353), with its Outline and Rooms flat at rest and
+lifting under the pointer; and the language key with a list of its own, which grows as languages are added.
+
+* **The page** is made from `master_demo/site_src/`: `assemble.py` joins its parts (`parts/`), its styles (`site.css`) and the
+  rooms' machinery and the crest kept from the page of October (`site_orig.html`) into `master_demo/site.html`. Change a part,
+  then run `python3 site_src/assemble.py` before building.
+* **The Author Studio** (`parts/author.js`, `parts/author.css`) stands between markers. `build_master_demo.py` leaves it out of
+  every build unless `--author` is given (her answer H2: "Absent; only my own copies carry it"). No copy with the studio is put in
+  any repository.
+* **Clavis** has a room of its own (`--clavis`, its page as Clavis-Mac publishes it). Its seal, the astrolabe by Day and by
+  Night, and Phaistos's Phi stand in `master_demo/seals/` beside the four struck seals by Day and by Night, so the old preview of
+  the master seal (`--seal`) is no longer needed.
+* **The loading page** wears the shield by Day and by Night. The site of three apps draws its icons from its own crest
+  (`shield_shot.js`, then `--shield` and `--shield-night`).
+* **Built on 27 December 2026** into `DevGroup2313/Offline-project-forest` (branch `claude/tender-fermat-3f415n`) from Carpe Diem
+  1080 (Public sample), The Forge 656 (its demonstration), Ingenium 8.91 (demo edition), Inkwell 7.55 and Clavis 212. Carpe Diem
+  and The Forge are the pages the site already carried, with the hall's dressing taken off; their newest demonstrations are still
+  to be made.
+
 ## The Offline Project's site, as a web app and as one file (19 October 2026)
 
 `master_demo/build_master_demo.py` writes the site in three ways from one page (`master_demo/site.html`):
