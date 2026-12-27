@@ -457,7 +457,7 @@ html.wb-full #page-browser .wb-hole{border-radius:0 !important;border-width:0 !i
 if(window.IngBrowser)return;
 var W=window,D=document;
 /* ---------- the words ---------- */
-var T={name:"Browser",ph:"Search, or type an address",phPriv:"Private: search, or type an address",where:"Where to?",lead:"Search, or type an address, in the bar above.",
+var T={web:"The web",name:"Browser",ph:"Search, or type an address",phPriv:"Private: search, or type an address",where:"Where to?",lead:"Search, or type an address, in the bar above.",
   leadPriv:"A private tab keeps nothing: no history, no cookies, nothing in its cache. Search, or type an address, in the bar above.",
   chips:["The trackers are kept off","Every site over its own checked certificate","A private tab keeps nothing","History stays on this device"],
   apart:"The browser opens inside the Ingenium app on a Mac or a PC, each site in a tab of its own. Here, a page opens in your own browser.",
@@ -673,11 +673,25 @@ function backTitle(){var nm=sec&&sec.querySelector(".wb-brand .wb-bname");if(!nm
 function nav0(){var nb=D.querySelector('.nav-btn[data-page="code"]')||D.querySelector('.nav-btn[data-page="chat"]');if(!nb)return;
   var b=D.querySelector('.nav-btn[data-page="browser"]');
   if(!b){b=mk("button","nav-btn");b.type="button";b.setAttribute("data-page","browser");b.setAttribute("onclick","go('browser')");b.title=T.name;b.innerHTML=svg(IC.globe)+T.name;}
-  /* kept right after Code, wherever the other pages' keys arrive later */
-  if(nb.nextSibling!==b){nb.parentNode.insertBefore(b,nb.nextSibling);try{if(sec&&sec.classList.contains("active"))b.classList.add("active");}catch(e){}}}
+/* 8.93, the owner's words (27 December 2026): "I really like the "the web" section that contains the Browser and Clavis pages in the
+   Lakay app and I want it replicated and applied to Ingenium's and Phaistos's side navigation bar as well"; asked where: "Under Studio".
+   The Browser stands first in a group of its own, The web, just under Studio's keys; Clavis's key follows it where Clavis is carried
+   (modules/r430.js); the group folds as the others do (modules/r431.js). Its name is read in the language chosen (lang/*.json) */
+  var par=nb.parentNode,lab=par.querySelector(':scope > .grp-label[data-web]'),eng=par.querySelector(':scope > .nav-btn[data-page="engine"]');
+  if(!lab){lab=mk("div","grp-label",T.web);lab.setAttribute("data-web","1");lab.setAttribute("data-r431","The web");}
+  /* where Studio ends: the first group's name after Code that is not The web's own */
+  var end=nb.nextElementSibling;while(end&&!(end.classList.contains("grp-label")&&end!==lab))end=end.nextElementSibling;
+  var want=[lab,b].concat(eng?[eng]:[]),inOrder=true;for(var i=0;i<want.length;i++){var nx=i+1<want.length?want[i+1]:end;if(want[i].parentNode!==par||want[i].nextElementSibling!==nx){inOrder=false;break;}}
+  if(!inOrder){want.forEach(function(x){par.insertBefore(x,end||null);});}
+  if(!b.__r428on){b.__r428on=1;try{if(sec&&sec.classList.contains("active"))b.classList.add("active");}catch(e){}}
+  sideMark();}
+/* 8.93: with Clavis's key beside it, the key lit is the one whose tab is in front: Clavis's while its tab is shown, the Browser's otherwise */
+function sideMark(){var b=D.querySelector('.nav-btn[data-page="browser"]'),k=D.querySelector('.nav-btn[data-page="engine"]');if(!b||!k)return;
+  var on=!!(sec&&sec.classList.contains("active")),e=on&&VIEW==="engine";if(b.classList.contains("active")!==(on&&!e))b.classList.toggle("active",on&&!e);
+  if(k.classList.contains("active")!==e)k.classList.toggle("active",e);if(e)k.setAttribute("aria-current","page");else k.removeAttribute("aria-current");}
 
 /* ---------- drawn again when anything changes ---------- */
-function paint(){if(!sec)return;renderTabs();renderRow();renderFavBar();renderView();layout();}
+function paint(){if(!sec)return;renderTabs();renderRow();renderFavBar();renderView();layout();try{sideMark();}catch(e){}}
 function renderTabs(){empty(tabsEl);list.forEach(function(t){tabsEl.appendChild(tabEl(t));});
   R.priv.setAttribute("aria-pressed",privNext?"true":"false");R.newk.setAttribute("aria-pressed",VIEW==="newtab"&&!privNext?"true":"false");
   var can=NATIVE?!!FEAT.private:false;R.priv.disabled=NATIVE&&!can;R.priv.title=NATIVE?(can?T.newPriv:T.privOff):(hostable()?T.newPriv:T.privApart);R.priv.setAttribute("aria-label",R.priv.title);
@@ -1215,7 +1229,7 @@ W.__ingOpenOut=function(href){if(!hostable())return false;var u=safe(href);if(!u
 function wrapGo(){var og=W.go;if(typeof og!=="function"||og.__r428)return;var ng=function(p){
     /* 8.26: the page she leaves for another is remembered, so the way back from the browser brings her to it */
     try{var h=here();if(h)CAME=h;}catch(e){}
-    var r=og.apply(this,arguments);try{seen();}catch(e){}return r;};
+    var r=og.apply(this,arguments);try{seen();}catch(e){}try{sideMark();}catch(e){}return r;};
   try{Object.keys(og).forEach(function(k){ng[k]=og[k];});}catch(e){}ng.__r428=true;W.go=ng;try{go=ng;}catch(e){}}
 /* wrapped once only: Phaistos wraps the same list after this, and a second wrap would write the browser's lines twice */
 var DIAGW=false;

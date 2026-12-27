@@ -281,6 +281,8 @@ function help(){var P=W.IngHelp&&IngHelp.pages;if(!P||typeof P!=="object")return
 
 /* ================= 5. the Guide: what is new, Folders, the Career Studio, the models ================= */
 var NEW=[
+  ["8.94", "The side bar has a group of its own for the web: The web, just under Studio, holds the Browser and Clavis. Clavis's key opens the browser with Clavis's tab in front, and the group folds away as the others do."],
+  ["8.94", "Home's third and fourth steps now read whole in each of the eight languages."],
   ["8.94", "The Guide and Settings now open on heads of their own, as Lector, Vocatio and Fabrica do, each with the instruments you chose: for the Guide the star chart, the orrery, the guidebook and the celestial globe; for Settings the watch movement, the combination dial, the gyroscope and the control panel. The round key at the head's top right corner chooses among them, and your choice is kept on this device."],
   ["8.94", "The instruments of Mentes, Concordia, the Guide and Settings are now the very pictures you approved, rendered in Blender, in satin silver turned with fine lines, with darker steel and violet enamel beside it and crisper edges. Each part that moves is drawn apart, so the wheels, dials and knobs turn, the balance swings, the toggles flip, the planets go round and a press on a room's name opens that room; each instrument leans toward the pointer, sways slowly and sinks with a sound when pressed. With Minimal motion they rest."],
   ["8.94", "Ingenium's star is engraved flush again, as the turret first had it: four long points and four short, cut into the metal and filled with its violet, in the turret, the movement, the combination dial, the star chart and the gyroscope."],

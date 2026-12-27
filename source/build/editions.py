@@ -77,6 +77,7 @@ def skip_modules(ed):
         out |= {"r381.js"}  # 7.83: the full edition's check and error list for Troubleshoot (its own room in Settings)
     out |= {"r353.js"}  # 7.62: the Author Studio raised, the master's alone, as the studio is
     out |= {"r458.js"}  # 8.93: The page, the Author Studio's room for the page itself, the master's alone, as the studio is
+    out |= {"r459.js"}  # 8.94 (made as 8.92's r458): the Guide's and Settings's heads and the instruments she approved (their pictures, 11 MB, beside the page), the master's alone
     out |= {"r246.js"}  # 6.48: the Offline Project made from her apps in Fabrica, the master's alone (it gathers her four apps)
     out |= {"r268.js"}  # 6.77: the demonstrations the master edition carries for it (her apps' demos), the master's alone
     out |= {"r420.js"}  # 8.11: every edition of her apps made in Fabrica, from the recipes the master edition alone carries
@@ -88,7 +89,6 @@ def skip_modules(ed):
     out |= {"r387.js"}  # 7.86: what her apps are, in her words (it names her apps), the master's alone
     out |= {"r345.js"}  # 7.55: the record of Ingenium's security, profiles and design, put into Ingenium's folder, the master's alone (her ways and her apps' plans)
     out |= {"r423.js"}  # 8.18: Cambridge winter nights, her own recording (nature/), the master's alone
-    out |= {"r458.js"}  # 8.92: the Guide's and Settings's heads and the instruments she approved (their pictures, 11 MB, beside the page), the master's alone
     if ed != "full":
         out |= {"r430.js"}  # 8.24: Clavis in the browser: the master's, and the full edition's at her word ("feel free to add Clavis to Ingenium's full edition")
     if has_fabrica(ed) and carries_desk(ed):
@@ -768,6 +768,8 @@ def _no_clavis(ed):
     the code: each line that names it is taken back to what it was before 7.65 here, before _no_lakay runs. A module the edition does
     not carry needs no rule: r258 is the master's alone, and r276 is carried where Fabrica is (skip_modules)."""
     E = [
+        # 8.94: The web's line of What is new, without Clavis's name
+        ('  ["8.94", "The side bar has a group of its own for the web: The web, just under Studio, holds the Browser and Clavis. Clavis\'s key opens the browser with Clavis\'s tab in front, and the group folds away as the others do."],\n', '  ["8.94", "The side bar has a group of its own for the web: The web, just under Studio, holds the Browser, and folds away as the other groups do."],\n', "The web's line without Clavis", 1),
         ('var LIB_KEYS=["cd","forge","inkwell","ingenium","lakay","clavis"],LIB_NAMES={cd:"Carpe Diem",forge:"The Forge",inkwell:"Inkwell",ingenium:"Ingenium",lakay:"Lakay",clavis:"Clavis"};',
          'var LIB_KEYS=["cd","forge","inkwell","ingenium","lakay"],LIB_NAMES={cd:"Carpe Diem",forge:"The Forge",inkwell:"Inkwell",ingenium:"Ingenium",lakay:"Lakay"};',
          "the app library without Clavis", 1),

@@ -136,6 +136,16 @@ var ENGINE={name:T.name,tip:T.tip,menu:T.menu,ph:T.ph,door:T.door,ok:ok,face:fac
   close:function(){clearTimeout(gone);unload();},   /* its tab closed: Clavis goes at once */
   dress:dress};
 var tries=0;(function give(){var b=B();if(b&&typeof b.engine==="function"){b.engine(ENGINE);return;}if(++tries<200)setTimeout(give,300);})();
+/* 8.93, the owner's words (27 December 2026): "I really like the "the web" section that contains the Browser and Clavis pages in the
+   Lakay app and I want it replicated and applied to Ingenium's and Phaistos's side navigation bar as well"; asked where: "Under Studio".
+   Here, only where Clavis is carried: Clavis's own key, after the Browser's in The web (modules/r428.js keeps their order); it opens
+   the browser with Clavis's tab in front, as Lakay's does */
+var KEY_IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="12" r="3.6"/><path d="M11.6 12H21M18 12v3.2M15.2 12v2.2"/></svg>';
+function sideKey(){var b=D.querySelector('.nav-btn[data-page="browser"]');if(!b||!ok())return false;var k=D.querySelector('.nav-btn[data-page="engine"]');
+  if(!k){k=D.createElement("button");k.className="nav-btn";k.type="button";k.setAttribute("data-page","engine");k.title=T.name;k.innerHTML=KEY_IC;k.appendChild(D.createTextNode(T.name));
+    k.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();var br=B();try{W.go("browser");}catch(x){}if(br&&br.engineShow)br.engineShow("");});}
+  if(b.nextElementSibling!==k)b.parentNode.insertBefore(k,b.nextElementSibling);return true;}
+(function seat(n){if(!sideKey()&&n<200)setTimeout(function(){seat(n+1);},300);})(0);
 W.IngClavisEngine={state:function(){return state;},frame:function(){return frame;},unload:unload,ok:ok,search:function(q){var b=B();if(b&&b.engineShow)b.engineShow(q);}};
 })();
 ;try{window.__ingParts["p430"]="running";}catch(_){}
