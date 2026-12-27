@@ -82,7 +82,10 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     for (let i = 0; i < 120; i++) { await new Promise(r => setTimeout(r, 1000)); const rs = await IngRepo.list(); const r = rs.filter(x => x.app === 'clavis' || /^Clavis\b/.test(x.name))[0]; if (r) return { id: r.id, name: r.name, app: r.app || null, s: i }; }
     return { error: 'not brought in within two minutes' }; }, BI.version);
   ok(brought && !brought.error && brought.app === 'clavis', 'Clavis comes into Fabrica from the app library as one of her own apps', brought);
-  const ftest = brought && brought.id ? await p.evaluate(async (id) => { try { const out = await IngShip.test(id); const c = (out.checks || []).filter(x => x.id === 'number')[0] || null;
+  // 8.92: Fabrica lists an app it brings in a moment before its first version is kept (a larger page, as Clavis 212's, takes longer);
+  // its test waits for that first version, as a person does, who can test only once the app stands there with its version
+  const ftest = brought && brought.id ? await p.evaluate(async (id) => { try { for (let w = 0; w < 90; w++) { let c = null; try { c = await IngRepo.resolve(id, 'HEAD'); } catch (e) {} if (c) break; await new Promise(r => setTimeout(r, 1000)); }
+      const out = await IngShip.test(id); const c = (out.checks || []).filter(x => x.id === 'number')[0] || null;
       return { number: c, ok: out.ok, states: (out.checks || []).map(x => x.id + ':' + x.state) }; } catch (e) { return { error: e.message }; } }, brought.id) : { error: 'not brought in' };
   ok(ftest.number && ftest.number.state === 'ok' && new RegExp('build ' + BI.version).test(ftest.number.detail || ''), "Fabrica's test of Clavis reads its build number (" + BI.version + '), with no warning about it', ftest);
   // 7.66 (Clavis 106): the page names no file it does not carry, and opens in Fabrica's test window with no error of its own

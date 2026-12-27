@@ -87,10 +87,14 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   ok(still.rise === 'none' && still.spark === 'none', 'with motion set to minimal, nothing moves', still);
 
   /* 6. What's new, folded into a key beside the title */
+  // 8.92: where the Guide opens on a head of its own (the master edition), its plain title is hidden and the head says it; the key then
+  // stands just under the head, at its right, and is measured from the head's foot
   const K = await p.evaluate(() => { const k = document.getElementById('gdNewKey'), h1 = document.querySelector('#page-guide > .page-title'), s = document.getElementById('page-guide');
-    const kr = k.getBoundingClientRect(), hr = h1.getBoundingClientRect(), sr = s.getBoundingClientRect();
+    const hd = h1 && h1.offsetParent ? null : document.querySelector('#page-guide.sk-on > section.skh');
+    const kr = k.getBoundingClientRect(), hr = (hd || h1).getBoundingClientRect(), sr = s.getBoundingClientRect();
     return { ver: k.querySelector('.gd-ver').textContent, app: ING_VERSION, dot: !k.querySelector('.gd-dot').hidden, exp: k.getAttribute('aria-expanded'), popup: k.getAttribute('aria-haspopup'),
-      top: Math.round(kr.top - hr.top), right: Math.round(sr.right - kr.right), h: Math.round(kr.height), label: k.getAttribute('aria-label'), h1: h1.textContent }; });
+      top: Math.round(hd ? kr.top - hr.bottom : kr.top - hr.top), right: Math.round(sr.right - kr.right), h: Math.round(kr.height), label: k.getAttribute('aria-label'),
+      h1: hd ? hd.querySelector('.skh-title').textContent.trim() : h1.textContent, head: !!hd }; });
   ok(K.ver === K.app && K.dot && K.exp === 'false' && K.popup === 'dialog' && Math.abs(K.top) < 40 && K.right >= 0 && K.right < 40 && K.h >= 34 && K.h <= 42 && /not opened yet/.test(K.label) && K.h1 === 'Guide',
     'a key beside the title shows the newest version, with a small gold dot until it is opened', K);
   await p.click('#gdNewKey'); await p.waitForTimeout(600);
@@ -107,7 +111,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   await p.keyboard.press('Escape'); await p.waitForTimeout(300);
   const esc = await p.evaluate(() => ({ hidden: document.getElementById('gdNewPop').hidden, focus: document.activeElement && document.activeElement.id, exp: document.getElementById('gdNewKey').getAttribute('aria-expanded') }));
   ok(esc.hidden && esc.focus === 'gdNewKey' && esc.exp === 'false', 'Escape folds it away and gives the focus back to the key', esc);
-  await p.click('#gdNewKey'); await p.waitForTimeout(400); await p.click('#page-guide > .page-title'); await p.waitForTimeout(300);
+  await p.click('#gdNewKey'); await p.waitForTimeout(400); await p.click(K.head ? '#page-guide.sk-on > section.skh .skh-title' : '#page-guide > .page-title'); await p.waitForTimeout(300);
   ok(await p.evaluate(() => document.getElementById('gdNewPop').hidden), 'a press outside it folds it away too');
 
   /* 7. Find in the guide, and anything that points inside a folded topic, opens its room and the topic */
