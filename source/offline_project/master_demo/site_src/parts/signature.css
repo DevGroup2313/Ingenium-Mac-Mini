@@ -1,0 +1,162 @@
+/* ============ her signature lift, a still page, and one slim bar for the keys at the top ============
+   Her words (27 December 2026, on the Author Studio preview): "I want you to redesign the lone Author Studio button, the language
+   button and Night/Day mode buttons into a nice sleek looking top bar. I also really hate the sounds and animations of the previews,
+   please fix it. I hate the shading effect and I want the animated popped out raised upon hover signature feature added to the app
+   as well."
+   So, as Ingenium's sticky notes, its Live Preview panel and its model cards (Ingenium r398, after her correction of 26 November 2026:
+   "I want the models cards to stay flat and just have the lifted 3D popped out effect when I hover the mouse on it"):
+   - at rest every card, tile, chip and key lies flat: its own pale ground and a hairline, with no shading under it;
+   - under the pointer it pops out: a white face comes up, the raised shadow rises under it, and it lifts 3 pixels (keys 2) on a
+     spring; pressed, it sinks back; a strip under its foot keeps the pointer on it while it rises;
+   - nothing moves by itself: the seals and the crest stand still until the pointer comes to them, and nothing makes a sound;
+   - Author, the language and the light share one slim bar at the right of the top bar;
+   - by Day and by Night, each with its own values; reduced motion keeps everything still (the face and the shadow still answer).
+   Her second word the same day ("By shading I meant the light purple shading that is applied to sections when I hover over it
+   ... I hate that and how flat everything inside of the Author Studio looks"): keys are raised again, as her apps' keys are (a
+   face on a fine lip that lifts under the pointer and sinks when pressed), and nothing chosen or pointed at is shaded purple: the
+   Author key, while the studio is open, and the chosen screen size stand raised instead. Cards keep the lift she approved: flat
+   at rest, popped out under the pointer (as Ingenium's model cards, at her word of 26 November 2026). */
+:root{
+  --rest:#fbf8f2;--face-hi:#ffffff;--spring:cubic-bezier(.34,1.35,.64,1);
+  --pop-hi:inset 0 1px 0 rgba(255,255,255,.9),0 4px 0 rgba(40,20,70,.07),0 10px 17px rgba(40,20,70,.13),0 20px 36px rgba(40,20,70,.10);
+  --pop-sm:0 0 0 .5px rgba(40,22,68,.14),0 2px 0 rgba(40,22,68,.07),0 6px 10px rgba(40,22,68,.10),0 12px 22px rgba(40,22,68,.08);
+  --pri-rest:#5b36a3;--pri-up:#6a42b6;--pri-pop:0 0 0 .5px rgba(40,22,68,.2),0 2px 0 rgba(40,22,68,.1),0 6px 12px rgba(74,40,140,.24),0 12px 24px rgba(74,40,140,.16);
+  --tb-ground:#f2ede4;--tb-line:rgba(40,28,64,.11);--tb-ink:#423b52;--tb-icon:#5b36a3;--tb-on:#ece4fa;--tb-on-ink:#3f2580;
+  --key-up:linear-gradient(180deg,#fffefb,#f5f0e6);
+  --key-pop:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -2px 0 rgba(40,20,70,.08),0 3px 0 rgba(40,20,70,.13),0 5px 9px rgba(40,20,70,.08);
+  --key-pophi:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 0 rgba(40,20,70,.07),0 5px 0 rgba(40,20,70,.12),0 9px 14px rgba(40,20,70,.09);
+  --key-press:inset 0 1px 2px rgba(40,22,68,.16),0 1px 0 rgba(40,22,68,.18);
+  --pri-up-face:linear-gradient(#8f66d3,#6a3fb5 55%,#5d37a1);--pri-sh:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1.5px 0 rgba(0,0,0,.18),0 2px 0 #3a2070,0 4px 8px rgba(40,22,68,.28);
+  --well-in:inset 0 1px 2.5px rgba(40,22,68,.10);
+}
+:root[data-theme="night"],:root[data-theme="dark"]{
+  --rest:#18141f;--face-hi:#272135;
+  --pop-hi:inset 0 1px 0 rgba(255,255,255,.12),0 4px 0 rgba(0,0,0,.46),0 11px 20px rgba(0,0,0,.50),0 24px 40px rgba(0,0,0,.42);
+  --pop-sm:0 0 0 .5px rgba(0,0,0,.55),0 2px 0 rgba(0,0,0,.42),0 6px 12px rgba(0,0,0,.42),0 12px 24px rgba(0,0,0,.32);
+  --pri-rest:#6747b4;--pri-up:#7656c4;--pri-pop:0 0 0 .5px rgba(0,0,0,.55),0 2px 0 rgba(0,0,0,.42),0 6px 12px rgba(0,0,0,.45),0 12px 24px rgba(0,0,0,.36);
+  --tb-ground:#1a1523;--tb-line:rgba(205,184,240,.13);--tb-ink:#d6cce6;--tb-icon:#c7abf4;--tb-on:#2e2443;--tb-on-ink:#efe6fd;
+  --key-up:linear-gradient(180deg,#2c2738,#221d2b);
+  --key-pop:inset 0 1px 0 rgba(255,255,255,.11),inset 0 -2px 0 rgba(0,0,0,.30),0 3px 0 rgba(0,0,0,.45),0 5px 10px rgba(0,0,0,.26);
+  --key-pophi:inset 0 1px 0 rgba(255,255,255,.13),inset 0 -2px 0 rgba(0,0,0,.30),0 5px 0 rgba(0,0,0,.42),0 9px 15px rgba(0,0,0,.28);
+  --key-press:inset 0 1px 3px rgba(0,0,0,.55),0 1px 0 rgba(0,0,0,.5);
+  --pri-up-face:linear-gradient(#8a64d0,#6a46bd 55%,#5a3aa6);--pri-sh:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1.5px 0 rgba(0,0,0,.3),0 2px 0 #170b30,0 4px 8px rgba(0,0,0,.45);
+  --well-in:inset 0 1px 3px rgba(0,0,0,.45);
+}
+
+/* ---------- nothing moves by itself ---------- */
+.orbit,.orbit .o-up,.sb-idle,.ms-idle,.sb.rise,.sb.knock .sb-knock,.q *,.q.press .body,#oplSeal,.opl-bar i,.veil .medal,.room-in{-webkit-animation:none !important;animation:none !important}
+.opl-bar{display:none}
+#oplSeal,:root[data-theme="night"] #oplSeal,:root[data-theme="dark"] #oplSeal{-webkit-filter:none;filter:none}
+.ms.leave .ms-tilt{transform:none;opacity:1;transition:none}
+.toast,.toast.on{-webkit-transform:translate(-50%,0);transform:translate(-50%,0);transition:opacity .2s ease}
+
+/* ---------- the top bar: the brand at the left, the sections, and one slim bar of keys at the right ---------- */
+.bar-in{min-height:58px;padding-top:8px;padding-bottom:8px}
+.minikeys{position:relative;display:flex;align-items:center;flex:0 0 auto;padding:3px;border-radius:999px;background:var(--tb-ground);box-shadow:inset 0 0 0 1px var(--tb-line)}
+html.op-authoring .bar .minikeys{margin-left:auto}
+@media (max-width:1120px){.bar .minikeys,.bar .nav + .minikeys{margin-left:auto}}
+.minikeys .key{margin:0;min-height:30px;height:30px;padding:0 13px;border:0;border-radius:999px;background:transparent;color:var(--tb-ink);font:600 12.5px/1 var(--sans);box-shadow:none}
+.minikeys .key:not(:last-child){margin-right:4px}
+.minikeys .key:not(:last-child)::before{content:"";position:absolute;right:-2.5px;top:9px;bottom:9px;width:1px;background:var(--tb-line);pointer-events:none}
+.minikeys .key svg{width:15px;height:15px;margin-right:7px;color:var(--tb-icon)}
+.minikeys .key:hover{color:var(--ink-1);background:var(--face-hi);box-shadow:var(--pop-sm)}
+.minikeys .key:hover::before{opacity:0}
+.minikeys .key.pen[aria-pressed="true"],.minikeys .key.pen[aria-pressed="true"]:hover{background:var(--face-hi);color:var(--tb-on-ink);box-shadow:var(--pop-sm)}
+#langKey .lw{display:inline}
+/* on a phone the name stands on two short lines, so that the name and the bar of keys share one row */
+@media (max-width:640px){.bar-in{padding-left:16px;padding-right:16px;flex-wrap:nowrap}html.op-authoring .bar-in{flex-wrap:wrap}.brand .mark{width:26px;height:35px;margin-right:9px}.brand b{max-width:118px;font-size:11px;line-height:1.35;letter-spacing:.14em;white-space:normal}.minikeys .key{padding:0 10px}.minikeys .key svg{margin-right:0}#langKey svg{margin-right:6px}}
+
+/* ---------- the language key and its own list (the owner's words, 27 December 2026): the key names the language in use, with a small
+   arrow; its list opens beneath it as a raised card, by Day and by Night, each line lifting under the pointer, the one in use ticked
+   in the accent (no purple shade) ---------- */
+#langKey .chev{width:12px;height:12px;margin:0 0 0 5px;opacity:.7;transition:transform .2s ease}
+#langKey[aria-expanded="true"] .chev{-webkit-transform:rotate(180deg);transform:rotate(180deg)}
+.langmenu{position:fixed;z-index:960;min-width:200px;max-width:calc(100vw - 16px);max-height:60vh;overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none;padding:6px;border-radius:16px;
+  background:var(--card);border:1px solid var(--hair-2);box-shadow:var(--pop-hi)}
+.langmenu::-webkit-scrollbar{display:none}
+.lm-h{margin:4px 10px 6px;font:600 10.5px/1.4 var(--fc),Georgia,serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.lm-o{position:relative;display:flex;align-items:center;justify-content:space-between;width:100%;margin:2px 0;padding:9px 12px;border:1px solid transparent;border-radius:11px;background:transparent;
+  color:var(--ink-1);font:500 15.5px/1.3 var(--ft),Georgia,serif;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:transform .3s var(--spring),box-shadow .2s ease,background-color .2s ease,border-color .2s ease}
+.lm-o:hover,.lm-o:focus-visible{outline:none;background:var(--face-hi);border-color:var(--hair);-webkit-transform:translateY(-2px);transform:translateY(-2px);box-shadow:var(--pop-sm)}
+.lm-o:active{-webkit-transform:translateY(0);transform:translateY(0);transition-duration:.08s}
+.lm-o[aria-selected="true"]{color:var(--accent);font-weight:700}
+.lm-o .tick{width:16px;height:16px;margin-left:14px;color:var(--accent);flex:none}
+@media (prefers-reduced-motion:reduce){.lm-o,#langKey .chev{transition:none}.lm-o:hover,.lm-o:focus-visible{-webkit-transform:none;transform:none}}
+
+/* ---------- keys: raised on a fine lip, as her apps' keys are; under the pointer they pop out, pressed they sink ---------- */
+.key{position:relative;background:var(--key-up);border:1px solid var(--hair-2);box-shadow:var(--key-pop);transition:transform .3s var(--spring),box-shadow .2s ease,color .2s ease}
+.key::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:7px}
+.key:hover{-webkit-transform:translateY(-2px);transform:translateY(-2px);box-shadow:var(--key-pophi)}
+.key:active{-webkit-transform:translateY(1px);transform:translateY(1px);box-shadow:var(--key-press);transition-duration:.08s}
+.key.pri{background:var(--pri-up-face);border-color:rgba(58,32,112,.6);color:#fff;text-shadow:0 1px 1px rgba(30,10,60,.3);box-shadow:var(--pri-sh)}
+.key.pri:hover{color:#fff;box-shadow:var(--pri-sh),0 6px 12px rgba(40,22,68,.22)}
+.key.pri:active{box-shadow:var(--key-press)}
+
+/* ---------- cards and tiles: flat at rest, popped out under the pointer ---------- */
+.card{background:var(--rest);box-shadow:none;-webkit-transform:translateY(0);transform:translateY(0);transition:transform .32s var(--spring),box-shadow .22s ease,background-color .22s ease}
+.card::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:7px}
+.card:hover{-webkit-transform:translateY(-3px);transform:translateY(-3px);background:var(--face-hi);box-shadow:var(--pop-hi)}
+.card:active{-webkit-transform:translateY(0);transform:translateY(0);transition-duration:.08s}
+.card.lean-live{transition:transform .32s var(--spring),box-shadow .22s ease,background-color .22s ease}
+.chip,:root[data-theme="night"] .chip,:root[data-theme="dark"] .chip{position:relative;box-shadow:none;transition:transform .3s var(--spring),box-shadow .2s ease,background-color .2s ease}
+.chip:hover,:root[data-theme="night"] .chip:hover,:root[data-theme="dark"] .chip:hover{-webkit-transform:translateY(-2px);transform:translateY(-2px);background:var(--face-hi);box-shadow:var(--pop-sm)}
+.chip:active{-webkit-transform:translateY(0);transform:translateY(0);box-shadow:var(--pop-sm);transition-duration:.08s}
+.glyph,:root[data-theme="night"] .glyph,:root[data-theme="dark"] .glyph,.tile:hover .glyph{box-shadow:none;-webkit-transform:none;transform:none}
+.companion{position:relative;box-shadow:none;transition:transform .32s var(--spring),box-shadow .22s ease}
+.companion::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:7px}
+.companion:hover{-webkit-transform:translateY(-3px);transform:translateY(-3px);box-shadow:var(--pop-hi)}
+.companion:active{-webkit-transform:translateY(0);transform:translateY(0);transition-duration:.08s}
+.family a{position:relative;background:var(--rest);box-shadow:none;transition:transform .32s var(--spring),box-shadow .22s ease,background-color .22s ease}
+.family a::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:7px}
+.family a:hover{-webkit-transform:translateY(-3px);transform:translateY(-3px);background:var(--face-hi);box-shadow:var(--pop-hi)}
+.family a:active{-webkit-transform:translateY(0);transform:translateY(0);box-shadow:var(--pop-hi);transition-duration:.08s}
+.family a.here,.family a.here:hover{background:var(--well);box-shadow:none;-webkit-transform:none;transform:none}
+.try{background:var(--rest);box-shadow:none;transition:transform .32s var(--spring),box-shadow .22s ease,background-color .22s ease}
+.try:hover{-webkit-transform:translateY(-3px);transform:translateY(-3px);background:var(--face-hi);box-shadow:var(--pop-hi)}
+.shelf img{box-shadow:0 0 0 1px var(--hair);transition:transform .32s var(--spring),box-shadow .22s ease}
+.shelf figure:hover img{-webkit-transform:translateY(-3px);transform:translateY(-3px);box-shadow:var(--pop-hi)}
+.op-fig img{box-shadow:0 0 0 1px var(--hair);transition:transform .32s var(--spring),box-shadow .22s ease}
+.op-fig img:hover{-webkit-transform:translateY(-3px);transform:translateY(-3px);box-shadow:var(--pop-hi)}
+.op-welcome{background:var(--rest);box-shadow:none;transition:transform .32s var(--spring),box-shadow .22s ease,background-color .22s ease}
+.op-welcome:hover{-webkit-transform:translateY(-3px);transform:translateY(-3px);background:var(--face-hi);box-shadow:var(--pop-hi)}
+.op-table{box-shadow:none}
+.op-timeline li{background:var(--rest);box-shadow:none;transition:transform .32s var(--spring),box-shadow .22s ease,background-color .22s ease}
+.op-timeline li:hover{-webkit-transform:translateY(-3px);transform:translateY(-3px);background:var(--face-hi);box-shadow:var(--pop-hi)}
+
+/* ---------- a room: the app switch, the screen sizes and the well, all flat at rest ---------- */
+.switch a{position:relative;background:var(--key-up);box-shadow:var(--key-pop);transition:transform .3s var(--spring),box-shadow .2s ease}
+.switch a:hover{-webkit-transform:translateY(-2px);transform:translateY(-2px);box-shadow:var(--key-pophi)}
+.switch a:active{-webkit-transform:translateY(1px);transform:translateY(1px);box-shadow:var(--key-press);transition-duration:.08s}
+.switch a[aria-current="page"],.switch a[aria-current="page"]:hover{background:var(--pri-up-face);border-color:rgba(58,32,112,.6);color:#fff;box-shadow:var(--pri-sh)}
+.seg{background:var(--tb-ground);border:0;box-shadow:var(--well-in),inset 0 0 0 1px var(--tb-line)}
+.seg button{position:relative;transition:transform .3s var(--spring),box-shadow .2s ease,background-color .2s ease}
+.seg button[aria-pressed="true"]{background:var(--face-hi);box-shadow:var(--pop-sm)}
+.seg button:hover{-webkit-transform:translateY(-2px);transform:translateY(-2px);background:var(--face-hi);box-shadow:var(--pop-sm)}
+.seg button:active{-webkit-transform:translateY(1px);transform:translateY(1px);transition-duration:.08s}
+.well{box-shadow:none}
+.frame{box-shadow:0 0 0 1px var(--hair)}
+
+/* ---------- the seals and the crest: still at rest, popped out under the pointer, sunk when pressed ---------- */
+.sb-cast{opacity:0;transition:opacity .22s ease,transform .32s var(--spring)}
+.sb-face svg,.sb-face img,.sb.night .sb-face svg,.sb.night .sb-face img,.sb.obj[data-k="phaistos"] img{-webkit-filter:none;filter:none}
+.sb.obj.night[data-k="phaistos"] img{-webkit-filter:brightness(1.16) saturate(1.08);filter:brightness(1.16) saturate(1.08)}
+.sb-tilt{-webkit-transform:translateY(var(--sby));transform:translateY(var(--sby));transition:transform .32s var(--spring)}
+.sb.hover{--sby:-3px}
+.sb.hover .sb-cast{opacity:.7;-webkit-transform:translateY(5px) scale(1.08);transform:translateY(5px) scale(1.08)}
+.sb.down{--sby:0px}
+.sb.down .sb-tilt{transition-duration:.08s}
+.sb.down .sb-cast{opacity:.4;-webkit-transform:none;transform:none;transition-duration:.08s}
+.ms-tilt{-webkit-transform:translateY(var(--lift));transform:translateY(var(--lift));transition:transform .32s var(--spring)}
+.ms.hov{--lift:-3px}
+.ms.down{--lift:0px}
+.ms-cast{opacity:0;transition:opacity .22s ease}
+.ms.hov .ms-cast{opacity:1}
+.ms .q .lamp{opacity:0 !important}
+.q .body{transition:transform .32s var(--spring)}
+
+@media (prefers-reduced-motion:reduce){
+  .key,.card,.chip,.companion,.family a,.try,.shelf img,.op-fig img,.op-welcome,.op-timeline li,.switch a,.seg button,.sb-tilt,.ms-tilt,.q .body{transition:none !important}
+  .key:hover,.card:hover,.chip:hover,.companion:hover,.family a:hover,.try:hover,.shelf figure:hover img,.op-fig img:hover,.op-welcome:hover,.op-timeline li:hover,.switch a:hover,.seg button:hover{-webkit-transform:none !important;transform:none !important}
+  .sb.hover,.ms.hov{--sby:0px;--lift:0px}
+}
