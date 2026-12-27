@@ -87,6 +87,7 @@ def skip_modules(ed):
     out |= {"r387.js"}  # 7.86: what her apps are, in her words (it names her apps), the master's alone
     out |= {"r345.js"}  # 7.55: the record of Ingenium's security, profiles and design, put into Ingenium's folder, the master's alone (her ways and her apps' plans)
     out |= {"r423.js"}  # 8.18: Cambridge winter nights, her own recording (nature/), the master's alone
+    out |= {"r458.js"}  # 8.92: the Guide's and Settings's heads and the instruments she approved (their pictures, 11 MB, beside the page), the master's alone
     if ed != "full":
         out |= {"r430.js"}  # 8.24: Clavis in the browser: the master's, and the full edition's at her word ("feel free to add Clavis to Ingenium's full edition")
     if has_fabrica(ed) and carries_desk(ed):

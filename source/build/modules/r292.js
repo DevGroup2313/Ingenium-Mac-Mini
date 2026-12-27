@@ -91,7 +91,7 @@ var Diamond=(function(){
     function mul(A,B){var C=[[0,0,0],[0,0,0],[0,0,0]];for(var i=0;i<3;i++)for(var j=0;j<3;j++)for(var k=0;k<3;k++)C[i][j]+=A[i][k]*B[k][j];return C;}return mul(Rz,mul(Rx,Ry));}
   var VS="attribute vec2 p;varying vec2 v;void main(){v=p*0.5+0.5;gl_Position=vec4(p,0.0,1.0);}";
   var FS=["precision highp float;varying vec2 v;",
-  "uniform float uT,uN,uV,uAsp,uTan,uY,uDial;uniform vec4 uCu,uEn,uFh,uAh;uniform vec2 uFm;uniform float uAo,uCl,uCd;uniform vec2 uPx;uniform sampler2D uTx2;uniform vec3 uCP,uDC;uniform mat3 uCM,uR;uniform vec4 uG[9];uniform float uTab;uniform vec4 uL;uniform vec2 uHT;uniform sampler2D uTx;uniform vec4 uHA,uHB,uHC;uniform float uAA,uBG,uSc;uniform vec4 uHV;uniform sampler2D uTx3;uniform float uLogo;uniform vec4 uLG,uLH,uLR,uLQ;",
+  "uniform float uT,uN,uV,uAsp,uTan,uY,uDial;uniform vec4 uCu,uEn,uFh,uAh;uniform vec2 uFm;uniform float uAo,uCl,uCd;uniform vec2 uPx;uniform sampler2D uTx2;uniform vec3 uCP,uDC;uniform mat3 uCM,uR;uniform vec4 uG[9];uniform float uTab;uniform vec4 uL;uniform vec2 uHT;uniform sampler2D uTx;uniform vec4 uHA,uHB,uHC;uniform float uAA,uBG,uSc,uHold;uniform vec4 uHV;uniform sampler2D uTx3;uniform float uLogo;uniform vec4 uLG,uLH,uLR,uLQ;",
   "const float IOR=2.42;",
   "vec3 yiq(vec3 c){return vec3(dot(c,vec3(0.299,0.587,0.114)),dot(c,vec3(0.596,-0.274,-0.322)),dot(c,vec3(0.211,-0.523,0.312)));}",
   "vec3 rgbq(vec3 q){return vec3(q.x+0.956171*q.y+0.621433*q.z,q.x-0.272689*q.y-0.646813*q.z,q.x-1.103744*q.y+1.700623*q.z);}",
@@ -364,7 +364,7 @@ var Diamond=(function(){
   "  float ex=smoothstep(0.0,0.14,v.x)*smoothstep(1.0,0.86,v.x)*smoothstep(1.0,0.84,v.y)*smoothstep(0.34,0.56,v.y);return vec4(col*ex,clamp(acc*ex,0.0,1.0));}",
   "vec3 tm(vec3 c){return uN>0.5?1.0-exp(-c*1.06):1.0-exp(-c*1.30);}",
   "void main(){vec2 sp=(v*2.0-1.0)*vec2(uAsp,1.0)*uTan;vec3 rd=normalize(uCM*vec3(sp,-1.0)),ro=uCP;",
-  "  float hs,ts;vec3 sc=stone(ro,rd,hs,ts);if(hs>0.5){vec3 acc=sc;float hh2,tt2;for(int k=0;k<3;k++){if(float(k)>=uAA)break;vec2 o2=uAA<1.5?vec2(0.5,0.5):(k==0?vec2(-0.25,-0.25):(k==1?vec2(0.25,-0.25):vec2(-0.25,0.25)));vec3 rd2=normalize(uCM*vec3(sp+(o2+vec2(0.0,0.0))*uPx-vec2(0.0,0.0),-1.0));vec3 s2=stone(ro,rd2,hh2,tt2);acc+=hh2>0.5?s2:sc;}sc=acc/(1.0+uAA);}vec3 pn,pp;float part;vec3 roL=hL(ro-HPV)+HPV-HS-vec3(0.0,uHA.w,0.0),rdL=hL(rd);float tp=holder(roL,rdL,pn,pp,part);",
+  "  float hs,ts;vec3 sc=stone(ro,rd,hs,ts);if(hs>0.5){vec3 acc=sc;float hh2,tt2;for(int k=0;k<3;k++){if(float(k)>=uAA)break;vec2 o2=uAA<1.5?vec2(0.5,0.5):(k==0?vec2(-0.25,-0.25):(k==1?vec2(0.25,-0.25):vec2(-0.25,0.25)));vec3 rd2=normalize(uCM*vec3(sp+(o2+vec2(0.0,0.0))*uPx-vec2(0.0,0.0),-1.0));vec3 s2=stone(ro,rd2,hh2,tt2);acc+=hh2>0.5?s2:sc;}sc=acc/(1.0+uAA);}vec3 pn,pp;float part;vec3 roL=hL(ro-HPV)+HPV-HS-vec3(0.0,uHA.w,0.0),rdL=hL(rd);float tp=1e9;HCV=1.0;if(uHold<0.5)tp=holder(roL,rdL,pn,pp,part);",
   /* the light, as her first design had it (her words, 13 November 2026: "I want the beams from my initial design back. I just didn't like how
      they were just hanging on the Diamond like strings"): a ray shoots in, runs through the stone along its inner paths and flies out in
      three fans of colour, one glancing off the holder; from a new angle each time and only now and then. The rays show only while the
@@ -418,7 +418,7 @@ var Diamond=(function(){
   function init2(){if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){W.__diamondErr=String(gl.getProgramInfoLog(pr));return false;}
     gl.useProgram(pr);var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
     var loc=gl.getAttribLocation(pr,"p");gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
-    ["uT","uN","uV","uCu","uEn","uFh","uFm","uAh","uAo","uCl","uCd","uAsp","uTan","uY","uPx","uDial","uCP","uDC","uCM","uR","uTab","uL","uHT","uHA","uHB","uHC","uLogo","uLG","uLH","uLR","uLQ","uAA","uHV","uBG","uSc"].forEach(function(n){U[n]=gl.getUniformLocation(pr,n);});U.uG=gl.getUniformLocation(pr,"uG[0]");
+    ["uT","uN","uV","uCu","uEn","uFh","uFm","uAh","uAo","uCl","uCd","uAsp","uTan","uY","uPx","uDial","uCP","uDC","uCM","uR","uTab","uL","uHT","uHA","uHB","uHC","uLogo","uLG","uLH","uLR","uLQ","uAA","uHV","uBG","uSc","uHold"].forEach(function(n){U[n]=gl.getUniformLocation(pr,n);});U.uG=gl.getUniformLocation(pr,"uG[0]");
     var g=[];GROUPS.forEach(function(x){g.push(x[0],x[1],x[2],x[3]);});gl.uniform4fv(U.uG,new Float32Array(g));gl.uniform1f(U.uTab,HT);
     gl.uniform3fv(U.uCP,new Float32Array(CP));gl.uniformMatrix3fv(U.uCM,false,new Float32Array([CR[0],CR[1],CR[2],CU[0],CU[1],CU[2],-CF[0],-CF[1],-CF[2]]));
     gl.uniform1f(U.uTan,TAN);gl.uniform1f(U.uAsp,W0/H0);
@@ -709,6 +709,12 @@ var Diamond=(function(){
      click or key, back at once on the next. */
   ["pointerdown","pointermove","keydown","wheel","touchstart"].forEach(function(n){try{D.addEventListener(n,function(){var w=performance.now()-LASTIN>120000;LASTIN=performance.now();if(w)kick();},{passive:true,capture:true});}catch(e){}});
   W.addEventListener("focus",function(){LASTIN=performance.now();kick();});
+  /* 8.92: Adamas's holders. The owner's words (27 December 2026): "I don't want the diamond to be osbtructed, I want it in full
+     view and with all of its clickability and animation preserved"; her choices: the armillary bowl, the low coronet and the halo
+     plinth, this drum kept as a choice. A holder chosen is drawn beneath this canvas from its pictures (the instruments' engine,
+     IngInst3D, in modules/r458.js): this scene then draws no drum of its own and raises the stone (HL) as far as that holder needs
+     to stand beneath it in full; a press beneath the stone is handed on to the holder; the stone keeps every press of its own. */
+  var HOLDN="",HL=0,HLc=0;
   function frame(ts){raf=0;if(!vis||!shown||!ok)return;if(PENDING){return;}if(W.IngStill&&IngStill.on()){IngStill.wake(kick);return;}  /* 7.40: at rest, still (modules/r324.js) */
   var t=(ts-t0)/1000,st=still();if(AUTO){var bv=byHour();if(bv!==VAR){if(VAR>=0&&!st&&LIGHT)pulse(t);VAR=bv;}}if(!st&&LIGHT&&t>=NEXT){pulse(t);NEXT=t+16+Math.random()*12;}var busy=over||DDN!=null||t-DKB<1.2*PK()||t-DFL.t<3.5*PK()||t-press<3.5||Math.abs(YV)>0.05||t-PL.s<PER*0.35||holderBusy(t),idle=!(D.hasFocus?D.hasFocus():true)||performance.now()-LASTIN>120000||!!(W.IngPace&&IngPace.typing()),gap=(over||t-press<2.5)&&FAST?16:Math.round((idle?100:busy?33:66)*SLOW);
     if(!DUE&&ts-lastDraw<gap*0.85){later(gap);return;}DUE=false;  /* 7.27: the next frame is waited for asleep, not at every refresh of the screen */  /* a little slack, so a frame that falls a hair early is not put off a whole frame */var dt=Math.min(0.1,(ts-lastDraw)/1000||0.033);
@@ -722,14 +728,14 @@ var Diamond=(function(){
     lastDraw=ts;if(!st){if(!over)yaw+=dt*(Math.PI*2/36);yaw+=dt*YV;}YV*=Math.exp(-dt/1.8);
     gx+=((over?mX*0.22:0)-gx)*Math.min(1,dt*2.8);gz+=((over?-mY*0.16:0)-gz)*Math.min(1,dt*2.8);tx=gz;tz=-gx*0.6;
     var tt=st?1.0:(W.__tFix!=null?W.__tFix:t);if(W.__tFix!=null&&W.__pFix){PL.a=W.__pFix[0];PL.e=W.__pFix[1];PL.s=W.__pFix[2];PL.n=W.__pFix[3]||1;}
-    DFX=dfx(t);DSC=DFX.sc;YF=DFX.yaw;var M=rotM(),bob=st?0:Math.sin(tt*2*Math.PI/7)*0.035,DC=[0,1.22+bob+DFX.lift,0],nt=night();
+    DFX=dfx(t);DSC=DFX.sc;YF=DFX.yaw;var M=rotM(),bob=st?0:Math.sin(tt*2*Math.PI/7)*0.035,DC=[0,1.22+bob+DFX.lift+HLc,0],nt=night();
     gl.viewport(0,0,cv.width,cv.height);gl.uniform1f(U.uT,tt);gl.uniform1f(U.uN,nt?1:0);gl.uniform1f(U.uV,CU4[3]>0?0:vNow(nt));gl.uniform4fv(U.uCu,new Float32Array(CU4));gl.uniform4fv(U.uEn,new Float32Array(EN4));var fm=famNow(nt),au=aurNow(nt);gl.uniform2fv(U.uFm,new Float32Array(fm?[1,fm.g]:[0,1]));gl.uniform4fv(U.uFh,new Float32Array(fm?fm.h:[0,0,1,1]));gl.uniform1f(U.uAo,au?(au==="spectrum"?2:1):0);gl.uniform4fv(U.uAh,new Float32Array(au&&au!=="spectrum"?au:[0,0,1,1]));gl.uniform1f(U.uCl,clNow(nt)?1:0);gl.uniform1f(U.uCd,cdNow(nt)?1:0);gl.uniform1f(U.uY,yaw);gl.uniform3fv(U.uDC,new Float32Array(DC));
     gl.uniform4fv(U.uL,new Float32Array([PL.a,PL.e,st?-99:PL.s,PL.n%2?0:1]));
     /* the case moves as the compass does: a sway of its own, ten seconds round, and a lean toward the pointer on a spring that overshoots a
        hair and settles */
     var sw=st?0:2*Math.PI*tt/10,hx0=st?0:0.030*Math.sin(sw),hz0=st?0:0.018*Math.sin(sw+1.3),lx=over?mY*0.05:0,lz=over?-mX*0.06:0;
     HV.x+=(22*(lx-HV.lx)-8.6*HV.x)*dt;HV.lx+=HV.x*dt;HV.z+=(22*(lz-HV.lz)-8.6*HV.z)*dt;HV.lz+=HV.z*dt;
-    holderTick(tt,dt,st);gl.uniform2f(U.uHT,HT2[0],HT2[1]);gl.uniform4f(U.uHA,HO.ot,HO.bz,HO.ba,HT2[2]);gl.uniform4f(U.uHB,0,0,0,HO.chase);gl.uniform4f(U.uHC,HO.beat,HO.sweep,Math.min(1,HO.boost),HO.da);if(DIAL)orrery();gl.uniform1f(U.uDial,DIAL&&DIALK?1:0);logoTex();var LV=logoVals(t,st,dt);gl.uniform1f(U.uLogo,LOGOOK?1:0);gl.uniform1f(U.uAA,AAN);gl.uniform1f(U.uSc,DSC);gl.uniform1f(U.uBG,BG.ok?1:0);gl.uniform4f(U.uHV,HO.hv[0],HO.hv[1],HO.hv[2],HO.hv[3]);gl.uniform4f(U.uLG,LV[0][0],LV[0][1],LV[0][2],LV[0][3]);gl.uniform4f(U.uLH,LV[1][0],LV[1][1],LV[1][2],LV[1][3]);gl.uniform4f(U.uLR,LV[2][0],LV[2][1],LV[2][2],LV[2][3]);gl.uniform4f(U.uLQ,LV[3][0],LV[3][1],LV[3][2],LV[3][3]);gl.uniform2f(U.uPx,2.0*TAN*(W0/H0)/cv.width,2.0*TAN/cv.height);
+    holderTick(tt,dt,st);HLc=st?HL:HLc+(HL-HLc)*Math.min(1,dt*4.5);if(Math.abs(HL-HLc)<0.0004)HLc=HL;gl.uniform1f(U.uHold,HOLDN?1:0);gl.uniform2f(U.uHT,HT2[0],HT2[1]);gl.uniform4f(U.uHA,HO.ot,HO.bz,HO.ba,HT2[2]);gl.uniform4f(U.uHB,0,0,0,HO.chase);gl.uniform4f(U.uHC,HO.beat,HO.sweep,Math.min(1,HO.boost),HO.da);if(DIAL)orrery();gl.uniform1f(U.uDial,DIAL&&DIALK?1:0);logoTex();var LV=logoVals(t,st,dt);gl.uniform1f(U.uLogo,LOGOOK?1:0);gl.uniform1f(U.uAA,AAN);gl.uniform1f(U.uSc,DSC);gl.uniform1f(U.uBG,BG.ok?1:0);gl.uniform4f(U.uHV,HO.hv[0],HO.hv[1],HO.hv[2],HO.hv[3]);gl.uniform4f(U.uLG,LV[0][0],LV[0][1],LV[0][2],LV[0][3]);gl.uniform4f(U.uLH,LV[1][0],LV[1][1],LV[1][2],LV[1][3]);gl.uniform4f(U.uLR,LV[2][0],LV[2][1],LV[2][2],LV[2][3]);gl.uniform4f(U.uLQ,LV[3][0],LV[3][1],LV[3][2],LV[3][3]);gl.uniform2f(U.uPx,2.0*TAN*(W0/H0)/cv.width,2.0*TAN/cv.height);
     gl.uniformMatrix3fv(U.uR,false,new Float32Array([M[0][0],M[0][1],M[0][2],M[1][0],M[1][1],M[1][2],M[2][0],M[2][1],M[2][2]]));
     var gT=GPU.st==="probe"?performance.now():0;
     gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
@@ -794,24 +800,25 @@ var Diamond=(function(){
       if(force==="full"){GPU.st="full";return;}
       GPU.st="probe";q=PQ*Math.min(1.25,dpr())/dpr();size();trying(true);  /* 8.03: the speed test at the size it had before (its frames as short), its result scaled to the true ratio below */})();try{bgInit(host.closest?host.closest(".skh"):null);}catch(e){BG.ok=false;}
     function at(e){var r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width*W0,y:(e.clientY-r.top)/r.height*H0};}
-    var C=proj([0,1.22,0]);
+    var C0=proj([0,1.22,0]),C=C0;function Cnow(){return HLc?proj([0,1.22+HLc,0]):C0;}
+    function holdMove(e){try{return W.IngInst3D&&IngInst3D.hold?IngInst3D.hold.move(e):null;}catch(x){return null;}}
     function hitPart(p){var sx=((p.x/W0)*2-1)*(W0/H0)*TAN,sy=((1-p.y/H0)*2-1)*TAN,d=nrm([CR[0]*sx+CU[0]*sy+CF[0],CR[1]*sx+CU[1]*sy+CF[1],CR[2]*sx+CU[2]*sy+CF[2]]);
       function rx(v,a){var c=Math.cos(a),s=Math.sin(a);return [v[0],c*v[1]-s*v[2],s*v[1]+c*v[2]];}function rz(v,a){var c=Math.cos(a),s=Math.sin(a);return [c*v[0]-s*v[1],s*v[0]+c*v[1],v[2]];}
       function hL(v){return rx(rz(v,-HT2[1]),-HT2[0]);}var o=hL([CP[0],CP[1]+0.12,CP[2]]);o=[o[0],o[1]-0.12-HT2[2],o[2]];var rd=hL(d);
       if(rd[1]<0){var t=-o[1]/rd[1],x=o[0]+rd[0]*t,z=o[2]+rd[2]*t,r=Math.sqrt(x*x+z*z);if(r<0.385*0.95)return {k:"logo",x:x,z:z};if(r<1.225)return {k:"dial",x:x,z:z};if(r<1.50)return {k:"bezel"};}
       var A=rd[0]*rd[0]+rd[2]*rd[2],B=o[0]*rd[0]+o[2]*rd[2],C2=o[0]*o[0]+o[2]*o[2]-1.53*1.53,h=B*B-A*C2;if(h<0)return null;var t2=(-B-Math.sqrt(h))/A,y=o[1]+rd[1]*t2;
       if(t2<0||y>0.01||y<-0.40)return null;return {k:y>-0.095?"bezel":(y>-0.17?"band":"rim")};}
-    host.addEventListener("pointermove",function(e){var p=at(e),dx=(p.x-C[0])/150,dy=(p.y-C[1])/120,on=dx*dx+dy*dy<1;over=on;mX=dx;mY=dy;
-      HO.inside=true;HO.px=(p.x/W0-0.5)*2;HO.py=(p.y/H0-0.5)*2;var hp=on?null:hitPart(p);LF.over=!!(hp&&hp.k==="logo");HO.hk=hp?hp.k:"";cv.style.cursor=(on||hp)?"pointer":"default";kick();});
-    host.addEventListener("pointerleave",function(){if(DDN!=null){DDN=null;DKB=(performance.now()-t0)/1000;}over=false;HO.inside=false;LF.over=false;HO.hk="";kick();});
+    host.addEventListener("pointermove",function(e){var p=at(e);C=Cnow();var dx=(p.x-C[0])/150,dy=(p.y-C[1])/120,on=dx*dx+dy*dy<1;over=on;mX=dx;mY=dy;
+      HO.inside=true;HO.px=(p.x/W0-0.5)*2;HO.py=(p.y/H0-0.5)*2;var hk=HOLDN?holdMove(e):null,hp=on?null:(HOLDN?(hk?{k:"holder"}:null):hitPart(p));LF.over=!!(hp&&hp.k==="logo");HO.hk=hp?hp.k:"";cv.style.cursor=(on||hp)?"pointer":"default";kick();});
+    host.addEventListener("pointerleave",function(){try{if(HOLDN&&W.IngInst3D&&IngInst3D.hold)IngInst3D.hold.leave();}catch(x){}if(DDN!=null){DDN=null;DKB=(performance.now()-t0)/1000;}over=false;HO.inside=false;LF.over=false;HO.hk="";kick();});
     /* a press sends the light through at once (Home's own click and nothing else) */
     /* 7.16, her words (15 November 2026): "The diamon and the overall 3D display of the Adamas page is not clickable on my iphone, they do not
        react no matter how many times I press on them please fix that." Whether a press is on the stone was read from the hover a mouse
        leaves as it arrives (over, from pointermove); a finger sends no movement before it presses, so a tap on the stone was taken for the
        holder, found nothing there and did nothing. Now a finger's press is placed where it lands, and the stone lets go when it lifts. */
-    function touchAt(e){if(!e.pointerType||e.pointerType==="mouse")return;var p=at(e),dx=(p.x-C[0])/150,dy=(p.y-C[1])/120;over=dx*dx+dy*dy<1;mX=dx;mY=dy;HO.inside=true;HO.px=(p.x/W0-0.5)*2;HO.py=(p.y/H0-0.5)*2;}
+    function touchAt(e){if(!e.pointerType||e.pointerType==="mouse")return;var p=at(e);C=Cnow();var dx=(p.x-C[0])/150,dy=(p.y-C[1])/120;over=dx*dx+dy*dy<1;mX=dx;mY=dy;HO.inside=true;HO.px=(p.x/W0-0.5)*2;HO.py=(p.y/H0-0.5)*2;}
     function touchOff(e){if(!e.pointerType||e.pointerType==="mouse")return;over=false;HO.inside=false;LF.over=false;HO.hk="";kick();}
-    host.addEventListener("pointerdown",function(e){var t=(performance.now()-t0)/1000;touchAt(e);if(!over){var hp=hitPart(at(e));if(!hp)return;holdPress(hp.k,t,hp.x,hp.z);host.setAttribute("data-part",hp.k);try{if(W.IngSound)IngSound.play("paper");}catch(x){}kick();return;}press=t;if(!still()){DDN=t;if(LIGHT&&t-PL.s>PER*0.3){pulse(t);NEXT=Math.max(NEXT,t+16+Math.random()*12);}}try{if(W.IngSound&&IngSound.play)IngSound.play("paper");}catch(x){}kick();});
+    host.addEventListener("pointerdown",function(e){var t=(performance.now()-t0)/1000;touchAt(e);if(!over){if(HOLDN){var ok2=false;try{ok2=!!(W.IngInst3D&&IngInst3D.hold&&IngInst3D.hold.press(e));}catch(x){}if(ok2){host.setAttribute("data-part","holder");kick();}return;}var hp=hitPart(at(e));if(!hp)return;holdPress(hp.k,t,hp.x,hp.z);host.setAttribute("data-part",hp.k);try{if(W.IngSound)IngSound.play("paper");}catch(x){}kick();return;}press=t;if(!still()){DDN=t;if(LIGHT&&t-PL.s>PER*0.3){pulse(t);NEXT=Math.max(NEXT,t+16+Math.random()*12);}}try{if(W.IngSound&&IngSound.play)IngSound.play("paper");}catch(x){}kick();});
     host.addEventListener("pointerup",function(e){if(DDN!=null){var tu=(performance.now()-t0)/1000;DDN=null;DKB=tu;startDFl(tu);kick();}touchOff(e);});
     host.addEventListener("pointercancel",function(e){if(e.pointerType&&e.pointerType!=="mouse"&&DDN!=null){DDN=null;DKB=(performance.now()-t0)/1000;}touchOff(e);});
     /* 7.75: the mark stands only while the scene is being tried on screen */
@@ -819,7 +826,7 @@ var Diamond=(function(){
     W.addEventListener("pagehide",function(){if(GPU.st==="probe")trying(false);});
     try{new IntersectionObserver(function(es){var e=es[es.length-1];var hh=e.boundingClientRect.height,sn=e.isIntersecting&&!(hh>0&&e.intersectionRect.height<hh*0.3);vis=sn;markNow();if(vis)kick();},{threshold:[0,0.1,0.2,0.3,0.4,0.5,1],rootMargin:"-48px 0px 0px 0px"}).observe(host);}catch(e){}/* 7.27: the scene draws while three tenths of it are in view below the top bar (modules/r310.js) */
     D.addEventListener("visibilitychange",function(){shown=!D.hidden;markNow();if(shown)kick();});kick();}
-  return {gpu:function(){return {st:GPU.st,est:GPU.est,why:GPU.why,q:q,slow:SLOW,n:GPU.n,ms:Math.round(GPU.ms),ok:ok,vis:vis,shown:shown};},stillDraw:function(){stillDraw();},mount:mount,kick:kick,theme:kick,tint:tint,family:family,fam:function(){return FAM?JSON.parse(JSON.stringify(FAM)):null;},tinted:function(){return {stone:CU4.slice(),band:EN4.slice()};},fire:function(){},q:function(){return q;},variant:function(v){if(v==="auto"){AUTO=true;VAR=byHour();}else{AUTO=false;var i=LOOKS.indexOf(v);VAR=i<0?0:i;}var t=(performance.now()-t0)/1000;if(!still()&&LIGHT)pulse(t);kick();},light:function(on){LIGHT=!!on;if(LIGHT)NEXT=(performance.now()-t0)/1000+1.2;else PL.s=-99;kick();},look:function(){return LOOKS[VAR<0?byHour():VAR];},auto:function(){return AUTO;},dial:function(v){if(v==null)return DIAL?"orrery":"engine";DIAL=v==="orrery"?1:0;kick();},press:function(k,x,z){holdPress(k,(performance.now()-t0)/1000,x,z);kick();},holder:function(){return {ot:HO.ot,bz:HO.bz,ba:HO.ba,tilt:HT2[0],lean:HT2[1]};}};})();
+  return {gpu:function(){return {st:GPU.st,est:GPU.est,why:GPU.why,q:q,slow:SLOW,n:GPU.n,ms:Math.round(GPU.ms),ok:ok,vis:vis,shown:shown};},stillDraw:function(){stillDraw();},mount:mount,kick:kick,theme:kick,tint:tint,family:family,fam:function(){return FAM?JSON.parse(JSON.stringify(FAM)):null;},tinted:function(){return {stone:CU4.slice(),band:EN4.slice()};},fire:function(){},q:function(){return q;},variant:function(v){if(v==="auto"){AUTO=true;VAR=byHour();}else{AUTO=false;var i=LOOKS.indexOf(v);VAR=i<0?0:i;}var t=(performance.now()-t0)/1000;if(!still()&&LIGHT)pulse(t);kick();},light:function(on){LIGHT=!!on;if(LIGHT)NEXT=(performance.now()-t0)/1000+1.2;else PL.s=-99;kick();},look:function(){return LOOKS[VAR<0?byHour():VAR];},auto:function(){return AUTO;},dial:function(v){if(v==null)return DIAL?"orrery":"engine";DIAL=v==="orrery"?1:0;kick();},press:function(k,x,z){holdPress(k,(performance.now()-t0)/1000,x,z);kick();},holder:function(){return {ot:HO.ot,bz:HO.bz,ba:HO.ba,tilt:HT2[0],lean:HT2[1],chosen:HOLDN,lift:HLc};},hold:function(id,l){HOLDN=id||"";HL=HOLDN?(+l||0):0;kick();},shine:function(){var t=(performance.now()-t0)/1000;if(!still()&&LIGHT){pulse(t);NEXT=Math.max(NEXT,t+16+Math.random()*12);}kick();}};})();
 
 /* ---------- the header, made as Lector's, Vocatio's and Fabrica's are ---------- */
 var page=null,HD=null,tag=null,MOUNTED=false,LAST="";
@@ -849,7 +856,7 @@ var og=W.go;if(typeof og==="function")W.go=function(p){var r=og.apply(this,argum
 function first(){try{var p=$("page-build");if(p&&p.classList.contains("active"))on();}catch(e){}}
 if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",function(){setTimeout(first,0);});else setTimeout(first,0);
 try{new MutationObserver(function(){if(MOUNTED)Diamond.kick();}).observe(D.body,{attributes:true,attributeFilter:["data-theme","data-motion"]});}catch(e){}
-W.IngDiamond={gpu:function(){return Diamond.gpu?Diamond.gpu():null;},on:on,variant:function(v){Diamond.variant(v);},tint:function(o){Diamond.tint(o);},family:function(o){Diamond.family(o);},fam:function(){return Diamond.fam();},tinted:function(){return Diamond.tinted();},light:function(on){Diamond.light(on);},look:function(){return Diamond.look();},auto:function(){return Diamond.auto();},dial:function(v){return Diamond.dial(v);},state:function(){return {head:!!(HD&&HD.el.isConnected),mounted:MOUNTED,q:Diamond.q(),look:Diamond.look(),auto:Diamond.auto(),err:W.__diamondErr||"",label:tag?[tag.querySelector("b").textContent,tag.querySelector("small").textContent]:null};},kick:function(){Diamond.kick();}};
+W.IngDiamond={gpu:function(){return Diamond.gpu?Diamond.gpu():null;},on:on,variant:function(v){Diamond.variant(v);},tint:function(o){Diamond.tint(o);},family:function(o){Diamond.family(o);},fam:function(){return Diamond.fam();},tinted:function(){return Diamond.tinted();},light:function(on){Diamond.light(on);},look:function(){return Diamond.look();},auto:function(){return Diamond.auto();},dial:function(v){return Diamond.dial(v);},state:function(){return {head:!!(HD&&HD.el.isConnected),mounted:MOUNTED,q:Diamond.q(),look:Diamond.look(),auto:Diamond.auto(),err:W.__diamondErr||"",label:tag?[tag.querySelector("b").textContent,tag.querySelector("small").textContent]:null};},kick:function(){Diamond.kick();},hold:function(id,l){if(Diamond.hold)Diamond.hold(id,l);},shine:function(){if(Diamond.shine)Diamond.shine();},still:function(){var g=Diamond.gpu?Diamond.gpu():null;return !!(g&&g.st==="still");}};
 try{window.__ingParts["p292"]="running";}catch(_){}
 })();
 </script>

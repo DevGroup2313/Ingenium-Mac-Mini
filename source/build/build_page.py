@@ -2512,6 +2512,16 @@ def _modtext(m):
             sys.exit("thoughts/quiet_v3/visit: the pictures of a visit are missing (%s ready of %s)" % (_qp.visit_ready(_visits), list(_qp.VISITS)))
         t = (t.replace("/*ING_QUIET_PLACES*/", _qp.js("ing-quiet", "false", _lands, "(window.IngLang&&IngLang.lang())", "ing-scene"), 1) + "\n" + _qp.blocks("ing-quiet", _lands)
              + "\n" + _qp.visit_blocks("ing-scene", _visits))
+    if "/*ING_INST_IMG*/" in t:  # 8.92 (27 December 2026): the instruments she approved, their pictures in layers (instruments/, made in ingenium_heads/)
+        _ip = os.path.join(HERE, "instruments", "ing_inst_img.json")
+        if not os.path.exists(_ip) or t.count("/*ING_INST_IMG*/") != 1:
+            sys.exit(os.path.basename(m) + ": the instruments' pictures (instruments/ing_inst_img.json), or their one place, are not there")
+        _ij = open(_ip, encoding="utf-8").read()
+        if "</" in _ij:
+            sys.exit("instruments/ing_inst_img.json: it holds a closing tag")
+        # the master edition carries them (beside the page in the repositories, carried.py); the other editions carry none, and there the
+        # heads keep their earlier instruments
+        t = t.replace("/*ING_INST_IMG*/", _ij if ED == "master" else "", 1)
     if os.path.basename(m) == "r164.js":  # R164: the shared code editor (codeedit/, the Forge carries the same)
         t = open(os.path.join(HERE, "thoughts", "code_editor_core.html"), encoding="utf-8").read().rstrip("\n") + "\n" + t
     if os.path.basename(m) == "r163.js":  # R163: the shared opener of a window kept apart (the Forge carries the same)
@@ -2687,6 +2697,21 @@ if "/*R107_MASTER*/null" in blob:
     blob = blob.replace("/*R107_MASTER*/null", json.dumps({"night": "data:image/png;base64," + _ms["night"]["b64"]}))  # by day the page uses ING_SEALS.master
 blob = editions.assets(ED) + blob  # 6.2: without Lector's modules, the seals' layers and the faces they carried for others
 out = out.replace(MARK, blob + MARK)
+# 8.92 (27 December 2026): the Guide and Settings wear the heads kit's colours as its four pages do (IngStudios.kit.hero, r290 and the
+# modules after it): each list of the kit's selectors that names all four pages is given the Guide and Settings too
+if 'id="ing-scene-instruments"' in out:
+    _KEY, _parts, _pos, _n = "#page-fabrica.sk-on", [], 0, 0
+    _i = out.find(_KEY)
+    while _i != -1:
+        _a = max(out.rfind("}", 0, _i), out.rfind("{", 0, _i), out.rfind(">", 0, _i), out.rfind("*/", 0, _i) + 1); _b = out.find("{", _i); _sel = out[_a + 1:_b]
+        if 0 < _b - _a < 6000 and all("#page-%s.sk-on" % _p in _sel for _p in ("career", "lector", "focus", "fabrica")):
+            _ps = _sel.split(","); _add = [x.replace(_KEY, "#page-guide.sk-on") for x in _ps if _KEY in x] + [x.replace(_KEY, "#page-settings.sk-on") for x in _ps if _KEY in x]
+            _parts.append(out[_pos:_a + 1]); _parts.append(",".join(_ps + _add)); _pos = _b; _n += 1
+        _i = out.find(_KEY, _b if _b > _i else _i + 1)
+    _parts.append(out[_pos:]); out = "".join(_parts)
+    if _n < 4:
+        sys.exit("the heads kit: fewer than four lists of its selectors name all four of its pages (%d)" % _n)
+    print("the Guide and Settings wear the heads kit's colours (%d lists)" % _n)
 out = editions.apply(out, ED)  # 6.2: the edition's own changes (editions.py)
 out = editions.strip(out, ED)  # 6.3: every edition without the code's comments (6.2: and, without Lector, nothing of it left)
 import names as _names  # 7.12: the pages' names on screen, Concordia and Adamas, in one place (names.py); What is new left as written
