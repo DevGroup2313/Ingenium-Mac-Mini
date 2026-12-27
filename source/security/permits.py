@@ -1,6 +1,7 @@
 """Ingenium 6.2 and The Forge 644 · what their builds write into the shared PermitCore (build/thoughts/permit_core.html): the
 owner's public keys, the owner's latest list of withdrawn permissions, and, for a copy made for one person, the permission it is
-given with. build/build_page.py (modules/r162.js) and offline_project/forge_644/forge644.py (blocks/forge_permit.html) both use it.
+given with. build/build_page.py (modules/r162.js) uses it. The Forge's pass 644 (blocks/forge_permit.html) used it too; since 27 December
+2026 that pass and its own copy of this file are in The Forge's repository (Forge-Mac, source).
 
   security/owner_keys.json        the public halves of the owner's keys, as Settings saves them ("Save the public key"); or
                                   ING_OWNER_KEYS=<file>
