@@ -1,0 +1,864 @@
+<!-- THE FAMILY'S AUTHOR STUDIO CORE, version 1 (27 December 2026): the Offline Project's studio for every app; each app attaches it with FamilyStudio.attach(adapter) and draws its rooms (parts, outline, versions, checks, log, keep) inside its own studio -->
+<style id="fs-css">
+/* ============ THE FAMILY'S AUTHOR STUDIO CORE: its look (version 1, 27 December 2026) ============
+   The Offline Project's studio as she approved it (27 December 2026), for every app: rooms raised as Ingenium's studio is (r353),
+   the Outline flat at rest and lifting under the pointer, no purple shade under the pointer (r329), the part under the pointer popped
+   out with her signature lift and the chosen part raised with a fine ring. Each app gives its own accent (--fs-accent and its
+   friends, set by the app), and the studio follows the app's Day and Night (html.fs-night, written by the core from the app). */
+:root{--fs-accent:#6a3fb5;--fs-deep:#4e2c8a;--fs-gold:#8a6a26;--fs-ink:#221a2e;--fs-ink2:#4a4358;--fs-ink3:#6c6579;--fs-h1:#ffffff;--fs-h2:#f6f2fb;--fs-rest:#faf8fc;
+  --fs-line:rgba(34,26,46,.10);--fs-wellbg:rgba(34,26,46,.04);--fs-well:inset 0 1px 2.5px rgba(40,22,68,.10);--fs-soft:rgba(106,63,181,.14);--fs-ok:#3f8f5e;--fs-warn:#b8433f;--fs-amber:#8f5d10;
+  --fs-pop:inset 0 -1.5px 0 rgba(40,22,68,.13),0 2px 0 rgba(40,22,68,.25),0 4px 5px rgba(40,22,68,.16),0 9px 14px rgba(40,22,68,.10);
+  --fs-popsm:inset 0 -1px 0 rgba(40,22,68,.12),0 1.5px 0 rgba(40,22,68,.22),0 3px 5px rgba(40,22,68,.12);
+  --fs-press:inset 0 1px 2px rgba(40,22,68,.16),0 1px 0 rgba(40,22,68,.18);
+  --fs-slab:inset 0 1px 0 rgba(255,255,255,.85),0 1px 0 rgba(40,22,68,.06),0 2px 6px rgba(40,22,68,.05),0 12px 30px rgba(40,22,68,.07);
+  --fs-slabhi:inset 0 1px 0 rgba(255,255,255,.85),0 1px 0 rgba(40,22,68,.07),0 4px 10px rgba(40,22,68,.07),0 18px 38px rgba(40,22,68,.10);
+  --fs-fpop:0 0 0 .5px rgba(40,22,68,.14),0 2px 0 rgba(40,22,68,.08),0 6px 10px rgba(40,22,68,.09),0 12px 22px rgba(40,22,68,.07);
+  --fs-slot:rgba(60,40,90,.06);--fs-slotsh:inset 0 1px 2px rgba(40,22,68,.18),inset 0 0 0 1px rgba(40,22,68,.05),0 1px 0 rgba(255,255,255,.85);
+  --fs-key:linear-gradient(#8f66d3,#6a3fb5 55%,#5d37a1);--fs-keysh:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1.5px 0 rgba(0,0,0,.18),0 2px 0 #3a2070,0 4px 8px rgba(40,22,68,.28);
+  --fs-bar:linear-gradient(#5b34a0,#4e2c8a);--fs-face:#ffffff;
+  --fs-up:0 4px 0 rgba(40,20,70,.10),0 10px 17px rgba(40,20,70,.14),0 20px 36px rgba(40,20,70,.10);
+  --fs-upw:0 4px 0 10px rgba(40,20,70,.10),0 10px 17px 10px rgba(40,20,70,.14),0 20px 36px 10px rgba(40,20,70,.10);
+  --fs-shape:drop-shadow(0 4px 0 rgba(40,20,70,.12)) drop-shadow(0 12px 14px rgba(40,20,70,.20));
+  --fs-out:cubic-bezier(.2,.8,.2,1);--fs-spring:cubic-bezier(.34,1.56,.64,1);--fs-ease:cubic-bezier(.34,1.35,.64,1);
+  --fs-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--fs-serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+html.fs-night{--fs-accent:#b79ce6;--fs-deep:#9a7ad8;--fs-gold:#dcbb70;--fs-ink:#f3eefb;--fs-ink2:#d3c9e3;--fs-ink3:#a99cc1;--fs-h1:#2a2239;--fs-h2:#231c31;--fs-rest:#1e1829;
+  --fs-line:rgba(205,184,240,.11);--fs-wellbg:rgba(10,6,18,.35);--fs-well:inset 0 1px 3px rgba(0,0,0,.45);--fs-soft:rgba(183,156,230,.17);--fs-ok:#6cc08e;--fs-warn:#f0a29e;--fs-amber:#e7b866;
+  --fs-pop:inset 0 1px 0 rgba(255,255,255,.07),inset 0 -2px 0 rgba(0,0,0,.45),0 2px 0 rgba(0,0,0,.75),0 4px 5px rgba(0,0,0,.5),0 9px 14px rgba(0,0,0,.36);
+  --fs-popsm:inset 0 1px 0 rgba(255,255,255,.06),inset 0 -1.5px 0 rgba(0,0,0,.4),0 1.5px 0 rgba(0,0,0,.7),0 3px 5px rgba(0,0,0,.42);
+  --fs-press:inset 0 1px 3px rgba(0,0,0,.55),0 1px 0 rgba(0,0,0,.5);
+  --fs-slab:inset 0 1px 0 rgba(255,255,255,.06),0 1px 0 rgba(0,0,0,.4),0 2px 6px rgba(0,0,0,.3),0 12px 30px rgba(0,0,0,.34);
+  --fs-slabhi:inset 0 1px 0 rgba(255,255,255,.07),0 1px 0 rgba(0,0,0,.45),0 4px 10px rgba(0,0,0,.36),0 18px 38px rgba(0,0,0,.42);
+  --fs-fpop:0 0 0 .5px rgba(0,0,0,.55),0 2px 0 rgba(0,0,0,.42),0 6px 12px rgba(0,0,0,.42),0 12px 24px rgba(0,0,0,.32);
+  --fs-slot:rgba(0,0,0,.28);--fs-slotsh:inset 0 2px 3px rgba(0,0,0,.55),inset 0 0 0 1px rgba(0,0,0,.25),0 1px 0 rgba(255,255,255,.05);
+  --fs-keysh:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1.5px 0 rgba(0,0,0,.3),0 2px 0 #170b30,0 4px 8px rgba(0,0,0,.45);
+  --fs-bar:linear-gradient(#4f2d8c,#3d236e);--fs-face:#272135;
+  --fs-up:0 4px 0 rgba(0,0,0,.46),0 11px 20px rgba(0,0,0,.50),0 24px 40px rgba(0,0,0,.42);
+  --fs-upw:0 4px 0 10px rgba(0,0,0,.46),0 11px 20px 10px rgba(0,0,0,.50),0 24px 40px 10px rgba(0,0,0,.42);
+  --fs-shape:drop-shadow(0 4px 0 rgba(0,0,0,.5)) drop-shadow(0 12px 16px rgba(0,0,0,.6))}
+
+/* ---------- the rooms (drawn into each app's own studio) ---------- */
+.fs-room{font:13px/1.55 var(--fs-sans);color:var(--fs-ink);-webkit-font-smoothing:antialiased}
+.fs-room .fs-kick{font:700 10.5px/1.4 var(--fs-sans);letter-spacing:.14em;text-transform:uppercase;color:var(--fs-accent)}
+.fs-room .fs-h{margin:2px 0 4px;font:600 19px/1.25 var(--fs-serif);color:var(--fs-ink)}
+.fs-room .fs-sub{margin:0 0 12px;color:var(--fs-ink2)}
+.fs-room .fs-msg{margin:0 0 10px;font-size:12.5px;color:var(--fs-accent)}.fs-room .fs-msg.warn{color:var(--fs-warn)}.fs-room .fs-msg:empty{display:none}
+.fs-card0{margin:0 0 12px;padding:14px;border-radius:14px;border:1px solid var(--fs-line);background:linear-gradient(var(--fs-h1),var(--fs-h2));box-shadow:var(--fs-slab);color:var(--fs-ink);
+  transition:transform .24s var(--fs-out),box-shadow .24s ease}
+.fs-card0:hover{transform:translateY(-2px);box-shadow:var(--fs-slabhi)}
+.fs-card0 h4{margin:0 0 6px;font:600 14.5px/1.3 var(--fs-serif);color:var(--fs-ink)}
+.fs-note{margin:0 0 8px;font-size:12px;color:var(--fs-ink3)}.fs-good{margin:4px 0;color:var(--fs-ok);font-weight:600}
+.fs-keys{display:flex;flex-wrap:wrap;align-items:center;margin:4px -3px 0}
+.fs-k{position:relative;display:inline-flex;align-items:center;justify-content:center;height:26px;margin:3px;padding:0 11px;border-radius:999px;border:1px solid var(--fs-line);background:linear-gradient(var(--fs-h1),var(--fs-h2));color:var(--fs-ink2);
+  font:600 12px/1 var(--fs-sans);cursor:pointer;white-space:nowrap;box-shadow:var(--fs-popsm);transition:transform .18s var(--fs-spring),box-shadow .18s ease,color .15s ease;-webkit-tap-highlight-color:transparent}
+.fs-k::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px}
+.fs-k:hover{color:var(--fs-ink);transform:translateY(-2px);box-shadow:var(--fs-pop)}
+.fs-k:active{transform:translateY(1px);box-shadow:var(--fs-press);transition-duration:.08s}
+.fs-k:focus-visible{outline:2px solid var(--fs-accent);outline-offset:2px}
+.fs-k.pri{background:var(--fs-key);border-color:rgba(58,32,112,.6);color:#fff;box-shadow:var(--fs-keysh)}
+.fs-k.pri:hover{color:#fff;box-shadow:var(--fs-keysh),0 6px 12px rgba(40,22,68,.22)}
+.fs-k.del{color:var(--fs-warn)}
+.fs-file{overflow:hidden}.fs-file input{position:absolute;left:0;top:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.fs-field{display:block;margin:8px 0}.fs-field>span{display:block;margin:0 0 3px;font-size:12px;color:var(--fs-ink2)}
+.fs-field input[type=text],.fs-field input[type=password],.fs-field select,.fs-text{width:100%;box-sizing:border-box;min-height:30px;padding:5px 10px;border-radius:10px;border:1px solid var(--fs-line);background:var(--fs-wellbg);
+  box-shadow:var(--fs-well);color:var(--fs-ink);font:12.5px/1.4 var(--fs-sans)}
+.fs-text{min-height:96px;resize:vertical}
+.fs-field input:focus,.fs-field select:focus,.fs-text:focus{outline:none;border-color:var(--fs-accent);box-shadow:var(--fs-well),0 0 0 3px var(--fs-soft)}
+.fs-check{display:flex;align-items:center;margin:6px 0;font-size:12.5px;color:var(--fs-ink2)}.fs-check input{margin:0 8px 0 0}
+.fs-chosen0{padding:9px 11px;margin:0 0 8px;border-radius:12px;background:var(--fs-slot);box-shadow:var(--fs-slotsh)}.fs-chosen0 b{margin-right:4px;color:var(--fs-accent)}
+.fs-ask0{margin:8px 0 0;padding:10px 12px;border-radius:12px;border:1px solid rgba(184,67,63,.32);background:rgba(184,67,63,.06)}.fs-ask0 p{margin:0 0 6px;color:var(--fs-ink)}
+.fs-hit{display:block;width:100%;margin:5px 0;padding:6px 9px;border-radius:9px;border:1px solid var(--fs-line);background:linear-gradient(var(--fs-h1),var(--fs-h2));color:var(--fs-ink);font:12.5px/1.45 var(--fs-sans);text-align:left;cursor:pointer;
+  box-shadow:var(--fs-popsm);transition:transform .2s var(--fs-out),box-shadow .2s ease}
+.fs-hit:hover{transform:translateY(-2px);box-shadow:var(--fs-pop)}
+.fs-vers,.fs-log,.fs-outline{list-style:none;margin:0;padding:0}
+.fs-vers li,.fs-log li{margin:7px 0 0;padding:9px 12px;border:1px solid var(--fs-line);border-radius:12px;background:linear-gradient(var(--fs-h1),var(--fs-h2));box-shadow:var(--fs-popsm);font-size:12.5px;transition:transform .2s var(--fs-out),box-shadow .2s ease}
+.fs-vers li:first-child,.fs-log li:first-child{margin-top:0}
+.fs-vers li:hover,.fs-log li:hover{transform:translateY(-2px);box-shadow:var(--fs-pop)}
+.fs-vers .vn{font:600 14px/1.35 var(--fs-serif)}.fs-vers .now{margin-left:7px;padding:1px 8px;border-radius:999px;background:var(--fs-slot);box-shadow:var(--fs-slotsh);color:var(--fs-accent);font:600 10.5px/1.6 var(--fs-sans)}
+.fs-vers .vm,.fs-log .when{display:block;font-size:11.5px;color:var(--fs-ink3)}
+.fs-log li.lost{opacity:.8}.fs-log .lostnote{display:block;font-size:11.5px;color:var(--fs-amber)}
+/* the Outline: flat at rest, popped out under the pointer (her words, 27 December 2026), the chosen row pressed into the list */
+.fs-outline li{display:flex;align-items:center;margin:2px 0 0;padding:5px 6px;border:1px solid transparent;border-radius:10px;background:transparent;cursor:grab;font-size:12.5px;
+  transition:transform .3s var(--fs-ease),box-shadow .2s ease,background-color .2s ease,border-color .2s ease}
+.fs-outline li.d1{margin-left:14px}.fs-outline li.d2{margin-left:28px}
+.fs-outline li:hover{background:var(--fs-h1);border-color:var(--fs-line);transform:translateY(-2px);box-shadow:var(--fs-fpop)}
+.fs-outline li.on,.fs-outline li.on:hover{background:var(--fs-slot);border-color:transparent;box-shadow:var(--fs-slotsh);transform:none}.fs-outline li.on .tx{color:var(--fs-accent)}
+.fs-outline li.off .tx{opacity:.55;text-decoration:line-through}
+.fs-outline li.drop-before{box-shadow:inset 0 2px 0 var(--fs-accent)}.fs-outline li.drop-after{box-shadow:inset 0 -2px 0 var(--fs-accent)}
+.fs-outline .kd{flex:none;margin-right:7px;padding:0 7px;border-radius:999px;background:var(--fs-slot);color:var(--fs-deep);font:600 10.5px/1.7 var(--fs-sans)}
+html.fs-night .fs-outline .kd{color:var(--fs-accent)}
+.fs-outline .tx{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--fs-ink)}
+.fs-outline .mv{flex:none;width:26px;height:24px;margin-left:3px;padding:0;border-radius:8px;border:1px solid var(--fs-line);background:var(--fs-rest);color:var(--fs-ink2);font:600 12px/1 var(--fs-sans);cursor:pointer;
+  transition:transform .3s var(--fs-ease),box-shadow .2s ease,background-color .2s ease}
+.fs-outline .mv:hover{background:var(--fs-h1);color:var(--fs-accent);transform:translateY(-2px);box-shadow:var(--fs-fpop)}
+.fs-outline .mv svg{width:13px;height:13px;vertical-align:middle}
+
+/* ---------- on the screen: the keys above a chosen part, its name, the part popped out ---------- */
+.fs-tools{position:fixed;z-index:2147483600;display:flex;flex-wrap:wrap;align-items:center;max-width:660px;padding:6px;border-radius:13px;background:var(--fs-bar);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 0 rgba(20,8,40,.35),0 10px 26px rgba(30,16,60,.32);font:600 12px/1.3 var(--fs-sans)}
+.fs-tools[hidden],.fs-label[hidden]{display:none}
+.fs-tools .fs-k{margin:2px;background:linear-gradient(rgba(255,255,255,.24),rgba(255,255,255,.1));border:1px solid rgba(255,255,255,.4);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -1.5px 0 rgba(0,0,0,.2),0 2px 0 rgba(20,8,40,.38),0 3px 6px rgba(20,8,40,.25)}
+.fs-tools .fs-k:hover{color:#fff;transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1.5px 0 rgba(0,0,0,.2),0 3px 0 rgba(20,8,40,.38),0 7px 12px rgba(20,8,40,.32)}
+.fs-tools .fs-k.pri{background:linear-gradient(#ffffff,#f1eafb);border-color:#fff;color:#4e2c8a}.fs-tools .fs-k.del{color:#ffd3cf}
+.fs-tools .fs-ask{margin:0 6px 0 4px}
+.fs-tools .fs-to{height:26px;min-width:150px;margin:2px;padding:0 10px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.16);box-shadow:inset 0 1px 2px rgba(0,0,0,.3);color:#fff;font:12px var(--fs-sans)}
+.fs-tools .fs-to::placeholder{color:rgba(255,255,255,.72)}
+.fs-tools .fs-sw{width:22px;height:22px;margin:2px;padding:0;border-radius:50%;border:2px solid #fff;cursor:pointer;box-shadow:0 0 0 1px rgba(20,8,40,.35),0 2px 0 rgba(20,8,40,.38);transition:transform .2s var(--fs-spring)}
+.fs-tools .fs-sw:hover{transform:translateY(-2px)}
+.fs-label{position:fixed;z-index:2147483600;pointer-events:none;padding:2px 9px;border-radius:999px;background:var(--fs-accent);color:#fff;font:600 11px/1.6 var(--fs-sans);white-space:nowrap}
+html.fs-night .fs-label{color:#1b1328}
+html.fs-authoring .fs-rel{position:relative}
+html.fs-authoring .fs-up,html.fs-authoring .fs-chosen{z-index:6;transition:transform .32s var(--fs-ease),box-shadow .22s ease,background-color .22s ease,-webkit-filter .22s ease,filter .22s ease}
+html.fs-authoring .fs-up:not(.fs-still),html.fs-authoring .fs-chosen:not(.fs-still){-webkit-transform:translateY(-3px);transform:translateY(-3px)}
+html.fs-authoring .fs-up{box-shadow:var(--fs-up)}
+html.fs-authoring .fs-up.fs-face{background-color:var(--fs-face);border-radius:10px;box-shadow:0 0 0 10px var(--fs-face),var(--fs-upw)}
+html.fs-authoring .fs-chosen{box-shadow:0 0 0 2px var(--fs-accent),var(--fs-up)}
+html.fs-authoring .fs-chosen.fs-face{background-color:var(--fs-face);border-radius:10px;box-shadow:0 0 0 10px var(--fs-face),0 0 0 12px var(--fs-accent),var(--fs-upw)}
+html.fs-authoring .fs-up.fs-shape,html.fs-authoring .fs-chosen.fs-shape{box-shadow:none;background-color:transparent;-webkit-filter:var(--fs-shape);filter:var(--fs-shape)}
+html.fs-authoring [contenteditable="true"].fs-chosen{outline:none;cursor:text}
+/* hidden in a version: gone for readers, faded while the studio is open; deleted: gone */
+html:not(.fs-authoring) .fs-hid,.fs-del{display:none !important}
+html.fs-authoring .fs-hid{opacity:.36;outline:1px dashed var(--fs-accent);outline-offset:3px}
+
+/* ---------- the parts she adds, in each app's own dress (the app's ink and accent), by Day and by Night ---------- */
+.fs-card{display:block;margin:12px 0;padding:16px 18px;border-radius:14px;border:1px solid var(--fs-line);background:linear-gradient(var(--fs-h1),var(--fs-h2));box-shadow:var(--fs-slab);color:var(--fs-ink)}
+.fs-card h3{margin:0 0 6px}.fs-card p:last-child{margin-bottom:0}
+.fs-key{display:inline-flex;align-items:center;height:32px;margin:6px 0;padding:0 15px;border-radius:999px;border:1px solid var(--fs-line);background:linear-gradient(var(--fs-h1),var(--fs-h2));box-shadow:var(--fs-popsm);color:var(--fs-ink);
+  font:600 13px/1 var(--fs-sans);text-decoration:none;transition:transform .18s var(--fs-spring),box-shadow .18s ease}
+.fs-key:hover{transform:translateY(-2px);box-shadow:var(--fs-pop)}
+.fs-q{margin:14px 0;padding:6px 0 6px 16px;border-left:3px solid var(--fs-gold);font-style:italic;color:var(--fs-ink)}
+.fs-table{width:100%;margin:14px 0;border-collapse:separate;border-spacing:0;border:1px solid var(--fs-line);border-radius:12px;overflow:hidden;background:var(--fs-h1);color:var(--fs-ink)}
+.fs-table th,.fs-table td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--fs-line)}.fs-table th{color:var(--fs-accent);background:var(--fs-h2)}.fs-table tr:last-child td{border-bottom:0}
+.fs-timeline{list-style:none;margin:14px 0;padding:0 0 0 22px;border-left:2px solid var(--fs-line)}
+.fs-timeline li{position:relative;margin:0 0 12px;padding:10px 14px;border:1px solid var(--fs-line);border-radius:12px;background:linear-gradient(var(--fs-h1),var(--fs-h2));color:var(--fs-ink)}
+.fs-timeline li::before{content:"";position:absolute;left:-29px;top:15px;width:11px;height:11px;border-radius:50%;background:var(--fs-gold)}
+.fs-timeline b{display:block;color:var(--fs-accent)}
+.fs-sec{margin:20px 0;padding:6px 0}
+.fs-fig{margin:16px 0}.fs-fig img{display:block;max-width:100%;height:auto;border-radius:12px}
+.fs-fig .fs-night{display:none}html.fs-night .fs-fig .fs-night{display:block}html.fs-night .fs-fig .fs-day{display:none}html.fs-night .fs-fig.one .fs-day{display:block}
+.fs-fig figcaption{margin-top:8px;font-size:.9em;color:var(--fs-ink3)}
+.fs-sc{font-variant:small-caps;letter-spacing:.03em}.fs-c1{color:var(--fs-accent)}.fs-c2{color:var(--fs-gold)}.fs-c3{color:var(--fs-ink3)}
+.fs-fn{font-size:.72em;vertical-align:super;line-height:0;color:var(--fs-accent);cursor:help}.fs-cite{color:var(--fs-ink3)}
+
+/* ---------- the lock's question ---------- */
+.fs-lockask{position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483640;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(17,13,24,.45)}
+.fs-lockask .fs-card0{width:100%;max-width:360px;font:13px/1.5 var(--fs-sans)}
+.fs-lockask .fs-pass{width:100%;box-sizing:border-box;height:34px;margin:6px 0;padding:0 12px;border-radius:10px;border:1px solid var(--fs-line);background:var(--fs-wellbg);box-shadow:var(--fs-well);color:var(--fs-ink)}
+.fs-lockask .fs-msg{color:var(--fs-warn);min-height:1em;margin:4px 0}
+
+@media (prefers-reduced-motion:reduce){
+  .fs-card0:hover,.fs-k:hover,.fs-k:active,.fs-hit:hover,.fs-vers li:hover,.fs-log li:hover,.fs-outline li:hover,.fs-outline .mv:hover,.fs-key:hover,.fs-tools .fs-k:hover,.fs-tools .fs-sw:hover,
+  html.fs-authoring .fs-up,html.fs-authoring .fs-chosen{transform:none !important}
+}
+
+</style>
+<script id="fs-core">
+/* ============ THE FAMILY'S AUTHOR STUDIO CORE (version 1, 27 December 2026) ============
+   Her words (27 December 2026): "I want you to massively upgrade all of my other apps' Author Studios and match them to this one from
+   your previews. I want to be able to edit and update all of my apps in the same way as its done on the Offline Project's Author Studio
+   from the preview. I want that done for Carpe Diem, the Forge, Ingenium, Clavis, Lakay and all of my other apps and their Author
+   Studios. I want full and absolute parity for all of them."
+   So the Offline Project's studio, made for any app of the family: each app keeps its own studio and its own rooms (Ingenium's
+   Troubleshoot, Clavis's Menu, Carpe Diem's mini Forge and the rest), and gains from this one core what the Offline Project's studio
+   does: choose any part of the screen; rewrite it in place with its keys (bold, italic, underline, small capitals, the palette's
+   colours, links, footnotes, citations); cut, copy, paste, duplicate, move, hide and delete it (deleting asks first, every time); add
+   paragraphs, headings, lists, quotations, cards, keys, tables, timelines, sections and pictures by Day and by Night; an outline of
+   the screen to move and hide parts; versions for different readers; checks (words, reading time, her writing rules, British spelling,
+   links, and every word readable by Day and by Night); a change log with an undo for each change and restore points; and Keep
+   (export, bring in, private words, a lock on the studio, begin again).
+   An app draws its own screens again and again, so every change is a step kept with what it replaces: each is laid again whenever
+   the app redraws, a rewrite is laid only on the words it was made over (in the language they were in), and every step can be taken
+   back. Nothing here sounds; nothing moves by itself; the part under the pointer pops out with her signature lift and the chosen part
+   stays raised with a fine ring, by Day and by Night, with no purple shade. An app attaches with FamilyStudio.attach(adapter). */
+(function () {
+"use strict";
+if (window.FamilyStudio) return;
+var reduced = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+var seq = 0;
+function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function fresh() { return "f" + Date.now().toString(36) + (++seq).toString(36) + Math.random().toString(36).slice(2, 5); }
+function hash(s) { var h = 5381; s = String(s || "").replace(/\s+/g, " ").trim().slice(0, 800); for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+function hashEl(e) { return hash(e ? e.textContent : ""); }
+function textOf(e) { return e ? String(e.innerText || e.textContent || "").replace(/[ \t]+/g, " ").trim() : ""; }
+function snip(e, n) { return textOf(e).replace(/\s+/g, " ").slice(0, n || 46); }
+function cssEsc(s) { try { return CSS.escape(s); } catch (e) { return String(s).replace(/[^\w-]/g, "\\$&"); } }
+function svg(d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>"; }
+var IC = {
+  parts: '<path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/>',
+  outline: '<path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>',
+  versions: '<path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/>',
+  checks: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5 5.5-5.5"/>',
+  log: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  keep: '<rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4"/>',
+  eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  shut: '<path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.3 4.2M6.6 6.6C3.9 8.4 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 4.4-1"/>'
+};
+var US = [["color", "colour"], ["colors", "colours"], ["behavior", "behaviour"], ["favor", "favour"], ["favorite", "favourite"], ["honor", "honour"], ["labor", "labour"], ["neighbor", "neighbour"],
+  ["center", "centre"], ["centers", "centres"], ["theater", "theatre"], ["meter", "metre"], ["fiber", "fibre"], ["organize", "organise"], ["organized", "organised"], ["recognize", "recognise"], ["realize", "realise"],
+  ["analyze", "analyse"], ["analyzed", "analysed"], ["catalog", "catalogue"], ["dialog", "dialogue"], ["program", "programme"], ["defense", "defence"], ["license", "licence"], ["practice", "practise"],
+  ["traveling", "travelling"], ["traveled", "travelled"], ["modeling", "modelling"], ["labeled", "labelled"], ["canceled", "cancelled"], ["gray", "grey"], ["aluminum", "aluminium"], ["mom", "mum"],
+  ["enrollment", "enrolment"], ["fulfill", "fulfil"], ["judgment", "judgement"], ["aging", "ageing"], ["artifact", "artefact"], ["emphasize", "emphasise"], ["prioritize", "prioritise"], ["summarize", "summarise"]];
+
+/* the outline of what an app may let her choose: blocks and keys, never the app's own fields, nor what is hers */
+var PART = "h1,h2,h3,h4,h5,h6,p,li,ul,ol,dl,blockquote,figure,img,table,section,article,header,footer,aside,nav,label,button,a,summary,details,[role=button],[data-fs]";
+var KINDS = [["h1,h2", "Heading"], ["h3,h4,h5,h6", "Subheading"], ["p", "Paragraph"], ["li", "Item"], ["ul,ol,dl", "List"], ["blockquote", "Quotation"], ["figure,img", "Picture"],
+  ["table", "Table"], ["section", "Section"], ["article,.card,[class*=card]", "Card"], ["header", "Head"], ["footer", "Foot"], ["nav", "Menu"], ["aside", "Side panel"],
+  ["button,[role=button],.key,[class*=key],[class*=btn]", "Key"], ["a", "Link"], ["label", "Label"], ["details,summary", "Fold"]];
+function kind(e) { if (!e || !e.matches) return ""; for (var i = 0; i < KINDS.length; i++) if (e.matches(KINDS[i][0])) return KINDS[i][1]; return "Part"; }
+function what(verb, e) { var s = snip(e); return verb + " " + (kind(e) || "part").toLowerCase() + (s ? ": \u201c" + s + (s.length >= 46 ? "\u2026" : "") + "\u201d" : ""); }
+
+/* what may be laid back into a page: the words and their dress, never a script nor anything that runs */
+function clean(html) {
+  var tp = document.createElement("template"); tp.innerHTML = String(html || "");
+  (function walk(n) { [].slice.call(n.childNodes).forEach(function (c) {
+    if (c.nodeType === 8) { c.parentNode.removeChild(c); return; } if (c.nodeType !== 1) return;
+    var tg = c.tagName.toLowerCase();
+    if (/^(script|style|iframe|object|embed|link|meta|base|form|input|textarea|select|frame|frameset|applet)$/.test(tg)) { c.parentNode.removeChild(c); return; }
+    [].slice.call(c.attributes).forEach(function (at) { var nm = at.name.toLowerCase(), v = String(at.value || "");
+      if (/^on/.test(nm) || nm === "srcdoc" || nm === "contenteditable" || nm === "data-fs-k") c.removeAttribute(at.name);
+      else if ((nm === "href" || nm === "src" || nm === "xlink:href" || nm === "action" || nm === "formaction") && /^\s*(javascript|vbscript|data:text\/html)/i.test(v)) c.removeAttribute(at.name); });
+    walk(c); }); })(tp.content);
+  return tp.innerHTML;
+}
+
+function attach(ad) {
+  ad = ad || {};
+  var APP = String(ad.app || "app").replace(/[^\w-]/g, ""), P = "fs:" + APP + ":", NAME = ad.name || "this app";
+  var T = typeof ad.T === "function" ? ad.T : function (en) { return en; };
+  function sget(k, d) { try { if (ad.store && ad.store.get) { var w = ad.store.get(P + k); return w == null ? d : w; } var v = localStorage.getItem(P + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
+  function sset(k, v) { try { if (ad.store && ad.store.set) { ad.store.set(P + k, v); return true; } if (v == null) localStorage.removeItem(P + k); else localStorage.setItem(P + k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  function lang() { try { return String((ad.lang && ad.lang()) || document.documentElement.lang || "en").slice(0, 2).toLowerCase(); } catch (e) { return "en"; } }
+  function night() { try { return !!(ad.night ? ad.night() : (matchMedia && matchMedia("(prefers-color-scheme: dark)").matches)); } catch (e) { return false; } }
+  function host() { try { return ad.host ? ad.host() : null; } catch (e) { return null; } }
+  function surfaces() { try { var s = ad.surfaces ? ad.surfaces() : [document.body]; return (s || []).filter(Boolean); } catch (e) { return [document.body]; } }
+
+  /* ---------- where a part is: the nearest steady name above it, then the way down to it ---------- */
+  function anchorOf(e) {
+    for (var p = e; p && p !== document.body && p !== document.documentElement; p = p.parentElement) {
+      if (p.getAttribute && p.getAttribute("data-fs")) return '[data-fs="' + p.getAttribute("data-fs") + '"]';
+      if (ad.anchor) { try { var a = ad.anchor(p); if (a) return a; } catch (x) {} }
+      var id = p.id; if (id && /^[A-Za-z][\w:.-]{0,80}$/.test(id) && !/\d{5,}/.test(id) && !/^(fs|ops?)[A-Z-]/.test(id)) { try { if (document.querySelectorAll("#" + cssEsc(id)).length === 1) return "#" + cssEsc(id); } catch (x) {} }
+    }
+    return "body";
+  }
+  function addr(e) {
+    var a = anchorOf(e), base = a === "body" ? document.body : document.querySelector(a), path = [];
+    for (var p = e; p && p !== base && p.parentElement; p = p.parentElement) {
+      var n = 0; for (var s = p.previousElementSibling; s; s = s.previousElementSibling) if (s.tagName === p.tagName) n++;
+      path.unshift(p.tagName.toLowerCase() + ":" + n);
+    }
+    return a + "|" + path.join("/");
+  }
+  function okHash(e, hs) { if (!hs || !hs.length) return true; return hs.indexOf(hashEl(e)) >= 0; }
+  /* a part found for a step keeps that step's own mark while it stays on the screen (an app that draws again makes new parts, and the
+     way down finds them again); the words decide before the way down does, so a part that has moved is never mistaken for another */
+  function tag(e, key) { if (key) { var v = (e.getAttribute("data-fs-k") || "").split(/\s+/).filter(Boolean); if (v.indexOf(key) < 0) { v.push(key); e.setAttribute("data-fs-k", v.join(" ")); } } return e; }
+  function untag(e, key) { var v = (e.getAttribute("data-fs-k") || "").split(/\s+/).filter(function (x) { return x && x !== key; }); if (v.length) e.setAttribute("data-fs-k", v.join(" ")); else e.removeAttribute("data-fs-k"); }
+  /* strict: the words must be the ones the step was made over (a rewrite); otherwise, when no part carries those words any more (the
+     app speaks another language now), the way down is enough */
+  function find(at, hs, strict, key) {
+    if (!at) return null;
+    if (key) { var e0 = document.querySelector('[data-fs-k~="' + key + '"]'); if (e0) { if (okHash(e0, hs)) return e0; untag(e0, key); } }
+    var i = at.indexOf("|"), a = at.slice(0, i), p = at.slice(i + 1), base = null;
+    try { base = a === "body" ? document.body : document.querySelector(a); } catch (x) { base = null; }
+    if (!base) return null;
+    var cur = base;
+    if (p) p.split("/").forEach(function (sg) { if (!cur) return; var j = sg.lastIndexOf(":"), tg = sg.slice(0, j).toUpperCase(), n = +sg.slice(j + 1), c = 0, hit = null;
+      for (var ch = cur.firstElementChild; ch; ch = ch.nextElementSibling) if (ch.tagName === tg) { if (c === n) { hit = ch; break; } c++; } cur = hit; });
+    if (cur && cur !== base && okHash(cur, hs)) return tag(cur, key);
+    if (hs && hs.length) { var last = p ? p.split("/").pop() : "", tg2 = last ? last.slice(0, last.lastIndexOf(":")) : "*";
+      var cs = base.querySelectorAll(tg2 || "*"); for (var x2 = 0; x2 < cs.length; x2++) if (okHash(cs[x2], hs)) return tag(cs[x2], key); }
+    if (!strict && cur && cur !== base) return tag(cur, key);
+    return null;
+  }
+
+  /* ---------- the steps of each version: kept, laid on the screen, and taken back ---------- */
+  function vList() { var l = sget("versions", []); return Array.isArray(l) ? l.filter(function (x) { return x && x.id; }) : []; }
+  function vSave(l) { return sset("versions", l); }
+  function vGet(id) { var l = vList(); for (var i = 0; i < l.length; i++) if (l[i].id === id) return l[i]; return null; }
+  function vName(id) { if (!id) return T("Main version"); var v = vGet(id); return v ? v.name : T("A version"); }
+  var CUR = sget("cur", "") || ""; if (CUR && !vGet(CUR)) CUR = "";
+  function load(id) { var l = sget("steps:" + (id || "main"), []); return Array.isArray(l) ? l : []; }
+  function store(id, l) { return sset("steps:" + (id || "main"), l); }
+  var STEPS = load(CUR), REDO = [], LOST = {}, applying = false;
+
+  function nodeOf(html) { var tp = document.createElement("template"); tp.innerHTML = clean(html); return tp.content.firstElementChild; }
+  /* lay one step; true when it stands on the screen */
+  function lay(st) {
+    var e, r;
+    switch (st.t) {
+      case "text":
+        if (st.lang && st.lang !== lang()) return true;
+        e = find(st.at, [st.h0, st.h1], true, st.id + ":a"); if (!e) return false;
+        if (hashEl(e) === st.h1) return true;
+        e.innerHTML = clean(st.html); return true;
+      case "hide": e = find(st.at, [st.h], false, st.id + ":a"); if (!e) return false; e.classList.toggle("fs-hid", st.on !== false); return true;
+      case "del": e = find(st.at, [st.h], false, st.id + ":a"); if (!e) return false; e.classList.add("fs-del"); return true;
+      case "attr": e = find(st.at, [st.h], false, st.id + ":a"); if (!e) return false; if (e.getAttribute(st.name) !== st.value) e.setAttribute(st.name, st.value); return true;
+      case "ins":
+        if (document.querySelector('[data-fs="' + st.id + '"]')) return true;
+        r = find(st.ref, [st.rh], false, st.id + ":r"); if (!r) return false;
+        var n = nodeOf(st.html); if (!n) return false; n.setAttribute("data-fs", st.id);
+        if (st.pos === "before") r.parentNode.insertBefore(n, r); else if (st.pos === "after") r.parentNode.insertBefore(n, r.nextSibling);
+        else if (st.pos === "start") r.insertBefore(n, r.firstChild); else r.appendChild(n);
+        return true;
+      case "move":
+        e = find(st.at, [st.h], false, st.id + ":a"); r = find(st.ref, [st.rh], false, st.id + ":r"); if (!e || !r || e === r || e.contains(r)) return false;
+        if (st.pos === "before") { if (r.previousElementSibling !== e) r.parentNode.insertBefore(e, r); }
+        else if (r.nextElementSibling !== e) r.parentNode.insertBefore(e, r.nextSibling);
+        return true;
+    }
+    return false;
+  }
+  /* take one step back off the screen */
+  function unlay(st) {
+    var e, r;
+    switch (st.t) {
+      case "text": if (st.lang && st.lang !== lang()) return; e = find(st.at, [st.h1, st.h0], true, st.id + ":a"); if (e && hashEl(e) === st.h1) e.innerHTML = clean(st.b); return;
+      case "hide": e = find(st.at, [st.h], false, st.id + ":a"); if (e) e.classList.toggle("fs-hid", st.on === false); return;
+      case "del": e = find(st.at, [st.h], false, st.id + ":a"); if (e) e.classList.remove("fs-del"); return;
+      case "attr": e = find(st.at, [st.h], false, st.id + ":a"); if (e) { if (st.old == null) e.removeAttribute(st.name); else e.setAttribute(st.name, st.old); } return;
+      case "ins": e = document.querySelector('[data-fs="' + st.id + '"]'); if (e && e.parentNode) e.parentNode.removeChild(e); return;
+      case "move":
+        e = find(st.at, [st.h], false, st.id + ":a"); if (!e) return;
+        if (st.prev) { r = find(st.prev, [st.ph], false, st.id + ":p"); if (r && r !== e && r.nextElementSibling !== e) r.parentNode.insertBefore(e, r.nextSibling); }
+        else if (st.par) { r = find(st.par, [st.parh], false, st.id + ":q"); if (r && r.firstElementChild !== e) r.insertBefore(e, r.firstElementChild); }
+        return;
+    }
+  }
+  function layAll() {
+    if (applying) return; applying = true; var lost = {};
+    try { for (var i = 0; i < STEPS.length; i++) { var ok = false; try { ok = lay(STEPS[i]); } catch (x) { ok = false; } if (!ok) lost[STEPS[i].id] = 1; } }
+    finally { applying = false; }
+    var was = Object.keys(LOST).length, now = Object.keys(lost).length; LOST = lost; if (was !== now) changed(false);
+  }
+  function unlayAll() { applying = true; try { for (var i = STEPS.length - 1; i >= 0; i--) { try { unlay(STEPS[i]); } catch (x) {} } } finally { applying = false; } }
+  /* whenever the app draws again, the steps are laid again (once the drawing has settled) */
+  var moTimer = 0, MO = null;
+  function watch() {
+    if (MO || !window.MutationObserver) return;
+    MO = new MutationObserver(function () { if (applying || !STEPS.length) return; clearTimeout(moTimer); moTimer = setTimeout(layAll, 90); });
+    MO.observe(document.body, { childList: true, subtree: true });
+  }
+
+  /* ---------- a change: laid, kept, counted ---------- */
+  var listeners = [];
+  function changed(count) { if (count !== false) { var c = +sget("since", 0) || 0; if (!c) sset("dirty", new Date().toISOString()); sset("since", c + 1); }
+    listeners.forEach(function (f) { try { f(S); } catch (e) {} }); if (ad.onChange) { try { ad.onChange(STEPS.length, S); } catch (e) {} } repaintRoom(); }
+  function step(op) {
+    op.id = op.id || fresh(); op.when = new Date().toISOString(); op.ver = CUR;
+    applying = true; var ok = false; try { ok = lay(op); } finally { applying = false; }
+    if (!ok) { msg(T("That part could not be changed here."), true); return false; }
+    STEPS.push(op); REDO = []; store(CUR, STEPS); changed(); place(); return true;
+  }
+  function undo() { if (A.editId) { stopEdit(false); return; } var op = STEPS.pop(); if (!op) { msg(T("There is nothing to undo.")); return; }
+    applying = true; try { unlay(op); } finally { applying = false; } REDO.push(op); store(CUR, STEPS); msg(T("Undone: ") + (op.what || T("a change"))); changed(); place(); }
+  function redo() { var op = REDO.pop(); if (!op) { msg(T("There is nothing to do again.")); return; } applying = true; try { lay(op); } finally { applying = false; }
+    STEPS.push(op); store(CUR, STEPS); msg(T("Done again: ") + (op.what || T("a change"))); changed(); place(); }
+  /* any change in the log, taken back on its own: the later ones are lifted, it goes, and they are laid again */
+  function undoAt(id) { var i = -1; STEPS.forEach(function (s, j) { if (s.id === id) i = j; }); if (i < 0) return;
+    applying = true; try { for (var j = STEPS.length - 1; j >= i; j--) unlay(STEPS[j]); var gone = STEPS.splice(i, 1)[0]; for (var k = i; k < STEPS.length; k++) lay(STEPS[k]); REDO = []; store(CUR, STEPS); msg(T("Undone: ") + (gone.what || T("a change"))); }
+    finally { applying = false; } changed(); place(); }
+  function replace(list) { unlayAll(); STEPS = list.slice(); REDO = []; store(CUR, STEPS); layAll(); changed(); }
+  function useVersion(id) { if (A.editId) stopEdit(true); A.selId = null; mark(null); unlayAll(); CUR = id && vGet(id) ? id : ""; sset("cur", CUR); STEPS = load(CUR); REDO = []; layAll(); changed(false); place(); }
+
+  /* ---------- restore points ---------- */
+  function points() { var p = sget("points", []); return Array.isArray(p) ? p : []; }
+  function keepPoint(name, quiet) { var p = points(); p.push({ id: fresh(), name: String(name || T("A restore point")).slice(0, 80), when: new Date().toISOString(), ver: CUR, steps: JSON.parse(JSON.stringify(STEPS)) });
+    while (p.length > 30) p.shift(); sset("points", p); if (!quiet) msg(T("Restore point kept: ") + "\u201c" + p[p.length - 1].name + "\u201d."); }
+  function toPoint(id) { var pt = points().filter(function (x) { return x.id === id; })[0]; if (!pt) return; if (pt.ver !== CUR) useVersion(pt.ver);
+    keepPoint(T("Before returning to ") + "\u201c" + pt.name + "\u201d", true); replace(pt.steps); msg(T("Back at ") + "\u201c" + pt.name + "\u201d."); }
+
+  /* ---------- the state of the studio's hands ---------- */
+  var A = { on: false, selId: null, editId: null, before: "", clip: null, clipWhat: "", ask: null, room: "", pick: "", M: { text: "", warn: false } };
+  var chEl = null, upEl = null, edEl = null;
+  function chosen() { return chEl && chEl.isConnected ? chEl : null; }
+  function inSurface(e) { var s = surfaces(); for (var i = 0; i < s.length; i++) if (s[i] && s[i] !== e && s[i].contains(e)) return true; return false; }
+  function excluded(e) { var h = host(); if (h && h.contains(e)) return true; if (tools.contains(e) || (ask0 && ask0.contains(e))) return true;
+    if (e === edEl || (edEl && edEl.contains(e))) return false;
+    try { return !!(e.closest && e.closest((ad.exclude ? ad.exclude + "," : "") + "input,textarea,select,option,[contenteditable=''],[contenteditable=true],iframe,canvas,video,audio,.fs-tools")); } catch (x) { return false; } }
+  function partOf(t) {
+    for (var e = t && t.nodeType === 1 ? t : t && t.parentElement; e && e !== document.body && e !== document.documentElement; e = e.parentElement) {
+      if (!inSurface(e) || excluded(e)) return null;
+      if (e.matches(PART)) return e;
+      var d = ""; try { d = getComputedStyle(e).display; } catch (x) {} if (d && d !== "inline" && d !== "contents" && textOf(e)) return e;
+    }
+    return null;
+  }
+  function dress(e, cls) {
+    if (!(e.classList.contains("fs-up") || e.classList.contains("fs-chosen"))) {
+      var cs = getComputedStyle(e), pos = cs.position, tf = cs.transform, bg = cs.backgroundColor, bi = cs.backgroundImage;
+      if (pos === "static") e.classList.add("fs-rel");
+      if (tf && tf !== "none") e.classList.add("fs-still");
+      if (e.matches("img,svg,canvas,figure,picture")) e.classList.add("fs-shape");
+      else if (/rgba\(\s*0,\s*0,\s*0,\s*0\s*\)|transparent/.test(bg) && (!bi || bi === "none")) e.classList.add("fs-face");
+    }
+    e.classList.add(cls);
+  }
+  function undress(e, cls) { if (!e) return; e.classList.remove(cls); if (!e.classList.contains("fs-up") && !e.classList.contains("fs-chosen")) e.classList.remove("fs-rel", "fs-still", "fs-shape", "fs-face"); }
+  function lift(p) { if (upEl === p) return; undress(upEl, "fs-up"); upEl = p || null; if (p) dress(p, "fs-up"); }
+  function mark(e) { if (chEl === e) return; undress(chEl, "fs-chosen"); chEl = e || null; if (e) { if (upEl === e) { e.classList.remove("fs-up"); upEl = null; } dress(e, "fs-chosen"); } }
+  function choose(e) { if (A.editId) stopEdit(true); A.ask = null; mark(e || null); A.selId = e ? 1 : null; place(); repaintRoom(); }
+
+  /* ---------- the keys above a chosen part ---------- */
+  var tools = el("div", "fs-tools", ""); tools.id = "fsTools"; tools.hidden = true; tools.setAttribute("role", "toolbar"); tools.setAttribute("aria-label", T("Keys for the chosen part"));
+  var label0 = el("div", "fs-label", ""); label0.hidden = true;
+  var ask0 = null;
+  function K(a, label, cls, title) { return '<button type="button" class="fs-k' + (cls ? " " + cls : "") + '" data-fa="' + a + '"' + (title ? ' title="' + esc(title) + '" aria-label="' + esc(title) + '"' : "") + ">" + label + "</button>"; }
+  function paintTools() {
+    var e = chosen(); if (!e) return;
+    if (A.editId) {
+      tools.innerHTML = K("bold", "<b>B</b>", "", T("Bold")) + K("italic", "<i>I</i>", "", T("Italic")) + K("underline", "<u>U</u>", "", T("Underline")) + K("sc", T("Small capitals")) +
+        '<button type="button" class="fs-sw" data-fa="c1" title="' + esc(T("The app's accent")) + '" style="background:var(--fs-accent)"></button><button type="button" class="fs-sw" data-fa="c2" title="' + esc(T("Gold")) + '" style="background:var(--fs-gold)"></button>' +
+        '<button type="button" class="fs-sw" data-fa="c3" title="' + esc(T("Soft ink")) + '" style="background:var(--fs-ink3)"></button>' + K("plain", T("Plain"), "", T("Take away the styles of the chosen words")) +
+        '<input type="text" class="fs-to" placeholder="' + esc(T("An address, a note or a citation")) + '" aria-label="' + esc(T("An address, a note or a citation")) + '">' +
+        K("link", T("Link")) + K("unlink", T("No link")) + K("fn", T("Footnote")) + K("citeit", T("Citation")) + K("done", T("Done"), "pri") + K("cancel", T("Cancel"));
+      return;
+    }
+    if (A.ask) { tools.innerHTML = '<span class="fs-ask">' + esc(T("Delete this ") + kind(e).toLowerCase() + "?") + "</span>" + K("del-yes", T("Delete"), "del") + K("del-no", T("Keep it"), "pri"); return; }
+    tools.innerHTML = K("rewrite", T("Rewrite"), "pri") + K("cut", T("Cut")) + K("copy", T("Copy")) + K("paste-after", T("Paste after")) + K("dup", T("Duplicate")) +
+      K("up", "\u2191", "", T("Move up")) + K("down", "\u2193", "", T("Move down")) + K("wider", T("Wider"), "", T("Choose the part around it")) +
+      K("hide", e.classList.contains("fs-hid") ? T("Show") : T("Hide")) + K("del", T("Delete"), "del");
+  }
+  function place() {
+    var e = chosen();
+    if (!A.on || !e || !e.getClientRects().length) { tools.hidden = true; label0.hidden = true; return; }
+    var r = e.getBoundingClientRect(), vw = document.documentElement.clientWidth, dock = 0; try { dock = ad.dock ? +ad.dock() || 0 : 0; } catch (x) {}
+    var lim = vw - dock; paintTools(); tools.style.maxWidth = Math.min(660, lim - 16) + "px"; tools.hidden = false;
+    var face = e.classList.contains("fs-face") ? 12 : 2, tw = tools.offsetWidth, th = tools.offsetHeight, x = Math.max(8, Math.min(r.left - face, lim - tw - 8)), y = r.top - th - 30 - face;
+    if (y < 8) y = Math.min(window.innerHeight - th - 8, r.bottom + face + 10);
+    if (A.editId && y > window.innerHeight - th - 8) y = 8;
+    tools.style.left = x + "px"; tools.style.top = Math.max(8, y) + "px";
+    label0.textContent = kind(e) + (A.editId ? " \u00b7 " + T("rewriting") : e.classList.contains("fs-hid") ? " \u00b7 " + T("hidden in this version") : "");
+    label0.hidden = false; label0.style.left = Math.max(4, r.left - face) + "px"; label0.style.top = Math.max(4, r.top - face - 26) + "px";
+  }
+  var raf = 0; function soon() { if (raf) return; raf = requestAnimationFrame(function () { raf = 0; place(); }); }
+
+  /* ---------- rewriting on the screen ---------- */
+  function startEdit() {
+    var e = chosen(); if (!e || e.matches("img,svg,canvas,figure")) return;
+    A.editId = addr(e); A.before = e.innerHTML; A.h0 = hashEl(e); edEl = e;
+    e.setAttribute("contenteditable", "true"); e.setAttribute("spellcheck", "true");
+    try { e.focus(); var r = document.createRange(); r.selectNodeContents(e); r.collapse(false); var s = getSelection(); s.removeAllRanges(); s.addRange(r); } catch (x) {}
+    place(); msg(T("Rewrite the words on the screen. Press Done when you finish, or Escape to leave them as they were."));
+  }
+  function stopEdit(keep) {
+    var e = edEl, at = A.editId; A.editId = null; edEl = null; if (!e) { place(); return; }
+    e.removeAttribute("contenteditable"); e.removeAttribute("spellcheck");
+    var html = e.innerHTML;
+    if (!keep) { e.innerHTML = A.before; msg(T("Left as it was.")); place(); return; }
+    if (html !== A.before) {
+      var b = A.before, nh = clean(html); e.innerHTML = b;
+      if (step({ t: "text", at: at, h0: A.h0, h1: hash((function () { var t = document.createElement("div"); t.innerHTML = nh; return t.textContent; })()), html: nh, b: clean(b), lang: lang(), what: what(T("Rewrote"), e) })) msg(T("Kept."));
+    } else place();
+  }
+  function inEdit() { var s = getSelection(); return s && s.rangeCount && edEl && edEl.contains(s.getRangeAt(0).commonAncestorContainer) ? s.getRangeAt(0) : null; }
+  function wrapSel(cls) { var r = inEdit(); if (!r || r.collapsed) { msg(T("Choose some words first."), true); return; }
+    var w = document.createElement("span"); w.className = cls; try { w.appendChild(r.extractContents()); r.insertNode(w); var s = getSelection(), nr = document.createRange(); nr.selectNodeContents(w); s.removeAllRanges(); s.addRange(nr); } catch (e) {} }
+  function plainSel() { var r = inEdit(); if (!r) return; try { document.execCommand("removeFormat"); } catch (e) {}
+    [].slice.call(edEl.querySelectorAll(".fs-sc,.fs-c1,.fs-c2,.fs-c3")).forEach(function (s) { if (!r.intersectsNode(s)) return; var f = document.createDocumentFragment(); while (s.firstChild) f.appendChild(s.firstChild); s.parentNode.replaceChild(f, s); }); }
+  function insertAtCaret(node) { var r = inEdit(); if (!r) { msg(T("Put the cursor where it should go first."), true); return false; } r.collapse(false); r.insertNode(node); r.setStartAfter(node); r.collapse(true); var s = getSelection(); s.removeAllRanges(); s.addRange(r); return true; }
+  /* from Word, Pages or a web page: bold, italic, underline, links and line breaks stay; every other dress is left behind */
+  function onPaste(e) {
+    if (!A.editId || !edEl || !edEl.contains(e.target)) return;
+    var cd = e.clipboardData; if (!cd) return; e.preventDefault();
+    var html = cd.getData("text/html"), text = cd.getData("text/plain");
+    if (html) {
+      var tp = document.createElement("template"); tp.innerHTML = clean(html);
+      (function walk(n) { [].slice.call(n.childNodes).forEach(function (c) { if (c.nodeType === 8) { c.parentNode.removeChild(c); return; } if (c.nodeType !== 1) return; walk(c);
+        var tg = c.tagName.toLowerCase(), st = (c.getAttribute("style") || "").toLowerCase();
+        if (tg === "span" && /font-weight:\s*(bold|[6-9]00)/.test(st)) { var b = document.createElement("b"); while (c.firstChild) b.appendChild(c.firstChild); c.parentNode.replaceChild(b, c); return; }
+        if (tg === "span" && /font-style:\s*italic/.test(st)) { var i2 = document.createElement("i"); while (c.firstChild) i2.appendChild(c.firstChild); c.parentNode.replaceChild(i2, c); return; }
+        if (/^(b|strong|i|em|u|a|br|sup|sub)$/.test(tg)) { [].slice.call(c.attributes).forEach(function (at) { if (!(tg === "a" && at.name === "href")) c.removeAttribute(at.name); }); return; }
+        var f = document.createDocumentFragment(); while (c.firstChild) f.appendChild(c.firstChild); if (/^(p|div|li|h[1-6])$/.test(tg)) f.appendChild(document.createElement("br")); c.parentNode.replaceChild(f, c); }); })(tp.content);
+      document.execCommand("insertHTML", false, tp.innerHTML.replace(/(<br>\s*)+$/, ""));
+    } else document.execCommand("insertText", false, text);
+  }
+
+  /* ---------- cut, copy, paste, duplicate, move, hide, delete, and parts to add ---------- */
+  function copyOf(e) { var tp = document.createElement("template"); tp.innerHTML = e.outerHTML;
+    [].forEach.call(tp.content.querySelectorAll("*"), function (x) { x.removeAttribute("id"); x.removeAttribute("data-fs"); x.removeAttribute("data-fs-k"); x.removeAttribute("contenteditable"); x.classList.remove("fs-hid", "fs-del", "fs-up", "fs-chosen", "fs-rel", "fs-still", "fs-shape", "fs-face"); });
+    return clean(tp.innerHTML); }
+  function insertHTML(html, ref, pos, verb) {
+    var n = nodeOf(html); if (!n) return;
+    var id = fresh(), ok = step({ t: "ins", ref: addr(ref), rh: hashEl(ref), pos: pos, id: id, html: clean(html), what: what(verb, n) });
+    if (ok) { var ne = document.querySelector('[data-fs="' + id + '"]'); if (ne) { choose(ne); try { ne.scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" }); } catch (x) {} } }
+  }
+  function siblingPart(e, up) { var s = up ? e.previousElementSibling : e.nextElementSibling; while (s && (s.classList.contains("fs-del") || !s.getClientRects().length)) s = up ? s.previousElementSibling : s.nextElementSibling; return s; }
+  function moveStep(e, ref, pos, verb) {
+    var prev = e.previousElementSibling, par = e.parentElement;
+    return step({ t: "move", at: addr(e), h: hashEl(e), ref: addr(ref), rh: hashEl(ref), pos: pos, prev: prev ? addr(prev) : null, ph: prev ? hashEl(prev) : null, par: prev ? null : addr(par), parh: prev ? null : hashEl(par), what: what(verb, e) });
+  }
+  var NEW = {
+    p: ["Paragraph", "<p>New words. Choose them, then Rewrite.</p>"],
+    h2: ["Heading", "<h2>A new heading</h2>"],
+    h3: ["Subheading", "<h3>A new subheading</h3>"],
+    h4: ["Smaller heading", "<h4>A smaller heading</h4>"],
+    list: ["Bulleted list", "<ul><li>A first point</li><li>A second point</li></ul>"],
+    olist: ["Numbered list", "<ol><li>A first step</li><li>A second step</li></ol>"],
+    q: ["Quotation", '<blockquote class="fs-q"><p>A quotation.</p></blockquote>'],
+    card: ["Card", '<article class="fs-card"><h3>A new card</h3><p>Its words.</p></article>'],
+    key: ["Key", '<a class="fs-key" href="#">A new key</a>'],
+    table: ["Table", '<table class="fs-table"><thead><tr><th>A heading</th><th>A heading</th><th>A heading</th></tr></thead><tbody><tr><td>A cell</td><td>A cell</td><td>A cell</td></tr><tr><td>A cell</td><td>A cell</td><td>A cell</td></tr></tbody></table>'],
+    timeline: ["Timeline", '<ol class="fs-timeline"><li><b>A first date</b>What happened then.</li><li><b>A second date</b>What happened then.</li></ol>'],
+    section: ["Section", '<section class="fs-sec"><h2>A new section</h2><p>Its opening words.</p></section>']
+  };
+  function act(a) {
+    var e = chosen();
+    if (a === "undo") return undo(); if (a === "redo") return redo();
+    if (A.editId) {
+      if (a === "done") return stopEdit(true); if (a === "cancel") return stopEdit(false);
+      if (a === "bold" || a === "italic" || a === "underline") { document.execCommand(a); return; }
+      if (a === "sc") return wrapSel("fs-sc"); if (a === "c1" || a === "c2" || a === "c3") return wrapSel("fs-" + a); if (a === "plain") return plainSel();
+      var tf = tools.querySelector(".fs-to"), to = ((tf || {}).value || "").trim();
+      if (a === "link") { if (!/^(https?:|mailto:|#|\/|\.)/i.test(to)) { msg(T("Write an address that starts with https://, mailto: or #."), true); return; } document.execCommand("createLink", false, to); return; }
+      if (a === "unlink") { document.execCommand("unlink"); return; }
+      if (a === "fn") { if (!to) { msg(T("Write the note in the field first, then press Footnote."), true); return; } var sup = document.createElement("sup"); sup.className = "fs-fn"; sup.setAttribute("data-note", to); sup.setAttribute("title", to); sup.textContent = "*"; if (insertAtCaret(sup)) tf.value = ""; return; }
+      if (a === "citeit") { if (!to) { msg(T("Write the citation in the field first, such as Eyal 2014, 23."), true); return; } var c = document.createElement("span"); c.className = "fs-cite"; c.textContent = /^\(.*\)$/.test(to) ? to : "(" + to + ")"; if (insertAtCaret(c)) tf.value = ""; return; }
+    }
+    if (!e && /^(rewrite|cut|copy|paste-|dup|up|down|wider|narrower|del|hide|add-)/.test(a)) { msg(T("Press a part of the screen first."), true); return; }
+    switch (a) {
+      case "rewrite": return startEdit();
+      case "copy": A.clip = copyOf(e); A.clipWhat = kind(e); msg(T("Copied: ") + kind(e).toLowerCase() + T(". Choose a place, then paste.")); try { navigator.clipboard.writeText(textOf(e)).catch(function () {}); } catch (x) {} repaintRoom(); return;
+      /* a cut is a move: the part waits to be pasted, so it does not ask first; Undo brings it back where it was */
+      case "cut": A.clip = copyOf(e); A.clipWhat = kind(e); var w0 = what(T("Cut"), e); mark(null); A.selId = null; step({ t: "del", at: addr(e), h: hashEl(e), what: w0 }); msg(T("Cut. Choose a place, then paste.")); place(); return;
+      case "paste-before": case "paste-after": case "paste-inside":
+        if (!A.clip) { msg(T("Nothing has been cut or copied yet."), true); return; }
+        return insertHTML(A.clip, e, a === "paste-before" ? "before" : a === "paste-after" ? "after" : "end", T("Pasted"));
+      case "dup": return insertHTML(copyOf(e), e, "after", T("Duplicated"));
+      case "up": case "down": { var sib = siblingPart(e, a === "up"); if (!sib) { msg(a === "up" ? T("It is already first in its place.") : T("It is already last in its place.")); return; }
+        moveStep(e, sib, a === "up" ? "before" : "after", a === "up" ? T("Moved up") : T("Moved down")); place(); return; }
+      case "wider": { var p = e.parentElement; while (p && p !== document.body && !partOf(p)) p = p.parentElement; p = p && partOf(p); if (p && p !== e) choose(p); else msg(T("This is already the widest part here.")); return; }
+      case "narrower": { var kids = e.querySelectorAll(PART); for (var i = 0; i < kids.length; i++) if (partOf(kids[i]) === kids[i]) { choose(kids[i]); return; } msg(T("There is nothing smaller inside it.")); return; }
+      case "hide": { var on = !e.classList.contains("fs-hid"); step({ t: "hide", at: addr(e), h: hashEl(e), on: on, what: what(on ? T("Hid, in this version,") : T("Showed again"), e) }); msg(on ? T("Hidden in this version. You see it faded while the studio is open.") : T("Shown again in this version.")); place(); return; }
+      /* her answer D5: when you delete something, ask me first, every time */
+      case "del": A.ask = { e: e }; place(); repaintRoom(); return;
+      case "del-no": A.ask = null; place(); repaintRoom(); msg(T("Kept.")); return;
+      case "del-yes": { if (!A.ask || A.ask.e !== e) return; var w1 = what(T("Deleted"), e); A.ask = null; mark(null); A.selId = null; step({ t: "del", at: addr(e), h: hashEl(e), what: w1 }); msg(T("Deleted. Undo brings it back.")); place(); return; }
+    }
+    if (a.indexOf("add-") === 0) { var k = a.slice(4); if (k === "picture") { A.pick = "picture"; repaintRoom(); return; } var n = NEW[k]; if (n) insertHTML(n[1], e, "after", T("Added")); }
+  }
+  function shrink(file, cb) { var fr = new FileReader(); fr.onload = function () { var im = new Image(); im.onload = function () { var w = im.naturalWidth, h = im.naturalHeight, k = Math.min(1, 1600 / Math.max(w, h)), c = document.createElement("canvas");
+    c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(h * k)); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); var out = ""; try { out = c.toDataURL("image/webp", .86); } catch (x) {} if (!/^data:image\/webp/.test(out)) out = c.toDataURL("image/jpeg", .86); cb(out); };
+    im.onerror = function () { cb(""); }; im.src = fr.result; }; fr.onerror = function () { cb(""); }; fr.readAsDataURL(file); }
+
+  /* ---------- the rooms, drawn into the app's own studio ---------- */
+  var ROOM = { el: null, name: "" };
+  function msg(t, warn) { A.M.text = t; A.M.warn = !!warn; var m = ROOM.el && ROOM.el.querySelector(".fs-msg"); if (m) { m.textContent = t; m.className = "fs-msg" + (warn ? " warn" : ""); } if (ad.toast && !ROOM.el) { try { ad.toast(t); } catch (e) {} } }
+  function mbox() { return '<p class="fs-msg' + (A.M.warn ? " warn" : "") + '">' + esc(A.M.text) + "</p>"; }
+  /* the app's own studio may draw the room's title and line itself (ad.ownHead): then only the version in hand is named here */
+  function head(title, line) { if (ad.ownHead) return '<div class="fs-kick">' + esc(vName(CUR)) + "</div>" + mbox(); return '<div class="fs-kick">' + esc(NAME) + " \u00b7 " + esc(vName(CUR)) + '</div><h3 class="fs-h">' + esc(title) + '</h3><p class="fs-sub">' + esc(line) + "</p>" + mbox(); }
+  function card(h, inner, note) { return '<div class="fs-card0">' + (h ? "<h4>" + esc(h) + "</h4>" : "") + (note ? '<p class="fs-note">' + esc(note) + "</p>" : "") + inner + "</div>"; }
+  function KB(a, label, cls) { return '<button type="button" class="fs-k' + (cls ? " " + cls : "") + '" data-fa="' + a + '">' + esc(label) + "</button>"; }
+  function repaintRoom() { if (ROOM.el && ROOM.el.isConnected && ROOM.name) paint(ROOM.name, ROOM.el, true); }
+  function paint(name, target, again) {
+    ROOM.el = target; ROOM.name = name; if (!again) { A.M.text = ""; A.M.warn = false; }
+    target.classList.add("fs-room"); target.setAttribute("data-fs-room", name); syncNight();
+    var y = target.scrollTop, f = { parts: paintParts, outline: paintOutline, versions: paintVersions, checks: paintChecks, log: paintLog, keep: paintKeep }[name] || paintParts;
+    try { target.innerHTML = f(); } catch (e) { target.innerHTML = '<p class="fs-msg warn">' + esc(String(e && e.message || e)) + "</p>"; }
+    target.scrollTop = y; return true;
+  }
+
+  /* The Editor of parts */
+  function paintParts() {
+    var e = chosen(), h = head(T("Parts"), T("Press any part of the screen, then rewrite it, cut, copy, paste, move, hide, delete or add after it. Every change can be undone."));
+    if (!A.on) h += card(T("Open the screen beside the studio"), "", T("Parts are chosen on the screen itself: dock the studio at the side so that the app stays in view, then press a part."));
+    if (!e) return h + card(T("Choose a part"), "", T("Press any part of the screen: a word, a paragraph, a card, a key or a whole section. Wider chooses the part around it.")) +
+      card(T("Keys"), "", T("Command or Control with Z undoes, with C copies, with X cuts, with V pastes after, with D duplicates. Enter rewrites. Delete asks before it deletes."));
+    h += card(T("The chosen part"), '<div class="fs-chosen0"><b>' + esc(kind(e)) + "</b> " + esc(snip(e, 120)) + "</div>" +
+      '<div class="fs-keys">' + KB("rewrite", T("Rewrite"), "pri") + KB("cut", T("Cut")) + KB("copy", T("Copy")) + KB("dup", T("Duplicate")) + KB("hide", e.classList.contains("fs-hid") ? T("Show") : T("Hide")) + KB("del", T("Delete"), "del") + "</div>" +
+      '<div class="fs-keys">' + KB("paste-before", T("Paste before")) + KB("paste-after", T("Paste after")) + KB("paste-inside", T("Paste inside")) + "</div>" +
+      '<div class="fs-keys">' + KB("up", T("Move up")) + KB("down", T("Move down")) + KB("wider", T("Wider")) + KB("narrower", T("Narrower")) + "</div>" +
+      (A.ask ? '<div class="fs-ask0"><p>' + esc(T("Delete this ") + kind(e).toLowerCase() + "?") + '</p><div class="fs-keys">' + KB("del-yes", T("Delete"), "del") + KB("del-no", T("Keep it"), "pri") + "</div></div>" : ""));
+    if (A.pick === "picture") return h + card(T("A picture, by Day and by Night"),
+      '<label class="fs-field"><span>' + esc(T("The picture by Day")) + '</span><input type="file" accept="image/*" data-fpic="day"></label>' +
+      '<label class="fs-field"><span>' + esc(T("The picture by Night")) + '</span><input type="file" accept="image/*" data-fpic="night"></label>' +
+      '<label class="fs-check"><input type="checkbox" data-fpic="one"> ' + esc(T("One look for both")) + "</label>" +
+      '<label class="fs-field"><span>' + esc(T("Its words for readers who cannot see it")) + '</span><input type="text" data-fpic="alt"></label>' +
+      '<label class="fs-field"><span>' + esc(T("Its caption")) + '</span><input type="text" data-fpic="cap"></label>' +
+      '<div class="fs-keys">' + KB("pic-add", T("Add the picture"), "pri") + KB("pic-no", T("Cancel")) + "</div>", T("Each picture asks whether it has one look, or a Day look and a Night look."));
+    return h + card(T("Add after it"), '<div class="fs-keys">' + Object.keys(NEW).map(function (k) { return KB("add-" + k, T(NEW[k][0])); }).join("") + KB("add-picture", T("Picture")) + "</div>",
+      T("Each comes in the app's own dress."));
+  }
+  var PIC = {};
+  function addPicture() {
+    var e = chosen(); if (!e) return; var one = !!(ROOM.el.querySelector('[data-fpic="one"]') || {}).checked;
+    if (!PIC.day) { msg(T("Choose the picture by Day first."), true); return; } if (!one && !PIC.night) { msg(T("Choose the picture by Night, or tick One look for both."), true); return; }
+    var alt = esc((ROOM.el.querySelector('[data-fpic="alt"]') || {}).value || ""), cap = esc((ROOM.el.querySelector('[data-fpic="cap"]') || {}).value || "");
+    var html = '<figure class="fs-fig' + (one ? " one" : "") + '"><img class="fs-day" src="' + PIC.day + '" alt="' + alt + '">' + (one ? "" : '<img class="fs-night" src="' + PIC.night + '" alt="' + alt + '">') + (cap ? "<figcaption>" + cap + "</figcaption>" : "") + "</figure>";
+    PIC = {}; A.pick = ""; insertHTML(html, e, "after", T("Added"));
+  }
+
+  /* Outline: the parts of the screen in their order */
+  var OUT = [];
+  function outlineParts() {
+    var out = [], seen = 0;
+    surfaces().forEach(function (s) { [].forEach.call(s.querySelectorAll("h1,h2,h3,h4,p,ul,ol,blockquote,figure,table,section,article,[data-fs],[class*=card]"), function (e) {
+      if (seen > 220 || excluded(e) || e.classList.contains("fs-del") || !e.getClientRects().length) return; if (!textOf(e) && !e.querySelector("img")) return;
+      var d = 0; for (var p = e.parentElement; p && p !== s; p = p.parentElement) if (out.indexOf(p) >= 0) d++;
+      if (d > 2) return; out.push(e); e.__fsd = d; seen++; }); });
+    return out;
+  }
+  function paintOutline() {
+    OUT = outlineParts();
+    var h = head(T("Outline"), T("Every part of this screen, in order. Drag a row, or use the arrows. The eye hides a part in this version."));
+    if (!OUT.length) return h + card("", "", T("Nothing on this screen can be listed. Open the screen you want to change, then come back."));
+    return h + '<ul class="fs-outline">' + OUT.map(function (e, i) { var off = e.classList.contains("fs-hid");
+      return '<li draggable="true" data-fo="' + i + '" class="' + (e === chosen() ? "on " : "") + (off ? "off " : "") + "d" + e.__fsd + '"><span class="kd">' + esc(kind(e)) + '</span><span class="tx">' + esc(snip(e, 60) || "\u2026") + "</span>" +
+        '<button type="button" class="mv" data-fo-eye="' + i + '" aria-label="' + esc(off ? T("Show") : T("Hide")) + '">' + svg(off ? IC.shut : IC.eye) + '</button><button type="button" class="mv" data-fo-mv="' + i + ':up" aria-label="' + esc(T("Move up")) + '">\u2191</button><button type="button" class="mv" data-fo-mv="' + i + ':down" aria-label="' + esc(T("Move down")) + '">\u2193</button></li>'; }).join("") + "</ul>";
+  }
+
+  /* Versions, for different readers */
+  function paintVersions() {
+    var l = vList(), h = head(T("Versions"), T("A version of this app for a kind of reader, each with its own words, order and parts. The main version is the one you change by default."));
+    h += card(T("Your versions"), '<ul class="fs-vers"><li><span class="vn">' + esc(T("Main version")) + "</span>" + (CUR ? "" : '<span class="now">' + esc(T("Editing now")) + "</span>") + '<div class="fs-keys">' + (CUR ? KB("vuse:", T("Edit it")) : "") + KB("vdup:", T("Duplicate")) + "</div></li>" +
+      l.map(function (v) { return '<li><span class="vn">' + esc(v.name) + "</span>" + (v.id === CUR ? '<span class="now">' + esc(T("Editing now")) + "</span>" : "") + '<span class="vm">' + esc(new Date(v.created).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })) + "</span>" +
+        '<div class="fs-keys">' + (v.id !== CUR ? KB("vuse:" + v.id, T("Edit it")) : "") + KB("vren:" + v.id, T("Rename")) + KB("vdup:" + v.id, T("Duplicate")) + KB("vdel:" + v.id, T("Delete"), "del") + "</div>" +
+        (A.vask === v.id ? '<div class="fs-ask0"><p>' + esc(T("Delete the version ") + "\u201c" + v.name + "\u201d?") + '</p><div class="fs-keys">' + KB("vdel-yes:" + v.id, T("Delete"), "del") + KB("vdel-no", T("Keep it"), "pri") + "</div></div>" : "") + "</li>"; }).join("") + "</ul>");
+    var ren = A.vren && vGet(A.vren);
+    h += card(ren ? T("Rename ") + "\u201c" + ren.name + "\u201d" : T("A new version"), '<label class="fs-field"><span>' + esc(ren ? T("Its new name") : T("Its name, for you")) + '</span><input type="text" data-fv="name" value="' + esc(ren ? ren.name : "") + '" placeholder="' + esc(T("For example: a committee, spring")) + '"></label>' +
+      (ren ? "" : '<label class="fs-field"><span>' + esc(T("It begins from")) + '</span><select data-fv="from"><option value="cur">' + esc(T("This version as it is now")) + '</option><option value="main">' + esc(T("The main version")) + '</option><option value="blank">' + esc(T("The app as it was built")) + "</option></select></label>") +
+      '<div class="fs-keys">' + KB("vnew", ren ? T("Rename it") : T("Make the version"), "pri") + (ren ? KB("vren-no", T("Cancel")) : "") + "</div>", T("Every change is made in the version you are editing. Switch at any time; nothing is lost."));
+    return h;
+  }
+  function newVersion() {
+    var nm = ((ROOM.el.querySelector('[data-fv="name"]') || {}).value || "").trim() || T("A new version"), from = (ROOM.el.querySelector('[data-fv="from"]') || {}).value || "cur";
+    var id = fresh(), l = vList(); l.push({ id: id, name: nm.slice(0, 80), created: new Date().toISOString() }); vSave(l);
+    var base = from === "blank" ? [] : from === "main" ? load("") : STEPS; store(id, base.map(function (o) { var c = JSON.parse(JSON.stringify(o)); c.id = fresh(); return c; }));
+    useVersion(id); msg(T("The version ") + "\u201c" + nm + "\u201d" + T(" is made, and you are editing it now."));
+  }
+
+  /* Checks (her answer H7) */
+  var CHK = null;
+  function liveText() { var out = []; surfaces().forEach(function (s) { [].forEach.call(s.querySelectorAll("p,li,h1,h2,h3,h4,blockquote,td,th,figcaption,label,button,a"), function (b) {
+    if (excluded(b) || b.classList.contains("fs-del") || !b.getClientRects().length) return; if (b.querySelector("p,li,h1,h2,h3,h4,blockquote,td,th")) return; var t = textOf(b); if (t) out.push([b, t]); }); }); return out; }
+  function words(s) { var m = String(s).match(/[A-Za-z\u00c0-\u024f0-9][\w\u00c0-\u024f'\u2019-]*/g); return m ? m.length : 0; }
+  function lum(c) { var m = String(c).match(/[\d.]+/g); if (!m) return null; var v = m.slice(0, 3).map(function (x) { x = +x / 255; return x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); }); return { l: .2126 * v[0] + .7152 * v[1] + .0722 * v[2], a: m.length > 3 ? +m[3] : 1 }; }
+  function bgOf(e) { for (var p = e; p && p.nodeType === 1; p = p.parentElement) { var cs = getComputedStyle(p); if (cs.backgroundImage && cs.backgroundImage !== "none") return null; var b = lum(cs.backgroundColor); if (b && b.a > .5) return b; } return lum(getComputedStyle(document.body).backgroundColor) || { l: 1, a: 1 }; }
+  function measure() { var bad = []; liveText().forEach(function (x) { var b = x[0], cs = getComputedStyle(b), f = lum(cs.color); if (!f || f.a < .5) return; var g = bgOf(b); if (!g) return;
+    var ratio = (Math.max(f.l, g.l) + .05) / (Math.min(f.l, g.l) + .05), fs = parseFloat(cs.fontSize), fw = +cs.fontWeight || 400;
+    if (ratio < (fs >= 24 || (fs >= 18.6 && fw >= 600) ? 3 : 4.5)) bad.push([b, x[1].slice(0, 50), (Math.floor(ratio * 10) / 10).toFixed(1)]); }); return bad; }
+  function bothLooks() { var was = night(), res = {};
+    if (!ad.setNight) { res[was ? "night" : "day"] = measure(); return res; }
+    var hold = document.createElement("style"); hold.textContent = "*,*::before,*::after{transition:none !important;animation:none !important}"; document.head.appendChild(hold);
+    try { res[was ? "night" : "day"] = measure(); ad.setNight(!was); syncNight(); void document.body.offsetHeight; res[was ? "day" : "night"] = measure(); } finally { ad.setNight(was); syncNight(); setTimeout(function () { hold.remove(); }, 60); }
+    return res; }
+  function runChecks() {
+    var lt = liveText(), r = { words: 0, dash: [], long: [], spell: [], links: [], looks: bothLooks() };
+    lt.forEach(function (x) { var tx = x[1]; r.words += words(tx);
+      if (/[\u2012\u2013\u2014\u2015]|\s-\s|--/.test(tx.replace(/(\d)\s?[\u2012\u2013]\s?(\d)/g, "$1$2"))) r.dash.push(x);
+      /* sentences, split without a look-behind (an iPad before Safari 16.4 cannot read one) */
+      (tx.match(/[^.!?]+[.!?]*/g) || []).forEach(function (sn) { var n = words(sn); if (n > 28) r.long.push([x[0], sn.slice(0, 120) + (sn.length > 120 ? "\u2026" : ""), n]); });
+      US.forEach(function (u) { var re = new RegExp("\\b" + u[0] + "\\b", "i"); if (re.test(tx)) r.spell.push([x[0], u[0], u[1]]); }); });
+    surfaces().forEach(function (s) { [].forEach.call(s.querySelectorAll('a[href^="#"]'), function (a) { var id = a.getAttribute("href").slice(1); if (id && !document.getElementById(id) && !/^\//.test(id) && id.indexOf("=") < 0) r.links.push([a, textOf(a) || "#" + id, "#" + id]); }); });
+    CHK = r; repaintRoom();
+  }
+  var HITS = [];
+  function hits(list, f) { return list.slice(0, 40).map(function (x) { HITS.push(x[0]); return '<button type="button" class="fs-hit" data-fhit="' + (HITS.length - 1) + '">' + f(x) + "</button>"; }).join(""); }
+  function paintChecks() {
+    HITS = []; var h = head(T("Checks"), T("Words and reading time, your writing rules, British spelling, links, and every word readable by Day and by Night, on the screen in view."));
+    h += '<div class="fs-keys">' + KB("checks-run", CHK ? T("Check again") : T("Check this screen"), "pri") + "</div>";
+    if (!CHK) return h;
+    var r = CHK; h += card(T("Words and reading time"), "<p>" + r.words + " " + esc(T("words")) + ". " + (function () { var m = Math.max(1, Math.round(r.words / 230)); return esc(T("About ")) + m + " " + esc(m === 1 ? T("minute to read, at about 230 words a minute.") : T("minutes to read, at about 230 words a minute.")); })() + "</p>");
+    h += card(T("Your writing rules"), (r.dash.length ? '<p class="fs-note">' + esc(T("Dashes")) + "</p>" + hits(r.dash, function (x) { return esc(x[1].slice(0, 90)); }) : '<p class="fs-good">' + esc(T("No dashes.")) + "</p>") +
+      (r.long.length ? '<p class="fs-note">' + esc(T("Sentences over 28 words")) + "</p>" + hits(r.long, function (x) { return esc(x[1]) + " (" + x[2] + ")"; }) : '<p class="fs-good">' + esc(T("No sentence over 28 words.")) + "</p>"));
+    h += card(T("British spelling"), r.spell.length ? hits(r.spell, function (x) { return "<em>" + esc(x[1]) + "</em> " + esc(T("could be")) + " <b>" + esc(x[2]) + "</b>"; }) : '<p class="fs-good">' + esc(T("No American spellings found from the studio's list.")) + "</p>");
+    h += card(T("Links"), r.links.length ? hits(r.links, function (x) { return esc(x[1]) + ": <em>" + esc(x[2]) + "</em>"; }) : '<p class="fs-good">' + esc(T("Every link within the screen finds its place.")) + "</p>");
+    h += card(T("Both looks"), ["day", "night"].map(function (k) { var b = r.looks[k]; if (!b) return ""; return "<p><b>" + esc(k === "day" ? T("By Day") : T("By Night")) + "</b></p>" + (b.length ? hits(b, function (x) { return esc(x[1]) + " (" + esc(T("contrast ")) + x[2] + esc(T(" to 1")) + ")"; }) : '<p class="fs-good">' + esc(T("Every word reads well.")) + "</p>"); }).join(""),
+      T("Words must stand clear of the colour behind them: 4.5 to 1 for text, 3 to 1 for large headings. Words over a picture are best checked by eye."));
+    return h;
+  }
+
+  /* Change log and restore points */
+  function paintLog() {
+    var h = head(T("Change log"), T("Every change, newest first, each with its own undo. Restore points you can return to.")), p = points().filter(function (x) { return x.ver === CUR; }).slice().reverse();
+    h += card(T("Restore points"), '<label class="fs-field"><span>' + esc(T("A name for this moment")) + '</span><input type="text" data-fp="name" placeholder="' + esc(T("For example: before the new opening")) + '"></label><div class="fs-keys">' + KB("point-keep", T("Keep a restore point"), "pri") + "</div>" +
+      (p.length ? '<ul class="fs-log">' + p.map(function (x) { return '<li><span class="when">' + esc(new Date(x.when).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })) + " \u00b7 " + x.steps.length + " " + esc(T("changes")) + "</span>" + esc(x.name) +
+        '<div class="fs-keys">' + (A.pask === x.id ? KB("point-yes:" + x.id, T("Return to it"), "pri") + KB("point-no", T("Stay")) : KB("point-go:" + x.id, T("Return to this point"))) + "</div></li>"; }).join("") + "</ul>" : ""),
+      T("A restore point keeps this version as it is now, so that you can come back to it whatever you change next."));
+    var rows = STEPS.slice().reverse();
+    h += card(T("Changes in this version"), rows.length ? '<ul class="fs-log">' + rows.map(function (s) { return '<li class="' + (LOST[s.id] ? "lost" : "") + '"><span class="when">' + esc(new Date(s.when).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })) + "</span>" + esc(s.what || s.t) +
+      (LOST[s.id] ? '<span class="lostnote">' + esc(T("Not on this screen now: the app changed the part, or it is on another screen.")) + "</span>" : "") + '<div class="fs-keys">' + KB("undo-at:" + s.id, T("Undo this change")) + "</div></li>"; }).join("") + "</ul>" : '<p class="fs-note">' + esc(T("No changes yet in this version.")) + "</p>");
+    return h;
+  }
+
+  /* Keep: export, bring in, private words, the lock, begin again */
+  function allChanges() { return { format: "family-studio-changes", version: 1, app: APP, name: NAME, saved: new Date().toISOString(), main: load(""), versions: vList().map(function (v) { return { meta: v, steps: load(v.id) }; }) }; }
+  function privateWords() { return String(sget("private", "") || "").split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean); }
+  function namesPrivate(text) { var t = String(text || "").toLowerCase(); return privateWords().filter(function (w) { return t.indexOf(w.toLowerCase()) >= 0; }); }
+  function ymd(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function give(text, name) {
+    if (ad.save) { try { ad.save(text, name); return; } catch (e) {} }
+    try { if (window.claude && claude.use) { claude.use("downloads").then(function (dl) { return dl.save({ filename: name, data: text }); }).then(function () { msg(T("Saved: ") + name); }, function () { anchorSave(text, name); }); return; } } catch (e) {}
+    anchorSave(text, name);
+  }
+  function anchorSave(text, name) { try { var b = new Blob([text], { type: "application/json" }), u = URL.createObjectURL(b), a = document.createElement("a"); a.href = u; a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(u); a.remove(); }, 1500); msg(T("Saved: ") + name); } catch (e) { msg(T("This device would not save the file. Copy all changes instead."), true); } }
+  function exportAll(force) { var data = JSON.stringify(allChanges(), null, 1), pw = namesPrivate(data);
+    if (pw.length && !force) { A.kask = { what: "export", words: pw }; repaintRoom(); return; } A.kask = null; give(data, NAME + " changes " + ymd(new Date()) + ".json"); sset("since", 0); sset("dirty", null); }
+  function copyAll(force) { var data = JSON.stringify(allChanges(), null, 1), pw = namesPrivate(data);
+    if (pw.length && !force) { A.kask = { what: "copy", words: pw }; repaintRoom(); return; } A.kask = null;
+    try { navigator.clipboard.writeText(data).then(function () { msg(T("All changes are copied.")); }, function () { showOut(data); }); } catch (e) { showOut(data); } }
+  function showOut(data) { var o = ROOM.el && ROOM.el.querySelector("[data-fk=out]"); if (o) { o.hidden = false; o.value = data; o.select(); msg(T("Copy the text below.")); } }
+  function readChanges(text) { var d = null; try { d = JSON.parse(text); } catch (e) { msg(T("That is not a file of studio changes."), true); return; }
+    if (!d || d.format !== "family-studio-changes" || !Array.isArray(d.main)) { msg(T("That is not a file of studio changes."), true); return; }
+    if (d.app && d.app !== APP) { msg(T("These changes were made for ") + (d.name || d.app) + T(", not for ") + NAME + ".", true); return; }
+    A.pending = d; repaintRoom(); }
+  function bringIn(how) { var d = A.pending; A.pending = null; if (!d || how === "cancel") { msg(T("Nothing was brought in.")); repaintRoom(); return; }
+    keepPoint(T("Before bringing changes in"), true); var was = CUR; useVersion("");
+    var clean1 = function (l) { return (l || []).filter(function (s) { return s && s.t; }).map(function (s) { var c = JSON.parse(JSON.stringify(s)); c.id = fresh(); if (c.html) c.html = clean(c.html); if (c.b) c.b = clean(c.b); return c; }); };
+    replace(how === "replace" ? clean1(d.main) : STEPS.concat(clean1(d.main)));
+    var l = how === "replace" ? [] : vList(); (d.versions || []).forEach(function (v) { if (!v || !v.meta) return; var id = fresh(); l.push({ id: id, name: String(v.meta.name || T("A version")).slice(0, 80), created: v.meta.created || new Date().toISOString() }); store(id, clean1(v.steps)); });
+    vSave(l); if (was && vGet(was)) useVersion(was); msg(how === "replace" ? T("Replaced with the changes brought in.") : T("The changes are added to yours.")); }
+  function b64(buf) { var s = "", a = new Uint8Array(buf); for (var i = 0; i < a.length; i++) s += String.fromCharCode(a[i]); return btoa(s); }
+  function hashPass(pass, salt) { var enc = new TextEncoder(); return crypto.subtle.importKey("raw", enc.encode(pass), "PBKDF2", false, ["deriveBits"]).then(function (k) {
+    return crypto.subtle.deriveBits({ name: "PBKDF2", salt: enc.encode(salt), iterations: 150000, hash: "SHA-256" }, k, 256); }).then(b64); }
+  var OPENED = false; try { OPENED = sessionStorage.getItem(P + "open") === "1"; } catch (e) {}
+  function locked() { var L = sget("lock", null); return !!(L && L.hash) && !OPENED; }
+  function gate(fn) { if (!locked()) { fn(); return; } askPass(fn); }
+  function askPass(fn) {
+    if (ask0) ask0.remove(); ask0 = el("div", "fs-lockask", '<div class="fs-card0"><h4>' + esc(T("The Author Studio is locked")) + '</h4><p class="fs-note">' + esc(T("Write your passphrase to open it.")) + '</p><input type="password" class="fs-pass" aria-label="' + esc(T("Passphrase")) + '"><p class="fs-msg"></p><div class="fs-keys">' + KB("pass-go", T("Open"), "pri") + KB("pass-no", T("Not now")) + "</div></div>");
+    document.body.appendChild(ask0); syncNight(); var inp = ask0.querySelector(".fs-pass"); try { inp.focus(); } catch (e) {}
+    function go1() { var L = sget("lock", null); hashPass(inp.value || "", L.salt).then(function (h) { if (h === L.hash) { OPENED = true; try { sessionStorage.setItem(P + "open", "1"); } catch (e) {} ask0.remove(); ask0 = null; fn(); } else ask0.querySelector(".fs-msg").textContent = T("That passphrase does not open it."); }); }
+    ask0.addEventListener("click", function (e) { var b = e.target.closest("[data-fa]"); if (!b) return; if (b.getAttribute("data-fa") === "pass-no") { ask0.remove(); ask0 = null; } else go1(); });
+    inp.addEventListener("keydown", function (e) { if (e.key === "Enter") go1(); if (e.key === "Escape") { ask0.remove(); ask0 = null; } });
+  }
+  function paintKeep() {
+    var h = head(T("Keep"), T("Export your changes, bring changes in, keep words private, lock the studio, or begin again."));
+    h += card(T("Your changes as a file"), '<div class="fs-keys">' + KB("export", T("Export all"), "pri") + KB("copyall", T("Copy all changes")) + "</div>" + '<textarea class="fs-text" data-fk="out" hidden readonly></textarea>' +
+      (A.kask ? '<div class="fs-ask0"><p>' + esc(T("These changes name words you keep private: ") + A.kask.words.join(", ")) + '</p><div class="fs-keys">' + KB(A.kask.what === "export" ? "export-anyway" : "copy-anyway", T("Go on anyway")) + KB("kask-no", T("Stop"), "pri") + "</div></div>" : ""),
+      T("Every change, in every version, in one small file: to move to another device, to keep as a backup, or to send me."));
+    h += card(T("Bring changes in"), '<label class="fs-field"><span>' + esc(T("From a file")) + '</span><label class="fs-k fs-file"><input type="file" accept=".json,application/json" data-fk="file">' + esc(T("Choose a file")) + "</label></label>" +
+      '<label class="fs-field"><span>' + esc(T("Or paste them as text")) + '</span><textarea class="fs-text" data-fk="paste" placeholder="' + esc(T("Paste the changes here")) + '"></textarea></label><div class="fs-keys">' + KB("readpaste", T("Read the pasted changes")) + "</div>" +
+      (A.pending ? '<div class="fs-ask0"><p>' + esc(T("It holds ") + A.pending.main.length + T(" changes to the main version and ") + (A.pending.versions || []).length + T(" versions.")) + '</p><div class="fs-keys">' + KB("imp-add", T("Add them to mine"), "pri") + KB("imp-replace", T("Replace mine")) + KB("imp-cancel", T("Cancel")) + "</div></div>" : ""));
+    h += card(T("Words you keep private"), '<textarea class="fs-text" data-fk="private" placeholder="' + esc(T("One per line: a name, a programme, a person")) + '">' + esc(privateWords().join("\n")) + "</textarea>", T("The studio warns you before a file or a copy names any of them. They stay on this device."));
+    var L = sget("lock", null);
+    h += card(T("Lock the studio"), (L && L.hash ? '<p class="fs-good">' + esc(T("The studio is locked with a passphrase.")) + '</p><div class="fs-keys">' + KB("unlock", T("Take the lock away")) + "</div>" :
+      '<label class="fs-field"><span>' + esc(T("A passphrase")) + '</span><input type="password" data-fk="pass"></label><div class="fs-keys">' + KB("lock", T("Lock it")) + "</div>"), T("Once locked, the studio asks for the passphrase each time it opens on this device."));
+    h += card(T("Begin again"), '<div class="fs-keys">' + KB(A.reset ? "reset-yes" : "reset", A.reset ? T("Press again to begin again") : T("Begin again"), "del") + "</div>", T("Every change in this version goes; a restore point is kept first, so you can return."));
+    return h;
+  }
+
+  /* ---------- presses in the rooms and on the keys ---------- */
+  function press(b) {
+    var a = b.getAttribute("data-fa"); if (!a) return;
+    var arg = a.indexOf(":") > 0 ? a.slice(a.indexOf(":") + 1) : ""; if (arg) a = a.slice(0, a.indexOf(":") + 1);
+    switch (a) {
+      case "vuse:": useVersion(arg); return;
+      case "vdup:": { var src = arg ? load(arg) : load(""), id = fresh(), l = vList(); l.push({ id: id, name: (arg ? vName(arg) : T("Main version")) + " " + T("(copy)"), created: new Date().toISOString() }); vSave(l);
+        store(id, src.map(function (o) { var c = JSON.parse(JSON.stringify(o)); c.id = fresh(); return c; })); msg(T("Duplicated.")); repaintRoom(); return; }
+      case "vren:": { if (!vGet(arg)) return; A.vren = arg; repaintRoom(); var inp = ROOM.el.querySelector('[data-fv="name"]'); if (inp) { try { inp.focus(); inp.select(); } catch (x) {} } msg(T("Write the new name, then press Rename it.")); return; }
+      case "vdel:": A.vask = arg; repaintRoom(); return;
+      case "vdel-yes:": { if (arg === CUR) useVersion(""); vSave(vList().filter(function (x) { return x.id !== arg; })); sset("steps:" + arg, null); A.vask = null; msg(T("The version is deleted.")); repaintRoom(); return; }
+      case "point-go:": A.pask = arg; repaintRoom(); return;
+      case "point-yes:": A.pask = null; toPoint(arg); return;
+      case "undo-at:": undoAt(arg); return;
+    }
+    switch (a) {
+      case "vdel-no": A.vask = null; repaintRoom(); return;
+      case "vren-no": A.vren = null; repaintRoom(); return;
+      case "vnew": { if (A.vren) { var v2 = vGet(A.vren), nm2 = ((ROOM.el.querySelector('[data-fv="name"]') || {}).value || "").trim(); if (v2 && nm2) { var l2 = vList(); l2.forEach(function (x) { if (x.id === A.vren) x.name = nm2.slice(0, 80); }); vSave(l2); A.vren = null; msg(T("Renamed.")); repaintRoom(); return; } }
+        return newVersion(); }
+      case "checks-run": return runChecks();
+      case "point-keep": keepPoint((ROOM.el.querySelector('[data-fp="name"]') || {}).value); repaintRoom(); return;
+      case "point-no": A.pask = null; repaintRoom(); return;
+      case "pic-add": return addPicture();
+      case "pic-no": A.pick = ""; PIC = {}; repaintRoom(); return;
+      case "export": return exportAll(false); case "export-anyway": return exportAll(true);
+      case "copyall": return copyAll(false); case "copy-anyway": return copyAll(true);
+      case "kask-no": A.kask = null; msg(T("Nothing was saved.")); repaintRoom(); return;
+      case "readpaste": return readChanges((ROOM.el.querySelector('[data-fk="paste"]') || {}).value || "");
+      case "imp-add": return bringIn("add"); case "imp-replace": return bringIn("replace"); case "imp-cancel": return bringIn("cancel");
+      case "lock": { var pw = (ROOM.el.querySelector('[data-fk="pass"]') || {}).value || ""; if (pw.length < 6) { msg(T("A passphrase of six letters or more, please."), true); return; } var salt = fresh();
+        hashPass(pw, salt).then(function (hh) { sset("lock", { salt: salt, hash: hh }); OPENED = true; try { sessionStorage.setItem(P + "open", "1"); } catch (e) {} msg(T("Locked. The studio will ask for this passphrase.")); repaintRoom(); }); return; }
+      case "unlock": sset("lock", null); msg(T("The lock is taken away.")); repaintRoom(); return;
+      case "reset": A.reset = true; repaintRoom(); return;
+      case "reset-yes": A.reset = false; keepPoint(T("Before beginning again"), true); replace([]); msg(T("Begun again. The restore point brings everything back.")); return;
+    }
+    act(a); if (ROOM.el && ROOM.el.contains(b) && !/^(rewrite|bold|italic|underline|sc|c1|c2|c3|plain|link|unlink|fn|citeit)$/.test(a)) repaintRoom();
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("[data-fa]") : null;
+    if (b && (tools.contains(b) || (ROOM.el && ROOM.el.contains(b)))) { e.preventDefault(); press(b); return; }
+    if (ROOM.el && ROOM.el.contains(e.target)) {
+      var hi = e.target.closest("[data-fhit]"); if (hi) { var x = HITS[+hi.getAttribute("data-fhit")]; if (x && x.isConnected) { try { x.scrollIntoView({ block: "center", behavior: reduced ? "auto" : "smooth" }); } catch (y) {} if (partOf(x)) choose(partOf(x)); } return; }
+      var ey = e.target.closest("[data-fo-eye]"); if (ey) { var t = OUT[+ey.getAttribute("data-fo-eye")]; if (t) { var on = !t.classList.contains("fs-hid"); step({ t: "hide", at: addr(t), h: hashEl(t), on: on, what: what(on ? T("Hid, in this version,") : T("Showed again"), t) }); } return; }
+      var mv = e.target.closest("[data-fo-mv]"); if (mv) { var ps = mv.getAttribute("data-fo-mv").split(":"), t2 = OUT[+ps[0]]; if (t2) { var sib = siblingPart(t2, ps[1] === "up"); if (sib) moveStep(t2, sib, ps[1] === "up" ? "before" : "after", ps[1] === "up" ? T("Moved up") : T("Moved down")); else msg(T("It is already at the end of its place.")); } return; }
+      var row = e.target.closest("[data-fo]"); if (row) { var t3 = OUT[+row.getAttribute("data-fo")]; if (t3) { try { t3.scrollIntoView({ block: "center", behavior: reduced ? "auto" : "smooth" }); } catch (y) {} choose(t3); } return; }
+    }
+  });
+  document.addEventListener("change", function (e) {
+    if (!ROOM.el || !ROOM.el.contains(e.target)) return; var t = e.target;
+    if (t.hasAttribute("data-fpic") && t.type === "file") { var f = t.files && t.files[0], w = t.getAttribute("data-fpic"); if (!f) return; shrink(f, function (d) { if (!d) { msg(T("That picture could not be read."), true); return; } PIC[w] = d; msg(T("The picture is ready.")); }); return; }
+    if (t.getAttribute("data-fk") === "file") { var fl = t.files && t.files[0]; if (!fl) return; var fr = new FileReader(); fr.onload = function () { readChanges(String(fr.result || "")); }; fr.readAsText(fl); return; }
+    if (t.getAttribute("data-fk") === "private") { sset("private", t.value || ""); msg(T("Kept on this device.")); return; }
+  });
+  /* the outline's rows can be dragged to a new place */
+  var dragI = -1;
+  document.addEventListener("dragstart", function (e) { var r = e.target.closest && e.target.closest(".fs-outline [data-fo]"); if (!r || !ROOM.el || !ROOM.el.contains(r)) return; dragI = +r.getAttribute("data-fo"); try { e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", "fs"); } catch (x) {} });
+  document.addEventListener("dragover", function (e) { var r = e.target.closest && e.target.closest(".fs-outline [data-fo]"); if (!r || dragI < 0) return; e.preventDefault(); var rc = r.getBoundingClientRect(), after = e.clientY > rc.top + rc.height / 2;
+    [].forEach.call(ROOM.el.querySelectorAll(".drop-before,.drop-after"), function (x) { x.classList.remove("drop-before", "drop-after"); }); r.classList.add(after ? "drop-after" : "drop-before"); });
+  document.addEventListener("drop", function (e) { var r = e.target.closest && e.target.closest(".fs-outline [data-fo]"); if (!r || dragI < 0) return; e.preventDefault(); var to = +r.getAttribute("data-fo"), rc = r.getBoundingClientRect(), after = e.clientY > rc.top + rc.height / 2, src = OUT[dragI], dst = OUT[to]; dragI = -1;
+    if (src && dst && src !== dst && !src.contains(dst)) moveStep(src, dst, after ? "after" : "before", T("Moved")); else repaintRoom(); });
+  document.addEventListener("dragend", function () { dragI = -1; });
+
+  /* ---------- on the screen: the part under the pointer pops out; a press chooses it ---------- */
+  document.addEventListener("pointermove", function (e) {
+    if (!A.on || A.editId || e.pointerType === "touch") { lift(null); return; }
+    var p = partOf(e.target);
+    if (upEl && p !== upEl && (!p || !upEl.contains(p))) { var ur = upEl.getBoundingClientRect(); if (e.clientX >= ur.left && e.clientX <= ur.right && e.clientY >= ur.top && e.clientY <= ur.bottom + 8) return; }
+    if (!p || p === chosen()) { lift(null); return; }
+    lift(p);
+  }, { passive: true });
+  document.addEventListener("click", function (e) {
+    if (!A.on) return; var h = host(); if ((h && h.contains(e.target)) || tools.contains(e.target) || (ask0 && ask0.contains(e.target))) return;
+    if (A.editId) { if (edEl && edEl.contains(e.target)) { if (e.target.closest("a")) e.preventDefault(); return; } stopEdit(true); }
+    var p = partOf(e.target); if (!p) return;
+    e.preventDefault(); e.stopPropagation(); choose(p);
+  }, true);
+  document.addEventListener("paste", onPaste);
+  window.addEventListener("scroll", soon, { passive: true, capture: true }); window.addEventListener("resize", soon);
+  document.addEventListener("keydown", function (e) {
+    if (!A.on || (ask0 && ask0.contains(e.target))) return;
+    var t = e.target, typing = t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)), mod = e.metaKey || e.ctrlKey, k = (e.key || "").toLowerCase();
+    if (A.editId) { if (k === "escape") { e.preventDefault(); stopEdit(false); } else if (mod && k === "enter") { e.preventDefault(); stopEdit(true); } return; }
+    if (typing) return;
+    if (mod && k === "z") { e.preventDefault(); if (e.shiftKey) redo(); else undo(); return; } if (mod && k === "y") { e.preventDefault(); redo(); return; }
+    if (A.ask) { if (k === "escape") { e.preventDefault(); act("del-no"); } return; }
+    if (!chosen()) return;
+    if (mod && k === "c") { e.preventDefault(); act("copy"); } else if (mod && k === "x") { e.preventDefault(); act("cut"); } else if (mod && k === "v") { e.preventDefault(); act("paste-after"); }
+    else if (mod && k === "d") { e.preventDefault(); act("dup"); } else if (k === "delete" || k === "backspace") { e.preventDefault(); act("del"); }
+    else if (k === "enter") { e.preventDefault(); act("rewrite"); } else if (k === "escape") { e.preventDefault(); choose(null); }
+    else if (e.altKey && k === "arrowup") { e.preventDefault(); act("up"); } else if (e.altKey && k === "arrowdown") { e.preventDefault(); act("down"); }
+  });
+
+  /* ---------- by Day and by Night, as the app is ---------- */
+  function syncNight() { var n = night(); document.documentElement.classList.toggle("fs-night", n); }
+  try { var mo2 = new MutationObserver(syncNight); mo2.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-theme", "data-dress", "data-mode"] }); if (document.body) mo2.observe(document.body, { attributes: true, attributeFilter: ["class", "data-theme", "data-dress", "data-mode"] }); } catch (e) {}
+  try { matchMedia("(prefers-color-scheme: dark)").addListener(syncNight); } catch (e) {}
+
+  var S = {
+    core: 1, app: APP,
+    rooms: function () { return [["parts", T("Parts"), svg(IC.parts)], ["outline", T("Outline"), svg(IC.outline)], ["versions", T("Versions"), svg(IC.versions)], ["checks", T("Checks"), svg(IC.checks)], ["log", T("Change log"), svg(IC.log)], ["keep", T("Keep"), svg(IC.keep)]]; },
+    icon: function (k) { return svg(IC[k] || IC.parts); },
+    paint: paint,
+    active: function (on) { on = !!on; if (A.on === on) return; A.on = on; document.documentElement.classList.toggle("fs-authoring", on); syncNight();
+      if (!on) { if (A.editId) stopEdit(true); lift(null); mark(null); A.selId = null; A.ask = null; tools.hidden = true; label0.hidden = true; } else place(); },
+    isActive: function () { return A.on; },
+    count: function () { return STEPS.length; }, lost: function () { return Object.keys(LOST).length; },
+    undo: undo, redo: redo, steps: function () { return STEPS.slice(); },
+    onChange: function (f) { if (typeof f === "function") listeners.push(f); },
+    locked: locked, gate: gate,
+    ver: function () { return CUR; }, verName: function () { return vName(CUR); }, use: useVersion,
+    lay: layAll, choose: choose, chosen: chosen
+  };
+  /* the app's own colours for the studio's rooms, its keys and the bar above a chosen part, by Day and by Night (ad.css), after the core's own */
+  function start() { if (ad.css) { var st = document.createElement("style"); st.id = "fs-app-" + APP; st.textContent = String(ad.css); document.body.appendChild(st); }
+    document.body.appendChild(tools); document.body.appendChild(label0); syncNight(); watch(); layAll(); }
+  if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
+  return S;
+}
+window.FamilyStudio = { core: 1, attach: attach, clean: clean };
+})();
+
+</script>

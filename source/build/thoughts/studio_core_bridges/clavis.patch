@@ -1,0 +1,131 @@
+diff --git a/src/studio.js b/src/studio.js
+index 0531e37..695e17a 100644
+--- a/src/studio.js
++++ b/src/studio.js
+@@ -187,7 +187,7 @@ function undo(lid){var e=null;for(var i=0;i<S.log.length;i++)if(S.log[i].lid===l
+   save();applyAll();applyLook();applySide();applyLayers();toast(T("Undone.","Annulé.","Anile."));paintRoom();}
+ function undoLast(){for(var i=0;i<S.log.length;i++)if(!S.log[i].undone){undo(S.log[i].lid);return;}toast(T("Nothing to undo.","Rien à annuler.","Pa gen anyen pou anile."));}
+ function sideCount(){return (S.side.hidden||[]).length+Object.keys(S.side.order||{}).length;}
+-function changes(){return S.words.length+Object.keys(S.look).length+sideCount();}
++function changes(){return S.words.length+Object.keys(S.look).length+sideCount()+(FS?FS.count():0);}
+ 
+ /* ====================== the look: the accent, the gold thread, the letters, the keys' depth ====================== */
+ function lookName(k){return {accent:T("The accent colour","La couleur d’accent","Koulè aksan an"),goldDay:T("The gold thread, by day","Le fil d’or, le jour","Fil lò a, lajounen"),
+@@ -332,7 +332,11 @@ var IC={trouble:'<path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17v3h3l5.2-5.2a4 4 0 0 0
+   editor:'<path d="M4 7h16M4 12h10M4 17h7"/><circle cx="18" cy="16" r="3"/>',words:'<path d="M5 6h14M9 6v12M15 10h4M17 10v8"/>',
+   names:'<path d="M20 12l-8 8-8-8V4h8z"/><circle cx="8.5" cy="8.5" r="1.5"/>',menu:'<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M15 4.5v15M16.8 8.5h1.4M16.8 11.5h1.4M16.8 14.5h1.4"/>',
+   look:'<circle cx="12" cy="12" r="8.5"/><circle cx="8.5" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="15.5" cy="10" r="1.3"/><path d="M12 20.5a2.5 2.5 0 0 1 0-5h1.5"/>',
+-  adds:'<path d="M12 5v14M5 12h14"/>',log:'<path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="8.5"/>'};
++  adds:'<path d="M12 5v14M5 12h14"/>',log:'<path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="8.5"/>',
++  /* the family's shared rooms (the Author Studio core, 27 December 2026) */
++  "fs-parts":'<path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/>',"fs-outline":'<path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>',
++  "fs-versions":'<path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/>',"fs-checks":'<circle cx="12" cy="12" r="8.5"/><path d="M8 12.5l2.5 2.5 5.5-5.5"/>',
++  "fs-keep":'<rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4"/>'};
+ function ROOMS(){return [
+   ["trouble",T("Troubleshoot","Dépannage","Depanaj"),T("See what is wrong, why, and what to do. Every check runs here; nothing of yours is sent.","Voyez ce qui ne va pas, pourquoi, et quoi faire. Chaque contrôle se fait ici ; rien de ce qui est à vous n’est envoyé.","Wè sa ki pa bon, poukisa, ak kisa pou fè. Chak tès fèt isit la; yo pa voye anyen ki pou ou.")],
+   ["editor",T("The Editor","L’éditeur","Editè a"),T("Choose what to change. Everything is kept on this device, and every change can be undone.","Choisissez quoi changer. Tout est gardé sur cet appareil, et chaque changement peut être annulé.","Chwazi sa pou chanje. Tout kenbe sou aparèy sa a, e ou ka anile chak chanjman.")],
+@@ -341,7 +345,38 @@ function ROOMS(){return [
+   ["menu",T("Menu","Menu","Meni"),T("Drag the Menu’s rooms into the order you like, and show or hide them.","Glissez les salles du Menu dans l’ordre qui vous plaît, et montrez-les ou cachez-les.","Trennen sal Meni an nan lòd ou renmen, epi montre yo oswa kache yo.")],
+   ["look",T("Look","Apparence","Aparans"),T("Choose Clavis’s colours, its letters and its keys’ depth, and watch it change.","Choisissez les couleurs de Clavis, ses lettres et la profondeur de ses touches, et regardez-le changer.","Chwazi koulè Clavis, lèt li ak pwofondè bouton li yo, epi gade l chanje.")],
+   ["adds",T("Additions","Ajouts","Ajou"),T("Add pages, sections, scripts and styles of your own, or set things aside.","Ajoutez vos propres pages, sections, scripts et styles, ou mettez des choses de côté.","Ajoute pwòp paj, seksyon, script ak stil pa w, oswa mete bagay sou kote.")],
+-  ["log",T("Change log","Journal des changements","Jounal chanjman yo"),T("Every change, day by day, each with its Undo. Nothing here is lost.","Chaque changement, jour après jour, chacun avec son Annuler. Rien ici n’est perdu.","Chak chanjman, jou apre jou, chak ak Anile li. Anyen pa pèdi isit la.")]];}
++  ["log",T("Change log","Journal des changements","Jounal chanjman yo"),T("Every change, day by day, each with its Undo. Nothing here is lost.","Chaque changement, jour après jour, chacun avec son Annuler. Rien ici n’est perdu.","Chak chanjman, jou apre jou, chak ak Anile li. Anyen pa pèdi isit la.")],
++  ["fs-parts",T("Parts","Parties","Pati"),T("Choose any part of the screen, then rewrite, cut, copy, paste, move, hide, delete or add after it.","Choisissez n’importe quelle partie de l’écran, puis réécrivez, coupez, copiez, collez, déplacez, cachez, supprimez ou ajoutez après.","Chwazi nenpòt pati nan ekran an, epi reekri, koupe, kopye, kole, deplase, kache, efase oswa ajoute apre.")],
++  ["fs-outline",T("Outline","Plan","Plan"),T("Every part of the screen in order: drag to move, the eye to hide.","Chaque partie de l’écran dans l’ordre : glissez pour déplacer, l’œil pour cacher.","Chak pati ekran an nan lòd: trennen pou deplase, je a pou kache.")],
++  ["fs-versions",T("Versions","Versions","Vèsyon"),T("A version of Clavis for each kind of reader.","Une version de Clavis pour chaque sorte de lecteur.","Yon vèsyon Clavis pou chak kalite lektè.")],
++  ["fs-checks",T("Writing checks","Contrôles d’écriture","Tès ekriti"),T("Words, reading time, your writing rules, spelling, links, and both looks.","Mots, temps de lecture, vos règles d’écriture, orthographe, liens, et les deux apparences.","Mo, tan lekti, règ ekriti ou, òtograf, lyen, ak de aparans yo.")],
++  ["fs-keep",T("Keep","Garder","Kenbe"),T("Export and bring in your changes, keep words private, lock the studio.","Exportez et importez vos changements, gardez des mots privés, verrouillez l’atelier.","Ekspòte ak enpòte chanjman ou, kenbe mo prive, fèmen atelye a.")]];}
++/* ---------- the family's Author Studio core (her words, 27 December 2026: "I want full and absolute parity for all of them"): Clavis's own
++   rooms stay as they are, and the Offline Project's studio comes beside them, from one core shared by every app (shared/studio_core.html):
++   parts of the screen chosen, rewritten, cut, copied, pasted, moved, hidden, deleted (asking first) and added; the outline; versions for
++   readers; writing checks and both looks; a change log with restore points; Keep. Parts are chosen while the studio is docked beside
++   Clavis; her own things (her notes, documents, kept pages, fields) are never chosen. ---------- */
++var FS=null,dress0=null;
++function fs(){if(FS||!window.FamilyStudio)return FS;
++  FS=FamilyStudio.attach({app:"clavis",name:"Clavis",T:T,lang:function(){return LV.lang();},
++    surfaces:function(){var m=document.querySelector("main");return m?[m]:[document.body];},
++    exclude:"#cv-studio,.sn-panel,.sticky-note,.ft-doc,.schedae,[data-mine],.cv-mine,.st-pick-tip,[role=dialog],dialog",
++    host:function(){return room;},night:function(){return document.documentElement.getAttribute("data-dress")==="night";},
++    setNight:function(n){var d=document.documentElement;if(dress0===null)dress0=d.getAttribute("data-dress")||"";d.setAttribute("data-dress",n?"night":(dress0&&dress0!=="night"?dress0:"day"));},
++    dock:function(){return docked&&room?Math.round(room.getBoundingClientRect().width):0;},
++    onChange:function(){paintKept(true);},ownHead:true,
++    /* the shared rooms in Clavis's own dress: its paper and ink, its studio's raised slabs and keys, its primary key (onyx by Day, champagne
++       by Night), and the bar above a chosen part in onyx */
++    css:":root{--fs-accent:var(--t-ink,var(--accent));--fs-deep:var(--t-ink,var(--accent));--fs-ink:var(--ink);--fs-ink2:var(--ink-2);--fs-ink3:var(--ink-3);--fs-h1:var(--paper);--fs-h2:var(--paper-2);--fs-rest:var(--paper);--fs-line:var(--hair);--fs-face:var(--paper);"+
++      "--fs-key:var(--prim-face);--fs-keysh:0 2px 0 var(--prim-lip),0 4px 8px rgba(var(--fam),.28),inset 0 0 0 1px var(--prim-gilt),inset 0 1px 0 rgba(255,255,255,.18);--fs-bar:linear-gradient(180deg,#3d3d47,#24242b 58%,#1a1a20)}"+
++      "html.fs-night{--fs-accent:var(--accent);--fs-deep:var(--accent);--fs-ink:var(--ink);--fs-ink2:var(--ink-2);--fs-ink3:var(--ink-3);--fs-h1:var(--paper);--fs-h2:var(--paper-2);--fs-rest:var(--paper);--fs-line:var(--hair);--fs-face:var(--paper);"+
++      "--fs-key:var(--prim-face);--fs-keysh:0 2px 0 var(--prim-lip),0 4px 8px rgba(0,0,0,.45),inset 0 0 0 1px var(--prim-gilt),inset 0 1px 0 rgba(255,255,255,.22);--fs-bar:linear-gradient(180deg,#34303c,#221f29)}"+
++      "#cv-studio .fs-room{--fs-pop:var(--st-pop);--fs-popsm:var(--st-popsm);--fs-press:var(--st-press);--fs-slab:var(--st-slab);--fs-slabhi:var(--st-slabhi);--fs-slot:var(--st-slot);--fs-slotsh:var(--st-slot-sh);--fs-well:var(--st-well);--fs-wellbg:var(--st-wellbg);--fs-accent:var(--st-acc)}"+
++      ".fs-k.pri,.fs-k.pri:hover{color:var(--on-prim);border-color:var(--prim-line)}"});
++  return FS;}
++function fsPane(name,b){var f=fs();if(!f){b.appendChild(h("p.st-note",{text:T("The shared rooms are not in this copy of Clavis.","Les salles partagées ne sont pas dans cette copie de Clavis.","Sal yo pataje pa nan kopi Clavis sa a.")}));return;}
++  if(!docked&&!narrowWin()&&(name==="parts"||name==="outline"))setDock(true,true);
++  var d=h("div.st-fs");b.appendChild(d);f.paint(name,d);}
+ function roomOf(k){var R=null;ROOMS().forEach(function(x){if(x[0]===k)R=x;});return R;}
+ function narrowWin(){return !!(window.matchMedia&&matchMedia("(max-width:900px)").matches);}
+ function iconRail(){return docked||!!(window.matchMedia&&matchMedia("(max-width:820px)").matches);}
+@@ -367,12 +402,13 @@ function open(which){if(!allowed()){toast(T("This copy of Clavis has no Author S
+   wireRaised(room);
+   document.body.appendChild(room);document.documentElement.classList.add("cv-studio-open");
+   paintKept(false);go(cur);focusRoom();}
+-function close(){if(!room)return;pickOff();closePop();closeAsk();setDock(false,true);room.remove();room=null;pane=null;body=null;kept=null;railEl=null;LEAN=null;
++function close(){if(!room)return;pickOff();closePop();closeAsk();setDock(false,true);if(FS)FS.active(false);room.remove();room=null;pane=null;body=null;kept=null;railEl=null;LEAN=null;
+   document.documentElement.classList.remove("cv-studio-open");
+   if(opener&&opener.isConnected&&opener.focus)try{opener.focus({preventScroll:true});}catch(e){}opener=null;}
+ function setDock(on,quiet){docked=!!on&&!!room&&!narrowWin();var d=document.documentElement;d.classList.toggle("cv-st-docked",docked);
+   if(room){room.classList.toggle("st-dock",docked);room.setAttribute("aria-modal",docked?"false":"true");}
+   var b=$("st-dock");if(b){b.setAttribute("aria-pressed",docked?"true":"false");b.textContent=docked?T("The whole studio","Tout l’atelier","Tout atelye a"):T("Show Clavis beside","Montrer Clavis à côté","Montre Clavis bò kote");}
++  var f0=fs();if(f0)f0.active(docked&&!!room);
+   paintRail();if(!quiet&&room)paintRoom();}
+ /* the room's tab takes the focus, unless she is already inside the room: a key pressed at once stays where she pressed it */
+ function focusRoom(){setTimeout(function(){var a=document.activeElement;if(a&&pane&&a!==pane&&pane.contains(a))return;
+@@ -395,7 +431,8 @@ function railKey(e){var ids=ROOMS().map(function(r){return r[0];}),i=ids.indexOf
+ function go(which){var R=roomOf(which)||ROOMS()[0];cur=R[0];paintRail();var hh=$("st-h"),ss=$("st-sub");if(hh)hh.textContent=R[1];if(ss)ss.textContent=R[2];
+   paintRoom();if(pane)pane.scrollTop=0;if(cur==="trouble"&&!TS.at)runAll();}
+ function paintRoom(){if(!body)return;var y=pane?pane.scrollTop:0;LV.clear(body);paintKept(false);
+-  var f={trouble:paneTrouble,editor:paneEditor,words:paneWords,names:paneNames,menu:paneMenu,look:paneLook,adds:paneAdds,log:paneLog}[cur]||paneTrouble;
++  var f={trouble:paneTrouble,editor:paneEditor,words:paneWords,names:paneNames,menu:paneMenu,look:paneLook,adds:paneAdds,log:paneLog,
++    "fs-parts":function(x){fsPane("parts",x);},"fs-outline":function(x){fsPane("outline",x);},"fs-versions":function(x){fsPane("versions",x);},"fs-checks":function(x){fsPane("checks",x);},"fs-keep":function(x){fsPane("keep",x);}}[cur]||paneTrouble;
+   try{f(body);}catch(e){LV.err&&LV.err(e,"studio "+cur);body.appendChild(h("p.st-note",{text:String(e&&e.message||e)}));}
+   dress();if(pane)pane.scrollTop=y;}
+ 
+@@ -471,7 +508,8 @@ function layersCount(){return Y.pages.length+Y.sections.length+Y.scripts.length+
+ 
+ /* ---------- the Editor: where to begin ---------- */
+ function paneEditor(b){var g=h("div.st-tiles",{id:"st-tiles"});
+-  [["st-k-pick","cursor",T("Rewrite words","Réécrire des mots","Reekri mo"),T("Press any words in Clavis and write your own","Appuyez sur des mots de Clavis et écrivez les vôtres","Peze nenpòt mo nan Clavis epi ekri pa w"),function(){pickOn();},"st-lead"],
++  [["st-k-parts","fs-parts",T("Parts of the screen","Parties de l’écran","Pati nan ekran an"),T("Choose any part, then rewrite, move, hide, delete or add","Choisissez une partie, puis réécrivez, déplacez, cachez, supprimez ou ajoutez","Chwazi yon pati, epi reekri, deplase, kache, efase oswa ajoute"),function(){go("fs-parts");},"st-lead"],
++   ["st-k-pick","cursor",T("Rewrite words","Réécrire des mots","Reekri mo"),T("Press any words in Clavis and write your own","Appuyez sur des mots de Clavis et écrivez les vôtres","Peze nenpòt mo nan Clavis epi ekri pa w"),function(){pickOn();},"st-lead"],
+    ["st-k-names","names",T("Rename","Renommer","Chanje non"),T("Clavis, and each of its rooms","Clavis, et chacune de ses salles","Clavis, ak chak sal li yo"),function(){go("names");}],
+    ["st-k-look","look",T("Colours and letters","Couleurs et lettres","Koulè ak lèt"),T("Its accent, its gold and its fonts","Son accent, son or et ses polices","Aksan li, lò li ak polis li yo"),function(){go("look");}],
+    ["st-k-menu","menu",T("Arrange the Menu","Arranger le Menu","Ranje Meni an"),T("Drag its rooms into order, show or hide them","Glissez ses salles dans l’ordre, montrez-les ou cachez-les","Trennen sal li yo nan lòd, montre yo oswa kache yo"),function(){go("menu");}],
+@@ -783,7 +821,8 @@ var LOGF="all";
+ function dayName(t){var d=new Date(t),n=new Date(),y=new Date(n.getFullYear(),n.getMonth(),n.getDate()-1);
+   if(d.toDateString()===n.toDateString())return T("Today","Aujourd’hui","Jodi a");if(d.toDateString()===y.toDateString())return T("Yesterday","Hier","Yè");
+   try{return d.toLocaleDateString(LV.loc(),{weekday:"long",day:"numeric",month:"long"});}catch(e){return d.toISOString().slice(0,10);}}
+-function paneLog(b){var last=null;for(var i=0;i<S.log.length;i++)if(!S.log[i].undone){last=S.log[i];break;}
++function paneLog(b){paneLog0(b);var f=fs();if(f){var d=h("div.st-fs");b.appendChild(d);f.paint("log",d);}}
++function paneLog0(b){var last=null;for(var i=0;i<S.log.length;i++)if(!S.log[i].undone){last=S.log[i];break;}
+   var chips=h("div.st-chips",{role:"radiogroup","aria-label":T("Show","Montrer","Montre")});
+   [["all",T("Everything","Tout","Tout")],["words",T("Words","Mots","Mo")],["names",T("Names","Noms","Non")],["look",T("Look","Apparence","Aparans")],["menu",T("Menu","Menu","Meni")],["adds",T("Additions","Ajouts","Ajou")]].forEach(function(x){
+     var n=x[0]==="all"?S.log.length:S.log.filter(function(e){return kindOf(e)===x[0];}).length;
+diff --git a/tools/build.py b/tools/build.py
+index 3f7f0b4..3d62aee 100644
+--- a/tools/build.py
++++ b/tools/build.py
+@@ -161,6 +161,7 @@ def build(edition=None):
+         raise SystemExit("build: shared/quiet_v3/visit: the pictures of a visit are missing (%s ready)" % quiet_places.visit_ready(visits))
+     quiet += "\n" + quiet_places.visit_blocks("lv-quiet-visit", visits)
+     support = read(os.path.join(SHARED, "support_core.html"))  # build 179: the family's support module, carried whole, which Vesta draws
++    studio_core = read(os.path.join(SHARED, "studio_core.html"))  # the family's Author Studio core (27 December 2026), carried whole, which the studio draws
+     scripts = "\n".join(f"/* ---- {n} ---- */\n" + read(os.path.join(SRC, n)) for n in SCRIPTS)
+     lock = read(os.path.join(SRC, "lock.js"))  # build 124: runs before everything; the app waits for it
+     # the build number the app shows (About) is the one in app.json, never a number left in the source
+@@ -256,6 +257,7 @@ r.setAttribute("data-bar",s.bar==="full"?"full":"simple");r.setAttribute("data-p
+ {thoughts}
+ {quiet}
+ {support}
++{studio_core}
+ <script>window.__cvBoot&&__cvBoot.mark(2)</script>
+ <script>{seals}</script>
+ {carried()}
