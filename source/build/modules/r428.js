@@ -673,7 +673,7 @@ function backTitle(){var nm=sec&&sec.querySelector(".wb-brand .wb-bname");if(!nm
 function nav0(){var nb=D.querySelector('.nav-btn[data-page="code"]')||D.querySelector('.nav-btn[data-page="chat"]');if(!nb)return;
   var b=D.querySelector('.nav-btn[data-page="browser"]');
   if(!b){b=mk("button","nav-btn");b.type="button";b.setAttribute("data-page","browser");b.setAttribute("onclick","go('browser')");b.title=T.name;b.innerHTML=svg(IC.globe)+T.name;}
-/* 8.93, the owner's words (27 December 2026): "I really like the "the web" section that contains the Browser and Clavis pages in the
+/* 8.94, the owner's words (27 December 2026): "I really like the "the web" section that contains the Browser and Clavis pages in the
    Lakay app and I want it replicated and applied to Ingenium's and Phaistos's side navigation bar as well"; asked where: "Under Studio".
    The Browser stands first in a group of its own, The web, just under Studio's keys; Clavis's key follows it where Clavis is carried
    (modules/r430.js); the group folds as the others do (modules/r431.js). Its name is read in the language chosen (lang/*.json) */
@@ -685,7 +685,7 @@ function nav0(){var nb=D.querySelector('.nav-btn[data-page="code"]')||D.querySel
   if(!inOrder){want.forEach(function(x){par.insertBefore(x,end||null);});}
   if(!b.__r428on){b.__r428on=1;try{if(sec&&sec.classList.contains("active"))b.classList.add("active");}catch(e){}}
   sideMark();}
-/* 8.93: with Clavis's key beside it, the key lit is the one whose tab is in front: Clavis's while its tab is shown, the Browser's otherwise */
+/* 8.94: with Clavis's key beside it, the key lit is the one whose tab is in front: Clavis's while its tab is shown, the Browser's otherwise */
 function sideMark(){var b=D.querySelector('.nav-btn[data-page="browser"]'),k=D.querySelector('.nav-btn[data-page="engine"]');if(!b||!k)return;
   var on=!!(sec&&sec.classList.contains("active")),e=on&&VIEW==="engine";if(b.classList.contains("active")!==(on&&!e))b.classList.toggle("active",on&&!e);
   if(k.classList.contains("active")!==e)k.classList.toggle("active",e);if(e)k.setAttribute("aria-current","page");else k.removeAttribute("aria-current");}

@@ -136,7 +136,7 @@ var ENGINE={name:T.name,tip:T.tip,menu:T.menu,ph:T.ph,door:T.door,ok:ok,face:fac
   close:function(){clearTimeout(gone);unload();},   /* its tab closed: Clavis goes at once */
   dress:dress};
 var tries=0;(function give(){var b=B();if(b&&typeof b.engine==="function"){b.engine(ENGINE);return;}if(++tries<200)setTimeout(give,300);})();
-/* 8.93, the owner's words (27 December 2026): "I really like the "the web" section that contains the Browser and Clavis pages in the
+/* 8.94, the owner's words (27 December 2026): "I really like the "the web" section that contains the Browser and Clavis pages in the
    Lakay app and I want it replicated and applied to Ingenium's and Phaistos's side navigation bar as well"; asked where: "Under Studio".
    Here, only where Clavis is carried: Clavis's own key, after the Browser's in The web (modules/r428.js keeps their order); it opens
    the browser with Clavis's tab in front, as Lakay's does */

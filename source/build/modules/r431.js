@@ -54,7 +54,7 @@ var SHOWN={Keep:"Archive",Minds:"The Observatory",Work:"The Study",Make:"The For
 var GROUPS=[{name:"Make",re:/^\s*make\s*$/i,key:"makeFolded",ing:true},
   {name:"Learn",re:/^\s*learn\s*$/i,key:"learnFolded"},
   {name:"Your models",re:/^\s*your models\s*$/i,key:"modelsFolded",box:"dockModels"},
-  {name:"The web",re:/^\s*the web\s*$/i,key:"webFolded"}];   /* 8.93: Browser and Clavis (modules/r428.js); last, for order() reads Learn as GROUPS[1] */
+  {name:"The web",re:/^\s*the web\s*$/i,key:"webFolded"}];   /* 8.94: Browser and Clavis (modules/r428.js); last, for order() reads Learn as GROUPS[1] */
 function dock(){return D.querySelector(".dock");}
 function labelOf(g){var d=dock();if(!d)return null;if(g.box){var l=D.getElementById("modelsGroupLabel");if(l)return l;}
   var ls=d.querySelectorAll(".grp-label");for(var i=0;i<ls.length;i++){var t=ls[i].getAttribute("data-r431")||ls[i].textContent;if(g.re.test(t))return ls[i];}return null;}

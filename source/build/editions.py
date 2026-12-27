@@ -768,8 +768,6 @@ def _no_clavis(ed):
     the code: each line that names it is taken back to what it was before 7.65 here, before _no_lakay runs. A module the edition does
     not carry needs no rule: r258 is the master's alone, and r276 is carried where Fabrica is (skip_modules)."""
     E = [
-        # 8.94: The web's line of What is new, without Clavis's name
-        ('  ["8.94", "The side bar has a group of its own for the web: The web, just under Studio, holds the Browser and Clavis. Clavis\'s key opens the browser with Clavis\'s tab in front, and the group folds away as the others do."],\n', '  ["8.94", "The side bar has a group of its own for the web: The web, just under Studio, holds the Browser, and folds away as the other groups do."],\n', "The web's line without Clavis", 1),
         ('var LIB_KEYS=["cd","forge","inkwell","ingenium","lakay","clavis"],LIB_NAMES={cd:"Carpe Diem",forge:"The Forge",inkwell:"Inkwell",ingenium:"Ingenium",lakay:"Lakay",clavis:"Clavis"};',
          'var LIB_KEYS=["cd","forge","inkwell","ingenium","lakay"],LIB_NAMES={cd:"Carpe Diem",forge:"The Forge",inkwell:"Inkwell",ingenium:"Ingenium",lakay:"Lakay"};',
          "the app library without Clavis", 1),
@@ -821,6 +819,8 @@ def _no_clavis(ed):
         # edition has carried Clavis in its browser since 8.24, at her word). There the page is read through the app's own browser, which
         # keeps the trackers off the pages in its tabs as Clavis does (desktop/ing_tabs.py, from Clavis's build 165).
         E += [
+            # 8.94: The web's line of What is new, without Clavis's name, where the browser carries no Clavis (the full edition's holds Clavis's key)
+            ('  ["8.94", "The side bar has a group of its own for the web: The web, just under Studio, holds the Browser and Clavis. Clavis\'s key opens the browser with Clavis\'s tab in front, and the group folds away as the others do."],\n', '  ["8.94", "The side bar has a group of its own for the web: The web, just under Studio, holds the Browser, and folds away as the other groups do."],\n', "The web's line without Clavis", 1),
             ('{id:"c-web",kind:"conn",name:"The web, through Clavis",g:"globe",what:"Fetch and read a page as Clavis shows it, its trackers kept off.",',
              '{id:"c-web",kind:"conn",name:"The web, through the browser",g:"globe",what:"Fetch and read a page as the browser shows it, its trackers kept off.",',
              "Opes's web connector without Clavis", 1),
