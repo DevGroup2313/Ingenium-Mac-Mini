@@ -43,23 +43,23 @@
  "clavis": {
   "key": "clavis",
   "title": "Clavis",
-  "version": "214",
-  "build": "26acf1bf79",
+  "version": "215",
+  "build": "1e43a07171",
   "date": "2026-12-28",
   "color": "#b8862f",
-  "size": 27663902,
-  "sha256": "96eb8c6e2592ee704bb52a5fdff493143659841eb026c5fe53c3ecce40689fdd",
+  "size": 27663838,
+  "sha256": "a6f6e84ace049e91b1d9dcaa591b0bbb345d44b7d14a33a08e7a3f84a397c2e4",
   "name": "clavis.html"
  },
  "phaistos": {
   "key": "phaistos",
   "title": "Phaistos",
-  "version": "3.92",
+  "version": "3.94",
   "build": "",
   "date": "2026-12-28",
   "color": "#a8843e",
-  "size": 177721068,
-  "sha256": "462f28892f1f18c433b5d27c16805a444fe7e6224ba430b29f11df96cd78616a",
+  "size": 178540789,
+  "sha256": "383f13851de6d218d6b98695aee143bc678f320a609e72a8e922eafe2afd2437",
   "name": "phaistos.html"
  },
  "nexus": {
