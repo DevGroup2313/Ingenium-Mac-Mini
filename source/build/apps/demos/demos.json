@@ -9,34 +9,34 @@
   "size": 12221051,
   "sha256": "c9bc82815b1c8a8d8f1640fb66333b630e6a3bb227136044f6c516eb3b073d86",
   "name": "carpe_diem_public_sample.html",
-  "from": "DevGroup2313/Carpe-DIem-Demo, index.html at commit ea7a567d5e1a3502753b18760f2a38bace992f7",
+  "from": "carpe-diem-demo, index.html (Carpe Diem 1093, its Public sample)",
   "base": {
-   "size": 84750216,
-   "sha256": "cfb776650ddaf16e015b4e5a7a71a472f1bd08d73b50ad2bf3dad6e9f542908b",
-   "version": "1116"
+   "size": 86033510,
+   "sha256": "4beeb923ee06e80c42cda76498da3e000af575690f5504e09973e676e532b28b",
+   "version": "1119"
   },
   "recipe": {
-   "size": 8690915,
-   "sha256": "eb94da835a18b89aa3788766778193348138632a4dcf17f8298b1c9bdcf90df5"
+   "size": 8688230,
+   "sha256": "3f7cce1b2e24dd07b28f5e7fc4cd576addecf4752c7cbf58f029a36c50e52cac"
   }
  },
  "forge": {
   "key": "forge",
   "title": "The Forge",
-  "version": "671",
-  "build": "9t03",
-  "date": "2026-12-26",
+  "version": "674",
+  "build": "9t06",
+  "date": "2026-12-28",
   "edition": "Demo",
   "base": {
-   "size": 32076646,
-   "sha256": "58af73b4c51d9466cc6ef39da012cead6f71e39833c1ad5225e802be67a6b0dd"
+   "size": 32141051,
+   "sha256": "cc120576c156dfe62398db74e9bf28e2188a32482d643a9e572364721c55f1f0"
   },
-  "size": 333670,
-  "sha256": "06596787c8e36088ae43199ed70445b4f8b2627575533d85cfbcf42988348017",
+  "size": 334770,
+  "sha256": "73567d3d0c07c1f07d052d48b1c4c9b6e5a76dc0e42403a258282ff8df802cec",
   "pages": {
    "4": {
-    "size": 31858025,
-    "sha256": "1199ab5d1b3058e9beaad3527d7f937e58a176733980704c3bfaa8f863124f48",
+    "size": 31922205,
+    "sha256": "851b7c97808e17cd6045a0af514b8cd9dd2101a626968713fc5a11dc30807775",
     "carry": [
      "ingenium",
      "cd",
@@ -45,8 +45,8 @@
     ]
    },
    "3": {
-    "size": 31855086,
-    "sha256": "89759367bd145e89586684fca8ec6f2be273bb1988006b0d54199c0905effe90",
+    "size": 31919266,
+    "sha256": "e568ff7aa40fc3cc6239b90801091829afc2ec9603c384d79584321f88bbe3c5",
     "carry": [
      "ingenium",
      "cd",
@@ -54,8 +54,8 @@
     ]
    },
    "2": {
-    "size": 31851793,
-    "sha256": "3a6fb18ef4a5ae93497cb3f45b0e8ef4fa1cd425ceaee298a705a3645017ddae",
+    "size": 31915973,
+    "sha256": "b844bb055789c1645b2a0239c3c1e3b141140f2b082f3948cf67f0c6b890d962",
     "carry": [
      "cd",
      "forge"
