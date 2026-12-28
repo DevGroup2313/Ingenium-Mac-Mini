@@ -1,0 +1,37 @@
+{
+ "format": "ingenium-plan", "version": 1,
+ "about": "An invented plan for Ingenium's tests: no real person, place or application.",
+ "title": "Your MPhil plan",
+ "card": "Northgate, September 2028",
+ "lede": "The MPhil in Example Studies at Northgate University, from September 2028. The two ways side by side, and the weeks to the deadline.",
+ "due": "2028-02-01T12:00:00Z",
+ "due_short": "1 February",
+ "due_text": "12 noon on Tuesday 1 February 2028, for September 2028.",
+ "goal": "MPhil in Example Studies at Northgate University, September 2028",
+ "goal_by": "1 February 2028",
+ "ways": [
+  {"name": "Full-time, with a grant", "chip": "Grant first", "tone": "sky", "lean": "Full-time"},
+  {"name": "Part-time, beside work", "chip": "Work first", "tone": "lav", "lean": "Part-time"}
+ ],
+ "ways_note": "Green: read on the course page. Amber: check first.",
+ "ways_fine": "Leaning marks a way and changes nothing else.",
+ "rows": [
+  ["How long", ["1 year", "", "ok", "Course page"], ["2 years", "", "ok", "Course page"]],
+  ["Work alongside", ["Little", "Study is the main work.", "chk", "Check"], ["Fits", "Made for study beside work.", "ok", "Alongside"]],
+  ["Grants", ["Two named", "", "ok", "Course page"], ["One named", "", "chk", "Check"]],
+  ["Time it asks", ["Full weeks", "", "chk", "Check"], ["Half weeks", "", "chk", "Check"]],
+  ["Where you live", ["Near Northgate", "", "chk", "Check"], ["Anywhere, with visits", "", "chk", "Check"]]
+ ],
+ "steps": [
+  ["2027-11-01", "Choose a way", "Read the two ways side by side."],
+  ["2027-11-15", "Ask two referees", "Give them time before the holidays."],
+  ["2027-12-01", "Draft the statement", "Lector writes with you from your notes."],
+  ["2028-01-10", "Final read", "Every document against the list."],
+  ["2028-01-28", "Submit, early", "Room for an upload that fails."]
+ ],
+ "facts_note": "Invented facts for the test.",
+ "facts": [
+  ["ok", "Read on the page", "The course page", "Dates and lengths, as an example."],
+  ["chk", "From summaries", "Hours and grants", "To be checked, as an example."]
+ ]
+}
