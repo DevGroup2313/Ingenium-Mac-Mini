@@ -6299,7 +6299,248 @@
 "Home's third and fourth steps now read whole in each of the eight languages.": "Les troisième et quatrième étapes de l’Accueil se lisent désormais en entier dans chacune des huit langues.",
 "In Troubleshoot, the line that lists your computers in your order now reads whole in each of the eight languages.": "Dans Dépannage, la ligne qui liste vos ordinateurs dans votre ordre se lit désormais en entier dans chacune des huit langues.",
 "While Opes's astrolabe is only looked at, it draws fewer pictures each second, 20 to 24 against 30, so your computer works less; under the pointer, in a press or a drag, and while a part still turns, it draws 30 as before.": "Tant que l’astrolabe d’Opes est seulement regardé, il dessine moins d’images par seconde, de 20 à 24 au lieu de 30, et votre ordinateur travaille moins ; sous le pointeur, pendant un appui ou un glissement, et tant qu’une pièce tourne encore, il en dessine 30 comme avant.",
-"On a large display, Mentes's head now spans the whole page, as the heads of the other pages do, by Day and by Night.": "Sur un grand écran, l’en-tête de Mentes couvre désormais toute la page, comme les en-têtes des autres pages, de Jour comme de Nuit."
+"On a large display, Mentes's head now spans the whole page, as the heads of the other pages do, by Day and by Night.": "Sur un grand écran, l’en-tête de Mentes couvre désormais toute la page, comme les en-têtes des autres pages, de Jour comme de Nuit.",
+"All notes": "Toutes les notes",
+"Any time": "Toutes les dates",
+"Back to the filters": "Retour aux filtres",
+"Close the filters": "Fermer les filtres",
+"Earlier this month": "Plus tôt ce mois-ci",
+"Earlier this week": "Plus tôt cette semaine",
+"Every paper": "Tous les papiers",
+"Filter notes": "Filtrer les notes",
+"Filter the notes": "Filtrer les notes",
+"Filter the notes: when, which, paper, order": "Filtrer les notes : quand, lesquelles, papier, ordre",
+"Newest first": "Les plus récentes d’abord",
+"Oldest first": "Les plus anciennes d’abord",
+"Older": "Plus ancien",
+"Order": "Ordre",
+"Paper": "Papier",
+"Pinned": "Épinglées",
+"Put away": "Rangées",
+"Search notes…": "Rechercher dans les notes…",
+"The date on each note": "La date sur chaque note",
+"The days as headings": "Les jours en titres",
+"This month": "Ce mois-ci",
+"This week": "Cette semaine",
+"When": "Quand",
+"Which": "Lesquelles",
+"Previous 7 days": "7 derniers jours",
+"Previous 30 days": "30 derniers jours",
+"Lavender": "Lavande",
+"Vellum": "Vélin",
+"Antique gold": "Or antique",
+"Mist": "Brume",
+"Midnight": "Minuit",
+"Rose quartz": "Quartz rose",
+"Garnet": "Grenat",
+"Moss": "Mousse",
+"Bronze": "Bronze",
+"Unload": "Décharger",
+"Unload the model": "Décharger le modèle",
+"Stop writing": "Arrêter d’écrire",
+"Choose a model below.": "Choisissez un modèle ci-dessous.",
+"Close the engine panel": "Fermer le panneau Moteur",
+"Every page writes with it": "Chaque page écrit avec lui",
+"Loading into this device's memory…": "Chargement dans la mémoire de cet appareil…",
+"No model is ready on this device yet. Mentes brings one in.": "Aucun modèle n’est encore prêt sur cet appareil. Mentes en apporte un.",
+"No model loaded": "Aucun modèle chargé",
+"Nothing was being written.": "Rien n’était en cours d’écriture.",
+"Running": "En marche",
+"Writing": "En écriture",
+"Resting": "Au repos",
+"Lent": "Prêté",
+"Stopped": "Arrêté",
+"Its model": "Son modèle",
+"It could not load. Try Load again, or another model.": "Il n’a pas pu se charger. Essayez Charger de nouveau, ou un autre modèle.",
+"Loaded and ready, for every page.": "Chargé et prêt, pour chaque page.",
+"The model is not writing anything now": "Le modèle n’écrit rien en ce moment",
+"The engine and its model": "Le moteur et son modèle",
+"the model": "le modèle",
+"your model": "votre modèle",
+"a reply": "une réponse",
+"Ingenia, bringing an app's folder up to date": "Ingenia, qui met à jour le dossier d’une app",
+"Memory, noting a chat": "La mémoire, qui note une discussion",
+"A chat": "Une discussion",
+"A memory": "Un souvenir",
+"Fabrica says": "Fabrica dit",
+"Found on every plate": "Trouvé sur chaque planche",
+"It learned": "Il a appris",
+"Its folder says": "Son dossier dit",
+"Nothing found": "Rien trouvé",
+"Nothing on any plate holds those words.": "Aucune planche ne contient ces mots.",
+"Show fewer": "Afficher moins",
+"Something Ingenium should know about you": "Quelque chose qu’Ingenium devrait savoir sur vous",
+"The back of the plate": "Le dos de la planche",
+"These two disagree. Which is right?": "Ces deux-là ne concordent pas. Lequel est juste ?",
+"Use it again": "L’utiliser de nouveau",
+"What was found": "Ce qui a été trouvé",
+"Open it in From your chats": "L’ouvrir dans la pièce De vos discussions",
+"Your words stay; the other is let go.": "Vos mots restent ; l’autre est abandonné.",
+"Wisteria": "Glycine",
+"Aubergine": "Aubergine",
+"Hydrangea": "Hortensia",
+"Twilight": "Pénombre",
+"Orchid": "Orchidée",
+"Mulberry": "Mûre",
+"Heather": "Bruyère",
+"Dusk": "Crépuscule",
+"White": "Blanc",
+"Light grey": "Gris clair",
+"Dark grey": "Gris foncé",
+"Black": "Noir",
+"Moonstone": "Pierre de lune",
+"Pewter": "Étain",
+"Graphite": "Graphite",
+"Customise": "Personnaliser",
+"Add to the reading list": "Ajouter à la liste de lecture",
+"Open in your own browser": "Ouvrir dans votre propre navigateur",
+"Not this": "Pas ça",
+"Keep mine": "Garder le mien",
+"Keep the new one": "Garder le nouveau",
+"Back to the plate": "Retour à la planche",
+"Keep all that agree": "Garder tous ceux qui concordent",
+"Bring my folders up to date by themselves while I am away": "Mettre mes dossiers à jour tout seuls pendant mon absence",
+"That fact is already on this plate.": "Ce fait est déjà sur cette planche.",
+"The new fact is kept in place of yours.": "Le nouveau fait est gardé à la place du vôtre.",
+"Metal": "Métal",
+"Logo": "Logo",
+"Where you are": "Où vous êtes",
+"Back to all your folders": "Retour à tous vos dossiers",
+"The folder's new name": "Le nouveau nom du dossier",
+"Keep the name": "Garder ce nom",
+"Start a conversation in this folder": "Commencer une conversation dans ce dossier",
+"No summary yet. Ingenium reads the conversations in this folder once, and writes where things stand: what is done, the decisions, and what is open.": "Pas encore de résumé. Ingenium lit une seule fois les conversations de ce dossier, et écrit où en sont les choses : ce qui est fait, les décisions, et ce qui reste ouvert.",
+"Seen in the conversations: how you like to work": "Vu dans les conversations : comment vous aimez travailler",
+"Drop": "Écarter",
+"In your own words. It goes with every conversation in this folder, after How I work on every app.": "Dans vos propres mots. Cela accompagne chaque conversation de ce dossier, après Comment je travaille, sur chaque app.",
+"Kept by Ingenium when the summary is brought up to date; change or remove any.": "Tenu par Ingenium quand le résumé est mis à jour ; vous pouvez tout modifier ou retirer.",
+"Decisions so far": "Décisions jusqu’ici",
+"Open next": "À faire ensuite",
+"Add one": "Ajouter",
+"None yet.": "Rien pour l’instant.",
+"Decisions": "Décisions",
+"Open one to carry on: it starts from this folder's notes.": "Ouvrez-en une pour continuer : elle part des notes de ce dossier.",
+"None yet. Bring in your work on the Folders page, or start one here.": "Aucune pour l’instant. Faites entrer votre travail sur la page Dossiers, ou commencez-en une ici.",
+"None yet. Bring in your work on the Ingenia page, or start one here.": "Aucune pour l’instant. Faites entrer votre travail sur la page Ingenia, ou commencez-en une ici.",
+"A conversation that uses these words most is sorted into this folder: its name, and the names of its parts.": "Une conversation qui emploie le plus ces mots est rangée dans ce dossier : son nom, et les noms de ses parties.",
+"Another word, e.g. a part's name": "Un autre mot, par exemple le nom d’une partie",
+"Another word that marks this folder": "Un autre mot qui désigne ce dossier",
+"Its files and instructions": "Ses fichiers et ses consignes",
+"The project's window could not be opened.": "La fenêtre du projet n’a pas pu s’ouvrir.",
+"Make the folder": "Créer le dossier",
+"The app's name": "Le nom de l’app",
+"The new app's name": "Le nom de la nouvelle app",
+"Tick at least one app.": "Cochez au moins une app.",
+"In your app library": "Dans votre bibliothèque d’apps",
+"Read by Lector": "Lu par Lector",
+"a project": "un projet",
+"Carried over": "Importée",
+"Move it to a folder": "La déplacer dans un dossier",
+"sorted by its words": "triée d’après ses mots",
+"A conversation": "Une conversation",
+"Read the sessions on this computer": "Lire les sessions sur cet ordinateur",
+"Read Ollama's chats on this computer": "Lire les discussions d’Ollama sur cet ordinateur",
+"Kept: it goes with every conversation in a folder.": "Gardé : cela accompagne chaque conversation d’un dossier.",
+"Claude Code keeps each session in the .claude folder of your home folder. Ingenium reads them there, on your press, and only them.": "Claude Code garde chaque session dans le dossier .claude de votre dossier personnel. Ingenium les lit là, quand vous appuyez, et seulement elles.",
+"A model you made in Ollama keeps its instructions in its Modelfile: paste it, and they become a way of working.": "Un modèle que vous avez fait dans Ollama garde ses consignes dans son Modelfile : collez-le, et elles deviennent une façon de travailler.",
+"Ollama's own app keeps your chats in a file on this computer. Ingenium reads a copy of it, on your press, shows you what it found, and brings in only what you choose; Ollama's file is never changed. A model you made in Ollama keeps its instructions in its Modelfile: paste it, and they become a way of working.": "L’app d’Ollama garde vos discussions dans un fichier sur cet ordinateur. Ingenium en lit une copie, quand vous appuyez, vous montre ce qu’il a trouvé, et ne fait entrer que ce que vous choisissez ; le fichier d’Ollama n’est jamais modifié. Un modèle que vous avez fait dans Ollama garde ses consignes dans son Modelfile : collez-le, et elles deviennent une façon de travailler.",
+"From Ollama": "Depuis Ollama",
+"Ingenium is already bringing a folder up to date.": "Ingenium met déjà un dossier à jour.",
+"A model is needed to bring the summary up to date: get one on the Models page, or choose your connected model in Lector or Vocatio.": "Il faut un modèle pour mettre le résumé à jour : prenez-en un sur la page Modèles, ou choisissez votre modèle connecté dans Lector ou Vocatio.",
+"Nothing new to read: the summary is up to date.": "Rien de nouveau à lire : le résumé est à jour.",
+"stopped at your word": "arrêté à votre demande",
+"no model can be asked from here": "aucun modèle ne peut être interrogé d’ici",
+"This page cannot read exports.": "Cette page ne peut pas lire les exports.",
+"This page cannot read pasted conversations.": "Cette page ne peut pas lire les conversations collées.",
+"Only the Ingenium app on a computer can read Claude Code's sessions by itself. Here, choose the .jsonl files in the .claude/projects folder.": "Seule l’app Ingenium sur un ordinateur peut lire d’elle-même les sessions de Claude Code. Ici, choisissez les fichiers .jsonl du dossier .claude/projects.",
+"Looking for Claude Code's sessions on this computer…": "Recherche des sessions de Claude Code sur cet ordinateur…",
+"no Claude Code sessions were found in .claude/projects on this computer": "aucune session de Claude Code n’a été trouvée dans .claude/projects sur cet ordinateur",
+"a session could not be read": "une session n’a pas pu être lue",
+"Only the Ingenium app on a Mac or Windows computer can read Ollama's chats.": "Seule l’app Ingenium sur un Mac ou un ordinateur Windows peut lire les discussions d’Ollama.",
+"Looking for Ollama's chats on this computer…": "Recherche des discussions d’Ollama sur cet ordinateur…",
+"Ollama's chats could not be read": "Les discussions d’Ollama n’ont pas pu être lues",
+"Ollama's app is here, but holds no chats yet": "L’app d’Ollama est là, mais ne contient encore aucune discussion",
+"No SYSTEM instructions were found in what was pasted: paste the whole Modelfile.": "Aucune consigne SYSTEM n’a été trouvée dans ce qui a été collé : collez le Modelfile entier.",
+"Your first folder starts below.": "Votre premier dossier commence ci-dessous.",
+"Name the new folder below.": "Nommez le nouveau dossier ci-dessous.",
+"The folder is open below.": "Le dossier est ouvert ci-dessous.",
+"Your conversations and your ways of working from elsewhere, brought into Ingenium on this device.": "Vos conversations et vos façons de travailler venues d’ailleurs, amenées dans Ingenium sur cet appareil.",
+"no summary yet": "pas encore de résumé",
+"Z to A": "Z à A",
+"Every folder is read": "Tous les dossiers sont lus",
+"Every conversation in your folders is read. Press the label to see every folder.": "Toutes les conversations de vos dossiers sont lues. Appuyez sur l’étiquette pour voir tous les dossiers.",
+"The drawer: only the folders with conversations not read yet.": "Le tiroir : seulement les dossiers ayant des conversations pas encore lues.",
+"The drawer: every folder.": "Le tiroir : tous les dossiers.",
+"The drawer: used last.": "Le tiroir : par dernière utilisation.",
+"The drawer: a to z.": "Le tiroir : de A à Z.",
+"The drawer: z to a.": "Le tiroir : de Z à A.",
+"The drawer: newest.": "Le tiroir : les plus récents d’abord.",
+"The drawer: oldest.": "Le tiroir : les plus anciens d’abord.",
+"Showing only the folders with conversations not read yet. Press to show every folder.": "Seuls les dossiers ayant des conversations pas encore lues sont affichés. Appuyez pour afficher tous les dossiers.",
+"Show every folder": "Afficher tous les dossiers",
+"The folder's papers": "Les papiers du dossier",
+"Turn the wheel to flip through them all": "Tournez la molette pour les feuilleter tous",
+"How to bring it in": "Comment le faire entrer",
+"Its logo": "Son logo",
+"Choose a picture": "Choisir une image",
+"A picture of the logo, or a Mac app's icon file (.icns)": "Une image du logo, ou le fichier d’icône d’une app Mac (.icns)",
+"From the app's page": "Depuis la page de l’app",
+"The app's own page: Ingenium reads the logo it names": "La page propre à l’app : Ingenium lit le logo qu’elle nomme",
+"Its own logo again": "De nouveau son propre logo",
+"Or drop a picture or the app's page on its logo.": "Ou déposez une image ou la page de l’app sur son logo.",
+"That picture could not be read: choose another.": "Cette image n’a pas pu être lue : choisissez-en une autre.",
+"Choose a picture (PNG, JPEG, WebP, GIF, SVG, ICO or AVIF), a Mac app's icon file (.icns), or the app's own page.": "Choisissez une image (PNG, JPEG, WebP, GIF, SVG, ICO ou AVIF), le fichier d’icône d’une app Mac (.icns), ou la page propre à l’app.",
+"That picture is too large to keep as a logo: choose a smaller one.": "Cette image est trop grande pour être gardée comme logo : choisissez-en une plus petite.",
+"That page names no logo of its own.": "Cette page ne nomme aucun logo propre.",
+"That icon file holds no picture this page can read: choose a PNG of the icon.": "Ce fichier d’icône ne contient aucune image que cette page sait lire : choisissez un PNG de l’icône.",
+"The app's logo": "Le logo de l’app",
+"The app's logo: press it": "Le logo de l’app : appuyez dessus",
+"Linked to it": "Ce qui y est lié",
+"Open in Memory": "Ouvrir dans Mémoire",
+"Forget": "Oublier",
+"The fact, in your words": "Le fait, dans vos mots",
+"Keep it so": "Le garder ainsi",
+"Its notes brought up to date": "Ses notes mises à jour",
+"Its timeline": "Sa chronologie",
+"Update the ones I picked": "Mettre à jour ceux que j’ai choisis",
+"Bring your apps' folders up to date?": "Mettre à jour les dossiers de vos apps ?",
+"in Memory above": "dans Mémoire ci-dessus",
+"From a chat": "D’une discussion",
+"From its folder's decisions": "Des décisions de son dossier",
+"see them": "les voir",
+"untitled": "sans titre",
+"Its repository in Fabrica": "Son dépôt dans Fabrica",
+"All in one place": "Tout au même endroit",
+"Open in Fabrica": "Ouvrir dans Fabrica",
+"Open in Code": "Ouvrir dans Code",
+"Open in Adamas": "Ouvrir dans Adamas",
+"Open the folder": "Ouvrir le dossier",
+"Make its folder": "Créer son dossier",
+"Its repository": "Son dépôt",
+"Its releases": "Ses versions publiées",
+"Looking in Fabrica…": "Recherche dans Fabrica…",
+"Its folder, its repository, its releases and its conversations, together.": "Son dossier, son dépôt, ses versions publiées et ses conversations, ensemble.",
+"No summary yet: bring it up to date on the Folders page.": "Pas encore de résumé : mettez-le à jour sur la page Dossiers.",
+"No summary yet: bring it up to date on the Ingenia page.": "Pas encore de résumé : mettez-le à jour sur la page Ingenia.",
+"No release made yet: a release is a version Fabrica tags and ships.": "Aucune version publiée pour l’instant : une version publiée est une version que Fabrica étiquette et livre.",
+"A run failed": "Une exécution a échoué",
+"Adamas opens an app from Fabrica with its Open an app key.": "Adamas ouvre une app de Fabrica avec sa touche Ouvrir une app.",
+"Ingenium's own rules": "Les règles propres à Ingenium",
+"Press to read your own words": "Appuyez pour lire vos propres mots",
+"Press to fold your words away": "Appuyez pour replier vos mots",
+"Pages may grow": "Les pages peuvent grandir",
+"Fabrica, and every other page of Ingenium, is never limited to one page and its tabs. A page may have pages of its own beyond its main one, and more tabs and sections, wherever the work needs the room, as Fabrica does to reach full parity with GitHub. Nothing is squeezed onto one page. Each new page, tab or section keeps the app's design and template, and is made tastefully, to enhance the app and what it can do.": "Fabrica, comme toute autre page d’Ingenium, n’est jamais limitée à une seule page et à ses onglets. Une page peut avoir ses propres pages au-delà de la principale, et plus d’onglets et de sections, partout où le travail demande de la place, comme Fabrica le fait pour atteindre une parité complète avec GitHub. Rien n’est entassé sur une seule page. Chaque nouvelle page, chaque onglet ou section garde le design et le modèle de l’app, et est fait avec goût, pour enrichir l’app et ce qu’elle peut faire.",
+"No flat or plain surfaces": "Aucune surface plate ou nue",
+"Every surface of Ingenium is raised, layered or sunk with care, never flat or plain: every card, note, sheet, key and field has its depth (its edge, its light and its shadow, by day and by night), and every key lifts, sinks and sounds. A new page, card or sheet is made so from the start, and a flat one found is raised. Raised does not mean heavier or thicker: it keeps the app's own measured surfaces.": "Chaque surface d’Ingenium est relevée, étagée ou enfoncée avec soin, jamais plate ni nue : chaque carte, note, feuille, touche et champ a sa profondeur (son bord, sa lumière et son ombre, de jour comme de nuit), et chaque touche se lève, s’enfonce et sonne. Une nouvelle page, carte ou feuille est faite ainsi dès le départ, et une surface plate trouvée est relevée. Relevée ne veut pas dire plus lourde ni plus épaisse : elle garde les surfaces mesurées propres à l’app.",
+"An Ollama model's instructions": "Les consignes d’un modèle Ollama",
+"Name it": "Nommez-le",
+"The Modelfile": "Le Modelfile",
+"e.g. My Ingenium helper": "par exemple Mon assistant Ingenium",
+"Keep it as a way of working": "Le garder comme façon de travailler",
+"In your profile: a project": "Dans votre profil : un projet",
+"The language key now stands at the end of the top bar and shows the flag of the language in use. Press it to choose another language from a small panel with room for many more.": "La touche des langues se trouve désormais au bout de la barre du haut et montre le drapeau de la langue utilisée. Appuyez dessus pour choisir une autre langue dans un petit panneau qui a de la place pour bien d’autres.",
+"Ingenia's folders now read in your language: the drawer, each folder's notes and timeline, and what Ingenia says as it makes folders and brings their notes up to date.": "Les dossiers d’Ingenia se lisent désormais dans votre langue : le tiroir, les notes et la chronologie de chaque dossier, et ce qu’affiche Ingenia en créant des dossiers et en mettant leurs notes à jour.",
+"More of Ingenium reads in your language too: Schedae's filters and the headings of its days, the names of the papers, the headings of the chat lists, the Engine card and its keys, Memoria's plates and some keys of the browser.": "Une plus grande partie d’Ingenium se lit aussi dans votre langue : les filtres de Schedae et les titres de ses jours, les noms des papiers, les titres des listes de discussions, la carte Moteur et ses touches, les planches de Memoria et quelques touches du navigateur."
 },
 "g": {
 "Status: {1}. The app needs its engine once before models can run.": "Statut : {1}. L’app a besoin de son moteur une fois avant que les modèles puissent fonctionner.",
@@ -6350,7 +6591,10 @@
 "{1} Nothing needs doing yet. When you like, Clean the library frees old copies, and at 90 % old copies go on their own.": "{1} Rien à faire pour l’instant. Quand vous le voulez, Nettoyer la bibliothèque libère les anciennes copies, et à 90 % les anciennes copies partent d’elles-mêmes.",
 "{1} Nothing needs doing yet. When you like, Clean the library frees old copies.": "{1} Rien à faire pour l’instant. Quand vous le voulez, Nettoyer la bibliothèque libère les anciennes copies.",
 "What you asked Ingenium to remember. It goes with every conversation, to any model, so it knows these things. Say {1} in a message, or press the bookmark under one of yours.": "Ce que vous avez demandé à Ingenium de retenir. Cela accompagne chaque conversation, vers n’importe quel modèle, pour qu’il sache ces choses. Dites {1} dans un message, ou appuyez sur le marque-page sous l’un des vôtres.",
-"{1} your password and your ten words. One more, kept somewhere else, makes being locked out very unlikely.": "{1} votre mot de passe et vos dix mots. Un moyen de plus, gardé ailleurs, rend une perte d’accès très peu probable."
+"{1} your password and your ten words. One more, kept somewhere else, makes being locked out very unlikely.": "{1} votre mot de passe et vos dix mots. Un moyen de plus, gardé ailleurs, rend une perte d’accès très peu probable.",
+"Used {n} facts Ingenium knows: {1}": "A utilisé {n} faits connus d’Ingenium : {1}",
+"Used {n} fact Ingenium knows: {1}": "A utilisé {n} fait connu d’Ingenium : {1}",
+"A model you made in Ollama keeps its instructions in its Modelfile. In a terminal, {1} followed by the model's name prints it. Paste it here: its instructions become a way of working, which any conversation can switch on with the + key, and a folder can carry.": "Un modèle que vous avez fait dans Ollama garde ses consignes dans son Modelfile. Dans un terminal, {1} suivi du nom du modèle l’affiche. Collez-le ici : ses consignes deviennent une façon de travailler, que n’importe quelle conversation peut activer avec la touche +, et qu’un dossier peut porter."
 },
 "p": [
 [
@@ -9368,6 +9612,570 @@
 [
 "{#}. {w}: away.",
 "{#}. {w} : absent."
+],
+[
+"Filters on: {#1} of {#2} notes shown",
+"Filtres actifs : {#1} sur {#2} notes affichées"
+],
+[
+"Paper: {s}",
+"Papier : {s}"
+],
+[
+"Unload {w}",
+"Décharger {w}"
+],
+[
+"It answers from {w}; this device keeps its memory free.",
+"Il répond depuis {w} ; cet appareil garde sa mémoire libre."
+],
+[
+"It could not load: {w}",
+"Il n’a pas pu se charger : {w}"
+],
+[
+"Loaded and ready, for every page. Its file is about {n1} GB of this device's {n2} GB.",
+"Chargé et prêt, pour chaque page. Son fichier occupe environ {n1} Go des {n2} Go de cet appareil."
+],
+[
+"Loaded for a page's work; {s} is the app's model.",
+"Chargé pour le travail d’une page ; {s} est le modèle de l’app."
+],
+[
+"Loaded for a page's work; {s} is the app's model. Its file is about {n1} GB of this device's {n2} GB.",
+"Chargé pour le travail d’une page ; {s} est le modèle de l’app. Son fichier occupe environ {n1} Go des {n2} Go de cet appareil."
+],
+[
+"Pages load {s} when they need it, or press Load.",
+"Les pages chargent {s} quand elles en ont besoin, ou appuyez sur Charger."
+],
+[
+"Stopped: {s}.",
+"Arrêté : {s}."
+],
+[
+"Stops the model now: it is writing for {s}",
+"Arrête le modèle maintenant : il écrit pour {s}"
+],
+[
+"Writing now: {s}.",
+"En cours d’écriture : {s}."
+],
+[
+"A new fact about {s}",
+"Un nouveau fait sur {s}"
+],
+[
+"Plate {w}",
+"Planche {w}"
+],
+[
+"Show every star ({#})",
+"Afficher toutes les étoiles ({#})"
+],
+[
+"Star {#} · {s}",
+"Étoile {#} · {s}"
+],
+[
+"Star {#}: {w}",
+"Étoile {#} : {w}"
+],
+[
+"Used in {#} chat this week.",
+"Utilisé dans {#} discussion cette semaine."
+],
+[
+"Used in {#} chats this week.",
+"Utilisé dans {#} discussions cette semaine."
+],
+[
+"New conversations wait in these folders. {s} can read them and write each folder's notes, one at a time. Nothing is written until you say so; tick the ones you want.",
+"De nouvelles conversations attendent dans ces dossiers. {s} peut les lire et rédiger les notes de chaque dossier, un à la fois. Rien n’est écrit avant votre accord ; cochez ceux que vous voulez."
+],
+[
+"New conversations wait in this folder. {s} can read them and write each folder's notes, one at a time. Nothing is written until you say so; tick the ones you want.",
+"De nouvelles conversations attendent dans ce dossier. {s} peut les lire et rédiger les notes de chaque dossier, un à la fois. Rien n’est écrit avant votre accord ; cochez ceux que vous voulez."
+],
+[
+"Nothing yet. Add what is true of {w} in your own words; Ingenium also suggests what it learns from this folder and from Fabrica, and asks you first.",
+"Rien pour l’instant. Ajoutez ce qui est vrai pour {w} dans vos propres mots ; Ingenium propose aussi ce qu’il apprend de ce dossier et de Fabrica, et vous demande d’abord."
+],
+[
+"{s} is reading its new conversations and writing the folder's notes. The notes as they were are kept, and the folder offers Undo.",
+"{s} lit les nouvelles conversations et rédige les notes du dossier. Les notes telles qu’elles étaient sont gardées, et le dossier propose Annuler."
+],
+[
+"Fabrica keeps no app named {w} yet. Bring its files into Fabrica, or open it in Code from Fabrica, and its repository shows here.",
+"Fabrica ne garde encore aucune app nommée {w}. Faites entrer ses fichiers dans Fabrica, ou ouvrez-la dans Code depuis Fabrica, et son dépôt s’affiche ici."
+],
+[
+"{n} folders made. No conversation could be sorted by its words: move them by hand under Not sorted yet.",
+"{n} dossiers créés. Aucune conversation n’a pu être triée d’après ses mots : déplacez-les à la main sous Pas encore triées."
+],
+[
+"{n} folder made. No conversation could be sorted by its words: move them by hand under Not sorted yet.",
+"{n} dossier créé. Aucune conversation n’a pu être triée d’après ses mots : déplacez-les à la main sous Pas encore triées."
+],
+[
+"No folder for {w} yet. Make one, and its notes go with every conversation and Code session on it.",
+"Pas encore de dossier pour {w}. Créez-en un, et ses notes accompagneront chaque conversation et chaque session Code qui y travaille."
+],
+[
+"No folder not read yet matches {q}. Clear the left pull, or press the label to see every folder.",
+"Aucun dossier à lire pour la recherche {q}. Videz la poignée de gauche, ou appuyez sur l’étiquette pour voir tous les dossiers."
+],
+[
+"Built in at your word. They go with every conversation in this folder, after How I work on {w}.",
+"Intégrées à votre demande. Elles accompagnent chaque conversation de ce dossier, après Comment je travaille sur {w}."
+],
+[
+"All of {w}: its folder, its repository, its releases and its conversations, in one place",
+"Tout {w} : son dossier, son dépôt, ses versions publiées et ses conversations, au même endroit"
+],
+[
+"{w} wears its own logo now: on its folder in the drawer, its card and its cover.",
+"{w} porte désormais son propre logo : sur son dossier dans le tiroir, sa carte et sa couverture."
+],
+[
+"Kept as a way of working: {w}. Switch it on in any conversation with the + key.",
+"Gardé comme façon de travailler : {w}. Activez-la dans n’importe quelle conversation avec la touche +."
+],
+[
+"{w}: its folder's notes go with this session. Press for all of it in one place.",
+"{w} : les notes de son dossier accompagnent cette session. Appuyez pour tout voir au même endroit."
+],
+[
+"{w}: {n1} conversations · summary of {d}, {n2} not read yet. Opens the folder.",
+"{w} : {n1} conversations · résumé du {d}, {n2} à lire. Ouvre le dossier."
+],
+[
+"{w}: {n1} conversation · summary of {d}, {n2} not read yet. Opens the folder.",
+"{w} : {n1} conversation · résumé du {d}, {n2} à lire. Ouvre le dossier."
+],
+[
+"Brought up to date {d} with {w}. Every conversation in this folder is read.",
+"Mis à jour le {d} avec {w}. Toutes les conversations de ce dossier sont lues."
+],
+[
+"No folder for {w} yet: make one, and its notes go with every session on it.",
+"Pas encore de dossier pour {w} : créez-en un, et ses notes accompagneront chaque session qui y travaille."
+],
+[
+"Brought up to date by itself {d}, while you were away from the keyboard.",
+"Mis à jour automatiquement le {d}, pendant que vous étiez loin du clavier."
+],
+[
+"It could not be finished: {s} ({n} conversations were read and kept.)",
+"Cela n’a pas pu être terminé : {s} ({n} conversations ont été lues et gardées.)"
+],
+[
+"Ollama's app keeps no chats on this computer (Ingenium looked in {w})",
+"L’app d’Ollama ne garde aucune discussion sur cet ordinateur (Ingenium a cherché dans {w})"
+],
+[
+"A folder for {w} is made: its notes go with every Code session on it.",
+"Un dossier pour {w} est créé : ses notes accompagnent chaque session Code qui y travaille."
+],
+[
+"It could not be finished: {s} ({n} conversation were read and kept.)",
+"Cela n’a pas pu être terminé : {s} ({n} conversation a été lue et gardée.)"
+],
+[
+"Brought up to date {d}. Every conversation in this folder is read.",
+"Mis à jour le {d}. Toutes les conversations de ce dossier sont lues."
+],
+[
+"Keep the ones that are right, in How I work on {w}; drop the rest.",
+"Gardez celles qui sont justes, dans Comment je travaille sur {w} ; écartez le reste."
+],
+[
+"Brought up to date {d} with {w}. {n} conversations not read yet.",
+"Mis à jour le {d} avec {w}. {n} conversations pas encore lues."
+],
+[
+"Brought up to date {d} with {w}. {n} conversation not read yet.",
+"Mis à jour le {d} avec {w}. {n} conversation pas encore lue."
+],
+[
+"The summary of {w} is up to date: {n} conversations read, once.",
+"Le résumé du dossier {w} est à jour : {n} conversations lues, une seule fois."
+],
+[
+"Disagrees with what you said: {q}. Keep it only if it is right.",
+"Contredit ce que vous avez dit : {q}. Gardez-le seulement s’il est juste."
+],
+[
+"The summary of {w} is up to date: {n} conversation read, once.",
+"Le résumé du dossier {w} est à jour : {n} conversation lue, une seule fois."
+],
+[
+"A new conversation in {w}: it starts from the folder's notes.",
+"Une nouvelle conversation dans {w} : elle part des notes du dossier."
+],
+[
+"No folder matches {q}. Clear the left pull to see them all.",
+"Aucun dossier pour la recherche {q}. Videz la poignée de gauche pour les voir tous."
+],
+[
+"{w}: {n} conversations · no summary yet. Opens the folder.",
+"{w} : {n} conversations · pas encore de résumé. Ouvre le dossier."
+],
+[
+"{w}: {n} conversations · summary of {d}. Opens the folder.",
+"{w} : {n} conversations · résumé du {d}. Ouvre le dossier."
+],
+[
+"{w}: {n} conversation · no summary yet. Opens the folder.",
+"{w} : {n} conversation · pas encore de résumé. Ouvre le dossier."
+],
+[
+"{w}: {n} conversation · summary of {d}. Opens the folder.",
+"{w} : {n} conversation · résumé du {d}. Ouvre le dossier."
+],
+[
+"Brought up to date {d}. {n} conversations not read yet.",
+"Mis à jour le {d}. {n} conversations pas encore lues."
+],
+[
+"Brought up to date {d}. {n} conversation not read yet.",
+"Mis à jour le {d}. {n} conversation pas encore lue."
+],
+[
+"Folder made for {w1}. {n} conversations sorted: {w2}.",
+"Dossier créé pour {w1}. {n} conversations triées : {w2}."
+],
+[
+"Folder made for {w1}. {n} conversation sorted: {w2}.",
+"Dossier créé pour {w1}. {n} conversation triée : {w2}."
+],
+[
+"{n1} of {n2} not read yet, used last, the first six",
+"{n1} sur {n2} à lire, par dernière utilisation, les six premiers"
+],
+[
+"The order of the folders: {s}. Press for the next.",
+"L’ordre des dossiers : {s}. Appuyez pour le suivant."
+],
+[
+"{n1} folders made. {n2} conversations sorted: {w}.",
+"{n1} dossiers créés. {n2} conversations triées : {w}."
+],
+[
+"{n1} folder made. {n2} conversations sorted: {w}.",
+"{n1} dossier créé. {n2} conversations triées : {w}."
+],
+[
+"{n1} folders made. {n2} conversation sorted: {w}.",
+"{n1} dossiers créés. {n2} conversation triée : {w}."
+],
+[
+"{n1} of {n2} not read yet, a to z, the first six",
+"{n1} sur {n2} à lire, de A à Z, les six premiers"
+],
+[
+"{n1} of {n2} not read yet, z to a, the first six",
+"{n1} sur {n2} à lire, de Z à A, les six premiers"
+],
+[
+"{n1} of {n2} not read yet, newest, the first six",
+"{n1} sur {n2} à lire, les plus récents d’abord, les six premiers"
+],
+[
+"{n1} of {n2} not read yet, oldest, the first six",
+"{n1} sur {n2} à lire, les plus anciens d’abord, les six premiers"
+],
+[
+"{n1} folder made. {n2} conversation sorted: {w}.",
+"{n1} dossier créé. {n2} conversation triée : {w}."
+],
+[
+"Reading part {n1} of {n2} ({n3} conversations)…",
+"Lecture de la partie {n1} sur {n2} ({n3} conversations)…"
+],
+[
+"Reading part {n1} of {n2} ({n3} conversation)…",
+"Lecture de la partie {n1} sur {n2} ({n3} conversation)…"
+],
+[
+"A conversation could not be started: {s}",
+"Une conversation n’a pas pu être commencée : {s}"
+],
+[
+"{n1} of {n2} not read yet, used last",
+"{n1} sur {n2} à lire, par dernière utilisation"
+],
+[
+"{n1} of {n2} not read yet match {q}",
+"{n1} sur {n2} à lire pour la recherche {q}"
+],
+[
+"Kept for every conversation in {w}.",
+"Gardé pour chaque conversation du dossier {w}."
+],
+[
+"Nothing Ingenium knows matches {q}.",
+"Rien de ce que sait Ingenium ne correspond à {q}."
+],
+[
+"Writing {w}'s folder ({n1} of {n2})",
+"Rédaction du dossier de l’app {w} ({n1} sur {n2})"
+],
+[
+"{n} folders, a to z, the first six",
+"{n} dossiers, de A à Z, les six premiers"
+],
+[
+"{n} folders, z to a, the first six",
+"{n} dossiers, de Z à A, les six premiers"
+],
+[
+"{n} folders, newest, the first six",
+"{n} dossiers, les plus récents d’abord, les six premiers"
+],
+[
+"{n} folders, oldest, the first six",
+"{n} dossiers, les plus anciens d’abord, les six premiers"
+],
+[
+"{n1} of {n2} not read yet, a to z",
+"{n1} sur {n2} à lire, de A à Z"
+],
+[
+"{n1} of {n2} not read yet, z to a",
+"{n1} sur {n2} à lire, de Z à A"
+],
+[
+"{n1} of {n2} not read yet, newest",
+"{n1} sur {n2} à lire, les plus récents d’abord"
+],
+[
+"{n1} of {n2} not read yet, oldest",
+"{n1} sur {n2} à lire, les plus anciens d’abord"
+],
+[
+"{n} conversation · no summary yet",
+"{n} conversation · pas encore de résumé"
+],
+[
+"Puts back the logo {w} had before",
+"Remet le logo que l’app {w} avait avant"
+],
+[
+"summary of {d}, {n} not read yet",
+"résumé du {d}, {n} à lire"
+],
+[
+"A fact about {w}, in your words",
+"Un fait sur {w}, dans vos mots"
+],
+[
+"{n} folders, the six used last",
+"{n} dossiers, les six utilisés en dernier"
+],
+[
+"{n} conversations sorted: {w}.",
+"{n} conversations triées : {w}."
+],
+[
+"Reading {n} chats from Ollama…",
+"Lecture de {n} discussions d’Ollama…"
+],
+[
+"None not read yet matches {q}",
+"Aucun dossier à lire pour la recherche {q}"
+],
+[
+"{n} conversation sorted: {w}.",
+"{n} conversation triée : {w}."
+],
+[
+"Reading {n} chat from Ollama…",
+"Lecture de {n} discussion d’Ollama…"
+],
+[
+"It could not be finished: {s}",
+"Cela n’a pas pu être terminé : {s}"
+],
+[
+"{w} wears its own logo again.",
+"{w} porte de nouveau son propre logo."
+],
+[
+"They could not be read: {s}",
+"Elles n’ont pas pu être lues : {s}"
+],
+[
+"Looking for {w} in Fabrica…",
+"Recherche de l’app {w} dans Fabrica…"
+],
+[
+"Reading {n} conversations…",
+"Lecture de {n} conversations…"
+],
+[
+"Bring it up to date ({n})",
+"Le mettre à jour ({n})"
+],
+[
+"Reading {n} conversation…",
+"Lecture de {n} conversation…"
+],
+[
+"{n1} of {n2} match {q}",
+"{n1} sur {n2} pour la recherche {q}"
+],
+[
+"{n} folder, used last",
+"{n} dossier, par dernière utilisation"
+],
+[
+"No folder matches {q}",
+"Aucun dossier pour la recherche {q}"
+],
+[
+"Reading {n} sessions…",
+"Lecture de {n} sessions…"
+],
+[
+"{w}: all in one place",
+"{w} : tout au même endroit"
+],
+[
+"Open the drawer: {s}",
+"Ouvrir le tiroir : {s}"
+],
+[
+"Shut the drawer: {s}",
+"Fermer le tiroir : {s}"
+],
+[
+"Not sorted yet ({n})",
+"Pas encore triées ({n})"
+],
+[
+"Folder made for {w}.",
+"Dossier créé pour {w}."
+],
+[
+"In your profile: {w}",
+"Dans votre profil : {w}"
+],
+[
+"Reading {n} session…",
+"Lecture de {n} session…"
+],
+[
+"{w}'s logo: press it",
+"Le logo de l’app {w} : appuyez dessus"
+],
+[
+"Writing {w}'s folder",
+"Rédaction du dossier de l’app {w}"
+],
+[
+"{n} folders, a to z",
+"{n} dossiers, de A à Z"
+],
+[
+"{n} folders, z to a",
+"{n} dossiers, de Z à A"
+],
+[
+"{n} folders, newest",
+"{n} dossiers, les plus récents d’abord"
+],
+[
+"{n} folders, oldest",
+"{n} dossiers, les plus anciens d’abord"
+],
+[
+"Conversations ({n})",
+"Conversations ({n})"
+],
+[
+"{n} folder, a to z",
+"{n} dossier, de A à Z"
+],
+[
+"{n} folder, z to a",
+"{n} dossier, de Z à A"
+],
+[
+"{n} folder, newest",
+"{n} dossier, les plus récents d’abord"
+],
+[
+"{n} folder, oldest",
+"{n} dossier, les plus anciens d’abord"
+],
+[
+"{w} is open below.",
+"Le dossier {w} est ouvert ci-dessous."
+],
+[
+"{n} conversations",
+"{n} conversations"
+],
+[
+"How I work on {w}",
+"Comment je travaille sur {w}"
+],
+[
+"Conversation: {w}",
+"Conversation : {w}"
+],
+[
+"{n} conversation",
+"{n} conversation"
+],
+[
+"From Ollama: {w}",
+"Depuis Ollama : {w}"
+],
+[
+"Your words: {q}",
+"Vos mots : {q}"
+],
+[
+"summary of {d}",
+"résumé du {d}"
+],
+[
+"its parts: {w}",
+"ses parties : {w}"
+],
+[
+"{w}: its logo",
+"{w} : son logo"
+],
+[
+"Fabrica: {w}",
+"Fabrica : {w}"
+],
+[
+"{n} folders",
+"{n} dossiers"
+],
+[
+"{n} folder",
+"{n} dossier"
+],
+[
+"Add to {s}",
+"Ajouter à {s}"
+],
+[
+"{w}'s logo",
+"Le logo de l’app {w}"
+],
+[
+"Kept: {w}",
+"Gardé : {w}"
+],
+[
+"{n} new",
+"{n} nouvelles"
 ]
 ],
 "elide": [

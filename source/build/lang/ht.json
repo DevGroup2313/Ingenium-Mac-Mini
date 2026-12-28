@@ -6309,7 +6309,248 @@
 "Home's third and fourth steps now read whole in each of the eight languages.": "Twazyèm ak katriyèm etap Akèy la li nèt kounye a nan chak nan uit lang yo.",
 "In Troubleshoot, the line that lists your computers in your order now reads whole in each of the eight languages.": "Nan Depanaj, liy ki bay lis òdinatè ou yo nan lòd ou a li an antye kounye a nan chak nan uit lang yo.",
 "While Opes's astrolabe is only looked at, it draws fewer pictures each second, 20 to 24 against 30, so your computer works less; under the pointer, in a press or a drag, and while a part still turns, it draws 30 as before.": "Pandan w ap gade astwolab Opes la sèlman, li desine mwens imaj chak segonn, 20 a 24 olye de 30, kidonk òdinatè ou travay mwens; anba kurseur la, lè w peze oswa trennen, epi pandan yon pyès toujou ap vire, li desine 30 tankou anvan.",
-"On a large display, Mentes's head now spans the whole page, as the heads of the other pages do, by Day and by Night.": "Sou yon gwo ekran, antèt Mentes la kouvri tout paj la kounye a, menm jan ak antèt lòt paj yo, nan Jou kou nan Lannwit."
+"On a large display, Mentes's head now spans the whole page, as the heads of the other pages do, by Day and by Night.": "Sou yon gwo ekran, antèt Mentes la kouvri tout paj la kounye a, menm jan ak antèt lòt paj yo, nan Jou kou nan Lannwit.",
+"All notes": "Tout nòt yo",
+"Any time": "Nenpòt ki lè",
+"Back to the filters": "Retounen nan filt yo",
+"Close the filters": "Fèmen filt yo",
+"Earlier this month": "Pi bonè mwa sa a",
+"Earlier this week": "Pi bonè semèn sa a",
+"Every paper": "Tout papye yo",
+"Filter notes": "Filtre nòt yo",
+"Filter the notes": "Filtre nòt yo",
+"Filter the notes: when, which, paper, order": "Filtre nòt yo: kilè, kiyès, papye, lòd",
+"Newest first": "Pi nouvo yo an premye",
+"Oldest first": "Pi ansyen yo an premye",
+"Older": "Pi ansyen",
+"Order": "Lòd",
+"Paper": "Papye",
+"Pinned": "Tache",
+"Put away": "Ranje",
+"Search notes…": "Chèche nan nòt yo…",
+"The date on each note": "Dat la sou chak nòt",
+"The days as headings": "Jou yo kòm tit",
+"This month": "Mwa sa a",
+"This week": "Semèn sa a",
+"When": "Kilè",
+"Which": "Kiyès",
+"Previous 7 days": "7 dènye jou yo",
+"Previous 30 days": "30 dènye jou yo",
+"Lavender": "Lavann",
+"Vellum": "Pachemen",
+"Antique gold": "Lò ansyen",
+"Mist": "Bwouya",
+"Midnight": "Minwi",
+"Rose quartz": "Kwats wòz",
+"Garnet": "Grena",
+"Moss": "Limon",
+"Bronze": "Bwonz",
+"Unload": "Dechaje",
+"Unload the model": "Dechaje modèl la",
+"Stop writing": "Sispann ekri",
+"Choose a model below.": "Chwazi yon modèl anba a.",
+"Close the engine panel": "Fèmen panno Motè a",
+"Every page writes with it": "Chak paj ekri avè l",
+"Loading into this device's memory…": "Ap chaje nan memwa aparèy sa a…",
+"No model is ready on this device yet. Mentes brings one in.": "Poko gen modèl ki pare sou aparèy sa a. Mentes pote youn.",
+"No model loaded": "Pa gen modèl ki chaje",
+"Nothing was being written.": "Pa t gen anyen k ap ekri.",
+"Running": "Ap mache",
+"Writing": "Ap ekri",
+"Resting": "An repo",
+"Lent": "Prete",
+"Stopped": "Kanpe",
+"Its model": "Modèl li",
+"It could not load. Try Load again, or another model.": "Li pa t ka chaje. Eseye Chaje ankò, oswa yon lòt modèl.",
+"Loaded and ready, for every page.": "Chaje epi pare, pou chak paj.",
+"The model is not writing anything now": "Modèl la pa p ekri anyen kounye a",
+"The engine and its model": "Motè a ak modèl li",
+"the model": "modèl la",
+"your model": "modèl ou",
+"a reply": "yon repons",
+"Ingenia, bringing an app's folder up to date": "Ingenia, k ap mete dosye yon aplikasyon ajou",
+"Memory, noting a chat": "Memwa a, k ap note yon chat",
+"A chat": "Yon chat",
+"A memory": "Yon souvni",
+"Fabrica says": "Fabrica di",
+"Found on every plate": "Jwenn sou chak planch",
+"It learned": "Li aprann",
+"Its folder says": "Dosye li di",
+"Nothing found": "Pa jwenn anyen",
+"Nothing on any plate holds those words.": "Pa gen okenn planch ki gen mo sa yo.",
+"Show fewer": "Montre mwens",
+"Something Ingenium should know about you": "Yon bagay Ingenium ta dwe konnen sou ou",
+"The back of the plate": "Do planch lan",
+"These two disagree. Which is right?": "De sa yo pa dakò. Kilès ki gen rezon?",
+"Use it again": "Sèvi avè l ankò",
+"What was found": "Sa yo jwenn",
+"Open it in From your chats": "Louvri l nan chanm Nan chat ou yo",
+"Your words stay; the other is let go.": "Mo ou yo rete; lòt la ale.",
+"Wisteria": "Glisin",
+"Aubergine": "Berejèn",
+"Hydrangea": "Ortansya",
+"Twilight": "Labrin",
+"Orchid": "Òkide",
+"Mulberry": "Mûre",
+"Heather": "Briyè",
+"Dusk": "Solèy kouche",
+"White": "Blan",
+"Light grey": "Gri pal",
+"Dark grey": "Gri fonse",
+"Black": "Nwa",
+"Moonstone": "Pyè lalin",
+"Pewter": "Eten",
+"Graphite": "Grafit",
+"Customise": "Pèsonalize",
+"Add to the reading list": "Ajoute nan lis lekti a",
+"Open in your own browser": "Louvri nan pwòp navigatè ou",
+"Not this": "Pa sa a",
+"Keep mine": "Kenbe pa m nan",
+"Keep the new one": "Kenbe nouvo a",
+"Back to the plate": "Retounen nan planch lan",
+"Keep all that agree": "Kenbe tout sa ki dakò yo",
+"Bring my folders up to date by themselves while I am away": "Mete dosye m yo ajou poukont yo pandan mwen pa la",
+"That fact is already on this plate.": "Fè sa a deja sou planch sa a.",
+"The new fact is kept in place of yours.": "Yo kenbe nouvo fè a nan plas pa w la.",
+"Metal": "Metal",
+"Logo": "Logo",
+"Where you are": "Kote ou ye",
+"Back to all your folders": "Retounen nan tout dosye ou yo",
+"The folder's new name": "Nouvo non dosye a",
+"Keep the name": "Kenbe non sa a",
+"Start a conversation in this folder": "Kòmanse yon konvèsasyon nan dosye sa a",
+"No summary yet. Ingenium reads the conversations in this folder once, and writes where things stand: what is done, the decisions, and what is open.": "Poko gen rezime. Ingenium li konvèsasyon ki nan dosye sa a yon sèl fwa, epi li ekri kote bagay yo ye: sa ki fèt, desizyon yo, ak sa ki rete louvri.",
+"Seen in the conversations: how you like to work": "Sa ki parèt nan konvèsasyon yo: kijan ou renmen travay",
+"Drop": "Jete",
+"In your own words. It goes with every conversation in this folder, after How I work on every app.": "Nan pwòp mo pa w. Li ale ak chak konvèsasyon nan dosye sa a, apre Kijan mwen travay, sou chak aplikasyon.",
+"Kept by Ingenium when the summary is brought up to date; change or remove any.": "Ingenium kenbe yo lè yo mete rezime a ajou; ou ka chanje oswa retire nenpòt nan yo.",
+"Decisions so far": "Desizyon jiskaprezan",
+"Open next": "Sa pou fè apre",
+"Add one": "Ajoute youn",
+"None yet.": "Poko genyen.",
+"Decisions": "Desizyon",
+"Open one to carry on: it starts from this folder's notes.": "Louvri youn pou kontinye: li kòmanse ak nòt dosye sa a.",
+"None yet. Bring in your work on the Folders page, or start one here.": "Poko genyen. Pote travay ou sou paj Dosye yo, oswa kòmanse youn isit la.",
+"None yet. Bring in your work on the Ingenia page, or start one here.": "Poko genyen. Pote travay ou sou paj Ingenia a, oswa kòmanse youn isit la.",
+"A conversation that uses these words most is sorted into this folder: its name, and the names of its parts.": "Yon konvèsasyon ki sèvi ak mo sa yo plis ale nan dosye sa a: non li, ak non pati li yo.",
+"Another word, e.g. a part's name": "Yon lòt mo, pa egzanp non yon pati",
+"Another word that marks this folder": "Yon lòt mo ki make dosye sa a",
+"Its files and instructions": "Fichye li yo ak enstriksyon li yo",
+"The project's window could not be opened.": "Fenèt pwojè a pa t ka louvri.",
+"Make the folder": "Fè dosye a",
+"The app's name": "Non aplikasyon an",
+"The new app's name": "Non nouvo aplikasyon an",
+"Tick at least one app.": "Make omwen yon aplikasyon.",
+"In your app library": "Nan bibliyotèk aplikasyon ou",
+"Read by Lector": "Lector li l",
+"a project": "yon pwojè",
+"Carried over": "Pote soti lòt kote",
+"Move it to a folder": "Deplase l nan yon dosye",
+"sorted by its words": "klase dapre mo li yo",
+"A conversation": "Yon konvèsasyon",
+"Read the sessions on this computer": "Li sesyon yo sou òdinatè sa a",
+"Read Ollama's chats on this computer": "Li chat Ollama yo sou òdinatè sa a",
+"Kept: it goes with every conversation in a folder.": "Kenbe: li ale ak chak konvèsasyon nan yon dosye.",
+"Claude Code keeps each session in the .claude folder of your home folder. Ingenium reads them there, on your press, and only them.": "Claude Code kenbe chak sesyon nan dosye .claude ki nan dosye pèsonèl ou. Ingenium li yo la, lè ou peze, e se yo sèlman li li.",
+"A model you made in Ollama keeps its instructions in its Modelfile: paste it, and they become a way of working.": "Yon modèl ou fè nan Ollama kenbe enstriksyon li yo nan Modelfile li: kole l, epi yo tounen yon fason pou travay.",
+"Ollama's own app keeps your chats in a file on this computer. Ingenium reads a copy of it, on your press, shows you what it found, and brings in only what you choose; Ollama's file is never changed. A model you made in Ollama keeps its instructions in its Modelfile: paste it, and they become a way of working.": "Aplikasyon Ollama a kenbe chat ou yo nan yon fichye sou òdinatè sa a. Ingenium li yon kopi li, lè ou peze, li montre w sa li jwenn, epi li pote sèlman sa ou chwazi; yo pa janm chanje fichye Ollama a. Yon modèl ou fè nan Ollama kenbe enstriksyon li yo nan Modelfile li: kole l, epi yo tounen yon fason pou travay.",
+"From Ollama": "Soti nan Ollama",
+"Ingenium is already bringing a folder up to date.": "Ingenium deja ap mete yon dosye ajou.",
+"A model is needed to bring the summary up to date: get one on the Models page, or choose your connected model in Lector or Vocatio.": "Fòk gen yon modèl pou mete rezime a ajou: pran youn sou paj Modèl yo, oswa chwazi modèl ou konekte a nan Lector oswa Vocatio.",
+"Nothing new to read: the summary is up to date.": "Pa gen anyen nouvo pou li: rezime a ajou.",
+"stopped at your word": "kanpe sou demann ou",
+"no model can be asked from here": "pa gen modèl ou ka mande anyen isit la",
+"This page cannot read exports.": "Paj sa a pa ka li ekspòtasyon.",
+"This page cannot read pasted conversations.": "Paj sa a pa ka li konvèsasyon ki kole.",
+"Only the Ingenium app on a computer can read Claude Code's sessions by itself. Here, choose the .jsonl files in the .claude/projects folder.": "Se sèlman aplikasyon Ingenium sou yon òdinatè ki ka li sesyon Claude Code yo pou kont li. Isit la, chwazi fichye .jsonl ki nan dosye .claude/projects la.",
+"Looking for Claude Code's sessions on this computer…": "Ap chèche sesyon Claude Code yo sou òdinatè sa a…",
+"no Claude Code sessions were found in .claude/projects on this computer": "yo pa jwenn okenn sesyon Claude Code nan .claude/projects sou òdinatè sa a",
+"a session could not be read": "yo pa t ka li yon sesyon",
+"Only the Ingenium app on a Mac or Windows computer can read Ollama's chats.": "Se sèlman aplikasyon Ingenium sou yon Mac oswa yon òdinatè Windows ki ka li chat Ollama yo.",
+"Looking for Ollama's chats on this computer…": "Ap chèche chat Ollama yo sou òdinatè sa a…",
+"Ollama's chats could not be read": "Yo pa t ka li chat Ollama yo",
+"Ollama's app is here, but holds no chats yet": "Aplikasyon Ollama a la, men li poko gen okenn chat",
+"No SYSTEM instructions were found in what was pasted: paste the whole Modelfile.": "Yo pa jwenn okenn enstriksyon SYSTEM nan sa ou kole a: kole tout Modelfile la.",
+"Your first folder starts below.": "Premye dosye ou kòmanse anba a.",
+"Name the new folder below.": "Bay nouvo dosye a non anba a.",
+"The folder is open below.": "Dosye a louvri anba a.",
+"Your conversations and your ways of working from elsewhere, brought into Ingenium on this device.": "Konvèsasyon ou yo ak fason ou travay ki soti lòt kote, ou mennen yo nan Ingenium sou aparèy sa a.",
+"no summary yet": "poko gen rezime",
+"Z to A": "Z rive A",
+"Every folder is read": "Tout dosye yo li",
+"Every conversation in your folders is read. Press the label to see every folder.": "Tout konvèsasyon ki nan dosye ou yo li. Peze etikèt la pou wè tout dosye yo.",
+"The drawer: only the folders with conversations not read yet.": "Tiwa a: sèlman dosye ki gen konvèsasyon ou poko li.",
+"The drawer: every folder.": "Tiwa a: tout dosye yo.",
+"The drawer: used last.": "Tiwa a: dapre dènye fwa yo sèvi.",
+"The drawer: a to z.": "Tiwa a: soti A rive Z.",
+"The drawer: z to a.": "Tiwa a: soti Z rive A.",
+"The drawer: newest.": "Tiwa a: pi nouvo yo an premye.",
+"The drawer: oldest.": "Tiwa a: pi ansyen yo an premye.",
+"Showing only the folders with conversations not read yet. Press to show every folder.": "Se sèlman dosye ki gen konvèsasyon ou poko li ki parèt. Peze pou montre tout dosye yo.",
+"Show every folder": "Montre tout dosye yo",
+"The folder's papers": "Papye dosye a",
+"Turn the wheel to flip through them all": "Vire wou a pou w fè yo tout pase",
+"How to bring it in": "Kijan pou pote l",
+"Its logo": "Logo li",
+"Choose a picture": "Chwazi yon foto",
+"A picture of the logo, or a Mac app's icon file (.icns)": "Yon foto logo a, oswa fichye ikòn yon aplikasyon Mac (.icns)",
+"From the app's page": "Soti nan paj aplikasyon an",
+"The app's own page: Ingenium reads the logo it names": "Pwòp paj aplikasyon an: Ingenium li logo li nonmen an",
+"Its own logo again": "Pwòp logo li ankò",
+"Or drop a picture or the app's page on its logo.": "Oswa depoze yon foto oswa paj aplikasyon an sou logo li.",
+"That picture could not be read: choose another.": "Yo pa t ka li foto sa a: chwazi yon lòt.",
+"Choose a picture (PNG, JPEG, WebP, GIF, SVG, ICO or AVIF), a Mac app's icon file (.icns), or the app's own page.": "Chwazi yon foto (PNG, JPEG, WebP, GIF, SVG, ICO oswa AVIF), fichye ikòn yon aplikasyon Mac (.icns), oswa pwòp paj aplikasyon an.",
+"That picture is too large to keep as a logo: choose a smaller one.": "Foto sa a twò gwo pou kenbe kòm logo: chwazi yon pi piti.",
+"That page names no logo of its own.": "Paj sa a pa nonmen okenn logo pa l.",
+"That icon file holds no picture this page can read: choose a PNG of the icon.": "Fichye ikòn sa a pa gen okenn foto paj sa a ka li: chwazi yon PNG ikòn nan.",
+"The app's logo": "Logo aplikasyon an",
+"The app's logo: press it": "Logo aplikasyon an: peze l",
+"Linked to it": "Sa ki gen rapò avè l",
+"Open in Memory": "Louvri nan Memwa",
+"Forget": "Bliye",
+"The fact, in your words": "Fè a, nan mo pa w",
+"Keep it so": "Kenbe l konsa",
+"Its notes brought up to date": "Nòt li yo mete ajou",
+"Its timeline": "Kwonoloji li",
+"Update the ones I picked": "Mete sa m chwazi yo ajou",
+"Bring your apps' folders up to date?": "Mete dosye aplikasyon ou yo ajou?",
+"in Memory above": "nan Memwa anlè a",
+"From a chat": "Soti nan yon chat",
+"From its folder's decisions": "Soti nan desizyon dosye li",
+"see them": "wè yo",
+"untitled": "san tit",
+"Its repository in Fabrica": "Depo li nan Fabrica",
+"All in one place": "Tout nan yon sèl kote",
+"Open in Fabrica": "Louvri nan Fabrica",
+"Open in Code": "Louvri nan Kòd",
+"Open in Adamas": "Louvri nan Adamas",
+"Open the folder": "Louvri dosye a",
+"Make its folder": "Fè dosye li",
+"Its repository": "Depo li",
+"Its releases": "Vèsyon li pibliye yo",
+"Looking in Fabrica…": "Ap chèche nan Fabrica…",
+"Its folder, its repository, its releases and its conversations, together.": "Dosye li, depo li, vèsyon li pibliye yo ak konvèsasyon li yo, ansanm.",
+"No summary yet: bring it up to date on the Folders page.": "Poko gen rezime: mete l ajou sou paj Dosye yo.",
+"No summary yet: bring it up to date on the Ingenia page.": "Poko gen rezime: mete l ajou sou paj Ingenia a.",
+"No release made yet: a release is a version Fabrica tags and ships.": "Poko gen vèsyon ki pibliye: yon vèsyon pibliye se yon vèsyon Fabrica make epi li voye.",
+"A run failed": "Yon egzekisyon echwe",
+"Adamas opens an app from Fabrica with its Open an app key.": "Adamas louvri yon aplikasyon ki soti nan Fabrica ak bouton Louvri yon aplikasyon li a.",
+"Ingenium's own rules": "Pwòp règ Ingenium yo",
+"Press to read your own words": "Peze pou li pwòp mo pa w",
+"Press to fold your words away": "Peze pou ranje mo ou yo",
+"Pages may grow": "Paj yo ka grandi",
+"Fabrica, and every other page of Ingenium, is never limited to one page and its tabs. A page may have pages of its own beyond its main one, and more tabs and sections, wherever the work needs the room, as Fabrica does to reach full parity with GitHub. Nothing is squeezed onto one page. Each new page, tab or section keeps the app's design and template, and is made tastefully, to enhance the app and what it can do.": "Fabrica, ak tout lòt paj Ingenium, pa janm limite a yon sèl paj ak onglè li yo. Yon paj ka gen pwòp paj pa l anplis paj prensipal la, ak plis onglè ak seksyon, tout kote travay la bezwen plas, jan Fabrica fè l pou l rive nan menm nivo konplè ak GitHub. Yo pa sere anyen sou yon sèl paj. Chak nouvo paj, onglè oswa seksyon kenbe design ak modèl aplikasyon an, epi yo fè l ak bon gou, pou rann aplikasyon an ak sa li ka fè pi rich.",
+"No flat or plain surfaces": "Pa gen sifas plat oswa toutouni",
+"Every surface of Ingenium is raised, layered or sunk with care, never flat or plain: every card, note, sheet, key and field has its depth (its edge, its light and its shadow, by day and by night), and every key lifts, sinks and sounds. A new page, card or sheet is made so from the start, and a flat one found is raised. Raised does not mean heavier or thicker: it keeps the app's own measured surfaces.": "Chak sifas Ingenium leve, fèt an kouch oswa fonse ak swen, pa janm plat ni toutouni: chak kat, nòt, fèy, bouton ak chan gen pwofondè pa l (rebò li, limyè li ak lonbraj li, lajounen kou lannwit), epi chak bouton leve, fonse epi fè son. Yon nouvo paj, kat oswa fèy fèt konsa depi nan kòmansman, epi yo leve yon sifas plat yo jwenn. Leve pa vle di pi lou oswa pi epè: li kenbe sifas mezire pwòp aplikasyon an.",
+"An Ollama model's instructions": "Enstriksyon yon modèl Ollama",
+"Name it": "Ba l yon non",
+"The Modelfile": "Modelfile la",
+"e.g. My Ingenium helper": "pa egzanp Asistan Ingenium mwen",
+"Keep it as a way of working": "Kenbe l kòm yon fason pou travay",
+"In your profile: a project": "Nan pwofil ou: yon pwojè",
+"The language key now stands at the end of the top bar and shows the flag of the language in use. Press it to choose another language from a small panel with room for many more.": "Bouton lang yo kanpe nan bout ba anlè a kounye a, epi li montre drapo lang w ap itilize a. Peze l pou chwazi yon lòt lang nan yon ti panno ki gen plas pou anpil lòt.",
+"Ingenia's folders now read in your language: the drawer, each folder's notes and timeline, and what Ingenia says as it makes folders and brings their notes up to date.": "Dosye Ingenia yo li nan lang ou kounye a: tiwa a, nòt ak kwonoloji chak dosye, ak sa Ingenia di pandan l ap fè dosye epi l ap mete nòt yo ajou.",
+"More of Ingenium reads in your language too: Schedae's filters and the headings of its days, the names of the papers, the headings of the chat lists, the Engine card and its keys, Memoria's plates and some keys of the browser.": "Plis pati nan Ingenium li nan lang ou tou: filt Schedae yo ak tit jou li yo, non papye yo, tit lis chat yo, kat Motè a ak bouton li yo, planch Memoria yo ak kèk bouton navigatè a."
 },
 "g": {
 "Status: {1}. The app needs its engine once before models can run.": "Estati: {1}. Aplikasyon an bezwen motè li yon fwa anvan modèl yo ka mache.",
@@ -6360,7 +6601,10 @@
 "{1} Nothing needs doing yet. When you like, Clean the library frees old copies, and at 90 % old copies go on their own.": "{1} Pa gen anyen pou fè pou kounye a. Lè ou vle, Netwaye bibliyotèk la libere ansyen kopi yo, epi a 90 % ansyen kopi yo ale pou kont yo.",
 "{1} Nothing needs doing yet. When you like, Clean the library frees old copies.": "{1} Pa gen anyen pou fè pou kounye a. Lè ou vle, Netwaye bibliyotèk la libere ansyen kopi yo.",
 "What you asked Ingenium to remember. It goes with every conversation, to any model, so it knows these things. Say {1} in a message, or press the bookmark under one of yours.": "Sa ou te mande Ingenium sonje. Li ale ak chak konvèsasyon, bay nenpòt modèl, pou l konnen bagay sa yo. Di {1} nan yon mesaj, oswa peze makè a anba youn nan mesaj ou yo.",
-"{1} your password and your ten words. One more, kept somewhere else, makes being locked out very unlikely.": "{1} modpas ou ak dis mo ou yo. Yon lòt ankò, ou kenbe yon lòt kote, fè li prèske enposib pou w rete bloke deyò."
+"{1} your password and your ten words. One more, kept somewhere else, makes being locked out very unlikely.": "{1} modpas ou ak dis mo ou yo. Yon lòt ankò, ou kenbe yon lòt kote, fè li prèske enposib pou w rete bloke deyò.",
+"Used {n} facts Ingenium knows: {1}": "Li sèvi ak {n} fè Ingenium konnen: {1}",
+"Used {n} fact Ingenium knows: {1}": "Li sèvi ak {n} fè Ingenium konnen: {1}",
+"A model you made in Ollama keeps its instructions in its Modelfile. In a terminal, {1} followed by the model's name prints it. Paste it here: its instructions become a way of working, which any conversation can switch on with the + key, and a folder can carry.": "Yon modèl ou fè nan Ollama kenbe enstriksyon li yo nan Modelfile li. Nan yon tèminal, {1} swivi pa non modèl la montre l. Kole l isit la: enstriksyon li yo tounen yon fason pou travay, ke nenpòt konvèsasyon ka limen ak bouton + la, e ke yon dosye ka pote."
 },
 "p": [
 [
@@ -9366,6 +9610,570 @@
 [
 "{#}. {w}: away.",
 "{#}. {w}: pa la."
+],
+[
+"Filters on: {#1} of {#2} notes shown",
+"Filt yo aktive: {#1} sou {#2} nòt ki parèt"
+],
+[
+"Paper: {s}",
+"Papye: {s}"
+],
+[
+"Unload {w}",
+"Dechaje {w}"
+],
+[
+"It answers from {w}; this device keeps its memory free.",
+"Li reponn depi {w}; aparèy sa a kenbe memwa li lib."
+],
+[
+"It could not load: {w}",
+"Li pa t ka chaje: {w}"
+],
+[
+"Loaded and ready, for every page. Its file is about {n1} GB of this device's {n2} GB.",
+"Chaje epi pare, pou chak paj. Fichye li a pran anviwon {n1} GB nan {n2} GB aparèy sa a."
+],
+[
+"Loaded for a page's work; {s} is the app's model.",
+"Chaje pou travay yon paj; {s} se modèl aplikasyon an."
+],
+[
+"Loaded for a page's work; {s} is the app's model. Its file is about {n1} GB of this device's {n2} GB.",
+"Chaje pou travay yon paj; {s} se modèl aplikasyon an. Fichye li a pran anviwon {n1} GB nan {n2} GB aparèy sa a."
+],
+[
+"Pages load {s} when they need it, or press Load.",
+"Paj yo chaje {s} lè yo bezwen l, oswa peze Chaje."
+],
+[
+"Stopped: {s}.",
+"Kanpe: {s}."
+],
+[
+"Stops the model now: it is writing for {s}",
+"Kanpe modèl la kounye a: l ap ekri pou {s}"
+],
+[
+"Writing now: {s}.",
+"Ap ekri kounye a: {s}."
+],
+[
+"A new fact about {s}",
+"Yon nouvo fè sou {s}"
+],
+[
+"Plate {w}",
+"Planch {w}"
+],
+[
+"Show every star ({#})",
+"Montre tout zetwal yo ({#})"
+],
+[
+"Star {#} · {s}",
+"Zetwal {#} · {s}"
+],
+[
+"Star {#}: {w}",
+"Zetwal {#}: {w}"
+],
+[
+"Used in {#} chat this week.",
+"Yo sèvi avè l nan {#} chat semèn sa a."
+],
+[
+"Used in {#} chats this week.",
+"Yo sèvi avè l nan {#} chat semèn sa a."
+],
+[
+"New conversations wait in these folders. {s} can read them and write each folder's notes, one at a time. Nothing is written until you say so; tick the ones you want.",
+"Gen nouvo konvèsasyon k ap tann nan dosye sa yo. {s} ka li yo epi ekri nòt chak dosye, youn apre lòt. Yo pa ekri anyen toutotan ou pa di wi; make sa ou vle yo."
+],
+[
+"New conversations wait in this folder. {s} can read them and write each folder's notes, one at a time. Nothing is written until you say so; tick the ones you want.",
+"Gen nouvo konvèsasyon k ap tann nan dosye sa a. {s} ka li yo epi ekri nòt chak dosye, youn apre lòt. Yo pa ekri anyen toutotan ou pa di wi; make sa ou vle yo."
+],
+[
+"Nothing yet. Add what is true of {w} in your own words; Ingenium also suggests what it learns from this folder and from Fabrica, and asks you first.",
+"Poko gen anyen. Ajoute sa ki vre sou {w} nan pwòp mo pa w; Ingenium pwopoze tou sa li aprann nan dosye sa a ak nan Fabrica, epi li mande w anvan."
+],
+[
+"{s} is reading its new conversations and writing the folder's notes. The notes as they were are kept, and the folder offers Undo.",
+"{s} ap li nouvo konvèsasyon yo epi l ap ekri nòt dosye a. Yo kenbe nòt yo jan yo te ye a, epi dosye a ofri Defèt."
+],
+[
+"Fabrica keeps no app named {w} yet. Bring its files into Fabrica, or open it in Code from Fabrica, and its repository shows here.",
+"Fabrica poko kenbe okenn aplikasyon ki rele {w}. Pote fichye li yo nan Fabrica, oswa louvri l nan Kòd depi Fabrica, epi depo li ap parèt isit la."
+],
+[
+"{n} folders made. No conversation could be sorted by its words: move them by hand under Not sorted yet.",
+"{n} dosye fèt. Pa gen okenn konvèsasyon ki te ka klase dapre mo li yo: deplase yo ak men ou anba Poko klase."
+],
+[
+"{n} folder made. No conversation could be sorted by its words: move them by hand under Not sorted yet.",
+"{n} dosye fèt. Pa gen okenn konvèsasyon ki te ka klase dapre mo li yo: deplase yo ak men ou anba Poko klase."
+],
+[
+"No folder for {w} yet. Make one, and its notes go with every conversation and Code session on it.",
+"Poko gen dosye pou {w}. Fè youn, epi nòt li yo ap ale ak chak konvèsasyon ak chak sesyon Kòd sou li."
+],
+[
+"No folder not read yet matches {q}. Clear the left pull, or press the label to see every folder.",
+"Pa gen dosye poko li pou rechèch {q} la. Efase manch agoch la, oswa peze etikèt la pou wè tout dosye yo."
+],
+[
+"Built in at your word. They go with every conversation in this folder, after How I work on {w}.",
+"Yo mete yo ladan l sou demann ou. Yo ale ak chak konvèsasyon nan dosye sa a, apre Kijan mwen travay sou {w}."
+],
+[
+"All of {w}: its folder, its repository, its releases and its conversations, in one place",
+"Tout {w}: dosye li, depo li, vèsyon li pibliye yo ak konvèsasyon li yo, nan yon sèl kote"
+],
+[
+"{w} wears its own logo now: on its folder in the drawer, its card and its cover.",
+"{w} gen pwòp logo li kounye a: sou dosye li nan tiwa a, sou kat li ak sou kouvèti li."
+],
+[
+"Kept as a way of working: {w}. Switch it on in any conversation with the + key.",
+"Kenbe kòm yon fason pou travay: {w}. Limen l nan nenpòt konvèsasyon ak bouton + la."
+],
+[
+"{w}: its folder's notes go with this session. Press for all of it in one place.",
+"{w}: nòt dosye li ale ak sesyon sa a. Peze pou wè tout nan yon sèl kote."
+],
+[
+"{w}: {n1} conversations · summary of {d}, {n2} not read yet. Opens the folder.",
+"{w}: {n1} konvèsasyon · rezime {d}, {n2} poko li. Li louvri dosye a."
+],
+[
+"{w}: {n1} conversation · summary of {d}, {n2} not read yet. Opens the folder.",
+"{w}: {n1} konvèsasyon · rezime {d}, {n2} poko li. Li louvri dosye a."
+],
+[
+"Brought up to date {d} with {w}. Every conversation in this folder is read.",
+"Mete ajou {d} ak {w}. Tout konvèsasyon ki nan dosye sa a li deja."
+],
+[
+"No folder for {w} yet: make one, and its notes go with every session on it.",
+"Poko gen dosye pou {w}: fè youn, epi nòt li yo ap ale ak chak sesyon sou li."
+],
+[
+"Brought up to date by itself {d}, while you were away from the keyboard.",
+"Li mete tèt li ajou {d}, pandan ou te lwen klavye a."
+],
+[
+"It could not be finished: {s} ({n} conversations were read and kept.)",
+"Yo pa t ka fini l: {s} ({n} konvèsasyon te li epi yo kenbe yo.)"
+],
+[
+"Ollama's app keeps no chats on this computer (Ingenium looked in {w})",
+"Aplikasyon Ollama a pa kenbe okenn chat sou òdinatè sa a (Ingenium te chèche nan {w})"
+],
+[
+"A folder for {w} is made: its notes go with every Code session on it.",
+"Yon dosye pou {w} fèt: nòt li yo ale ak chak sesyon Kòd sou li."
+],
+[
+"It could not be finished: {s} ({n} conversation were read and kept.)",
+"Yo pa t ka fini l: {s} ({n} konvèsasyon te li epi yo kenbe l.)"
+],
+[
+"Brought up to date {d}. Every conversation in this folder is read.",
+"Mete ajou {d}. Tout konvèsasyon ki nan dosye sa a li deja."
+],
+[
+"Keep the ones that are right, in How I work on {w}; drop the rest.",
+"Kenbe sa ki kòrèk yo, nan Kijan mwen travay sou {w}; jete rès la."
+],
+[
+"Brought up to date {d} with {w}. {n} conversations not read yet.",
+"Mete ajou {d} ak {w}. {n} konvèsasyon poko li."
+],
+[
+"Brought up to date {d} with {w}. {n} conversation not read yet.",
+"Mete ajou {d} ak {w}. {n} konvèsasyon poko li."
+],
+[
+"The summary of {w} is up to date: {n} conversations read, once.",
+"Rezime {w} a ajou: {n} konvèsasyon li, yon sèl fwa."
+],
+[
+"Disagrees with what you said: {q}. Keep it only if it is right.",
+"Li pa dakò ak sa ou te di: {q}. Kenbe l sèlman si li kòrèk."
+],
+[
+"The summary of {w} is up to date: {n} conversation read, once.",
+"Rezime {w} a ajou: {n} konvèsasyon li, yon sèl fwa."
+],
+[
+"A new conversation in {w}: it starts from the folder's notes.",
+"Yon nouvo konvèsasyon nan {w}: li kòmanse ak nòt dosye a."
+],
+[
+"No folder matches {q}. Clear the left pull to see them all.",
+"Pa gen dosye pou rechèch {q} la. Efase manch agoch la pou wè yo tout."
+],
+[
+"{w}: {n} conversations · no summary yet. Opens the folder.",
+"{w}: {n} konvèsasyon · poko gen rezime. Li louvri dosye a."
+],
+[
+"{w}: {n} conversations · summary of {d}. Opens the folder.",
+"{w}: {n} konvèsasyon · rezime {d}. Li louvri dosye a."
+],
+[
+"{w}: {n} conversation · no summary yet. Opens the folder.",
+"{w}: {n} konvèsasyon · poko gen rezime. Li louvri dosye a."
+],
+[
+"{w}: {n} conversation · summary of {d}. Opens the folder.",
+"{w}: {n} konvèsasyon · rezime {d}. Li louvri dosye a."
+],
+[
+"Brought up to date {d}. {n} conversations not read yet.",
+"Mete ajou {d}. {n} konvèsasyon poko li."
+],
+[
+"Brought up to date {d}. {n} conversation not read yet.",
+"Mete ajou {d}. {n} konvèsasyon poko li."
+],
+[
+"Folder made for {w1}. {n} conversations sorted: {w2}.",
+"Dosye fèt pou {w1}. {n} konvèsasyon klase: {w2}."
+],
+[
+"Folder made for {w1}. {n} conversation sorted: {w2}.",
+"Dosye fèt pou {w1}. {n} konvèsasyon klase: {w2}."
+],
+[
+"{n1} of {n2} not read yet, used last, the first six",
+"{n1} sou {n2} poko li, dapre dènye fwa yo sèvi, sis premye yo"
+],
+[
+"The order of the folders: {s}. Press for the next.",
+"Lòd dosye yo: {s}. Peze pou pwochen an."
+],
+[
+"{n1} folders made. {n2} conversations sorted: {w}.",
+"{n1} dosye fèt. {n2} konvèsasyon klase: {w}."
+],
+[
+"{n1} folder made. {n2} conversations sorted: {w}.",
+"{n1} dosye fèt. {n2} konvèsasyon klase: {w}."
+],
+[
+"{n1} folders made. {n2} conversation sorted: {w}.",
+"{n1} dosye fèt. {n2} konvèsasyon klase: {w}."
+],
+[
+"{n1} of {n2} not read yet, a to z, the first six",
+"{n1} sou {n2} poko li, soti A rive Z, sis premye yo"
+],
+[
+"{n1} of {n2} not read yet, z to a, the first six",
+"{n1} sou {n2} poko li, soti Z rive A, sis premye yo"
+],
+[
+"{n1} of {n2} not read yet, newest, the first six",
+"{n1} sou {n2} poko li, pi nouvo yo an premye, sis premye yo"
+],
+[
+"{n1} of {n2} not read yet, oldest, the first six",
+"{n1} sou {n2} poko li, pi ansyen yo an premye, sis premye yo"
+],
+[
+"{n1} folder made. {n2} conversation sorted: {w}.",
+"{n1} dosye fèt. {n2} konvèsasyon klase: {w}."
+],
+[
+"Reading part {n1} of {n2} ({n3} conversations)…",
+"Ap li pati {n1} sou {n2} ({n3} konvèsasyon)…"
+],
+[
+"Reading part {n1} of {n2} ({n3} conversation)…",
+"Ap li pati {n1} sou {n2} ({n3} konvèsasyon)…"
+],
+[
+"A conversation could not be started: {s}",
+"Yo pa t ka kòmanse yon konvèsasyon: {s}"
+],
+[
+"{n1} of {n2} not read yet, used last",
+"{n1} sou {n2} poko li, dapre dènye fwa yo sèvi"
+],
+[
+"{n1} of {n2} not read yet match {q}",
+"{n1} sou {n2} poko li pou rechèch {q} la"
+],
+[
+"Kept for every conversation in {w}.",
+"Kenbe pou chak konvèsasyon nan {w}."
+],
+[
+"Nothing Ingenium knows matches {q}.",
+"Anyen Ingenium konnen pa koresponn ak {q}."
+],
+[
+"Writing {w}'s folder ({n1} of {n2})",
+"Ap ekri dosye {w} ({n1} sou {n2})"
+],
+[
+"{n} folders, a to z, the first six",
+"{n} dosye, soti A rive Z, sis premye yo"
+],
+[
+"{n} folders, z to a, the first six",
+"{n} dosye, soti Z rive A, sis premye yo"
+],
+[
+"{n} folders, newest, the first six",
+"{n} dosye, pi nouvo yo an premye, sis premye yo"
+],
+[
+"{n} folders, oldest, the first six",
+"{n} dosye, pi ansyen yo an premye, sis premye yo"
+],
+[
+"{n1} of {n2} not read yet, a to z",
+"{n1} sou {n2} poko li, soti A rive Z"
+],
+[
+"{n1} of {n2} not read yet, z to a",
+"{n1} sou {n2} poko li, soti Z rive A"
+],
+[
+"{n1} of {n2} not read yet, newest",
+"{n1} sou {n2} poko li, pi nouvo yo an premye"
+],
+[
+"{n1} of {n2} not read yet, oldest",
+"{n1} sou {n2} poko li, pi ansyen yo an premye"
+],
+[
+"{n} conversation · no summary yet",
+"{n} konvèsasyon · poko gen rezime"
+],
+[
+"Puts back the logo {w} had before",
+"Remete logo {w} te genyen anvan an"
+],
+[
+"summary of {d}, {n} not read yet",
+"rezime {d}, {n} poko li"
+],
+[
+"A fact about {w}, in your words",
+"Yon fè sou {w}, nan mo pa w"
+],
+[
+"{n} folders, the six used last",
+"{n} dosye, sis dènye yo sèvi yo"
+],
+[
+"{n} conversations sorted: {w}.",
+"{n} konvèsasyon klase: {w}."
+],
+[
+"Reading {n} chats from Ollama…",
+"Ap li {n} chat ki soti nan Ollama…"
+],
+[
+"None not read yet matches {q}",
+"Pa gen dosye poko li pou rechèch {q} la"
+],
+[
+"{n} conversation sorted: {w}.",
+"{n} konvèsasyon klase: {w}."
+],
+[
+"Reading {n} chat from Ollama…",
+"Ap li {n} chat ki soti nan Ollama…"
+],
+[
+"It could not be finished: {s}",
+"Yo pa t ka fini l: {s}"
+],
+[
+"{w} wears its own logo again.",
+"{w} gen pwòp logo li ankò."
+],
+[
+"They could not be read: {s}",
+"Yo pa t ka li yo: {s}"
+],
+[
+"Looking for {w} in Fabrica…",
+"Ap chèche {w} nan Fabrica…"
+],
+[
+"Reading {n} conversations…",
+"Ap li {n} konvèsasyon…"
+],
+[
+"Bring it up to date ({n})",
+"Mete l ajou ({n})"
+],
+[
+"Reading {n} conversation…",
+"Ap li {n} konvèsasyon…"
+],
+[
+"{n1} of {n2} match {q}",
+"{n1} sou {n2} pou rechèch {q} la"
+],
+[
+"{n} folder, used last",
+"{n} dosye, dapre dènye fwa yo sèvi"
+],
+[
+"No folder matches {q}",
+"Pa gen dosye pou rechèch {q} la"
+],
+[
+"Reading {n} sessions…",
+"Ap li {n} sesyon…"
+],
+[
+"{w}: all in one place",
+"{w}: tout nan yon sèl kote"
+],
+[
+"Open the drawer: {s}",
+"Louvri tiwa a: {s}"
+],
+[
+"Shut the drawer: {s}",
+"Fèmen tiwa a: {s}"
+],
+[
+"Not sorted yet ({n})",
+"Poko klase ({n})"
+],
+[
+"Folder made for {w}.",
+"Dosye fèt pou {w}."
+],
+[
+"In your profile: {w}",
+"Nan pwofil ou: {w}"
+],
+[
+"Reading {n} session…",
+"Ap li {n} sesyon…"
+],
+[
+"{w}'s logo: press it",
+"Logo {w}: peze l"
+],
+[
+"Writing {w}'s folder",
+"Ap ekri dosye {w}"
+],
+[
+"{n} folders, a to z",
+"{n} dosye, soti A rive Z"
+],
+[
+"{n} folders, z to a",
+"{n} dosye, soti Z rive A"
+],
+[
+"{n} folders, newest",
+"{n} dosye, pi nouvo yo an premye"
+],
+[
+"{n} folders, oldest",
+"{n} dosye, pi ansyen yo an premye"
+],
+[
+"Conversations ({n})",
+"Konvèsasyon ({n})"
+],
+[
+"{n} folder, a to z",
+"{n} dosye, soti A rive Z"
+],
+[
+"{n} folder, z to a",
+"{n} dosye, soti Z rive A"
+],
+[
+"{n} folder, newest",
+"{n} dosye, pi nouvo yo an premye"
+],
+[
+"{n} folder, oldest",
+"{n} dosye, pi ansyen yo an premye"
+],
+[
+"{w} is open below.",
+"Dosye {w} a louvri anba a."
+],
+[
+"{n} conversations",
+"{n} konvèsasyon"
+],
+[
+"How I work on {w}",
+"Kijan mwen travay sou {w}"
+],
+[
+"Conversation: {w}",
+"Konvèsasyon: {w}"
+],
+[
+"{n} conversation",
+"{n} konvèsasyon"
+],
+[
+"From Ollama: {w}",
+"Soti nan Ollama: {w}"
+],
+[
+"Your words: {q}",
+"Mo pa w: {q}"
+],
+[
+"summary of {d}",
+"rezime {d}"
+],
+[
+"its parts: {w}",
+"pati li yo: {w}"
+],
+[
+"{w}: its logo",
+"{w}: logo li"
+],
+[
+"Fabrica: {w}",
+"Fabrica: {w}"
+],
+[
+"{n} folders",
+"{n} dosye"
+],
+[
+"{n} folder",
+"{n} dosye"
+],
+[
+"Add to {s}",
+"Ajoute nan {s}"
+],
+[
+"{w}'s logo",
+"Logo {w}"
+],
+[
+"Kept: {w}",
+"Kenbe: {w}"
+],
+[
+"{n} new",
+"{n} nouvo"
 ]
 ],
 "dnum": "{D}/{M}/{Y}",
