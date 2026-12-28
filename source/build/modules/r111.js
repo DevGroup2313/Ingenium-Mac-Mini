@@ -63,7 +63,13 @@ function checkNames(id,snap,page,html){var refs=namedBy(html).refs,missing=[],se
     var n=Object.keys(seen).length;return missing.length?{state:"fail",detail:"not here: "+missing.slice(0,5).join(", ")+(missing.length>5?" and "+(missing.length-5)+" more":"")}:{state:"ok",detail:n?n+" file"+(n>1?"s":"")+" named, all here":"it names no other file"};});}
 /* the build number: the page's ingenium-build, else the recipe's version, else its manifest's */
 function numberOf(html,rec){var m=/<meta\s+name=["']ingenium-build["']\s+content=["']([^"']*)["']/i.exec(html||"");if(m&&m[1])return m[1];if(rec&&rec.version)return String(rec.version);
-  var v=/<meta\s+name=["'](?:version|app-version)["']\s+content=["']([^"']*)["']/i.exec(html||"");return v?v[1]:"";}
+  var v=/<meta\s+name=["'](?:version|app-version)["']\s+content=["']([^"']*)["']/i.exec(html||"");if(v&&v[1])return v[1];
+  /* 7.23: the family's own marks, as apps/update_builtin.py reads them (Fabrica's audit of 16 November 2026 found The Forge 656, Carpe
+     Diem 1091 and Inkwell 7.52 each made as version 1.0): The Forge and Carpe Diem name theirs in window.CD_BUILD (pass), Inkwell in its
+     BUILD constant, Lakay in its lakay-build meta */
+  var s=String(html||""),cd=/window\.CD_BUILD=\{date:"[^"]*",pass:"(\d+)"/.exec(s);if(cd)return cd[1];
+  var ik=/const BUILD='\s*([\d.]+)/.exec(s);if(ik&&/<title>Inkwell\b/.test(s.slice(0,20000)))return ik[1];
+  var lk=/<meta name="lakay-build" content="(\d+)"/.exec(s.slice(0,40000));return lk?lk[1]:"";}
 function cmpVer(a,b){var x=String(a).split(/[^0-9]+/).filter(Boolean).map(Number),y=String(b).split(/[^0-9]+/).filter(Boolean).map(Number);
   for(var i=0;i<Math.max(x.length,y.length);i++){var p=x[i]||0,q=y[i]||0;if(p!==q)return p<q?-1:1;}return 0;}
 
@@ -86,7 +92,7 @@ function quietRun(html,seconds){return new Promise(function(res){var nonce="t"+M
   function on(e){var d=e.data;if(!d||d.ingTest!==nonce||e.source!==frame.contentWindow)return;
     if(d.kind==="load")got.loaded=true;else if(d.kind==="self")got.self.push(d.msg);else if(d.kind==="missing")got.missing.push(d.msg);
     else if(NOISE.test(d.msg))got.env.push(d.msg);else got.errors.push(d.msg);}
-  window.addEventListener("message",on);frame.srcdoc=h;document.body.appendChild(frame);
+  window.addEventListener("message",on);frame.srcdoc=window.IngStageKit?IngStageKit.wrap(h,{}):h;document.body.appendChild(frame);
   setTimeout(function(){window.removeEventListener("message",on);try{frame.remove();}catch(e){}res(got);},Math.max(1500,(seconds||4)*1000));});}
 
 /* the five checks, recorded beside the version */
@@ -136,6 +142,10 @@ function onePageFrom(id,snap,page,html){var cache={},missing=[],n=0,big=0;
 /* 6.0: opt.quiet makes the page for another package (an APK, an IPA) without noting a one page made */
 function onePage(id,opt){opt=opt||{};return snapshot(id,opt.ref).then(function(snap){return recipe(id,snap).then(function(rec){var page=mainPage(snap,rec);if(!page)throw new Error("there is no page in this version");
   return readText(id,snap.commit,page).then(function(html){return onePageFrom(id,snap,page,html);}).then(function(r){r.page=page;r.commit=snap.commit;r.bytes=te.encode(r.html);r.recipe=rec;
+    /* 8.11 (modules/r420.js): the edition she chose for this app in Fabrica (Ingenium's Full, Gift or Demo edition, Carpe Diem's Public
+       sample, The Forge's demonstration) is the page every package carries, before it is scrambled, given its door or signed */
+    if(window.IngEditions&&typeof IngEditions.substitute==="function"&&opt.target&&!opt.kept)return IngEditions.substitute(id,r,opt);
+    return r;}).then(function(r){
     if(opt.quiet)return r;
     return IngRepo.setNote(id,snap.commit,"onePage",{at:Date.now(),size:r.bytes.length,inlined:r.inlined,missing:r.missing.length}).then(function(){return r;});});});});}
 

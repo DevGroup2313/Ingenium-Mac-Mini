@@ -1,0 +1,172 @@
+
+/* ---------- the bar's small keys: language, light, and, in a room, Refresh (the owner's words, 25 October 2026: "a refresh
+   button that refreshes the app if it glitches or freezes") ---------- */
+.minikeys{margin-left:auto;display:flex;align-items:center;flex:0 0 auto}
+.minikeys .key{margin-left:8px}
+.bar .nav + .minikeys{margin-left:0}
+.key.sm{min-height:30px;padding:4px 12px;font-size:12.5px}
+.key.sm svg{width:14px;height:14px;margin-right:6px;flex:0 0 auto}
+#refreshKey{display:none}
+html.in-room #refreshKey{display:inline-flex}
+html.in-room .nav{display:none}
+@media (max-width:640px){
+  .key.sm .word{display:none}
+  .key.sm svg{margin-right:0}
+  #langKey{padding:4px 10px}
+}
+
+/* ---------- the loading page (the owner's words, 25 October 2026: "a loading page telling the user the page is still being
+   painted"): the master shield and a line in the visitor's language, by Day and by Night, until the whole page has arrived ---------- */
+#opLoading{position:fixed;top:0;left:0;right:0;bottom:0;z-index:100;display:flex;align-items:center;justify-content:center;background:var(--paper);color:var(--ink-1);padding:16px;transition:opacity .4s ease}
+#opLoading[data-gone="1"]{opacity:0;pointer-events:none}
+.opl-in{display:flex;flex-direction:column;align-items:center;text-align:center}
+.opl-in > *{margin:6px 0}
+#oplSeal{width:118px;height:auto;animation:oplBreath 2.6s ease-in-out infinite;-webkit-filter:drop-shadow(0 8px 12px rgba(60,34,110,.16));filter:drop-shadow(0 8px 12px rgba(60,34,110,.16))}
+:root[data-theme="night"] #oplSeal,:root[data-theme="dark"] #oplSeal{-webkit-filter:drop-shadow(0 8px 14px rgba(0,0,0,.6));filter:drop-shadow(0 8px 14px rgba(0,0,0,.6))}
+.opl-name{font:600 15px/1.2 "Cinzel",Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-1)}
+.opl-line{font-size:15px;color:var(--ink-2);max-width:32ch}
+.opl-bar{display:block;width:180px;max-width:70vw;height:3px;border-radius:2px;background:var(--hair-2);overflow:hidden;position:relative}
+.opl-bar i{position:absolute;top:0;bottom:0;left:-40%;width:40%;border-radius:2px;background:var(--gold);animation:oplRun 1.4s ease-in-out infinite}
+@keyframes oplBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+@keyframes oplRun{0%{left:-40%}100%{left:100%}}
+
+/* ---------- the crest opens a room: it comes forward through the quarter that was pressed ---------- */
+.ms.leave .ms-tilt{transition:transform .45s cubic-bezier(.5,0,.75,.2),opacity .45s ease;transform-origin:var(--ox,50%) var(--oy,50%);transform:scale(1.6);opacity:0}
+
+/* ---------- On every device: the crest on each screen the apps are built for, by Day and by Night ---------- */
+.devices{margin-top:44px}
+.devices .caps{display:block;margin-bottom:6px}
+.devices p{max-width:62ch}
+.shelf{margin-top:14px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;outline:none}
+.shelf-in{display:flex;align-items:flex-end;padding:8px 2px 16px}
+.shelf figure{margin:0 16px 0 0;flex:0 0 auto}
+.shelf img{height:200px;width:auto;border-radius:12px;box-shadow:var(--hi),0 2px 0 var(--edge-card),var(--drop);transition:transform .22s cubic-bezier(.2,.9,.3,1.3),box-shadow .22s}
+.shelf figure.desk img{height:176px}
+.shelf figure:hover img{transform:translateY(-2px);box-shadow:var(--hi),0 4px 0 var(--edge-card),var(--drop-hi)}
+.shelf figcaption{font:600 10.5px/1.4 "Cinzel",Georgia,serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-top:10px;text-align:center}
+
+/* ---------- a room: the app's name and keys above, the live demonstration across the page at a real screen's size, and what
+   it is, what to try and where it runs below it ---------- */
+.room{padding:18px 0 48px}
+.wrap.wide{max-width:1560px}
+.room-top{display:flex;align-items:center;flex-wrap:wrap;margin:0 -5px}
+.room-top > *{margin:5px}
+.switch{display:flex;flex-wrap:wrap;align-items:center;margin:0 -4px}
+.switch a{margin:4px;display:inline-flex;align-items:center;padding:5px 13px;border-radius:999px;background:var(--chip-face);color:var(--chip-ink);border:1px solid var(--chip-line);
+  font:600 12.5px/1.2 var(--sans);text-decoration:none;box-shadow:var(--hi),0 2px 0 var(--edge),0 5px 10px rgba(60,34,110,.08);
+  transition:transform .2s cubic-bezier(.2,.9,.3,1.3),box-shadow .2s;-webkit-tap-highlight-color:transparent}
+.switch a:hover{transform:translateY(-2px);box-shadow:var(--hi),0 4px 0 var(--edge),0 10px 18px rgba(60,34,110,.14);color:var(--chip-ink)}
+.switch a:active{transform:translateY(1px);box-shadow:var(--hi),0 1px 0 var(--edge),0 2px 4px rgba(60,34,110,.08);transition-duration:.06s}
+.switch a[aria-current="page"]{background:var(--pri-face);color:#fff;border-color:var(--pri-line);box-shadow:var(--pri-in),0 2px 0 var(--pri-lip),0 5px 10px rgba(60,34,110,.16)}
+.switch a .dot{width:6px;height:6px;border-radius:50%;background:var(--dot);margin-right:7px;flex:0 0 auto}
+.switch a[aria-current="page"] .dot{background:#fff}
+.room-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:12px -9px 0}
+.room-bar > *{margin:6px 9px}
+.room-head{display:flex;align-items:center;min-width:0}
+.room-head .medal{width:64px;height:64px;margin-right:14px;flex:0 0 auto;display:flex;align-items:center;justify-content:center}
+.room-head h1{font-size:34px;line-height:1.08}
+.room-head .date{font:600 10.5px/1.4 "Cinzel",Georgia,serif;letter-spacing:.2em;color:var(--gold);margin-top:2px}
+.room-line{font-size:15px;color:var(--ink-2);margin-top:2px}
+.room-keys{display:flex;flex-wrap:wrap;align-items:center;margin:-4px}
+.room-keys > *{margin:4px}
+.seg{display:inline-flex;flex-wrap:wrap;padding:3px;border-radius:999px;background:var(--well);box-shadow:inset 0 1px 2px rgba(20,10,40,.1);border:1px solid var(--hair)}
+.seg button{-webkit-appearance:none;appearance:none;border:0;background:transparent;border-radius:999px;padding:6px 13px;font:600 12.5px/1 var(--sans);color:var(--ink-2);cursor:pointer;
+  transition:transform .2s cubic-bezier(.2,.9,.3,1.3),box-shadow .2s,background-color .2s;-webkit-tap-highlight-color:transparent}
+.seg button:hover{color:var(--ink-1)}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink-1);box-shadow:var(--hi),0 2px 0 var(--edge-card),0 3px 6px rgba(20,10,40,.1)}
+.seg button:active{transform:translateY(1px)}
+.note{font-size:13.5px;color:var(--ink-3);min-height:1.3em;margin-top:6px}
+.dstage{display:block;min-width:0;margin-top:4px}
+.dstage-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:0 -6px 8px}
+.dstage-bar > *{margin:4px 6px}
+.dstage-bar .status{font-size:13.5px;color:var(--ink-3)}
+.well{position:relative;height:calc(100vh - 150px);min-height:520px;border-radius:18px;background:var(--well);border:1px solid var(--hair);box-shadow:inset 0 2px 10px rgba(20,10,40,.08);
+  display:flex;justify-content:center;align-items:center;padding:12px;overflow:hidden}
+.frame{position:relative;width:100%;max-width:100%;height:100%;border-radius:12px;overflow:hidden;background:var(--card);box-shadow:var(--hi),0 2px 0 var(--edge-card),var(--drop);flex:0 0 auto;transition:border-width .3s,border-radius .3s}
+.dstage[data-w="tablet"] .frame{border:10px solid #15121b;border-radius:28px}
+.dstage[data-w="phone"] .frame{border:10px solid #15121b;border-radius:34px}
+:root[data-theme="night"] .dstage[data-w="tablet"] .frame,:root[data-theme="dark"] .dstage[data-w="tablet"] .frame,
+:root[data-theme="night"] .dstage[data-w="phone"] .frame,:root[data-theme="dark"] .dstage[data-w="phone"] .frame{border-color:#2a2533}
+.frame iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;display:block;background:#fff}
+.frame.fit iframe{transform-origin:0 0}
+.veil{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--card);text-align:center;padding:20px;transition:opacity .4s}
+.veil > *{margin:6px 0}
+.veil[data-gone="1"]{opacity:0;pointer-events:none}
+.veil .medal{width:110px;height:110px;animation:veilBreath 2.6s ease-in-out infinite}
+.veil .medal svg,.veil .medal img{display:block;width:100%;height:100%;object-fit:contain}
+@keyframes veilBreath{0%,100%{transform:scale(1);opacity:.86}50%{transform:scale(1.05);opacity:1}}
+.veil b{font:600 22px/1.2 "Cormorant",Georgia,serif;color:var(--ink-1)}
+.veil span{font-size:14px;color:var(--ink-3);max-width:40ch}
+.room-info{display:flex;flex-wrap:wrap;align-items:flex-start;margin:22px -13px 0}
+.room-about{flex:1.5 1 420px;min-width:0;margin:0 13px}
+.room-about p{margin:0 0 10px;color:var(--ink-2)}
+.runs-line{font-size:13.5px;color:var(--ink-3);margin-top:4px}
+.tryb{flex:1 1 300px;min-width:0;margin:0 13px}
+.try-h{font:600 11px/1.4 "Cinzel",Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}
+.try{margin:0;padding:14px 16px 14px 36px;border-radius:14px;background:var(--card);border:1px solid var(--hair);box-shadow:var(--hi),0 2px 0 var(--edge-card),var(--drop);font-size:15px}
+.try li{margin:3px 0}
+.try li::marker{color:var(--gold);font-weight:700}
+.room-in{animation:roomIn .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes roomIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (max-width:900px){
+  .well{height:76vh;min-height:480px;padding:6px}
+  .dstage .seg.widths{display:none}
+  .room-head h1{font-size:28px}
+}
+
+/* ---------- the site without Inkwell (the owner's words, 18 October 2026): Inkwell's card, row and link stay out ---------- */
+.trio .iw-only{display:none !important}
+.iw-not{display:none}
+.trio .iw-not{display:inline}
+.trio .icard.app-clavis{grid-column:1 / -1}
+
+/* ---------- Phaistos's Phi: deeper gold on a soft warm shadow by Day, brighter gold on a deeper shadow by Night ---------- */
+.sb.obj[data-k="phaistos"] img{-webkit-filter:drop-shadow(0 2px 2px rgba(90,62,12,.22));filter:drop-shadow(0 2px 2px rgba(90,62,12,.22))}
+.sb.obj.night[data-k="phaistos"] img{-webkit-filter:brightness(1.16) saturate(1.08) drop-shadow(0 2px 3px rgba(0,0,0,.65));filter:brightness(1.16) saturate(1.08) drop-shadow(0 2px 3px rgba(0,0,0,.65))}
+
+/* a note to French readers while the research pages are in English */
+.frnote{display:none;margin:0 0 14px;font-size:14px;color:var(--ink-3);font-style:italic}
+html[lang="fr"] .frnote{display:block}
+
+/* a page that is put away stays away, whichever host draws this page */
+[hidden]{display:none !important}
+@media (prefers-reduced-motion:reduce){
+  .room-in,.veil .medal,#oplSeal,.opl-bar i{animation:none !important}
+  .opl-bar i{left:30%}
+  .frame,.shelf img,.switch a,.seg button{transition:none !important}
+  .ms.leave .ms-tilt{transition:none}
+}
+
+/* parts added in the Author Studio, as every visitor sees them once they are saved into the page */
+.op-fig{margin:20px 0}
+.op-fig img{display:block;max-width:100%;height:auto;border-radius:14px;box-shadow:var(--hi),0 2px 0 var(--edge-card),var(--drop)}
+.op-fig .op-night{display:none}
+:root[data-theme="night"] .op-fig .op-night,:root[data-theme="dark"] .op-fig .op-night{display:block}
+:root[data-theme="night"] .op-fig .op-day,:root[data-theme="dark"] .op-fig .op-day{display:none}
+:root[data-theme="night"] .op-fig.one .op-day,:root[data-theme="dark"] .op-fig.one .op-day{display:block}
+.op-fig figcaption{margin-top:10px;font-size:15px;color:var(--ink-3)}
+.op-sec .head{margin-bottom:0}
+
+/* ---------- what the author adds with the studio, by Day and by Night (the colours are the page's own, so each follows the theme) ---------- */
+html:not(.op-authoring) .op-hid,html:not(.op-authoring) .op-hid-app{display:none !important}
+.op-welcome{margin:0 0 16px;padding:10px 16px 10px 18px;border-left:3px solid var(--gold);border-radius:0 14px 14px 0;background:var(--card);box-shadow:var(--drop);
+  font:italic 500 20px/1.4 var(--fd),Georgia,serif;color:var(--ink-1)}
+.op-table{width:100%;border-collapse:separate;border-spacing:0;margin:16px 0;background:var(--card);border:1px solid var(--hair);border-radius:14px;overflow:hidden;box-shadow:var(--drop)}
+.op-table th,.op-table td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--hair);font-size:15.5px;line-height:1.5}
+.op-table th{font:600 12.5px/1.3 var(--fc),serif;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);background:var(--paper-2)}
+.op-table tr:last-child td{border-bottom:0}
+.op-timeline{list-style:none;margin:18px 0;padding:0 0 0 24px;border-left:2px solid var(--hair)}
+.op-timeline li{position:relative;margin:0 0 14px;padding:11px 15px;background:var(--card);border:1px solid var(--hair);border-radius:13px;box-shadow:var(--drop)}
+.op-timeline li::before{content:"";position:absolute;left:-32px;top:17px;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px var(--paper)}
+.op-timeline b{display:block;font:600 12.5px/1.3 var(--fc),serif;letter-spacing:.07em;color:var(--accent)}
+.op-fn{font-size:.72em;vertical-align:super;line-height:0;color:var(--accent);cursor:help;margin-left:1px}
+.op-fn::after{content:attr(data-n)}
+.op-notes{margin:24px 0 0;padding:12px 0 0 22px;border-top:1px solid var(--hair);font-size:14px;line-height:1.55;color:var(--ink-2);grid-column:1/-1}
+.op-notes li{margin:0 0 4px}
+.op-sc{font-variant:small-caps;letter-spacing:.03em}
+.op-c1{color:var(--accent)}.op-c2{color:var(--gold)}.op-c3{color:var(--ink-3)}
+/* a version whose time has passed: the page's own paper and a raised card, by Day and by Night (the page's own colours) */
+#opGone{position:fixed;top:0;left:0;right:0;bottom:0;z-index:990;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--paper)}
+#opGone .card{width:100%;max-width:440px;padding:30px 26px;text-align:center}
+#opGone h2{margin:0 0 8px;font:600 28px/1.2 var(--fd),Georgia,serif;color:var(--ink-1)}
+#opGone p{margin:0;font-size:16px;color:var(--ink-2)}

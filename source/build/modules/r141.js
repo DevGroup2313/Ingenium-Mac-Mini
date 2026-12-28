@@ -328,7 +328,7 @@ function norm(x,id){var f=fresh(id||(x&&x.id));if(!x||typeof x!=="object")return
 var REC={},RECP={},RECERR={},SAVEQ={};
 /* the record of an app, if it is read already; otherwise it is read now and the view painted again */
 function recOf(r){if(REC[r.id])return REC[r.id];if(!RECP[r.id]&&!RECERR[r.id]){RECP[r.id]=recP(r.id).then(function(){delete RECP[r.id];repaint();},function(e){delete RECP[r.id];RECERR[r.id]=e;repaint();});}return null;}
-function recP(id){if(REC[id])return Promise.resolve(REC[id]);return getRec(id).then(function(x){if(!REC[id])REC[id]=norm(x||fresh(id),id);return REC[id];});}
+function recP(id){if(REC[id])return Promise.resolve(REC[id]);return getRec(id).then(function(x){if(!REC[id]){REC[id]=norm(x||fresh(id),id);try{if(window.IngFabNext)IngFabNext.defaults(REC[id]);}catch(e9){}}return REC[id];});}
 function keep(rec){rec.changed=Date.now();REC[rec.id]=rec;badges(rec);var job=(SAVEQ[rec.id]||Promise.resolve()).then(function(){return putRec(rec);});SAVEQ[rec.id]=job.catch(function(){});
   return job.catch(function(e){fail(new Error("this could not be kept on the device ("+(e&&e.message||e)+")"));throw e;});}
 function forget(id){delete REC[id];delete VS[id];var st=hs();var i=st.stars.indexOf(id);if(i>=0){st.stars.splice(i,1);stSave();}return delRec(id).catch(function(){});}
@@ -361,7 +361,7 @@ function mapLines(a,b){var m=new Int32Array(b.length).fill(-1),rs=IngRepo.core.l
   rs.forEach(function(r){while(ai<r.a0&&bi<r.b0){m[bi]=ai;ai++;bi++;}ai=r.a1;bi=r.b1;});while(ai<a.length&&bi<b.length){m[bi]=ai;ai++;bi++;}return m;}
 function refLabel(ref){ref=String(ref||"");if(ref==="empty")return "the start";if(ref.indexOf("refs/heads/")===0)return ref.slice(11);if(ref.indexOf("refs/tags/")===0)return ref.slice(10);if(/^[0-9a-f]{40}$/.test(ref))return ref.slice(0,7);return ref;}
 function isBranchRef(ref){return String(ref||"").indexOf("refs/heads/")===0;}
-function defBranch(r,rec){var d=rec&&rec.defBranch;if(d&&r.branches.indexOf(d)>=0)return d;return r.branches.indexOf("main")>=0?"main":(r.branches[0]||r.branch||"main");}
+function defBranch(r,rec){var d=rec&&rec.defBranch;if(d&&r.branches.indexOf(d)>=0)return d;return r.branches.indexOf("main")>=0?"main":r.branches.indexOf("master")>=0?"master":(r.branches[0]||r.branch||"main");}/* 6.91: master before the first idea (the branches now come sorted) */
 /* every version the app holds (each idea and release), newest first */
 function allVersions(r,max){max=max||3000;var tips=r.branches.map(function(b){return "refs/heads/"+b;}).concat(r.tags.map(function(t){return "refs/tags/"+t;}));if(!tips.length&&r.head)tips=[r.head];
   return seq(tips,function(t){return IngRepo.log(r.id,{ref:t,max:max}).catch(function(){return [];});}).then(function(ls){var m={},full=false;ls.forEach(function(l){if(l.length>=max)full=true;l.forEach(function(c){m[c.oid]=c;});});
@@ -595,10 +595,10 @@ function composer(opt){opt=opt||{};var wrap=h("div","h-compose"),seg=segBox("Wri
 /* one line, asked for in Fabrica's own sheet, already filled in */
 function askLine(title,lead,value,fn,ph){var x=X();var sh=x.sheet(title,lead),inp=h("input");inp.type="text";inp.value=value||"";inp.placeholder=ph||"";inp.setAttribute("aria-label",title);sh.box.appendChild(inp);
   var end=h("div","end"),ok=btn("pri","Done",function(){var v=inp.value.trim();if(!v){inp.focus();return;}ok.disabled=true;Promise.resolve().then(function(){return fn(v);}).then(sh.close,function(e){ok.disabled=false;fail(e);});});
-  end.appendChild(btn("","Close",sh.close));end.appendChild(ok);sh.box.appendChild(end);inp.onkeydown=function(e){if(e.key==="Enter")ok.click();if(e.key==="Escape")sh.close();};setTimeout(function(){inp.focus();inp.select();},60);return sh;}
+  end.appendChild(ok);sh.box.appendChild(end);inp.onkeydown=function(e){if(e.key==="Enter")ok.click();if(e.key==="Escape")sh.close();};setTimeout(function(){inp.focus();inp.select();},60);return sh;}
 function askText(title,lead,value,fn,r,rec){var x=X();var sh=x.sheet(title,lead),c=composer({value:value,r:r,rec:rec,mdo:mdOpts(r,rec,{breaks:true}),rows:8});c.el.style.padding="0";sh.box.appendChild(c.el);
   var end=h("div","end"),ok=btn("pri","Save",function(){ok.disabled=true;Promise.resolve().then(function(){return fn(c.get());}).then(sh.close,function(e){ok.disabled=false;fail(e);});});
-  end.appendChild(btn("","Close",sh.close));end.appendChild(ok);sh.box.appendChild(end);setTimeout(function(){c.focus();},60);return sh;}
+  end.appendChild(ok);sh.box.appendChild(end);setTimeout(function(){c.focus();},60);return sh;}
 
 /* ======================= CODE: the app at any idea, release or version ======================= */
 function codeRef(r){var c=V(r).code;if(c.ref){var ok=isBranchRef(c.ref)?r.branches.indexOf(c.ref.slice(11))>=0:c.ref.indexOf("refs/tags/")===0?r.tags.indexOf(c.ref.slice(10))>=0:/^[0-9a-f]{40}$/.test(c.ref);if(ok)return c.ref;}
@@ -798,7 +798,7 @@ function paintIssues(r,w,f){var rec=needRec(r,w,"the issues");if(!rec)return;sca
     rows.forEach(function(x,i){var b=h("button","h-item");b.type="button";b.setAttribute("role","listitem");b.setAttribute("data-n",x.n);b.style.animationDelay=Math.min(i,12)*0.03+"s";
       b.innerHTML=icOf(x)+'<span class="t"></span>'+(x.comments.length?'<span class="c">'+IC.talk+x.comments.length+"</span>":"<span></span>")+'<span class="m"></span>';
       var t=b.querySelector(".t");t.appendChild(document.createTextNode(x.title+" "));x.labels.forEach(function(l){t.appendChild(labChip(rec,l));});
-      b.querySelector(".m").textContent="#"+x.n+" "+(x.state==="open"?"opened "+when(x.created):"closed "+when(x.closedAt)+(x.closedBy&&x.closedBy.kind==="version"?" by version "+x.closedBy.short:x.closedBy&&x.closedBy.kind==="pr"?" by pull request #"+x.closedBy.n:""));
+      b.querySelector(".m").textContent="#"+x.n+" "+(x.state==="open"?"opened "+when(x.created):"closed "+when(x.closedAt)+(x.closedBy&&x.closedBy.kind==="version"?" by version "+x.closedBy.short:x.closedBy&&x.closedBy.kind==="pr"?" by pull request #"+x.closedBy.n:""))+(window.IngPlans&&IngPlans.rowNote?IngPlans.rowNote(x):"");
       b.setAttribute("aria-label","Issue "+x.n+", "+x.state+": "+x.title);b.onclick=function(){v.open=x.n;repaint(true);};list.appendChild(b);});}
   draw();q.oninput=function(){v.q=q.value;draw();};}
 function newItem(rec,kind,o){var n=rec.next++,it={n:n,kind:kind,title:o.title,body:o.body||"",state:"open",labels:o.labels||[],created:Date.now(),updated:Date.now(),by:who(),comments:[],events:[],refs:[]};
@@ -811,6 +811,7 @@ function issueNew(r,rec,v,w,f){sig(r,"issue-new");backBar(w,"All issues",functio
   var tl=h("label");tl.appendChild(T("span",null,"Its title"));var ti=h("input");ti.type="text";ti.id="hIsT";ti.placeholder="What is it, in a few words?";ti.value=v.dT||"";tl.appendChild(ti);form.appendChild(tl);
   var c=composer({id:"hIsB",label:"What happened, or what you would like",value:v.dB||"",r:r,rec:rec,mdo:mdOpts(r,rec,{breaks:true}),rows:7,oninput:function(x){v.dB=x;}});c.el.style.padding="0";form.appendChild(c.el);
   var chosen=v.dL||(v.dL=[]);form.appendChild(T("span","f-hint","Its labels")).style.margin="0";form.appendChild(labelPick(rec,chosen,"Its labels"));w.appendChild(form);
+  try{if(window.IngPlans)IngPlans.templates(r,rec,"issue",form,{title:ti,body:c,labels:chosen,keep:function(t,b){v.dT=t;v.dB=b;}});}catch(e9){try{console.warn("Fabrica plans",e9);}catch(_){}}
   ti.oninput=function(){v.dT=ti.value;};setTimeout(function(){ti.focus();},60);
   f.appendChild(btn("","Cancel",function(){v.open=null;v.dT=v.dB="";v.dL=[];repaint(true);}));
   var go=btn("pri","Open the issue",function(){var t=ti.value.trim();if(!t){ti.focus();toast("A title first: what is it, in a few words?");return;}
@@ -828,8 +829,9 @@ function issueOne(r,rec,it,v,w,f){sig(r,"issue|"+it.n);backBar(w,"All issues",fu
   var meta=h("div","h-meta h-blk");meta.appendChild(T("span",null,(it.by||who())+" opened it "+when(it.created)+" · "+plural(it.comments.length,"comment")));
   it.labels.forEach(function(l){meta.appendChild(labChip(rec,l));});
   var lk=btn("quiet sm","Labels",function(){var chosen=it.labels.slice(),sh=X().sheet("The labels of #"+it.n,"Press a label to give it, or to take it away.");sh.box.appendChild(labelPick(rec,chosen));
-    var end=h("div","end");end.appendChild(btn("","Close",sh.close));end.appendChild(btn("pri","Done",function(){var add=chosen.filter(function(l){return it.labels.indexOf(l)<0;}),del=it.labels.filter(function(l){return chosen.indexOf(l)<0;});
+    var end=h("div","end");end.appendChild(btn("pri","Done",function(){var add=chosen.filter(function(l){return it.labels.indexOf(l)<0;}),del=it.labels.filter(function(l){return chosen.indexOf(l)<0;});
       if(add.length||del.length){it.events.push({at:Date.now(),kind:"labels",add:add,del:del});it.labels=chosen;it.updated=Date.now();keep(rec).then(function(){repaint(true);});}sh.close();}));sh.box.appendChild(end);});lk.id="hIsLabels";meta.appendChild(lk);w.appendChild(meta);
+  try{if(window.IngPlans)IngPlans.meta(r,rec,it,w);}catch(e9){try{console.warn("Fabrica plans",e9);}catch(_){}}
   var tl=h("div","h-tl h-blk");tl.id="hIsTl";
   var first=cmtCard(r,rec,{by:it.by,at:it.created,body:it.body},"","opened it");var eb=btn("quiet sm","Edit",function(){askText("What #"+it.n+" says",null,it.body,function(val){it.body=val;it.updated=Date.now();return keep(rec).then(function(){repaint(true);});},r,rec);});
   eb.classList.add("h-right");first.head.appendChild(eb);tl.appendChild(first.el);
@@ -842,7 +844,8 @@ function issueOne(r,rec,it,v,w,f){sig(r,"issue|"+it.n);backBar(w,"All issues",fu
         else if(ev.by&&ev.by.kind==="pr")e3.insertBefore(prBtn(r,ev.by.n),e3.querySelector("small"));tl.appendChild(e3);return;}
     if(ev.kind==="reopened"){tl.appendChild(evLine("ok","Reopened",ev.at));return;}
     if(ev.kind==="labels"){tl.appendChild(evLine("",esc((ev.add.length?"Labels given: "+ev.add.join(", "):"")+(ev.add.length&&ev.del.length?"; ":"")+(ev.del.length?"taken away: "+ev.del.join(", "):"")),ev.at));return;}
-    if(ev.kind==="title"){tl.appendChild(evLine("","The title was “"+esc(ev.from)+"”",ev.at));}});
+    if(ev.kind==="title"){tl.appendChild(evLine("","The title was “"+esc(ev.from)+"”",ev.at));return;}
+    if(window.IngPlans&&IngPlans.evText){var said=IngPlans.evText(ev);if(said)tl.appendChild(evLine("",esc(said),ev.at));}});
   w.appendChild(tl);
   var men=it.refs.length+prsMentioning(rec,it.n).length;if(men){var mh=T("h3","h-sub h-blk","Mentioned in");w.appendChild(mh);var ml=h("div","h-vers h-blk");ml.id="hIssMent";
     it.refs.forEach(function(x){var row=h("div","h-ver");row.style.cursor="default";row.innerHTML='<span class="t">'+esc(x.title)+'</span><span class="h-id">'+esc(x.short)+"</span><small>a version"+(x.idea?" on "+esc(x.idea):"")+"</small>";row.appendChild(versionBtn(r,x.oid,"","")).textContent="Look";ml.appendChild(row);});
@@ -883,7 +886,7 @@ function paintPulls(r,w,f){var rec=needRec(r,w,"the pull requests");if(!rec)retu
     if(!rows.length){list.appendChild(h("div","f-empty",v.q?"No pull request matches.":v.st==="open"?"<b>Nothing open</b>Every pull request is merged or closed.":"None is merged or closed yet."));return;}
     rows.forEach(function(x,i){var b=h("button","h-item");b.type="button";b.setAttribute("role","listitem");b.setAttribute("data-n",x.n);b.style.animationDelay=Math.min(i,12)*0.03+"s";var rv=reviewState(x);
       b.innerHTML=icOf(x)+'<span class="t">'+esc(x.title)+(rv&&x.state==="open"?' <span class="f-chip '+(rv==="approve"?"ok":"warn")+'" style="font-size:11px;padding:1px 8px">'+(rv==="approve"?"Approved":"Changes asked for")+"</span>":"")+"</span>"+(x.comments.length?'<span class="c">'+IC.talk+x.comments.length+"</span>":"<span></span>")+'<span class="m"></span>';
-      b.querySelector(".m").textContent="#"+x.n+" · "+x.from+" into "+x.to+" · "+(x.state==="open"?"opened "+when(x.created):x.state==="merged"?"merged "+when(x.merged&&x.merged.at):"closed "+when(x.closedAt));
+      b.querySelector(".m").textContent="#"+x.n+" · "+x.from+" into "+x.to+" · "+(x.state==="open"?"opened "+when(x.created):x.state==="merged"?"merged "+when(x.merged&&x.merged.at):"closed "+when(x.closedAt))+(window.IngPlans&&IngPlans.rowNote?IngPlans.rowNote(x):"");
       b.setAttribute("aria-label","Pull request "+x.n+", "+x.state+": "+x.title);b.onclick=function(){v.open=x.n;v.tab="conv";repaint(true);};list.appendChild(b);});}
   draw();q.oninput=function(){v.q=q.value;draw();};}
 function branchOpts(r,skip){return r.branches.slice().sort(function(a,b){return a==="main"?-1:b==="main"?1:a.localeCompare(b);}).filter(function(b){return b!==skip;}).map(function(b){return {v:b,t:b};});}
@@ -910,6 +913,7 @@ function prNew(r,rec,v,w,f){sig(r,"pr-new");backBar(w,"All pull requests",functi
   var tl=h("label");tl.appendChild(T("span",null,"Its title"));var ti=h("input");ti.type="text";ti.id="hPrT";ti.placeholder=defT;ti.value=fm.title;tl.appendChild(ti);form.appendChild(tl);ti.oninput=function(){fm.title=ti.value;};
   var c=composer({id:"hPrB",label:"What it does, and why",value:fm.body,r:r,rec:rec,mdo:mdOpts(r,rec,{breaks:true}),rows:6,oninput:function(x){fm.body=x;},ph:"What it changes, and why. “Fixes #3” here closes issue 3 when it is merged."});c.el.style.padding="0";form.appendChild(c.el);
   w.appendChild(form);
+  try{if(window.IngPlans)IngPlans.templates(r,rec,"pr",form,{title:ti,body:c,keep:function(t,b){fm.title=t;fm.body=b;}});}catch(e9){try{console.warn("Fabrica plans",e9);}catch(_){}}
   f.appendChild(btn("","Cancel",function(){v.open=null;v.form=null;repaint(true);}));
   var go=btn("pri","Open the pull request",function(){if(fm.from===fm.to){toast("Choose two different ideas.");return;}if(dup){toast("Pull request #"+dup.n+" already asks for this.");return;}go.disabled=true;
     (info&&!isErr(info)&&info.ahead?Promise.resolve(info):prInfo(r,fm.from,fm.to)).then(function(inf){if(!inf.base)throw new Error("these two ideas share no version");if(!inf.ahead.length)throw new Error(fm.to+" already has every version of "+fm.from+": there is nothing to bring in");
@@ -929,6 +933,7 @@ function prOne(r,rec,p,v,w,f){sig(r,"pr|"+p.n+"|"+v.tab);
   var meta=h("div","h-meta h-blk");meta.appendChild(T("span",null,p.state==="merged"?(p.merged&&p.merged.by||who())+" merged "+(nv!=null?plural(nv,"version"):"its versions")+" from "+p.from+" into "+p.to+", "+when(p.merged&&p.merged.at):
     (p.by||who())+(p.state==="open"?" wants to bring ":" asked to bring ")+(nv!=null?plural(nv,"version"):"versions")+" from "+p.from+" into "+p.to));
   if(rv)meta.appendChild(h("span","f-chip "+(rv==="approve"?"ok":"warn"),'<span class="d"></span>'+(rv==="approve"?"Approved":"Changes asked for")));w.appendChild(meta);
+  try{if(window.IngPlans)IngPlans.meta(r,rec,p,w);}catch(e9){try{console.warn("Fabrica plans",e9);}catch(_){}}
   var tabs=h("div","h-bar h-blk");tabs.appendChild(segOf("Parts of the pull request",[["conv","Conversation",p.comments.length||null],["vers","Versions",nv],["files","Files changed",null]],v.tab,function(s){v.tab=s;var x=X();if(x)x.S.file=0;repaint(true);}));w.appendChild(tabs);
   if(v.tab==="vers"){if(vers===undefined)return waitBox(w,"Reading its versions…");if(isErr(vers))return errBox(w,vers.__err,gk(r,"prv|"+base+"|"+head));
     if(!vers.length){w.appendChild(h("div","f-empty h-blk",p.state==="merged"?"Its versions are in "+esc(p.to)+".":"No version to bring in."));return;}
@@ -936,7 +941,7 @@ function prOne(r,rec,p,v,w,f){sig(r,"pr|"+p.n+"|"+v.tab);
       b.onclick=function(){var cv=V(r).cmp;cv.a=c.parents[0]||"empty";cv.b=c.oid;cv.focus=null;show("compare");};box.appendChild(b);});w.appendChild(box);return;}
   if(v.tab==="files"){if(!base||!head){if(info===undefined)return waitBox(w,"Looking at both ideas…");w.appendChild(h("div","f-empty h-blk","The ideas this pull request named are no longer both here, so its files cannot be shown."));return;}
     var nt=h("p","h-note2 h-blk");nt.textContent="What "+p.from+" changed since it parted from "+p.to+" (at version "+base.slice(0,7)+"). Press a file to see it line by line.";w.appendChild(nt);
-    X().diffList(r,{from:base,to:head},w,null);return;}
+    X().diffList(r,{from:base,to:head},w,null);try{if(window.IngPlans)IngPlans.files(r,rec,p,w,{base:base,head:head});}catch(e9){try{console.warn("Fabrica plans",e9);}catch(_){}}return;}
   var tl=h("div","h-tl h-blk");tl.id="hPrTl";var first=cmtCard(r,rec,{by:p.by,at:p.created,body:p.body},"","opened it");
   first.head.appendChild(rightOf(btn("quiet sm","Edit",function(){askText("What #"+p.n+" says",null,p.body,function(val){p.body=val;return keep(rec).then(function(){repaint(true);});},r,rec);})));tl.appendChild(first.el);
   var evs=[];p.comments.forEach(function(c){evs.push({at:c.at,c:c});});p.events.forEach(function(e){evs.push({at:e.at,e:e});});
@@ -946,7 +951,8 @@ function prOne(r,rec,p,v,w,f){sig(r,"pr|"+p.n+"|"+v.tab);
     if(e.kind==="conflicts"){tl.appendChild(evLine("bad","The merge found both versions in "+esc(plural(e.files.length,"file"))+": "+esc(e.files.join(", ")),e.at));return;}
     if(e.kind==="stopped"){tl.appendChild(evLine("","The merge was stopped",e.at));return;}
     if(e.kind==="deleted"){tl.appendChild(evLine("","The idea “"+esc(p.from)+"” was deleted",e.at));return;}if(e.kind==="restored"){tl.appendChild(evLine("ok","The idea “"+esc(p.from)+"” was brought back",e.at));return;}
-    if(e.kind==="title"){tl.appendChild(evLine("","The title was “"+esc(e.from)+"”",e.at));}});
+    if(e.kind==="title"){tl.appendChild(evLine("","The title was “"+esc(e.from)+"”",e.at));return;}
+    if(window.IngPlans&&IngPlans.evText){var said=IngPlans.evText(e);if(said)tl.appendChild(evLine("",esc(said),e.at));}});
   w.appendChild(tl);
   w.appendChild(mergeBox(r,rec,p,info));
   if(p.state!=="merged"||true){var c=composer({id:"hPrC",label:"A comment or a review",r:r,rec:rec,mdo:mdOpts(r,rec,{breaks:true}),rows:4,value:v.dC||"",oninput:function(x){v.dC=x;},onSubmit:function(){cm.click();}});c.el.classList.add("h-blk");w.appendChild(c.el);
@@ -971,16 +977,23 @@ function mergeBox(r,rec,p,info){var box=h("div","h-box h-blk");box.id="hPrMergeB
   if(info===undefined||info===null){box.textContent="Looking at both ideas…";return box;}
   if(isErr(info)){box.textContent=cap(info.__err);return box;}
   box.innerHTML='<b class="h-big">'+(info.ahead.length?plural(info.ahead.length,"version")+" to bring in":"Nothing left to bring in")+"</b>"+(info.ahead.length?(info.both.length?esc(plural(info.both.length,"file"))+" changed in both ideas since they parted ("+esc(info.both.slice(0,4).join(", "))+(info.both.length>4?" and more":"")+"). Fabrica joins them line by line; where two changes touch the same lines it keeps both for you to choose.":"Nothing in "+esc(p.to)+" crossed these changes: they come in cleanly."):esc(p.to)+" has every version of "+esc(p.from)+".");
-  var row=h("div","f-row"),mg=btn("pri","Merge into "+p.to,function(){mergePR(r,rec,p,info,mg);});mg.id="hPrMerge";mg.disabled=!info.ahead.length;row.appendChild(mg);box.appendChild(row);return box;}
+  /* 6.86 (her words, 12 November 2026: "I approve of the design"): brought in by merge, by squash (one version) or by rebase (each version
+     made again on top), as on GitHub */
+  var v=V(r).pr,how=v.how||"merge",HOW={merge:"Merge into ",squash:"Squash into ",rebase:"Rebase onto "};
+  if(info.ahead.length){var sg=segOf("How to bring it in",[["merge","Merge"],["squash","Squash and merge"],["rebase","Rebase and merge"]],how,function(k){v.how=k;again();});sg.id="hPrHow";sg.style.margin="10px 0 0";box.appendChild(sg);}
+  var row=h("div","f-row"),mg=btn("pri",HOW[how]+p.to,function(){mergePR(r,rec,p,info,mg);});mg.id="hPrMerge";mg.disabled=!info.ahead.length;row.appendChild(mg);box.appendChild(row);
+  try{if(window.IngGuard)IngGuard.mergeNote(r,rec,p,box,mg,info);}catch(e9){try{console.warn("Fabrica rules",e9);}catch(_){}}return box;}
 /* the merge: the working copy moves to the target idea, and the other is brought in by Fabrica's three-way merge */
 function mergePR(r,rec,p,info,k){k.disabled=true;var key=r.id+"|"+p.n;INFLIGHT[key]=1;
-  IngRepo.status(r.id).then(function(st){if(!st.clean)throw new Error("keep or put back the changes under Changes first: a merge starts from files with nothing waiting");if(st.merging)throw new Error("a merge is already under way: finish it under Changes, or stop it");
+  /* 6.91: Rules before main (modules/r285.js) are asked first; the merge is known as this pull request's while it runs */
+  (window.IngGuard&&IngGuard.prOk?IngGuard.prOk(r,rec,p,info):Promise.resolve()).then(function(){window.__ingPrMerge=r.id;return IngRepo.status(r.id);}).then(function(st){if(!st.clean)throw new Error("keep or put back the changes under Changes first: a merge starts from files with nothing waiting");if(st.merging)throw new Error("a merge is already under way: finish it under Changes, or stop it");
     return (!r.detached&&r.branch===p.to)?null:IngRepo.switchTo(r.id,p.to);}).then(function(){return IngRepo.resolve(r.id,"refs/heads/"+p.from);}).then(function(theirs){
-    return IngRepo.merge(r.id,p.from,{msg:"Merge pull request #"+p.n+" from "+p.from+"\n\n"+p.title}).then(function(m){
+    var how=V(r).pr.how||"merge";
+    return (how==="rebase"?IngRepo.rebase(r.id,p.from):IngRepo.merge(r.id,p.from,how==="squash"?{squash:true,msg:p.title+" (#"+p.n+")"}:{msg:"Merge pull request #"+p.n+" from "+p.from+"\n\n"+p.title})).then(function(m){
       if(m.kind==="conflicts"){p.pending={theirs:theirs,base:info.base,at:Date.now(),files:m.conflicts||[]};p.events.push({at:Date.now(),kind:"conflicts",files:m.conflicts||[]});
         return keep(rec).then(function(){toast("Both versions are in "+plural((m.conflicts||[]).length,"file")+": keep one of each under Changes, then keep the version.");});}
-      return IngRepo.resolve(r.id,"refs/heads/"+p.to).then(function(now){markMerged(rec,p,{commit:m.commit||now,head:theirs,base:info.base});syncBoard(rec);return keep(rec);}).then(function(){toast("Merged into "+p.to+". You are working on "+p.to+" now.");});});})
-  .then(function(){delete INFLIGHT[key];return again();},function(e){delete INFLIGHT[key];k.disabled=false;fail(e);again();});}
+      return IngRepo.resolve(r.id,"refs/heads/"+p.to).then(function(now){markMerged(rec,p,{commit:m.commit||now,head:theirs,base:info.base});syncBoard(rec);return keep(rec);}).then(function(){toast((how==="squash"?"Squashed into "+p.to+" as one version":how==="rebase"?"Rebased onto "+p.to+": "+(m.count||0)+" version"+(m.count===1?"":"s")+" made again":"Merged into "+p.to)+". You are working on "+p.to+" now.");});});})
+  .then(function(){window.__ingPrMerge=null;delete INFLIGHT[key];return again();},function(e){window.__ingPrMerge=null;delete INFLIGHT[key];k.disabled=false;fail(e);again();});}
 
 /* ======================= COMPARE: any two versions, ideas or releases (the version comparison tool) ======================= */
 function cmpData(r,a,b){return Promise.all([a==="empty"?Promise.resolve("empty"):IngRepo.resolve(r.id,a),IngRepo.resolve(r.id,b)]).then(function(x){if(!x[1])throw new Error("nothing is kept at "+refLabel(b)+" yet");if(!x[0])throw new Error("nothing is kept at "+refLabel(a)+" yet");
@@ -1036,6 +1049,10 @@ function runWord(x){return !x.page?"No page found":x.ok?"Passed":"Found somethin
 function paintActions(r,w,f){var rec=needRec(r,w,"the runs");if(!rec)return;var v=V(r).act;sig(r,"actions");
   if(typeof IngShip==="undefined"||!IngShip.test){w.appendChild(h("div","f-empty h-blk","<b>No checks in this copy</b>Fabrica's checks are not part of this copy."));return;}
   var intro=h("div","h-box h-blk");intro.innerHTML='<b class="h-big">Fabrica\'s own checks, as runs</b>On each version you choose, Fabrica runs its five checks: the page reads cleanly, every file it names is here, it opens with no errors, its own self-test, and its build number moves forward. Each run is kept here with what it found.';w.appendChild(intro);
+  /* 6.91: Safety, on every version (modules/r285.js) */
+  try{if(window.IngGuard)IngGuard.safety(r,rec,w);}catch(e9){try{console.warn("Fabrica safety",e9);}catch(_){}}
+  /* 7.43: offline and in-house, and her ways of working measured (modules/r330.js) */
+  try{if(window.IngFabNext)IngFabNext.checks(r,rec,w);}catch(e9){try{console.warn("Fabrica next",e9);}catch(_){}}
   if(!r.head){w.appendChild(h("div","f-empty h-blk","Keep a first version, then run the checks on it."));return;}
   var bar=h("div","h-bar h-blk"),ref=v.ref||(r.detached?r.head:"refs/heads/"+(r.branch||defBranch(r,rec)));
   bar.appendChild(picker(refOptions(r),ref,"The version to check",function(x){v.ref=x;}));
@@ -1077,7 +1094,7 @@ function paintProjects(r,w,f){var rec=needRec(r,w,"the board");if(!rec)return;si
     free.forEach(function(k){var ci=cardInfo(rec,k),it=ci.it,o=h("button","f-opt");o.type="button";o.setAttribute("aria-pressed","false");o.setAttribute("data-k",k);o.innerHTML='<span class="ic">'+icOf(it)+"</span><span><b>"+esc(it.title)+"</b><small>"+(k.indexOf("pr:")===0?"Pull request":"Issue")+" #"+it.n+" · "+esc(it.state)+"</small></span>";
       o.onclick=function(){var i=picked.indexOf(k);if(i>=0)picked.splice(i,1);else picked.push(k);o.setAttribute("aria-pressed",i>=0?"false":"true");go.textContent="Add "+picked.length;go.disabled=!picked.length;};sh.box.appendChild(o);});
     var end=h("div","end"),go=btn("pri","Add 0",function(){picked.forEach(function(k){var it=cardInfo(rec,k).it;(it&&it.state!=="open"?rec.board.done:rec.board.todo).push(k);});keep(rec).then(function(){sh.close();toast(plural(picked.length,"card")+" added.");repaint(true);});});go.disabled=true;go.id="hBoardAddGo";
-    end.appendChild(btn("","Close",sh.close));if(free.length)end.appendChild(go);sh.box.appendChild(end);});add.id="hBoardAdd";f.appendChild(add);
+    if(free.length)end.appendChild(go);sh.box.appendChild(end);});add.id="hBoardAdd";f.appendChild(add);
   if(vb.focus){var fk=vb.focus;vb.focus=null;setTimeout(function(){var el=bd.querySelector('.h-card[data-k="'+fk+'"]');if(el)el.focus();},20);}}
 function cardEl(r,rec,k,col,ki){var ci=cardInfo(rec,k),c=h("div","h-card");c.tabIndex=0;c.setAttribute("role","listitem");c.setAttribute("data-k",k);
   var grip=h("span","h-grip","⋮⋮");grip.setAttribute("aria-hidden","true");c.appendChild(grip);var body=h("div","h-cb");
@@ -1216,6 +1233,10 @@ function paintSettings(r,w,f){var rec=needRec(r,w,"the settings");if(!rec)return
     keep(rec).then(function(){toast(rec.star?r.name+" is starred: it stands first in Your apps.":"The star is taken away.");return again();});});st.id="hSetStar";st.setAttribute("aria-pressed",rec.star?"true":"false");r2.appendChild(st);s2.appendChild(r2);w.appendChild(s2);
   if(r.branches.length>1){var s3=h("div","h-box h-blk");s3.innerHTML='<b class="h-big">The main idea</b>Where pull requests go by default, and where a version that says “fixes #3” closes issue 3.';var r3=h("div","f-row");
     var sel=picker(r.branches.map(function(b){return {v:b,t:b};}),defBranch(r,rec),"The main idea",function(x){rec.defBranch=x;keep(rec).then(function(){toast(x+" is the main idea.");SCANSIG[r.id]="";});});sel.id="hSetDef";r3.appendChild(sel);s3.appendChild(r3);w.appendChild(s3);}
+  /* 6.91: Rules before main (modules/r285.js) */
+  try{if(window.IngGuard)IngGuard.rules(r,rec,w);}catch(e9){try{console.warn("Fabrica rules",e9);}catch(_){}}
+  /* 7.43: this app's terms, her master copy (modules/r330.js) */
+  try{if(window.IngFabNext)IngFabNext.terms(r,rec,w);}catch(e9){try{console.warn("Fabrica terms",e9);}catch(_){}}
   var s4=h("div","h-box h-blk");s4.id="hSetLabels";s4.innerHTML='<b class="h-big">Labels</b>';
   rec.labels.forEach(function(l,i){var row=h("div","h-labrow");var col=h("input","h-col-in");col.type="color";col.value=/^#[0-9a-f]{6}$/i.test(l.color)?l.color:"#8a8296";col.setAttribute("aria-label","The colour of "+l.name);
     var nm=h("input");nm.type="text";nm.value=l.name;nm.setAttribute("aria-label","The label's name");var ds=h("input","h-ld");ds.type="text";ds.value=l.desc||"";ds.placeholder="What it means";ds.setAttribute("aria-label","What "+l.name+" means");
@@ -1275,9 +1296,21 @@ function importAll(data){try{if(typeof data==="string")data=JSON.parse(data);}ca
 var VIEWS=[["code","Code"],["issues","Issues"],["pulls","Pull requests"],["compare","Compare"],["actions","Actions"],["projects","Projects"],["wiki","Wiki"],["insights","Insights"],["settings","Settings"]];
 var HUB=window.fbHub={version:"6.1",views:{code:paintCode,issues:paintIssues,pulls:paintPulls,compare:paintCompare,actions:paintActions,projects:paintProjects,wiki:paintWiki,insights:paintInsights,settings:paintSettings},
   md:function(s,o){return md(s,o||{});},exportAll:exportAll,importAll:importAll,record:function(id){return recP(id).then(clone);},forget:forget,
+  /* 6.89: people, milestones, comments on a line and templates (modules/r282.js) change the record itself, then keep it */
+  live:function(id){return recP(id);},keep:keep,repaint:function(){repaint(true);},
+  /* 7.46 (modules/r333.js): a pull request opened for a Code or Chat session, from its own branch into the branch it began from, as the
+     Pull requests view opens one (newItem), with the two versions it was opened between; it waits for her yes there, under her rules */
+  newPull:function(id,o){o=o||{};return recP(id).then(function(rec){return Promise.all([IngRepo.resolve(id,o.to),IngRepo.resolve(id,o.from)]).then(function(x){
+    var dup=(rec.pulls||[]).filter(function(p){return p.state==="open"&&p.from===o.from&&p.to===o.to;})[0];if(dup)return dup;
+    var it=newItem(rec,"pr",{title:String(o.title||"").slice(0,240)||("Work from "+o.from),body:o.body||"",from:o.from,to:o.to,base:x[0]||null,head:x[1]||null,labels:o.labels||[]});
+    if(o.session)it.session=o.session;return keep(rec).then(function(){repaint(true);return it;});});});},
+  /* 6.92: a version kept on the drive (modules/r280.js routes it there) takes the same step after it as any version kept */
+  kept:function(id,oid){return afterKept(id,oid);},
   /* open a view of the chosen app: fbHub.open("issues",{n:3}), fbHub.open("compare",{a:"refs/tags/v1",b:"refs/heads/main"}) */
   open:function(view,o){var x=X();if(!x||!HUB.views[view])return false;var r=x.cur();if(!r)return false;o=o||{};var v=V(r);
-    if(view==="compare"){if(o.a)v.cmp.a=o.a;if(o.b)v.cmp.b=o.b;}if(view==="issues"&&o.n!=null)v.iss.open=o.n;if(view==="pulls"&&o.n!=null)v.pr.open=o.n;if(view==="code"){if(o.ref)v.code.ref=o.ref;if(o.file!==undefined)v.code.file=o.file;}show(view);return true;},
+    if(view==="compare"){if(o.a)v.cmp.a=o.a;if(o.b)v.cmp.b=o.b;}if(view==="issues"&&o.n!=null)v.iss.open=o.n;if(view==="pulls"&&o.n!=null)v.pr.open=o.n;if(view==="code"){if(o.ref)v.code.ref=o.ref;if(o.file!==undefined)v.code.file=o.file;if(o.line){v.code.line=+o.line;v.code.mode="view";}}show(view);return true;},
+  /* 6.86: what the chosen app's views show now (modules/r280.js asks which pull request is open, to review it) */
+  viewing:function(){var x=X(),r=x&&x.cur();if(!r)return null;var v=V(r);return {view:x.S&&x.S.view,pr:v.pr.open,issue:v.iss.open};},
   scan:function(id){return IngRepo.info(id).then(function(r){return recP(id).then(function(){return scan(r,true);});});},run:function(id,ref){return IngRepo.info(id).then(function(r){return runChecks(r,ref||r.head,"hand");});},
   _:{md:md,refsIn:refsIn,blame:function(id,ref,path){return IngRepo.info(id).then(function(r){return blame(r,ref,path);});},fileHistory:function(id,ref,path){return IngRepo.info(id).then(function(r){return fileHistory(r,ref,path);});},db:HUBDB}};
 

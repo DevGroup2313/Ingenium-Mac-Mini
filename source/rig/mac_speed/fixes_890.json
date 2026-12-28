@@ -1,0 +1,46 @@
+[
+ [
+  ".section.active{animation-name:ingPageIn}",
+  ".section.active{animation:none!important}*,*::before,*::after{background-origin:border-box!important}"
+ ],
+ [
+  "requestAnimationFrame(function(){if((window.scrollY||document.documentElement.scrollTop||0)>0)window.scrollTo({top:0,behavior:state.motion===\"minimal\"?\"auto\":\"smooth\"});});}\nwindow.go=go;",
+  "requestAnimationFrame(function(){if((window.scrollY||document.documentElement.scrollTop||0)>0)window.scrollTo({top:0,behavior:\"auto\"});});}\nwindow.go=go;"
+ ],
+ [
+  "for(var i=0;i<70;i++){var t=D.createElement(\"i\");t.style.left=(Math.random()*100).toFixed(2)+\"%\";t.style.top=(Math.random()*100).toFixed(2)+\"%\";\n    t.style.animationDelay=(-Math.random()*5).toFixed(2)+\"s\";s.appendChild(t);}",
+  "var tw=[];for(var g=0;g<5;g++){var gb=D.createElement(\"b\");gb.className=\"ox-tw\";gb.style.animationDelay=(-g).toFixed(2)+\"s\";s.appendChild(gb);tw.push(gb);}\n    for(var i=0;i<70;i++){var t=D.createElement(\"i\");t.style.left=(Math.random()*100).toFixed(2)+\"%\";t.style.top=(Math.random()*100).toFixed(2)+\"%\";tw[i%5].appendChild(t);}"
+ ],
+ [
+  "#page-home #hx.ox-on .ox-stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:var(--ox-star);opacity:var(--ox-starop);animation:oxTw 5s ease-in-out infinite}",
+  "#page-home #hx.ox-on .ox-stars .ox-tw{position:absolute;inset:0;display:block;opacity:var(--ox-starop);animation:oxTw 5s ease-in-out infinite}#page-home #hx.ox-on .ox-stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:var(--ox-star)}"
+ ],
+ [
+  "body[data-motion=\"minimal\"] #page-home #hx.ox-on .oxo-idle,body[data-motion=\"minimal\"] #page-home #hx.ox-on .ox-stars i,",
+  "body[data-motion=\"minimal\"] #page-home #hx.ox-on .oxo-idle,body[data-motion=\"minimal\"] #page-home #hx.ox-on .ox-stars .ox-tw,"
+ ],
+ [
+  "{#page-home #hx.ox-on .oxo-idle,#page-home #hx.ox-on .ox-stars i,#page-home #hx.ox-on .hx-next{animation:none}",
+  "{#page-home #hx.ox-on .oxo-idle,#page-home #hx.ox-on .ox-stars .ox-tw,#page-home #hx.ox-on .hx-next{animation:none}"
+ ],
+ [
+  "function diff(){timer=0;first=0;var s=st();if(!s||W.__ingLocked||W.__ingResetting)return;\n  var raw;try{raw=JSON.stringify(s);}catch(e){return;}\n  var next;try{next=JSON.parse(raw);}catch(e){return;}\n  if(!prev||prevRef!==s){prev=next;prevRef=s;return;}\n  var out=[];try{walk(prev,next,[],out,0);}catch(e){out=[];}\n  prev=next;",
+  "/* 8.90 (speed, 26 December 2026): the desk remembered part by part, as text. Until 8.89 each comparison turned the whole desk into text,\n   read it back whole and walked every part of it, then, when something had gone, turned it into text and read it back once more: with a\n   large history (eight megabytes, measured in Chromium) a few tenths of a second each time, a second or so after every save, and often\n   while the owner was typing or opening a page. The owner's words (25 December 2026): \"the apps are still lagging ... it feels really slow\n   and glitchy\". Now each part of the desk is kept as its text (a list of things with names, such as the conversations, one text for\n   each of them), the next save is turned into text once, and only the parts whose text changed are read back and compared, exactly as\n   before; a part whose text is the same holds nothing removed. What is found removed, and when, is unchanged. */\nfunction snap(s){var o={order:[],keys:{}};\n  for(var key in s){if(!Object.prototype.hasOwnProperty.call(s,key)||key.charAt(0)===\"_\"||SKIP[key])continue;\n    var v=s[key];if(v===undefined||typeof v===\"function\")continue;\n    if(!v||typeof v!==\"object\"){o.order.push(key);o.keys[key]={t:\"p\"};continue;}\n    var e;\n    if(Array.isArray(v)&&v.length&&v.every(hasId)){var ids=[],strs=[];for(var i=0;i<v.length;i++){ids.push(v[i].id);strs.push(JSON.stringify(v[i]));}e={t:\"a\",ids:ids,strs:strs};}\n    else{var tx=JSON.stringify(v);if(tx===undefined)continue;e={t:\"o\",str:tx};}\n    o.order.push(key);o.keys[key]=e;}\n  return o;}\nfunction whole(e){return JSON.parse(e.t===\"a\"?\"[\"+e.strs.join(\",\")+\"]\":e.str);}\nfunction list(pe,ne,path,out){   /* walk()'s own reading of a list of things with names, from their texts */\n  var ids={},had={},added=0,gone=[],i;for(i=0;i<ne.ids.length;i++)ids[String(ne.ids[i])]=i;\n  for(i=0;i<pe.ids.length;i++)had[String(pe.ids[i])]=1;for(i=0;i<ne.ids.length;i++)if(!had[String(ne.ids[i])])added++;\n  for(i=0;i<pe.ids.length;i++){var k=String(pe.ids[i]);\n    if(!(k in ids))gone.push({item:JSON.parse(pe.strs[i]),idx:i,after:i>0?pe.ids[i-1]:null});\n    else if(pe.strs[i]!==ne.strs[ids[k]])walk(JSON.parse(pe.strs[i]),JSON.parse(ne.strs[ids[k]]),path.concat([{id:pe.ids[i]}]),out,2);}\n  if(gone.length&&!(gone.length>=3&&added>=3))gone.forEach(function(g){out.push({path:path,idx:g.idx,after:g.after,item:g.item});});}\nfunction cmp(P,N,out){for(var x=0;x<P.order.length;x++){var key=P.order[x],pe=P.keys[key],ne=N.keys[key];\n    if(!ne||pe.t===\"p\"||ne.t===\"p\")continue;\n    if(pe.t===\"a\"&&ne.t===\"a\"){list(pe,ne,[{k:key}],out);continue;}\n    if(pe.t===\"o\"&&ne.t===\"o\"&&pe.str===ne.str)continue;\n    walk(whole(pe),whole(ne),[{k:key}],out,1);}}\nfunction diff(){timer=0;first=0;var s=st();if(!s||W.__ingLocked||W.__ingResetting)return;\n  var next;try{next=snap(s);}catch(e){return;}\n  if(!prev||prevRef!==s){prev=next;prevRef=s;return;}\n  var out=[];try{cmp(prev,next,out);}catch(e){out=[];}\n  prev=next;"
+ ],
+ [
+  "  prune(B);save();\n  try{prev=JSON.parse(JSON.stringify(s));}catch(e){}",
+  "  prune(B);save();\n  try{prev=snap(s);}catch(e){}"
+ ],
+ [
+  "B.splice(i,1);save();try{prev=JSON.parse(JSON.stringify(st()));prevRef=st();}catch(_){}",
+  "B.splice(i,1);save();try{prev=snap(st());prevRef=st();}catch(_){}"
+ ],
+ [
+  "if(W.__ingReady&&!prev){var s=st();if(s){try{prev=JSON.parse(JSON.stringify(s));prevRef=s;}catch(e){}}}",
+  "if(W.__ingReady&&!prev){var s=st();if(s){try{prev=snap(s);prevRef=s;}catch(e){}}}"
+ ],
+ [
+  "  var lsOk=true;\n  if(HAS_LS){try{localStorage.setItem(KEY,raw);ingNoteSnapshot(raw);}\n    catch(e1){try{SNAPRING.forEach(function(k){localStorage.removeItem(k);});localStorage.setItem(KEY,raw);}catch(e2){lsOk=false;ingStoreFull();}}}\n  else memStore[KEY]=raw;",
+  "  var lsOk=true;\n  if(HAS_LS&&raw.length>=saveState._full&&Date.now()-saveState._fullAt<60000)lsOk=false;\n  else if(HAS_LS){try{localStorage.setItem(KEY,raw);ingNoteSnapshot(raw);saveState._full=Infinity;}\n    catch(e1){try{SNAPRING.forEach(function(k){localStorage.removeItem(k);});localStorage.setItem(KEY,raw);saveState._full=Infinity;}\n      catch(e2){lsOk=false;saveState._full=Math.min(saveState._full||Infinity,raw.length);saveState._fullAt=Date.now();ingStoreFull();}}}\n  else memStore[KEY]=raw;"
+ ]
+]

@@ -1,5 +1,14 @@
 # The Offline Project: how Carpe Diem 1052 and The Forge 631 were made
 
+**27 December 2026: Carpe Diem's and The Forge's scripts moved to their own repositories.** At the owner's rule that each app stands
+on its own ("I want my apps to not have any dependencies on any other apps, not even the ones that I make"), Carpe Diem's passes 1052
+to 1058, with the French layer of 1052's studio, are now in Carpe Diem's repository (Carpe-Diem-Gift, `source`), and The Forge's
+passes 631 to 656 in The Forge's (Forge-Mac, `source/passes`), each app with its own copies of the helpers they shared
+(`forge_fit.py`, `mac_start_check.py`, `no_build_dates.py`, `shared_swap.py` and `shared_prev_61` to `64`). This page stays as the record
+it was; the paths it names below are where those scripts were. Two things stay here, because Ingenium's own build uses them:
+`forge_demo` (the recipe Ingenium's app library uses for its demonstration of The Forge, `build/apps/demos/make_demos.py`, and its check
+`rig/t_677_demos_expect.py`) and `master_demo` (the Offline Project's site and its Author Studio).
+
 This folder keeps the build scripts behind Carpe Diem 1052 (both demo editions) and The Forge 631, written on
 17 and 18 October 2026. It is a record and a handoff note for whoever works on the owner's master copy of Carpe Diem
 next. No app loads anything from here. Each app carries everything it needs inside its own page.
@@ -120,6 +129,40 @@ Inkwell 7.48 and its own lean page; nothing else in the Forge changes but its bu
 `forge_repo_640.py` writes the Windows, Mac and iPhone/iPad repositories; `forge_demo/forge_demo_640.py` makes its
 demonstration, with Carpe Diem's Public sample and Inkwell, or Carpe Diem alone). Ingenium 5.8 carries The Forge 640
 (lean), Carpe Diem 1057 and Inkwell 7.48.
+
+## The Offline Project's new site, its Author Studio and Clavis's room (27 December 2026)
+
+The owner approved the new site and its Author Studio on 27 December 2026 ("I approve of the previews, please build it into the
+app"), after these words of hers the same day: one slim bar at the top for Author, the language and the light; no sounds; nothing
+that moves by itself; no light purple shade under the pointer; her signature lift (flat at rest, popped out under the pointer) on
+the site's cards; raised keys; the Author Studio raised as Ingenium's own (r353), with its Outline and Rooms flat at rest and
+lifting under the pointer; and the language key with a list of its own, which grows as languages are added.
+
+* **The page** is made from `master_demo/site_src/`: `assemble.py` joins its parts (`parts/`), its styles (`site.css`) and the
+  rooms' machinery and the crest kept from the page of October (`site_orig.html`) into `master_demo/site.html`. Change a part,
+  then run `python3 site_src/assemble.py` before building.
+* **The Author Studio** (`parts/author.js`, `parts/author.css`) stands between markers. `build_master_demo.py` leaves it out of
+  every build unless `--author` is given (her answer H2: "Absent; only my own copies carry it"). No copy with the studio is put in
+  any repository.
+* **Clavis** has a room of its own (`--clavis`, its page as Clavis-Mac publishes it). Its seal, the astrolabe by Day and by
+  Night, and Phaistos's Phi stand in `master_demo/seals/` beside the four struck seals by Day and by Night, so the old preview of
+  the master seal (`--seal`) is no longer needed.
+* **The loading page** wears the shield by Day and by Night. The site of three apps draws its icons from its own crest
+  (`shield_shot.js`, then `--shield` and `--shield-night`).
+* **Built on 27 December 2026** into `DevGroup2313/Offline-project-forest` (branch `claude/tender-fermat-3f415n`) from Carpe Diem
+  1080 (Public sample), The Forge 656 (its demonstration), Ingenium 8.91 (demo edition), Inkwell 7.55 and Clavis 212. Carpe Diem
+  and The Forge are the pages the site already carried, with the hall's dressing taken off; their newest demonstrations are still
+  to be made.
+* **Built again on 27 December 2026 (evening)** with every app's newest demonstration, at the owner's words "Please make sure that
+  the Offline Project contains all of the most updated versions of every apps' demos": Carpe Diem 1093 (its Public sample, the newest
+  there is: Carpe Diem's passes since 1093 were made for the owner's edition alone), The Forge 673 (`forge_demo/forge_demo_673.py`,
+  671's recipe run on 673, which reads Inkwell's version from its code, as the site's builder does, since the comment at the top of
+  Inkwell's page still says 7.53), Ingenium 8.94 (its demo edition), Inkwell 7.56 and Clavis 214, and `clavis/` at Clavis 214.
+  The Forge's demonstration carrying Ingenium 8.94's demo edition is about 122 MB, more than GitHub takes in one file, so the
+  builder now lets a page over 95 MB travel in parts in site mode too, as in the preview; its loader wears the hall's Day and Night
+  and its French, and nothing on it moves by itself. Its script had a real line break inside a string, so it stopped at once; the
+  preview never used it, since the hall joins the parts itself there. Checked in Chromium on the site as GitHub Pages serves it:
+  40 of 40.
 
 ## The Offline Project's site, as a web app and as one file (19 October 2026)
 

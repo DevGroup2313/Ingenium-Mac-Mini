@@ -25,7 +25,9 @@
 # 6.5: the Windows shell (source/shells/windows), 64-bit, with Microsoft's WebView2, built here and kept at
 #   source/shells/out/win-shell.exe and win-shell.json
 # and checked as Fabrica fills it: the app's own icon on the file, two starts with the storage kept, one copy at a time,
-# a file saved, and The Forge's 13 MB page.
+# a file saved, and The Forge's 13 MB page. 7.24: and as the app's own installer ("<App> Setup.exe"): installed just for
+# me and for everyone through its page, opened, updated, uninstalled with the saved work kept and removed, each read back
+# (source/shells/test/ci_windows.ps1).
 #
 # It runs only when the shells' own sources change (never for a new page), so it
 # never starts the app builds, and it never publishes anything: its one result is
@@ -40,8 +42,15 @@ on:
       - '!source/shells/out/**'
       - 'source/build/modules/r136.js'
       - 'source/build/modules/r170.js'
+      - 'source/security/owner_keys.json'
       - '.github/workflows/build-shells.yml'
-  workflow_dispatch: {}
+  # 7.24: started by hand, it can build one family of shells alone (the others stay as they are kept)
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'Which shells to build and check: all, ios, android, mac or windows'
+        required: false
+        default: all
 
 permissions:
   contents: write
@@ -53,16 +62,20 @@ concurrency:
 jobs:
   ios:
     name: iPhone and iPad shell (build, simulator check, keep)
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.only == 'all' || inputs.only == 'ios' }}
     runs-on: macos-15
     timeout-minutes: 60
     steps:
       - name: Get the sources
-        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5.1.0, runs on Node.js 24
+        uses: actions/checkout@v5
 
       - name: Tools on this Mac
         run: |
           xcodebuild -version
           brew install xcodegen
+
+      - name: What every shell carries is in step with the owner's keys (7.62)
+        run: python3 source/shells/common/make_common.py --check
 
       - name: Make the Xcode project
         working-directory: source/shells/ios
@@ -200,7 +213,7 @@ jobs:
 
       - name: Keep the picture and the log with this run
         if: always()
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f  # v6.0.0, runs on Node.js 24
+        uses: actions/upload-artifact@v6
         with:
           name: shell-check
           path: |
@@ -210,6 +223,7 @@ jobs:
 
   android:
     name: Android shell, filled as Fabrica fills it (emulator, Android ${{ matrix.api }})
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.only == 'all' || inputs.only == 'android' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     strategy:
@@ -230,7 +244,16 @@ jobs:
             gpu: swiftshader
     steps:
       - name: Get the sources
-        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5.1.0, runs on Node.js 24
+        uses: actions/checkout@v5
+
+      - name: The Android shell's check of its page, against its cases (7.62)
+        run: |
+          set +e
+          python3 source/shells/common/make_common.py --check || exit 1
+          mkdir -p "$RUNNER_TEMP/jt"
+          javac -nowarn --release 8 -d "$RUNNER_TEMP/jt" source/shells/android/src/studio/ingenium/shell/SignatureCheck.java source/shells/common/test/CheckTest.java || exit 1
+          java -cp "$RUNNER_TEMP/jt" studio.ingenium.shell.CheckTest source/shells/common/test/vectors.json > "$RUNNER_TEMP/jt.txt"; rc=$?
+          cat "$RUNNER_TEMP/jt.txt"; echo "Android shell's check: $(tail -1 "$RUNNER_TEMP/jt.txt")" >> "$GITHUB_STEP_SUMMARY"; exit $rc
 
       - name: Let the emulator use hardware acceleration
         run: |
@@ -239,7 +262,7 @@ jobs:
           sudo udevadm trigger --name-match=kvm
 
       - name: Make the APKs and open them in the emulator
-        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d  # v2.38.0, runs on Node.js 24
+        uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: ${{ matrix.api }}
           target: ${{ matrix.target }}
@@ -277,16 +300,26 @@ jobs:
 
   mac:
     name: Mac shell (build for Apple silicon and Intel, fill as Fabrica does, open on Apple silicon)
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.only == 'all' || inputs.only == 'mac' }}
     runs-on: macos-15
     timeout-minutes: 45
     steps:
       - name: Get the sources
-        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5.1.0, runs on Node.js 24
+        uses: actions/checkout@v5
 
       - name: Build the shell (one program for both kinds of Mac, sealed ad hoc)
         run: |
           xcrun swiftc --version
+          python3 source/shells/common/make_common.py --check
           bash source/shells/mac/build_mac.sh "$RUNNER_TEMP/macshell"
+
+      - name: The Mac and iPhone shells' check of their page, against its cases (7.62)
+        run: |
+          set +e
+          cmp source/shells/mac/Shell/SignatureCheck.swift source/shells/ios/Shell/SignatureCheck.swift || { echo "::error::the Mac's and the iPhone's SignatureCheck.swift differ"; exit 1; }
+          xcrun swiftc -O -parse-as-library source/shells/mac/Shell/SignatureCheck.swift source/shells/common/test/check_test.swift -o "$RUNNER_TEMP/check_test" || exit 1
+          "$RUNNER_TEMP/check_test" source/shells/common/test/vectors.json > "$RUNNER_TEMP/check_test.txt"; rc=$?
+          cat "$RUNNER_TEMP/check_test.txt"; echo "Mac and iPhone shells' check: $(tail -1 "$RUNNER_TEMP/check_test.txt")" >> "$GITHUB_STEP_SUMMARY"; exit $rc
 
       - name: Fill it as Fabrica does, and open it (Apple silicon)
         timeout-minutes: 20
@@ -299,7 +332,7 @@ jobs:
 
       - name: Hand the shell and what was seen to the next jobs
         if: always()
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f  # v6.0.0, runs on Node.js 24
+        uses: actions/upload-artifact@v6
         with:
           name: mac-shell
           path: |
@@ -309,15 +342,16 @@ jobs:
 
   mac-intel:
     name: Mac shell, filled as Fabrica fills it (open on Intel)
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.only == 'all' || inputs.only == 'mac' }}
     needs: mac
     runs-on: macos-15-intel
     timeout-minutes: 30
     steps:
       - name: Get the sources
-        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5.1.0, runs on Node.js 24
+        uses: actions/checkout@v5
 
       - name: The shell the job before built
-        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131  # v7.0.0, runs on Node.js 24
+        uses: actions/download-artifact@v7
         with:
           name: mac-shell
           path: ${{ runner.temp }}/got
@@ -333,7 +367,7 @@ jobs:
 
       - name: Hand what was seen to the next job
         if: always()
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f  # v6.0.0, runs on Node.js 24
+        uses: actions/upload-artifact@v6
         with:
           name: mac-intel-checks
           path: ${{ runner.temp }}/checks/mac-*
@@ -341,15 +375,16 @@ jobs:
 
   mac-keep:
     name: Keep the Mac shell in this branch
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.only == 'all' || inputs.only == 'mac' }}
     needs: [mac, mac-intel]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - name: Get the sources
-        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5.1.0, runs on Node.js 24
+        uses: actions/checkout@v5
 
       - name: The shell and what both Macs saw
-        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131  # v7.0.0, runs on Node.js 24
+        uses: actions/download-artifact@v7
         with:
           path: ${{ runner.temp }}/got
 
@@ -385,15 +420,18 @@ jobs:
 
   windows:
     name: Windows shell (build, fill as Fabrica does, open, keep)
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.only == 'all' || inputs.only == 'windows' }}
     runs-on: windows-2025
     timeout-minutes: 40
     steps:
       - name: Get the sources
-        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5.1.0, runs on Node.js 24
+        uses: actions/checkout@v5
 
-      - name: Build the shell (64-bit, WebView2's loader and the C++ runtime inside)
+      - name: Build the shell (64-bit, WebView2's loader and the C++ runtime inside), and test its check of its page (7.62)
         shell: pwsh
-        run: pwsh -File source/shells/windows/build_windows.ps1 "$env:RUNNER_TEMP\winshell"
+        run: |
+          python source/shells/common/make_common.py --check; if ($LASTEXITCODE) { exit 1 }
+          pwsh -File source/shells/windows/build_windows.ps1 "$env:RUNNER_TEMP\winshell"
 
       - name: Fill it as Fabrica does, and open it
         timeout-minutes: 20
@@ -437,7 +475,7 @@ jobs:
 
       - name: Keep the pictures and logs with this run
         if: always()
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f  # v6.0.0, runs on Node.js 24
+        uses: actions/upload-artifact@v6
         with:
           name: windows-shell-check
           path: |

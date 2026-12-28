@@ -77,6 +77,10 @@ body[data-theme="night"] #fabFloat svg{color:#cbb6f0;filter:drop-shadow(0 2px 3p
 .ing-fw-grip{position:absolute;right:0;bottom:0;width:22px;height:22px;cursor:nwse-resize;z-index:3;touch-action:none}
 @media (pointer:coarse){.ing-fw-grip{width:36px;height:36px}}
 .ing-fw.folded{display:none!important}
+/* 6.65: while a floating window is shown, her sticky notes and the side buttons stand above it (the windows keep to 600 to 607),
+   as they stand above an app open full width; the chat's drawer (610 and up), Schedae's panel and every dialog stay above both */
+html body.ing-fw-up #notesLayer{z-index:608}
+html body.ing-fw-up .rail-btn,html body.ing-fw-up #railChevron{z-index:609}
 .ing-fw.hail{animation:ingFwHail 1s ease}
 @keyframes ingFwHail{0%,100%{box-shadow:0 0 0 1px rgba(40,22,68,.10),0 14px 34px rgba(40,22,68,.20)}35%{box-shadow:0 0 0 3px rgba(107,79,160,.45),0 14px 34px rgba(40,22,68,.24)}}
 body[data-calm="1"] .ing-fw.hail,body[data-motion="minimal"] .ing-fw.hail{animation:none}
@@ -170,6 +174,7 @@ function closeApp(which,quiet){var f=frameOf(which);if(f){capture(f,which);delet
   if(LITE&&!open.length){closeLite();return;}
   show(shown&&!!active);}
 function paint(){ensure();var ids=Object.keys(wins);
+  try{document.body.classList.toggle("ing-fw-up",ids.some(function(k){return wins[k]&&!wins[k].classList.contains("folded");}));}catch(e){}
   var lt=Object.keys(lites),any=open.length+ids.length+lt.length;bar.classList.toggle("on",!!any&&!LITE);
   if(front&&(!wins[front]||wins[front].classList.contains("folded")))front=null;
   var cur=shown?active:front;
@@ -247,8 +252,13 @@ function makeWin(which,n){var id=which+(n>1?"-"+n:"");if(wins[id]){surface(wins[
   win.addEventListener("pointerdown",function(){raise(win);if(front!==id){front=id;paint();}},true);
   wins[id]=win;document.body.appendChild(win);raise(win);front=id;paint();return win;}
 /* the window last brought forward stands on top; the count starts again before it could climb over Ingenium's sheets */
-function raise(win){Z++;if(Z>1800){var all=Object.keys(wins).map(function(k){return wins[k];}).sort(function(a,b){return (+a.style.zIndex||0)-(+b.style.zIndex||0);});
-    Z=600;all.forEach(function(w){if(w!==win){Z++;w.style.zIndex=String(Z);}});Z++;}win.style.zIndex=String(Z);}
+/* 6.65: the floating windows keep to eight layers of their own (600 to 607), the one pressed last on top. Until 6.64 every press
+   on a window took the next number, up to 1800: after a few presses a window stood above the chat's drawer, Schedae's panel and
+   the Display panel, and after two hundred above every dialog (800). Her words (9 November 2026): "Schedae's sticky notes open
+   behind the exported floating windows ... they never float over the exported floating windows". The notes and the side buttons
+   now stand above the windows while one is shown (the styles above, body.ing-fw-up). */
+function raise(win){var all=Object.keys(wins).map(function(k){return wins[k];}).filter(function(w){return w!==win;}).sort(function(a,b){return (+a.style.zIndex||0)-(+b.style.zIndex||0);});
+  all.push(win);var n=all.length;all.forEach(function(w,i){w.style.zIndex=String(600+Math.max(0,i-Math.max(0,n-8)));});Z=600+Math.min(n-1,7);}
 function fold(win,on){if(!win)return;win.classList.toggle("folded",!!on);var id=(win.id||"").replace(/^ing-fw-/,"");if(on&&front===id)front=null;paint();}
 function save(win,id){try{if(win.getAttribute("data-full")==="1"||win.classList.contains("folded"))return;var r=win.getBoundingClientRect();
     localStorage.setItem(geoKey(id),JSON.stringify({x:Math.round(r.left),y:Math.round(r.top),w:Math.round(r.width),h:Math.round(r.height)}));}catch(e){}}
@@ -309,7 +319,7 @@ function canExport(){try{var ua=navigator.userAgent||"";
     return typeof window.open==="function";}catch(e){return false;}}
 function hold(win){try{var b=win.querySelector(".ing-fw-body");if(!b)return null;var v=document.createElement("div");v.className="ing-fw-veil";v.setAttribute("role","status");v.textContent="Opening in a window of its own…";b.appendChild(v);
     /* the new window reads the whole page before it can take the app: say how long it has been */
-    var t0=Date.now();v.__t=setInterval(function(){var s=Math.round((Date.now()-t0)/1000);if(s>=4)v.textContent="Opening in a window of its own… the new window is starting ("+s+" s)";},1000);return v;}catch(e){return null;}}
+    var t0=Date.now();v.__t=(window.IngGate?IngGate.every:setInterval)(function(){var s=Math.round((Date.now()-t0)/1000);if(s>=4)v.textContent="Opening in a window of its own… the new window is starting ("+s+" s)";},1000);return v;}catch(e){return null;}}
 function unhold(v){try{if(v){clearInterval(v.__t);v.remove();}}catch(e){}}
 function waitAck(tok,ms,gone){return new Promise(function(res){var t0=Date.now();(function look(){var v=null;try{v=localStorage.getItem("ing_lite_ack_"+tok);}catch(e){}
     if(v){try{localStorage.removeItem("ing_lite_ack_"+tok);}catch(e){}res(true);return;}if(Date.now()-t0>ms||(gone&&gone())){res(false);return;}setTimeout(look,200);})();});}
@@ -418,7 +428,10 @@ function hubStart(){var floor=+(state.__deskAt||0);
     /* the main window lays down what it holds, for windows that open later */
     if(!LITE){var all={};SYNC.forEach(function(k){all[k]=state[k];});hubWrite(all);}
     if(typeof saveState==="function"&&!saveState.__ingHub){var _ss=saveState;saveState=function(){var r=_ss.apply(this,arguments);pushSoon();return r;};saveState.__ingHub=1;window.saveState=saveState;}
+    /* 8.88 (heat): these two looks rest with the page (IngGate), each once every 30 seconds while the window rests; a window
+       that wakes (a touch, or the window brought forward) looks at once, so what another window changed or sent is there */
     setInterval(hubPull,1200);
+    window.addEventListener("ing-wake",function(){try{hubPull();}catch(e){}if(!LITE){try{drain();}catch(e){}}});
     window.addEventListener("storage",function(ev){if(!ev||!ev.key)return;if(ev.key===HUBK)hubPull();else if(!LITE&&ev.key.indexOf(QP)===0)drain();});
     if(!LITE){drain();setInterval(drain,1500);}});}
 /* what a window of its own asks of the main window: to show a page, or to take a thought to the chat or to Steps */
@@ -446,7 +459,7 @@ function liteSide(){
       post({kind:"place",key:pl.key,t:String(it.t||"")}).then(function(ok){toast(ok?(pl.key==="chat"?"Sent to the chat in Ingenium’s main window.":"Sent to Steps in Ingenium’s main window.")
         :"Ingenium’s main window could not be reached, so the thought stays in the Inbox.");});};});}catch(e){}
   setTimeout(function(){liteLive=true;},2500);
-  liteHomeKey();setInterval(liteCmds,1000);}
+  liteHomeKey();(window.IngGate?IngGate.every:setInterval)(liteCmds,1000);}
 
 /* ---------- the apps' requests: open another, close, a new window ---------- */
 function srcOf(ev){var r=null;if(desk)[].forEach.call(desk.querySelectorAll("iframe"),function(f){if(f.contentWindow===ev.source)r={kind:"desk",which:f.getAttribute("data-app")};});
@@ -480,7 +493,7 @@ window.openApp=function(w){if(APPS.indexOf(w)>=0)return openApp(w);};
     b.innerHTML=x[2]+x[1];b.onclick=function(){go(x[0]);};after.parentNode.insertBefore(b,after.nextSibling);after=b;});})();
 /* the tour says how the apps open now */
 (function words(){try{ING_TOUR.forEach(function(s){if(s.sub==="Tabula and Abacus"){s.t="📚 The apps, as in Carpe Diem";
-    s.b="Tabula (writing), Abacus (tables), Imago (slides), Scriba (recordings and notes) and Fontes (sources) are Carpe Diem's own apps, whole. Each opens full width with the Desk bar at the top; Desk brings Ingenium back. The ↗ on the side column floats the app into a window you can move, size from any edge or fill the screen with. Every floating window keeps a tab on the Desk bar: − folds the window away into its tab, the tab brings it back and its ✕ closes it. A window's ↗ sends the app to a window of its own where the device allows one, and that window carries every side button too: the bell, the leaf, the 💭, day and night, the Clepsydra and the notes.";}});/* R125: the chapter's own words name the five apps */if(typeof ING_TOUR_TEASERS==="object")ING_TOUR_TEASERS["Making things"]="Build, Blend, and Carpe Diem's five apps.";if(typeof ING_TOUR_CLOSERS==="object")ING_TOUR_CLOSERS["Making things"]="Build, Blend and Carpe Diem's five apps turn answers into things you keep.";}catch(e){}})();
+    s.b="Tabula (writing), Abacus (tables), Imago (slides), Scriba (recordings and notes) and Fontes (sources) are Carpe Diem's own apps, whole. Each opens full width with the Desk bar at the top; Desk brings Ingenium back. The ↗ on the side column floats the app into a window you can move, size from any edge or fill the screen with. Every floating window keeps a tab on the Desk bar: − folds the window away into its tab, the tab brings it back and its ✕ closes it. A window's ↗ sends the app to a window of its own where the device allows one, and that window carries every side button too: the bell, the dove, the 💭, day and night, the Clepsydra and the notes.";}});/* R125: the chapter's own words name the five apps */if(typeof ING_TOUR_TEASERS==="object")ING_TOUR_TEASERS["Making things"]="Build, Blend, and Carpe Diem's five apps.";if(typeof ING_TOUR_CLOSERS==="object")ING_TOUR_CLOSERS["Making things"]="Build, Blend and Carpe Diem's five apps turn answers into things you keep.";}catch(e){}})();
 window.addEventListener("resize",function(){Object.keys(wins).forEach(function(id){var w=wins[id];if(w.getAttribute("data-full")==="1"){w.style.width=Math.max(260,window.innerWidth-12)+"px";w.style.height=Math.max(180,window.innerHeight-52)+"px";}});});
 
 window.IngDesk={open:openApp,close:closeApp,float:floatApp,window:makeWin,closeWindow:closeWin,exportWindow:exportWin,exportMenu:exportMenu,canExport:canExport,show:show,onMessage:onMessage,

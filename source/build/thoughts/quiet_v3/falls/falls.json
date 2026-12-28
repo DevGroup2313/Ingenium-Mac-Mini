@@ -1,0 +1,17 @@
+{
+ "n": 64,
+ "ac": 8,
+ "ar": 8,
+ "cw": 96,
+ "ch": 256,
+ "loop": 2.1333,
+ "hc": 0.18634,
+ "fw": 0.584,
+ "dv": 0.0165,
+ "film": {
+  "title": "Mt Nimrod Scenic Reserve - Waterfall on Nimrod Stream (video).webm",
+  "author": "David Nind",
+  "licence": "CC0 1.0 (public domain dedication)",
+  "page": "https://commons.wikimedia.org/wiki/File:Mt_Nimrod_Scenic_Reserve_-_Waterfall_on_Nimrod_Stream_(video).webm"
+ }
+}

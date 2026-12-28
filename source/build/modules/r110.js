@@ -158,25 +158,30 @@ function applyDelta(base,d){var p=0;function vi(){var r=0,s=1,b;do{b=d[p++];r+=(
 /* ---------- where the objects live: this device's own store; each object once, under its git name ---------- */
 var MAXDEPTH=24;
 function Store(backend){this.be=backend;this.cache=new Map();this.cacheBytes=0;this.pending=new Map();}
+/* 6.86: an object read from a repository on the drive (modules/r280.js) comes marked away: it is lent, not kept. Whether an object is
+   kept here, and what a new one is kept against, is asked of this device's own store only, so nothing of her own is ever left unwritten
+   because a repository on the drive happens to hold the same object */
+function ownRec(be,oid){return be.ownRec?be.ownRec(oid):be.getRec(oid);}
 Store.prototype._remember=function(oid,o){if(o.b.length>48*1048576)return;if(this.cache.has(oid))return;this.cache.set(oid,o);this.cacheBytes+=o.b.length;
   while(this.cacheBytes>96*1048576&&this.cache.size>1){var k=this.cache.keys().next().value;this.cacheBytes-=this.cache.get(k).b.length;this.cache.delete(k);}};
-Store.prototype.has=function(oid){if(this.cache.has(oid)||this.pending.has(oid))return Promise.resolve(true);return this.be.getRec(oid).then(function(r){return !!r;});};
+Store.prototype.has=function(oid){var c=this.cache.get(oid);if((c&&!c.away)||this.pending.has(oid))return Promise.resolve(true);return ownRec(this.be,oid).then(function(r){return !!r;});};
 /* {type, body} or null */
 Store.prototype.get=function(oid){var me=this;if(me.cache.has(oid)){var c=me.cache.get(oid);me.cache.delete(oid);me.cache.set(oid,c);return Promise.resolve({type:c.t,body:c.b});}
   if(me.pending.has(oid))return me.pending.get(oid).then(function(){return me.get(oid);});
-  return me.be.getRec(oid).then(function(r){if(!r)return null;return me._decode(oid,r).then(function(b){me._remember(oid,{t:r.t,b:b});return {type:r.t,body:b};});});};
+  return me.be.getRec(oid).then(function(r){if(!r)return null;return me._decode(oid,r).then(function(b){me._remember(oid,r.away?{t:r.t,b:b,away:1}:{t:r.t,b:b});return {type:r.t,body:b};});});};
 Store.prototype._decode=function(oid,r){var me=this;
   var body=r.z?inflateZB(r.b,r.base?0:r.n):Promise.resolve(r.b);
   if(!r.base)return body;
   return Promise.all([body,me.get(r.base)]).then(function(x){if(!x[1])throw new Error("a version this one is kept against is missing");return applyDelta(x[1].body,x[0]);});};
 Store.prototype.size=function(oid){if(this.cache.has(oid))return Promise.resolve(this.cache.get(oid).b.length);return this.be.getRec(oid).then(function(r){return r?r.n:null;});};
-Store.prototype.depth=function(oid){var me=this;return me.be.getRec(oid).then(function(r){return r?(r.d||0):0;});};
+Store.prototype.depth=function(oid){var me=this;return ownRec(me.be,oid).then(function(r){return r?(r.d||0):0;});};
 /* keep an object; hint: an object it is likely a new version of (kept as the change from it);
    delta: that change already made (a pack's own), taken as it is */
 Store.prototype.put=function(type,body,hint,delta){var me=this;body=u8of(body);
-  return oidOf(type,body).then(function(oid){if(me.cache.has(oid))return oid;if(me.pending.has(oid))return me.pending.get(oid).then(function(){return oid;});
-    var job=me.be.getRec(oid).then(function(r){if(r)return;
-      var try1=(hint&&hint!==oid&&body.length>=512)?me.be.getRec(hint).then(function(hr){if(!hr||hr.t!==type||(hr.d||0)>=MAXDEPTH)return null;
+  return oidOf(type,body).then(function(oid){var c0=me.cache.get(oid);if(c0&&!c0.away)return oid;if(me.pending.has(oid))return me.pending.get(oid).then(function(){return oid;});
+    if(c0){me.cache.delete(oid);me.cacheBytes-=c0.b.length;}
+    var job=ownRec(me.be,oid).then(function(r){if(r)return;
+      var try1=(hint&&hint!==oid&&body.length>=512)?ownRec(me.be,hint).then(function(hr){if(!hr||hr.t!==type||(hr.d||0)>=MAXDEPTH)return null;
           if(delta&&delta.length<=body.length*0.6)return {t:type,n:body.length,base:hint,d:(hr.d||0)+1,b:delta};
           return me.get(hint).then(function(h){if(!h)return null;var d=makeDelta(h.body,body);if(!d||d.length>body.length*0.6)return null;return {t:type,n:body.length,base:hint,d:(hr.d||0)+1,b:d};});}).catch(function(){return null;}):Promise.resolve(null);
       return try1.then(function(rec){if(rec){if(rec.b.length>=4096&&canCS())return deflateZ(rec.b).then(function(z){if(z.length<rec.b.length*0.9){rec.b=z;rec.z=1;}return rec;});return rec;}
@@ -194,15 +199,22 @@ function IdbBackend(){var dbp=null;
     dbp.catch(function(){dbp=null;});return dbp;}
   function tx(st,mode,fn){return db().then(function(d){return new Promise(function(res,rej){var t=d.transaction(st,mode),r=fn(t.objectStore(st));
     t.oncomplete=function(){res(r&&"result" in r?r.result:undefined);};t.onerror=function(){rej(t.error);};t.onabort=function(){rej(t.error||new Error("the device's storage is full"));};});});}
-  return {getRec:function(oid){return tx("o","readonly",function(s){return s.get(oid);}).then(function(r){return r||null;});},
-    putRec:function(oid,rec){return tx("o","readwrite",function(s){return s.put(rec,oid);});},
+  /* 6.32 (6 November 2026): with the lock on (modules/r197.js), what this store keeps is sealed as it is written and opened as it is
+     read: an object's contents (its kind, size, depth and the object it is kept against stay beside it, bound to it), and each
+     repository's own record whole. While the page is locked a write waits for the sign-in. A plain record and a sealed one are both
+     read, so repositories kept before the lock read as they did until the lock seals them. */
+  function lk(){return (typeof window!=="undefined"&&window.IngLock)||null;}
+  function sealIn(st,k,v){var l=lk();return (l&&typeof l.sealFor==="function")?l.sealFor("ingenium_repos",st,k,v):Promise.resolve(v);}
+  function openOut(st,v){var l=lk();return (v&&l&&typeof l.isRecEnv==="function"&&l.isRecEnv(v))?l.openRec("ingenium_repos",st,v):Promise.resolve(v);}
+  return {getRec:function(oid){return tx("o","readonly",function(s){return s.get(oid);}).then(function(r){return openOut("o",r);}).then(function(r){return r||null;});},
+    putRec:function(oid,rec){return sealIn("o",oid,rec).then(function(v){return tx("o","readwrite",function(s){return s.put(v,oid);});});},
     delRec:function(oid){return tx("o","readwrite",function(s){return s.delete(oid);});},
     eachRec:function(fn){return db().then(function(d){return new Promise(function(res,rej){var t=d.transaction("o","readonly"),c=t.objectStore("o").openCursor();
       c.onsuccess=function(){var cur=c.result;if(cur){fn(cur.key,cur.value);cur.continue();}};t.oncomplete=function(){res();};t.onerror=function(){rej(t.error);};});});},
-    getRepo:function(id){return tx("r","readonly",function(s){return s.get(id);}).then(function(r){return r||null;});},
-    putRepo:function(rec){return tx("r","readwrite",function(s){return s.put(rec,rec.id);});},
+    getRepo:function(id){return tx("r","readonly",function(s){return s.get(id);}).then(function(r){return openOut("r",r);}).then(function(r){return r||null;});},
+    putRepo:function(rec){return sealIn("r",rec.id,rec).then(function(v){return tx("r","readwrite",function(s){return s.put(v,rec.id);});});},
     delRepo:function(id){return tx("r","readwrite",function(s){return s.delete(id);});},
-    allRepos:function(){return tx("r","readonly",function(s){return s.getAll();}).then(function(a){return a||[];});}};}
+    allRepos:function(){return tx("r","readonly",function(s){return s.getAll();}).then(function(a){return Promise.all((a||[]).map(function(x){return openOut("r",x);}));}).then(function(a){return a.filter(Boolean);});}};}
 function MemBackend(){var o=new Map(),r=new Map();function cp(x){return x==null?null:JSON.parse(JSON.stringify(x));}
   return {getRec:function(k){return Promise.resolve(o.get(k)||null);},putRec:function(k,v){o.set(k,v);return Promise.resolve();},delRec:function(k){o.delete(k);return Promise.resolve();},
     eachRec:function(fn){o.forEach(function(v,k){fn(k,v);});return Promise.resolve();},
@@ -219,20 +231,37 @@ function okRefName(n){n=String(n||"");return n.length>0&&n.length<=200&&!/(^|\/)
 function execByName(p){var b=p.split("/").pop();return b==="gradlew"||/\.(sh|command|bash|zsh)$/i.test(b);}
 
 /* ---------- reading a commit's whole tree as a flat list of paths ---------- */
-function flatten(store,treeOid,prefix,out){out=out||{};prefix=prefix||"";
+function flatten(store,treeOid,prefix,out,links){out=out||{};prefix=prefix||"";
   return store.need(treeOid,"tree").then(function(t){var ents=parseTree(t.body),chain=Promise.resolve();
-    ents.forEach(function(e){var p=prefix+e.name;if(e.mode==="40000"||e.mode==="040000")chain=chain.then(function(){return flatten(store,e.oid,p+"/",out);});
-      else if(e.mode!=="160000")out[p]=[e.mode==="100664"?"100644":e.mode,e.oid];});
+    ents.forEach(function(e){var p=prefix+e.name;if(e.mode==="40000"||e.mode==="040000")chain=chain.then(function(){return flatten(store,e.oid,p+"/",out,links);});
+      else if(e.mode==="160000"){if(links)links[p]=e.oid;}   /* 7.57: a submodule, never a file of the work; gathered when asked (linksOf) */
+      else out[p]=[e.mode==="100664"?"100644":e.mode,e.oid];});
     return chain.then(function(){return out;});});}
 /* paths -> trees, each kept; returns the root tree's name */
-function writeTrees(store,files){var root={d:{},f:[]};
-  Object.keys(files).forEach(function(p){var parts=p.split("/"),d=root;
+function writeTrees(store,files,links){var root={d:{},f:[]},fk=Object.keys(files);
+  fk.forEach(function(p){var parts=p.split("/"),d=root;
     for(var i=0;i<parts.length-1;i++){d=d.d[parts[i]]||(d.d[parts[i]]={d:{},f:[]});}
     d.f.push({mode:files[p][0],name:parts[parts.length-1],oid:files[p][1]});});
+  /* 7.57: the submodules of the version it is made from, each where no file or folder of files now stands (git's mode 160000) */
+  Object.keys(links||{}).forEach(function(p){if(files[p]||!/^[0-9a-f]{40}$/.test(links[p]))return;var pre=p+"/";
+    if(fk.some(function(q){return q.indexOf(pre)===0||p.indexOf(q+"/")===0;}))return;
+    var parts=p.split("/"),d=root;for(var i=0;i<parts.length-1;i++){d=d.d[parts[i]]||(d.d[parts[i]]={d:{},f:[]});}
+    d.f.push({mode:"160000",name:parts[parts.length-1],oid:links[p]});});
   function walk(d){var names=Object.keys(d.d);return Promise.all(names.map(function(n){return walk(d.d[n]);})).then(function(oids){
       var ents=d.f.slice();names.forEach(function(n,i){ents.push({mode:"40000",name:n,oid:oids[i]});});
       return store.put("tree",treeBody(ents));});}
   return walk(root);}
+
+/* 7.57: the other repositories inside one (git's submodules): {path: the version it stands at}, read from a version (kept for the last
+   few trees read), and chosen three ways when two sides meet: the other side's where it changed one, else this side's (git's own rule) */
+var LINKS=new Map();
+function linksOf(commitOid){if(!commitOid)return Promise.resolve({});return commitOf(commitOid).then(function(c){var hit=LINKS.get(c.tree);
+  if(hit)return JSON.parse(JSON.stringify(hit));var links={};return flatten(store(),c.tree,"",{},links).then(function(){LINKS.set(c.tree,links);
+    if(LINKS.size>64)LINKS.delete(LINKS.keys().next().value);return JSON.parse(JSON.stringify(links));});});}
+function mergeLinks(base,ours,theirs){var out={},seen={};base=base||{};ours=ours||{};theirs=theirs||{};
+  Object.keys(base).concat(Object.keys(ours),Object.keys(theirs)).forEach(function(p){if(seen[p])return;seen[p]=1;var v=theirs[p]!==base[p]?theirs[p]:ours[p];if(v)out[p]=v;});return out;}
+function linksFor(base,ours,theirs){return Promise.all([linksOf(base),linksOf(ours),linksOf(theirs)]).then(function(x){return mergeLinks(x[0],x[1],x[2]);});}
+function sameLinks(a,b){a=a||{};b=b||{};var ka=Object.keys(a).sort(),kb=Object.keys(b).sort();return ka.join("\n")===kb.join("\n")&&ka.every(function(k){return a[k]===b[k];});}
 
 /* ---------- lines: the differences between two texts, as git shows them ---------- */
 function splitLines(s){if(!s)return [];var a=s.split("\n");if(a[a.length-1]==="")a.pop();return a;}
@@ -396,11 +425,14 @@ function backend(){if(!BE){BE=(typeof indexedDB!=="undefined")?IdbBackend():MemB
 function store(){backend();return ST;}
 function newId(){return "repo_"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
 function slug(n){return String(n||"repository").normalize("NFKD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9._-]+/g,"-").replace(/^[-.]+|[-.]+$/g,"").slice(0,60)||"repository";}
-var who={name:"Yannie D. Forest",email:""};
+var who={name:"Yannie D. Forest",email:""};if(window.__ingGuest)who={name:"",email:""};
 function setAuthor(a){if(a&&a.name)who={name:String(a.name),email:String(a.email||"")};return who;}
 /* one at a time for each repository: no two changes cross */
 var locks={};
 function locked(id,fn){var prev=locks[id]||Promise.resolve(),job=prev.catch(function(){}).then(fn);locks[id]=job.catch(function(){});return job;}
+/* 6.86: a repository read straight from the computer's drive (modules/r280.js) has an id beginning "disk:": it is on the drive
+   already, so the copy on disk, its clean-up and its recovery leave it alone */
+function isDisk(id){return typeof id==="string"&&id.indexOf("disk:")===0;}
 function load(id){return backend().getRepo(id).then(function(r){if(!r)throw new Error("that repository is no longer on this device");return r;});}
 function save(r){r.changed=Date.now();return backend().putRepo(r).then(function(){mirrorSoon(r.id);return r;});}
 function headOid(r){return r.head&&r.head.ref?(r.refs[r.head.ref]||null):(r.head?r.head.oid:null);}
@@ -427,7 +459,7 @@ function summary(r){return {id:r.id,name:r.name,slug:r.slug,app:r.app||null,desc
   branch:r.head&&r.head.ref?r.head.ref.replace(/^refs\/heads\//,""):null,detached:!!(r.head&&r.head.oid),head:headOid(r),
   branches:Object.keys(r.refs).filter(function(k){return k.indexOf("refs/heads/")===0;}).map(function(k){return k.slice(11);}),
   tags:Object.keys(r.refs).filter(function(k){return k.indexOf("refs/tags/")===0;}).map(function(k){return k.slice(10);}),
-  files:Object.keys(r.work||{}).length,merging:r.merging?{theirs:r.merging.label,conflicts:r.merging.conflicts.slice()}:null};}
+  files:r.fileCount!=null?r.fileCount:Object.keys(r.work||{}).length,disk:r.disk||null,merging:r.merging?{theirs:r.merging.label,conflicts:r.merging.conflicts.slice()}:null};}
 
 function create(opt){opt=opt||{};var r={id:newId(),name:String(opt.name||"New app").slice(0,80),app:opt.app||null,desc:String(opt.desc||""),created:Date.now(),
     head:{ref:"refs/heads/"+(okRefName(opt.branch)?opt.branch:"main")},refs:{},work:{},sizes:{},log:[],merging:null};r.slug=slug(r.name);
@@ -459,7 +491,9 @@ function readFile(id,path,ref){return load(id).then(function(r){var p=cleanPath(
   return files.then(function(f){var e=f[p];if(!e)return null;return store().need(e[1],"blob").then(function(o){return o.body;});});});}
 function readText(id,path,ref){return readFile(id,path,ref).then(function(b){return b==null?null:dec(b);});}
 function files(id,ref){return load(id).then(function(r){var f=ref?resolve(r,ref).then(treeFiles):Promise.resolve(r.work);
-  return f.then(function(m){var ps=Object.keys(m).sort();return Promise.all(ps.map(function(p){var o=m[p][1];return (r.sizes&&r.sizes[o]!=null)?r.sizes[o]:store().size(o);})).then(function(sz){
+  return f.then(function(m){var ps=Object.keys(m).sort();var be=backend(),away=isDisk(r.id)&&typeof be.diskSizes==="function";/* 6.86: a repository on the drive gives its sizes from the objects' headers, all in one answer */
+  return Promise.resolve(away?be.diskSizes(r.id,ps.map(function(p){return m[p][1];}).filter(function(o){return !(r.sizes&&r.sizes[o]!=null);})):{}).catch(function(){return {};}).then(function(got){got=got||{};
+  return Promise.all(ps.map(function(p){var o=m[p][1];return (r.sizes&&r.sizes[o]!=null)?r.sizes[o]:(got[o]!=null?got[o]:(away?null:store().size(o)));}));}).then(function(sz){
     return ps.map(function(p,i){return {path:p,mode:m[p][0],oid:m[p][1],size:sz[i]};});});});});}
 
 /* what has changed since the last commit */
@@ -476,13 +510,42 @@ function commit(id,msg,opt){opt=opt||{};return locked(id,function(){return load(
     if(r.merging&&r.merging.conflicts.length){return Promise.all(r.merging.conflicts.map(function(p){return r.work[p]?store().need(r.work[p][1]).then(function(o){return /^(<<<<<<<|=======|>>>>>>>)( |$)/m.test(dec(o.body))?p:null;}):null;})).then(function(left){left=left.filter(Boolean);
       if(left.length)throw new Error("these still hold both versions: "+left.join(", "));r.merging.conflicts=[];return go();});}
     return go();
-    function go(){var parent=headOid(r);return writeTrees(store(),r.work).then(function(tree){
+    function go(){var parent=headOid(r);return Promise.resolve(opt.links||(r.merging&&r.merging.links)||linksOf(parent)).then(function(lk){return writeTrees(store(),r.work,lk);}).then(function(tree){
       var chk=parent?commitOf(parent).then(function(pc){return pc.tree===tree&&!r.merging&&!opt.allowEmpty;}):Promise.resolve(false);
       return chk.then(function(empty){if(empty)throw new Error("nothing has changed since the last commit");
         var d=opt.date||new Date(),when=Math.floor(d.getTime()/1000),a=ident(opt.author||who,when,tzOf(d)),parents=parent?[parent]:[];if(r.merging&&r.merging.theirs)parents.push(r.merging.theirs);
-        return store().put("commit",commitBody({tree:tree,parents:parents,author:a,msg:msg+"\n"})).then(function(oid){moveHead(r,oid,r.merging?"merge "+r.merging.label:"commit");r.merging=null;return save(r).then(function(){return oid;});});});});}});});}
-function log(id,opt){opt=opt||{};return load(id).then(function(r){var refsAt={};Object.keys(r.refs).forEach(function(k){(refsAt[r.refs[k]]=refsAt[r.refs[k]]||[]).push(k.replace(/^refs\/(heads|tags)\//,""));});
-  return resolve(r,opt.ref).then(function(from){if(!from)return [];return logOf(r,from,opt.max||200).then(function(l){return l.map(function(c){return {oid:c.oid,short:c.oid.slice(0,7),parents:c.parents,tree:c.tree,
+        /* 7.53: a version brought in (cherryPick) keeps its own author, name, address and time; the one keeping it is its committer */
+        var ai=opt.authorIdent||(r.merging&&r.merging.author)||null,cm=null;if(ai&&ai.when){cm=a;a=ident(ai,ai.when,ai.tz||"+0000");}
+        return store().put("commit",commitBody({tree:tree,parents:parents,author:a,committer:cm,msg:msg+"\n"})).then(function(oid){moveHead(r,oid,r.merging?"merge "+r.merging.label:"commit");r.merging=null;return save(r).then(function(){return oid;});});});});}});});}
+/* 7.46 (modules/r333.js): a version kept on a branch that is not the one out, as a Code or Chat session keeps its work on a branch of its
+   own (ingenium/...), so the working copy Fabrica shows is never touched. changes: [{path, data}] ({path, data:null} takes a file away);
+   the branch is made from opt.from (a branch, a tag or a version; the one out when none is named) the first time. */
+function commitTo(id,name,changes,msg,opt){opt=opt||{};return locked(id,function(){return load(id).then(function(r){
+  if(isDisk(id))throw new Error("a repository on a drive keeps its versions through Ingenium's computer app");
+  if(!okRefName(name))throw new Error("“"+name+"” cannot be a branch's name");var k="refs/heads/"+name;
+  if(r.head&&r.head.ref===k)throw new Error("“"+name+"” is the branch out in Fabrica: keep the work there");
+  if(r.merging)throw new Error("finish or stop the merge first");
+  msg=String(msg||"").replace(/\r\n/g,"\n").trim();if(!msg)throw new Error("a commit needs a few words to say what it changes");
+  var old=r.refs[k]||null;
+  return (old?Promise.resolve(old):resolve(r,opt.from||"HEAD")).then(function(tip){if(!tip)throw new Error("make a first commit before a branch");
+    return treeFiles(tip).then(function(files){var next={},p;for(p in files)next[p]=files[p];r.sizes=r.sizes||{};var chain=Promise.resolve();
+      (changes||[]).forEach(function(c){chain=chain.then(function(){var q=cleanPath(c.path);if(!q)throw new Error("a file needs a name");
+        if(c.data==null){delete next[q];return;}var b=u8of(c.data),was=next[q],m=c.mode?String(c.mode):(was?was[0]:(execByName(q)?"100755":"100644"));
+        if(!/^(100644|100755|120000)$/.test(m))throw new Error("not a mode a file can have");
+        Object.keys(next).forEach(function(x){if(x!==q&&(x.indexOf(q+"/")===0||q.indexOf(x+"/")===0))throw new Error("“"+x+"” is in the way of “"+q+"”");});
+        return store().put("blob",b,was?was[1]:null).then(function(oid){next[q]=[m,oid];r.sizes[oid]=b.length;});});});
+      return chain.then(function(){return linksOf(tip);}).then(function(lk){return writeTrees(store(),next,lk);}).then(function(tree){return commitOf(tip).then(function(pc){
+        if(pc.tree===tree&&!opt.allowEmpty)throw new Error("nothing has changed since the last commit");
+        var d=opt.date||new Date(),when=Math.floor(d.getTime()/1000),a=ident(opt.author||who,when,tzOf(d));
+        return store().put("commit",commitBody({tree:tree,parents:[tip],author:a,msg:msg+"\n"})).then(function(oid){r.refs[k]=oid;
+          r.log=(r.log||[]).concat([{at:Date.now(),from:old,to:oid,why:"commit on "+name}]).slice(-200);return save(r).then(function(){return oid;});});});});});});});});}
+function log(id,opt){opt=opt||{};return load(id).then(function(r){var refsAt={};
+  /* 6.86: a tag kept as an object of its own (an annotated tag, as most repositories brought from GitHub or read from the drive have) names
+     the version it points to, so the history shows it there; before, only a tag naming the version itself was shown */
+  var tk=Object.keys(r.refs).filter(function(k){return k.indexOf("refs/tags/")===0;});
+  return Promise.all(tk.map(function(k){return peel(r.refs[k]).then(function(o){return [k,o];},function(){return [k,r.refs[k]];});})).then(function(pt){var at={};pt.forEach(function(x){at[x[0]]=x[1];});
+  Object.keys(r.refs).forEach(function(k){var o=at[k]||r.refs[k];(refsAt[o]=refsAt[o]||[]).push(k.replace(/^refs\/(heads|tags)\//,""));});
+  return resolve(r,opt.ref);}).then(function(from){if(!from)return [];return logOf(r,from,opt.max||200).then(function(l){return l.map(function(c){return {oid:c.oid,short:c.oid.slice(0,7),parents:c.parents,tree:c.tree,
     author:c.author,when:c.author?c.author.when*1000:0,msg:c.msg,title:c.msg.split("\n")[0],names:refsAt[c.oid]||[]};});});});});}
 
 /* branches and tags */
@@ -551,21 +614,89 @@ function merge(id,other,opt){opt=opt||{};return locked(id,function(){return load
     var ours=headOid(r),theirs=x[1];if(!ours)throw new Error("make a first commit first");if(ours===theirs)return {kind:"same"};
     return mergeBase(ours,theirs).then(function(base){
       if(base===theirs)return {kind:"same"};
-      if(base===ours){return treeFiles(theirs).then(function(f){r.work=f;moveHead(r,theirs,"merge "+other+" (moved forward)");return save(r).then(function(){return {kind:"forward",commit:theirs};});});}
-      return Promise.all([treeFiles(base),Promise.resolve(x[0]),treeFiles(theirs)]).then(function(t){return mergeTrees(t[0],t[1],t[2],{ours:summary(r).branch||ours.slice(0,7),theirs:other});}).then(function(m){
-        r.work=m.files;r.merging={theirs:theirs,label:other,conflicts:m.conflicts};
+      if(base===ours){if(opt.squash)return Promise.all([treeFiles(theirs),linksOf(theirs)]).then(function(f){r.work=f[0];r.merging={theirs:null,label:other,conflicts:[],links:f[1]};return save(r).then(function(){return null;});});
+        return treeFiles(theirs).then(function(f){r.work=f;moveHead(r,theirs,"merge "+other+" (moved forward)");return save(r).then(function(){return {kind:"forward",commit:theirs};});});}
+      return Promise.all([treeFiles(base),Promise.resolve(x[0]),treeFiles(theirs),linksFor(base,ours,theirs)]).then(function(t){return Promise.resolve(mergeTrees(t[0],t[1],t[2],{ours:summary(r).branch||ours.slice(0,7),theirs:other})).then(function(m){m.links=t[3];return m;});}).then(function(m){
+        /* 6.86: squashed, the version has one parent (main's), as GitHub's Squash and merge */
+        r.work=m.files;r.merging={theirs:opt.squash?null:theirs,label:other,conflicts:m.conflicts,links:m.links};
         if(m.conflicts.length)return save(r).then(function(){return {kind:"conflicts",conflicts:m.conflicts};});
         return save(r).then(function(){return null;});});});});});}).then(function(res){
   if(res)return res;return commit(id,opt.msg||("Merge "+other)).then(function(oid){return {kind:"merged",commit:oid};});});}
+/* 6.86: rebase, as GitHub's Rebase and merge: each version of the other idea since the two parted is made again on top of this one,
+   oldest first, with its own words, author and date. Every one is joined first, in memory; if any meets a change on the same lines,
+   nothing is written and it says which (bring it in by merge instead). A version that is itself a merge is not made again one by one. */
+function rebase(id,other,opt){opt=opt||{};return locked(id,function(){return load(id).then(function(r){if(r.merging)throw new Error("finish or stop the merge first");
+  return Promise.all([treeFiles(headOid(r)),resolve(r,other)]).then(function(x){if(changesBetween(x[0],r.work).length)throw new Error("commit or put aside your changes before bringing versions in");
+    var ours=headOid(r),theirs=x[1];if(!ours)throw new Error("make a first commit first");if(ours===theirs)return {kind:"same"};
+    return mergeBase(ours,theirs).then(function(base){if(base===theirs)return {kind:"same"};var chain=[],seen=0;
+      function back(oid){if(!oid||oid===base)return Promise.resolve();if(++seen>20000)throw new Error("too many versions to make again one by one: bring it in by merge");
+        return commitOf(oid).then(function(c){if(c.parents.length>1)throw new Error("“"+c.msg.split("\n")[0]+"” is itself a merge: bring the idea in by merge instead");chain.unshift(c);return back(c.parents[0]||null);});}
+      return Promise.all([back(theirs),linksOf(ours)]).then(function(bl){var work=x[0],plan=[],i=0,links=bl[1];
+        function step(){if(i>=chain.length)return Promise.resolve();var c=chain[i++];
+          return Promise.all([treeFiles(c.parents[0]||null),treeFiles(c.oid),linksOf(c.parents[0]||null),linksOf(c.oid)]).then(function(t){links=mergeLinks(t[2],links,t[3]);return mergeTrees(t[0],work,t[1],{ours:"now",theirs:c.oid.slice(0,7)});}).then(function(m){
+            if(m.conflicts.length)throw new Error("“"+c.msg.split("\n")[0]+"” meets a change on the same lines in "+m.conflicts.slice(0,3).join(", ")+": bring the idea in by merge instead");
+            work=m.files;plan.push({c:c,files:m.files,links:links});return step();});}
+        return step().then(function(){var head=ours,j=0;
+          function write(){if(j>=plan.length)return Promise.resolve();var it=plan[j++],a=it.c.author||{};
+            return writeTrees(store(),it.files,it.links).then(function(tree){var who2={name:a.name||who.name,email:a.email||""},when=a.when||Math.floor(Date.now()/1000),tz=a.tz||tzOf(new Date());
+              return store().put("commit",commitBody({tree:tree,parents:[head],author:ident(who2,when,tz),msg:it.c.msg.replace(/\n*$/,"\n")}));}).then(function(oid){head=oid;return write();});}
+          return write().then(function(){r.work=work;moveHead(r,head,"rebase "+other);return save(r).then(function(){return {kind:"rebased",commit:head,count:plan.length};});});});});});});});});}
 function stopMerge(id){return locked(id,function(){return load(id).then(function(r){if(!r.merging)return summary(r);return treeFiles(headOid(r)).then(function(h){r.work=h;r.merging=null;return save(r).then(summary);});});});}
 /* undo a commit with a new one (nothing is written over) */
 function revert(id,target){return locked(id,function(){return load(id).then(function(r){if(r.merging)throw new Error("finish or stop the merge first");
   return Promise.all([treeFiles(headOid(r)),resolve(r,target)]).then(function(x){if(changesBetween(x[0],r.work).length)throw new Error("commit your changes before undoing an older one");
     return commitOf(x[1]).then(function(c){if(c.parents.length>1)throw new Error("a merge cannot be undone in one step");
-      return Promise.all([treeFiles(c.oid),treeFiles(c.parents[0]||null)]).then(function(t){return mergeTrees(t[0],x[0],t[1],{ours:"now",theirs:"before "+c.oid.slice(0,7)});}).then(function(m){
+      return Promise.all([treeFiles(c.oid),treeFiles(c.parents[0]||null),linksFor(c.oid,headOid(r),c.parents[0]||null)]).then(function(t){return Promise.resolve(mergeTrees(t[0],x[0],t[1],{ours:"now",theirs:"before "+c.oid.slice(0,7)})).then(function(m){m.links=t[2];return m;});}).then(function(m){
         r.work=m.files;var msg="Undo “"+c.msg.split("\n")[0]+"”\n\nThis undoes commit "+c.oid+".";
-        if(m.conflicts.length){r.merging={theirs:null,label:"undo "+c.oid.slice(0,7),conflicts:m.conflicts,msg:msg};return save(r).then(function(){return {kind:"conflicts",conflicts:m.conflicts};});}
-        return save(r).then(function(){return {msg:msg};});});});});});}).then(function(res){if(res.kind)return res;return commit(id,res.msg).then(function(oid){return {kind:"undone",commit:oid};});});}
+        if(m.conflicts.length){r.merging={theirs:null,label:"undo "+c.oid.slice(0,7),conflicts:m.conflicts,msg:msg,links:m.links};return save(r).then(function(){return {kind:"conflicts",conflicts:m.conflicts};});}
+        return save(r).then(function(){return {msg:msg,links:m.links};});});});});});}).then(function(res){if(res.kind)return res;return commit(id,res.msg,{links:res.links}).then(function(oid){return {kind:"undone",commit:oid};});});}
+
+/* ---------- 7.53: Fabrica's plan, stage 3, part two (the audit's recommendation 11), used by modules/r342.js, held for her preview ---------- */
+/* one version brought onto the idea that is out, as git cherry-pick -x (checked with git 2.43): its own change, from its first parent to
+   it, merged three ways onto what the idea holds now; its words kept, with git's own line "(cherry picked from commit <id>)"; its author
+   kept (commit, above). A file changed both ways holds both versions between git's marks, as a merge's does, until the version is kept;
+   a change the idea already holds is said so, and nothing is made */
+function cherryPick(id,target){return locked(id,function(){return load(id).then(function(r){if(r.merging)throw new Error("finish or stop the merge first");
+  return Promise.all([treeFiles(headOid(r)),resolve(r,target)]).then(function(x){if(!x[1])throw new Error("that version is not here");
+    if(changesBetween(x[0],r.work).length)throw new Error("keep or put aside the changes under Changes before bringing a version in");
+    if(x[1]===headOid(r))throw new Error("that is the version this idea is on");
+    return commitOf(x[1]).then(function(c){if(c.parents.length>1)throw new Error("a version that joined two ideas cannot be brought in by itself");
+      return Promise.all([treeFiles(c.parents[0]||null),treeFiles(c.oid),linksFor(c.parents[0]||null,headOid(r),c.oid),linksOf(headOid(r))]).then(function(t){return Promise.resolve(mergeTrees(t[0],x[0],t[1],{ours:"now",theirs:c.oid.slice(0,7)})).then(function(m){m.links=t[2];m.headLinks=t[3];return m;});}).then(function(m){
+        if(!m.conflicts.length&&!changesBetween(x[0],m.files).length&&sameLinks(m.links,m.headLinks))throw new Error("this idea already holds that version's change");
+        var msg=String(c.msg||"").replace(/\s+$/,"")+"\n\n(cherry picked from commit "+c.oid+")";r.work=m.files;
+        if(m.conflicts.length){r.merging={theirs:null,label:String(c.msg||"").split("\n")[0].slice(0,80)+" ("+c.oid.slice(0,7)+")",conflicts:m.conflicts,msg:msg,author:c.author||null,links:m.links};
+          return save(r).then(function(){return {kind:"conflicts",conflicts:m.conflicts,msg:msg};});}
+        return save(r).then(function(){return {msg:msg,author:c.author,links:m.links};});});});});});}).then(function(res){if(res.kind)return res;
+    return commit(id,res.msg,{authorIdent:res.author,links:res.links}).then(function(oid){return {kind:"picked",commit:oid};});});}
+/* changes put aside, as git stash (checked with git 2.43): the files as they are now kept as a version of their own, W (its parents: the
+   version out, then I, the staged files, which here are the version out's own, nothing being staged in Fabrica), in git's own words
+   ("WIP on <idea>: <short id> <title>", or "On <idea>: <words>"); the list, newest first, kept beside the repository (git keeps it as
+   refs/stash's log; here no ref is made, so nothing put aside travels with a push) and kept by gc; the files go back to the version out */
+function stashPush(id,words){return locked(id,function(){return load(id).then(function(r){if(r.merging)throw new Error("finish or stop the merge first");
+  var head=headOid(r);if(!head)throw new Error("keep a first version before putting changes aside");
+  return treeFiles(head).then(function(hf){var ch=changesBetween(hf,r.work);if(!ch.length)throw new Error("nothing waits to be kept, so there is nothing to put aside");
+    return Promise.all([commitOf(head),linksOf(head).then(function(lk){return writeTrees(store(),r.work,lk);})]).then(function(x){var hc=x[0],d=new Date(),me=ident(who,Math.floor(d.getTime()/1000),tzOf(d));
+      var br=r.head&&r.head.ref?r.head.ref.replace(/^refs\/heads\//,""):"(no branch)",title=String(hc.msg||"").split("\n")[0],sh=head.slice(0,7);
+      var w=String(words||"").replace(/\s+/g," ").trim().slice(0,200),wmsg=w?"On "+br+": "+w:"WIP on "+br+": "+sh+" "+title;
+      return store().put("commit",commitBody({tree:hc.tree,parents:[head],author:me,msg:"index on "+br+": "+sh+" "+title+"\n"})).then(function(io){
+        return store().put("commit",commitBody({tree:x[1],parents:[head,io],author:me,msg:wmsg}));}).then(function(wo){
+        r.stashes=[{oid:wo,msg:wmsg,branch:br,at:Date.now(),files:ch.map(function(c){return c.path;}).slice(0,200)}].concat(r.stashes||[]);r.work=hf;
+        r.log=(r.log||[]).concat([{at:Date.now(),from:null,to:wo,why:"put aside: "+wmsg}]).slice(-200);
+        return save(r).then(function(){return {oid:wo,msg:wmsg,files:ch.length};});});});});});});}
+function stashList(id){return load(id).then(function(r){return (r.stashes||[]).map(function(s,i){return {n:i,oid:s.oid,msg:s.msg,branch:s.branch,at:s.at,files:(s.files||[]).slice()};});});}
+/* changes put aside, back onto the files, as git stash apply (and pop, opt.drop, which drops them once back): their own change, from the
+   version they were put aside on to them, merged three ways onto files with nothing waiting; a file changed both ways holds both versions
+   between git's marks, and then they stay in the list, as git keeps a stash whose return found both */
+function stashApply(id,n,opt){opt=opt||{};n=n|0;return locked(id,function(){return load(id).then(function(r){if(r.merging)throw new Error("finish or stop the merge first");
+  var s=(r.stashes||[])[n];if(!s)throw new Error("nothing is put aside under that number");
+  return Promise.all([treeFiles(headOid(r)),commitOf(s.oid)]).then(function(x){
+    if(changesBetween(x[0],r.work).length)throw new Error("keep or put aside the changes under Changes first: changes come back onto files with nothing waiting");
+    return Promise.all([treeFiles(x[1].parents[0]||null),flatten(store(),x[1].tree)]).then(function(t){return mergeTrees(t[0],x[0],t[1],{ours:"now",theirs:"put aside"});}).then(function(m){
+      r.work=m.files;var gone=!!opt.drop&&!m.conflicts.length;if(gone)r.stashes.splice(n,1);
+      return save(r).then(function(){return {kind:m.conflicts.length?"conflicts":"back",conflicts:m.conflicts,dropped:gone,msg:s.msg};});});});});});}
+function stashDrop(id,n){n=n|0;return locked(id,function(){return load(id).then(function(r){var a=r.stashes||[];if(!a[n])throw new Error("nothing is put aside under that number");
+  var s=a.splice(n,1)[0];r.stashes=a;r.log=(r.log||[]).concat([{at:Date.now(),from:s.oid,to:null,why:"dropped: "+s.msg}]).slice(-200);
+  return save(r).then(function(){return {dropped:s.msg};});});});}
 
 /* ---------- out: a bundle, a folder for git (zipped), a zip of the files ---------- */
 /* every object the named commits need, oldest first, each blob kept against the version before it at its path
@@ -656,7 +787,7 @@ function importAny(u8,opt){u8=u8of(u8);opt=opt||{};var head=dec(u8.subarray(0,16
   return Promise.reject(new Error("Ingenium reads a zip or a git bundle here"));}
 
 /* what is no longer named by any repository is let go */
-function gc(){var live={},s=store();return backend().allRepos().then(function(rs){var tips=[];rs.forEach(function(r){Object.keys(r.refs).forEach(function(k){tips.push(r.refs[k]);});(r.log||[]).forEach(function(l){if(l.from)tips.push(l.from);if(l.to)tips.push(l.to);});
+function gc(){var live={},s=store();return backend().allRepos().then(function(rs){rs=rs.filter(function(r){return !isDisk(r.id);});var tips=[];rs.forEach(function(r){Object.keys(r.refs).forEach(function(k){tips.push(r.refs[k]);});(r.log||[]).forEach(function(l){if(l.from)tips.push(l.from);if(l.to)tips.push(l.to);});(r.stashes||[]).forEach(function(x){tips.push(x.oid);});
       if(r.merging&&r.merging.theirs)tips.push(r.merging.theirs);Object.keys(r.work||{}).forEach(function(p){live[r.work[p][1]]=1;});});
     function mark(oid){if(live[oid]===2)return Promise.resolve();live[oid]=2;return s.get(oid).then(function(o){if(!o)return;var ch=Promise.resolve();
       if(o.type==="commit"){var c=parseCommit(o.body);ch=ch.then(function(){return mark(c.tree);});c.parents.forEach(function(p){ch=ch.then(function(){return mark(p);});});}
@@ -678,7 +809,7 @@ function mstate(){try{if(typeof state!=="object"||!state)return null;if(!state.y
 function bigId(){return "big_"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
 function b64(u8){var s="",CH=0x8000;for(var i=0;i<u8.length;i+=CH)s+=String.fromCharCode.apply(null,u8.subarray(i,i+CH));return btoa(s);}
 function unb64(t){var bin=atob(t),o=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)o[i]=bin.charCodeAt(i);return o;}
-function mirrorSoon(id){if(!mshell())return;if(id)MIR.dirty.add(id);clearTimeout(MIR.timer);MIR.timer=setTimeout(function(){mirrorNow().catch(function(e){try{console.warn("repositories: the copy on disk was not written",e);}catch(_){}});},1500);}
+function mirrorSoon(id){if(!mshell()||isDisk(id))return;if(id)MIR.dirty.add(id);clearTimeout(MIR.timer);MIR.timer=setTimeout(function(){mirrorNow().catch(function(e){try{console.warn("repositories: the copy on disk was not written",e);}catch(_){}});},1500);}
 function mirrorNow(){var a=mshell(),m=mstate();if(!a||!m)return Promise.resolve(false);if(MIR.busy)return MIR.busy.then(mirrorNow);
   var oids=Array.from(MIR.fresh),ids=Array.from(MIR.dirty);MIR.fresh.clear();MIR.dirty.clear();
   var job=Promise.resolve().then(function(){var segs=[],cur=[],n=0;
@@ -704,7 +835,7 @@ function recover(){if(recovered)return recovered;var a=mshell(),m=mstate();if(!a
   return recovered;}
 /* after a gc, the disk copy is written again from what is kept, and the old segments let go */
 function remirror(){var a=mshell(),m=mstate();if(!a||!m)return Promise.resolve(false);var old=m.segs.slice();
-  return backend().eachRec(function(k){MIR.fresh.add(k);}).then(function(){return backend().allRepos();}).then(function(rs){rs.forEach(function(r){MIR.dirty.add(r.id);});
+  return backend().eachRec(function(k){MIR.fresh.add(k);}).then(function(){return backend().allRepos();}).then(function(rs){rs.forEach(function(r){if(!isDisk(r.id))MIR.dirty.add(r.id);});
     m.segs=[];return mirrorNow();}).then(function(){old.forEach(function(b){try{a.big_del(b);}catch(e){}});return true;},function(e){m.segs=old.concat(m.segs);throw e;});}
 
 /* R114: a ref moved by a copy brought from outside (GitHub's); when it is the branch in use, the working copy follows,
@@ -727,13 +858,17 @@ function headOf(id){return load(id).then(function(r){return headOid(r);});}
 function _use(be){BE=be;ST=new Store(be);ST.onPut=function(oid){if(mshell())MIR.fresh.add(oid);};locks={};recovered=null;}
 return {create:create,list:list,info:info,rename:rename,remove:remove,
   put:putFile,putMany:putFiles,del:delFile,move:moveFile,read:readFile,readText:readText,files:files,
-  status:status,commit:commit,log:log,diff:diff,branch:branch,delBranch:delBranch,tag:tag,delTag:delTag,switchTo:switchTo,discard:discard,restore:restore,
-  merge:merge,stopMerge:stopMerge,revert:revert,
+  status:status,commit:commit,commitTo:commitTo,cherryPick:cherryPick,stashPush:stashPush,stashList:stashList,stashApply:stashApply,stashDrop:stashDrop,log:log,diff:diff,branch:branch,delBranch:delBranch,tag:tag,delTag:delTag,switchTo:switchTo,discard:discard,restore:restore,
+  merge:merge,rebase:rebase,stopMerge:stopMerge,revert:revert,isDisk:isDisk,
+  /* 7.57: the submodules of a version (the one out when no ref is named): {path: the version it stands at} */
+  links:function(id,ref){return load(id).then(function(r){return Promise.resolve(ref?resolve(r,ref):headOid(r)).then(function(oid){return linksOf(oid);});});},
   setNote:setNote,notes:notes,head:headOf,resolve:function(id,ref){return load(id).then(function(r){return resolve(r,ref);});},setRef:setRef,
-  bundle:bundle,gitFolder:gitFolder,sourceZip:sourceZip,importAny:importAny,fromZip:fromZip,fromBundle:fromBundle,fromFiles:fromFiles,gc:gc,setAuthor:setAuthor,author:function(){return who;},
+  bundle:bundle,gitFolder:gitFolder,sourceZip:sourceZip,importAny:importAny,fromZip:fromZip,fromBundle:fromBundle,fromFiles:fromFiles,
+  /* 6.83: a repository's git folder read piece by piece (Fabrica opens a repository brought from GitHub, modules/r276.js) */
+  fromGitDir:fromGitDir,gc:gc,setAuthor:setAuthor,author:function(){return who;},
   core:{sha1:sha1,sha1JS:sha1JS,inflateRaw:inflateRaw,inflateZ:inflateZ,deflateZ:deflateZ,storedZ:storedZ,makeDelta:makeDelta,applyDelta:applyDelta,writePack:writePack,readPack:readPack,
     zip:zip,unzip:unzip,unzipData:unzipData,lineDiff:lineDiff,hunks:hunks,merge3:merge3,unified:unified,splitLines:splitLines,parseTree:parseTree,parseCommit:parseCommit,treeBody:treeBody,
-    okRefName:okRefName,cleanPath:cleanPath,crc32:crc32,MemBackend:MemBackend,use:_use,store:store,mirrorNow:mirrorNow,recover:recover,remirror:remirror}};
+    okRefName:okRefName,cleanPath:cleanPath,crc32:crc32,MemBackend:MemBackend,use:_use,store:store,mergeTrees:mergeTrees,treeFiles:treeFiles,commitOf:commitOf,changesBetween:changesBetween,headOid:headOid,be:function(){return backend();},mirrorNow:mirrorNow,recover:recover,remirror:remirror}};
 })();
 window.IngRepo=IngRepo;
 ;try{window.__ingParts["p42"]="running";}catch(_){}

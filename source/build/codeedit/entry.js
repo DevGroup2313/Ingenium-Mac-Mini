@@ -357,17 +357,23 @@ function attach(ta, o) {
   function setLang(key, byHand) { if (!LANGS[key]) return; H.langKey = key; if (byHand !== false) H.colours = true; H.view.dispatch({ effects: C.lang.reconfigure(langExt(key, H.view.state.doc.length)) }); paintBar(); }
 
   /* the box's own state, mirrored: shown or hidden, enabled or not, its name for a screen reader, its look */
+  /* (heat, 3 December 2026: each value is written only when it differs from the one there; before, the box's least height was set to the
+     box's own, then to the editor's, at every look, so each change of the page's class (the apps change it often) changed the editor's
+     size twice and made it lay itself out again) */
+  function put(s, p, v) { if (s[p] !== v) s[p] = v; }
   function sync() {
     const cs = getComputedStyle(ta), st = wrapEl.style;
     if (o.styled) {   // the app's own styles place and dress this editor (o.wrapId names it): only its colours are chosen here
       wrapEl.classList.toggle("ic-dark", bgOf(wrapEl) < 0.45); wrapEl.classList.toggle("ic-disabled", !!ta.disabled); return; }
-    COPY.forEach(p => { const v = cs[p]; if (v && v !== "auto" && v !== "none" || p === "boxShadow" || p === "resize") st[p] = v; });
-    if (cs.height === "auto" || !cs.height) st.minHeight = Math.max(160, (ta.rows || 12) * (parseFloat(cs.lineHeight) || 20)) + "px";
-    host.style.fontFamily = cs.fontFamily; host.style.fontSize = cs.fontSize; host.style.lineHeight = cs.lineHeight; host.style.color = cs.color;
-    host.style.setProperty("--ic-pad", cs.paddingTop + " " + cs.paddingRight + " " + cs.paddingBottom + " " + cs.paddingLeft);
+    const free = cs.height === "auto" || !cs.height;
+    COPY.forEach(p => { if (p === "minHeight" && free) return; const v = cs[p]; if (v && v !== "auto" && v !== "none" || p === "boxShadow" || p === "resize") put(st, p, v); });
+    if (free) put(st, "minHeight", Math.max(160, (ta.rows || 12) * (parseFloat(cs.lineHeight) || 20)) + "px");
+    put(host.style, "fontFamily", cs.fontFamily); put(host.style, "fontSize", cs.fontSize); put(host.style, "lineHeight", cs.lineHeight); put(host.style, "color", cs.color);
+    const pad = cs.paddingTop + " " + cs.paddingRight + " " + cs.paddingBottom + " " + cs.paddingLeft;
+    if (host.style.getPropertyValue("--ic-pad") !== pad) host.style.setProperty("--ic-pad", pad);
     wrapEl.classList.toggle("ic-dark", bgOf(ta.parentElement || ta) < 0.45 || lum(cs.backgroundColor) !== null && lum(cs.backgroundColor) < 0.45);
     const shown = !ta.hidden && ta.style.display !== "none";
-    wrapEl.style.display = shown ? "" : "none";
+    put(st, "display", shown ? "" : "none");
     wrapEl.classList.toggle("ic-disabled", !!ta.disabled);
   }
   let lastRo = null;

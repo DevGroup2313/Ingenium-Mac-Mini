@@ -19,6 +19,7 @@ on:
     branches: ['**']
     paths:
       - 'ingenium.html'
+      - 'carried-*.txt'
       - 'ingenium_app.py'
       - 'ingenium.spec'
       - 'app.json'
@@ -58,9 +59,9 @@ jobs:
     env:
       INGENIUM_CHIP: ${{ matrix.chip }}
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5.1.0, runs on Node.js 24
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6.3.0, runs on Node.js 24
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
 
@@ -77,7 +78,7 @@ jobs:
 
       - name: The engine, from the build cache when it was compiled before
         id: engine
-        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25  # v5.1.0, runs on Node.js 24
+        uses: actions/cache@v5
         with:
           path: engine/${{ matrix.plat }}
           # one compile per engine release: change v1 to v2 to compile again
@@ -94,7 +95,7 @@ jobs:
       # kept in its own build cache, so the engine is not compiled again
       - name: The trainer, from the build cache when it was compiled before
         id: trainer
-        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25  # v5.1.0, runs on Node.js 24
+        uses: actions/cache@v5
         with:
           path: engine-trainer/${{ matrix.plat }}
           key: trainer-${{ matrix.plat }}-b11321-v1
@@ -110,8 +111,42 @@ jobs:
           cp engine-trainer/${{ matrix.plat }}/llama-finetune engine/${{ matrix.plat }}/llama-finetune
           chmod 755 engine/${{ matrix.plat }}/llama-finetune
 
+      # 6.10.5: the kinds of model each engine lists (its src/llama-arch.cpp), for the app's choice between two engines; the proven
+      # engine's cached build predates the list, so it is read from the same release's source
+      - name: The proven engine's list of model kinds
+        run: |
+          E=engine/${{ matrix.plat }}
+          if [ ! -s "$E/ARCHS.txt" ]; then
+            curl -fsSL --retry 4 "https://raw.githubusercontent.com/ggml-org/llama.cpp/b11321/src/llama-arch.cpp" \
+              | grep -oE '\{ *LLM_ARCH_[A-Z0-9_]+ *, *"[^"]+" *\}' | sed -E 's/.*"([^"]+)".*/\1/' | grep -v '^(unknown)$' | tr '\n' ' ' > "$E/ARCHS.txt"
+          fi
+          echo "Proven engine: $(cat "$E/VERSION.txt"), $(wc -w < "$E/ARCHS.txt" | tr -d ' ') model kinds"
+
+      # 6.10.5, her words: "I want the option of a newer engine where it tested and proven to work and work well but I still want the
+      # llama engine kept optional or in some cases as a backup or default". A newer llama.cpp (b13581, 21 December 2026; 8.68: it reads
+      # LFM3 (lfm3, from b12723) and MiniCPM5 15B (minicpm5_moe, from b12847); 7.86: Inkling 2 from b12599 and b12600), compiled as
+      # the proven one is; it goes into the app only if the app's own self-test answers with it (below), and a failed compile
+      # leaves the app with the proven engine alone
+      - name: The newer engine, from the build cache when it was compiled before
+        id: engine_next
+        uses: actions/cache@v5
+        with:
+          path: engine-next/${{ matrix.plat }}
+          key: engine-next-${{ matrix.plat }}-b13581-portable-v1
+
+      - name: Compile the newer engine (llama.cpp b13581; only when not cached)
+        if: steps.engine_next.outputs.cache-hit != 'true'
+        continue-on-error: true
+        env:
+          ING_ENGINE_TAG: b13581
+          ING_ENGINE_COMMIT: 50283ac
+        run: |
+          command -v cmake || brew install cmake
+          bash tools/build_engine_mac.sh engine-next/${{ matrix.plat }} portable "$RUNNER_TEMP/engine-build-next" \
+            || { rm -rf engine-next/${{ matrix.plat }}; echo "::warning::the newer engine did not compile; the app carries the proven engine only"; exit 1; }
+
       - name: The built-in models, from the build cache when they were downloaded before
-        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25  # v5.1.0, runs on Node.js 24
+        uses: actions/cache@v5
         with:
           path: ~/.cache/ingenium-models
           key: model-${{ hashFiles('desktop_model.json') }}
@@ -123,7 +158,7 @@ jobs:
           python3 tools/prepare_desktop_model.py "$RUNNER_TEMP/models" ${{ matrix.models }}
 
       - name: Install the build tools
-        run: python3 -m pip install --disable-pip-version-check pyinstaller==6.22.3 pywebview==6.2.1 certifi
+        run: python3 -m pip install --disable-pip-version-check pyinstaller==6.22.3 pywebview==6.2.1 certifi dulwich==0.22.8 cryptography==48.0.1
 
       - name: The edit panel's clipboard (R78), copied and pasted through the app's own code
         continue-on-error: true
@@ -151,18 +186,89 @@ jobs:
           python3 tools/train_smoke.py | tee -a "$GITHUB_STEP_SUMMARY"
           exit ${PIPESTATUS[0]}
 
+      - name: The speech models dictation writes with (Mini's release speech-vendor, checked by SHA-256)
+        # 6.57: her choice, "Carry them": dictation works offline from the first launch. When the file cannot be fetched or its
+        # fingerprint differs, the app is built without it and fetches the model once, the first time she dictates.
+        continue-on-error: true
+        run: |
+          WANT="$(head -n 1 tools/speech_vendor.sha256 | cut -d' ' -f1)"
+          rm -rf speech
+          if curl -fsSL --retry 4 --max-time 900 -o "$RUNNER_TEMP/speech.zip" "https://github.com/DevGroup2313/Ingenium-Mac-Mini/releases/download/speech-vendor/speech-vendor.zip"; then
+            GOT="$(shasum -a 256 "$RUNNER_TEMP/speech.zip" | cut -d' ' -f1)"
+            if [ "$GOT" = "$WANT" ]; then
+              mkdir speech && unzip -q "$RUNNER_TEMP/speech.zip" -d speech
+              echo "* Speech models carried for dictation: $(du -sh speech | cut -f1)" >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "::warning::The speech files' fingerprint is $GOT, not $WANT: this app fetches its speech model once instead"
+            fi
+          else
+            echo "::warning::The speech files could not be fetched: this app fetches its speech model once instead"
+          fi
+
+      - name: The folder search's files (Mini's release rag-vendor, checked by SHA-256)
+        # 6.59: the chat answers from her folders (modules/r257.js). The folder search's own files are this repository's rag/
+        # (release.py writes them); its third-party files (SQLite with FTS5 and sqlite-vec, Transformers.js, the ONNX runtime, pdf.js,
+        # mammoth and the reading model bge-small-en-v1.5) come from Mini's release rag-vendor, checked against tools/rag_vendor.sha256.
+        # Not fetched, or another fingerprint: rag/ is left out and the app is built without the folder search (no card, no switch).
+        continue-on-error: true
+        run: |
+          rm -rf rag/vendor "$RUNNER_TEMP/ragv"
+          if [ ! -f rag/main.js ] || [ ! -f tools/rag_vendor.sha256 ]; then echo "::warning::No rag/ here: the app is built without the folder search"; rm -rf rag; exit 0; fi
+          WANT="$(head -n 1 tools/rag_vendor.sha256 | cut -d' ' -f1)"
+          if curl -fsSL --retry 4 --max-time 900 -o "$RUNNER_TEMP/rag-vendor.zip" "https://github.com/DevGroup2313/Ingenium-Mac-Mini/releases/download/rag-vendor/rag-vendor.zip"; then
+            GOT="$(shasum -a 256 "$RUNNER_TEMP/rag-vendor.zip" | cut -d' ' -f1)"
+            if [ "$GOT" = "$WANT" ]; then
+              mkdir -p "$RUNNER_TEMP/ragv" && unzip -q "$RUNNER_TEMP/rag-vendor.zip" -d "$RUNNER_TEMP/ragv"
+              if [ -f "$RUNNER_TEMP/ragv/sqlite/sqlite3.wasm" ] && [ -d "$RUNNER_TEMP/ragv/models/Xenova/bge-small-en-v1.5" ]; then
+                mv "$RUNNER_TEMP/ragv" rag/vendor
+                echo "* The folder search carried beside the page: $(du -sh rag | cut -f1)" >> "$GITHUB_STEP_SUMMARY"
+              else
+                echo "::warning::The folder search's files are incomplete: the app is built without the folder search"; rm -rf rag
+              fi
+            else
+              echo "::warning::The folder search's files have the fingerprint $GOT, not $WANT: the app is built without the folder search"; rm -rf rag
+            fi
+          else
+            echo "::warning::The folder search's files could not be fetched: the app is built without the folder search"; rm -rf rag
+          fi
+
+      - name: The folder search's reranker (Hugging Face, its pinned revision, each file checked by SHA-256)
+        # 6.62: the optional reranker (off until she switches it on; loaded only then), fetched from the revision tools/rag_reranker.sha256
+        # names, each file checked; when a file cannot be had, the reranker is left out and the app says so if she switches it on
+        continue-on-error: true
+        run: |
+          if [ ! -d rag/vendor ] || [ ! -f tools/rag_reranker.sha256 ]; then echo "::warning::No folder search here, so no reranker"; exit 0; fi
+          # 6.64: the list read without carriage returns (a Windows checkout ends its lines with CR LF; 6.63's Windows app lost the reranker)
+          tr -d '\r' < tools/rag_reranker.sha256 > "$RUNNER_TEMP/rag_reranker.sha256"
+          M="$(sed -n 's/^# model //p' "$RUNNER_TEMP/rag_reranker.sha256")"; REV="$(sed -n 's/^# revision //p' "$RUNNER_TEMP/rag_reranker.sha256")"; D="rag/vendor/models/$M"; ok=1
+          while read -r SUM F; do
+            case "$SUM" in ''|'#'*) continue;; esac
+            mkdir -p "$D/$(dirname "$F")"
+            # 6.63: rag-vendor.zip carries the reranker since 6.62's vendor.json; a file already there with its fingerprint is kept
+            if [ -f "$D/$F" ] && [ "$(shasum -a 256 < "$D/$F" | cut -d' ' -f1)" = "$SUM" ]; then continue; fi
+            if ! curl -fsSL --retry 4 -o "$D/$F" "https://huggingface.co/$M/resolve/$REV/$F"; then ok=0; continue; fi
+            GOT="$(shasum -a 256 < "$D/$F" | cut -d' ' -f1)"; [ "$GOT" = "$SUM" ] || { echo "::warning::$F has the fingerprint $GOT, not $SUM"; ok=0; }
+          done < "$RUNNER_TEMP/rag_reranker.sha256"
+          if [ "$ok" = 1 ]; then echo "* The reranker carried in rag/vendor (off until she switches it on): $(du -sh "$D" | cut -f1)" >> "$GITHUB_STEP_SUMMARY"
+          else rm -rf "$D"; echo "::warning::The reranker is left out of this app"; fi
+
       - name: Build the app
         run: |
           # the build number: the version, the day and this repository's run number;
           # the app shows it in About (stamped into the page) and macOS in Get Info
-          V="6.9.2.$(date -u +%Y%m%d).${{ github.run_number }}"
+          V="8.96.$(date -u +%Y%m%d).${{ github.run_number }}"
           echo "INGENIUM_VERSION=$V" >> "$GITHUB_ENV"
           python3 tools/stamp_build.py ingenium.html "$V"
-          echo "Fingerprint (SHA-256) of the page inside this app ($INGENIUM_CHIP): $(shasum -a 256 ingenium.html | cut -d' ' -f1)" | tee -a "$GITHUB_STEP_SUMMARY"
+          # 8.34: the page in the repository keeps the apps it carries beside it (carried-*.txt); the app holds it whole (ingenium.spec)
+          echo "Fingerprint (SHA-256) of the page inside this app ($INGENIUM_CHIP): $(python3 tools/carried.py sha ingenium.html)" | tee -a "$GITHUB_STEP_SUMMARY"
           INGENIUM_VERSION="$V" python3 -m PyInstaller --noconfirm --clean ingenium.spec
 
       - name: Put the engine and the models inside, and seal the app
-        run: bash tools/finish_mac_app.sh "dist/${APP_FILE}.app" engine/${{ matrix.plat }} "$RUNNER_TEMP/models"
+        run: |
+          ENGINE_NEXT="$( [ -f engine-next/${{ matrix.plat }}/llama-server ] && echo engine-next/${{ matrix.plat }} )" \
+            bash tools/finish_mac_app.sh "dist/${APP_FILE}.app" engine/${{ matrix.plat }} "$RUNNER_TEMP/models"
+          # 6.10.1: the Touch ID helper (tools/IngeniumKey.swift), said in the summary
+          if [ -x "dist/${APP_FILE}.app/Contents/MacOS/IngeniumKey" ]; then echo "* Touch ID helper: built; on this runner it answers $("dist/${APP_FILE}.app/Contents/MacOS/IngeniumKey" info || true)" >> "$GITHUB_STEP_SUMMARY"; else echo "* Touch ID helper: NOT built" >> "$GITHUB_STEP_SUMMARY"; fi
 
       - name: Get Velox's speed-up file for the test (not carried in the app; checked by SHA-256)
         continue-on-error: true
@@ -175,7 +281,7 @@ jobs:
           set +e
           WHICH=none; [ -f "dist/${APP_FILE}.app/Contents/Resources/models/builtin.json" ] && WHICH=builtin
           SPD=(); [ -f "$RUNNER_TEMP/speedup.gguf" ] && SPD=(--selftest-drafter "$RUNNER_TEMP/speedup.gguf")
-          "dist/${APP_FILE}.app/Contents/MacOS/${APP_FILE}" --selftest-model "$WHICH" --selftest-out "$RUNNER_TEMP/selftest.json" "${SPD[@]}" --selftest-share
+          "dist/${APP_FILE}.app/Contents/MacOS/${APP_FILE}" --selftest-model "$WHICH" --selftest-out "$RUNNER_TEMP/selftest.json" "${SPD[@]}" --selftest-share --selftest-hub
           code=$?
           set -e
           python3 - "$RUNNER_TEMP/selftest.json" >> "$GITHUB_STEP_SUMMARY" <<'PY'
@@ -198,9 +304,64 @@ jobs:
           if sh: print("* Lending its models to other devices (R74): %s; reached at %s (%s); wrong code refused: %s; reply `%s`, first word after %.2f s%s" % (
               "works" if sh.get("ok") else "FAILED", sh.get("address"), "over the network" if sh.get("over_network") else "on this machine only",
               sh.get("refuses_wrong_code"), sh.get("reply"), sh.get("first_word_seconds") or 0, (" (" + sh["error"] + ")") if sh.get("error") else ""))
+          ru = (r.get("runs") or {}).get("runs") or {}
+          if ru:
+              ins = ru.get("install") or {}
+              print("* Fabrica's runs on this Mac (7.08): a run of two jobs %s; its log read: %s; its file kept: %s; a tiny app put in Applications and taken away: %s" % (
+                  "behaved as it should" if (ru.get("one") == "ok" and ru.get("two") == "bad") else "did NOT behave", ru.get("said"), ", ".join(ru.get("kept") or []) or "none",
+                  "yes" if ins.get("ok") else ("no: %s" % (ins.get("error") or ins) if ins else "not tried")))
+              print("* This Mac's tools for Fabrica: %s" % ", ".join("%s %s" % (k, "yes" if v else "no") for k, v in sorted((ru.get("tools") or {}).items())))
           if r.get("error"): print("* Error: %s" % r["error"])
           PY
           if [ "$code" != 0 ]; then cat "$RUNNER_TEMP/selftest.json"; echo "::error::the app's engine did not answer correctly"; exit 1; fi
+
+      # 6.10.5: the same self-test on the newer engine; it stays in the app only when it answers, and the summary sets its speed
+      # beside the proven engine's on this machine
+      - name: Self-test of the newer engine (kept in the app only when it answers, and is proved to be the one that answered)
+        env:
+          NEXT_COMMIT: 50283ac   # llama.cpp b13581, as compiled above
+        run: |
+          set +e
+          A="dist/${APP_FILE}.app"
+          if [ ! -x "$A/Contents/MacOS/engine-next/${{ matrix.plat }}/llama-server" ]; then
+            echo "### Newer engine: not in this build; the app carries the proven engine only" >> "$GITHUB_STEP_SUMMARY"; exit 0
+          fi
+          WHICH=none; [ -f "$A/Contents/Resources/models/builtin.json" ] && WHICH=builtin
+          SPD=(); [ -f "$RUNNER_TEMP/speedup.gguf" ] && SPD=(--selftest-drafter "$RUNNER_TEMP/speedup.gguf")
+          "$A/Contents/MacOS/${APP_FILE}" --selftest-model "$WHICH" --selftest-out "$RUNNER_TEMP/selftest-next.json" --selftest-engine newer "${SPD[@]}"
+          code=$?
+          python3 - "$RUNNER_TEMP/selftest-next.json" "$RUNNER_TEMP/selftest.json" "$RUNNER_TEMP/next-verdict" >> "$GITHUB_STEP_SUMMARY" <<'PY'
+          import json, os, sys
+          def load(p):
+              try: return json.load(open(p))
+              except Exception: return {}
+          n, o = load(sys.argv[1]), load(sys.argv[2])
+          ne, oe = n.get("engine") or {}, o.get("engine") or {}
+          ps = lambda r: (r.get("timings") or {}).get("predicted_per_second") or 0
+          one = lambda t: " ".join(str(t or "").split())
+          # 6.11: the engine that answered must be the newer one, by its own word (the commit it was compiled from)
+          commit = os.environ.get("NEXT_COMMIT", "")
+          proved = ne.get("kind") == "newer" and bool(commit) and commit in str(ne.get("build") or "")
+          good = bool(n.get("ok")) and proved
+          open(sys.argv[3], "w").write("pass" if good else "fail")
+          print("### Mac (%s) newer engine self-test %s" % (os.environ.get("INGENIUM_CHIP", ""), "passed" if good else "FAILED"))
+          print("* The engine that answered: %s (%s); its own word: `%s`" % (ne.get("version"), ne.get("kind"), one(ne.get("build"))))
+          if not proved: print("* It is not proved to be the newer engine (commit %s), so the app keeps the proven engine only." % commit)
+          print("* The proven engine, in the self-test before: %s; its own word: `%s`" % (oe.get("version"), one(oe.get("build"))))
+          print("* Reply: `%s` at %.1f tokens a second (the proven engine: %.1f on this machine; a reply of a few words, so the speeds are rough)" % (n.get("reply"), ps(n), ps(o)))
+          sp, so = n.get("speedup") or {}, o.get("speedup") or {}
+          if sp: print("* Speed-up file on the newer engine: %s; %.1f tokens a second without it, %.1f with it (the proven engine: %.1f and %.1f)" % (
+              "used" if sp.get("used") else "NOT used", ((sp.get("without") or {}).get("per_second") or 0), ((sp.get("with") or {}).get("per_second") or 0),
+              ((so.get("without") or {}).get("per_second") or 0), ((so.get("with") or {}).get("per_second") or 0)))
+          if n.get("error"): print("* Error: %s" % n["error"])
+          PY
+          if [ "$code" != 0 ] || [ "$(cat "$RUNNER_TEMP/next-verdict" 2>/dev/null)" != pass ]; then
+            cat "$RUNNER_TEMP/selftest-next.json" 2>/dev/null
+            echo "::warning::the newer engine did not answer correctly, or was not proved to be the engine that answered; it is taken out, and the app carries the proven engine only"
+            rm -rf "$A/Contents/MacOS/engine-next" "$A/Contents/Resources/engine-next"
+            codesign --force --sign - --timestamp=none "$A" && codesign --verify --deep --strict "$A" && echo "The app's seal is whole again."
+          fi
+          exit 0
 
       - name: Check the oldest macOS each program file in the app needs
         # R74: the release says "macOS 13.3 or newer"; this proves it file by file
@@ -245,7 +406,40 @@ jobs:
         run: |
           # R74: the app alone is the main download; it fetches its models the
           # first time it opens. The copy with the models is for a Mac without internet.
-          ditto -c -k --sequesterRsrc --keepParent "dist/${APP_FILE}.app" "$RUNNER_TEMP/${APP_FILE}-${{ matrix.zip }}-with-models.zip"
+          # 6.58: the copy with the models leaves the speech models out: with them it is over GitHub's limit of 2 GB for one file
+          # (2.18 GB in 6.57's run); there dictation fetches its model once. The app alone, the main download, keeps them.
+          # 7.39: a log the self-tests left inside the app (7.38's Intel repository stopped here: "In subcomponent: ...
+          # Contents/MacOS/ingenium_crash.log") is shown in this log and taken out, so the app's signature holds. From 7.39 the app
+          # writes its logs to ~/Library/Logs/Ingenium on a Mac (build/desktop/app_logs_739.py), so this should find nothing.
+          for f in "dist/${APP_FILE}.app/Contents/MacOS/ingenium_crash.log" "dist/${APP_FILE}.app/Contents/MacOS/ingenium_diag.txt"; do
+            if [ -f "$f" ]; then echo "::warning::the self-tests left $(basename "$f") inside the app; it reads:"; cat "$f"; rm -f "$f"; fi
+          done
+          for f in "$HOME/Library/Logs/Ingenium/ingenium_crash.log" "$HOME/Library/Logs/Ingenium/ingenium_diag.txt"; do
+            if [ -f "$f" ]; then echo "::warning::the self-tests noted a problem in $(basename "$f"):"; cat "$f"; fi
+          done
+          rm -rf "$RUNNER_TEMP/full" && mkdir -p "$RUNNER_TEMP/full"
+          ditto "dist/${APP_FILE}.app" "$RUNNER_TEMP/full/${APP_FILE}.app"
+          rm -rf "$RUNNER_TEMP/full/${APP_FILE}.app/Contents/Resources/speech" "$RUNNER_TEMP/full/${APP_FILE}.app/Contents/Frameworks/speech"
+          # 8.38: her choice of 6 December 2026: the copy with the models carries the first built-in model alone (Velox), and each
+          # other one (Scriba) is published beside it as a file of its own, with its licence, for a computer without internet
+          # (in the app: Models, Add a model; a file of the lineup's own name is known as that model). With both inside, the copy
+          # was over GitHub's limit of 2 GiB for one file (8.37: 2,149,677,956 bytes even without the folder search).
+          rm -rf "$RUNNER_TEMP/apart" && mkdir -p "$RUNNER_TEMP/apart"
+          if python3 tools/models_apart.py "$RUNNER_TEMP/full/${APP_FILE}.app/Contents/Resources/models" "$RUNNER_TEMP/apart" > "$RUNNER_TEMP/apart.txt"; then cat "$RUNNER_TEMP/apart.txt" | tee -a "$GITHUB_STEP_SUMMARY"; else echo "::warning::The built-in models could not be set apart (see above); the copy with the models keeps them all"; fi
+          codesign --force --sign - --timestamp=none "$RUNNER_TEMP/full/${APP_FILE}.app"
+          ditto -c -k --sequesterRsrc --keepParent "$RUNNER_TEMP/full/${APP_FILE}.app" "$RUNNER_TEMP/${APP_FILE}-${{ matrix.zip }}-with-models.zip"
+          # 6.59: the folder search adds about 39 MB; should the copy with the models pass 2,140,000,000 bytes (GitHub refuses a file of
+          # 2 GiB), it is made again without the folder search's third-party files, and the summary says so
+          SZ=$(stat -f%z "$RUNNER_TEMP/${APP_FILE}-${{ matrix.zip }}-with-models.zip")
+          if [ "$SZ" -gt 2140000000 ]; then
+            echo "::warning::The copy with the models is $SZ bytes: made again without the folder search"
+            rm -f "$RUNNER_TEMP/${APP_FILE}-${{ matrix.zip }}-with-models.zip"
+            rm -rf "$RUNNER_TEMP/full/${APP_FILE}.app/Contents/Resources/rag" "$RUNNER_TEMP/full/${APP_FILE}.app/Contents/Frameworks/rag"
+            codesign --force --sign - --timestamp=none "$RUNNER_TEMP/full/${APP_FILE}.app"
+            ditto -c -k --sequesterRsrc --keepParent "$RUNNER_TEMP/full/${APP_FILE}.app" "$RUNNER_TEMP/${APP_FILE}-${{ matrix.zip }}-with-models.zip"
+          fi
+          echo "* The copy with the models: $(stat -f%z "$RUNNER_TEMP/${APP_FILE}-${{ matrix.zip }}-with-models.zip") bytes" >> "$GITHUB_STEP_SUMMARY"
+          rm -rf "$RUNNER_TEMP/full"
           rm -rf "$RUNNER_TEMP/lite" && mkdir -p "$RUNNER_TEMP/lite"
           ditto "dist/${APP_FILE}.app" "$RUNNER_TEMP/lite/${APP_FILE}.app"
           rm -rf "$RUNNER_TEMP/lite/${APP_FILE}.app/Contents/Resources/models"
@@ -261,6 +455,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -- "$RUNNER_TEMP/${APP_FILE}-${{ matrix.zip }}.zip" "${APP_FILE}-${{ matrix.zip }}.zip"
-          if [ -d "dist/${APP_FILE}.app/Contents/Resources/models" ]; then set -- "$@" "$RUNNER_TEMP/${APP_FILE}-${{ matrix.zip }}-with-models.zip" "${APP_FILE}-${{ matrix.zip }}-with-models.zip"; fi
           # R74: the name used before the app alone became the main download is retired
-          OBSOLETE="${APP_FILE}-${{ matrix.zip }}-no-model.zip" bash tools/publish_release.sh Mac "$@"
+          GONE="${APP_FILE}-${{ matrix.zip }}-no-model.zip"
+          # 8.38: GitHub refuses a file of 2 GiB. 8.37's copy with the models was 2,149,677,956 bytes even without the folder search,
+          # and both Mac jobs stopped here after the app alone was published. As on Windows, the copy with the models goes up only
+          # below 2,140,000,000 bytes (the summary says); when it does not, an older copy is taken off the release (R74), so it is
+          # never mistaken for this build's.
+          if [ -d "dist/${APP_FILE}.app/Contents/Resources/models" ]; then
+            SZ=$(stat -f%z "$RUNNER_TEMP/${APP_FILE}-${{ matrix.zip }}-with-models.zip")
+            if [ "$SZ" -le 2140000000 ]; then set -- "$@" "$RUNNER_TEMP/${APP_FILE}-${{ matrix.zip }}-with-models.zip" "${APP_FILE}-${{ matrix.zip }}-with-models.zip"
+            else echo "::warning::The copy with the models is $SZ bytes, over GitHub's limit: it is not published this time"; GONE="$GONE ${APP_FILE}-${{ matrix.zip }}-with-models.zip"; fi
+          fi
+          # 8.38: each built-in model set apart from the copy with the models, and its licence, published beside it
+          for f in "$RUNNER_TEMP/apart"/*; do if [ -f "$f" ]; then set -- "$@" "$f" "$(basename "$f")"; fi; done
+          OBSOLETE="$GONE" bash tools/publish_release.sh Mac "$@"

@@ -31,17 +31,53 @@ APP_FILE = re.sub(r'[^A-Za-z0-9._-]', '', str(_cfg.get('file_name') or '')) or '
 APP_ID = str(_cfg.get('app_id') or 'com.yannieforest.ingenium')
 if not re.match(r'^[A-Za-z][A-Za-z0-9]*(\.[A-Za-z][A-Za-z0-9]*)+$', APP_ID):
     raise SystemExit('app.json: app_id %r is not a valid id (letters and digits, dots between)' % APP_ID)
-APP_VERSION = os.environ.get('INGENIUM_VERSION', '6.9.2')
-_own = [('ingenium.html', '.')]
+APP_VERSION = os.environ.get('INGENIUM_VERSION', '8.96')
+# 8.34: the page in this repository keeps the apps it carries in files beside it (carried-*.txt), so it has room to grow. The app
+# carries the page whole, as every build before 8.34 did: tools/carried.py puts each file back in its place, each checked first by its
+# length and fingerprint, into build/ingenium-whole/ingenium.html, and that page is the one packed; this folder's own page is left as it
+# is. A page that names no such file is packed as it is.
+def _whole_page():
+    with open(os.path.join(SPECPATH, 'ingenium.html'), encoding='utf-8', newline='') as _fh:
+        _pg = _fh.read()
+    if ' data-side="' not in _pg:
+        return 'ingenium.html'
+    _tool = os.path.join(SPECPATH, 'tools', 'carried.py')
+    if not os.path.isfile(_tool):
+        raise SystemExit('ingenium.html keeps files beside it, and tools/carried.py, which puts them back, is not here')
+    import importlib.util
+    _sp = importlib.util.spec_from_file_location('ingenium_carried', _tool)
+    _c = importlib.util.module_from_spec(_sp)
+    _sp.loader.exec_module(_c)
+    if not _c.names(_pg):
+        return 'ingenium.html'
+    _w = _c.whole(_pg, SPECPATH)
+    _d = os.path.join(SPECPATH, 'build', 'ingenium-whole')
+    os.makedirs(_d, exist_ok=True)
+    with open(os.path.join(_d, 'ingenium.html'), 'w', encoding='utf-8', newline='') as _fh:
+        _fh.write(_w)
+    print('ingenium.html made whole again from the %d files beside it: %d bytes' % (len(_c.names(_pg)), len(_w.encode('utf-8'))))
+    return os.path.join(_d, 'ingenium.html')
+_own = [(_whole_page(), '.')]
 # R75: the seal is the icon when it is there; a build without it still
 # finishes, with the plain icon
 for _f in ('ingenium.icns', 'ingenium.png'):
     if os.path.isfile(os.path.join(SPECPATH, _f)):
         _own.append((_f, '.'))
 ICON = 'ingenium.icns' if os.path.isfile(os.path.join(SPECPATH, 'ingenium.icns')) else None
-for _f in ('app.json', 'THIRD_PARTY_NOTICES.txt', 'LICENCE.txt'):
+for _f in ('app.json', 'THIRD_PARTY_NOTICES.txt', 'LICENCE.txt', 'TERMS.txt', 'PRIVACY.txt'):   # 7.37: the terms and the privacy notice
     if os.path.isfile(os.path.join(SPECPATH, _f)):
         _own.append((_f, '.'))
+# 7.37: the licences THIRD_PARTY_NOTICES.txt points to travel beside it
+if os.path.isdir(os.path.join(SPECPATH, 'licences')):
+    _own.append(('licences', 'licences'))
+
+# 6.57: the speech models dictation writes with (modules/r254.js), beside the page, when the build fetched them (build-mac.yml)
+if os.path.isdir(os.path.join(SPECPATH, 'speech')):
+    _own.append(('speech', 'speech'))
+# 6.59: the folder search (rag/*.js and rag/vendor/), beside the page, when the build fetched its files (build-mac.yml): the page's
+# loader (modules/r202.js) imports ./rag/main.js from the app's own address, and the chat answers from her folders (modules/r257.js)
+if os.path.isfile(os.path.join(SPECPATH, 'rag', 'main.js')) and os.path.isdir(os.path.join(SPECPATH, 'rag', 'vendor')):
+    _own.append(('rag', 'rag'))
 
 extra_datas = []
 extra_binaries = []
@@ -52,7 +88,8 @@ extra_hidden = []
 # data and binaries together, and a package that is absent is simply skipped.
 # certifi travels too: its cacert.pem is a DATA file (hidden imports alone do
 # not bring it), and the relay verifies https calls against it.
-for _pkg in ('webview', 'proxy_tools', 'objc', 'Foundation', 'WebKit', 'certifi'):
+# 7.37: cryptography (app_seal_737.py) seals what passes between her devices; its compiled part (_rust, with OpenSSL) travels whole
+for _pkg in ('webview', 'proxy_tools', 'objc', 'Foundation', 'WebKit', 'certifi', 'cryptography'):
     try:
         _d, _b, _h = collect_all(_pkg)
         extra_datas += _d
@@ -73,6 +110,13 @@ a = Analysis(
     # are not installed are merely reported, which does not stop the build.
     hiddenimports=[
         'webview.platforms.cocoa',
+        # 6.83: Fabrica brings everything from GitHub with git's own protocol (dulwich, a git written in Python; app_hub_683.py)
+        'dulwich', 'dulwich.client', 'dulwich.repo', 'dulwich.objects', 'dulwich.pack', 'dulwich.protocol', 'urllib3',
+        # 6.86: Fabrica reads every repository on this computer from the drive (app_disk_686.py)
+        'dulwich.object_store', 'dulwich.index',
+        # 7.37 (app_seal_737.py): sealed between her devices
+        'cryptography', 'cryptography.hazmat.primitives.asymmetric.ec', 'cryptography.hazmat.primitives.ciphers.aead',
+        'cryptography.hazmat.primitives.kdf.hkdf', 'cryptography.hazmat.primitives.serialization', 'cryptography.hazmat.primitives.hashes',
         'objc',
         'Foundation',
         'AppKit',
@@ -170,6 +214,13 @@ if sys.platform == 'darwin':
             # shows. Ingenium does so only to use, or lend, models between the
             # person's own computers, and only after they set that up. It never
             # asks for the microphone, the camera, or anything else.
+            # 6.56 (8 November 2026): the one exception is the microphone, for dictation in the message box, which Ingenium
+            # writes down on this Mac with Scriba's speech models (modules/r254.js); macOS asks her once, with these words.
             'NSLocalNetworkUsageDescription': 'Ingenium uses the home network only to lend models to your other devices, or to use the models of your other computer, when you set that up in Settings.',
+            # 7.95: App Nap left out. macOS slows an app whose window is out of sight (its timers, its network); a Mac mini lending
+            # its models with Ingenium's window behind another, or a MacBook reading with the Mac mini's model, must not be slowed.
+            # (The app also holds an NSProcessInfo activity while it lends or works: desktop/app_awake_795.py.)
+            'NSAppSleepDisabled': True,
+            'NSMicrophoneUsageDescription': 'Ingenium listens only while you press the microphone key in the message box, to write down what you say here on this Mac. The sound never leaves it.',
         },
     )

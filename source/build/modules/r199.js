@@ -196,7 +196,7 @@ function years(s){return s/31557600;}
 function bands(dv){dv=dv||device();var mem=dv.memGB,fit=fitsParams(mem),out=[];
   var small={k:"small",tag:"Here",t:"Small models from zero, as lessons",
     p:["A model of 1.3 to 41 million numbers, trained on your own text from random numbers, learns its words, its punctuation and short phrases. Measured here: the tiny model, eight passes over 150,000 characters, in 140 seconds; its held-back loss ended at 5.85 against 7.62 for guessing at random. It shows how a model learns. It does not converse."+
-      (dv.kind==="computer"?" Train a small model, below, does this with llama.cpp's trainer on this computer; the learning workbench, below it, also trains small models in this page.":" The learning workbench, below, trains a character model in this very page, on this device.")]};
+      (dv.kind==="computer"?" The Trainer tab does this with llama.cpp's trainer on this computer; the Workbench tab also trains small models in this page.":" The Workbench tab trains a character model in this very page, on this device.")]};
   out.push(small);
   var further={k:"further",tag:dv.kind==="computer"?"On this computer":"On a computer",t:"Training further a model you have",
     p:[]};
@@ -276,7 +276,7 @@ function msRun(c,a){var box=c.querySelector("#msRun");if(box)return box;box=att(
   txt.onchange=function(){paste.hidden=txt.value!=="paste";};
   function say(t,bad){out.textContent=t||"";out.className="ms-out small"+(bad?" bad":"");}
   function idle(){go.disabled=false;stop.hidden=true;if(MS.timer){clearInterval(MS.timer);MS.timer=0;}}
-  function poll(){if(MS.timer)clearInterval(MS.timer);MS.timer=setInterval(function(){Promise.resolve(a.train_perplexity_status()).then(function(st){if(!st)return;
+  function poll(){if(MS.timer)clearInterval(MS.timer);MS.timer=(window.IngGate?IngGate.every:setInterval)(function(){Promise.resolve(a.train_perplexity_status()).then(function(st){if(!st)return;
       if(st.state==="running"){say("Measuring\u2026 "+Math.round(st.elapsed||0)+" s so far. A larger model takes longer.");return;}
       idle();if(st.state==="done"){say("Perplexity "+(+st.ppl).toFixed(2)+(st.err!=null?" (\u00b1 "+(+st.err).toFixed(2)+")":"")+" on "+(+st.chars).toLocaleString("en-GB")+" characters"+(st.seconds?", in "+st.seconds+" s":"")+". Lower is better. It compares only models measured on this same text, models with the same kind of vocabulary, and it does not say whether an answer is true.");}
       else if(st.state==="cancelled")say("Stopped. Nothing was measured.");else say(st.error||"The measurement stopped.",true);},function(e){idle();say(String(e&&e.message||e),true);});},1000);}

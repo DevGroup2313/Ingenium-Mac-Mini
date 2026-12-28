@@ -1,0 +1,29 @@
+{
+ "action": "ArmatureAction",
+ "glide": "ArmatureAction.001",
+ "glide_frame": 1,
+ "cycle": 29,
+ "top": 0,
+ "anchor": [
+  0.16,
+  0.0,
+  0.6
+ ],
+ "half_span": 7.87,
+ "forward": "-x",
+ "az": [
+  50,
+  70,
+  90,
+  110,
+  130
+ ],
+ "el": [
+  -4,
+  -14,
+  -26
+ ],
+ "nb": 12,
+ "threads": 1,
+ "amp": 0.85
+}

@@ -112,7 +112,7 @@ async function sideKey(p, where) {
     return { label: k.getAttribute('aria-label'), title: k.getAttribute('title'), tag: k.tagName, w: Math.round(kr.width), h: Math.round(kr.height), x: Math.round(kr.x), y: Math.round(kr.y),
       inView: kr.left >= 0 && kr.top >= 0 && kr.right <= innerWidth && kr.bottom <= innerHeight, vis: cs.display !== 'none' && cs.visibility !== 'hidden' && +cs.opacity > 0.5,
       onTop: !!(top && k.contains(top)), hits, glyph: (k.textContent || '').trim() }; }, S);
-  ok(r && r.vis && r.inView && r.w >= 40 && r.h >= 40, where + ': the 🌿 key is shown at the side, in view, at least 40 px', r && { x: r.x, y: r.y, w: r.w, h: r.h, glyph: r.glyph });
+  ok(r && r.vis && r.inView && r.w >= 40 && r.h >= 40, where + ': the dove key is shown at the side, in view, at least 40 px', r && { x: r.x, y: r.y, w: r.w, h: r.h, glyph: r.glyph });
   ok(r && r.tag === 'BUTTON' && r.label === W.name && r.title === W.name, where + ': it is a button named "Quiet screen"', r && { label: r.label, title: r.title });
   ok(r && r.onTop && r.hits.length >= 3 && r.hits.every(h => h.overlap === 0 && !h.mineOnTop), where + ': it covers none of the other side keys and none covers it', r && r.hits);
   return r;
@@ -317,6 +317,9 @@ async function sideKey(p, where) {
   const pc = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
   const pp = await pc.newPage(); pp.on('pageerror', e => errs.push(e.message));
   await pp.goto(URL_, { timeout: 180000 }).catch(() => { }); await A.boot(pp); await A.night(pp, false); await pp.waitForTimeout(500);
+  /* Ingenium 6.10.2 (r211): on a phone the side keys start laid down; raise them, as she would with one press */
+  if (APP !== 'forge') await pp.evaluate(() => { if (document.body.classList.contains('rail-collapsed')) { const c = document.getElementById('railChevron'); if (c) c.click(); } }).catch(() => {});
+  await pp.waitForTimeout(300);
   await sideKey(pp, 'phone');
   const px = await rectOf(pp, A.key);
   await pp.screenshot({ path: path.join(OUT, APP + '-phone-side-day.png') });

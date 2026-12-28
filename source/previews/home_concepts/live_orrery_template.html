@@ -1,0 +1,141 @@
+<title>Ingenium Orrery</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap">
+<style>
+/* the page around the preview window */
+:root{--pg:#e9e6ef;--pgink:#4a4358;--pgink2:#6c6579;--pgline:rgba(34,26,46,.12);--pgkey:#ffffff;--pgacc:#6a3fb5}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--pg:#0b0910;--pgink:#d3c9e3;--pgink2:#a99cc1;--pgline:rgba(205,184,240,.14);--pgkey:#211a2d;--pgacc:#b79ce6;color-scheme:dark}}
+:root[data-theme="dark"]{--pg:#0b0910;--pgink:#d3c9e3;--pgink2:#a99cc1;--pgline:rgba(205,184,240,.14);--pgkey:#211a2d;--pgacc:#b79ce6;color-scheme:dark}
+body{background:var(--pg);color:var(--pgink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:10px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));font-size:13px;color:var(--pgink2)}
+.bar b{color:var(--pgink);font-weight:600}
+.tg{min-width:72px;padding:6px 14px;border-radius:999px;border:1px solid var(--pgline);background:var(--pgkey);color:var(--pgink);font:600 12.5px/1.2 inherit;cursor:pointer;
+  box-shadow:0 1px 0 var(--pgline),0 3px 8px rgba(40,22,68,.10);transition:transform .25s cubic-bezier(.34,1.35,.64,1)}
+.tg:hover{transform:translateY(-1px)}.tg:active{transform:translateY(1px)}.tg:focus-visible{outline:2px solid var(--pgacc);outline-offset:2px}
+.stage{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:12px}
+.fit{position:relative;margin:0 auto;overflow:hidden;border-radius:14px;box-shadow:0 0 0 1px var(--pgline),0 18px 48px rgba(20,10,40,.22)}
+.note{max-width:78ch;margin:4px auto 24px;color:var(--pgink2);font-size:12.5px;text-align:center;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* the app's window: 1440 by 900, scaled to fit, as Ingenium is drawn today */
+.win{position:absolute;left:0;top:0;width:1440px;height:900px;overflow:hidden;transform-origin:0 0;background:#f5f3f7;
+  font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#221a2e;-webkit-font-smoothing:antialiased}
+.win[data-theme="night"]{background:#110d18;color:#f3eefb}
+.win img{display:block;max-width:none;-webkit-user-drag:none;user-select:none}
+.win .only-night{display:none}.win[data-theme="night"] .only-night{display:block}.win[data-theme="night"] .only-day{display:none}
+.win .back{position:absolute;inset:0;z-index:0}.win .back img{width:1440px;height:900px}
+.win .scroll{position:absolute;inset:0;z-index:1;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.win .scroll::-webkit-scrollbar{display:none}
+.win .page{padding:59px 84px 46px 229px}
+.win .top{position:absolute;left:0;top:0;z-index:5;pointer-events:none}.win .top img{width:1440px;height:{{T}}px}
+.win .rail{position:absolute;left:0;top:{{T}}px;z-index:5;pointer-events:none}.win .rail img{width:{{L}}px;height:{{RH}}px}
+.win .right{position:absolute;left:{{RX}}px;top:{{T}}px;z-index:5;pointer-events:none}.win .right img{width:{{RW}}px;height:{{RH}}px}
+.win .rest{margin:-20px -14px 0}.win .rest img{width:{{REST_W}}px;height:{{REST_H}}px}
+.win .pv-toast{position:absolute;left:50%;bottom:26px;z-index:95;transform:translate(-50%,16px);padding:8px 16px;border-radius:999px;background:#fff;color:#221a2e;
+  box-shadow:inset 0 0 0 1px rgba(34,26,46,.10),0 10px 24px rgba(40,22,68,.18);font:600 13px/1.3 inherit;opacity:0;pointer-events:none;
+  transition:opacity .25s ease,transform .35s cubic-bezier(.22,1,.36,1)}
+.win[data-theme="night"] .pv-toast{background:#211a2d;color:#f3eefb;box-shadow:inset 0 0 0 1px rgba(205,184,240,.12),0 10px 24px rgba(0,0,0,.5)}
+.win .pv-toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* Ingenium's own Home (modules/r147), its seal key (R104, R175) and its orrery (modules/r261), as the app carries them */
+{{APP_CSS}}
+</style>
+
+<div class="bar"><span><b>Ingenium 6.67</b> · Home, with your rooms in orbit around your seal</span><button class="tg" id="themeKey" type="button">Night</button></div>
+<div class="stage" id="stage"><div class="fit" id="fit">
+<div class="win" id="win" data-theme="day">
+<script>(function(){try{if(matchMedia("(prefers-color-scheme: dark)").matches&&document.documentElement.getAttribute("data-theme")!=="light")document.getElementById("win").setAttribute("data-theme","night");}catch(e){}})();</script>
+  <div class="back" aria-hidden="true"><img class="only-day" alt="" src="{{BACK_DAY}}"><img class="only-night" alt="" src="{{BACK_NIGHT}}"></div>
+  <div class="scroll" id="scroll"><div class="page">
+    <div id="page-home"><div class="hx" id="hx">
+      <header class="hx-head hx-slab" aria-labelledby="hxHello">
+        <div class="hx-seal" id="hxSeal">{{SEAL}}</div>
+        <div class="hx-htext"><div class="hx-eyebrow"><h1 id="homeTitle">Ingenium</h1><span class="hx-date" id="hxDate" aria-hidden="true">{{DATE}}</span></div>
+          <p class="hx-hello" id="hxHello">{{HELLO}}</p><p class="hx-lede">{{LEDE}}</p></div>
+        {{NEXT}}
+      </header>
+      <div class="hx-cols"><div class="hx-main"><section class="hx-work" aria-labelledby="hxWorkH"><div class="hx-sech"><h2 id="hxWorkH">The work</h2></div>
+        <div class="hx-keys">{{KEYS}}</div></section></div></div>
+    </div></div>
+    <div class="rest"><img class="only-day" alt="The rest of Home: where you left off, your apps, the Offline Project, models and engine" src="{{REST_DAY}}"><img class="only-night" alt="The rest of Home: where you left off, your apps, the Offline Project, models and engine" src="{{REST_NIGHT}}"></div>
+  </div></div>
+  <div class="top" aria-hidden="true"><img class="only-day" alt="" src="{{TOP_DAY}}"><img class="only-night" alt="" src="{{TOP_NIGHT}}"></div>
+  <div class="rail" aria-hidden="true"><img class="only-day" alt="" src="{{RAIL_DAY}}"><img class="only-night" alt="" src="{{RAIL_NIGHT}}"></div>
+  <div class="right" aria-hidden="true"><img class="only-day" alt="" src="{{RIGHT_DAY}}"><img class="only-night" alt="" src="{{RIGHT_NIGHT}}"></div>
+  <div class="pv-toast" id="pvToast" role="status" aria-live="polite"></div>
+</div>
+</div></div>
+<p class="note">This is the Home that Ingenium 6.67 carries, running the app's own code. Point at a room, press your seal, or scroll inside the window for the rest of Home. The top bar, the side list, the side buttons and the rest of Home are pictures of the app.</p>
+
+<script>
+(function(){
+"use strict";
+var D=document,W=window,win=D.getElementById("win"),fitBox=D.getElementById("fit"),stage=D.getElementById("stage");
+function still(){try{return matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){return false;}}
+/* the window: Ingenium's own size, scaled to the page */
+function fit(){var cs=getComputedStyle(stage),aw=stage.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+  var ah=W.innerHeight-fitBox.getBoundingClientRect().top+W.scrollY-56;
+  var s=Math.min(1,aw/1440,Math.max(ah,520)/900);if(!(s>0))s=.5;
+  win.style.transform="scale("+s+")";fitBox.style.width=Math.floor(1440*s)+"px";fitBox.style.height=Math.floor(900*s)+"px";}
+W.addEventListener("resize",fit);fit();setTimeout(fit,60);
+/* day and night */
+var key=D.getElementById("themeKey");
+function night(){return win.getAttribute("data-theme")==="night";}
+function label(){key.textContent=night()?"Day":"Night";key.setAttribute("aria-label",night()?"Show Ingenium by day":"Show Ingenium by night");}
+key.addEventListener("click",function(){var n=!night();win.setAttribute("data-theme",n?"night":"day");D.documentElement.setAttribute("data-theme",n?"dark":"light");label();});
+label();
+/* a word when something is pressed (in Ingenium it opens the room) */
+var tst=D.getElementById("pvToast"),tt=0;function say(t){tst.textContent=t;tst.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){tst.classList.remove("on");},1900);}
+[].forEach.call(D.querySelectorAll("#hx [data-say]"),function(k){k.addEventListener("click",function(){say(k.getAttribute("data-say"));});});
+[].forEach.call(D.querySelectorAll("#hx .hx-key"),function(k){k.addEventListener("click",function(){say("In Ingenium this opens "+k.querySelector(".hx-kh").textContent+".");});});
+/* the seal key's flourishes, as Ingenium's R175 has them */
+var KEY=D.getElementById("hxSealKey"),busy=false,again=false,last="",count=0,ends=[];
+function anim(el,frames,o){if(!el||!el.animate)return null;try{var a=el.animate(frames,o);ends.push(a.finished.then(function(){},function(){}));return a;}catch(e){return null;}}
+function parts(){var isl=KEY.querySelector(".isl");return {fx:KEY.querySelector(".r175-fx"),glow:KEY.querySelector(".r175-glow"),ripple:KEY.querySelector(".r175-ripple"),
+  tilt:isl&&isl.querySelector(".isl-tilt"),cast:isl&&isl.querySelector(".isl-cast"),
+  ring:isl&&isl.querySelector(".isl-ring > svg"),star:isl&&isl.querySelector(".isl-star > svg"),heart:isl&&isl.querySelector(".isl-heart > svg")};}
+function glow(P,gold,strong){if(!P.glow)return;P.glow.classList.toggle("gold",!!gold);try{P.glow.getAnimations().forEach(function(a){a.cancel();});}catch(e){}
+  anim(P.glow,[{opacity:0,scale:.82},{opacity:strong?1:.85,scale:1.04,offset:.3},{opacity:0,scale:1.12}],{duration:still()?700:1000,easing:"ease-out"});}
+var SPRING="cubic-bezier(.2,.8,.25,1)";
+var FL={
+  spin:function(P,d){anim(P.star,[{rotate:"0deg"},{rotate:(d*360)+"deg"}],{duration:1150,easing:"cubic-bezier(.25,.9,.3,1)"});
+    anim(P.ring,[{rotate:"0deg"},{rotate:(-d*360)+"deg"}],{duration:1300,easing:"cubic-bezier(.3,.8,.3,1)"});
+    anim(P.heart,[{scale:1},{scale:1.14,offset:.35},{scale:1}],{duration:900,easing:"ease-in-out"});glow(P,false);},
+  pulse:function(P){anim(P.ring,[{scale:1},{scale:1.13,offset:.28},{scale:.97,offset:.6},{scale:1.03,offset:.8},{scale:1}],{duration:950,easing:"ease-out"});
+    anim(P.ripple,[{opacity:.6,scale:.86},{opacity:0,scale:1.55}],{duration:950,easing:"ease-out"});
+    anim(P.ripple,[{opacity:0,scale:.86},{opacity:.4,scale:.9,offset:.25},{opacity:0,scale:1.4}],{duration:950,delay:220,easing:"ease-out"});glow(P,false);},
+  hop:function(P){anim(P.fx,[{transform:"translateY(0) scale(1,1)"},{transform:"translateY(3%) scale(1.06,.92)",offset:.12},{transform:"translateY(-18%) scale(.97,1.04)",offset:.42},
+      {transform:"translateY(0) scale(1.05,.94)",offset:.7},{transform:"translateY(-3%) scale(1,1)",offset:.85},{transform:"translateY(0) scale(1,1)"}],{duration:900,easing:"ease-in-out"});
+    anim(P.cast,[{opacity:1},{opacity:.35,offset:.42},{opacity:1,offset:.7},{opacity:1}],{duration:900,easing:"ease-in-out"});glow(P,false);},
+  wobble:function(P,d){anim(P.tilt,[{rotate:"y 0deg"},{rotate:"y "+(d*30)+"deg",offset:.2},{rotate:"y "+(-d*20)+"deg",offset:.45},{rotate:"y "+(d*11)+"deg",offset:.68},{rotate:"y "+(-d*4)+"deg",offset:.86},{rotate:"y 0deg"}],{duration:1250,easing:"ease-in-out"});glow(P,false);},
+  twirl:function(P,d){anim(P.fx,[{transform:"rotate(0deg) scale(1)"},{transform:"rotate("+(d*180)+"deg) scale(.9)",offset:.45},{transform:"rotate("+(d*360)+"deg) scale(1.04)",offset:.8},{transform:"rotate("+(d*360)+"deg) scale(1)"}],{duration:1100,easing:SPRING});
+    anim(P.star,[{rotate:"0deg"},{rotate:(-d*180)+"deg"}],{duration:1100,easing:SPRING});glow(P,false);},
+  beat:function(P){anim(P.heart,[{scale:1},{scale:1.3,offset:.14},{scale:1.04,offset:.3},{scale:1.24,offset:.46},{scale:1,offset:.7},{scale:1}],{duration:1100,easing:"ease-in-out"});
+    anim(P.ring,[{scale:1},{scale:1.04,offset:.14},{scale:1,offset:.3},{scale:1.03,offset:.46},{scale:1}],{duration:1100,easing:"ease-in-out"});glow(P,true,true);},
+  grand:function(P,d){FL.spin(P,d);FL.hop(P);anim(P.ripple,[{opacity:.65,scale:.86},{opacity:0,scale:1.7}],{duration:1100,easing:"ease-out"});glow(P,true,true);}};
+var ORDER=["spin","pulse","hop","wobble","twirl","beat"];
+function pick(){count++;if(count%7===0)return "grand";var c=ORDER.filter(function(n){return n!==last;});return c[Math.floor(Math.random()*c.length)];}
+function play(){var P=parts();if(still()){glow(P,false);return;}busy=true;ends=[];var name=pick(),d=Math.random()<.5?-1:1;last=name;try{FL[name](P,d);}catch(e){}
+  var mine=ends.slice();function done(){busy=false;if(again){again=false;play();}}if(!mine.length)done();else Promise.all(mine).then(done);}
+if(KEY){var isl=function(){return KEY.querySelector(".isl");};
+  KEY.addEventListener("pointerenter",function(e){var s=isl();if(s&&e.pointerType==="mouse"&&!still())s.classList.add("hover");});
+  KEY.addEventListener("pointermove",function(e){var s=isl();if(!s)return;var r=s.getBoundingClientRect();if(!r.width)return;var x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    s.style.setProperty("--gx",(x*100).toFixed(1)+"%");s.style.setProperty("--gy",(y*100).toFixed(1)+"%");
+    if(e.pointerType==="mouse"&&!still()){x=Math.max(-.25,Math.min(1.25,x));y=Math.max(-.25,Math.min(1.25,y));
+      s.style.setProperty("--ry",((x-.5)*28).toFixed(1)+"deg");s.style.setProperty("--rx",(-(y-.5)*24).toFixed(1)+"deg");}},{passive:true});
+  KEY.addEventListener("pointerleave",function(){var s=isl();if(!s)return;s.classList.remove("hover","down");s.style.setProperty("--rx","0deg");s.style.setProperty("--ry","0deg");});
+  KEY.addEventListener("pointerdown",function(){var s=isl();if(s&&!still())s.classList.add("down");},{passive:true});
+  ["pointerup","pointercancel"].forEach(function(t){KEY.addEventListener(t,function(e){var s=isl();if(!s)return;s.classList.remove("down");if(e.pointerType!=="mouse")s.classList.remove("hover");},{passive:true});});
+  KEY.addEventListener("click",function(e){e.preventDefault();if(busy){again=true;glow(parts(),false);return;}play();});
+  /* R175 sizes the layered seal to its key */
+  try{new ResizeObserver(function(){var s=isl(),w=KEY.offsetWidth;if(s&&w>0)s.style.setProperty("--S",Math.round(w)+"px");}).observe(KEY);}catch(e){}}
+})();
+</script>
+<script>
+/* Ingenium's modules/r261.js, as the app carries it */
+{{R261_JS}}
+</script>

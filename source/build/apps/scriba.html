@@ -330,12 +330,18 @@ html.cd-dark .cue.hl-imp{background:rgba(224,180,69,.13)}html.cd-dark .cue.hl-q{
     <p class="wpHint" id="wpHint"></p>
     <textarea id="wordsList" rows="6" spellcheck="false" autocomplete="off"></textarea>
     <label class="wpFill"><input type="checkbox" id="fillersChk"> <span id="fillersLbl"></span></label>
+    <label class="wpFill"><input type="checkbox" id="tidyChk"> <span id="tidyLbl"></span></label>
+    <h3 id="wpModelTitle" style="margin-top:12px"></h3>
+    <p class="wpHint" id="wpModelHint"></p>
+    <div class="spkMode" id="wpModel" role="radiogroup"><button type="button" data-m="quick" role="radio"></button><button type="button" data-m="accurate" role="radio"></button></div>
+    <button type="button" id="wpNames" style="margin-top:8px;font-size:12.5px;padding:6px 11px"></button>
     <div class="wpBar"><button id="wordsApply" type="button"></button><span id="wordsSay" aria-live="polite"></span><button id="wordsDone" type="button"></button></div>
   </div>
   <div class="bar">
     <button id="recBtn" type="button"><span class="dot"></span><span id="recLbl">Record</span></button>
     <button id="copyBtn" type="button">Copy</button>
     <button id="toTabula" type="button">Send to Tabula</button>
+    <button id="tidyBtn" type="button">Tidy</button>
     <button id="clearBtn" type="button">Clear</button>
     <button id="capBtn" type="button"></button>
   </div>
@@ -416,12 +422,32 @@ function punctuate(t) {
   for (var i = 0; i < map.length; i++) t = t.replace(map[i][0], map[i][1]);
   return t.replace(/\s+([,.?!])/g, "$1");
 }
-function appendText(t) {
+function appendText(t, meta) {
+  meta = meta || {};
   t = punctuate(t.trim());
   try { t = scribaPost(t); } catch (e) {}
   if (!t) return;
-  /* 7.35: a phrase that continues the last sentence joins it */
   var last = pad.lastChild, lead = false;
+  /* 8.39: after a cut where no pause came, the words heard twice are written once */
+  if (meta.lap && last && last.nodeType === 3 && last.nodeValue.trim()) {
+    var st = scribaStitch(last.nodeValue.replace(/\s+$/, ""), t); last.nodeValue = st.prev; t = st.next;
+    if (!t) { try { localStorage.setItem(KEY, pad.innerHTML); } catch (e) {} return; }
+  }
+  try { if (scribaTidyOn()) t = scribaTidyLine(t, true); } catch (e) {}
+  if (!t) return;
+  /* 8.39: a pause of a second and a half or more starts a new paragraph, once the paragraph has forty words; and a paragraph
+     never runs past about 170 words: the next sentence starts a new one */
+  if (last && last.nodeType === 3 && last.nodeValue.trim()) {
+    var para = scribaLastParagraph(), words = para ? para.split(/\s+/).length : 0;
+    if (((meta.gap || 0) >= 1.5 && words >= 40) || (words >= 170 && /[.!?]["\u201d\u2019)]?\s*$/.test(para))) {
+      if (/[A-Za-z\u00C0-\u024F0-9]$/.test(last.nodeValue)) last.nodeValue += ".";
+      pad.appendChild(document.createElement("br")); pad.appendChild(document.createElement("br"));
+      pad.appendChild(document.createTextNode(t.charAt(0).toUpperCase() + t.slice(1)));
+      try { localStorage.setItem(KEY, pad.innerHTML); } catch (e) {}
+      return;
+    }
+  }
+  /* 7.35: a phrase that continues the last sentence joins it */
   if (last && last.nodeType === 3 && last.nodeValue.trim()) {
     var lines = t.split("\n"), prev = last.nodeValue.replace(/\s+$/, ""), joined = scribaJoinInto(prev, lines[0]);
     if (lines[0] && joined !== prev + " " + lines[0]) {
@@ -526,14 +552,19 @@ function scribaTranscribeCues(blob,progress,done,turns){
     (function next(){
       if(k>=segs.length){ done(cues,lastErr,false); return; }
       try{ progress&&progress(k+1,segs.length); }catch(e){}
-      var g=segs[k], piece=f32.slice(g.from,g.to);
+      var g=segs[k], before=k?segs[k-1]:null;
+      /* 8.39: after a cut where no pause came, the piece starts a second early, so a word cut in two is heard whole once */
+      var lap=before&&before.forced&&!g.turn ? Math.round(16000*SCRIBA_OVERLAP) : 0;
+      var piece=f32.slice(Math.max(0,g.from-lap),g.to);
       if(scribaPeakRms(piece,16000)<0.006){ k++; next(); return; }
       scribaTranscribe16k(piece,function(text,e2){
         if(e2){ lastErr=e2; if(!cues.length){ done(cues,e2,false); return; } }
+        var prev=cues.length?cues[cues.length-1]:null;
+        if(text&&lap&&prev){ var st=scribaStitch(prev.text,text); prev.text=st.prev; text=st.next; }
+        if(text&&scribaTidyOn()) text=scribaTidyLine(text,true);
         if(text){
-          var prev=cues.length?cues[cues.length-1]:null;
           if(prev&&!g.turn&&/^[a-z\u00E0-\u00FF]/.test(text)){ prev.text=scribaJoinInto(prev.text,text); prev.to=g.to/16000; }
-          else cues.push({from:g.from/16000, to:g.to/16000, text:text});
+          else cues.push({from:g.from/16000, to:g.to/16000, text:text, gap:before?(before.gap||0):0, turn:!!g.turn});
         }
         k++; next();
       });
@@ -549,7 +580,7 @@ function scribaCutAtTurns(segs,turns,rate){
   segs.forEach(function(g){
     var start=g.from;
     turns.forEach(function(t){ var at=Math.round(t*rate); if(at>start+rate&&at<g.to-rate){ out.push({from:start,to:at,turn:start!==g.from}); start=at; } });
-    out.push({from:start,to:g.to,turn:start!==g.from});
+    out.push({from:start,to:g.to,turn:start!==g.from,forced:g.forced,gap:g.gap});
   });
   /* the first piece after a cut that falls on a piece boundary is a turn too */
   var ts={}; turns.forEach(function(t){ ts[Math.round(t*10)]=1; });
@@ -579,7 +610,7 @@ function cdTranscribe(rec){
     scribaTranscribeCues(rec.blob,function(k,n){ say(T("Transcribing ","Transcription ")+k+" / "+n+"\u2026"); },function(cues,err,undecodable){
       if(undecodable){ if(SR){ tryWebSpeech(); } else { say(T("This recording could not be decoded here: ","Cet enregistrement n\u2019a pas pu \u00eatre d\u00e9cod\u00e9 ici : ")+(err||"?")); } return; }
       if(err&&(!cues||!cues.length)){ say(err); return; }
-      appendResult(cues.map(function(c){ return "["+scribaStamp(c.from)+"] "+c.text; }).join("\n").trim());
+      appendResult(scribaParagraphsOf(cues).map(function(p){ return (p.cont?"":"["+scribaStamp(p.from)+"] ")+p.text; }).join("\n\n").trim());
       rec.cues=cues; try{ scribaOfferSrt(rec); }catch(e){}
       /* CE1: the timed paragraphs are kept with the recording, for its session view */
       if(rec.id){ try{ recAll(function(list){ var r0=list.filter(function(x){ return x.id===rec.id; })[0]; if(r0){ r0.cues=cues; recPut(r0); } }); }catch(e){} }
@@ -818,9 +849,24 @@ var PAGE={worker:null, ready:false, loading:false, error:null, model:null, seq:0
    one clip ran away into a loop of 443 words); Whisper base 10.8%; Moonshine
    base 7.4%, and the fastest of all. English uses Moonshine base (64 MB);
    other languages Whisper base (78 MB), which knows them. */
+/* 8.39: the speech model is hers to choose (Your words): Quick, the models above, or Accurate, Whisper small (about 240 MB, fetched
+   once and kept), which made a third fewer errors on a recorded talk (Moonshine base 6.6% of words wrong, Whisper small 4.4%) and
+   takes about as long as the recording on a laptop's processor. Accurate is the default, as her voice notes are long and her own;
+   a Fire or Android tablet keeps Quick, for its memory. Without the internet, before Whisper small was ever fetched, the quick
+   model answers, as before. */
+function scribaModelPick(){
+  try{ var v=localStorage.getItem("scriba_model_v1"); if(v==="quick"||v==="accurate") return v; }catch(e){}
+  return scribaPlatform()==="android" ? "quick" : "accurate";
+}
 function scribaModelsFor(lang){
-  return (lang||"en")==="en" ? ["onnx-community/moonshine-base-ONNX","onnx-community/whisper-base.en","onnx-community/whisper-base"]
-                             : ["onnx-community/whisper-base","onnx-community/whisper-tiny"];
+  var en=(lang||"en")==="en";
+  var quick=en ? ["onnx-community/moonshine-base-ONNX","onnx-community/whisper-base.en","onnx-community/whisper-base"]
+               : ["onnx-community/whisper-base","onnx-community/whisper-tiny"];
+  if(scribaModelPick()==="accurate") return [en?"onnx-community/whisper-small.en":"onnx-community/whisper-small"].concat(quick);
+  return quick;
+}
+function scribaModelSize(){
+  return scribaModelPick()==="accurate" ? T("about 240 MB","environ 240 Mo") : T("64 MB for English, 78 MB for other languages","64 Mo pour l\u2019anglais, 78 Mo pour les autres langues");
 }
 var SCRIBA_PAGE_MODELS=scribaModelsFor("en");
 var SCRIBA_WORKER_SRC=[
@@ -932,8 +978,8 @@ function scribaPageLoad(cb){
   PAGE.onReady.push(cb);
   if(PAGE.loading) return;
   PAGE.loading=true; PAGE.mb=-1;
-  say(T("Preparing the on-device speech model. The first time it is downloaded once (64 MB for English, 78 MB for other languages); after that it works offline.",
-        "Pr\u00e9paration de Whisper sur l\u2019appareil. La premi\u00e8re fois, le mod\u00e8le est t\u00e9l\u00e9charg\u00e9 une fois (quelques dizaines de m\u00e9gaoctets) ; ensuite il fonctionne hors ligne."));
+  say(T("Preparing the on-device speech model. The first time it is downloaded once ("+scribaModelSize()+"); after that it works offline.",
+        "Pr\u00e9paration du mod\u00e8le vocal sur l\u2019appareil. La premi\u00e8re fois, il est t\u00e9l\u00e9charg\u00e9 une fois ("+scribaModelSize()+") ; ensuite il fonctionne hors ligne."));
   scribaBlobUrls(function(){
     try{ scribaPageWorker().postMessage({type:"load", urls:scribaPageUrls(), models:scribaModelsFor(scribaLangCode())}); }
     catch(e){ PAGE.loading=false; PAGE.error=String(e); var r=PAGE.onReady; PAGE.onReady=[]; r.forEach(function(f){try{f(PAGE.error);}catch(e2){}}); }
@@ -1057,10 +1103,11 @@ function scribaSegments(a,rate,maxSec){
     var best=null;
     for(var i=0;i<pauses.length;i++){ var p=pauses[i], mid=(p.from+p.to)>>1;
       if(mid>start+minN&&mid<=start+maxN&&(!best||(p.to-p.from)>=(best.to-best.from)*0.8)) best=p; }
-    var cut;
-    if(best) cut=(best.from+best.to)>>1;
-    else { var win=a.subarray(start+maxN-Math.round(rate*3),start+maxN); cut=start+maxN-Math.round(rate*3)+scribaQuietCut(win,rate,true); }
-    segs.push({from:start, to:cut}); start=cut;
+    var cut, forced=false, gap=0;
+    if(best){ cut=(best.from+best.to)>>1; gap=(best.to-best.from)/rate; }
+    else { var win=a.subarray(start+maxN-Math.round(rate*3),start+maxN); cut=start+maxN-Math.round(rate*3)+scribaQuietCut(win,rate,true); forced=true; }
+    /* 8.39: forced, a cut where no pause came (it may fall inside a word); gap, the pause it fell in, in seconds */
+    segs.push({from:start, to:cut, forced:forced, gap:gap}); start=cut;
   }
   if(a.length-start>rate*0.3) segs.push({from:start, to:a.length});
   return segs;
@@ -1099,32 +1146,198 @@ function scribaJoinInto(prev,next){
   if(/[,;:]$|[A-Za-zÀ-ɏ0-9]$/.test(prev)) return prev+" "+lowerFirst(next);
   return prev+" "+next;
 }
-var inkLiveStream=null, inkLiveTimer=null, inkPcm=null, inkLiveActive=false, inkQ=[], inkQBusy=false;
-function inkQueue(f32,rate){
+/* ==================== 8.39: VOICE NOTES WRITTEN PROPERLY ====================
+   Her words (7 December 2026): "please fix Scriba so that it can properly transcribe my voice notes and with the proper formatting and
+   grammar, trying to fix this summary will take me ages and it shouldn't. This is my most efficient method at getting my thoughts to
+   paper due to my AuDHD neurodivergence so Scriba needs to be fixed".
+   Found, on recorded talks with their exact transcripts (rig: scratch; word errors, lower is better):
+   - live dictation cut the voice at the first pause after two seconds, so the speech model heard scraps of two to six seconds, each
+     written as a sentence of its own ("ever attempted. twenty seven"): 8.6% and 4.0% of words wrong on two talks. The voice is now
+     cut at a pause once eleven seconds are heard, at most twenty-four: 6.6% and 3.3% (inkLiveTick);
+   - the speech model is hers to choose (scribaModelPick): Whisper small made a third fewer errors than Moonshine base (4.4% against
+     6.6%) and is the default;
+   - where no pause came for twenty-four seconds (fast speech), the cut could fall inside a word, lost on both sides; the piece after
+     such a cut now starts a second early, and the words heard twice are written once (scribaStitch);
+   - the text came as one block: a pause of a second and a half now starts a new paragraph, and no paragraph runs past about 170 words;
+   - Tidy (beside Copy) writes the page properly and keeps every word of hers: "um", "uh" and "er" go, and "like" or "you know" where
+     they only fill a pause ("Like, it depends" > "It depends"); a word or phrase said twice in a row is written once; each sentence
+     starts with a capital, "i" is "I"; glued pieces are parted ("work., you know" > "work, you know"); a long paragraph is divided
+     where a sentence ends. Undo tidy brings the text back as it was. Each new transcript is tidied so too, unless she turns it off in
+     Your words. Nothing is added, and no word of hers is changed for another. */
+var SCRIBA_OVERLAP=1.0;
+function scribaTidyOn(){ try{ return localStorage.getItem("scriba_tidy_v1")!=="0"; }catch(e){ return true; } }
+function scribaEn(){ try{ return scribaLangCode()==="en"; }catch(e){ return true; } }
+var SCRIBA_WORD="[A-Za-zÀ-ɏ'’-]";
+/* the words heard twice where two pieces overlap: the longest run of words that ends the text before (or ends one word before its
+   end, that word being cut in two) and starts the new text; that run is dropped from the new text, and the cut word from the text before */
+function scribaStitch(prev,next){
+  prev=String(prev||""); next=String(next||"");
+  var nw=next.split(/\s+/).filter(Boolean), pw=prev.split(/\s+/).filter(Boolean);
+  if(!nw.length||!pw.length) return {prev:prev,next:next};
+  var key=function(w){ return String(w).toLowerCase().replace(/[’]/g,"'").replace(/[^a-z0-9à-ɏ']/g,""); };
+  var tail=pw.slice(-8).map(key), head=nw.slice(0,8).map(key);
+  for(var len=Math.min(6,head.length,tail.length);len>=1;len--){
+    for(var drop=0;drop<=1;drop++){
+      var end=tail.length-drop, start=end-len; if(start<0) continue;
+      var ok=true; for(var j=0;j<len;j++){ if(!head[j]||tail[start+j]!==head[j]){ ok=false; break; } }
+      if(!ok) continue;
+      if(len===1&&(head[0].length<4||drop)) continue;   /* one short word alone proves nothing */
+      return {prev:drop?pw.slice(0,pw.length-drop).join(" "):prev, next:nw.slice(len).join(" ")};
+    }
+  }
+  return {prev:prev,next:next};
+}
+/* "like" and "you know" where they only fill a pause: at a sentence's start before a comma ("Like, it depends" > "It depends"),
+   between commas, with its commas ("we should, you know, look" > "we should look"), after "and", "but", "so", "because", "or", "then"
+   or "just" before a comma ("and like, we" > "and we"), and before a sentence's end (", you know." > "."). "I feel like", "it looks
+   like" and "you know this" stay as they are. */
+function scribaDropTalkFillers(t){
+  t=t.replace(/(^|[.!?]["”’)]?\s+)(like|you know),\s+([A-Za-zÀ-ɏ])/gi,function(m,a,f,b){ return a+((a||/^[A-Z]/.test(f))?b.toUpperCase():b); });
+  t=t.replace(/,\s+(?:like|you know),\s+/gi," ");
+  t=t.replace(/\b(and|but|so|because|just|or|then)\s+(?:like|you know),\s+/gi,"$1 ");
+  t=t.replace(/,\s+(?:like|you know)(?=[.!?])/gi,"");
+  return t;
+}
+/* a word or a phrase of up to four words said twice in a row is written once ("the best the best level" > "the best level"; "I I
+   think" > "I think"); words often doubled on purpose ("very very", "no no", "had had", "that that", "is is") stay */
+var SCRIBA_TWICE=/^(had|that|is|very|so|really|no|yes|bye|ha|haha|go|well|now|please|never|more|many|much|far|long|again|blah|bla|knock|night|tick|tock|hey|wow|oh|hush|la|na|ho)$/i;
+function scribaDropRepeats(t){
+  for(var n=4;n>=1;n--){
+    var w=SCRIBA_WORD+"+", re=new RegExp("(^|[^A-Za-zÀ-ɏ'’-])("+w+"(?:[ ,]+"+w+"){"+(n-1)+"})[ ,]+\\2(?=$|[^A-Za-zÀ-ɏ'’-])","gi");
+    for(var g=0;g<20;g++){ var t2=t.replace(re,function(m,a,b){ return (n===1&&SCRIBA_TWICE.test(b))?m:a+b; }); if(t2===t) break; t=t2; }
+  }
+  return t;
+}
+/* glued pieces parted and marks set right: "work., you" > "work, you"; "it ,so" > "it, so"; ",." > "."; ",," > ","; "??" > "?" */
+var SCRIBA_ABBR=/\b(?:etc|e\.g|i\.e|vs|cf|al|approx|Dr|Mr|Mrs|Ms|St|Prof|No)$/i;
+function scribaFixMarks(t){
+  t=t.replace(/(\S+)\.\s*,/g,function(m,w){ return SCRIBA_ABBR.test(w)?m:w+","; });
+  t=t.replace(/,\s*([.!?])/g,"$1").replace(/([,;])(?:\s*[,;])+/g,"$1").replace(/([!?])\1+/g,"$1").replace(/(^|[^.])\.\.(?!\.)/g,"$1.");
+  t=t.replace(/\s+([,.;:!?])/g,"$1").replace(/([,;!?])(?=[A-Za-zÀ-ɏ])/g,"$1 ");
+  return t.replace(/\s{2,}/g," ").trim();
+}
+/* a capital at each sentence's start (not after "e.g." or "etc."), and "i" written "I"; keepFirst leaves the first letter as it is,
+   as a piece that continues a sentence starts with a small letter */
+function scribaCapitals(t,keepFirst){
+  if(scribaEn()) t=t.replace(/(^|[^A-Za-zÀ-ɏ'’.-])i(?=$|[^A-Za-zÀ-ɏ'’.-]|['’](?:m|ve|ll|d)\b)/g,"$1I");
+  t=t.replace(/([.!?]["”’)]?\s+)([a-zà-ÿ])/g,function(m,a,b,off,all){
+    return /\b(?:e\.g|i\.e|etc|vs|cf|al|approx|Dr|Mr|Mrs|Ms|St|Prof|No)\.$/i.test(all.slice(Math.max(0,off-8),off+1))?m:a+b.toUpperCase(); });
+  if(!keepFirst) t=t.replace(/^([^A-Za-zÀ-ɏ0-9]*)([a-zà-ÿ])/,function(m,a,b){ return a+b.toUpperCase(); });
+  return t;
+}
+/* one line made tidy (a time at its start, "[03:12]", stays); piece: a piece of a transcript as it comes, which may continue the
+   sentence before it, so its first letter is left as it is and no full stop is added */
+function scribaTidyLine(s,piece){
+  var m=String(s||"").match(/^(\s*\[\d{1,2}:\d{2}(?::\d{2})?\]\s*)?([\s\S]*)$/), stamp=m[1]||"", t=(m[2]||"").replace(/[ \t ]+/g," ").trim();
+  if(!t) return stamp.trim();
+  t=scribaFixMarks(scribaRemoveFillers(t));
+  if(scribaEn()) t=scribaDropTalkFillers(t);
+  t=scribaFixMarks(scribaDropRepeats(t));
+  t=scribaCapitals(t,!!piece);
+  if(!piece&&/[A-Za-zÀ-ɏ0-9]$/.test(t)) t+=".";
+  return stamp+t;
+}
+/* a long run of text divided into paragraphs where a sentence ends: after about 90 words where the next sentence turns ("So",
+   "But", "Now", "Also", "I think", ...), and after 160 words in any case; a sentence that starts with a small letter (after "e.g."
+   or a number) is never the start of a paragraph */
+var SCRIBA_TURN=/^(?:So|And so|But|Now|Then|Also|Anyway|Because|Well|Okay|OK|First|Second|Third|Finally|That's why|Which is why|I think|I want|I feel|I believe|I know|I need|The other|Another|At the same time|For example|In other words|On the other hand|Meanwhile|However)\b/;
+function scribaSplitLong(text,soft,hard){
+  soft=soft||90; hard=hard||160;
+  var re=/[^.!?]+(?:[.!?]+["”’)]?|$)\s*/g, m, sents=[];
+  while((m=re.exec(text))&&m[0]){ sents.push(m[0]); if(re.lastIndex>=text.length) break; }
+  if(!sents.length) return [text];
+  var out=[], cur="", n=0;
+  sents.forEach(function(x){
+    var w=x.trim().split(/\s+/).length, starts=/^[A-ZÀ-Þ"“]/.test(x.trim());
+    if(cur&&starts&&(n>=hard||(n>=soft&&SCRIBA_TURN.test(x.trim())))){ out.push(cur.trim()); cur=""; n=0; }
+    cur+=x; n+=w;
+  });
+  if(cur.trim()) out.push(cur.trim());
+  return out;
+}
+/* a recording's pieces gathered into paragraphs: a new one where the speaker changes, after a pause of 1.2 s once the paragraph has
+   forty words, and where a sentence ends once it has 150; each keeps the time it starts at */
+function scribaParagraphsOf(cues){
+  var out=[], cur=null;
+  (cues||[]).forEach(function(c){
+    var words=cur?cur.text.split(/\s+/).length:0;
+    if(!cur||c.turn||((c.gap||0)>=1.2&&words>=40)||(words>=150&&/[.!?]["”’)]?$/.test(cur.text))){ cur={from:c.from, to:c.to, text:c.text}; out.push(cur); }
+    else { cur.text=scribaJoinInto(cur.text,c.text); cur.to=c.to; }
+  });
+  if(scribaTidyOn()){
+    var split=[];
+    /* a paragraph divided where its sentences end: its later parts carry no time, as the time of a sentence inside a piece is not known */
+    out.forEach(function(p){ scribaSplitLong(scribaCapitals(p.text,false),110,170).forEach(function(x,i){ split.push({from:p.from, to:p.to, text:x, cont:i>0}); }); });
+    out=split;
+  }
+  return out;
+}
+/* the paragraph being written on the page: the text after the last empty line */
+function scribaLastParagraph(){ var t=String((pad&&pad.innerText)||""), parts=t.split(/\n\s*\n/); return (parts[parts.length-1]||"").trim(); }
+/* Tidy: every line on the page made tidy where it is, and long ones divided into paragraphs; Undo tidy brings back the page as it was */
+var scribaUndo=null;
+function scribaTidyPad(){
+  var before=pad.innerHTML, nodes=[], w=document.createTreeWalker(pad,NodeFilter.SHOW_TEXT,null), changed=0;
+  while(w.nextNode()) nodes.push(w.currentNode);
+  nodes.forEach(function(node){
+    var v=node.nodeValue; if(!v||!v.trim()) return;
+    var pre=false; try{ pre=/pre/.test(getComputedStyle(node.parentNode).whiteSpace); }catch(e){}
+    var lead=/^\s/.test(v)&&!pre?" ":"";
+    var lines=v.split("\n").map(function(line){
+      if(!line.trim()) return line;
+      var t=scribaTidyLine(line,false), stamp=(t.match(/^\[\d{1,2}:\d{2}(?::\d{2})?\]\s*/)||[""])[0];
+      return stamp+scribaSplitLong(t.slice(stamp.length)).join("\n\n");
+    });
+    var nv=lead+lines.join("\n").replace(/^\s+/,"");
+    if(nv===v) return;
+    changed++;
+    if(pre||nv.indexOf("\n")<0){ node.nodeValue=nv; return; }
+    var frag=document.createDocumentFragment();
+    nv.split("\n").forEach(function(part,i){ if(i) frag.appendChild(document.createElement("br")); if(part) frag.appendChild(document.createTextNode(part)); });
+    node.parentNode.replaceChild(frag,node);
+  });
+  if(!changed) return 0;
+  scribaUndo=before;
+  try{ localStorage.setItem(KEY,pad.innerHTML); }catch(e){}
+  return changed;
+}
+var inkLiveStream=null, inkLiveTimer=null, inkPcm=null, inkLiveActive=false, inkQ=[], inkQBusy=false, inkNext={gap:0, lap:false};
+function inkQueue(f32,rate,meta){
   if(!f32||f32.length<rate*0.4) return;
   if(scribaPeakRms(f32,rate)<0.006) return;            /* silence: Whisper would invent words */
-  inkQ.push(scribaTo16k(f32,rate));
+  inkQ.push({a:scribaTo16k(f32,rate), m:meta||{}});
   inkQPump();
 }
 function inkQPump(){
   if(inkQBusy||!inkQ.length) return;
   inkQBusy=true; ghostShow(T("transcribing\u2026","transcription\u2026"));
-  var a=inkQ.shift();
-  scribaTranscribe16k(a,function(text,err){
+  var it=inkQ.shift();
+  scribaTranscribe16k(it.a,function(text,err){
     inkQBusy=false; ghostClear();
-    if(text) appendText(text); else if(err) say(err);
+    if(text) appendText(text,it.m); else if(err) say(err);
     if(inkQ.length) inkQPump(); else if(!live) say(L.stopped);
   });
 }
+/* 8.39: the voice is cut at the latest pause once eleven seconds are heard (at most twenty-four), not at the first pause after two:
+   the speech model hears whole sentences, and writes them as such (rig: scratch, two recorded talks, 8.6% and 4.0% of words wrong
+   before, 6.6% and 3.3% after). The words appear a few seconds later than before. */
+var SCRIBA_LIVE={after:11, wait:16, most:24};
 function inkLiveTick(){
   var p=inkPcm; if(!p) return;
-  var sec=p.len/p.rate; if(sec<3) return;
+  var sec=p.len/p.rate; if(sec<SCRIBA_LIVE.wait) return;
   var a=p.all(), rate=p.rate;
-  /* the latest pause of at least 0.4 s that has ended, after the first 2 s */
-  var ps=scribaPauses(a,rate,0.4), cut=0;
-  for(var i=ps.length-1;i>=0;i--){ var q=ps[i]; if(q.to<a.length-Math.round(rate*0.1)&&q.from>rate*2){ cut=(q.from+q.to)>>1; break; } }
-  if(!cut&&sec>=25){ var sg=scribaSegments(a,rate,24); cut=sg.length>1?sg[0].to:0; }
-  if(cut>0) inkQueue(p.take(cut),p.rate);
+  /* the latest pause of at least 0.4 s that has ended, eleven seconds in or later */
+  var ps=scribaPauses(a,rate,0.4), cut=0, gap=0, forced=false;
+  for(var i=ps.length-1;i>=0;i--){ var q=ps[i]; if(q.to<a.length-Math.round(rate*0.1)&&q.from>rate*SCRIBA_LIVE.after){ cut=(q.from+q.to)>>1; gap=(q.to-q.from)/rate; break; } }
+  if(!cut&&sec>=SCRIBA_LIVE.most){ var sg=scribaSegments(a,rate,SCRIBA_LIVE.most-1); if(sg.length>1){ cut=sg[0].to; forced=!!sg[0].forced; gap=sg[0].gap||0; } }
+  if(cut>0) inkCut(p,cut,gap,forced);
+}
+/* the piece before the cut goes to the speech model; after a cut where no pause came, its last second is heard again with the next */
+function inkCut(p,cut,gap,forced){
+  var head=p.take(cut), meta={gap:inkNext.gap, lap:inkNext.lap};
+  if(forced){ var ov=head.slice(Math.max(0,head.length-Math.round(p.rate*SCRIBA_OVERLAP))); p.bufs.unshift(ov); p.len+=ov.length; }
+  inkNext={gap:gap, lap:forced};
+  inkQueue(head,p.rate,meta);
 }
 function inkLiveStart(){
   if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){ scribaExplainMic(null); return; }
@@ -1146,7 +1359,8 @@ function inkLiveStart(){
 function inkLiveStop(){
   if(inkLiveTimer){ clearInterval(inkLiveTimer); inkLiveTimer=null; }
   var p=inkPcm; inkPcm=null;
-  if(p){ var rest=p.take(p.len); p.stop(); inkQueue(rest,p.rate); }
+  if(p){ var meta={gap:inkNext.gap, lap:inkNext.lap}, rest=p.take(p.len); p.stop(); inkQueue(rest,p.rate,meta); }
+  inkNext={gap:0, lap:false};
   try{ if(cdMeterStop) cdMeterStop(); }catch(e){}
   try{ if(inkLiveStream) inkLiveStream.getTracks().forEach(function(t){t.stop();}); }catch(e){}
   inkLiveStream=null; inkLiveActive=false;
@@ -1325,7 +1539,24 @@ function copyBySelection() {
     say(ok ? L.copied : (FR ? "La copie a \u00e9t\u00e9 refus\u00e9e ici : s\u00e9lectionnez le texte et copiez-le." : "Copying was refused here: select the text and copy it by hand."));
   } catch (e) {}
 }
+/* 8.39: Tidy, and Undo tidy (modules above: scribaTidyPad) */
+(function () {
+  var b = document.getElementById("tidyBtn"); if (!b) return;
+  function label() { b.textContent = scribaUndo !== null ? (FR ? "Annuler la mise au propre" : "Undo tidy") : (FR ? "Mettre au propre" : "Tidy");
+    b.title = scribaUndo !== null ? (FR ? "Remettre le texte tel qu\u2019il \u00e9tait" : "Bring back the text as it was")
+      : (FR ? "\u00d4ter euh et hum, les mots dits deux fois, mettre les majuscules et des paragraphes, sans changer vos mots" : "Leave out um, uh, and like or you know used as fillers; write a word said twice once; capitals and paragraphs; your words stay yours"); }
+  b.onclick = function () {
+    if (scribaUndo !== null) { pad.innerHTML = scribaUndo; scribaUndo = null; try { localStorage.setItem(KEY, pad.innerHTML); } catch (e) {} label(); say(FR ? "Le texte est revenu tel qu\u2019il \u00e9tait." : "The text is back as it was."); return; }
+    if (!(pad.innerText || "").trim()) { say(FR ? "Rien \u00e0 mettre au propre pour l\u2019instant." : "Nothing to tidy yet."); return; }
+    var n = scribaTidyPad(); label();
+    say(n ? (FR ? "Mis au propre. Annuler le remet tel qu\u2019il \u00e9tait." : "Tidied. Undo tidy brings it back as it was.") : (FR ? "Le texte est d\u00e9j\u00e0 propre." : "The text is already tidy."));
+  };
+  pad.addEventListener("input", function () { if (scribaUndo !== null) { scribaUndo = null; label(); } });
+  window.scribaTidyLabel = label;
+  label();
+})();
 document.getElementById("clearBtn").onclick = function () {
+  scribaUndo = null; try { window.scribaTidyLabel && window.scribaTidyLabel(); } catch (e) {}
   pad.innerHTML = "";
   try { localStorage.setItem(KEY, ""); } catch (e) {}
   say(L.cleared);
@@ -2416,6 +2647,41 @@ function sessSlideView(list, k) {
     say.textContent = n ? sessT("Corrected ", "Corrigé : ") + n + " " + sessT(n === 1 ? "paragraph" : "paragraphs", n === 1 ? "paragraphe" : "paragraphes") + "." : sessT("Nothing to correct.", "Rien à corriger.");
   };
   window.scribaWordsSync = sync;
+  /* 8.39: tidy each new transcript; the speech model; the names of the Offline Project's apps */
+  var tc = document.getElementById("tidyChk"), tl = document.getElementById("tidyLbl");
+  if (tc && tl) {
+    tl.textContent = sessT("Tidy each new transcript: leave out “um”, “uh”, and “like” or “you know” used as fillers; write a word said twice once; capitals and paragraphs. Your words stay yours.",
+      "Mettre au propre chaque transcription : ôter « euh », « hum » et les mots de remplissage ; écrire une fois un mot dit deux fois ; majuscules et paragraphes. Vos mots restent les vôtres.");
+    tc.checked = scribaTidyOn();
+    tc.addEventListener("change", function () { try { localStorage.setItem("scriba_tidy_v1", tc.checked ? "1" : "0"); } catch (e) {} });
+  }
+  var mt = document.getElementById("wpModelTitle"), mh = document.getElementById("wpModelHint"), mg = document.getElementById("wpModel");
+  if (mt && mh && mg) {
+    mt.textContent = sessT("Speech model", "Modèle vocal");
+    mh.textContent = sessT("Quick: Moonshine base (64 MB), the words come soon. Accurate: Whisper small (about 240 MB, fetched once, then kept for offline use); about a third fewer wrong words on a recorded talk, and it takes longer to write them. Both run on this device.",
+      "Rapide : Moonshine base (64 Mo), les mots viennent vite. Précis : Whisper small (environ 240 Mo, téléchargé une fois, puis gardé hors ligne) ; environ un tiers d’erreurs en moins sur un exposé enregistré, et il met plus de temps à écrire. Les deux fonctionnent sur cet appareil.");
+    var names = { quick: sessT("Quick", "Rapide"), accurate: sessT("Accurate", "Précis") };
+    function paint() { var cur = scribaModelPick(); mg.querySelectorAll("button").forEach(function (x) { var on = x.getAttribute("data-m") === cur; x.classList.toggle("on", on); x.setAttribute("aria-checked", on ? "true" : "false"); }); }
+    mg.querySelectorAll("button").forEach(function (x) {
+      x.textContent = names[x.getAttribute("data-m")];
+      x.onclick = function () { try { localStorage.setItem("scriba_model_v1", x.getAttribute("data-m")); } catch (e) {} paint();
+        /* the next transcription loads the model chosen, with its own messages */
+        try { PAGE.ready = false; PAGE.error = null; } catch (e) {} };
+    });
+    paint();
+  }
+  var nb = document.getElementById("wpNames");
+  if (nb) {
+    nb.textContent = sessT("Add the names of the Offline Project’s apps", "Ajouter les noms des apps de l’Offline Project");
+    nb.title = sessT("Clavis, Phaistos, Ingenium, Inkwell, Carpe Diem, Lakay, Nexus, Vocatio, Concordia, Custodia. Lector and Scriba are left out: they sound like lecture and scribe.",
+      "Clavis, Phaistos, Ingenium, Inkwell, Carpe Diem, Lakay, Nexus, Vocatio, Concordia, Custodia. Lector et Scriba n’y sont pas : ils sonnent comme lecture et scribe.");
+    nb.onclick = function () {
+      var have = {}; ta.value.split("\n").forEach(function (w) { if (w.trim()) have[w.trim().toLowerCase()] = 1; });
+      var add = ["Clavis", "Phaistos", "Ingenium", "Inkwell", "Carpe Diem", "Lakay", "Nexus", "Vocatio", "Concordia", "Custodia"].filter(function (w) { return !have[w.toLowerCase()]; });
+      if (add.length) { ta.value = (ta.value.replace(/\s+$/, "") + (ta.value.trim() ? "\n" : "") + add.join("\n")); save(); }
+      say.textContent = add.length ? sessT("Added ", "Ajoutés : ") + add.length + "." : sessT("They are already in your list.", "Ils sont déjà dans votre liste.");
+    };
+  }
 })();
 /* ---- the recordings list: open, and import ---- */
 (function () {

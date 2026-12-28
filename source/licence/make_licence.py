@@ -1,7 +1,8 @@
 """The owner's licence, version 3 (25 October 2026), for each of the owner's apps, from one text.
 
-    python3 -I make_licence.py            writes LICENCE_ingenium.txt and LICENCE_forge.txt beside this file
-    python3 -I make_licence.py check      fails if either file differs from what this script writes
+    python3 -I make_licence.py            writes LICENCE_<app>.txt beside this file for each app in APPS (Ingenium, the Forge,
+                                          Phaistos, Lares and Clavis)
+    python3 -I make_licence.py check      fails if any file differs from what this script writes
 
 The owner's words (24 October 2026): "The license and permission needs to be better written and better formatted and made
 airtight." and earlier: "The app is my sole original work and only I am able to do distribute, sell, edit, remove or basically
@@ -23,7 +24,33 @@ APPS = {
                  "parts": "its guide, tour and help"},
     "forge": {"name": "The Forge", "file": "LICENCE_forge.txt",
               "parts": "its guidebook, lessons and tour"},
+    # 3 December 2026, her words: "I want a licence declaration and all the bells and whistle for Nexus, Clavis, Phaistos, Lakay and
+    # all of my other apps that might be lacking it. I want everything to be brought up to code and full and absolute parity throughout."
+    "phaistos": {"name": "Phaistos", "file": "LICENCE_phaistos.txt",
+                 "parts": "its guide, tour and help",
+                 "made": "your own writing and code", "made_long": "their own writing, documents, data and code"},
+    "lares": {"name": "Lares", "file": "LICENCE_lares.txt",
+              "parts": "its guide, tour and help",
+              "made": "your own files, backups, records and business papers",
+              "made_long": "their own files, backups, records, business papers and data",
+              "others": "software and fonts", "carried": "code, templates, sounds or pictures",
+              "offline": "works without the internet",
+              "other_apps": "{A} works with other apps made by the owner, and some of its editions may carry copies of them."},
+    # 4 December 2026 (Clavis build 178): Clavis's own notice, beside its own terms of use and privacy notice
+    "clavis": {"name": "Clavis", "file": "LICENCE_clavis.txt",
+               "parts": "its guide, tour and help",
+               "made": "your own notes, lists and writing",
+               "made_long": "their own notes, lists, writing, documents and data",
+               "others": "software, dictionaries, word lists, citation styles, data, fonts and pictures",
+               "carried": "templates or pictures",
+               "offline": "works without a connection",
+               "other_apps": "{A} carries copies of other apps made by the owner, and some of the owner's other apps carry copies of {A}."},
 }
+DEFAULTS = {"made": "your own writing and apps", "made_long": "their own writing, documents, data and apps",
+            "others": "software, fonts and models",
+            "carried": "code, templates, sounds, pictures or the shell inside an app package",
+            "offline": "works without a connection",
+            "other_apps": "Some editions of {A} carry copies of other apps made by the owner."}
 
 # The text. {A} is the app's name; {O} the owner's. A line starting "# " is a PART heading, "## " a section heading,
 # "* " a plain-words bullet, "N.N " a clause, "(x) " a list item; anything else is a paragraph.
@@ -35,7 +62,7 @@ TEXT = """
 * The owner may withdraw a permission at any time, for any reason. It also ends at once if its terms are broken.
 * When a permission ends, stop using {A} and delete every copy, backups included.
 * A copy the owner gave you as a gift comes with a permission to use it. If anyone else gave you a copy and you hold no permission, do not open it: delete it, or ask the owner. Deleting a copy never needs a permission.
-* What you make with {A}, such as your own writing and apps, is yours.
+* What you make with {A}, such as {MADE}, is yours.
 * A copy that is not one of the owner's releases, or that has been changed, is not genuine. It may be harmful: do not run it.
 * To ask for a permission, write to the owner. Say who you are, which app you mean, and what you would like to do with it.
 
@@ -50,7 +77,7 @@ In this notice:
 (e) "Use" means to run, open, load, install, display or operate {A}, or any part of it, on any device. Reading this notice, checking whether a copy is genuine (section 9), and deleting a copy are not use.
 (f) "Distribute" means to give, send, share, publish, post, upload, host, stream, sell, rent, lend, license or otherwise make {A} or a copy available to anyone, by any means, for payment or free, in public or in private.
 (g) "A permission" means a permission given by the owner as section 6 sets out, or one of the limited permissions in section 6.8. "The holder" means the person a permission names.
-(h) "The work of others" means the software, fonts and models made by other people that {A} carries, listed in THIRD_PARTY_NOTICES.txt.
+(h) "The work of others" means the {OTHERS} made by other people that {A} carries, listed in THIRD_PARTY_NOTICES.txt.
 
 ## 2. HOW TO READ THIS NOTICE
 (a) "Including" means "including, without limit".
@@ -66,7 +93,7 @@ In this notice:
 3.3 Moral rights are an author's personal rights in their own work. The owner asserts the right to be identified as the author of {A}. The owner also objects to any distortion of {A}, or other treatment of it, that the owner has not made or approved.
 3.4 The name {A}, its seal, the crest of The Offline Project, and the names and seals of the owner's other apps are the owner's marks. No one may use them, or anything likely to be mistaken for them, without a permission.
 3.5 The work of others is not the owner's. Section 13 deals with it.
-3.6 What a person makes with {A}, such as their own writing, documents, data and apps, is not {A}. It is not a derived work only because {A} helped to make it, or because it carries parts of {A} that {A} put there itself. It belongs to the person who made it, who may keep it after their permission ends. Any part of {A} that it carries, such as code, templates, sounds, pictures or the shell inside an app package, stays the owner's. Section 6.8 says how that part may go with the person's work.
+3.6 What a person makes with {A}, such as {MADE_LONG}, is not {A}. It is not a derived work only because {A} helped to make it, or because it carries parts of {A} that {A} put there itself. It belongs to the person who made it, who may keep it after their permission ends. Any part of {A} that it carries, such as {CARRIED}, stays the owner's. Section 6.8 says how that part may go with the person's work.
 
 # PART C. NO RIGHTS FOR ANYONE ELSE
 
@@ -114,7 +141,7 @@ In this notice:
 (c) begins on its start date, and ends on its end date if it has one;
 (d) is personal to its holder. The permission itself cannot be given, sold, lent, shared or passed on in any way, and its holder cannot grant anyone else a permission under it. In legal terms, it cannot be transferred, assigned or sublicensed. A holder may pass on copies only as section 6.6 allows;
 (e) leaves the owner free to do anything with {A}, and to give, refuse or withdraw any other permission;
-(f) can be withdrawn by the owner at any time, for any reason or none. It ends as soon as the owner tells the holder, by any means, or as soon as the owner publishes, or gives the holder, a signed list of withdrawn permissions that names it, whichever comes first. {A} works without a connection, so it may still show a permission as valid after it has ended. That does not keep the permission alive. If the law that applies does not allow a permission to be withdrawn at once, it ends after the shortest notice that law allows;
+(f) can be withdrawn by the owner at any time, for any reason or none. It ends as soon as the owner tells the holder, by any means, or as soon as the owner publishes, or gives the holder, a signed list of withdrawn permissions that names it, whichever comes first. {A} {OFFLINE}, so it may still show a permission as valid after it has ended. That does not keep the permission alive. If the law that applies does not allow a permission to be withdrawn at once, it ends after the shortest notice that law allows;
 (g) ends at once, without notice, if its holder breaks it or this notice, or disputes the owner's rights in {A}.
 6.4 Paying for anything, including a copy, a service or a permission, does not change these terms, unless a written agreement signed by the owner says so in express words.
 6.5 The owner may refuse any request for a permission, and need not give a reason.
@@ -163,11 +190,11 @@ In this notice:
 To the fullest extent the law allows, the owner is not liable for any loss or damage of any kind that comes from {A}, from its use, or from not being able to use it. This does not limit any liability that the law does not allow to be limited, such as for death or personal injury caused by negligence, or for fraud.
 
 ## 13. THE WORK OF OTHERS
-13.1 {A} carries software, fonts and models made by others, listed in THIRD_PARTY_NOTICES.txt, each under its own licence. Those licences apply to those parts alone, and nothing in this notice takes away a right they give.
+13.1 {A} carries {OTHERS} made by others, listed in THIRD_PARTY_NOTICES.txt, each under its own licence. Those licences apply to those parts alone, and nothing in this notice takes away a right they give.
 13.2 Those parts give no right in {A} itself. Everything in {A} that is not listed there is the owner's.
 
 ## 14. THE OWNER'S OTHER APPS
-14.1 Some editions of {A} carry copies of other apps made by the owner. Each belongs to the owner alone. Where it carries a notice of its own, that notice applies to it. Where two of the owner's notices differ, the stricter one applies.
+14.1 {OTHER_APPS} Each belongs to the owner alone. Where it carries a notice of its own, that notice applies to it. Where two of the owner's notices differ, the stricter one applies.
 14.2 Where any app made by the owner carries no notice of its own, this notice applies to it as if its name stood in place of {A}.
 
 ## 15. WHERE THIS NOTICE APPLIES
@@ -213,6 +240,9 @@ def render(app):
     out()
     started_bullets = False
     for raw in TEXT.strip("\n").split("\n"):
+        g = lambda k: a.get(k, DEFAULTS[k])
+        raw = (raw.replace("{MADE}", g("made")).replace("{MADE_LONG}", g("made_long")).replace("{OTHERS}", g("others"))
+               .replace("{CARRIED}", g("carried")).replace("{OFFLINE}", g("offline")).replace("{OTHER_APPS}", g("other_apps")))
         s = raw.replace("{A}", A).replace("{AU}", AU).replace("{O}", OWNER).replace("{P}", a["parts"])
         if not s.strip():
             continue

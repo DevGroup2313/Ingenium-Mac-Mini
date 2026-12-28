@@ -54,7 +54,7 @@ function kb(n){try{return fmtBytes(n);}catch(e){return n+" bytes";}}
 /* the devices, as the Forge shows them; a kit is the project GitHub (or the computer) builds into the app */
 var DEV=[
   {k:"mac",e:"🍎",t:"Mac (MacBook and Mac mini)",d:"The app itself, made here: one app for Apple silicon (your Mac mini) and Intel (your MacBook), macOS 12 or newer. Drag it to Applications; the first time, Control-click it and choose Open.",kind:"mac",alt:{label:"Or the Mac projects",kits:["mac","macarm"]}},
-  {k:"windows",e:"🪟",t:"Windows",d:"The app itself, made here: one program that opens as it is on Windows 10 and 11, with nothing to install. The first time, Windows may ask: More info, then Run anyway.",kind:"win",alt:{label:"Or the Windows project",kits:["windows"]}},
+  {k:"windows",e:"🪟",t:"Windows",d:"The app itself, made here: its own installer for Windows 10 and 11, for everyone on this PC or just for you, or opened without installing. The first time, Windows may ask: More info, then Run anyway.",kind:"win",alt:{label:"Or the Windows project",kits:["windows"]}},
   {k:"ipa",e:"📱",t:"iPhone and iPad",d:"The app itself (.ipa), made here. Sideloadly or AltStore installs it from a computer with your Apple ID (seven days with a free Apple ID, a year with a paid one).",kind:"ipa",alt:{label:"Or the Xcode projects",kits:["iphone","ipad"]}},
   {k:"apk",e:"🔥",t:"Fire and Android",d:"The app itself (.apk), made and signed here: open it on the tablet to install it. Signed with the same key, each new one installs over the last and keeps your work.",kind:"apk",alt:{label:"Or the Android project",kits:["fire"]}},
   {k:"web",e:"🌐",t:"Web",d:"An installable site: the page, its manifest, its offline worker and its icons, for any web host (https). On iPhone and iPad, Add to Home Screen.",kind:"web"},
@@ -120,7 +120,8 @@ function make(d,P,html,said,alt){var bytes=te.encode(html),page=P.page||"index.h
   if(d.kind==="mac"||d.kind==="win"){var M=d.kind==="mac"?IngMac:IngWin,vm=String(P.version||"1.0").replace(/^v(?=\d)/,"");said("Drawing its icon…");
     return M.iconsFor(html,P.title,"#6a3fb5",P.app&&window.ING_SEALS&&ING_SEALS[P.app]?"data:image/png;base64,"+ING_SEALS[P.app].b64:null).then(function(icons){
       return M.make({html:bytes,page:page,title:P.title,id:P.id,versionName:vm,build:String(IngApk.versionCodeNow()),icons:icons,bridges:P.ios,onStep:said});})
-      .then(function(a){return [{name:stem(P.title)+"-"+(d.kind==="mac"?"mac":"windows")+"-"+stem(vm)+".zip",mime:"application/zip",bytes:a.bytes,info:a}];});}
+      .then(function(a){if(a.kind==="setup")return [{name:a.fileName,mime:a.mime,bytes:a.bytes,info:a}];   /* 7.24: "<App> Setup.exe" */
+        return [{name:stem(P.title)+"-"+(d.kind==="mac"?"mac":"windows")+"-"+stem(vm)+".zip",mime:"application/zip",bytes:a.bytes,info:a}];});}
   said("Drawing its icons…");
   return IngApk.iconsFor(html,P.title,"#6a3fb5",P.app&&window.ING_SEALS&&ING_SEALS[P.app]?"data:image/png;base64,"+ING_SEALS[P.app].b64:null).then(function(icons){var vn=String(P.version||"1.0").replace(/^v(?=\d)/,"");
     if(d.kind==="apk")return IngApk.make({html:bytes,page:page,title:P.title,id:P.id,versionName:vn,icons:icons.android,background:"#ffffff",bridges:P.and,alias:P.alias,keyId:P.keyId||"device",onStep:said})
@@ -146,6 +147,10 @@ function open(opt){opt=opt||{};
     var idb=box.querySelector(".dl-id");
     function field(label,cls,val,ph){var l=E("label");l.appendChild(document.createTextNode(label));var i=E("input",cls);i.type="text";i.value=val;i.spellcheck=false;i.autocapitalize="off";if(ph)i.placeholder=ph;l.appendChild(i);idb.appendChild(l);return i;}
     var fT=field("Name under the icon","dl-wt",P.title),fI=field("App id","dl-wid",P.id,"com.yourname.myapp"),fV=field("Version","dl-wv",P.version);
+    /* 8.11 (modules/r420.js): an app with editions of its own (Ingenium's Full, Gift and Demo) names the edition first; choosing another opens this again with it */
+    if(typeof opt.top==="function"){try{opt.top(box.querySelector(".dl-app"),idb);}catch(e){}}
+    /* 7.26: the publishing name on its plate below these fields (modules/r309.js, as her approved preview); Change turns it into a field */
+    var pubPl=window.IngPublisher&&IngPublisher.plate?IngPublisher.plate():null;if(pubPl&&idb.parentNode)idb.parentNode.insertBefore(pubPl.el,idb.nextSibling);
     var kl=E("label");kl.appendChild(document.createTextNode("Signing key (Android)"));var ks=E("select");kl.appendChild(ks);idb.appendChild(kl);
     var note=E("p","dl-note","Keep the id the same for every version of an app: the tablet and the iPhone take a new id as a different app. "+(K.note||""));idb.appendChild(note);
     if(window.IngApk&&IngApk.keys&&IngApk.keys.list)IngApk.keys.list().then(function(list){if(!list.some(function(k){return k.id==="device";}))list.unshift({id:"device",label:"Made on this device"});
@@ -158,7 +163,7 @@ function open(opt){opt=opt||{};
     [fT,fI,fV].forEach(function(i){i.addEventListener("input",function(){try{read();}catch(e){}});});ks.onchange=function(){try{read();}catch(e){}};
     /* the devices */
     var list=box.querySelector(".dl-devs"),rows={},busy=false;
-    function nameFor(d){var vn=stem(P.version);return d.kind==="html"?(P.file||stem(P.title)+".html"):d.kind==="web"?(window.IngKits&&IngKits.templates(html)?IngKits.zipName("web",IngKits.identity(html,{title:P.title,id:P.id,version:P.version})):stem(P.title)+"-web-"+vn+".zip"):d.kind==="apk"?stem(P.title)+"-"+vn+".apk":d.kind==="ipa"?(window.IngIpa?IngIpa.iosName(P.title):stem(P.title))+"-"+vn+".ipa":d.kind==="mac"?stem(P.title)+"-mac-"+vn+".zip":d.kind==="win"?stem(P.title)+"-windows-"+vn+".zip":"the "+d.t+" project (.zip)";}
+    function nameFor(d){var vn=stem(P.version);return d.kind==="html"?(P.file||stem(P.title)+".html"):d.kind==="web"?(window.IngKits&&IngKits.templates(html)?IngKits.zipName("web",IngKits.identity(html,{title:P.title,id:P.id,version:P.version})):stem(P.title)+"-web-"+vn+".zip"):d.kind==="apk"?stem(P.title)+"-"+vn+".apk":d.kind==="ipa"?(window.IngIpa?IngIpa.iosName(P.title):stem(P.title))+"-"+vn+".ipa":d.kind==="mac"?stem(P.title)+"-mac-"+vn+".zip":d.kind==="win"?(window.IngWin&&IngWin.fileName?IngWin.fileName(P.title):stem(P.title))+" Setup.exe":"the "+d.t+" project (.zip)";}
     function paintNames(){DEV.forEach(function(d){var r=rows[d.k];if(r)r.file.textContent=here(d)?nameFor(d):whyNot(d);});}
     DEV.forEach(function(d){var row=E("div","dl-dev"+(here(d)?"":" off"));row.setAttribute("role","listitem");
       var b=E("button","dl-emo",d.e);b.type="button";b.title=here(d)?"Make and save the "+d.t+" package":whyNot(d);b.setAttribute("aria-label",b.title);
@@ -172,7 +177,7 @@ function open(opt){opt=opt||{};
     function say(d,t,cls){var r=rows[d.k];r.st.textContent=t;r.st.className="dl-st"+(cls?" "+cls:"");}
     function lock(on){busy=on;DEV.forEach(function(d){var r=rows[d.k];r.b.disabled=on||!here(d);r.mk.disabled=on||!here(d);});allB.disabled=on;}
     function run(d,alt){var r=rows[d.k];r.row.classList.add("busy");r.row.classList.remove("done");say(d,"Making…","run");
-      return Promise.resolve().then(function(){read();return make(d,P,html,function(t){say(d,t,"run");},alt);}).then(function(files){var q=Promise.resolve(),names=[];
+      return Promise.resolve().then(function(){read();if(pubPl&&IngPublisher.carries(d.kind))pubPl.keep();return make(d,P,html,function(t){say(d,t,"run");},alt);}).then(function(files){var q=Promise.resolve(),names=[];
           files.forEach(function(f){q=q.then(function(){say(d,"Saving "+f.name+"…","run");return save(f).then(function(){names.push(f.name+" · "+kb(f.bytes.length));if(typeof opt.onMade==="function"){try{return opt.onMade(alt?"kits":d.k,f.name,f.mime,f.bytes,f.info||null);}catch(e){}}});});});
           return q.then(function(){r.row.classList.remove("busy");r.row.classList.add("done");say(d,"Saved: "+names.join(", "),"ok");return true;});})
         .catch(function(e){r.row.classList.remove("busy");var m=e&&e.message?e.message:String(e);try{if(window.IngErr)m=IngErr.say(e);}catch(_){}say(d,m.charAt(0).toUpperCase()+m.slice(1),"bad");return false;});}

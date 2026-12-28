@@ -16,6 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5.1.0, runs on Node.js 24
+      - uses: actions/checkout@v5
       - name: Read the candidates from Hugging Face
-        run: python3 .github/lineup/hf_files.py .github/lineup/candidates.txt
+        # 6.10.2: only the newest round is read; candidates.txt keeps every round as a record
+        run: python3 .github/lineup/hf_files.py .github/lineup/candidates.txt "$(grep -o '^# round [^ ]*' .github/lineup/candidates.txt | tail -1 | cut -d' ' -f3)"

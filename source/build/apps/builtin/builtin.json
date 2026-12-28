@@ -2,31 +2,75 @@
  "cd": {
   "key": "cd",
   "title": "Carpe Diem",
-  "version": "1058",
-  "build": "528171058",
-  "date": "2026-10-19",
-  "size": 31941061,
-  "sha256": "e37c1b85cd6bba339e7bc52dc8411cde90cf6f66d2b1e3d642edcc11aeb94ec8",
+  "version": "1116",
+  "build": "528171116",
+  "date": "2026-12-26",
+  "size": 84750216,
+  "sha256": "cfb776650ddaf16e015b4e5a7a71a472f1bd08d73b50ad2bf3dad6e9f542908b",
   "name": "carpe_diem.html"
  },
  "forge": {
   "key": "forge",
   "title": "The Forge",
-  "version": "656",
-  "build": "9s88",
-  "date": "2026-10-28",
-  "size": 14344889,
-  "sha256": "dfdbbda2bdd9329f676c19d469dd391cdf558c59911e16323c15c921c1058c7a",
-  "name": "the_forge_656_lean.html"
+  "version": "671",
+  "build": "9t03",
+  "date": "2026-12-26",
+  "size": 32076646,
+  "sha256": "58af73b4c51d9466cc6ef39da012cead6f71e39833c1ad5225e802be67a6b0dd",
+  "name": "the_forge_671_lean.html"
  },
  "inkwell": {
   "key": "inkwell",
   "title": "Inkwell",
-  "version": "7.52",
+  "version": "7.55",
   "build": "",
-  "date": "2026-10-24",
-  "size": 4135326,
-  "sha256": "0b9d2835b283dad8e40d736e4ec314fd9055d313308ad8b8cacb532b5f323db9",
-  "name": "inkwell_752.html"
+  "date": "2026-12-25",
+  "size": 4321988,
+  "sha256": "d6b0f54e356c675f308da38f28a5d97bd1c72d4b13d0d7fb59d1b12b0388f63f",
+  "name": "Inkwell.html"
+ },
+ "lakay": {
+  "key": "lakay",
+  "title": "Lakay",
+  "version": "29",
+  "build": "",
+  "date": "2026-12-23",
+  "color": "#5f67cc",
+  "size": 2531724,
+  "sha256": "ac09345d86bdfab97348dccce97331fdef19a14ec5cddfa52cfa33bece3ed662",
+  "name": "Lakay.html"
+ },
+ "clavis": {
+  "key": "clavis",
+  "title": "Clavis",
+  "version": "212",
+  "build": "af81c8a257",
+  "date": "2026-12-26",
+  "color": "#b8862f",
+  "size": 27625130,
+  "sha256": "1a2b9ece8b6ff2d2f8a92d17c4645a11124e51a4b58ed0a13b7ee9c7c5a45072",
+  "name": "clavis.html"
+ },
+ "phaistos": {
+  "key": "phaistos",
+  "title": "Phaistos",
+  "version": "3.87",
+  "build": "",
+  "date": "2026-12-27",
+  "color": "#a8843e",
+  "size": 180561624,
+  "sha256": "95385a565839cf538f51d3d8ea097b6824f501b339c71eda13092d450c383940",
+  "name": "phaistos.html"
+ },
+ "nexus": {
+  "key": "nexus",
+  "title": "Lares",
+  "version": "0.11",
+  "build": "",
+  "date": "2026-12-14",
+  "color": "#2d4cab",
+  "size": 993540,
+  "sha256": "5fef56f722c9ba65d182227b0970d1110f22a22f69bf1df14992638f6ea89688",
+  "name": "lares.html"
  }
 }

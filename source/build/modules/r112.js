@@ -86,6 +86,9 @@ body[data-theme="night"] #fb{
 #fb .f-chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;background:linear-gradient(var(--f-a),var(--f-b));border:1px solid var(--f-hair);color:var(--f-ink2);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;box-shadow:var(--f-pill);line-height:1.4}
 #fb .f-chip.ok{color:var(--f-ok)} #fb .f-chip.warn{color:var(--f-warn)} #fb .f-chip.live{color:var(--f-acc);border-color:var(--f-ring)}
 #fb .f-chip .d{width:7px;height:7px;border-radius:50%;background:currentColor;flex:0 0 auto}
+/* 6.99: a chip with nothing to say is not drawn. Her words (13 November 2026): "there is bug on the page": with no app chosen, the work, test
+   and ship chips stood as three empty grey capsules (their padding, fill and border with no words) */
+#fb .f-chip:empty{display:none}
 #fb .f-sw{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--f-ink2);cursor:pointer;user-select:none}
 #fb .f-sw input{appearance:none;-webkit-appearance:none;width:38px;height:22px;border-radius:999px;background:var(--f-wellbg);border:1px solid var(--f-hair);box-shadow:var(--f-well);position:relative;cursor:pointer;margin:0;flex:0 0 auto;transition:background .25s}
 #fb .f-sw input::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:linear-gradient(var(--f-a),var(--f-b));box-shadow:var(--f-pop);transition:transform .35s var(--f-spring)}
@@ -142,6 +145,9 @@ body[data-theme="night"] #fb .f-ls-cast{background:radial-gradient(closest-side,
 #fb .f-ls.flat img{position:absolute;inset:0;width:100%;height:100%;display:block;animation:fbSway 7s ease-in-out infinite}
 #fb .f-ls.new{border-radius:50%;border:1.5px dashed var(--f-ring);display:inline-grid;place-items:center;color:var(--f-acc);font:600 calc(var(--S,56px) * .38)/1 var(--f-serif)}
 #fb .f-ls.new span{display:block;animation:fbSway 7s ease-in-out infinite}
+/* 6.40: the Offline Project's crest (modules/r140.js), standing in its seal's square at a seal's height */
+#fb .f-ls.crest{display:inline-flex;align-items:center;justify-content:center;perspective:none}
+#fb .f-ls.crest > .ing-crest{display:block;flex:0 0 auto}
 
 /* her apps: tiles two by two; the chosen one raised, with its tick */
 #fb .f-repos{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 12px 14px}
@@ -204,7 +210,7 @@ body[data-theme="night"] #fb .f-ls-cast{background:radial-gradient(closest-side,
 #fb .f-keep textarea{width:100%;min-height:58px;resize:vertical}
 #fb .f-keep .f-row .f-btn.pri{margin-left:auto}
 #fb .f-empty{padding:22px 16px;color:var(--f-ink2);font-size:13.5px;line-height:1.6;animation:fbRise .4s var(--f-spring)}
-#fb .f-empty b{display:block;font:600 17px/1.3 var(--f-serif);color:var(--f-ink1);margin-bottom:6px;letter-spacing:.02em}
+#fb .f-empty b{display:block;font:600 16.5px/1.3 var(--f-serif);color:var(--f-ink1);margin-bottom:6px;letter-spacing:.02em}
 #fb .f-note{margin:10px 12px 0;padding:8px 12px;border-radius:10px;background:var(--f-accs);color:var(--f-acc);font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 #fb .f-note .f-btn{margin-left:auto}
 
@@ -300,6 +306,11 @@ body[data-theme="night"] #fb .f-ls-cast{background:radial-gradient(closest-side,
 #fb.f-one .f-steps li.now span{display:inline}
 #fb.f-phone .f-head h1{font-size:22px}
 #fb.f-phone .f-steps{margin-left:0}
+/* 6.86 (her words, 12 November 2026: "Please fix the formatting issues"): at every width the work's header wraps onto a second row
+   when its keys do not fit (the Mac's own fonts are wider), so the app's name and its idea are never cut short */
+#fb #fbWork .f-pn-h{flex-wrap:wrap;row-gap:6px}
+#fb #fbWork .f-pn-h h2{flex:0 1 auto;min-width:0}
+#fb #fbBranch{flex:0 0 auto;max-width:100%}
 #fb.f-phone #fbWork .f-pn-h{flex-wrap:wrap;row-gap:6px}
 #fb.f-phone #fbWork .f-pn-h h2{flex:1 1 auto;min-width:0}
 #fb.f-phone #fbWorkChip{order:5;margin-left:0}
@@ -382,6 +393,95 @@ body[data-theme="night"] #fb .f-ls-cast{background:radial-gradient(closest-side,
 #fb .f-sec.is-shut .f-secfold svg{transform:rotate(-90deg)}
 #fb .f-sec.is-shut > h3{margin-bottom:0}
 body.fb-drag,body.fb-drag *{cursor:col-resize !important;-webkit-user-select:none !important;user-select:none !important}
+/* 6.61 · the library, a new app and bringing one in, redesigned (her preview of 8 November 2026, approved) */
+#fb.f-home .f-panels,#fb.f-home .f-tabs,#fb.f-home .f-steps{display:none !important}
+#fb:not(.f-home) .f-homek{display:none !important}
+#fb .f-libk{all:unset;cursor:pointer;font:inherit;color:inherit;border-radius:6px;border-bottom:1px dashed var(--f-ring)}
+#fb .f-libk:hover{color:var(--f-acc)}
+#fb .f-libk:focus-visible,#fb .f-libk2:focus-visible{outline:2px solid var(--f-ring);outline-offset:2px}
+#fb .f-libk2{cursor:pointer;font:inherit}
+#fb:not(.f-home) .f-lib{display:none !important}
+#fb .f-lib{display:flex;flex-direction:column;min-height:0;flex:1 1 auto;overflow:auto;padding:2px 4px 18px;scrollbar-width:thin}
+#fb .f-lib > *{flex-shrink:0}
+#fb .f-lib-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 12px}
+#fb .f-lib-top h2{margin:0 auto 0 0;font:600 24px/1.15 var(--f-serif);color:var(--f-ink1);letter-spacing:.02em}
+#fb .f-find{min-width:220px;padding:8px 12px;border-radius:11px;border:1px solid var(--f-hair);background:var(--f-hi);color:var(--f-ink1);font:inherit;font-size:13.5px}
+#fb .f-find:focus{outline:2px solid var(--f-ring);outline-offset:1px}
+#fb .f-lib > .f-seg{align-self:flex-start;margin:0 0 14px}
+#fb .f-lib-sec{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:4px 0 10px}
+#fb .f-lib-sec b{font:700 11px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--f-ink3)}
+#fb .f-lib-sec span{font-size:12.5px;color:var(--f-ink3)}
+#fb .f-lib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin:0 0 20px}
+#fb .f-lc{display:grid;grid-template-columns:auto 1fr;gap:3px 16px;align-items:center;padding:16px 18px 14px;border-radius:16px;border:1px solid var(--f-hair);background:var(--f-hi);box-shadow:var(--f-slab);cursor:pointer;text-align:left;min-width:0}
+#fb .f-lc:focus-visible{outline:2px solid var(--f-ring);outline-offset:2px}
+#fb .f-lc .sl{grid-row:1 / span 2;align-self:start}
+#fb .f-lc .nm{font:600 18px/1.25 var(--f-serif);color:var(--f-ink1);overflow-wrap:anywhere}
+#fb .f-lc .vr{font-size:12.5px;color:var(--f-ink3);margin-top:2px}
+#fb .f-lc .st{grid-column:1 / -1;display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--f-ink2);margin-top:8px}
+#fb .f-lc .st i{width:8px;height:8px;border-radius:50%;background:#2f7a55;flex:0 0 auto}
+#fb .f-lc .st i.w{background:#c58a1a}
+#fb .f-lc .st i.n{background:var(--f-ink3)}
+#fb .f-lc .dv{grid-column:1 / -1;display:flex;gap:5px;flex-wrap:wrap;margin-top:6px;min-height:21px}
+#fb .f-lc .dv span{font-size:11px;padding:2px 9px;border-radius:999px;border:1px solid var(--f-hair);color:var(--f-ink2)}
+#fb .f-lc .ks{grid-column:1 / -1;display:flex;gap:8px;justify-content:flex-end;margin-top:10px;padding-top:10px;border-top:1px solid var(--f-hair2)}
+#fb .f-lib-none{padding:22px;border-radius:16px;border:1px dashed var(--f-hair);color:var(--f-ink2);font-size:13.5px;line-height:1.55;max-width:70ch}
+#fb .f-lib-none b{display:block;font:600 17px/1.3 var(--f-serif);color:var(--f-ink1);margin-bottom:4px}
+#fb .f-lib-learn{padding:12px 14px;border-radius:12px;border:1px dashed var(--f-hair);font-size:12.5px;line-height:1.55;color:var(--f-ink2);max-width:92ch}
+#fb .f-lib-learn b{color:var(--f-ink1)}
+/* 6.61 · each app's own page (her approved preview, 8 November 2026: "I want all of these to be kept and added into Ingenium") */
+#fb.f-apppg .f-panels,#fb.f-apppg .f-tabs,#fb.f-apppg .f-steps,#fb.f-apppg .f-lib{display:none !important}
+#fb:not(.f-apppg) .f-apg{display:none !important}
+#fb.f-apppg .f-homek{display:inline-flex !important}
+#fb .f-apg{display:grid;grid-template-columns:220px 1fr;gap:16px;min-height:0;flex:1 1 auto;overflow:auto;padding:2px 4px 18px}
+#fb .f-apg > *{min-width:0}
+#fb .f-rail{display:flex;flex-direction:column;gap:3px;padding:10px;border-radius:16px;border:1px solid var(--f-hair);background:var(--f-hi);box-shadow:var(--f-slab);align-self:start}
+#fb .f-rail button{all:unset;display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:10px;font-size:13.5px;color:var(--f-ink1);cursor:pointer}
+#fb .f-rail button:hover{background:var(--f-accs)}
+#fb .f-rail button[aria-current="true"]{background:var(--f-lo);font-weight:650}
+#fb .f-rail button:focus-visible{outline:2px solid var(--f-ring)}
+#fb .f-rail small{display:block;font-size:11px;color:var(--f-ink3);font-weight:400}
+#fb .f-hero{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:18px 20px;border-radius:16px;border:1px solid var(--f-hair);background:var(--f-hi);box-shadow:var(--f-slab);margin-bottom:12px}
+#fb .f-hero .nm{font:600 26px/1.15 var(--f-serif);color:var(--f-ink1);overflow-wrap:anywhere}
+#fb .f-hero .vr{font-size:13px;color:var(--f-ink3);margin-top:3px}
+#fb .f-hero .ks{margin-left:auto;display:flex;gap:8px}
+#fb .f-apg .f-seg{margin:0 0 12px}
+#fb .f-three{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+#fb .f-box{padding:14px 16px;border-radius:14px;border:1px solid var(--f-hair);background:var(--f-hi);box-shadow:var(--f-slab);font-size:12.5px;line-height:1.5;color:var(--f-ink2)}
+#fb .f-box h4{margin:0 0 6px;font:700 11px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--f-ink3)}
+#fb .f-box .big{font:600 16px/1.3 var(--f-serif);color:var(--f-ink1);margin-bottom:4px}
+#fb .f-box p{margin:0 0 10px}
+@media (max-width:760px){#fb .f-apg{grid-template-columns:1fr}#fb .f-rail{flex-direction:row;overflow-x:auto}}
+#fb .f-ls.mark{border-radius:50%;display:grid;place-items:center;background:var(--mc,#2f7a8a);color:#fff;font:600 calc(var(--S,56px) * .44)/1 var(--f-serif);box-shadow:inset 0 calc(var(--S,56px) * -.06) 0 rgba(0,0,0,.14),0 4px 10px rgba(40,22,68,.2)}
+#fb .f-sheet{position:relative}
+#fb .f-sheet.wide{width:min(880px,100%)}
+#fb .f-sheet.wide h3{font-size:21px;padding-right:44px}
+#fb .f-x{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:1px solid var(--f-hair);background:linear-gradient(var(--f-a),var(--f-b));color:var(--f-ink2);display:grid;place-items:center;font-size:14px;cursor:pointer;box-shadow:var(--f-pop)}
+#fb .f-x:active{transform:translateY(1px)}
+#fb .f-lab{display:block;font:700 11px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--f-ink3);margin:2px 0 6px}
+#fb .f-new{display:grid;grid-template-columns:140px 1fr;gap:18px;align-items:start}
+#fb .f-new-prev{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 6px;border-radius:14px;background:var(--f-lo)}
+#fb .f-new-prev small{font-size:11.5px;color:var(--f-ink3);text-align:center;line-height:1.4}
+#fb .f-sheet input.f-in,#fb .f-sheet textarea.f-in{width:100%;box-sizing:border-box;padding:10px 13px;border-radius:12px;border:1px solid var(--f-hair);background:var(--f-hi);color:var(--f-ink1);font:inherit;font-size:14.5px}
+#fb .f-sheet input.f-in:focus,#fb .f-sheet textarea.f-in:focus{outline:2px solid var(--f-ring);outline-offset:1px}
+#fb .f-sheet textarea.f-in{min-height:64px;font-size:13.5px;line-height:1.5;resize:vertical}
+#fb .f-sw{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:2px 0 12px}
+#fb .f-sw button{width:26px;height:26px;border-radius:50%;border:0;padding:0;cursor:pointer}
+#fb .f-sw button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--f-hi),0 0 0 4px var(--f-ink2)}
+#fb .f-sw span{margin-left:6px;font-size:12.5px;color:var(--f-ink3)}
+#fb .f-ways{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:2px 0 10px}
+#fb .f-way{padding:11px 13px;border-radius:12px;border:1px solid var(--f-hair);background:var(--f-hi);font:inherit;font-size:12.5px;line-height:1.45;color:var(--f-ink2);text-align:left;cursor:pointer}
+#fb .f-way b{display:block;font-size:14px;color:var(--f-ink1);margin-bottom:2px}
+#fb .f-way[aria-pressed="true"]{border:2px solid var(--f-acc);padding:10px 12px}
+#fb .f-new-foot{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-top:8px}
+#fb .f-new-foot small{font-size:12px;color:var(--f-ink3);max-width:58ch;line-height:1.45}
+#fb .f-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:0 0 16px}
+#fb .f-tile{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px 10px;border-radius:14px;border:1px solid var(--f-hair);background:linear-gradient(var(--f-a),var(--f-b));box-shadow:var(--f-pop);text-align:center;font:inherit;cursor:pointer;color:var(--f-ink1)}
+#fb .f-tile b{font-size:13.5px}
+#fb .f-tile small{font-size:11.5px;color:var(--f-ink3);margin-top:-3px;line-height:1.35}
+#fb .f-tile:active{transform:translateY(1px)}
+#fb .f-rows3{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:9px}
+#fb .f-rows3 .f-opt{margin:0}
+@media (max-width:700px){#fb .f-new{grid-template-columns:1fr}#fb .f-ways{grid-template-columns:1fr}}
 /* reduced motion: no animation and no gliding, but a key still answers a press at once (6.0: nothing was left to answer) */
 @media (prefers-reduced-motion:reduce){#fb *,#fb *::before,#fb *::after{animation:none !important;transition-duration:.01ms !important}}
 </style>
@@ -402,15 +502,49 @@ function when(t){if(!t)return "";var d=new Date(t),now=new Date(),same=d.toDateS
   return d.toLocaleDateString("en-GB",{day:"numeric",month:"short"})+(d.getFullYear()!==now.getFullYear()?" "+d.getFullYear():"")+", "+hm;}
 var APPS={cd:{name:"Carpe Diem",color:"#1B6B93"},forge:{name:"The Forge",color:"#17577A"},ingenium:{name:"Ingenium",color:"#6A3FB5"},inkwell:{name:"Inkwell",color:"#1F4F68"}};
 var DELAY={cd:0,forge:1.7,ingenium:3.4,inkwell:5.1};
-function appOf(r){return r&&r.app&&APPS[r.app]?r.app:null;}
+/* 6.55: her apps beyond the four that the library names (Lakay, in the master edition), by the library's own name and colour */
+try{if(window.LIB_NAMES&&LIB_NAMES.lakay&&!APPS.lakay){APPS.lakay={name:LIB_NAMES.lakay,color:"#5c63c6"};DELAY.lakay=6.8;}}catch(e){}
+/* 7.65: and Clavis, her search engine (her words, 21 November 2026: "I want the app to be built into my master edition of Ingenium like the other apps"), in its own gold */
+try{if(window.LIB_NAMES&&LIB_NAMES.clavis&&!APPS.clavis){APPS.clavis={name:LIB_NAMES.clavis,color:"#b8862f"};DELAY.clavis=8.5;}}catch(e){}
+/* 8.36: and Phaistos, in the gold of its Phi, and Nexus, in the blue of its sapphire. Her words (6 December 2026): "Phaistos and Nexus are still missing from the apps list inside of the app" */
+try{if(window.LIB_NAMES&&LIB_NAMES.phaistos&&!APPS.phaistos){APPS.phaistos={name:LIB_NAMES.phaistos,color:"#a8843e"};DELAY.phaistos=10.2;}}catch(e){}
+try{if(window.LIB_NAMES&&LIB_NAMES.nexus&&!APPS.nexus){APPS.nexus={name:LIB_NAMES.nexus,color:"#2d4cab"};DELAY.nexus=11.9;}}catch(e){}
+/* 7.23: a repository is known as one of the family's apps by its record, else by its name, as r276 knows one brought from GitHub (a
+   repository opened from the drive, or brought in from a file, carried no record of it, and an Inkwell made there wore a gold I) */
+function famOf(name){var n=String(name||"").toLowerCase();if(/offline[\s._-]*project/.test(n))return null;  /* the Offline Project gathers the apps: it is none of them (iconOf knows it by name) */
+  if(/carpe[-_ ]?diem/.test(n))return "cd";if(/(^|[^a-z])forge([^a-z]|$)/.test(n))return "forge";if(/(^|[^a-z])ingenium([^a-z]|$)/.test(n))return "ingenium";if(/(^|[^a-z])ink[-_ ]?well([^a-z]|$)/.test(n))return "inkwell";return null;}  /* whole words: an app named Forget Me Not is not The Forge */
+function appOf(r){if(!r)return null;if(r.app&&APPS[r.app])return r.app;var k=famOf(r.name);return k&&APPS[k]?k:null;}
 function colorOf(r){var k=appOf(r);return k?APPS[k].color:"#b88a3a";}
+/* 6.40: the Offline Project wears its own crest here, as each of the four apps wears its seal. Her words (6 November 2026): "I want the
+   Offline Project seal to be shown inside of Fabrica the same way that the other apps icons are shown inside of Fabrica, I don't want it
+   to be Fabrica's logo." A repository is known as the Offline Project by its name (The Offline Project, Offline-project-forest,
+   offline_project); one named for the variation without Inkwell wears the trio's crest. The master edition alone (the crest names her
+   own apps). Only the icon and its tile's colour change: packages, kits and their icons follow the app key as before. */
+function iconOf(r){var k=appOf(r);if(k||!r)return k;try{if(typeof ING_EDITION!=="undefined"&&ING_EDITION!=="master")return null;}catch(e){return null;}
+  var n=String((r.name||"")+" "+(r.slug||"")).toLowerCase();if(!/offline[\s._-]*project/.test(n))return null;
+  return /(without|no|sans)[\s._-]*inkwell/.test(n)?"offline3":"offline";}
+function tintOf(r){var k=iconOf(r);return k==="offline"||k==="offline3"?"#9a7a32":colorOf(r);}
 
 /* the seals: each app's own layers (as Lector shows them), else a flat seal, else the mark of a new app */
 function flatSrc(k){try{var s=window.ING_SEALS&&ING_SEALS[k];return s?"data:image/png;base64,"+s.b64:"";}catch(e){return "";}}
-function sealEl(k,size){var root=h("span","f-ls");root.setAttribute("aria-hidden","true");if(size)root.style.setProperty("--S",size+"px");
+/* 6.41: an app that names its own logo wears it as the seals are worn: in layers at depth, swaying, turning toward the pointer
+   (modules/r239.js finds it in the app's own files and draws its layers; the rows' pointer handling is the seals' own) */
+function logoInto(root,ic,seed){root.className="f-ls logo"+(ic.tile?" tile":"");root.innerHTML="";var tilt=h("span","f-ls-tilt"),idle=h("span","f-ls-idle");
+  var hsh=0,sd=String(seed||"");for(var i=0;i<sd.length;i++)hsh=(hsh*31+sd.charCodeAt(i))>>>0;idle.style.animationDelay=(-(hsh%70)/10)+"s";idle.appendChild(h("i","f-ls-cast"));
+  ic.layers.forEach(function(L1){var im=new Image();im.src=L1.src;im.alt="";im.draggable=false;im.className="f-ls-l"+(L1.side?" side":"");im.style.setProperty("--z",String(L1.z));idle.appendChild(im);});
+  tilt.appendChild(idle);root.appendChild(tilt);root.title="";}
+function sealEl(k,size,r){var root=h("span","f-ls");root.setAttribute("aria-hidden","true");if(size)root.style.setProperty("--S",size+"px");
+  /* 6.40: the Offline Project's crest, live, its quarters moving as its apps' seals move (modules/r140.js), as tall as a seal here */
+  if((k==="offline"||k==="offline3")&&window.IngSeal&&typeof IngSeal.el==="function"){var set=k==="offline"?["cd","forge","ingenium","inkwell"]:["cd","forge","ingenium"],ar=1.3333,c=null;
+    try{ar=IngSeal.aspect(set)||ar;c=IngSeal.el(set,{live:true,quarters:true,size:Math.max(14,Math.round((size||56)/ar)),alt:""});}catch(e){c=null;}
+    if(c){root.className="f-ls crest";c.setAttribute("aria-hidden","true");root.appendChild(c);return root;}}
   var L=window.LX7_LAYERS||{},key=night()&&L[k+"N"]?k+"N":k,ls=k?L[key]:null;
   if(!ls){if(k&&flatSrc(k)){root.className="f-ls flat";var im=new Image();im.src=flatSrc(k);im.alt="";root.appendChild(im);return root;}
-    root.className="f-ls new";root.appendChild(h("span",null,"✦"));return root;}
+    var mk0=!k&&r&&FBS().marks?FBS().marks[r.id]:null;
+    if(mk0){root.className="f-ls mark";root.style.setProperty("--mc",mk0.c);root.appendChild(h("span",null,esc(mk0.ch)));}
+    else{root.className="f-ls new";root.appendChild(h("span",null,"✦"));}
+    if(!k&&r&&window.IngAppIcon){var kn=IngAppIcon.known(r);if(kn)logoInto(root,kn,r.id);else if(kn===undefined)IngAppIcon.forRepo(r).then(function(ic){if(ic)logoInto(root,ic,r.id);},function(){});}
+    return root;}
   var tilt=h("span","f-ls-tilt"),idle=h("span","f-ls-idle");idle.style.animationDelay=(-(DELAY[k]||0))+"s";idle.appendChild(h("i","f-ls-cast"));
   ls.forEach(function(L1){var im=new Image();im.src=L1.src;im.alt="";im.className="f-ls-l"+(L1.side?" side":"");im.style.setProperty("--z",String(L1.z));idle.appendChild(im);});
   tilt.appendChild(idle);root.appendChild(tilt);return root;}
@@ -420,6 +554,8 @@ function FBS(){if(!state.fabrica||typeof state.fabrica!=="object")state.fabrica=
 function saveSoon(){try{saveState();}catch(e){}}
 var S={view:"changes",file:0,panel:"apps",dir:"",cmp:null,testing:null,making:null,busy:false,open:{}};
 var C={repos:[],status:{},notes:{},diff:{},files:{},log:{},tags:{},lastErr:{}};
+/* 6.61: Fabrica shows its three panels; "Your apps" opens the library page (S.home); an app chosen elsewhere while it shows opens its work */
+S.home=false;try{S.seenSel=FBS().sel;}catch(e){}
 function sel(){var id=FBS().sel;return C.repos.filter(function(r){return r.id===id;})[0]||null;}
 function cur(){return sel();}
 
@@ -445,11 +581,15 @@ function verOf(r){return headTag(r);}
 /* ---------- the frame ---------- */
 function build(){var host=$("fbHost");if(!host)return null;if($("fb")&&$("fb").parentNode===host)return $("fb");
   host.innerHTML='<div id="fb">'+
-   '<div class="f-head"><div><h1>Fabrica</h1><p>Your workshop, on this device: each of your apps kept with every version, changed, tested and shipped from here.</p></div>'+
+   '<div class="f-head"><button class="f-btn sm f-homek" id="fbHome" type="button" title="Back to the three panels: your apps, the work, test and ship">‹ Back to the work</button><div><h1>Fabrica</h1><p>Your workshop, on this device: each of your apps kept with every version, changed, tested and shipped from here.</p></div>'+
    '<ol class="f-steps" id="fbSteps" aria-label="Where this app is"><li data-s="change"><i>1</i><span>Change</span></li><li class="sep" aria-hidden="true"></li><li data-s="keep"><i>2</i><span>Keep</span></li><li class="sep" aria-hidden="true"></li><li data-s="test"><i>3</i><span>Test</span></li><li class="sep" aria-hidden="true"></li><li data-s="ship"><i>4</i><span>Ship</span></li></ol></div>'+
    '<div class="f-seg f-tabs" id="fbTabs" role="tablist" aria-label="Fabrica\'s panels"><span class="f-thumb"></span><button type="button" role="tab" data-p="apps">Your apps</button><button type="button" role="tab" data-p="work" aria-selected="true">The work</button><button type="button" role="tab" data-p="ship">Test and ship</button></div>'+
+   '<div class="f-lib" id="fbLib" aria-label="Your apps"><div class="f-lib-top"><h2>Your apps</h2><input class="f-find" id="fbLibFind" type="search" placeholder="Find an app" aria-label="Find an app"><button class="f-btn" id="fbLibBring" type="button">Bring one in</button><button class="f-btn pri" id="fbLibNew" type="button">＋ New app</button></div>'+
+     '<div class="f-seg" id="fbLibSeg" role="tablist" aria-label="Which apps"><span class="f-thumb"></span><button type="button" role="tab" data-l="all" aria-selected="true">All</button><button type="button" role="tab" data-l="own">Your own</button><button type="button" role="tab" data-l="made">Made here</button><button type="button" role="tab" data-l="need">Needs you</button></div>'+
+     '<div id="fbLibBody" role="list"></div></div>'+
+   '<div class="f-apg" id="fbAppPg" aria-label="This app"></div>'+
    '<div class="f-panels" id="fbPanels">'+
-    '<section class="f-pn" id="fbApps" aria-label="Your apps"><div class="f-pn-h"><h2>Your apps</h2><span class="f-chip" id="fbAppsChip"></span><button class="f-fold" type="button" data-f="apps" aria-expanded="true" title="Fold Your apps away; press again to open it"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5L5.5 8l4.5 4.5"/></svg></button></div>'+
+    '<section class="f-pn" id="fbApps" aria-label="Your apps"><div class="f-pn-h"><h2><button class="f-libk" id="fbAppsLib" type="button" title="Open the library of your apps: each with its logo, and where you bring one in">Your apps</button></h2><button class="f-chip f-libk2" id="fbAppsChip" type="button" title="Open the library of your apps"></button><button class="f-fold" type="button" data-f="apps" aria-expanded="true" title="Fold Your apps away; press again to open it"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5L5.5 8l4.5 4.5"/></svg></button></div>'+
      '<div class="f-pn-b"><div class="f-repos" id="fbRepos"></div><div class="f-sec" style="border-top:1px solid var(--f-hair2)"><p class="f-hint" style="margin:0">Each app keeps every version in git\'s own format, so any git program can open it, and nothing it holds leaves this device unless you send it.</p></div></div>'+
      '<div class="f-pn-f"><button class="f-btn" id="fbNew" type="button">＋ New app</button><button class="f-btn" id="fbBring" type="button">Bring one in</button></div></section>'+
     '<section class="f-pn show" id="fbWork" aria-label="The work"><div class="f-pn-h"><span class="f-ls" id="fbWhSeal"></span><h2 id="fbWhName"></h2>'+
@@ -467,6 +607,12 @@ function build(){var host=$("fbHost");if(!host)return null;if($("fb")&&$("fb").p
 
 function wire(){
   $("fbNew").onclick=function(){sheetNew();};
+  $("fbHome").onclick=function(){S.home=false;S.appPg=false;S.seenSel=FBS().sel;paint();layoutSoon();};
+  $("fbAppsLib").onclick=function(){goHome();};$("fbAppsChip").onclick=function(){goHome();};
+  $("fbLibNew").onclick=function(){sheetNew();};
+  $("fbLibBring").onclick=function(){sheetBring();};
+  $("fbLibFind").oninput=function(){LIBF.q=this.value;paintLib();};
+  [].forEach.call($("fbLibSeg").querySelectorAll("button"),function(b){b.onclick=function(){LIBF.f=b.getAttribute("data-l");paintLib();thumbs();};});
   $("fbBring").onclick=function(){sheetBring();};
   $("fbRun").onclick=function(){run();};
   $("fbBranch").onclick=function(){S.view="ideas";paintWork();thumbs();};
@@ -492,7 +638,14 @@ function setPanel(p){S.panel=p;var tabs=$("fbTabs");if(tabs)[].forEach.call(tabs
   [["apps","fbApps"],["work","fbWork"],["ship","fbShip"]].forEach(function(x){var e=$(x[1]);if(e)e.classList.toggle("show",x[0]===p);});thumbs();}
 function fit(){var root=$("fb");if(!root||!root.offsetParent)return;var r=root.getBoundingClientRect(),se=document.scrollingElement||document.documentElement,top=r.top+(se?se.scrollTop:0);
   setTimeout(splits,0);
-  var hgt=Math.max(420,Math.floor(window.innerHeight-top-12));root.style.setProperty("--f-h",hgt+"px");
+  /* 8.14: her words (28 November 2026): "the whole Fabrica 3 panel view page looks weirdly compacted and compressed, please fix it and
+     restore its original length and size". The frame took the window's height, and since 7.33 the way-finding bar and the next step
+     stand inside it above the panels, so on a smaller window the three panels were pressed down to what was left (as little as 420
+     points for the whole frame), and on a large one to the window less all that stands above them. Now the panels themselves keep the
+     whole window's height, as they had before those came, and never less than 640 points: the frame grows by what stands above the
+     panels, and a window too short for them lets the page scroll instead of squeezing them. */
+  var pn=$("fbPanels"),chrome=0;try{if(pn){var pr=pn.getBoundingClientRect();chrome=Math.max(0,pr.top-r.top);}}catch(e){chrome=0;}
+  var hgt=Math.max(420,Math.ceil(chrome+Math.max(640,Math.floor(window.innerHeight-top-12)-12)));root.style.setProperty("--f-h",hgt+"px");root.style.setProperty("--f-chrome",Math.ceil(chrome)+"px");
   var w=r.width,isOne=w<900,isPhone=w<540,isMid=!isOne&&w<1180;
   if(root.classList.contains("f-one")!==isOne){root.classList.toggle("f-one",isOne);if(isOne)setPanel(S.panel||"apps");}
   root.classList.toggle("f-phone",isPhone);root.classList.toggle("f-mid",isMid);paintFolds();thumbs();}
@@ -542,21 +695,30 @@ var tt=null;function toast(m){var root=$("fb");if(!root)return;var old=root.quer
 function fail(e){var m=e&&e.message?e.message:String(e);toast(m.charAt(0).toUpperCase()+m.slice(1));try{console.warn("Fabrica",e);}catch(_){}}
 
 /* ---------- painting ---------- */
-function paint(){if(!$("fb"))return;paintRepos();paintWork();paintShip();paintSteps();thumbs();}
+/* 7.06: every paint, however it is asked for (a press inside Fabrica calls this function itself, never window.fbHubHost.paint), tells
+   the parts that follow Fabrica, such as the tree in its header (modules/r294.js), which listen in window.fbAfterPaint. Before 7.06
+   the header followed only the exported paint, so an app opened by pressing its card left the header saying no app was chosen. */
+function paint(){paint0();var L=window.fbAfterPaint;if(L&&L.length)for(var i=0;i<L.length;i++){try{L[i]();}catch(e){}}}
+function paint0(){if(!$("fb"))return;
+  /* another part of Ingenium chose an app while the library was showing: its work is shown */
+  if(S.home&&FBS().sel&&FBS().sel!==S.seenSel)S.home=false;S.seenSel=FBS().sel;
+  if(S.appPg&&FBS().sel!==S.appPg)S.appPg=false;
+  showMode();if(S.appPg){paintAppPg();thumbs();return;}if(S.home){paintLib();thumbs();return;}
+  paintRepos();paintWork();paintShip();paintSteps();thumbs();}
 function paintSteps(){var r=cur(),s=r?stepOf(r):"change",order=["change","keep","test","ship"],i=order.indexOf(s);if(s==="done")i=4;
   [].forEach.call($("fbSteps").querySelectorAll("li[data-s]"),function(li){var j=order.indexOf(li.getAttribute("data-s"));li.className=j<i?"done":j===i?"now":"";});}
-function paintRepos(){var box=$("fbRepos");box.innerHTML="";var rs=C.repos;$("fbAppsChip").textContent=rs.length?rs.length+" kept here":"None yet";
+function paintRepos(){var box=$("fbRepos");box.innerHTML="";try{if(window.IngGuard)IngGuard.away(box);}catch(e){}/* 6.91: what changed while you were away (modules/r285.js) */var rs=C.repos;$("fbAppsChip").textContent=rs.length?rs.length+" kept here":"None yet";
   if(!rs.length){box.appendChild(h("div","f-empty","<b>No app here yet</b>Bring one in: from your app library, a zip, a git bundle or a folder with its history. Or start a new one."));box.style.display="block";return;}
   box.style.display="";var id=FBS().sel;
-  rs.forEach(function(r){var b=h("button","f-repo");b.type="button";b.style.setProperty("--app",colorOf(r));b.setAttribute("aria-pressed",r.id===id?"true":"false");
+  rs.forEach(function(r){var b=h("button","f-repo");b.type="button";b.style.setProperty("--app",tintOf(r));b.setAttribute("aria-pressed",r.id===id?"true":"false");
     var s=stepOf(r),st='<i class="st'+(s==="keep"?" changed":s==="change"?" new":s==="test"||s==="ship"?" tested":"")+'" title="'+(s==="done"?"Shipped":s==="keep"?"Changes not kept yet":s==="test"?"Kept, not tested":s==="ship"?"Tested":"New")+'"></i>';
-    b.appendChild(sealEl(appOf(r),56));var v=verOf(r);
+    b.appendChild(sealEl(iconOf(r),56,r));var v=verOf(r);
     b.insertAdjacentHTML("beforeend",'<span class="nm">'+esc(r.name)+(v?" <em>"+esc(v)+"</em>":"")+'</span><span class="stl">'+st+"<span>"+esc(tileLine(r))+"</span></span>");
     b.onclick=function(){FBS().sel=r.id;saveSoon();S.view=statusOf(r).clean&&r.head?"history":"changes";S.file=0;S.cmp=null;S.dir="";S.panel="work";if(one())setPanel("work");paint();syncFromCode(r);};box.appendChild(b);});}
 function views(){var r=cur(),n=r?statusOf(r).changes.length:0;[].forEach.call($("fbViews").querySelectorAll("button"),function(b){b.setAttribute("aria-selected",b.getAttribute("data-v")===S.view?"true":"false");});
   $("fbNChanges").textContent=n||"";$("fbNChanges").hidden=!n;}
 function paintWork(){var r=cur(),w=$("fbWorkBody"),f=$("fbWorkFoot");w.innerHTML="";f.innerHTML="";
-  var ws=$("fbWhSeal"),nw=sealEl(r?appOf(r):null,34);nw.id="fbWhSeal";ws.replaceWith(nw);
+  var ws=$("fbWhSeal"),nw=sealEl(r?iconOf(r):null,34,r);nw.id="fbWhSeal";ws.replaceWith(nw);
   $("fbWhName").textContent=r?r.name:"No app chosen";$("fbBranchName").textContent=r?(r.detached?"an older version":(r.branch||"main")):"";$("fbBranch").hidden=!r;$("fbRun").hidden=!r;
   var chip=$("fbWorkChip");if(!r){chip.className="f-chip";chip.textContent="";views();w.appendChild(h("div","f-empty","<b>Choose an app on the left</b>Or bring one in, and its work shows here."));return;}
   var s=stepOf(r),n=statusOf(r).changes.length;chip.className="f-chip"+(s==="keep"?" warn":s==="done"?" ok":"");
@@ -570,7 +732,8 @@ function paintWork(){var r=cur(),w=$("fbWorkBody"),f=$("fbWorkFoot");w.innerHTML
   if(S.view==="files")return paintFiles(r,w,f);
   if(S.view==="history")return paintHistory(r,w,f);
   if(S.view==="ideas")return paintIdeas(r,w,f);
-  if(S.view==="releases")return paintReleases(r,w,f);
+  /* 7.08: every device in one release (modules/r298.js) draws Releases where it is; this one where it is not */
+  if(S.view==="releases")return (window.fbHub&&fbHub.views&&typeof fbHub.views.releases==="function"?fbHub.views.releases:paintReleases)(r,w,f);
   /* 6.1 · the views of GitHub's own (R140): code at any version, issues, pull requests, compare, actions, projects, wiki, insights, settings */
   if(window.fbHub&&fbHub.views&&fbHub.views[S.view])return fbHub.views[S.view](r,w,f);}
 
@@ -686,9 +849,12 @@ var ICONS={apk:'<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M1
   mac:'<rect x="4" y="4.5" width="16" height="11" rx="1.6"/><path d="M2 19.5h20M9.5 19.5l.6-2h3.8l.6 2"/>',
   win:'<rect x="3" y="4" width="18" height="15" rx="1.8"/><path d="M3 8h18M6 6h.01M8.5 6h.01"/>'};
 var TARGETS=[["apk","Android app (APK)","For the Fire tablet and any Android device: signed here, it installs as it is"],
-  ["ipa","iPhone and iPad app (IPA)","Signed with your Apple ID as Sideloadly or AltStore installs it"],
+  /* 7.35: four ways (her approved preview, 18 November 2026, https://claude.ai/artifact/HMXfpBF7MfUwg9Q8Z2yNRP; modules/r316.js) */
+  ["ipa","iPhone and iPad","Four ways: inside Ingenium, on the Home Screen, or as an app of its own with your Apple ID or a developer account"],
   ["mac","Mac app","For a MacBook or a Mac mini (Apple silicon and Intel in one): drag it to Applications and open it"],
-  ["win","Windows app (.exe)","For a Windows 10 or 11 PC: one file that opens as it is, with nothing to install"],
+  /* 6.70: no "(.exe)" in its name (her words, 10 November 2026: "I want the "exe" to be removed from the app's name") */
+  /* 7.24: its own installer (her approved preview, 16 November 2026) */
+  ["win","Windows app","For a Windows 10 or 11 PC: its own installer, for everyone on this PC or just for you, or opened without installing"],
   ["web","Web app (.zip)","Installs from a browser and works offline; on iPhone and iPad, Add to Home Screen"],
   ["page","One page (.html)","The whole app in one file, for any browser"],
   ["kits","Build kits (.zip)","Projects to build the apps on a computer or online: you choose the devices"]];
@@ -704,8 +870,9 @@ window.fbKnown=KNOWN;
 /* 6.1 · Download as an app (R139), from the version kept: every device with its emoji, one at a time or all; what is made is kept
    under Releases like the cards' own */
 function downloadAsApp(r){if(!window.IngDownload){toast("This copy has no Download as an app.");return;}if(!r||!r.head){toast("Keep a first version first.");return;}var P=pkgOf(r),snap=null;
-  IngDownload.open({getHtml:function(){busy("Reading the version you kept…");return IngShip.onePage(r.id,{quiet:true}).then(function(x){unbusy();snap=x;return x.html;},function(e){unbusy();fail(e);return "";});},
+  IngDownload.open({getHtml:function(){busy("Reading the version you kept…");return IngShip.onePage(r.id,{quiet:true,target:"download"}).then(function(x){unbusy();snap=x;return x.html;},function(e){unbusy();fail(e);return "";});},
     title:P.title,id:P.id,version:P.version||verOf(r)||"",keyId:P.keyId,app:P.app,alias:P.alias,
+    top:function(app,idb){if(window.IngEditions)IngEditions.select(idb,r,{onChange:function(){try{closeModal();}catch(e){}setTimeout(function(){downloadAsApp(r);},80);}});},  /* 8.11 */
     onMade:function(k,name,mime,bytes){if(!snap)return;var kind={kits:"kits",mac:"mac",windows:"win",ipa:"ipa",apk:"apk",web:"web",html:"page"}[k]||"page";
       return keepMade(r,snap.commit,kind,name,mime,bytes).then(function(){return IngRepo.setNote(r.id,snap.commit,NOTE[kind],{at:Date.now(),size:bytes.length,name:name});}).then(function(){return refresh();}).then(paint);}});}
 var KITS=[["fire","Fire tablet"],["iphone","iPhone"],["ipad","iPad"],["mac","MacBook (Intel)"],["macarm","Mac mini (Apple silicon)"],["windows","Windows"]];
@@ -717,6 +884,8 @@ function slugId(r){var s=String(r.slug||r.name||"app").toLowerCase().replace(/[^
 function pkgOf(r){var p=shipPrefs(r),k=appOf(r),K=KNOWN[k]||{};
   return {title:(p.title||r.name||"My app").slice(0,50),id:p.id||K.id||slugId(r),version:p.version||"",keyId:p.keyId||"device",alias:p.alias!=null?p.alias:(K.alias||""),
     and:K.and||["CarpeNative"],ios:K.ios||["CarpeNative","pywebview"],app:k,note:K.note||""};}
+/* 8.11 (modules/r420.js): the edition she chose for this app names the package, its id and its version */
+var pkgOfKept=pkgOf;pkgOf=function(r){var P=pkgOfKept(r);try{if(window.IngEditions)P=IngEditions.pkg(r,P)||P;}catch(e){}return P;};
 function paintShip(){var r=cur(),cb=$("fbChecks");cb.innerHTML="";var n=r?notesOf(r):{},t=n.test,live=S.testing&&r&&S.testing.id===r.id?S.testing:null;
   CHECKS.forEach(function(c,i){var st="",det=c[2],mark="○";var got=live?live.checks.filter(function(x){return x.id===c[0];})[0]:(t?t.checks.filter(function(x){return x.id===c[0];})[0]:null);
     if(live&&!got&&live.checks.length===i)st="run";
@@ -726,23 +895,28 @@ function paintShip(){var r=cur(),cb=$("fbChecks");cb.innerHTML="";var n=r?notesO
   tc.innerHTML=!r?"":live?"Testing…":ok?'<span class="d"></span>Passed':t?(t.page?"Faults found":"No page found"):(!r.head?"Nothing to test yet":statusOf(r).clean?"Not tested yet":"Keep first, then test");
   var tb=$("fbTest");tb.disabled=!r||!r.head||!!live;tb.className="f-btn"+(r&&stepOf(r)==="test"?" pri next":"");tb.textContent=t?"Test it again":"Test this version";
   var tg=$("fbTargets");tg.innerHTML="";var mk=S.making&&r&&S.making.id===r.id?S.making:null,pref=r?shipPrefs(r):null;
-  TARGETS.forEach(function(x){var k=x[0],note=n[NOTE[k]],here=targetHere(k),prog=mk?mk.prog[k]:null,chosen=!!(pref&&here&&pref.chosen.indexOf(k)>=0);
+  TARGETS.forEach(function(x){var k=x[0],note=n[NOTE[k]],here=targetHere(k)||(k==="ipa"&&!!window.IngIphone),prog=mk?mk.prog[k]:null,chosen=!!(pref&&here&&pref.chosen.indexOf(k)>=0);
     var e=h("div","f-tg"+(note?" done":"")+(here?"":" off"));e.setAttribute("role","button");e.tabIndex=0;e.setAttribute("aria-pressed",chosen?"true":"false");e.setAttribute("data-k",k);
     e.title=!here?whyNot(k):chosen?"Chosen: made with the others you chose. Press to leave it out.":"Press to choose it for Make the chosen";
     e.innerHTML='<div class="top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">'+ICONS[k]+"</svg><b>"+esc(x[1])+'</b><span class="tick" aria-hidden="true">✓</span></div><small>'+esc(here?x[2]:whyNot(k))+"</small>"+(typeof prog==="number"?'<div class="bar"><i style="width:'+prog+'%"></i></div>':"")+'<div class="foot"></div>';
     var ft=e.querySelector(".foot");
     if(typeof prog==="number"){if(mk.say&&mk.say[k])ft.appendChild(h("span","f-hint",esc(mk.say[k])));}
     else{if(note)ft.appendChild(h("span","f-chip ok",'<span class="d"></span>Made · '+kb(note.size||0)));
+      if(note&&window.IngAppSign&&IngAppSign.signedNote(n,k))ft.appendChild(h("span","f-chip ok r349-signed","Signed"));  /* 7.60 (modules/r349.js) */
       else ft.appendChild(h("span","f-chip",!r?"":!r.head?"After a first version":tested(r)?"Ready to make":"After its test"));
-      if(r&&r.head&&here)ft.appendChild(btn("quiet sm",note?"Make and save again":"Make and save",function(ev){ev.stopPropagation();if(k==="kits")sheetKits(r);else makeOne(r,k);}));}
+      if(note&&window.IngScramble&&IngScramble.madeNote(n,k))ft.appendChild(h("span","f-chip ok r356-scr","Scrambled"));  /* 7.67 (modules/r356.js) */
+      if(r&&r.head&&here)ft.appendChild(btn("quiet sm",k==="ipa"&&window.IngIphone?"Choose a way":note?"Make and save again":"Make and save",function(ev){ev.stopPropagation();if(k==="kits")sheetKits(r);else if(k==="ipa"&&window.IngIphone)IngIphone.open(r);else makeOne(r,k);}));}
     function toggle(){if(!r)return;if(!here){toast(whyNot(k));return;}var i=pref.chosen.indexOf(k);if(i>=0)pref.chosen.splice(i,1);else pref.chosen.push(k);saveSoon();paintShip();}
     e.onclick=toggle;e.onkeydown=function(ev){if(ev.target!==e)return;if(ev.key===" "||ev.key==="Enter"){ev.preventDefault();toggle();}};
     tg.appendChild(e);});
   var pk=$("fbPkg");pk.innerHTML="";pk.hidden=!r;
   if(r){var P=pkgOf(r);pk.innerHTML="<span>"+esc(P.title)+" · <code>"+esc(P.id)+"</code>"+(P.version?" · version "+esc(P.version):"")+"</span>";
-    var kl=h("span",null,"signed with "+(P.keyId==="device"?"this device's key":"a key you brought in"));pk.appendChild(kl);
+    var kl=h("span",null,"signed with "+(P.keyId==="device"?"this device's key":"a key you brought in")+(window.IngAppSign&&IngAppSign.lineFor(r.id)?" "+IngAppSign.lineFor(r.id):""));pk.appendChild(kl);
+    if(window.IngScramble&&IngScramble.lineFor(r.id))pk.appendChild(h("span","r356-line",esc(IngScramble.lineFor(r.id))));  /* 7.67 (modules/r356.js) */
     pk.appendChild(btn("quiet sm","Package details",function(){sheetPackage(r);}));
-    if(window.IngDownload&&r.head)pk.appendChild(btn("sm","📦 Download as an app…",function(){downloadAsApp(r);}));}
+    if(window.IngAppSign)pk.appendChild(btn("quiet sm","Check a package",function(){IngAppSign.checkFile();}));  /* 7.60 (modules/r349.js) */
+    if(window.IngDownload&&r.head)pk.appendChild(btn("sm","📦 Download as an app…",function(){downloadAsApp(r);}));
+    if(window.IngEditions){try{IngEditions.row(pk,r);}catch(e){}}}  /* 8.11 (modules/r420.js): which edition every package carries */
   var chosen=r?pref.chosen.filter(targetHere):[],all=r&&chosen.length&&chosen.every(function(k){return !!n[NOTE[k]];});
   var ss=$("fbShipState");ss.className="f-chip"+(all?" ok":"");ss.innerHTML=!r?"":all?'<span class="d"></span>Made':r.head?(tested(r)?"Ready to make":"After its test"):"After a first version";
   var mb=$("fbMakeAll");mb.disabled=!r||!r.head||!!mk||!chosen.length;mb.textContent=mk?"Making…":!chosen.length?"Choose what to make above":(all?"Make the chosen again":"Make the chosen")+" ("+chosen.length+")";mb.className="f-btn pri"+(r&&stepOf(r)==="ship"?" next":"");
@@ -765,9 +939,14 @@ function testNow(){var r=cur();if(!r||!r.head)return;S.testing={id:r.id,checks:[
 function making(r,what,v){if(!S.making||S.making.id!==r.id)S.making={id:r.id,prog:{},say:{}};if(v==null){delete S.making.prog[what];delete S.making.say[what];if(!Object.keys(S.making.prog).length)S.making=null;}else S.making.prog[what]=v;paintShip();}
 function say(r,what,t){if(S.making&&S.making.id===r.id){S.making.say[what]=t;paintShip();}}
 /* one package, made and saved; the saving is waited for, so packages made one after another never cross */
-function makeOne(r,what,opt){opt=opt||{};if(!r.head)return Promise.resolve();making(r,what,5);
+function makeOne(r,what,opt){opt=opt||{};if(!r.head)return Promise.resolve();
+  /* 7.26 (modules/r309.js): under what name, asked before anything that carries it is made, unless she chose not to be asked again;
+     closed unanswered, nothing is made */
+  if(!opt.named&&window.IngPublisher&&IngPublisher.carries&&IngPublisher.carries(what))return new Promise(function(res){
+    IngPublisher.confirm(what,pkgOf(r).title,function(){opt.named=true;res(makeOne(r,what,opt));},function(){if(!opt.quiet)toast("Nothing was made.");res(false);},r);});
+  making(r,what,5);
   var p;
-  if(what==="page")p=IngShip.onePage(r.id).then(function(x){var name=x.name||(r.slug+".html");return saveBytes(name,"text/html",x.bytes).then(function(){return keepMade(r,x.commit,what,name,"text/html",x.bytes);}).then(function(){return x.bytes.length;});});
+  if(what==="page")p=IngShip.onePage(r.id,{target:"page"}).then(function(x){var name=x.name||(r.slug+".html");return saveBytes(name,"text/html",x.bytes).then(function(){return keepMade(r,x.commit,what,name,"text/html",x.bytes);}).then(function(){return x.bytes.length;});});
   else if(what==="web")p=IngShip.webApp(r.id,{pkg:pkgOf(r)}).then(function(x){return saveBytes(x.name,"application/zip",x.bytes).then(function(){return keepMade(r,x.commit,what,x.name,"application/zip",x.bytes);}).then(function(){return x.bytes.length;});});
   else if(what==="apk"||what==="ipa"||what==="mac"||what==="win")p=makeDevice(r,what);
   else p=makeKits(r,opt.kits||shipPrefs(r).kits);
@@ -777,12 +956,14 @@ function makeOne(r,what,opt){opt=opt||{};if(!r.head)return Promise.resolve();mak
    (R136; the Mac and Windows shells from 6.5, R170) */
 function makeDevice(r,what){var P=pkgOf(r),said=function(t){say(r,what,t);};
   said("Reading the version you kept…");
-  return IngShip.onePage(r.id,{quiet:true}).then(function(x){var vn=String(P.version||verOf(r)||IngShip._.numberOf(x.html,x.recipe||{})||"1.0").replace(/^v(?=\d)/,"");
+  return IngShip.onePage(r.id,{quiet:true,target:what}).then(function(x){var vn=String(P.version||verOf(r)||IngShip._.numberOf(x.html,x.recipe||{})||"1.0").replace(/^v(?=\d)/,"");
     said("Drawing its icons…");making(r,what,25);
     if(what==="mac"||what==="win"){var M=what==="mac"?IngMac:IngWin;
       return M.iconsFor(x.html,P.title,colorOf(r),flatSrc(P.app)||null).then(function(icons){making(r,what,45);
         return M.make({html:x.bytes,page:x.page.split("/").pop(),title:P.title,id:P.id,versionName:vn,build:String(IngApk.versionCodeNow()),icons:icons,bridges:P.ios,onStep:said});})
         .then(function(a){var stem=(P.title.replace(/[^\w.-]+/g,"-").replace(/^-+|-+$/g,"")||"app")+"-"+(what==="mac"?"mac":"windows")+"-"+vn.replace(/[^\w.-]+/g,"");
+          /* 7.24: the Windows app is its own installer, saved under the name Windows shows: "<App> Setup.exe" */
+          if(a.kind==="setup")return {name:a.fileName,mime:a.mime,bytes:a.bytes,commit:x.commit,info:{at:Date.now(),size:a.size,sha256:a.sha256,id:a.id,setup:true}};
           return {name:stem+".zip",mime:"application/zip",bytes:a.bytes,commit:x.commit,info:{at:Date.now(),size:a.size,sha256:a.sha256,id:a.id}};});}
     return IngApk.iconsFor(x.html,P.title,colorOf(r),flatSrc(P.app)||null).then(function(icons){var page=x.page.split("/").pop(),stem=(P.title.replace(/[^\w.-]+/g,"-").replace(/^-+|-+$/g,"")||"app")+"-"+vn.replace(/[^\w.-]+/g,"");
       making(r,what,45);
@@ -793,22 +974,25 @@ function makeDevice(r,what){var P=pkgOf(r),said=function(t){say(r,what,t);};
   .then(function(o){said("Saving "+o.name+"…");making(r,what,90);return saveBytes(o.name,o.mime,o.bytes).then(function(){return keepMade(r,o.commit,what,o.name,o.mime,o.bytes);}).then(function(){return IngRepo.setNote(r.id,o.commit,NOTE[what],o.info);}).then(function(){return o.bytes.length;});});}
 /* the chosen ones, one after another */
 function makeChosen(){var r=cur();if(!r||!r.head)return;var list=shipPrefs(r).chosen.filter(targetHere);if(!list.length){toast("Choose what to make: press a card above.");return;}
-  var q=Promise.resolve(),done=[],bad=[];
-  list.forEach(function(w){q=q.then(function(){return makeOne(r,w,{quiet:true}).then(function(){done.push(w);},function(e){bad.push([w,e&&e.message||String(e)]);});});});
+  /* 7.26: the publishing name asked once for all the chosen (modules/r309.js) */
+  var P=window.IngPublisher,ask=P&&P.carries&&list.some(function(w){return P.carries(w);});
+  var go=function(){var q=Promise.resolve(),done=[],bad=[];
+  list.forEach(function(w){q=q.then(function(){return makeOne(r,w,{quiet:true,named:true}).then(function(){done.push(w);},function(e){bad.push([w,e&&e.message||String(e)]);});});});
   q.then(function(){var nm=function(w){return TARGETS.filter(function(t){return t[0]===w;})[0][1];};
-    toast(bad.length?(done.length?done.map(nm).join(", ")+" made; ":"")+nm(bad[0][0])+" was not: "+bad[0][1]:done.length+" made and saved: "+done.map(nm).join(", ")+". Each is kept under Releases too.");});}
+    toast(bad.length?(done.length?done.map(nm).join(", ")+" made; ":"")+nm(bad[0][0])+" was not: "+bad[0][1]:done.length+" made and saved: "+done.map(nm).join(", ")+". Each is kept under Releases too.");});};
+  if(ask)P.confirm(null,pkgOf(r).title,go,function(){toast("Nothing was made.");},r);else go();}
 /* the build kits: the devices chosen, one zip each, saved one after another */
 function sheetKits(r){var pref=shipPrefs(r),sh=sheet("Build kits","A kit holds everything needed to build the app for one device, with a guide to every step: the Fire tablet, iPhone and iPad apps are built online from theirs, and the Mac and Windows kits build on the computer itself. Choose the devices.");
   var picked=pref.kits.slice();
   KITS.forEach(function(k){var o=opt("✓",k[1],k[0]==="fire"?"An Android project and its build recipe (Fabrica's APK needs none)":k[0]==="iphone"||k[0]==="ipad"?"An Xcode project and its build recipe (Fabrica's IPA needs none)":"The app for this computer, built on it",function(){var i=picked.indexOf(k[0]);if(i>=0)picked.splice(i,1);else picked.push(k[0]);o.setAttribute("aria-pressed",picked.indexOf(k[0])>=0?"true":"false");go2.textContent=kitsKey(picked.length);go2.disabled=!picked.length;});
     o.setAttribute("aria-pressed",picked.indexOf(k[0])>=0?"true":"false");sh.box.appendChild(o);});
   var end=h("div","end"),go2=btn("pri",kitsKey(picked.length),function(){pref.kits=picked.slice();saveSoon();sh.close();makeOne(r,"kits",{kits:picked.slice()}).catch(function(){});});
-  go2.disabled=!picked.length;end.appendChild(btn("","Close",sh.close));end.appendChild(go2);sh.box.appendChild(end);}
+  go2.disabled=!picked.length;end.appendChild(go2);sh.box.appendChild(end);}
 /* the key counts the devices: an app with its own kit templates makes one package for the iPhone and the iPad, which the notice
    after says */
 function kitsKey(n){return "Make kits for "+n+" device"+(n===1?"":"s");}
 function makeKits(r,ids){ids=(ids&&ids.length?ids:KITS.map(function(k){return k[0];})).filter(function(i){return KITS.some(function(k){return k[0]===i;});});
-  return IngShip.onePage(r.id,{quiet:true}).then(function(x){var P=pkgOf(r),name=r.name.replace(/[^\w .-]+/g,"").trim()||"App",file=name.replace(/\s+/g,""),who={isNew:true,name:name,id:P.id.slice(0,60),file:file,title:P.title,version:P.version,app:P.app,colour:colorOf(r)},page=x.html;
+  return IngShip.onePage(r.id,{quiet:true,target:"kits"}).then(function(x){var P=pkgOf(r),name=r.name.replace(/[^\w .-]+/g,"").trim()||"App",file=name.replace(/\s+/g,""),who={isNew:true,name:name,id:P.id.slice(0,60),file:file,title:P.title,version:P.version,app:P.app,colour:colorOf(r)},page=x.html;
     return kitStore().then(function(store){var total=0,chain=Promise.resolve(),made=[],seen={};
       /* 6.7 (R178): a kit may be drawn before it is ready (the app's own icons, or its own templates); two devices that share one package (iPhone and iPad, from an app's own templates) save it once */
       ids.forEach(function(id,i){chain=chain.then(function(){say(r,"kits","The "+KITS.filter(function(k){return k[0]===id;})[0][1]+" kit…");return Promise.resolve(kitAssemble(store,id,who,page)).then(function(k){if(seen[k.zip]){seen[k.zip].push(id);return;}seen[k.zip]=[id];var bytes=k.bytes||makeZip(k.entries);total+=bytes.length;made.push({name:k.zip,size:bytes.length,kit:id});
@@ -822,15 +1006,22 @@ var MADE=(function(){var dbp=null;
   function db(){if(dbp)return dbp;dbp=new Promise(function(res,rej){try{var rq=indexedDB.open("fabrica_made",1);rq.onupgradeneeded=function(){var d=rq.result;try{d.createObjectStore("meta");}catch(e){}try{d.createObjectStore("bytes");}catch(e){}};
     rq.onsuccess=function(){res(rq.result);};rq.onerror=function(){rej(rq.error);};}catch(e){rej(e);}});dbp.catch(function(){dbp=null;});return dbp;}
   function tx(stores,mode,fn){return db().then(function(d){return new Promise(function(res,rej){var t=d.transaction(stores,mode),out=fn(t);t.oncomplete=function(){res(out&&"result" in out?out.result:out);};t.onerror=function(){rej(t.error);};t.onabort=function(){rej(t.error||new Error("this device's storage is full"));};});});}
-  function list(repo){return tx(["meta"],"readonly",function(t){return t.objectStore("meta").getAll();}).then(function(a){return (a||[]).filter(function(m){return !repo||m.repo===repo;}).sort(function(x,y){return y.at-x.at;});}).catch(function(){return [];});}
+  /* 6.32 (6 November 2026): with the lock on (modules/r197.js), a package and its card are sealed as they are kept and opened as they
+     are read; while the page is locked a write waits for the sign-in; a plain one and a sealed one are both read */
+  function lk(){return window.IngLock||null;}
+  function sealIn(st,k,v){var l=lk();return (l&&typeof l.sealFor==="function")?l.sealFor("fabrica_made",st,k,v):Promise.resolve(v);}
+  function openOut(st,v){var l=lk();return (v&&l&&typeof l.isRecEnv==="function"&&l.isRecEnv(v))?l.openRec("fabrica_made",st,v):Promise.resolve(v);}
+  function list(repo){return tx(["meta"],"readonly",function(t){return t.objectStore("meta").getAll();}).then(function(a){return Promise.all((a||[]).map(function(x){return openOut("meta",x);}));})
+    .then(function(a){return a.filter(Boolean).filter(function(m){return !repo||m.repo===repo;}).sort(function(x,y){return y.at-x.at;});}).catch(function(){return [];});}
   function del(keys){if(!keys.length)return Promise.resolve();return tx(["meta","bytes"],"readwrite",function(t){keys.forEach(function(k){t.objectStore("meta").delete(k);t.objectStore("bytes").delete(k);});});}
   return {list:list,del:del,
     keep:function(r,commit,kind,name,mime,bytes){var key=r.id+"|"+commit+"|"+kind+"|"+name,m={key:key,repo:r.id,commit:commit,kind:kind,name:name,mime:mime,size:bytes.length,at:Date.now()};
-      return tx(["meta","bytes"],"readwrite",function(t){t.objectStore("meta").put(m,key);t.objectStore("bytes").put(bytes,key);}).then(function(){return list(r.id);}).then(function(all){var commits=[];all.forEach(function(x){if(commits.indexOf(x.commit)<0)commits.push(x.commit);});
+      return Promise.all([sealIn("meta",key,m),sealIn("bytes",key,bytes)]).then(function(x){return tx(["meta","bytes"],"readwrite",function(t){t.objectStore("meta").put(x[0],key);t.objectStore("bytes").put(x[1],key);});}).then(function(){return list(r.id);}).then(function(all){var commits=[];all.forEach(function(x){if(commits.indexOf(x.commit)<0)commits.push(x.commit);});
         return del(all.filter(function(x){return commits.indexOf(x.commit)>=3;}).map(function(x){return x.key;}));}).catch(function(e){try{console.warn("Fabrica: a package could not be kept here",e);}catch(_){}});},
-    bytes:function(key){return tx(["bytes"],"readonly",function(t){return t.objectStore("bytes").get(key);});},
+    bytes:function(key){return tx(["bytes"],"readonly",function(t){return t.objectStore("bytes").get(key);}).then(function(v){return openOut("bytes",v);});},
     forget:function(repo){return list(repo).then(function(all){return del(all.map(function(x){return x.key;}));});}};})();
 function keepMade(r,commit,kind,name,mime,bytes){return MADE.keep(r,commit,kind,name,mime,bytes).then(function(){delete C.log[r.id+"|rel"];});}
+window.fbMade=MADE;/* 6.32: the packages' store, as the page's tests reach it (rig/t_632_sealed_stores.js) */
 
 /* ---------- running the app ---------- */
 function run(){var r=cur();if(!r)return;if(!r.head){toast("Nothing to run yet: give it a first page.");return;}
@@ -842,37 +1033,249 @@ function run(){var r=cur();if(!r)return;if(!r.head){toast("Nothing to run yet: g
 
 /* ---------- bringing apps in ---------- */
 function sheet(title,lead){var root=$("fb"),wrap=h("div","f-sheet-wrap"),s=h("div","f-sheet");wrap.appendChild(s);s.innerHTML="<h3>"+esc(title)+"</h3>"+(lead?"<p>"+esc(lead)+"</p>":"");
-  wrap.onclick=function(e){if(e.target===wrap)wrap.remove();};root.appendChild(wrap);thumbs();return {wrap:wrap,box:s,close:function(){wrap.remove();}};}
+  wrap.onclick=function(e){if(e.target===wrap)sh.close();};root.appendChild(wrap);thumbs();
+  /* 6.61, her words (8 November 2026): "either keep the Close or Done button both look weird there together": every panel closes with its
+     ✕ in the corner, Escape or a press outside it, and keeps only its own main key */
+  var sh={wrap:wrap,box:s,close:function(){wrap.remove();}};closeX(sh);return sh;}
 function opt(ic,title,small,on){var b=h("button","f-opt");b.type="button";b.innerHTML='<span class="ic">'+ic+"</span><span><b>"+esc(title)+"</b><small>"+esc(small)+"</small></span>";b.onclick=on;return b;}
 function libList(){try{return typeof libApps==="function"?libApps():[];}catch(e){return [];}}
-function sheetBring(into){var sh=sheet("Bring an app in","Whatever you bring keeps its history if it has one; if not, it starts with a first version."),lib=libList();
-  sh.box.appendChild(opt("♦","From your app library",lib.length?lib.map(function(m){return (APPS[m.key]?APPS[m.key].name:m.key)+(m.version?" "+m.version:"");}).join(", "):"Nothing is kept there yet: Lector's brief takes your apps' pages",function(){if(!lib.length){toast("Add an app's page in Lector first, or bring a file in here.");return;}sh.close();sheetLibrary(lib,into);}));
+function sheetBringOld(into){var sh=sheet("Bring an app in","Whatever you bring keeps its history if it has one; if not, it starts with a first version."),lib=libList();
+  sh.box.appendChild(opt("♦","From your app library",lib.length?lib.map(function(m){return (APPS[m.key]?APPS[m.key].name:(m.title||m.key))+(m.version?" "+m.version:"");}).join(", "):"Nothing is kept there yet: Lector's brief takes your apps' pages",function(){if(!lib.length){toast("Add an app's page in Lector first, or bring a file in here.");return;}sh.close();sheetLibrary(lib,into);}));
   sh.box.appendChild(opt("⇩","A page, or a zip of its files","Your app's own .html, its install kit, or a zip of its files",function(){sh.close();pickFile(".html,.htm,.zip",function(f){importFile(f,into);});}));
   sh.box.appendChild(opt("⎇","A git bundle, or a folder with its .git (zipped)","Its whole history comes with it, branch for branch",function(){sh.close();pickFile(".bundle,.zip",function(f){importFile(f,into);});}));
   var prs=[];try{prs=typeof ccProjects==="function"?ccProjects():[];}catch(e){}
   sh.box.appendChild(opt("◇","From Code",prs.length?prs.length+" project"+(prs.length===1?"":"s")+" there: "+prs.slice(0,3).map(function(p){return p.name;}).join(", ")+(prs.length>3?"…":""):"No app project in Code yet",function(){if(!prs.length){toast("Make an app in Code first; it will show here.");return;}sh.close();sheetProjects(prs,into);}));
-  var end=h("div","end");end.appendChild(btn("","Close",sh.close));sh.box.appendChild(end);}
+  }
 function sheetLibrary(lib,into){var sh=sheet("From your app library","The copies Lector keeps on this device. Each comes in as a repository with a first version.");
-  lib.forEach(function(m){var k=m.key,nm=(APPS[k]?APPS[k].name:k)+(m.version?" "+m.version:"");
+  /* 6.42: any app kept in the library, named as its page names it (modules/r240.js) */
+  lib.forEach(function(m){var k=m.key,nm=(APPS[k]?APPS[k].name:(m.title||k))+(m.version?" "+m.version:"");
     sh.box.appendChild(opt("♦",nm,(m.title||"")+(m.size?" · "+kb(m.size):""),function(){sh.close();busy("Bringing "+nm+" in…");
-      libText(k).then(function(text){if(!text)throw new Error("its copy could not be read");var page=(m.title&&/\.html?$/i.test(m.title))?m.title.split("/").pop():(APPS[k]?APPS[k].name.replace(/\s+/g,"_"):k)+".html";
+      libText(k).then(function(text){if(!text)throw new Error("its copy could not be read");var page=(m.title&&/\.html?$/i.test(m.title))?m.title.split("/").pop():(m.name&&/\.html?$/i.test(m.name))?m.name.split("/").pop():(APPS[k]?APPS[k].name.replace(/\s+/g,"_"):String(m.title||k).replace(/\s+/g,"_"))+".html";
         var files=[{path:page,data:text}];if(into)return IngRepo.putMany(into.id,files).then(function(){return {id:into.id};});
-        return IngRepo.fromFiles(files,{name:APPS[k]?APPS[k].name:k,app:k,msg:"Brought in from "+nm+" (your app library)"});}).then(function(x){FBS().sel=x.id;saveSoon();S.view=into?"changes":"history";C.diff={};C.files={};C.log={};return refresh();}).then(function(){unbusy();paint();toast(nm+" is here"+(into?", as changes to keep.":", with its first version."));},function(e){unbusy();fail(e);});}));});
-  var end=h("div","end");end.appendChild(btn("","Close",sh.close));sh.box.appendChild(end);}
+        return IngRepo.fromFiles(files,{name:APPS[k]?APPS[k].name:(m.title||k),app:APPS[k]?k:null,msg:"Brought in from "+nm+" (your app library)"});}).then(function(x){FBS().sel=x.id;S.home=false;saveSoon();S.view=into?"changes":"history";C.diff={};C.files={};C.log={};return refresh();}).then(function(){unbusy();paint();toast(nm+" is here"+(into?", as changes to keep.":", with its first version."));},function(e){unbusy();fail(e);});}));});
+  }
 function sheetProjects(prs,into){var sh=sheet("From Code","An app project in Code becomes a repository here; its files are the first version, and Code and Fabrica keep the same files from then on.");
   prs.forEach(function(p){sh.box.appendChild(opt("◇",p.name,(p.files||[]).length+" file"+((p.files||[]).length===1?"":"s"),function(){sh.close();busy("Bringing "+p.name+" in…");
     ccLoadAll(p).then(function(){var files=(p.files||[]).filter(function(f){return typeof f.text==="string";}).map(function(f){return {path:f.name,data:f.text};});if(!files.length)throw new Error("the project holds no text files yet");
-      if(into)return IngRepo.putMany(into.id,files).then(function(){return {id:into.id};});return IngRepo.fromFiles(files,{name:p.name,msg:"Brought in from Code"});}).then(function(x){FBS().links[x.id]=p.id;FBS().sel=x.id;saveSoon();S.view=into?"changes":"history";C.diff={};C.files={};C.log={};return refresh();}).then(function(){unbusy();paint();toast(p.name+" is here.");},function(e){unbusy();fail(e);});}));});
-  var end=h("div","end");end.appendChild(btn("","Close",sh.close));sh.box.appendChild(end);}
-function sheetNew(){sheetName("A new app","Its name. Then give it its first page in Chat or Code, or bring one in.",function(name){return IngRepo.create({name:name}).then(function(s){FBS().sel=s.id;saveSoon();S.view="changes";return refresh();}).then(function(){paint();toast("A new app, "+name+": give it its first page in Chat or Code, or bring one in.");});},"Carpe Diem, My Notes…");}
+      if(into)return IngRepo.putMany(into.id,files).then(function(){return {id:into.id};});return IngRepo.fromFiles(files,{name:p.name,msg:"Brought in from Code"});}).then(function(x){FBS().links[x.id]=p.id;FBS().sel=x.id;S.home=false;saveSoon();S.view=into?"changes":"history";C.diff={};C.files={};C.log={};return refresh();}).then(function(){unbusy();paint();toast(p.name+" is here.");},function(e){unbusy();fail(e);});}));});
+  }
+function sheetNewOld(){sheetName("A new app","Its name. Then give it its first page in Chat or Code, or bring one in.",function(name){return IngRepo.create({name:name}).then(function(s){FBS().sel=s.id;saveSoon();S.view="changes";return refresh();}).then(function(){paint();toast("A new app, "+name+": give it its first page in Chat or Code, or bring one in.");});},"Carpe Diem, My Notes…");}
+
+/* ---------- 6.61 · the library, a new app and bringing one in (her preview of 8 November 2026, approved) ----------
+   Her words (8 November 2026): "The + New app button opens a little panel that makes no sense and barely seems to do anything, I want
+   that fixed and streamlined ... either keep the Close or Done button both look weird there together. I also want the app library to
+   be redesigned and be streamlined, right now it does not really fit the rest of the app and just looks like a basic list that is not
+   very organised and untidy." Earlier (8 November): "I always want to see the apps 3D logo seal next to them at all times." She chose
+   to keep both Ship and Open on each card. Then (8 November): "I don't want you to change Fabrica's 3 column view, I wanted you to enhance
+   it and build on top of it. I mainly wanted the popped out panels rearranged and fixed", and "I want the library page from Fabrica to be
+   added to the Fabrica page. I want it to be the view that I see when I click on the Your apps". So the three panels stay Fabrica's view,
+   as they were; pressing "Your apps" (the left panel's heading, or its count) opens the library page: her own apps (each app of her app
+   library, kept here or not yet, and the Offline Project's two kinds where the edition has them) and the apps made here, as cards with
+   their seal, version, where they stand and the packages made of the version kept, with Ship and Open (or Bring it in) on each; Open or
+   Ship goes to the three panels on that app, as does "‹ Back to the work"; Open (or the card) shows the app's own page. Then (8 November,
+   with the preview's pictures): "I want all of these to be kept and added into Ingenium". A new app: its name, its colour, how it starts, one key.
+   Bringing one in: her library's apps as seals, the Offline Project as crests, and the ways from something she has. Every panel closes
+   with its ✕, Escape, or a press outside it. */
+var LIBF={f:"all",q:""};
+var MARKC=["#2f7a8a","#3d6e9e","#7a5230","#2f5f4f","#8a3a52","#6a3fb5"];
+function closeX(sh){var x=h("button","f-x","✕");x.type="button";x.title="Close";x.setAttribute("aria-label","Close");x.onclick=function(){sh.close();};sh.box.appendChild(x);
+  sh.wrap.addEventListener("keydown",function(e){if(e.key==="Escape"){e.stopPropagation();sh.close();}});sh.wrap.tabIndex=-1;return x;}
+function goHome(){S.appPg=false;S.home=true;S.seenSel=FBS().sel;paint();try{var f=$("fbLibFind");if(f)f.focus({preventScroll:true});}catch(e){}}
+function showMode(){var root=$("fb");if(!root)return;if(S.appPg&&!C.repos.some(function(r){return r.id===S.appPg;}))S.appPg=false;
+  root.classList.toggle("f-home",!!S.home&&!S.appPg);root.classList.toggle("f-apppg",!!S.appPg);}
+function openApp2(id,panel){FBS().sel=id;S.home=false;S.appPg=false;S.seenSel=id;saveSoon();var r=C.repos.filter(function(x){return x.id===id;})[0];
+  S.view=r&&statusOf(r).clean&&r.head?"history":"changes";S.file=0;S.cmp=null;S.dir="";S.panel=panel||"work";
+  paint();if(one())setPanel(S.panel);else if(panel==="ship"){try{$("fbShip").scrollIntoView({block:"nearest"});}catch(e){}}
+  layoutSoon();if(r)syncFromCode(r);}
+function keyOf(r){return appOf(r)||iconOf(r);}
+function libEntries(){var lib=libList(),keys=[],own=[],made=[],seen={};
+  lib.forEach(function(m){if(APPS[m.key]&&keys.indexOf(m.key)<0)keys.push(m.key);});
+  try{if(window.IngOffline&&typeof IngOffline.data==="function"&&IngOffline.data())keys.push("offline","offline3");}catch(e){}
+  C.repos.forEach(function(r){var k=keyOf(r);if(k){own.push({k:k,r:r});seen[k]=1;}else made.push({k:null,r:r});});
+  keys.forEach(function(k){if(seen[k])return;own.push({k:k,r:null,m:lib.filter(function(x){return x.key===k;})[0]||null});});
+  var order=["cd","forge","inkwell","lakay","clavis","phaistos","nexus","ingenium","offline","offline3"];  /* 7.65: Clavis after Lakay; 8.36: Phaistos and Nexus after Clavis */
+  own.sort(function(a,b){var x=order.indexOf(a.k),y=order.indexOf(b.k);return (x<0?99:x)-(y<0?99:y)||String(a.r?a.r.name:"").localeCompare(String(b.r?b.r.name:""));});
+  made.sort(function(a,b){return String(a.r.name).localeCompare(String(b.r.name));});
+  return {own:own,made:made};}
+function devs(r){var n=notesOf(r)||{},o=[];if(n.macApp)o.push("Mac");if(n.winApp)o.push("Windows");if(n.apk)o.push("Fire and Android");if(n.ipa)o.push("iPhone and iPad");if(n.webApp||n.onePage)o.push("Web");if(n.kits)o.push("Build kits");return o;}
+function standing(e){var r=e.r;if(!r)return {c:"n",t:/^offline/.test(e.k||"")?"Not made here yet":"In your app library · not in Fabrica yet"};
+  var s=stepOf(r),n=statusOf(r).changes.length;
+  if(s==="change")return {c:"w",t:"Started · nothing kept yet"};
+  if(s==="keep")return {c:"w",t:n+(n===1?" change":" changes")+" not kept yet"};
+  if(s==="test")return {c:"n",t:testedState(r)==="fail"?"Kept · its test found faults":"Kept · not tested yet"};
+  if(s==="ship")return {c:"ok",t:"Kept and tested · ready to ship"};
+  var d=devs(r);return {c:"ok",t:"Kept, tested and made"+(d.length?" for "+d.length+(d.length===1?" kind of device":" kinds of device"):"")};}
+function needs(e){return !!(e.r&&/^(change|keep)$/.test(stepOf(e.r)));}
+function verWord(k){return k==="inkwell"||k==="ingenium"?"Version":"Build";}
+/* an app brought in from the library carries the library's number until a version of its own is tagged */
+function verFor(r){var v=verOf(r);if(v)return v;var k=keyOf(r);if(!k)return "";try{var m=libList().filter(function(x){return x.key===k;})[0];return m&&m.version?verWord(k)+" "+m.version:"";}catch(e){return "";}}
+function libCard(e){var r=e.r,k=e.k,off=/^offline/.test(k||"");
+  var nm=off?"The Offline Project":r?r.name:(APPS[k]?APPS[k].name:k),v=r?verFor(r):"";  /* 6.66: its variation is named once, on the line below */
+  var sub=off?(k==="offline"?"All four apps":"Without Inkwell")+(v?" · "+v:""):r?(v?(/^\d/.test(v)&&k?verWord(k)+" ":"")+v:(r.head?"Kept":"New")):(e.m&&e.m.version?verWord(k)+" "+e.m.version:"In your app library");
+  var c=h("div","f-lc");c.setAttribute("role","listitem");c.tabIndex=0;c.setAttribute("aria-label",nm+", "+sub);
+  var sl=h("span","sl");sl.appendChild(sealEl(r?iconOf(r):k,64,r));c.appendChild(sl);
+  var tx=h("div");tx.appendChild(h("div","nm",esc(nm)));tx.appendChild(h("div","vr",esc(sub)));c.appendChild(tx);
+  var st=standing(e),sr=h("div","st");sr.appendChild(h("i",st.c==="ok"?"":st.c));sr.appendChild(document.createTextNode(st.t));c.appendChild(sr);
+  var dv=h("div","dv");(r?devs(r):[]).forEach(function(d){dv.appendChild(h("span",null,esc(d)));});c.appendChild(dv);
+  var ks=h("div","ks");
+  function go2(panel){if(r){if(panel==="work")openPage(r.id);else openApp2(r.id,panel);return;}if(off){try{IngOffline.keep(k==="offline");}catch(x){fail(x);}return;}if(e.m)libBring(e.m,panel==="work"?"page":panel);}
+  ks.appendChild(btn("","Ship",function(ev){ev.stopPropagation();go2("ship");}));
+  ks.appendChild(btn("pri",r?"Open":off?"Make it":"Bring it in",function(ev){ev.stopPropagation();go2("work");}));
+  c.appendChild(ks);
+  c.onclick=function(){go2("work");};c.onkeydown=function(ev){if((ev.key==="Enter"||ev.key===" ")&&ev.target===c){ev.preventDefault();go2("work");}};
+  return c;}
+function paintLib(){var body=$("fbLibBody");if(!body)return;LIBSIG=libSig();var es=libEntries(),q=LIBF.q.trim().toLowerCase();
+  function match(e){var n=(e.r?e.r.name:"")+" "+(e.k&&APPS[e.k]?APPS[e.k].name:"")+(/^offline/.test(e.k||"")?" the offline project":"");return !q||n.toLowerCase().indexOf(q)>=0;}
+  var own=es.own.filter(match),made=es.made.filter(match),all=es.own.concat(es.made),need=all.filter(needs).filter(match);
+  var counts={all:all.length,own:es.own.length,made:es.made.length,need:all.filter(needs).length},names={all:"All",own:"Your own",made:"Made here",need:"Needs you"};
+  [].forEach.call($("fbLibSeg").querySelectorAll("button"),function(b){var f=b.getAttribute("data-l");b.textContent=names[f]+(counts[f]?" "+counts[f]:"");b.setAttribute("aria-selected",f===LIBF.f?"true":"false");b.hidden=f!=="all"&&!counts[f]&&f!==LIBF.f;});
+  body.innerHTML="";
+  function sec(title,line,list){if(!list.length)return;var hd=h("div","f-lib-sec");hd.appendChild(h("b",null,esc(title)));if(line)hd.appendChild(h("span",null,esc(line)));body.appendChild(hd);
+    var g=h("div","f-lib-grid");list.forEach(function(e){g.appendChild(libCard(e));});body.appendChild(g);}
+  if(!all.length){var n=h("div","f-lib-none","<b>No app here yet</b>Start a new one, or bring one in: from your app library, a page, a zip, a git bundle or Code. Each app keeps every version you keep, and nothing leaves this device unless you ship it or send it.");body.appendChild(n);}
+  else if(LIBF.f==="own")sec("Your own apps","",own);
+  else if(LIBF.f==="made")sec("Made here","",made);
+  else if(LIBF.f==="need")sec("Needs you","changes not kept yet, or nothing kept so far",need);
+  else{sec(made.length||own.length?"Your own apps":"","each with its logo, its versions and where it is made for",own);sec("Made here","apps you started or brought in here",made);}
+  if(all.length&&!body.querySelector(".f-lc"))body.appendChild(h("div","f-lib-none","<b>Nothing matches</b>Try another word, or show all your apps."));
+  body.appendChild(h("div","f-lib-learn","<b>Learn as you go.</b> Each app keeps every version you keep, as a repository on GitHub does: you can look back, compare, and return to any one. Nothing leaves this device unless you ship it or send it to GitHub."));}
+/* the app library fills itself a moment after the app opens (modules/r120.js) and grows when a page is kept: the library is drawn again
+   when what it lists changes, while Fabrica shows it */
+var LIBSIG="";function libSig(){try{return libList().map(function(m){return m.key+":"+(m.version||"");}).join(",")+"|"+C.repos.map(function(r){return r.id+":"+(r.head||"");}).join(",");}catch(e){return "";}}
+setInterval(function(){try{var pg=$("page-fabrica");if(!S.home||!$("fb")||!pg||!pg.classList.contains("active"))return;var sg=libSig();if(sg!==LIBSIG){LIBSIG=sg;paintLib();thumbs();}}catch(e){}},4000);
+
+/* ---------- 6.61 · each app's own page (her approved preview of 8 November 2026) ----------
+   Open on a card of the library shows it: the apps down the left, the app's seal and name with Run it and Ship, its tabs, and three
+   boxes: where it stands, the next step, and how it was built (its folder on the Folders page). Changes, Versions, Plans and Ship lead
+   into the three panels, which stay as they were; "‹ Back to the work" goes there too. */
+function openPage(id){FBS().sel=id;S.home=false;S.appPg=id;S.seenSel=id;saveSoon();paint();try{$("fbAppPg").scrollTop=0;}catch(e){}}
+function folderOf(r){try{var n=String(r.name||"").toLowerCase(),k=keyOf(r),an=k&&APPS[k]?APPS[k].name.toLowerCase():"";
+    return (window.IngFolders&&typeof IngFolders.folders==="function"?IngFolders.folders():[]).filter(function(p){var pn=String(p.name||"").toLowerCase();return pn===n||(an&&pn===an);})[0]||null;}catch(e){return null;}}
+function nextStep(r){var s=stepOf(r),n=statusOf(r).changes.length;
+  if(s==="change")return {big:"Its first page",t:"Nothing is kept yet. Give it a first page in Code or Chat, or bring its files in.",k:"Open it in Code",fn:function(){openInCode(r);}};
+  if(s==="keep")return {big:n+(n===1?" change":" changes")+" to keep",t:"Look at what changed, then keep it as a new version: every version stays, and any can come back.",k:"See the changes",fn:function(){S.view="changes";openApp2(r.id,"work");}};
+  if(s==="test")return {big:"Test this version",t:testedState(r)==="fail"?"The last test found faults: open the changes, fix them, keep, and test again.":"Kept, not tested yet. The test reads the page, finds every file it names, runs it, and checks its number moved forward.",k:"Test it now",fn:function(){openApp2(r.id,"ship");setTimeout(function(){try{testNow();}catch(e){}},300);}};
+  if(s==="ship")return {big:"Ready to ship",t:"Tested. Make it for your devices: a Mac app, a Windows installer, the Fire tablet, iPhone and iPad, the web, or build kits.",k:"Ship it",fn:function(){openApp2(r.id,"ship");}};
+  return {big:"Shipped",t:"This version is made for your devices. A change in Code or Chat starts the next one.",k:"Open it in Code",fn:function(){openInCode(r);}};}
+function paintAppPg(){var pg=$("fbAppPg");if(!pg)return;var r=C.repos.filter(function(x){return x.id===S.appPg;})[0];pg.innerHTML="";if(!r)return;
+  var rail=h("nav","f-rail");rail.setAttribute("aria-label","Your apps");
+  C.repos.forEach(function(x){var b=h("button");b.type="button";if(x.id===r.id)b.setAttribute("aria-current","true");b.appendChild(sealEl(iconOf(x),34,x));
+    var t=h("span",null,esc(x.name));var v=verFor(x);t.appendChild(h("small",null,esc(v||(x.head?"Kept":"New"))));b.appendChild(t);b.onclick=function(){openPage(x.id);};rail.appendChild(b);});
+  pg.appendChild(rail);
+  var main=h("div");pg.appendChild(main);
+  var hero=h("div","f-hero");hero.appendChild(sealEl(iconOf(r),96,r));var tx=h("div");tx.appendChild(h("div","nm",esc(r.name)));
+  var st=standing({r:r,k:keyOf(r)}),v=verFor(r),d=devs(r);tx.appendChild(h("div","vr",esc([v,st.t,d.length?"made for "+d.join(", "):""].filter(Boolean).join(" · "))));hero.appendChild(tx);
+  var ks=h("div","ks");ks.appendChild(btn("","Run it",function(){FBS().sel=r.id;run();}));ks.appendChild(btn("pri","Ship",function(){openApp2(r.id,"ship");}));hero.appendChild(ks);main.appendChild(hero);
+  var tabs=h("div","f-seg");tabs.setAttribute("role","tablist");tabs.setAttribute("aria-label","This app");tabs.appendChild(h("span","f-thumb"));
+  [["over","Overview"],["changes","Changes"],["history","Versions"],["ideas","Plans"],["ship","Ship"],["built","How it was built"]].forEach(function(t){var b=h("button",null,esc(t[1]));b.type="button";b.setAttribute("role","tab");b.setAttribute("aria-selected",t[0]==="over"?"true":"false");
+    b.onclick=function(){if(t[0]==="over")return;if(t[0]==="ship"){openApp2(r.id,"ship");return;}if(t[0]==="built"){openNotes(r);return;}S.view=t[0];openApp2(r.id,"work");S.view=t[0];paintWork();thumbs();};tabs.appendChild(b);});
+  main.appendChild(tabs);
+  var three=h("div","f-three");main.appendChild(three);
+  function box(head,big,text,key,fn,pri){var b=h("div","f-box");b.appendChild(h("h4",null,esc(head)));b.appendChild(h("div","big",esc(big)));b.appendChild(h("p",null,esc(text)));if(key)b.appendChild(btn(pri?"pri sm":"sm",key,fn));three.appendChild(b);}
+  var n=notesOf(r)||{},t=n.test,ch=t&&t.checks?t.checks.filter(function(c){return c.state==="ok";}).length+" of "+t.checks.length+" checks passed":"not tested yet";
+  box("Where it stands",st.t.split(" · ")[0],(r.head?"Kept"+(v?" as "+v:"")+"; "+ch+".":"Nothing is kept yet.")+(d.length?" Made for "+d.join(", ")+".":""),null);
+  var nx=nextStep(r);box("Next",nx.big,nx.t,nx.k,nx.fn,true);
+  var f=folderOf(r);box("How it was built",f?"Its folder":"Its build notes",f?"Its folder on the Folders page keeps how you work on it, where you left off, its decisions and its conversations.":"Its notes are not filed yet: each app's parts, the way you work on it and its decisions, kept on the Folders page and searchable from the chat.",f?"Open its folder":"Open Folders",function(){openNotes(r);});}
+function openNotes(r){var f=folderOf(r);try{if(f){var s=state;if(!s.folders||typeof s.folders!=="object")s.folders={how:"",ui:{}};if(!s.folders.ui)s.folders.ui={};s.folders.ui.open=f.id;saveSoon();}}catch(e){}
+  go("folders");try{if(window.IngFolders&&IngFolders.paint)IngFolders.paint();}catch(e){}if(!f)toast("No folder for "+r.name+" yet: make one on the Folders page, and its notes stay with it.");}
+function libBring(m,panel){var k=m.key,nm=(APPS[k]?APPS[k].name:(m.title||k))+(m.version?" "+m.version:"");busy("Bringing "+nm+" in…");
+  return Promise.resolve().then(function(){return libText(k);}).then(function(text){if(!text)throw new Error("its copy could not be read");
+      var page=(m.title&&/\.html?$/i.test(m.title))?m.title.split("/").pop():(m.name&&/\.html?$/i.test(m.name))?m.name.split("/").pop():(APPS[k]?APPS[k].name.replace(/\s+/g,"_"):String(m.title||k).replace(/\s+/g,"_"))+".html";
+      return IngRepo.fromFiles([{path:page,data:text}],{name:APPS[k]?APPS[k].name:(m.title||k),app:APPS[k]?k:null,msg:"Brought in from "+nm+" (your app library)"});})
+    .then(function(x){C.diff={};C.files={};C.log={};return refresh().then(function(){return x;});})
+    .then(function(x){unbusy();if(panel==="page")openPage(x.id);else openApp2(x.id,panel||"work");toast(nm+" is here, with a first version.");},function(e){unbusy();fail(e);});}
+/* a new app's first files: a page with its title and colour, its manifest, its icon (the seal it wears) and an offline copy */
+/* 6.74 (modules/r265.js): with a picture of her own, the logo (her picture on a disc of its colour, 512 pixels, PNG) is the page's icon,
+   written into the page itself (the installers read a picture written there, modules/r136.js iconSource) and kept beside it as icon.png */
+function starterFiles(name,col,img){var pic=/^data:image\/png;base64,/.test(img||"")?img:null,ic=pic?"icon.png":"icon.svg",ch=(String(name).trim().charAt(0)||"A").toUpperCase(),xe=function(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");};
+  var html='<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>'+xe(name)+'</title>\n<meta name="theme-color" content="'+col+'">\n<link rel="manifest" href="manifest.webmanifest">\n'+(pic?'<link rel="icon" type="image/png" sizes="512x512" href="'+pic+'">\n<link rel="apple-touch-icon" href="icon.png">\n':'<link rel="icon" href="icon.svg" type="image/svg+xml">\n')+
+    '<style>\n  :root{--c:'+col+'}\n  body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:#221a2e;background:#f7f5fa;display:grid;place-items:center;min-height:100vh}\n  main{max-width:34rem;padding:2rem;text-align:center}\n  h1{font-family:Georgia,serif;font-weight:600;margin:.6rem 0 .3rem;color:var(--c)}\n  p{margin:0;color:#4a4358}\n</style>\n</head>\n<body>\n<main>\n  <img src="'+ic+'" alt="" width="96" height="96">\n  <h1>'+xe(name)+'</h1>\n  <p>This is the first page of '+xe(name)+'. Describe what it should do in Chat or Code: every change is kept in Fabrica.</p>\n</main>\n'+
+    '<script>\n  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) { navigator.serviceWorker.register("sw.js").catch(function () {}); }\n</'+'script>\n</body>\n</html>\n';
+  var man=JSON.stringify({name:String(name),short_name:String(name).slice(0,12),start_url:"./index.html",display:"standalone",background_color:"#f7f5fa",theme_color:col,icons:[pic?{src:"icon.png",sizes:"512x512",type:"image/png"}:{src:"icon.svg",sizes:"any",type:"image/svg+xml"}]},null,2)+"\n";
+  var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><circle cx="256" cy="256" r="240" fill="'+col+'"/><text x="256" y="256" dy=".35em" text-anchor="middle" font-family="Georgia, serif" font-size="260" fill="#ffffff">'+xe(ch)+'</text></svg>\n';
+  var sw='const CACHE = '+JSON.stringify(String(name)+"-v1")+';\nself.addEventListener("install", (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["./", "./index.html", "./manifest.webmanifest", "./'+ic+'"]))));\nself.addEventListener("fetch", (e) => e.respondWith(caches.match(e.request).then((r) => r || fetch(e.request))));\n';
+  var icon=svg;if(pic){var b=atob(pic.slice(pic.indexOf(",")+1));icon=new Uint8Array(b.length);for(var i=0;i<b.length;i++)icon[i]=b.charCodeAt(i);}
+  return [{path:"index.html",data:html},{path:"manifest.webmanifest",data:man},{path:ic,data:icon},{path:"sw.js",data:sw}];}
+function sheetNew(){var sh=sheet("A new app","Three choices, then Fabrica makes it: its name and logo, how it starts, and it is ready to change, keep and ship."),N={col:MARKC[0],way:"describe"};
+  sh.box.classList.add("wide");
+  var grid=h("div","f-new"),pv=h("div","f-new-prev"),mk=h("span","f-ls mark");mk.style.setProperty("--S","92px");mk.style.setProperty("--mc",N.col);var mch=h("span",null,"A");mk.appendChild(mch);pv.appendChild(mk);
+  pv.appendChild(h("small",null,"Its logo, wherever it shows: here, its app icon, its installer."));grid.appendChild(pv);grid.setAttribute("data-way",N.way);
+  var col=h("div");grid.appendChild(col);
+  col.appendChild(h("label","f-lab","1 · Its name"));var inp=h("input","f-in");inp.type="text";inp.placeholder="Recipe Box, My Notes…";inp.setAttribute("aria-label","The new app's name");col.appendChild(inp);
+  col.appendChild(h("span","f-lab","Its colour")).style.marginTop="12px";var sw=h("div","f-sw");sw.setAttribute("role","group");sw.setAttribute("aria-label","Its colour");
+  MARKC.forEach(function(c,i){var b=h("button");b.type="button";b.style.background=c;b.setAttribute("aria-label","Colour "+(i+1));b.setAttribute("aria-pressed",i===0?"true":"false");
+    b.onclick=function(){N.col=c;mk.style.setProperty("--mc",c);[].forEach.call(sw.querySelectorAll("button"),function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});};sw.appendChild(b);});
+  col.appendChild(sw);
+  col.appendChild(h("span","f-lab","2 · How it starts"));var ways=h("div","f-ways");ways.setAttribute("role","group");ways.setAttribute("aria-label","How it starts");
+  var desc=h("textarea","f-in");desc.placeholder="What should it do? For example: a box for our family recipes, searched by ingredient, a recipe scaled for more people, a card to print.";desc.setAttribute("aria-label","What the app should do");
+  var canCode=typeof ccMakeProject==="function"&&typeof ccNewSession==="function";
+  [["describe","Describe it","A model writes its first page from your words, in Code, and Fabrica keeps every change."],["page","A simple first page","A ready page with its title, its logo as its icon and an offline copy, to fill in later."],
+   ["files","Bring its files in","A page, a zip or a git bundle you already have."],["code","Start in Code","Its first page, open in Code and linked to this app."]].forEach(function(w){
+    if(!canCode&&(w[0]==="describe"||w[0]==="code"))return;
+    var b=h("button","f-way","<b>"+esc(w[1])+"</b>"+esc(w[2]));b.type="button";b.setAttribute("aria-pressed",w[0]===N.way?"true":"false");
+    b.onclick=function(){N.way=w[0];grid.setAttribute("data-way",N.way);[].forEach.call(ways.querySelectorAll(".f-way"),function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});desc.hidden=N.way!=="describe";label();};ways.appendChild(b);});
+  if(!canCode){N.way="page";grid.setAttribute("data-way",N.way);}
+  col.appendChild(ways);col.appendChild(desc);desc.hidden=N.way!=="describe";
+  var foot=h("div","f-new-foot"),note=h("small",null,"3 · Ready: Fabrica keeps its first version and opens it. Nothing leaves this device."),go=btn("pri","Make it",null);foot.appendChild(note);foot.appendChild(go);col.appendChild(foot);
+  sh.box.appendChild(grid);
+  function label(){var v=inp.value.trim();mch.textContent=(v.charAt(0)||"A").toUpperCase();go.textContent=N.way==="files"?(v?"Choose the files for "+v:"Choose its files"):(v?"Make "+v:"Make it");go.disabled=!v&&N.way!=="files";}
+  inp.oninput=label;inp.onkeydown=function(e){if(e.key==="Enter")go.click();};label();
+  go.onclick=function(){var name=inp.value.trim();if(!name&&N.way!=="files"){inp.focus();return;}
+    if(N.way==="describe"&&!desc.value.trim()){desc.focus();toast("Say in a few words what it should do.");return;}
+    go.disabled=true;var L=window.IngNewLogo;
+    Promise.resolve(N.way!=="files"&&L&&typeof L.compose==="function"?L.compose(mk):null).then(function(img){return makeNew(name,N.col,N.way,desc.value.trim(),img);})
+      .then(sh.close,function(e){go.disabled=false;fail(e);});};
+  setTimeout(function(){inp.focus();},60);}
+function makeNew(name,col,way,what,img){
+  if(way==="files")return new Promise(function(res){pickFile(".html,.htm,.zip,.bundle",function(f){importFile(f,null,name||null);res();});setTimeout(res,400);});
+  var files=starterFiles(name,col,img),ch=(name.charAt(0)||"A").toUpperCase();
+  return IngRepo.fromFiles(files,{name:name,msg:"A first page for "+name}).then(function(x){var id=x.id;FBS().marks=FBS().marks||{};FBS().marks[id]={c:col,ch:ch};saveSoon();
+    C.diff={};C.files={};C.log={};
+    if(way==="page")return refresh().then(function(){openApp2(id,"work");toast(name+" is here, with its first page kept. Run it, or change it in Code.");});
+    return ccMakeProject(name,files.map(function(f){return {name:f.path,text:f.data};}),"index.html").then(function(pr){FBS().links[id]=pr.id;saveSoon();return refresh().then(function(){return pr;});}).then(function(pr){
+      S.home=false;FBS().sel=id;S.seenSel=id;saveSoon();go("code");setTimeout(function(){try{ccNewSession(pr);}catch(e){}
+        if(way==="describe"&&what){var ci=$("chatInput");if(ci){ci.value="Make this app's first page, in index.html (its manifest, icon.svg and sw.js are there already; keep them linked): "+what;try{ci.dispatchEvent(new Event("input",{bubbles:true}));}catch(e){}
+          setTimeout(function(){try{sendChat();}catch(e){}},250);}}
+        toast(way==="describe"?name+" is in Code: the model is writing its first page. Fabrica keeps every change.":name+" is open in Code, linked to Fabrica.");},350);});});}
+function sheetBring(into){if(into)return sheetBringOld(into);
+  var sh=sheet("Bring an app in","Choose one. It comes in with its history if it has one; if not, it starts with a first version."),lib=libList();sh.box.classList.add("wide");
+  function tile(sealK,r,title,small,fn){var b=h("button","f-tile");b.type="button";b.appendChild(sealEl(sealK,58,r));b.appendChild(h("b",null,esc(title)));b.appendChild(h("small",null,esc(small)));b.onclick=function(){sh.close();fn();};return b;}
+  var keys=lib.filter(function(m){return APPS[m.key];});
+  if(keys.length){sh.box.appendChild(h("span","f-lab","From your app library"));var g=h("div","f-tiles");
+    keys.forEach(function(m){var here=C.repos.filter(function(r){return keyOf(r)===m.key;})[0],nm=APPS[m.key].name;
+      g.appendChild(tile(m.key,here||null,nm,here?"Here already: open it":(m.version?verWord(m.key)+" "+m.version:"In your app library"),function(){if(here)openApp2(here.id,"work");else libBring(m,"work");}));});
+    sh.box.appendChild(g);}
+  var off=false;try{off=!!(window.IngOffline&&typeof IngOffline.data==="function"&&IngOffline.data());}catch(e){}
+  if(off){sh.box.appendChild(h("span","f-lab","The Offline Project"));var g2=h("div","f-tiles op-bring");
+    g2.appendChild(tile("offline",null,"All four apps","Their demonstrations, never their full versions",function(){IngOffline.keep(true);}));
+    g2.appendChild(tile("offline3",null,"Without Inkwell","The demonstrations of Carpe Diem, The Forge and Ingenium",function(){IngOffline.keep(false);}));
+    var ch=h("button","f-tile");ch.type="button";ch.style.justifyContent="center";ch.appendChild(h("b",null,"See what each room holds"));ch.appendChild(h("small",null,"and its hall, then make it"));ch.onclick=function(){sh.close();IngOffline.open();};g2.appendChild(ch);
+    sh.box.appendChild(g2);}
+  else sh.box.appendChild(h("span","op-bring"));
+  sh.box.appendChild(h("span","f-lab","From something you have"));var rows=h("div","f-rows3");
+  rows.appendChild(opt("⇩","A page or a zip","Its .html, its install kit or its files",function(){sh.close();pickFile(".html,.htm,.zip",function(f){importFile(f);});}));
+  rows.appendChild(opt("⎇","A git bundle","Or a zipped folder with its .git: its whole history comes too",function(){sh.close();pickFile(".bundle,.zip",function(f){importFile(f);});}));
+  var prs=[];try{prs=typeof ccProjects==="function"?ccProjects():[];}catch(e){}
+  rows.appendChild(opt("◇","From Code",prs.length?prs.length+" project"+(prs.length===1?"":"s")+" there":"No app project in Code yet",function(){if(!prs.length){toast("Make an app in Code first; it will show here.");return;}sh.close();sheetProjects(prs);}));
+  sh.box.appendChild(rows);}
 function sheetName(title,lead,fn,ph){var sh=sheet(title,lead),inp=h("input");inp.type="text";inp.placeholder=ph||"";inp.setAttribute("aria-label",title);sh.box.appendChild(inp);
   var end=h("div","end"),ok=btn("pri","Done",function(){var v=inp.value.trim();if(!v){inp.focus();return;}ok.disabled=true;Promise.resolve().then(function(){return fn(v);}).then(sh.close,function(e){ok.disabled=false;fail(e);});});
-  end.appendChild(btn("","Close",sh.close));end.appendChild(ok);sh.box.appendChild(end);inp.onkeydown=function(e){if(e.key==="Enter")ok.click();};setTimeout(function(){inp.focus();},60);}
+  end.appendChild(ok);sh.box.appendChild(end);inp.onkeydown=function(e){if(e.key==="Enter")ok.click();};setTimeout(function(){inp.focus();},60);}
 function pickFile(accept,fn){var i=document.createElement("input");i.type="file";i.accept=accept;i.style.display="none";document.body.appendChild(i);i.onchange=function(){var f=i.files&&i.files[0];i.remove();if(f)fn(f);};i.click();}
-function importFile(file,into){busy("Bringing "+file.name+" in…");file.arrayBuffer().then(function(ab){var u8=new Uint8Array(ab),name=file.name.replace(/\.(zip|bundle|html?)$/i,"");
+/* 7.62: a page or a zip is checked as it comes in (modules/r352.js): one not as it was signed comes in only if she says so */
+function importFile(file,into,want){busy("Bringing "+file.name+" in…");var seen=null;file.arrayBuffer().then(function(ab){var u8=new Uint8Array(ab),name=want||file.name.replace(/\.(zip|bundle|html?)$/i,"");
+    var sign=window.IngAppSign&&IngAppSign.cameIn&&/\.(html?|zip)$/i.test(file.name)?IngAppSign.cameIn(u8,name):Promise.resolve(null);
+    return sign.then(function(x){if(x&&!x.go){var e=new Error("Left out, as you chose: "+name+" is not as it was signed.");e.ingLeft=1;throw e;}seen=x;
+      /* 7.68 (modules/r357.js): a scrambled copy of an app whose version this Fabrica holds: that app opens, as written, and nothing is brought in */
+      if(x&&x.asWritten)return {id:x.asWritten.id};return go2();});
+    function go2(){
     if(/\.html?$/i.test(file.name)){var files=[{path:file.name,data:u8}];if(into)return IngRepo.putMany(into.id,files).then(function(){return {id:into.id};});return IngRepo.fromFiles(files,{name:name,msg:"Brought in from "+file.name});}
     if(into&&u8[0]===0x50&&u8[1]===0x4b){return IngRepo.core.unzipData?Promise.reject(new Error("choose the app's own page to add to an app that is here; a zip comes in as an app of its own")):Promise.reject(new Error("a zip comes in as an app of its own"));}
-    return IngRepo.importAny(u8,{name:name});}).then(function(x){var id=x.id||(x.repo&&x.repo.id)||(x.summary&&x.summary.id);if(id){FBS().sel=id;saveSoon();}S.view="history";C.diff={};C.files={};C.log={};return refresh();}).then(function(){unbusy();paint();toast(file.name+" is here.");},function(e){unbusy();fail(e);});}
+    return IngRepo.importAny(u8,{name:name});}}).then(function(x){var id=x.id||(x.repo&&x.repo.id)||(x.summary&&x.summary.id);if(id){FBS().sel=id;S.home=false;saveSoon();}S.view="history";C.diff={};C.files={};C.log={};return refresh();}).then(function(){unbusy();paint();
+      if(seen&&seen.asWritten){toast(file.name+" is a scrambled copy of "+seen.asWritten.name+", version "+seen.asWritten.commit.slice(0,7)+": your Fabrica holds it as written, and it is open here.");return;}
+      var st=seen&&seen.s&&seen.s.state,mine=typeof ING_EDITION!=="string"||ING_EDITION==="master";
+      toast(file.name+" is here"+(st==="signed"?", signed by "+(mine?"you":"its maker")+" and as it was signed":st==="changed"?", kept though it is not as it was signed":st==="foreign"?", kept though its signature is not the owner's":"")+".");},
+    function(e){unbusy();if(e&&e.ingLeft)toast(e.message);else fail(e);});}
 var busyEl=null;function busy(m){unbusy();busyEl=h("div","f-toast",esc(m));$("fb").appendChild(busyEl);}
 function unbusy(){if(busyEl){busyEl.remove();busyEl=null;}}
 
@@ -895,11 +1298,12 @@ function menuMore(anchor){var r=cur();if(!r){toast("Choose an app on the left fi
   root.appendChild(m);var a=anchor.getBoundingClientRect(),rr=root.getBoundingClientRect();
   m.style.top=Math.round(a.bottom-rr.top+6)+"px";m.style.left=Math.round(Math.max(8,Math.min(a.right-rr.left-m.offsetWidth,rr.width-m.offsetWidth-8)))+"px";
   setTimeout(function(){document.addEventListener("pointerdown",function f(ev){if(!m.contains(ev.target)){m.remove();document.removeEventListener("pointerdown",f,true);}},true);},0);}
-function sheetRemove(r){var sh=sheet("Remove "+r.name+" from Fabrica?","Its versions, ideas, releases and the packages kept here leave this device. The app itself is not touched: its page in your app library, in Code and on your devices stays where it is.");
+function sheetRemove(r){/* 6.86: a repository read from the drive (modules/r280.js) is only forgotten: nothing on the drive is touched */
+  var dk=!!(IngRepo.isDisk&&IngRepo.isDisk(r.id)),sh=dk?sheet("Forget "+r.name+" in Fabrica?","Fabrica stops listing it. Nothing on the drive is touched: the repository stays where it is, every version of it, and Add one from this computer brings it back."):sheet("Remove "+r.name+" from Fabrica?","Its versions, ideas, releases and the packages kept here leave this device. The app itself is not touched: its page in your app library, in Code and on your devices stays where it is.");
   var end=h("div","end");
   end.appendChild(btn("","Save its history first",function(){IngRepo.bundle(r.id).then(function(b){return saveBytes(r.slug+".bundle","application/octet-stream",b).then(function(){toast("Saved: "+r.slug+".bundle. Remove it now, or keep it.");});},fail);}));
   end.appendChild(btn("","Keep it",sh.close));
-  var go2=btn("danger","Remove it",function(){go2.disabled=true;IngRepo.remove(r.id).then(function(){var f=FBS();delete f.links[r.id];if(f.ship)delete f.ship[r.id];delete f.drafts[r.id];if(f.sel===r.id)f.sel=null;saveSoon();return MADE.forget(r.id);})
+  var go2=btn("danger",dk?"Forget it":"Remove it",function(){go2.disabled=true;IngRepo.remove(r.id).then(function(){var f=FBS();delete f.links[r.id];if(f.ship)delete f.ship[r.id];delete f.drafts[r.id];if(f.sel===r.id)f.sel=null;saveSoon();return MADE.forget(r.id);})
       .then(function(){sh.close();C.diff={};C.files={};C.log={};return refresh();}).then(function(){paint();toast(r.name+" is no longer in Fabrica.");},function(e){go2.disabled=false;fail(e);});});
   end.appendChild(go2);sh.box.appendChild(end);}
 /* the package: its name, its id, its version, its launcher name, and the key it is signed with */
@@ -920,9 +1324,12 @@ function sheetPackage(r){var P=pkgOf(r),pref=shipPrefs(r),sh=sheet("Package deta
   kr.appendChild(btn("sm","Save this key (.p12)",function(){var id=ks.value||"device";sheetName("A password for the key's file","At least six characters. Keep the file and its password safe: anyone holding both can sign an app that installs over yours.",function(pw){
       return IngApk.keys.save(id,pw).then(function(u8){return saveBytes((id==="device"?"ingenium-device":"ingenium-"+id)+"-signing.p12","application/x-pkcs12",u8);}).then(function(){toast("Saved. keytool and the online builds open it with the password you chose.");});},"");}));
   sh.box.appendChild(kr);
-  var end=h("div","end");end.appendChild(btn("","Close",sh.close));
+  var signRow=window.IngAppSign&&IngAppSign.packageRow?IngAppSign.packageRow(sh.box,r,pref):null;  /* 7.60 (modules/r349.js) */
+  var ownRow=window.IngOwnerOnly&&IngOwnerOnly.packageRow?IngOwnerOnly.packageRow(sh.box,r,pref,signRow):null;  /* 7.63 (modules/r354.js) */
+  var scrRow=window.IngScramble&&IngScramble.packageRow?IngScramble.packageRow(sh.box,r,pref):null;  /* 7.67 (modules/r356.js) */
+  var end=h("div","end");
   end.appendChild(btn("pri","Keep these",function(){var id=fI.value.trim();if(!IngApk.cleanId(id)){fI.focus();toast("“"+id+"” cannot be an id: letters, digits and dots, such as com.yannieforest.myapp.");return;}
-    pref.title=fT.value.trim()||r.name;pref.id=id;pref.version=fV.value.trim();pref.alias=fA.value.trim();pref.keyId=ks.value||"device";saveSoon();sh.close();paintShip();toast("Kept. The next APK and IPA carry them.");}));
+    pref.title=fT.value.trim()||r.name;pref.id=id;pref.version=fV.value.trim();pref.alias=fA.value.trim();pref.keyId=ks.value||"device";if(signRow)pref.sign=signRow.on();if(ownRow){pref.ownerOnly=ownRow.on();if(pref.ownerOnly)pref.sign=true;}if(scrRow&&!scrRow.fixed)pref.scramble=scrRow.on();saveSoon();sh.close();paintShip();toast("Kept. The next APK and IPA carry them.");}));
   sh.box.appendChild(end);}
 /* the app's files, written here: any text file, saved as a change to keep (The Forge's file editor, in Ingenium) */
 var BIN=/\.(png|jpe?g|gif|webp|ico|woff2?|ttf|otf|pdf|zip|gz|wasm|mp3|mp4|m4a|ogg|wav|webm|avif|jks|keystore|p12|apk|ipa)$/i;
@@ -950,7 +1357,7 @@ function sheetEdit(r,texts,path,report){var sh=sheet("Edit "+r.name,null);sh.box
   saveBtn.id="fbEdSave";
   end.appendChild(btn("quiet","Take it away",function(){if(!window.confirm("Take "+path+" away? It goes when you keep the next version; the history keeps it."))return;IngRepo.del(r.id,path).then(function(){sh.close();C.diff={};C.files={};toast(path+" is taken away, as a change to keep.");return refresh();}).then(function(){S.view="changes";paint();},fail);}));
   end.appendChild(btn("quiet","Rename",function(){sheetName("A new name for "+path,"Its new path in the app.",function(p){p=String(p).replace(/^\/+/,"");if(!p||p===path)return;return IngRepo.move(r.id,path,p).then(function(){sh.close();C.diff={};C.files={};toast(path+" is now "+p+", as a change to keep.");return refresh();}).then(function(){S.view="changes";paint();});});}));
-  end.appendChild(btn("","Close",function(){if(dirty&&!window.confirm("Close without saving your change to "+path+"?"))return;sh.close();}));end.appendChild(saveBtn);sh.box.appendChild(end);
+  var close0=sh.close;sh.close=function(){if(dirty&&!window.confirm("Close without saving your change to "+path+"?"))return;close0();};end.appendChild(saveBtn);sh.box.appendChild(end);
   ta.addEventListener("keydown",function(e){if((e.ctrlKey||e.metaKey)&&(e.key==="s"||e.key==="S")){e.preventDefault();e.stopPropagation();saveBtn.click();return;}
     if(e.key==="Tab"&&!e.shiftKey&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();var s0=ta.selectionStart,e0=ta.selectionEnd;ta.value=ta.value.slice(0,s0)+"  "+ta.value.slice(e0);ta.selectionStart=ta.selectionEnd=s0+2;ta.oninput();}});
   load(path);setTimeout(function(){try{ta.focus();}catch(e){}},80);}
@@ -984,20 +1391,42 @@ function paintReleases(r,w,f){if(!r.head){w.appendChild(h("div","f-empty","<b>No
 /* ---------- Code and Fabrica keep the same files ---------- */
 function projFor(r){var id=FBS().links[r.id];if(!id)return null;try{return (state.projects||[]).filter(function(p){return p.id===id;})[0]||null;}catch(e){return null;}}
 function isText(path,u8){if(/\.(png|jpe?g|gif|webp|ico|woff2?|ttf|otf|pdf|zip|gz|wasm|mp3|mp4|m4a|ogg|wav|webm|avif|jks|keystore|p12)$/i.test(path))return false;var n=Math.min(u8.length,4096);for(var i=0;i<n;i++)if(u8[i]===0)return false;return true;}
+/* 7.34: Code reads only what changed. Each file in Fabrica has its fingerprint (its git object id, from IngRepo.files); the fingerprints
+   last given to Code are kept (state.fabrica.codeOids[app]), so opening an app again reads only the files whose fingerprint changed since,
+   or that Code no longer has; a file Code could not take (a picture, or a file too large) is remembered as such ("~" before its
+   fingerprint) and not read again until it changes. The first opening reads every file, as before. Her words: Code reading only an app's
+   changed files (the workshop's open ends, 7.27). */
+function codeOids(){var F=FBS();if(!F.codeOids||typeof F.codeOids!=="object")F.codeOids={};return F.codeOids;}
+function blobOid(text){var te=new TextEncoder(),b=te.encode(text),h=te.encode("blob "+b.length+"\0"),u=new Uint8Array(h.length+b.length);u.set(h,0);u.set(b,h.length);return Promise.resolve(IngRepo.core.sha1(u));}
 function openInCode(r,path){if(typeof ccMakeProject!=="function"||typeof ccNewSession!=="function"){toast("Code is not in this build.");return;}
-  busy("Opening "+r.name+" in Code…");var pr=projFor(r);
-  IngRepo.files(r.id).then(function(list){var td=new TextDecoder(),chain=Promise.resolve(),files=[];
-    list.forEach(function(f){chain=chain.then(function(){return IngRepo.read(r.id,f.path).then(function(b){if(b&&isText(f.path,b)&&b.length<(window.ingFabMB?window.ingFabMB.text:40)*1048576)files.push({name:f.path,text:td.decode(b)});});});});
-    return chain.then(function(){return files;});}).then(function(files){
-    if(!pr){var main=path||(files.filter(function(f){return /\.html?$/i.test(f.name)&&f.name.indexOf("/")<0;})[0]||files[0]||{}).name||"";return ccMakeProject(r.name,files,main).then(function(p){FBS().links[r.id]=p.id;saveSoon();return p;});}
-    return ccLoadAll(pr).then(function(){var have={};(pr.files||[]).forEach(function(f){have[f.name]=f;});var q=Promise.resolve();
-      files.forEach(function(f){var x=have[f.name];if(x){if(x.text!==f.text)q=q.then(function(){return ccPut(x,f.text);});}else{var nf={name:f.name,ref:null,size:0};pr.files.push(nf);q=q.then(function(){return ccPut(nf,f.text);});}});
-      if(path&&have[path])pr.main=path;return q.then(function(){return pr;});});}).then(function(p){unbusy();FBS().linksBack=FBS().linksBack||{};FBS().linksBack[p.id]=r.id;saveSoon();ccNewSession(p);go("code");},function(e){unbusy();fail(e);});}
-/* what Code changed comes back here as changes to keep */
+  busy("Opening "+r.name+" in Code…");var pr=projFor(r),known=pr?(codeOids()[r.id]||null):null,td=new TextDecoder(),lim=(window.ingFabMB?window.ingFabMB.text:40)*1048576;
+  Promise.all([IngRepo.files(r.id),pr?ccLoadAll(pr):null]).then(function(res){var list=res[0]||[],have={};if(pr)(pr.files||[]).forEach(function(f){have[f.name]=f;});
+    var need=list.filter(function(f){if(!known)return true;var k=known[f.path];if(k==="~"+f.oid)return false;return k!==f.oid||!have[f.path];});
+    var chain=Promise.resolve(),files=[],skip={};
+    need.forEach(function(f){chain=chain.then(function(){return IngRepo.read(r.id,f.path).then(function(b){if(b&&isText(f.path,b)&&b.length<lim)files.push({name:f.path,text:td.decode(b)});else skip[f.path]=1;});});});
+    return chain.then(function(){var m={};list.forEach(function(f){m[f.path]=(skip[f.path]||(known&&known[f.path]==="~"+f.oid))?"~"+f.oid:f.oid;});
+      try{window.__fbCodeRead={app:r.id,files:list.length,read:need.length};}catch(e){}
+      return {files:files,have:have,oids:m};});}).then(function(o){var files=o.files;
+    if(!pr){var main=path||(files.filter(function(f){return /\.html?$/i.test(f.name)&&f.name.indexOf("/")<0;})[0]||files[0]||{}).name||"";return ccMakeProject(r.name,files,main).then(function(p){FBS().links[r.id]=p.id;codeOids()[r.id]=o.oids;saveSoon();return p;});}
+    var have=o.have,q=Promise.resolve();
+    files.forEach(function(f){var x=have[f.name];if(x){if(x.text!==f.text)q=q.then(function(){return ccPut(x,f.text);});}else{var nf={name:f.name,ref:null,size:0};pr.files.push(nf);q=q.then(function(){return ccPut(nf,f.text);});}});
+    if(path&&have[path])pr.main=path;return q.then(function(){codeOids()[r.id]=o.oids;return pr;});}).then(function(p){unbusy();FBS().linksBack=FBS().linksBack||{};FBS().linksBack[p.id]=r.id;saveSoon();ccNewSession(p);go("code");},function(e){unbusy();fail(e);});}
+/* what Code changed comes back here as changes to keep. 7.34: each of Code's files is compared by its fingerprint with Fabrica's, so only a
+   file whose fingerprint differs is read from Fabrica (and compared word for word, as before, so that a file Code only decoded, such as
+   one with a byte-order mark, is not counted as changed); and a file Code has not changed since it was given it does not come back over
+   a newer one in Fabrica */
 function syncFromCode(r){var pr=r&&projFor(r);if(!pr||typeof ccLoadAll!=="function")return Promise.resolve(false);
-  return ccLoadAll(pr).then(function(){var fs=(pr.files||[]).filter(function(f){return typeof f.text==="string";}),q=Promise.resolve(),puts=[];
-    fs.forEach(function(f){q=q.then(function(){return IngRepo.readText(r.id,f.name).then(function(t){if(t!==f.text)puts.push({path:f.name,data:f.text});});});});
-    return q.then(function(){if(!puts.length)return false;return IngRepo.putMany(r.id,puts).then(function(){C.diff={};C.files={};return true;});});}).then(function(changed){
+  return Promise.all([ccLoadAll(pr),IngRepo.files(r.id)]).then(function(res){var oid={};(res[1]||[]).forEach(function(f){oid[f.path]=f.oid;});
+    var fs=(pr.files||[]).filter(function(f){return typeof f.text==="string";}),q=Promise.resolve(),puts=[],same={};
+    var k=codeOids()[r.id]||null;
+    fs.forEach(function(f){q=q.then(function(){return blobOid(f.text).then(function(o){if(oid[f.name]&&o===oid[f.name]){same[f.name]=o;return;}
+      /* Code's copy is still the one Fabrica gave it: Code did not change it, Fabrica did since (a version kept from Chat, Fabrica's own
+         editor); Fabrica's is kept, and Code is given it when the app is opened there again. Before 7.34 Code's older copy was taken back
+         over Fabrica's newer one. */
+      if(k&&k[f.name]===o)return;
+      return IngRepo.readText(r.id,f.name).then(function(t){if(t!==f.text)puts.push({path:f.name,data:f.text,oid:o});});});});});
+    return q.then(function(){if(!puts.length)return false;return IngRepo.putMany(r.id,puts.map(function(x){return {path:x.path,data:x.data};})).then(function(){
+      var k=codeOids()[r.id];if(k)puts.forEach(function(x){k[x.path]=x.oid;});C.diff={};C.files={};return true;});});}).then(function(changed){
       /* what came back from Code is shown at once, as changes to keep */
       if(changed)return refresh().then(function(){if(cur()&&cur().id===r.id&&S.view!=="changes"){S.view="changes";S.cmp=null;S.file=0;}paint();return true;});return false;}).catch(function(){return false;});}
 
@@ -1012,17 +1441,23 @@ function install(){if($("page-fabrica"))return;
 function render(){if(!$("fb")){build();}refresh().then(function(){paint();layoutSoon();var r=cur();if(r)syncFromCode(r);},function(e){paint();fail(e);});}
 install();
 try{var og=go;go=function(p){var r=og.apply(this,arguments);try{document.body.classList.toggle("fb-on",p==="fabrica");/* R123: on a narrow screen Fabrica always opens on Your apps (the owner's word); choosing an app moves to its work */
-    if(p==="fabrica"){S.panel="apps";if(one())setPanel("apps");render();setTimeout(fit,120);}}catch(e){try{console.error("R112",e);}catch(_){}}return r;};window.go=go;}catch(e){}
+    if(p==="fabrica"){S.panel="apps";if(one())setPanel("apps");S.home=false;S.seenSel=FBS().sel;render();setTimeout(fit,120);}}catch(e){try{console.error("R112",e);}catch(_){}}return r;};window.go=go;}catch(e){}
 window.addEventListener("resize",function(){if($("fb"))layoutSoon();});
+/* 8.69: a new language gives the keys new widths (lang/lingua.js says so with the event ing-lang): the thumbs follow at once */
+window.addEventListener("ing-lang",function(){if($("fb"))layoutSoon();});
 try{new MutationObserver(function(){if($("fb")&&$("page-fabrica").classList.contains("active"))paint();}).observe(document.body,{attributes:true,attributeFilter:["data-theme"]});}catch(e){}
 /* the engine's author line: her name on every version */
 try{var nm=(state&&state.profile&&state.profile.name)||(state&&state.userName)||"";if(nm)IngRepo.setAuthor({name:nm});}catch(e){}
 try{if($("page-fabrica").classList.contains("active")){document.body.classList.add("fb-on");render();}}catch(e){}
-window.fbRender=render;window.fbSync=syncFromCode;
+window.fbRender=render;window.fbSync=syncFromCode;window.fbOpenInCode=openInCode;/* 7.27: Code's From Fabrica opens an app as Fabrica does (modules/r312.js) */
 /* 6.1 · what R140 (GitHub's own views) works with */
 window.fbHubHost={S:S,C:C,cur:cur,FBS:FBS,saveSoon:saveSoon,h:h,esc:esc,btn:btn,kb:kb,when:when,toast:toast,fail:fail,sheet:sheet,sheetName:sheetName,busy:busy,unbusy:unbusy,
   refresh:refresh,paint:paint,paintWork:paintWork,thumbs:thumbs,diffList:diffList,openEditor:openEditor,saveBytes:saveBytes,mimeOf:mimeOf,notesOf:notesOf,statusOf:statusOf,setPanel:setPanel,one:one,
-  pkgOf:pkgOf,appOf:appOf,sealEl:sealEl,draftMessage:draftMessage};
+  pkgOf:pkgOf,appOf:appOf,sealEl:sealEl,iconOf:iconOf,draftMessage:draftMessage,
+  /* 7.08: what Releases for every device (modules/r298.js) makes and keeps with */
+  makeOne:makeOne,targetHere:targetHere,TARGETS:TARGETS,headTag:headTag,keepMade:keepMade,stepOf:stepOf,
+  /* 6.61: the library page and the three panels (the tests, and the parts that open an app) */
+  closeX:closeX,openWork:function(id){if(id)FBS().sel=id;S.home=false;S.seenSel=FBS().sel;paint();},openApp:openApp2,openLibrary:goHome,openPage:openPage,paintLib:paintLib};
 /* R114: Code opened on an app, with something to say once it is open */
 window.fbOpenInCode=function(r,path,after){openInCode(r,path);if(after)setTimeout(after,900);};
 })();

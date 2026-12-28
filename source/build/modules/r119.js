@@ -95,7 +95,7 @@ function quiet(){try{if(window.IngSupport&&!IngSupport.sc.on("inbox"))return tru
   try{if(window.IngQuiet&&IngQuiet.isOpen())return true;}catch(e){}/* R154: the shared quiet screen */
   var q=$("quietScreen");return !!(q&&!q.hidden);}
 
-var TC=ThoughtCloud.create({app:"ingenium",prefix:"ing_tc_",fab:function(){return $("fabPark");},list:list,save:function(){try{saveState();}catch(e){}},
+var TC=ThoughtCloud.create({app:"ingenium",lang:function(){try{return window.IngLang&&IngLang.lang()==="fr"?"fr":"en";}catch(e){return "en";}},prefix:"ing_tc_",fab:function(){return $("fabPark");},list:list,save:function(){try{saveState();}catch(e){}},
   uid:function(){try{return uid();}catch(e){return "t"+Date.now().toString(36);}},toast:toast,
   night:function(){return document.body.getAttribute("data-theme")==="night";},calm:calm,quiet:quiet,places:PLACES,suggest:suggest,onChange:refresh,
   placeholder:"A thought, a task, a worry: let it go"});
@@ -115,7 +115,7 @@ function quietKey(){var q=$("quietScreen");if(!q||q.querySelector(".qs-cap"))ret
 /* the words about the 💭, across the guide and the tour */
 function words(){try{ING_TOUR.forEach(function(s){
     if(s.sub==="Parked thoughts"||s.sub==="The Inbox"){s.sub="The Inbox";s.t="💭 The Inbox";s.b="When a thought arrives in the middle of work, catch it and let it go: press Ctrl and the full stop anywhere in the app, or the 💭 at the side, and a little cloud pops up for it. Keep sends it into the Inbox; − puts it away with the 💭, which shows a number like the bell's and reminds you later. In the Inbox each thought is filed under a part of your life (academic, professional, creative, personal), can ask to come back at a time, and goes where it belongs: to a note, to Tabula, into steps, to the chat, to a reminder, or done.";}
-    if(/Park, quiet, and out of the way|Catch, quiet, and out of the way/.test(s.t||"")){s.t="💭 Catch, quiet, and out of the way";s.b="The thought bubble catches a stray thought (Ctrl and the full stop do the same from anywhere) and its number counts what waits; the leaf opens the quiet screen. The small arrow above them lays all the side buttons down when you want a clearer page, and brings them back.";}});}catch(e){}}
+    if(/Park, quiet, and out of the way|Catch, quiet, and out of the way/.test(s.t||"")){s.t="💭 Catch, quiet, and out of the way";s.b="The thought bubble catches a stray thought (Ctrl and the full stop do the same from anywhere) and its number counts what waits; the dove opens the quiet screen. The small arrow above them lays all the side buttons down when you want a clearer page, and brings them back.";}});}catch(e){}}
 function framesCatch(){[].slice.call(document.querySelectorAll("iframe")).forEach(function(f){try{if(f.contentDocument&&f.contentDocument.body)TC.keyCatch(f.contentDocument);}catch(e){}});}
 /* day or night: the moon in light mode, the sun in dark mode (her word, 17 October). The button watches the page's own
    light, so whatever changes it (the button, Display, the system in Auto, a shell), the emoji is never the wrong one */
@@ -124,7 +124,9 @@ function framesCatch(){[].slice.call(document.querySelectorAll("iframe")).forEac
 (function hooks(){var f=$("fabPark");if(f)f.onclick=null;
   if(typeof parkOpen==="function"){parkOpen=function(p){TC.open(p);};window.parkOpen=parkOpen;}
   quietKey();words();framesCatch();TC.wireFab();
-  setInterval(function(){try{framesCatch();TC.wireFab();}catch(e){}},2000);
+  /* 8.87: this look waits while the app rests (IngStill, r324) or is hidden, as 8.83's do (r152, r155); a frame that loads is
+     still caught 50 ms after, by the load listener below, and a touch ends the rest */
+  setInterval(function(){if(document.hidden||(window.IngStill&&IngStill.on()))return;try{framesCatch();TC.wireFab();}catch(e){}},2000);
   if(typeof saveState==="function"&&!saveState.__ingInbox){var _ss=saveState;saveState=function(){var r=_ss.apply(this,arguments);try{TC.badge();}catch(e){}return r;};saveState.__ingInbox=1;window.saveState=saveState;}
   document.addEventListener("load",function(e){if(e.target&&e.target.tagName==="IFRAME")setTimeout(framesCatch,50);},true);
   try{fxRenderPark();}catch(e){}})();

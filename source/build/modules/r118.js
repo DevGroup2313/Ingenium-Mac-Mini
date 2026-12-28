@@ -35,7 +35,7 @@ function night(){return document.body.getAttribute("data-theme")==="night";}
 function prep(which,opts){opts=opts||{};var html=decode("ing-app-"+which);if(!html)return null;var dark=(DARK&&DARK[which])||"";try{html=cdPrep(which,html);}catch(e){}
   /* R123: the app's own Close key shows where Carpe Diem shows it (an app open full width); a floating window has its own
      ✕ instead. A second document is the app's own instance (Carpe Diem's __CD_INSTANCE), kept apart from the first. */
-  var head='<script>'+(opts.close?'':'window.__CD_NOCLOSE=1;')+(opts.inst?'window.__CD_INSTANCE='+(+opts.inst)+';':'')+'window.__APP_LANG__="en";window.__ING_HOST=1;<\/script>';
+  var head='<script>'+(opts.close?'':'window.__CD_NOCLOSE=1;')+(opts.inst?'window.__CD_INSTANCE='+(+opts.inst)+';':'')+'window.__APP_LANG__='+JSON.stringify((function(){try{return window.IngLang&&IngLang.lang()==="fr"?"fr":"en";}catch(e){return "en";}})())+';window.__ING_HOST=1;<\/script>';
   var bridge='<style id="ing-dark">'+dark+'</style><script>(function(){var W='+JSON.stringify(which)+';function ap(d){document.documentElement.classList.toggle("cd-dark",!!d);}'
     +'function post(){try{parent.postMessage({kind:"cd-theme-state",which:W,dark:document.documentElement.classList.contains("cd-dark")},"*");}catch(e){}}'
     +'function init(){ap('+(night()?"true":"false")+');post();}'
@@ -51,9 +51,22 @@ function prep(which,opts){opts=opts||{};var html=decode("ing-app-"+which);if(!ht
      could otherwise run as Ingenium: here no way of turning text into markup can bring in a script, an event attribute,
      a frame or a javascript: address, HTML from the clipboard keeps its formatting only, and a link to another site opens
      in a new window. Without it the app does not open. */
-  var guard="";try{if(window.IngSafe&&IngSafe.src)guard='<script id="ing-safe">'+IngSafe.src+';(function(){var S=ingSafeMake(window);window.IngSafe=S;S.install({sinks:1,clipboard:1,links:1});})();<\/script>';}catch(e){}
+  var guard="";try{if(window.IngSafe&&IngSafe.src)guard='<script id="ing-safe">window.__ingOutViaParent=1;'+IngSafe.src+';(function(){var S=ingSafeMake(window);window.IngSafe=S;S.install({sinks:1,clipboard:1,links:1});})();<\/script>';}catch(e){}
   if(!guard){try{console.warn("Ingenium: the sanitiser is missing, so "+which+" was not opened");}catch(e){}return null;}
-  html=html.replace("<head>",function(){return "<head>"+guard+head;});
+  /* 6.11.1: Ingenium's own dialog in place of the browser's grey alert, confirm and prompt (modules/r216.js, IngDialogShim) */
+  var dlg=window.IngDialogShim?'<script id="ing-dialogs">'+String(window.IngDialogShim).replace(/<\/script/gi,"<\\/script")+'<\/script>':"";
+  /* 8.33 (heat at rest; her words, 4 December 2026: "reduce the heat contribution because it is too close to the limit"): the app's
+     own frequent timers (Tabula keeps seventeen: its night dress read every 350 ms, its pages laid again every 1.5 s, its keys and
+     tags every 1.2 s) ran on at rest, while hidden, and when another page of Ingenium was in front, measured at 3.7 per cent of a
+     core with Tabula open and untouched. The rest (modules/r324.js) marks the frame's document (__ingStill.on); here, second in the
+     frame after the guard, every timer that repeats more often than every ten seconds skips its turn while the frame rests, while
+     the window is hidden, or while the frame is not shown, and takes it again at the first touch. A slower one (the 20-second
+     autosave) runs as before, and nothing the app does on a key, a click or a message waits. */
+  var gate='<script id="ing-rest-gate">(function(){var W=window,D=document,SI=W.setInterval;'
+    +'function still(){try{var s=D.__ingStill,f=W.frameElement;return D.hidden||!!(s&&s.on)||!!(f&&!f.getClientRects().length);}catch(e){return false;}}'
+    +'W.setInterval=function(fn,ms){if(typeof fn!=="function"||!(+ms<10000))return SI.apply(W,arguments);var a=[].slice.call(arguments,2);'
+    +'return SI.call(W,function(){if(still())return;return fn.apply(this,a);},ms);};})();<\/script>';
+  html=html.replace("<head>",function(){return "<head>"+guard+gate+head+dlg;});
   /* Carpe Diem's dress, in the places and the order Carpe Diem gives it */
   try{var items=(INJECT&&INJECT.apps&&INJECT.apps[which])||[],hs="",bs="";items.forEach(function(it){var t=INJECT.texts[it[3]];if(t==null)return;t=String(t).replace(/<\/(script|style)/gi,"<\\/$1");
       var tag=it[0]==="script"?'<script id="'+it[1]+'">'+t+'<\/script>':'<style id="'+it[1]+'">'+t+'</style>';if(it[2]==="head")hs+=tag;else bs+=tag;});
@@ -106,6 +119,10 @@ window.addEventListener("message",function(ev){var d=ev&&ev.data;if(!d||typeof d
   try{if(window.IngDesk&&IngDesk.onMessage(d,ev))return;}catch(e){}
   if(d.kind==="carpe-save"&&d.name){try{var u8=d.bytes instanceof Uint8Array?d.bytes:new Uint8Array(d.bytes||[]);saveFileNative(String(d.name),String(d.mime||"application/octet-stream"),u8);}catch(e){ingToast("The file could not be saved: "+(e&&e.message||e));}return;}
   if(d.kind==="carpe-print"){try{ev.source.postMessage({kind:"carpe-print-reply",ok:false},"*");}catch(e){}return;}
+  /* 8.19: a link to another site pressed inside a carried app (its frame's own guard, safe_html.js, hands it here): it leaves through
+     the computer app, as the page's own links do; one at a time, never more than one in 0.6 seconds, and only an http(s) address */
+  if(d.kind==="ing-open-out"){var ou=String(d.url||"");if(/^https?:\/\//i.test(ou)&&ou.length<8192&&!/[\s"'<>]/.test(ou)){var now=Date.now();
+      if(now-(window.__ingOutLast||0)>600){window.__ingOutLast=now;try{if(!(typeof window.__ingOutTo==="function"&&window.__ingOutTo(ou)))window.open(ou,"_blank","noopener,noreferrer");}catch(e){}}}return;}
   if(d.kind==="carpe-open"){if(d.which==="tabula"||d.which==="abacus")go(d.which);else ingToast((d.which==="slides"?"Imago (slides)":"That app")+" is part of Carpe Diem, not of Ingenium.");return;}
   if(d.kind==="carpe-close"){go("home");return;}
   if(d.kind==="carpe-new-window"){var which=d.which==="abacus"?"abacus":"tabula";try{var w=window.open("","_blank");if(w){w.document.open();w.document.write(prep(which));w.document.close();}}catch(e){}return;}});

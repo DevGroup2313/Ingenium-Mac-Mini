@@ -84,7 +84,7 @@ give(0);
 function seat(){var s=document.getElementById("sc-toast");if(!s||s.__r153)return!!s;s.__r153=1;
   try{new MutationObserver(function(){if(s.classList.contains("show")){var n=document.getElementById("ingToast");if(n)n.style.display="none";}})
     .observe(s,{attributes:true,attributeFilter:["class"]});}catch(e){}return true;}
-(function wait(n){if(!seat()&&n<300)setTimeout(function(){wait(n+1);},500);})(0);
+(function wait(n){if(!seat()&&n<300)(window.IngGate?IngGate.later:setTimeout)(function(){wait(n+1);},500);})(0);
 window.IngReminders={look:LOOK};
 })();
 ;try{window.__ingParts["p74"]="running";}catch(_){}

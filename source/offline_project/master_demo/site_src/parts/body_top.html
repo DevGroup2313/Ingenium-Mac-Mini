@@ -1,0 +1,34 @@
+<div id="opLoading" role="status" aria-live="polite"><div class="opl-in">
+  <img id="oplSeal" alt="" width="118" height="145">
+  <b class="opl-name">The Offline Project</b>
+  <span class="opl-line" id="oplLine">The page is still being painted…</span>
+  <span class="opl-bar"><i></i></span>
+</div></div>
+<script>/* before anything is painted: the visitor's light (Day, Night, or Auto with the device) and language, so the loading page
+   already wears the right look and words */
+(function(){var d=document.documentElement,t="";try{t=localStorage.getItem("op:theme")||"";}catch(e){}
+var dark=t==="dark"||(t!=="light"&&!!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches));
+d.setAttribute("data-theme",dark?"dark":"light");d.setAttribute("data-choice",t||"auto");
+try{var s=dark?/*@@LOADSEALN@@*/"":"";document.getElementById("oplSeal").src=s||/*@@LOADSEAL@@*/"";}catch(e){}
+var fr=false;try{var l=localStorage.getItem("op:lang");fr=l?l==="fr":(navigator.language||"").slice(0,2)==="fr";}catch(e){fr=(navigator.language||"").slice(0,2)==="fr";}
+if(fr){document.getElementById("oplLine").textContent="La page est encore en train d\u2019\u00eatre peinte\u2026";document.getElementById("opLoading").setAttribute("lang","fr");}})();</script>
+<div id="app">
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="#" id="markLink" aria-label="The Offline Project, top of the page"><span class="mark" id="markSeal" aria-hidden="true"></span><b>THE OFFLINE PROJECT</b></a>
+  <nav class="nav" id="nav" aria-label="Sections">
+    <a href="#question" data-i18n="navQuestion">The question</a>
+    <a href="#argument" data-i18n="navArgument">The argument</a>
+    <a href="#study" data-i18n="navStudy">The study</a>
+    <a href="#instruments" data-i18n="navInstruments">The instruments</a>
+    <a href="#principles" data-i18n="navPrinciples">Principles</a>
+    <a href="#demonstrations" data-i18n="navDemos">Demonstrations</a>
+  </nav>
+  <div class="minikeys" role="group" aria-label="Author, refresh, language and light">
+    <button type="button" class="key sm" id="refreshKey"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg><span class="word" data-i18n="refreshWord">Refresh</span></button>
+    <button type="button" class="key sm" id="langKey" lang="fr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9s1.3-6.3 3.9-9z"/></svg><span class="lw">Français</span></button>
+    <button type="button" class="key sm themekey" id="themeKey" aria-pressed="false"><svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span class="word" id="themeWord">Night</span></button>
+  </div>
+</div></header>
+<div class="langmenu" id="langMenu" role="listbox" hidden></div>
+
+<main id="main">

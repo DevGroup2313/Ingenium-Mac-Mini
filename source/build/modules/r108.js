@@ -57,6 +57,49 @@ if(typeof lxRender!=="function"||!document.getElementById("page-lector"))return;
 var APPS={cd:{name:"Carpe Diem",abbr:"CD",color:"#1B6B93",fill:"#EAF2F7",sub:"#454549"},forge:{name:"The Forge",abbr:"Forge",color:"#17577A",fill:"#F6F0E2",sub:"#8A6A22"},
   ingenium:{name:"Ingenium",abbr:"Ingenium",color:"#6A3FB5",fill:"#F1ECFA",sub:"#4B3A6E"},inkwell:{name:"Inkwell",abbr:"Inkwell",color:"#1F4F68",fill:"#F4EFE3",sub:"#8A6526"}};
 var ORDER=["cd","forge","ingenium","inkwell"];
+/* 6.42: any app, not only her four. Her words (6 November 2026): "I need for Lector and every other page inside of Ingenium to be able to
+   take other apps ... Lector should be able to read and analyse and process any app inside of Ingenium." modules/r240.js keeps any app's
+   page in the library; here ORDER is her four (in the edition's own order), then every other app kept, by name, and APPS, the papers (PT)
+   and the colours of several apps' sections (OWN) gain each other app in its own colour. The Offline Project's names (all four, a trio, a
+   duo), its crests and the master seal stay hers alone (four, ofFour); a set with another app in it is "two apps together", and so on. */
+var BASE=ORDER.slice(),FOUR=["cd","forge","ingenium","inkwell"];
+/* 7.46, her words (19 November 2026): "If they aren't me then Ingenium or any of them should [not] show up". Another person's profile on
+   her master copy is the full edition (R331), so Lector lists no app of hers there, as the full edition's own page does (build/editions.py):
+   only the apps that person adds (modules/r240.js, modules/r336.js) */
+if(window.__ingGuest){ORDER.length=0;BASE.length=0;}
+function four(a){a=a||[];return a.length===4&&FOUR.every(function(k){return a.indexOf(k)>=0;});}
+function ofFour(a){return (a||[]).every(function(k){return FOUR.indexOf(k)>=0;});}
+/* 8.39: the Offline Project's apps in a set, and the apps beside them. Her words (7 December 2026): "I am still having some issues with
+   the Lector page. It still stacks up my apps together with their individual logos instead of the unified "The Offline Project" shield
+   logo." Found: a set with any app beside her four (Lakay, Clavis, Phaistos, Nexus or an app of her own) lost its crest, as the crest
+   (modules/r140.js) is drawn for her four alone, and every app of the set was then shown by its own logo, one beside another: on the
+   brief, the list of documents, the paper, the PDF and the Word file. Now the Offline Project's apps in any set wear their crest (the
+   duo's, the shield of three or the master seal), and each other app stands beside it with its own logo (opOf, restOf). */
+function opOf(a){return sorted(a).filter(function(k){return FOUR.indexOf(k)>=0;});}
+function restOf(a){return sorted(a).filter(function(k){return FOUR.indexOf(k)<0;});}
+function nightSrc(k){var n=ING_SEALS&&ING_SEALS[k+"N"];return n&&n.b64?"data:image/png;base64,"+n.b64:flatSrc(k);}
+function tint(hex,f){try{return window.libShade?libShade(hex,f):hex;}catch(e){return hex;}}
+function hexa(hex,a){var n=parseInt(String(hex).slice(1),16);if(isNaN(n))return hex;return "rgba("+(n>>16&255)+","+(n>>8&255)+","+(n&255)+","+a+")";}
+function themeFor(c){var d=tint(c,-.3),dd=tint(c,-.5),l=tint(c,.9),ll=tint(c,.95),n1=tint(c,.45),n2=tint(c,.62);
+  return {body:TIMES,disp:IOWAN,caps:SANS,h2:TIMES,fs:15,h1:26,h1w:600,h1ls:".03em",capsw:700,capsls:".2em",capsfs:10.5,h2w:700,h2ls:"0",h2fs:16,
+    day:{desk:"#f1eff4",bg:"#ffffff",tex:"none",ink:"#1e1a24",ink2:"#4a4552",acc:c,title:d,sub:d,gold:"#b88a3a",caps:c,tint:l,hair:"rgba(30,24,40,.12)",line:hexa(c,.28),rule:d,code:ll,fill:"#8a6526",chk:"#b0302f",frame:"transparent",qbg:ll,qink:dd},
+    night:{desk:"#111015",bg:"#1d1b22",tex:"none",ink:"#ece9f1",ink2:"#bdb6c8",acc:n1,title:n2,sub:n1,gold:"#d8b46a",caps:n1,tint:hexa(n1,.10),hair:"rgba(255,255,255,.12)",line:hexa(n1,.3),rule:hexa(n1,.5),code:"rgba(255,255,255,.05)",fill:"#e0be78",chk:"#f08f8f",frame:"transparent",qbg:hexa(n1,.08),qink:tint(c,.78)}};}
+function syncApps(){var others=[];try{others=typeof window.libOtherKeys==="function"?libOtherKeys():[];}catch(e){others=[];}
+  /* 6.43, her words: "I don't want two new Offline project seal logo added to the Lector page, instead I want for when I select all 4
+     apps of the Offline Project the master shield seal of the app appears and when I select only apps the master shield of the Offline
+     Project still appears with three quadrants of the selected 3 apps and so forth. I don't want them to look like duplicates and also
+     that way, the Offline Project inside of the app can always reflect the 4 latest apps that is kept inside of Ingenium instead of an
+     old saved version of older apps versions." So the Offline Project has no tile of its own here (6.42 gave it two, "offline" and
+     "offline3"): choosing two, three or all four of her apps gives the set its crest, the duo's, the shield of three or the master
+     seal (crestKind, setCrest, since 6.1), drawn from the seals of the apps Ingenium keeps now. The library still knows its page
+     (modules/r240.js), for Fabrica and the other pages. */
+  var extra=[];
+  extra.forEach(function(k){if(!APPS[k]){APPS[k]={name:(window.libName?libName(k):k),abbr:"The Offline Project",color:"#8f6b2b",fill:"#f4eedf",sub:"#7a5f2e",offline:true};PT[k]=PT.family;OWN.day[k]="#8f6b2b";OWN.night[k]="#d8b46a";
+    var st0=document.getElementById("l7PaperCss");if(st0)st0.remove();}});
+  ORDER.length=0;BASE.concat(extra,others).forEach(function(k){ORDER.push(k);});var fresh=false;
+  others.forEach(function(k){var c=window.libAppColor?libAppColor(k):"#4a4a8a",n=window.libName?libName(k):k,a=APPS[k];
+    if(!a||a.color!==c||a.name!==n){APPS[k]={name:n,abbr:n,color:c,fill:tint(c,.9),sub:tint(c,-.25),other:true};PT[k]=themeFor(c);OWN.day[k]=c;OWN.night[k]=tint(c,.45);fresh=true;}});
+  if(fresh){var st=document.getElementById("l7PaperCss");if(st)st.remove();}}
 var KINDS=[["dossier","Project dossier","The full account, section by section"],["appendix","Appendix","Measured tables and the evidence"],
   ["portfolio","Portfolio piece","Two pages for your catalogue"],["cover","Cover letter","Fitted to the posting"],["cv","CV entry","Your projects, for your CV"],
   ["functions","Every function","Each app's screens, keys and functions, measured from its own code"]];
@@ -64,10 +107,16 @@ var HOUSE={dossier:"dossier",appendix:"appendix",portfolio:"summary",cover:"cove
 function nm(k){return APPS[k]?APPS[k].name:k;}
 function sorted(a){return ORDER.filter(function(k){return (a||[]).indexOf(k)>=0;});}
 function listNames(ks){var n=ks.map(nm);if(n.length<2)return n[0]||"";if(n.length===2)return n[0]+" and "+n[1];return n.slice(0,-1).join(", ")+" and "+n[n.length-1];}
-function setName(a){a=sorted(a);return a.length===4?"The Offline Project":listNames(a);}
+function setName(a){a=sorted(a);if(four(a))return "The Offline Project";
+  /* 8.39: all four with other apps: "The Offline Project and Clavis", "The Offline Project, Clavis and Nexus" */
+  if(opOf(a).length===4){var n=["The Offline Project"].concat(restOf(a).map(nm));return n.slice(0,-1).join(", ")+" and "+n[n.length-1];}
+  return listNames(a);}
 /* 6.1: the owner's words (20 October 2026): "two apps together is a duo, any trios should be presented as a variation of the offline project" */
-function setKind(a){var n=sorted(a).length;return n===4?"all four":n===3?"a trio of The Offline Project":n===2?"a duo":n===1?"on its own":"";}
-function docLabel(kind,a,purpose){var all=sorted(a).length===4;
+function setKind(a){var n=sorted(a).length,op=opOf(a).length;
+  /* 8.39: the Offline Project's apps under their crest, with other apps beside them */
+  if(op>=2&&op<n)return (op===4?"all four":op===3?"a trio of The Offline Project":"a duo")+", with "+listNames(restOf(a));
+  if(!ofFour(a))return n===1?"on its own":n?n+" apps together":"";return n===4?"all four":n===3?"a trio of The Offline Project":n===2?"a duo":n===1?"on its own":"";}
+function docLabel(kind,a,purpose){var all=four(sorted(a));
   return {dossier:all?"Master project dossier":"Project dossier",appendix:all?"Master appendix":"Appendix",portfolio:"Portfolio piece",
     cover:purpose==="programme"?"Cover letter for the programme":"Cover letter",cv:"CV entry",analysis:"Notes and analysis",functions:all?"Every function, all four apps":"Every function"}[kind]||kind;}
 function sealed(kind){return kind==="dossier"||kind==="appendix"||kind==="portfolio"||kind==="functions";}
@@ -118,7 +167,7 @@ function roman(n){var v=[[1000,"M"],[900,"CM"],[500,"D"],[400,"CD"],[100,"C"],[9
 var LATIN=["IANVARII","FEBRVARII","MARTII","APRILIS","MAII","IVNII","IVLII","AVGVSTI","SEPTEMBRIS","OCTOBRIS","NOVEMBRIS","DECEMBRIS"];
 /* the date as Carpe Diem and The Forge write it on their doors: XVII·OCTOBRIS·MMXXVI */
 function romanDate(d){d=d||new Date();return roman(d.getDate())+"\u00b7"+LATIN[d.getMonth()]+"\u00b7"+roman(d.getFullYear());}
-function themeOf(kind,apps){if(kind==="cover"||kind==="cv")return "neutral";apps=apps||[];if(apps.length>1)return "family";return PT[apps[0]]?apps[0]:"neutral";}
+function themeOf(kind,apps){if(kind==="cover"||kind==="cv")return "neutral";apps=apps||[];if(apps.length>1)return ofFour(apps)?"family":"neutral";return PT[apps[0]]?apps[0]:"neutral";}
 /* the paper's rules, for the page (night follows Ingenium's own switch) or for a saved web page (night follows the reader's device; printed, always day) */
 function paperCss(forPage,dayOnly){var S=forPage?"#lx7 ":"",out=[];
   function vars(v){return "--p-frame:"+v.frame+";--p-qbg:"+v.qbg+";--p-qink:"+v.qink+";--p-desk:"+v.desk+";--p-bg:"+v.bg+";--p-tex:"+v.tex+";--p-ink:"+v.ink+";--p-ink2:"+v.ink2+";--p-acc:"+v.acc+";--p-title:"+v.title+";--p-sub:"+v.sub+";--p-gold:"+v.gold+";--p-caps:"+v.caps+";--p-tint:"+v.tint+";--p-hair:"+v.hair+";--p-line:"+v.line+";--p-rule:"+v.rule+";--p-code:"+v.code+";--p-fill:"+v.fill+";--p-chk:"+v.chk;}
@@ -181,6 +230,51 @@ function paperCss(forPage,dayOnly){var S=forPage?"#lx7 ":"",out=[];
   out.push(P+","+P+" *{font-kerning:none !important;font-variant-ligatures:none !important;font-synthesis:none !important;font-feature-settings:\"kern\" 0,\"liga\" 0,\"clig\" 0,\"calt\" 0 !important}");
   if(forPage)out.push("#lx7 .l-desk[class*=\"th-\"]{background:var(--p-desk)}",
     /* 6.8.1: where its PDF starts each new page */
+    "#lx7 .l-paper.l-paged{background:transparent !important;background-image:none !important;box-shadow:none !important;position:relative}",
+    "#lx7 .l-paper .l-sheets{position:absolute;left:0;right:0;top:0;bottom:0;z-index:0;pointer-events:none}",
+    "#lx7 .l-paper.l-paged>*:not(.l-sheets){position:relative;z-index:1}",
+    "#lx7 .l-paper .l-gap{display:block;width:100%;pointer-events:none}",
+    "#lx7 .l-pn-f{position:relative}",
+    "#lx7 .l-pn-f.l-folded{display:none !important}",
+    "#lx7 .l-hidebar{position:absolute;right:12px;top:10px;z-index:3;display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;border:1px solid var(--hairline,rgba(34,26,46,.12));cursor:pointer;font:600 12px/1 var(--sans,system-ui);color:var(--ink-2,#4a4358);background:linear-gradient(180deg,var(--card-hi,#fff),var(--card-lo,#f6f3fa));box-shadow:var(--pop,0 1px 0 rgba(40,22,68,.08),0 3px 8px rgba(40,22,68,.1));transition:transform .2s cubic-bezier(.34,1.4,.64,1),box-shadow .2s,color .2s}",
+    "#lx7 .l-hidebar:hover{transform:translateY(-2px);box-shadow:var(--pop-hi,var(--pop));color:var(--ink-1,#221a2e)}",
+    "#lx7 .l-hidebar:active{transform:translateY(1px);transition-duration:.06s}",
+    "#lx7 .l-hidebar:focus-visible,#lx7 .l-showbar:focus-visible{outline:2.5px solid var(--accent,#6a3fb5);outline-offset:2px}",
+    "#lx7 .l-pn-f .l-fmt{padding-right:104px}",
+    "#lx7 .l-showbar{position:absolute;right:14px;bottom:12px;z-index:5;display:inline-flex;align-items:center;gap:5px;padding:8px 14px;border-radius:999px;border:1px solid #4b2a86;cursor:pointer;font:600 12.5px/1 var(--sans,system-ui);color:#fff;background:linear-gradient(180deg,#7348be,#5d37a1);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 1px 0 #3a2070,0 3px 6px rgba(52,24,100,.26),0 10px 20px rgba(52,24,100,.18);transition:transform .2s cubic-bezier(.34,1.4,.64,1),box-shadow .2s}",
+    "#lx7 .l-showbar[hidden]{display:none}",
+    "#lx7 .l-showbar:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 2px 0 #3a2070,0 6px 12px rgba(52,24,100,.3),0 16px 28px rgba(52,24,100,.22)}",
+    "#lx7 .l-showbar:active{transform:translateY(1px);transition-duration:.06s}",
+    "body[data-theme='night'] #lx7 .l-hidebar{color:var(--ink-2,#d3c9e3);background:linear-gradient(180deg,#2a2239,#251e33);border-color:rgba(205,184,240,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),inset 0 -2px 0 rgba(0,0,0,.45),0 2px 0 rgba(0,0,0,.75),0 4px 5px rgba(0,0,0,.5)}",
+    "body[data-theme='night'] #lx7 .l-hidebar:hover{color:#f3eefb}",
+    "body[data-theme='night'] #lx7 .l-showbar{background:linear-gradient(180deg,#7a56c8,#5b3aa1);border-color:#2c1956;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 1px 0 #170b30,0 3px 6px rgba(0,0,0,.45),0 10px 22px rgba(0,0,0,.4)}",
+    "body[data-motion='minimal'] #lx7 .l-hidebar,body[data-motion='minimal'] #lx7 .l-showbar{transition:none}",
+    "#lx7 .l-paper .l-cont{margin-top:0 !important;text-indent:0 !important;padding-top:0 !important}",
+    "#lx7 .l-paper .l-gap+.l-cont::before{content:none !important}",
+    /* each sheet stands alone (her words, 24 November 2026: "There appears to still be a dark band that connects the pages together
+       ... give me true 3D pages on both Day and Night mode"): lit along its top edge, the paper's own thickness at its foot, and a
+       shadow cast downwards only, kept to the gap's upper half; nothing spreads upwards or sideways, so the desk shows clean between */
+    "#lx7 .l-paper .l-sheet{position:absolute;left:0;right:0;border-radius:2px;background-color:var(--p-bg);background-image:var(--p-tex);animation:lSheetIn .3s cubic-bezier(.34,1.3,.64,1) both;"+
+      "box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(40,22,68,.05),0 1px 0 #ebe5f2,0 2px 0 #ddd5e8,0 3px 0 -1px rgba(40,22,68,.14),0 6px 10px -4px rgba(40,22,68,.20),0 16px 24px -12px rgba(40,22,68,.26)}",
+    /* no frame on the pages (her words, 24 November 2026: "Please remove the frame, I don't like how it looks, please take it off"):
+       the fine frame inset in the paper is not drawn on the sheets, and no outline runs round a sheet */
+    "#lx7 .l-paper.l-paged::before{display:none}",
+    "#lx7 .l-paper .l-sheet-n{position:absolute;right:18px;bottom:12px;font:600 10px/1 system-ui,sans-serif;letter-spacing:.08em;color:var(--p-ink2);opacity:.7}",
+    /* by day, each desk a shade deeper than its paper, so the white sheets stand out */
+    "#lx7 .l-desk.th-ingenium,#lx7 .l-desk.th-neutral{background:#e7e0ef}",
+    "#lx7 .l-desk.th-cd{background:#e3e8ed}","#lx7 .l-desk.th-forge{background:#dfe3e8}","#lx7 .l-desk.th-inkwell{background:#e8dfca}","#lx7 .l-desk.th-family{background:#ece3d0}",
+    /* by night, Ingenium's plum (her choice, 24 November 2026: "I choose Ingenium's plum look as the approved look for Night mode"),
+       for every document: the sheet on a plum desk */
+    "body[data-theme='night'] #lx7 .l-paper .l-sheet{background:linear-gradient(180deg,#2e2543 0%,#2a213a 40%,#261e35 100%);box-shadow:inset 0 1px 0 rgba(236,224,255,.14),inset 0 -1px 0 rgba(0,0,0,.28),0 1px 0 #1f182c,0 2px 0 #140f1d,0 3px 0 -1px rgba(0,0,0,.5),0 6px 10px -4px rgba(0,0,0,.6),0 16px 24px -12px rgba(0,0,0,.7)}",
+    "body[data-theme='night'] #lx7 .l-desk[class*='th-']{background:#17111f}",
+    /* or the second option: Tabula's slate, darker and cooler ("The dark grey sheets need to be darker and a cooler shade or something
+       more complementary to the plum shade of Ingenium"), a deep blue slate */
+    "html[data-lx-npaper='slate'] body[data-theme='night'] #lx7 .l-paper .l-sheet{background:linear-gradient(180deg,#262c39 0%,#222835 40%,#1e2430 100%);box-shadow:inset 0 1px 0 rgba(214,226,255,.12),inset 0 -1px 0 rgba(0,0,0,.3),0 1px 0 #191e28,0 2px 0 #10141b,0 3px 0 -1px rgba(0,0,0,.55),0 6px 10px -4px rgba(0,0,0,.65),0 16px 24px -12px rgba(0,0,0,.75)}",
+    "html[data-lx-npaper='slate'] body[data-theme='night'] #lx7 .l-desk[class*='th-']{background:#11141b}",
+    /* the two keys that choose, beside the document's size; shown by night only */
+    "#lx7 .l-zoom.l-npaper{margin-left:6px}","body:not([data-theme='night']) #lx7 .l-npaper{display:none}",
+    "#lx7 .l-npaper button{font-size:12px;padding:0 11px}",
+    "@keyframes lSheetIn{0%{opacity:.001;transform:translateY(10px) scale(.985)}60%{opacity:1}100%{transform:none;opacity:1}}",
     "#lx7 .l-paper .l-pbrk{position:absolute;left:0;right:0;height:0;border-top:1px dashed var(--p-line);pointer-events:none;z-index:1}",
     "#lx7 .l-paper .l-pbrk span{position:absolute;right:16px;top:-9px;padding:0 6px;background-color:var(--p-bg);font:600 10px/16px "+SANS+";letter-spacing:.08em;text-transform:uppercase;color:var(--p-ink2)}");
   else out.push("body{margin:0;background:var(--p-desk)}",".l-paper{width:auto;max-width:720px;margin:28px auto;padding:56px 64px 64px}",
@@ -196,9 +290,12 @@ function fontCss(th,text){var D=window.IngDoc;if(!D||!D.faceCss)return "";if(!th
 function paperStyle(){if(document.getElementById("l7PaperCss"))return;var st=document.createElement("style");st.id="l7PaperCss";st.textContent=fontCss()+"\n"+paperCss(true);document.head.appendChild(st);}
 /* a seal on the paper, flat: by day its picture; by night the app's own night seal, its layers laid one on another */
 function paperSeal(k,mode){var L=LX7_LAYERS||{};
-  if(k==="master"){var src=masterSrc(mode==="night");return '<img class="master'+(mode?" s"+mode.charAt(0):"")+'" src="'+src+'" alt="The master seal of The Offline Project">';}
-  if(mode==="night"&&L[k+"N"])return '<span class="sn" role="img" aria-label="'+esc(nm(k))+'\'s seal">'+L[k+"N"].filter(function(x){return !x.side;}).map(function(x){return '<img src="'+x.src+'" alt="">';}).join("")+'</span>';
-  return '<img'+(mode?' class="sd"':'')+' src="'+flatSrc(k)+'" alt="'+esc(nm(k))+'\'s seal">';}
+  if(k==="master"){var src=masterSrc(mode==="night");return '<img class="master'+(mode?" s"+mode.charAt(0):"")+'" src="'+src+'" alt="The master logo of The Offline Project">';}
+  if(mode==="night"&&L[k+"N"])return '<span class="sn" role="img" aria-label="'+esc(nm(k))+'\'s logo">'+L[k+"N"].filter(function(x){return !x.side;}).map(function(x){return '<img src="'+x.src+'" alt="">';}).join("")+'</span>';
+  /* 8.39: another app by night (Lakay, Clavis, Phaistos, Nexus): its own night picture, as the night one (it was given the day mark,
+     so a page saved to a file showed it twice by day and not at all by night) */
+  if(mode==="night")return '<img class="sn" src="'+nightSrc(k)+'" alt="'+esc(nm(k))+'\'s logo">';
+  return '<img'+(mode?' class="sd"':'')+' src="'+flatSrc(k)+'" alt="'+esc(nm(k))+'\'s logo">';}
 /* 6.1 · the crest of a set on the paper, flat (the paper never moves): the master seal for all four, The Offline Project's
    shield for any three, the pair for two, by day or by night as the page is. A page saved to a file carries both, each
    as a picture of its own (crestPng, drawn before it is saved), and shows the night one on a device set to dark. */
@@ -244,8 +341,31 @@ function stopErr(){var e=new Error("paused");e.stopped=true;return e;}
 /* ---------------- the model: Ingenium's choice for this device ---------------- */
 function readyModels(){return (state.models||[]).filter(function(m){return m.fileState==="ready";});}
 function modelById(id){return id?(state.models||[]).filter(function(m){return m.id===id;})[0]||null:null;}
+/* 6.9.5 · a connected model for Lector and the Career Studio. Her words (3 November 2026): "I also want to be able to load and run a
+   connected Cloud model from Claude or GPT and etc, inside of the Career Studio and the Lector page and not just only have the
+   local models as options". The connection is the one set in Settings, Connections (Claude, GPT, Gemini, OpenRouter, Ollama and
+   the others); it is used here only when she chooses it (L7().cloud), since what Lector reads then leaves the device, and the
+   page says so. A computer of hers that lends its models keeps its own way (supUsesLink). The Career Studio writes with the model
+   Lector uses, so the same choice serves both. */
+var LX_CX_NAMES={anthropic:"Anthropic",openai:"OpenAI",openrouter:"OpenRouter",gemini:"Google",moonshot:"Moonshot","ollama-cloud":"Ollama's cloud",
+  "ollama-local":"Ollama on this computer","ollama-lan":"Ollama in your home",lmstudio:"LM Studio","openai-compat":"your own server"};
+var LX_CX_HOME={"ollama-local":1,"ollama-lan":1,lmstudio:1};
+function lxCxReady(){var c=state.cloud||{};if(!c.provider||c.provider==="ingenium")return false;return !!(c.key||LX_CX_HOME[c.provider]||c.provider==="openai-compat");}
+function lxUsesCloud(){try{return !!L7().cloud&&lxCxReady();}catch(e){return false;}}
+function lxCloudWho(){var c=state.cloud||{};return LX_CX_NAMES[c.provider]||"the service";}
+function lxCloudName(){var c=state.cloud||{};return (c.model?(window.ingModelLabel||String)(c.model):"the connected model")+" ("+lxCloudWho()+")";}
+function lxCloudLeaves(){var c=state.cloud||{};return !LX_CX_HOME[c.provider];}
+/* the keys: use the connected model, or go back to this device's own; repaint draws the page again */
+function lxCloudKeys(repaint){var box=h("div","l-keys");
+  if(lxUsesCloud())box.appendChild(btn("quiet sm","Use this device's model instead",function(){L7().cloud=false;saveSoon();repaint();}));
+  else if(lxCxReady()&&!supUsesLink())box.appendChild(btn("quiet sm","Use "+lxCloudName(),function(){L7().cloud=true;saveSoon();repaint();}));
+  return box.childNodes.length?box:null;}
+window.lxUsesCloud=lxUsesCloud;window.lxCloudName=lxCloudName;window.lxCloudWho=lxCloudWho;window.lxCloudLeaves=lxCloudLeaves;window.lxCloudKeys=lxCloudKeys;
+window.lxCxReady=lxCxReady;window.lxSetCloud=function(on){L7().cloud=!!on;saveSoon();try{paintModel();}catch(e){}};
 function modelPlan(){var o={link:false,key:null,spec:null,rec:null,chosen:null,need:null,spare:null,dev:"web"};
   try{o.link=supUsesLink();}catch(e){}
+  /* 6.9.5: a connected model she chose (lxUsesCloud) reads and writes as the linked computer does, through cloudChat */
+  try{if(!o.link&&lxUsesCloud()){o.cloud=true;o.link=true;}}catch(e){}
   try{o.dev=lineupDevice();o.key=lineupKeyFor("magister");o.spec=o.key&&ING_LINEUP.models[o.key]||null;o.rec=o.key?lineupRec(o.key):null;o.spare=lineupUsableGB();}catch(e){}
   var b=L7().brief,c=null;
   if(b.modelId){c=modelById(b.modelId);if(c&&c.fileState!=="ready")c=null;}
@@ -266,41 +386,80 @@ function modelPlan(){var o={link:false,key:null,spec:null,rec:null,chosen:null,n
 function strength(m){if(!m)return 0;try{var k=lineupKeyOfRec(m);if(k&&ING_LINEUP.models[k]&&ING_LINEUP.models[k].params)return ING_LINEUP.models[k].params;}catch(e){}
   var b=m.sizeBytes||m.fileSize||m.bytes||m.size||0;return b>1e6?b/7e8:(m.params||0);}
 function devName(d){return {"mac-arm":"this Mac","desktop":"this computer","android":"this tablet","ios":"this iPhone or iPad"}[d]||"this device";}
-function partsOf(k,depth,m){var p=R7.prep[k];if(!p||!p.P)return null;try{return lxPartsFor(p.P,depth,m).length;}catch(e){return null;}}
+/* 6.55: counted once for each depth and model memory (every paint of the brief counted the parts again) */
+function partsOf(k,depth,m){var p=R7.prep[k];if(!p||!p.P)return null;try{var key=depth+"|"+(typeof lxCtx==="function"?lxCtx(m):"");p.cnt=p.cnt||{};if(p.cnt[key]==null)p.cnt[key]=lxPartsFor(p.P,depth,m).length;return p.cnt[key];}catch(e){return null;}}
 R7.prep={};
 /* her apps measured once each, in the background, so the brief can say how many parts a reading takes */
 var prepQ=Promise.resolve();
-function prepare(k){var meta=kept(k);if(!meta)return;var p=R7.prep[k];if(p&&p.sha===meta.sha256)return;R7.prep[k]={sha:meta.sha256,P:null};
-  prepQ=prepQ.then(function(){if(LX.busy||R7.running)return;return libText(k).then(function(text){if(!text)return;
-      return lxPrepare(meta.name||(nm(k)+".html"),text,function(){}).then(function(P){R7.prep[k]={sha:meta.sha256,P:P};paintModel();});});}).catch(function(){});}
+function prepare(k){var meta=kept(k);if(!meta)return;try{if(/^app-/.test(k)&&window.libSealFor)libSealFor(k);}catch(e){}var p=R7.prep[k];if(p&&p.sha===meta.sha256)return;R7.prep[k]={sha:meta.sha256,P:null};
+  /* 6.55: prepared in Lector's worker from the bytes the library keeps (modules/r253.js); else, as before, from its text */
+  prepQ=prepQ.then(function(){if(LX.busy||R7.running)return;var name=meta.name||(nm(k)+".html"),done=function(P){R7.prep[k]={sha:meta.sha256,P:P};paintModel();};
+    var viaKey=window.IngLectorWorker&&IngLectorWorker.prepareKey?IngLectorWorker.prepareKey(k,name):Promise.resolve(null);
+    return viaKey.then(function(P){if(P)return done(P);return libText(k).then(function(text){if(!text)return;
+      return lxPrepare(name,text,function(){}).then(done);});});}).catch(function(){});}
 
 /* ---------------- the seals on the page: each app's own layers, swaying (never on the paper) ---------------- */
 function night(){return document.body.getAttribute("data-theme")==="night";}
-function flatSrc(k){var s=ING_SEALS&&ING_SEALS[k];return s?"data:image/png;base64,"+s.b64:"";}
+function flatSrc(k){var s=ING_SEALS&&ING_SEALS[k];if(!s&&k==="offline"&&ING_SEALS&&ING_SEALS.master)s=ING_SEALS.master;
+  if(!s&&k==="offline3"&&window.IngSeal){try{return IngSeal.url(["cd","forge","ingenium"],{night:false});}catch(e){}}
+  if(!s&&/^app-/.test(k)&&window.libLetterSeal)return libLetterSeal(k);return s?"data:image/png;base64,"+s.b64:"";}
 function masterSrc(n){if(n&&LX7_MASTER&&LX7_MASTER.night)return LX7_MASTER.night;return flatSrc("master");}
 /* 6.1 · a set of two, three or four of her apps wears one crest (window.IngSeal, module r140) in place of its seals one by
    one. The owner's words (20 October 2026): "I want the Offline Project's seal without Inkwell to be added into the Lector
    page and replace the three apps stacked individually template that it gives its documents for the Offline Project and I
    want variations of the shield master seal that reflects my selection of different combination of apps for my documents."
    "" when the set has no crest (one app, or IngSeal missing): then the seals are as they were. */
-function crestKind(apps){try{var k=window.IngSeal&&IngSeal.kind(sorted(apps));return k==="master"||k==="trio"||k==="duo"?k:"";}catch(e){return "";}}
+function crestKind(apps){try{var k=window.IngSeal&&IngSeal.kind(opOf(apps));return k==="master"||k==="trio"||k==="duo"?k:"";}catch(e){return "";}}
 /* the set's crest beside its name in the brief, live; kept while the set stays the same, so it rises only when the set changes */
-function setCrest(apps,ck){var key=sorted(apps).join("+"),c=R7.crest;
-  if(!c||c.key!==key||!c.el){var e=IngSeal.el(sorted(apps),{live:true,size:ck==="duo"?88:ck==="master"?42:46});e.classList.add("l-crest");R7.crest=c={key:key,el:e};}
-  try{IngSeal.prepare(sorted(apps));}catch(e2){}
+function setCrest(apps,ck){var op=opOf(apps),key=op.join("+"),c=R7.crest;
+  if(!c||c.key!==key||!c.el){var e=IngSeal.el(op,{live:true,size:ck==="duo"?88:ck==="master"?42:46});e.classList.add("l-crest");R7.crest=c={key:key,el:e};}
+  try{IngSeal.prepare(op);}catch(e2){}
   return c.el;}
-function crestWords(ck){return {master:"The master seal",trio:"The Offline Project’s seal for these three",duo:"The duo’s seal"}[ck]||"";}
+function crestWords(ck){return {master:"The master logo",trio:"The Offline Project’s logo for these three",duo:"The duo’s logo"}[ck]||"";}
+/* 6.55: her words (7 November 2026): "Clicking on any of the 4 apps inside of the "Your apps" section of the Lector page feels really
+   heaving and slow". A click drew the brief again, and with it every tile's seal: 31 pictures, half a megabyte of them, decoded anew
+   each time. A tile's seal is now made once (by day and by night) and moved into the tile drawn again, its pictures already decoded. */
+var SEALC={};
+function sealOnce(k){var key=k+"|"+(night()?"n":"d");return SEALC[key]||(SEALC[key]=sealEl(k));}
+/* 8.39: a tile pressed gives under the finger and springs back, light and quick (never under Minimal motion or reduced motion) */
+function knock(b){try{if(document.body.getAttribute("data-motion")==="minimal"||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)||!b.animate)return;
+  if(b.__kn)b.__kn.cancel();
+  /* in its own translate and scale, so the tile's rise under the pointer and as it is chosen (its transform) moves on unhindered */
+  b.__kn=b.animate([{translate:"0 0",scale:"1"},{offset:.3,translate:"0 2px",scale:".955"},{offset:.68,translate:"0 -5px",scale:"1.02"},{translate:"0 0",scale:"1"}],
+    {duration:300,easing:"cubic-bezier(.3,.7,.3,1)"});}catch(e){}}
+/* 8.39: what follows a press (the rest of the brief, the model, the tabs, the document) is drawn once the press has been: after the next
+   frame, and once for presses in quick succession */
+var PRESS_DUE=null,PRESS_T=0;
+function afterPress(fn){PRESS_DUE=fn;if(PRESS_T)return;PRESS_T=1;
+  var run=function(){PRESS_T=0;var f=PRESS_DUE;PRESS_DUE=null;if(f)f();};
+  if(window.requestAnimationFrame)requestAnimationFrame(function(){setTimeout(run,0);});else setTimeout(run,16);}
 function sealEl(k){var L=LX7_LAYERS||{},key=night()&&L[k+"N"]?k+"N":k,ls=L[key];
+  /* 6.42: the Offline Project wears its crest, live, its quarters moving (modules/r140.js): the master seal, or the shield of three */
+  if(!ls&&(k==="offline"||k==="offline3")&&window.IngSeal){try{var set=k==="offline"?FOUR.slice():["cd","forge","ingenium"],ar=IngSeal.aspect(set)||1.3333;
+    var ce=IngSeal.el(set,{live:true,quarters:true,size:Math.round(56/ar),alt:""});if(ce){ce.classList.add("l-opcrest");ce.setAttribute("aria-hidden","true");return ce;}}catch(e){}}
+  /* 6.42: another app wears its own logo, or a seal of its initials, in the same layers and sway (modules/r240.js, r239.js) */
+  if(!ls&&/^app-/.test(k)){var r0=document.createElement("span");r0.className="ls";r0.setAttribute("aria-hidden","true");var t0=document.createElement("span");t0.className="ls-tilt";
+    var i0=document.createElement("span");i0.className="ls-idle";var hh=0;for(var q=0;q<k.length;q++)hh=(hh*31+k.charCodeAt(q))>>>0;i0.style.animationDelay=(-(hh%70)/10)+"s";
+    var c0=document.createElement("i");c0.className="ls-cast";i0.appendChild(c0);var f0=new Image();f0.src=flatSrc(k);f0.alt="";f0.className="ls-l";f0.style.setProperty("--z","0");i0.appendChild(f0);
+    t0.appendChild(i0);r0.appendChild(t0);
+    try{if(window.libSealFor)libSealFor(k).then(function(sd){if(!sd||!sd.layers)return;[].slice.call(i0.querySelectorAll("img.ls-l")).forEach(function(x){x.remove();});
+      sd.layers.forEach(function(L1){var im=new Image();im.src=L1.src;im.alt="";im.className="ls-l"+(L1.side?" side":"");im.style.setProperty("--z",String(L1.z));i0.appendChild(im);});});}catch(e){}
+    return r0;}
   if(!ls){var im=new Image();im.src=flatSrc(k);im.alt="";im.width=56;im.height=56;return im;}
   var root=document.createElement("span");root.className="ls";root.setAttribute("aria-hidden","true");
   var tilt=document.createElement("span");tilt.className="ls-tilt";var idle=document.createElement("span");idle.className="ls-idle";
-  idle.style.animationDelay=(-({cd:0,forge:1.7,ingenium:3.4,inkwell:5.1}[k]||0))+"s";
+  /* 8.39: Nexus and Phaistos, now in planes at depth (apps/more_marks.py), each sway at its own moment */
+  idle.style.animationDelay=(-({cd:0,forge:1.7,ingenium:3.4,inkwell:5.1,nexus:2.55,phaistos:0.85}[k]||0))+"s";
   var cast=document.createElement("i");cast.className="ls-cast";idle.appendChild(cast);
   ls.forEach(function(L1){var im=new Image();im.src=L1.src;im.alt="";im.className="ls-l"+(L1.side?" side":"");im.style.setProperty("--z",String(L1.z));idle.appendChild(im);});
   tilt.appendChild(idle);root.appendChild(tilt);return root;}
 
 /* ---------------- the frame of the page ---------------- */
 function h(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
+/* 8.91: sentences set side by side, each in a block of its own, so the page's translation reads each sentence alone. The owner's
+   words (25 December 2026): "please make sure that everything in the apps are fully translated in all 8 languages". */
+function says(tag,cls,parts){var e=h(tag,cls);parts.filter(Boolean).forEach(function(p,i){if(i)e.appendChild(document.createTextNode(" "));
+  var d=document.createElement("div");d.style.display="inline";d.textContent=p;e.appendChild(d);});return e;}
 function btn(cls,label,on){var b=h("button","l-btn"+(cls?" "+cls:""));b.type="button";b.textContent=label;if(on)b.onclick=on;return b;}
 function build(){var host=$("lxHost");if(!host)return null;var pg=$("page-lector");if(pg)pg.classList.add("lx7-page");
   if($("lx7")&&$("lx7").parentNode===host)return $("lx7");
@@ -322,11 +481,13 @@ function build(){var host=$("lxHost");if(!host)return null;var pg=$("page-lector
     '<section class="l-pn" id="l7Doc" aria-label="The document"><div class="l-pn-h"><h2>The document</h2><span class="l-chip" id="l7DocChip"></span><button type="button" class="l-btn sm l-askdoc" id="l7AskDoc" title="Ask Lector to change this document">Ask Lector</button><button class="l-fold" type="button" data-f="doc" aria-expanded="true" title="Fold the document away; press again to open it"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5L5.5 8l4.5 4.5"/></svg></button></div>'+
      '<div class="l-drow"><div class="l-dtabs" id="l7Dtabs" role="tablist" aria-label="Documents"></div>'+
      /* 6.1: the document's size: smaller, fit to the panel, larger */
-     '<div class="l-zoom" id="l7Zoom" role="group" aria-label="The document\'s size"><button type="button" data-z="-" aria-label="Smaller" title="Smaller">−</button><button type="button" data-z="fit" aria-pressed="true" title="Fit the page to the panel">Fit</button><button type="button" data-z="+" aria-label="Larger" title="Larger">+</button><span class="pc" aria-live="polite"></span></div></div>'+
+     '<div class="l-zoom" id="l7Zoom" role="group" aria-label="The document\'s size"><button type="button" data-z="-" aria-label="Smaller" title="Smaller">−</button><button type="button" data-z="fit" aria-pressed="true" title="Fit the page to the panel">Fit</button><button type="button" data-z="+" aria-label="Larger" title="Larger">+</button><span class="pc" aria-live="polite"></span></div>'+
+     /* 7.75: the pages by night, in Ingenium's plum or in a cool slate */
+     '<div class="l-zoom l-npaper" id="l7NPaper" role="group" aria-label="The pages by night"><button type="button" data-np="plum" title="By night, the pages in Ingenium\'s plum">Plum</button><button type="button" data-np="slate" title="By night, the pages in a cool slate">Slate</button></div></div>'+
      '<div class="l-outline" id="l7Outline" aria-label="Sections"></div><div class="l-desk" id="l7Desk" tabindex="0" role="region" aria-label="The document, as it will be saved"></div>'+
 
      '<div class="l-pn-f"><div class="l-fmt"><span>Save as</span><div class="l-seg" id="l7Fmt"><span class="l-thumb"></span><button type="button" data-v="docx">Word</button><button type="button" data-v="pdf">PDF</button><button type="button" data-v="html">Web page</button><button type="button" data-v="md">Markdown</button></div></div>'+
-     '<span style="margin-left:auto;display:flex;gap:6px;align-items:center"><button type="button" class="l-btn quiet" id="l7Copy">Copy</button><button type="button" class="l-btn quiet" id="l7Open" title="Open this document in Tabula, as the Word file it saves, to keep writing it there">Open in Tabula</button><button type="button" class="l-btn pri" id="l7Save">Save</button></span></div></section>'+
+     '<span style="margin-left:auto;display:flex;gap:6px;align-items:center"><button type="button" class="l-btn quiet" id="l7Advise" title="Suggestions for this document from Vocatio: what your record adds, what could go, what a reader will ask">Suggestions</button><button type="button" class="l-btn quiet" id="l7Copy">Copy</button><button type="button" class="l-btn quiet" id="l7Open" title="Open this document in Tabula, as the Word file it saves, to keep writing it there">Open in Tabula</button><button type="button" class="l-btn pri" id="l7Save">Save</button></span></div></section>'+
    '</div></div>';
   wireFrame();wireMid();return $("lx7");}
 /* 6.2: the middle panel shows the thinking or Ask Lector; the document panel's key opens Ask Lector on the document shown */
@@ -342,10 +503,10 @@ function wireMid(){var m=$("l7Mid");if(!m||m.__w)return;m.__w=1;
   midTab(R7.mid||"rd");}
 
 /* ---------------- painting ---------------- */
-function render(){var root=build();if(!root)return;L7();paintBrief();paintSteps();paintMain();paintProgress();paintTabs();paintDoc();if(!R7.built){R7.built=true;paintStream();showSomething();}
+function render(){var root=build();if(!root)return;syncApps();L7();paintBrief();paintSteps();paintMain();paintProgress();paintTabs();paintDoc();if(!R7.built){R7.built=true;paintStream();showSomething();}
   /* 6.1: the crests of the sets kept here are drawn ahead, when the page is quiet, so a Word file made from any of them
      (here, or in a backup) carries its crest */
-  if(!R7.crestsAhead&&window.IngSeal){R7.crestsAhead=true;try{var SS=L7().sets;Object.keys(SS).forEach(function(k){var x=SS[k];if(x&&x.apps&&crestKind(x.apps))IngSeal.prepare(sorted(x.apps));});}catch(e){}}
+  if(!R7.crestsAhead&&window.IngSeal){R7.crestsAhead=true;try{var SS=L7().sets;Object.keys(SS).forEach(function(k){var x=SS[k];if(x&&x.apps&&crestKind(x.apps))IngSeal.prepare(opOf(x.apps));});}catch(e){}}
   layoutSoon();}
 function paintAll(){if(!$("lx7"))return;paintBrief();paintSteps();paintMain();paintProgress();paintTabs();paintDoc();}
 /* 6.1: the compose area follows the document shown (paintDoc is wrapped once, below, by the Ask Lector part) */
@@ -358,8 +519,8 @@ function howCard(busy){var B=L7().brief,o=modelPlan(),c=o.chosen,s=sec("How Lect
    ["thorough","Deep, thorough analysis","All of that, and every line of its own code with the functions declared by name, for the deepest documents. With it, Every function is written too."]].forEach(function(x){
     var row=h("label","l-doc"),r=document.createElement("input");r.type="radio";r.name="l7Depth";r.value=x[0];r.checked=(B.depth||"overview")===x[0];r.disabled=busy;
     r.onchange=function(){if(R7.running||!r.checked)return;B.depth=x[0];if(x[0]==="thorough"&&B.docs.functions==null)B.docs.functions=true;saveSoon();paintBrief();paintTabs();paintDoc();};
-    row.appendChild(r);var t=h("span","t");t.appendChild(h("b",null,esc(x[1])));var n=parts(x[0]),est=n?estimate(c,n,docs):"";
-    t.appendChild(h("small",null,esc(x[2]+(n==null?" Measuring your apps…":n?" "+n+" part"+(n===1?"":"s")+" to read"+(est?"; "+est.replace(/\.$/,"").toLowerCase():"")+".":" Already read: Lector writes from that reading."))));
+    row.appendChild(r);var t=h("span","t");t.appendChild(h("b",null,esc(x[1])));var n=parts(x[0]),est=n?estimate(c,n,docs):[];
+    t.appendChild(says("small",null,[x[2]].concat(n==null?["Measuring your apps…"]:n?[n+" part"+(n===1?"":"s")+" to read."].concat(est):["Already read: Lector writes from that reading."])));
     row.appendChild(t);g.appendChild(row);});
   s.appendChild(g);
   var mw=h("label","l-how-model");mw.appendChild(h("span",null,"Read and written by"));var sel=document.createElement("select");sel.id="l7HowModel";sel.disabled=busy;
@@ -374,29 +535,52 @@ function howCard(busy){var B=L7().brief,o=modelPlan(),c=o.chosen,s=sec("How Lect
   return s;}
 /* the brief */
 function sec(title){var s=h("div","l-sec");s.appendChild(h("h3",null,esc(title)));return s;}
-function paintBrief(){var box=$("l7Bf");if(!box)return;var S=L7(),B=S.brief,busy=R7.running||LX.busy;
+function paintBrief(){var box=$("l7Bf");if(!box)return;syncApps();var S=L7(),B=S.brief,busy=R7.running||LX.busy;
+  /* 6.43: a set chosen before keeps only the apps Lector lists (the Offline Project's two tiles of 6.42 are gone) */
+  var kept0=B.apps.filter(function(k){return ORDER.indexOf(k)>=0;});if(kept0.length!==B.apps.length){B.apps=kept0;saveSoon();}
   var keepOpen={};[].forEach.call(box.querySelectorAll("details[open]"),function(d){keepOpen[d.getAttribute("data-k")]=1;});
-  var scroll=box.parentNode.scrollTop;box.innerHTML="";
+  var scroll=box.parentNode.scrollTop;
+  /* 8.39: her words (7 December 2026): "clicking on the apps logos on the "Your apps" section on the Lector page have no sound and just
+     feel hollow and heavy". Found: a press drew the whole brief again at once, the tiles with it, so the tile under the pointer was taken
+     away in the middle of its press and a new one put in its place, already settled, and every logo's sway began again from its start.
+     Now the section of her apps stays where it is while the rest of the brief is drawn again: each tile is kept, its words and state made
+     new in place, so a press is seen through to its end and the logos sway on undisturbed. It is made anew only when the apps listed, or
+     the day and the night, change. */
+  var A0=R7.apps,keep=A0&&A0.s1.parentNode===box&&A0.keys===ORDER.join(",")&&A0.night===night()?A0:null;
+  if(keep)[].slice.call(box.childNodes).forEach(function(n){if(n!==keep.s1)box.removeChild(n);});else box.innerHTML="";
   if(!B.apps.length){var first=ORDER.filter(kept)[0];if(first){B.apps=[first];saveSoon();}}
   /* your apps */
-  var s1=sec("Your apps"),grid=h("div","l-apps");
+  var s1,grid;
+  if(keep){s1=keep.s1;grid=keep.grid;[].slice.call(s1.childNodes).forEach(function(n){if(n!==keep.head&&n!==grid)s1.removeChild(n);});}
+  else{s1=sec("Your apps");grid=h("div","l-apps");R7.apps={s1:s1,head:s1.firstChild,grid:grid,keys:ORDER.join(","),night:night(),tiles:{}};}
   ORDER.forEach(function(k){var on=B.apps.indexOf(k)>=0,meta=kept(k),run=runFor(k,B.depth);
-    var b=h("button","l-app"+(meta?"":" none"));b.type="button";b.style.setProperty("--app",APPS[k].color);b.setAttribute("aria-pressed",on?"true":"false");b.setAttribute("data-k",k);
-    b.appendChild(sealEl(k));b.appendChild(h("span","nm",esc(nm(k))));
+    var b=keep&&keep.tiles[k];
+    if(b){while(b.childNodes.length>2)b.removeChild(b.lastChild);b.classList.toggle("none",!meta);}
+    else{b=h("button","l-app"+(meta?"":" none"));b.type="button";b.setAttribute("data-k",k);b.appendChild(sealOnce(k));b.appendChild(h("span","nm",esc(nm(k))));R7.apps.tiles[k]=b;}
+    b.style.setProperty("--app",APPS[k].color);b.setAttribute("aria-pressed",on?"true":"false");
     var old=meta?staleRun(k,B.depth):null,fresh=old&&!useEarlier(k)?freshFor(k,B.depth):null;
     var st=!meta?"Not added yet":old&&!useEarlier(k)?(fresh?"Read in part: "+(fresh.done||0)+" of "+(fresh.total||0):"Read from "+(old.version||"an earlier copy")):run&&run.status==="done"?"Read "+lxDate(run.finished||run.updated):run?"Read in part: "+(run.done||0)+" of "+(run.total||0):"Not read yet";
     b.appendChild(h("span","st",esc(st+(meta&&meta.version?" · "+meta.version:""))));
+    /* 7.62: what was found when it came in: signed, changed, or not signed (modules/r352.js) */
+    if(meta&&meta.sig&&window.IngAppSign&&IngAppSign.libChip){var sg=document.createElement("span");sg.innerHTML=IngAppSign.libChip(meta.sig);if(sg.firstChild)b.appendChild(sg.firstChild);}
     b.onclick=function(){if(busy){ingToast("Lector is at work on a set. Pause it to change the brief.");return;}
       if(!kept(k)){ingToast(nm(k)+" is not on this device yet. Add your apps first.");return;}
-      var i=B.apps.indexOf(k);if(i>=0){if(B.apps.length>1)B.apps.splice(i,1);}else B.apps.push(k);B.apps=sorted(B.apps);saveSoon();prepare(k);paintBrief();paintModel();paintTabs();paintDoc();paintMain();};
-    grid.appendChild(b);});
-  s1.appendChild(grid);
+      var i=B.apps.indexOf(k);if(i>=0){if(B.apps.length>1)B.apps.splice(i,1);}else B.apps.push(k);B.apps=sorted(B.apps);saveSoon();
+      /* 8.39: at once, each tile shows whether it is chosen and the one pressed gives under the finger and springs back; the rest of
+         the page follows once that has been drawn */
+      [].forEach.call(grid.querySelectorAll(".l-app"),function(t){t.setAttribute("aria-pressed",B.apps.indexOf(t.getAttribute("data-k"))>=0?"true":"false");});
+      knock(b);prepare(k);afterPress(function(){paintBrief();paintModel();paintTabs();paintDoc();paintMain();});};
+    if(!keep)grid.appendChild(b);});
+  if(!keep)s1.appendChild(grid);
   var sn=h("div","l-setname"),ck=crestKind(B.apps);
-  if(ck){try{sn.appendChild(setCrest(B.apps,ck));sn.classList.add("has-crest");}catch(e){}}
-  else if(B.apps.length===4&&ING_SEALS.master){var mi=new Image();mi.src=masterSrc(night());mi.alt="";sn.appendChild(mi);}
+  if(ck){try{sn.appendChild(setCrest(B.apps,ck));sn.classList.add("has-crest");
+    /* 8.39: each other app of the set beside the crest, with its own logo */
+    var rs=restOf(B.apps);if(rs.length){var al=h("span","l-also");al.setAttribute("aria-hidden","true");
+      rs.forEach(function(k){var i=new Image();i.src=night()?nightSrc(k):flatSrc(k);i.alt="";i.title=nm(k)+"’s logo";al.appendChild(i);});sn.appendChild(al);sn.classList.add("has-also");}}catch(e){}}
+  else if(four(B.apps)&&ING_SEALS.master){var mi=new Image();mi.src=masterSrc(night());mi.alt="";sn.appendChild(mi);}
   var sk=setKind(B.apps);sn.appendChild(h("b",null,esc(setName(B.apps)||"Choose at least one app")));
   if(B.apps.length)sn.appendChild(h("span",null,sn.classList.contains("has-crest")?esc(sk.charAt(0).toUpperCase()+sk.slice(1)):"· "+esc(sk)));
-  if(B.apps.length<4&&ORDER.filter(kept).length===4&&!busy)sn.appendChild(btn("quiet","Choose all four",function(){B.apps=ORDER.slice();saveSoon();ORDER.forEach(prepare);paintBrief();paintModel();paintTabs();paintDoc();}));
+  if(opOf(B.apps).length<4&&FOUR.filter(kept).length===4&&!busy)sn.appendChild(btn("quiet","Choose all four",function(){B.apps=FOUR.slice();saveSoon();FOUR.forEach(prepare);paintBrief();paintModel();paintTabs();paintDoc();}));
   s1.appendChild(sn);
   var row=h("div","l-keys");row.appendChild(btn("sm"+(ORDER.filter(kept).length?"":" pri"),"＋ Add your apps",function(){try{libPickFiles();}catch(e){}}));
   if(!kept("ingenium")&&location.protocol!=="file:")row.appendChild(btn("quiet","Keep this copy of Ingenium",function(){try{libKeepSelf();}catch(e){}}));
@@ -410,7 +594,7 @@ function paintBrief(){var box=$("l7Bf");if(!box)return;var S=L7(),B=S.brief,busy
   try{if(window.IngBuiltin&&IngBuiltin.lectorLine){var bl=IngBuiltin.lectorLine(busy);if(bl)s1.appendChild(bl);}}catch(e){}
   var ln=h("p","l-libnote"+(LIB&&LIB.warn?" warn":""));ln.id="libNote";ln.setAttribute("aria-live","polite");ln.textContent=(LIB&&(LIB.busy||LIB.note))||"";ln.hidden=!(LIB&&(LIB.busy||LIB.note));s1.appendChild(ln);
   if(!ORDER.filter(kept).length)s1.appendChild(h("p","l-hint","Add your apps from the files you already have: each app's own page (.html), or the zip you install it from. Each is checked and kept on this device; nothing is sent anywhere."));
-  box.appendChild(s1);
+  if(!keep)box.appendChild(s1);  /* 8.39: kept, it is already the first part of the brief */
   /* 6.2: how Lector reads, and with which model, in view at the top of the brief */
   box.appendChild(howCard(busy));
   /* what it is for */
@@ -424,7 +608,7 @@ function paintBrief(){var box=$("l7Bf");if(!box)return;var S=L7(),B=S.brief,busy
     c.onchange=function(){B.docs[d[0]]=c.checked;saveSoon();paintTabs();paintDoc();paintModel();};row.appendChild(c);
     var t=h("span","t");t.textContent=docLabel(d[0],B.apps,B.purpose);t.appendChild(h("small",null,esc(d[0]==="cover"&&B.purpose==="portfolio"?"A letter of introduction, for any reader":d[2])));row.appendChild(t);
     row.appendChild(sealMark(d[0],B.apps));dl.appendChild(row);});
-  s3.appendChild(dl);s3.appendChild(h("p","l-hint",(ck==="master"||!ck&&B.apps.length===4?"The master seal goes on the master dossier, the master appendix, the portfolio piece and Every function.":ck?crestWords(ck)+" goes on the dossier, the appendix, the portfolio piece and Every function.":"Seals go on dossiers, appendices, portfolio pieces and Every function.")+" Your CV and cover letters stay plain."));
+  s3.appendChild(dl);s3.appendChild(h("p","l-hint",(ck&&restOf(B.apps).length?crestWords(ck)+", with "+(restOf(B.apps).length>1?"the logos of ":"the logo of ")+listNames(restOf(B.apps))+" beside it, goes on the dossier, the appendix, the portfolio piece and Every function.":ck==="master"||!ck&&four(B.apps)?"The master logo goes on the master dossier, the master appendix, the portfolio piece and Every function.":ck?crestWords(ck)+" goes on the dossier, the appendix, the portfolio piece and Every function.":"Logos go on dossiers, appendices, portfolio pieces and Every function.")+" Your CV and cover letters stay plain."));
   box.appendChild(s3);
   /* facts and voice */
   box.appendChild(meCard());
@@ -449,13 +633,15 @@ function paintBrief(){var box=$("l7Bf");if(!box)return;var S=L7(),B=S.brief,busy
     od.appendChild(pk);}
   s7.appendChild(od);box.appendChild(s7);
   box.parentNode.scrollTop=scroll;segThumbs(box);}
-function sealMark(kind,apps){var m=h("span","l-mark");if(!sealed(kind)){m.className="l-mark none";m.textContent="No seal";return m;}
+function sealMark(kind,apps){var m=h("span","l-mark");if(!sealed(kind)){m.className="l-mark none";m.textContent="No logo";return m;}
   /* 6.1: the set's one picture (its crest, or one app's own seal), by night the night one. The owner's words (20 October
      2026): "The seals on the "Documents" section of the Lector page still have the Light mode look on Dark mode, please fix that." */
-  var a=sorted(apps);
-  if(a.length&&window.IngSeal){try{var ck=IngSeal.kind(a),im=IngSeal.el(a,{live:false,alt:""});if(im){im.classList.add("l-mk");im.title=crestWords(ck)||(nm(a[0])+"’s seal");m.classList.add("k-"+ck);m.appendChild(im);return m;}}catch(e){}}
-  if(sorted(apps).length===4&&ING_SEALS.master){var i=new Image();i.src=flatSrc("master");i.className="ms";i.alt="";i.title="The master seal";m.appendChild(i);return m;}
-  sorted(apps).forEach(function(k){var i=new Image();i.src=flatSrc(k);i.alt="";i.title=nm(k)+"'s seal";m.appendChild(i);});return m;}
+  var a=sorted(apps),op=opOf(a),rs=restOf(a);
+  /* 8.39: the Offline Project's apps as their crest (or one of them as its own seal), each other app beside it with its own logo */
+  if(op.length&&window.IngSeal){try{var ck=IngSeal.kind(op),im=IngSeal.el(op,{live:false,alt:""});if(im){im.classList.add("l-mk");im.title=crestWords(ck)||(nm(op[0])+"’s logo");m.classList.add("k-"+ck);m.appendChild(im);
+    rs.forEach(function(k){var i=new Image();i.src=night()?nightSrc(k):flatSrc(k);i.alt="";i.className="l-mk-also";i.title=nm(k)+"’s logo";m.appendChild(i);});return m;}}catch(e){}}
+  if(four(sorted(apps))&&ING_SEALS.master){var i=new Image();i.src=flatSrc("master");i.className="ms";i.alt="";i.title="The master logo";m.appendChild(i);return m;}
+  sorted(apps).forEach(function(k){var i=new Image();i.src=night()?nightSrc(k):flatSrc(k);i.alt="";i.title=nm(k)+"'s logo";m.appendChild(i);});return m;}
 
 /* the posting or the programme */
 function postCard(p){var wrap=h("div");if(p==="portfolio"){wrap.appendChild(h("p","l-hint","For your professional catalogue: written for any reader, with no posting in mind."));return wrap;}
@@ -465,15 +651,15 @@ function postCard(p){var wrap=h("div");if(p==="portfolio"){wrap.appendChild(h("p
     var r=h("div","l-row");r.appendChild(h("span",null,esc(P.closes||(fmtBytes(P.chars||0)+" of text, kept on this device"))));var ks=h("span");
     ks.appendChild(btn("quiet","Change",function(){pickPost(p);}));ks.appendChild(btn("quiet","Remove",function(){IngBig.del(P.ref);L7().posts[p]=null;saveSoon();paintBrief();}));
     /* 6.9.2: one posting, two pages: a posting kept here can go to the Career Studio as well, once (it is known there by this id) */
-    if(window.IngCareer&&!/^career:/.test(P.from||""))ks.appendChild(btn("quiet","Also bring it to the Career Studio",function(){try{IngCareer.bringPost(p);}catch(e){}}));
+    if(window.IngCareer&&!/^career:/.test(P.from||""))ks.appendChild(btn("quiet","Also bring it to Vocatio",function(){try{IngCareer.bringPost(p);}catch(e){}}));
     r.appendChild(ks);c.appendChild(r);wrap.appendChild(c);return wrap;}
   var c2=h("div","l-card");c2.appendChild(h("b",null,p==="job"?"Add the posting":"Add the programme's call"));
   c2.appendChild(h("span","org",esc("Lector draws out what they ask for and fits every document to it. A file (Word, PDF, text or a saved web page), or the text pasted in.")));
   var ks2=h("div","l-keys");ks2.appendChild(btn("sm","Choose a file",function(){pickPost(p);}));
   /* 6.9.2: or a posting the Career Studio already keeps */
-  try{var ops=window.IngCareer?IngCareer.openPosts():[];if(ops.length){var cs=document.createElement("select");cs.className="l-sel";cs.setAttribute("aria-label","A posting kept in the Career Studio");
-    var o0=document.createElement("option");o0.value="";o0.textContent="From the Career Studio…";cs.appendChild(o0);ops.forEach(function(x){var op=document.createElement("option");op.value=x.id;op.textContent=x.title+(x.org?" · "+x.org:"");cs.appendChild(op);});
-    cs.onchange=function(){if(!cs.value)return;IngCareer.postFor(cs.value).then(function(x){if(!x||!x.text)return;var ex={from:"career:"+x.id};if(x.title)ex.title=x.title;if(x.org)ex.org=x.org;if(x.closes)ex.closes=x.closes;keepPost(p,x.text,"From the Career Studio",ex);});};ks2.appendChild(cs);}}catch(e){}
+  try{var ops=window.IngCareer?IngCareer.openPosts():[];if(ops.length){var cs=document.createElement("select");cs.className="l-sel";cs.setAttribute("aria-label","A posting kept in Vocatio");
+    var o0=document.createElement("option");o0.value="";o0.textContent="From Vocatio…";cs.appendChild(o0);ops.forEach(function(x){var op=document.createElement("option");op.value=x.id;op.textContent=x.title+(x.org?" · "+x.org:"");cs.appendChild(op);});
+    cs.onchange=function(){if(!cs.value)return;IngCareer.postFor(cs.value).then(function(x){if(!x||!x.text)return;var ex={from:"career:"+x.id};if(x.title)ex.title=x.title;if(x.org)ex.org=x.org;if(x.closes)ex.closes=x.closes;keepPost(p,x.text,"From Vocatio",ex);});};ks2.appendChild(cs);}}catch(e){}
   var ta=null;ks2.appendChild(btn("sm","Paste the text",function(){if(ta){ta.focus();return;}ta=document.createElement("textarea");ta.className="l-paste";ta.placeholder="Paste "+what+" here";c2.appendChild(ta);
     var kp=h("div","l-keys");kp.appendChild(btn("sm pri","Keep it",function(){keepPost(p,ta.value,"Pasted text");}));c2.appendChild(kp);ta.focus();}));
   c2.appendChild(ks2);wrap.appendChild(c2);return wrap;}
@@ -514,7 +700,10 @@ function addMe(which){var i=document.createElement("input");i.type="file";i.acce
 
 /* the model */
 function paintModel(){var box=$("l7Model");if(!box)return;var o=modelPlan(),B=L7().brief;box.innerHTML="";
-  if(o.link){box.appendChild(h("b",null,esc("Your other computer reads and writes")));box.appendChild(h("div","need",esc("Lector uses "+(state.cloud&&state.cloud.model||"its model")+" on "+(state.cloud&&state.cloud.computer||"the computer you linked")+", the stronger model, and this device only watches.")));}
+  if(o.cloud){box.appendChild(h("b",null,esc("Your connected model reads and writes")));
+    box.appendChild(h("div","need",esc("Lector uses "+lxCloudName()+". "+(lxCloudLeaves()?"While it works, what it reads (your apps, your CV, your own writing and the posting) is sent to "+lxCloudWho()+", which counts the tokens against your key. A whole app can be a great many tokens: the reading can be stopped at any time.":"It runs on your own computer or in your home, so what it reads stays there."))));
+    var ck=lxCloudKeys(paintModel);if(ck)box.appendChild(ck);segThumbs(box);return;}
+  if(o.link){box.appendChild(h("b",null,esc("Your other computer reads and writes")));box.appendChild(h("div","need",esc("Lector uses "+(state.cloud&&state.cloud.model?(window.ingModelLabel||String)(state.cloud.model):"its model")+" on "+(state.cloud&&state.cloud.computer||"the computer you linked")+", the stronger model, and this device only watches.")));}
   else{var c=o.chosen,isRec=c&&o.rec&&c.id===o.rec.id,name=c?c.customName:(o.spec?o.spec.name:"Magister");
     var reader=o.reader||c,twoModels=reader&&c&&reader.id!==c.id;
     box.appendChild(h("b",null,esc(twoModels?"Reading: "+reader.customName+" · Writing: "+name+(isRec?" (Magister)":""):(isRec?"Ingenium's choice: Magister · ":"Reading and writing: ")+name)));
@@ -523,9 +712,9 @@ function paintModel(){var box=$("l7Model");if(!box)return;var o=modelPlan(),B=L7
     var tot=0,known=true;B.apps.forEach(function(k){var r=runFor(k,B.depth);if(r&&r.status==="done")return;var n=partsOf(k,B.depth,c);if(n==null)known=false;else tot+=n;});
     var docs=KINDS.filter(function(d){return B.docs[d[0]];}).length,line=[];
     if(o.need&&o.spare)line.push("Needs about "+o.need.toFixed(1)+" GB of the "+o.spare.toFixed(1)+" GB "+devName(o.dev)+" can spare.");
-    line.push(known?(tot?"Reading "+tot+" parts":"Nothing left to read")+" and writing "+docs+" document"+(docs===1?"":"s")+".":"Measuring your apps…");
-    var est=estimate(c,tot,docs);if(est)line.push(est);
-    box.appendChild(h("div","need",esc(line.join(" "))));
+    line.push(known?(tot?"Reading "+tot+" part"+(tot===1?"":"s"):"Nothing left to read")+" and writing "+docs+" document"+(docs===1?"":"s")+".":"Measuring your apps…");
+    line=line.concat(estimate(c,tot,docs));
+    box.appendChild(says("div","need",line));
     if(o.need&&o.spare){var m=h("div","l-meter"),i=document.createElement("i");var f=Math.min(1,o.need/o.spare);i.style.width=Math.round(f*100)+"%";if(f>.85)i.className="tight";m.appendChild(i);box.appendChild(m);}
     if(!c&&o.spec){var gk=h("div","l-keys");gk.appendChild(btn("sm pri","Get "+o.spec.name+" ("+fmtBytes(o.spec.size)+")",function(){try{lineupInstall(o.key).then(function(){paintModel();},function(e){ingToast("It could not be fetched: "+(e&&e.message||e));});ingToast("Fetching "+o.spec.name+". Lector is ready to start when it arrives.");}catch(e){go("models");}}));box.appendChild(gk);}
     else if(o.spec&&!isRec&&!B.modelId){box.appendChild(h("div","need",esc("Ingenium's choice for Lector here is "+o.spec.name+" (Magister, Ingenium's larger general model for "+devName(o.dev)+"). Get it on the Models page; until then Lector uses "+name+".")));}
@@ -534,11 +723,15 @@ function paintModel(){var box=$("l7Model");if(!box)return;var o=modelPlan(),B=L7
     /* 6.2: the model, the depth and the two switches stand at the top of the brief now (How Lector reads); this keeps the reasons */
     det.appendChild(h("div","need","A quick reading takes its screens, its words, the notes in its code and how it is built. A deep, thorough analysis takes all of that and every line of its own code, for the deepest documents; this can take hours on a small model."));
     det.appendChild(h("div","need","Ingenium suggests Magister for the writing, and says when a larger model is ready here, as larger models usually write better; the notes may be taken by a quicker model when time matters more than nuance."));
+    var ck2=lxCloudKeys(paintModel);if(ck2){box.appendChild(h("div","need",esc("Or let your connected model read and write: "+lxCloudName()+(lxCloudLeaves()?". What it reads is then sent to "+lxCloudWho()+".":"."))));box.appendChild(ck2);}
     box.appendChild(det);segThumbs(box);}}
-function estimate(m,parts,docs){if(!m)return "";var avg=null;if(LX.times&&LX.times.length)avg=LX.times.reduce(function(a,b){return a+b;},0)/LX.times.length;
+/* 8.91: the time as sentences of their own ("About 5 minutes." and, until the first part is read, "This is a rough guide until the
+   first part is read."); lxDur already says "about", so it no longer reads "About about 5 minutes." */
+function estimate(m,parts,docs){if(!m)return [];var avg=null;if(LX.times&&LX.times.length)avg=LX.times.reduce(function(a,b){return a+b;},0)/LX.times.length;
   if(avg==null){try{var p=paceEstimate(m);if(p&&p.lo>0){var tps=(p.lo+p.hi)/2,ctx=lxCtx(m),inTok=lxBudget(ctx,700,false)/3.2;avg=700/tps+inTok/(tps*8);}}catch(e){}}
-  if(avg==null)return "The time appears after the first part.";
-  var secs=parts*avg+docs*10*avg*1.3*(meticulous()?1.9:1);return "About "+lxDur(secs)+(LX.times&&LX.times.length?".":", as a rough guide until the first part is read.");}
+  if(avg==null)return ["The time appears after the first part."];
+  var secs=parts*avg+docs*10*avg*1.3*(meticulous()?1.9:1),d=String(lxDur(secs));d=d.charAt(0).toUpperCase()+d.slice(1)+".";
+  return LX.times&&LX.times.length?[d]:[d,"This is a rough guide until the first part is read."];}
 
 /* the steps and the main key */
 function phase(){var j=job();if(!j)return "choose";if(j.status==="done")return "done";if(j.status==="writing")return "write";return "read";}
@@ -579,11 +772,11 @@ function getParts(run){if(R7.parts[run.id])return Promise.resolve(R7.parts[run.i
 function srcOf(run){var k=appOf(run),meta=k&&kept(k);if(!k||!meta)return Promise.resolve(null);if(run.sha&&meta.sha256&&run.sha!==meta.sha256)return Promise.resolve(null);
   if(R7.src[k])return Promise.resolve(R7.src[k]);
   return libText(k).then(function(t){if(!t)return null;var nl=[],i=-1;while((i=t.indexOf("\n",i+1))>=0)nl.push(i);R7.src={};R7.src[k]={text:t,nl:nl};return R7.src[k];},function(){return null;});}
-function lineAt(src,pos){var a=0,b=src.nl.length;while(a<b){var mid=(a+b)>>1;if(src.nl[mid]<pos)a=mid+1;else b=mid;}return a+1;}
+function srcLine(src,pos){var a=0,b=src.nl.length;while(a<b){var mid=(a+b)>>1;if(src.nl[mid]<pos)a=mid+1;else b=mid;}return a+1;}
 function lineNums(src,lines){var out=[],last=0,global=0;
   for(var i=0;i<lines.length;i++){var s=lines[i].trim();if(s.length<6){out.push(null);continue;}var probe=s.length>120?s.slice(0,120):s;
     var p=src.text.indexOf(probe,last);if(p<0&&global<60){global++;p=src.text.indexOf(probe);}
-    if(p>=0){out.push(lineAt(src,p));last=p+probe.length;}else out.push(null);}
+    if(p>=0){out.push(srcLine(src,p));last=p+probe.length;}else out.push(null);}
   return out;}
 function showPart(runId,i,how){var run=lxRun(runId);if(!run)return;R7.code={runId:runId,i:i,how:how};
   getParts(run).then(function(parts){var p=parts[i];if(!p||!R7.code||R7.code.runId!==runId||R7.code.i!==i)return;paintCode(run,p,i,parts.length,how,null);
@@ -663,7 +856,7 @@ function paintDoc(){var desk=$("l7Desk"),ol=$("l7Outline");if(!desk)return;var k
   if(!s){desk.innerHTML=(sealed(kind)?"":rule(kind))+paper(kind,"",Object.assign({},meta,{wait:true}));outline("",null);return;}
   IngBig.load(s.ref).then(function(md){if(R7.doc!==kind)return;R7.cur={kind:kind,md:md||"",meta:meta,chk:s.chk};desk.innerHTML=(sealed(kind)?"":rule(kind))+paper(kind,md||"",Object.assign({},meta,{chk:s.chk,made:s.made}));outline(md||"",null);desk.scrollTop=keepScroll;
     var nChk=s.chk?(s.chk.unmatched||[]).length+(s.chk.fromNotes||[]).length:0;if(nChk){var dc=$("l7DocChip");if(dc){dc.className="l-chip";dc.textContent=nChk+" figure"+(nChk>1?"s":"")+" to check";}}});}
-function rule(kind){return '<div class="l-rule"><span class="i">○</span>'+(kind==="cover"?"No seal on cover letters: your letters stay plain, as you asked.":kind==="cv"?"No seal on your CV.":"")+'</div>';}
+function rule(kind){return '<div class="l-rule"><span class="i">○</span>'+(kind==="cover"?"No logo on cover letters: your letters stay plain, as you asked.":kind==="cv"?"No logo on your CV.":"")+'</div>';}
 function forText(p){var P=p&&p!=="portfolio"&&L7().posts[p];if(!P)return "";return [P.title,P.org].filter(Boolean).join(" · ");}
 function outline(md,live){var ol=$("l7Outline");if(!ol)return;ol.innerHTML="";var blocks=lxBlocks(md),n=0;if(blocks.length&&blocks[0].k==="h"&&blocks[0].lv===1)blocks.shift();
   var hs=blocks.filter(function(b){return b.k==="h"&&b.lv<=2;});
@@ -673,7 +866,7 @@ function outline(md,live){var ol=$("l7Outline");if(!ol)return;ol.innerHTML="";va
   if(live&&live.plan)live.plan.slice(hs.length).forEach(function(t){var x=h("button","wait");x.type="button";x.innerHTML='<span class="m">○</span>'+esc(t);ol.appendChild(x);});}
 function analysisMd(j){var runs=[];if(j&&j.doc){var dr=lxRun(j.doc);if(dr)runs=[dr];}else{var B=j||L7().brief;runs=(j?j.apps:B.apps).map(function(k){return runFor(k,B.depth);}).filter(Boolean);}
   if(!runs.length)return Promise.resolve("");
-  return Promise.all(runs.map(function(r){return Promise.all([lxJSON(r.analysisRef,{}),lxJSON(r.notesRef,[])]).then(function(x){return {r:r,a:x[0],notes:x[1]};});})).then(function(all){
+  return Promise.all(runs.map(function(r){return Promise.all([lxJSON(r.analysisRef,{}).then(anClean),lxJSON(r.notesRef,[])]).then(function(x){return {r:r,a:x[0],notes:x[1]};});})).then(function(all){
     var out=["# Notes and analysis"];all.forEach(function(o){var r=o.r,secs=lxSections(r).filter(function(s){return o.a[s[0]];});
       out.push("## "+r.name);out.push(lxFactsText(r).replace(/^Facts measured from the file \(exact\):\n/,"").trim());
       if(secs.length)secs.forEach(function(s){out.push("### "+s[0]);out.push(o.a[s[0]]);});
@@ -693,8 +886,10 @@ function paper(kind,md,o){md=unmark(md);var personal=kind==="cover"||kind==="cv"
   function seal(k){return mode==="both"?paperSeal(k,"day")+paperSeal(k,"night"):paperSeal(k,mode==="night"?"night":"");}
   if(!personal&&kind!=="analysis"){var ck=crestKind(a),sh="";
     /* 6.1: two, three or four apps: their crest; one app: its own seal, as before */
-    if(ck){try{sh=crestPaper(a,ck,mode,o);}catch(e){sh="";}}
-    if(!sh){var ks=a.length===4&&ING_SEALS.master?["master"]:a;sh=ks.map(seal).join("");}
+    if(ck){try{sh=crestPaper(opOf(a),ck,mode,o);}catch(e){sh="";}
+      /* 8.39: each other app of the set beside the crest, with its own logo */
+      if(sh)sh+=restOf(a).map(seal).join("");}
+    if(!sh){var ks=four(a)&&ING_SEALS.master?["master"]:a;sh=ks.map(seal).join("");}
     var T=PT[th]||{};
     out.push('<div class="cv">'+(sh?'<div class="seals">'+sh+'</div>':'')+'<h1>'+esc(o.name||"")+'</h1>'+
       '<div class="caps"><i></i><span>'+esc(T.roman?romanDate(o.made?new Date(o.made):null):(o.label||""))+'</span><i></i></div>'+(T.roman&&o.label?'<div class="tag">'+esc(o.label)+'</div>':'')+
@@ -755,7 +950,7 @@ function ensureRun(k,j){var f=runFor(k,j.depth),old=staleRun(k,j.depth);
 function readRun(run){if(run.status==="done")return Promise.resolve();
   if(job()&&(job().readModelId||job().modelId)&&!run.modelId)run.modelId=job().readModelId||job().modelId;
   return new Promise(function(res,rej){lxStart(run.id);var waited=0;
-    var t=setInterval(function(){waited++;if(LX.busy&&LX.runId===run.id)return;if(run.status==="done"){clearInterval(t);res();return;}
+    var t=(window.IngGate?IngGate.every:setInterval)(function(){waited++;if(LX.busy&&LX.runId===run.id)return;if(run.status==="done"){clearInterval(t);res();return;}
       if(LX.yielded===run.id&&!LX.stop)return;  /* paused for a message in the chat: it carries on by itself */
       if(LX.busy)return;clearInterval(t);rej(run.status==="error"?new Error(run.err||"stopped by an error"):stopErr());},700);});}
 function r7Run(){var j=job();if(!j||R7.running)return;if(LX.busy){ingToast("Lector is busy. Wait a moment.");return;}
@@ -764,14 +959,20 @@ function r7Run(){var j=job();if(!j||R7.running)return;if(LX.busy){ingToast("Lect
   function nextApp(){if(LX.stop)return Promise.reject(stopErr());if(j.doc){var dr=lxRun(j.doc);return dr?readRun(dr):Promise.reject(new Error("That reading is no longer kept."));}
     if(i>=apps.length)return Promise.resolve();var k=apps[i++];
     return ensureRun(k,j).then(function(run){if(run.status==="done"){if(!R7.ev.some(function(e){return e.k==="step"&&e.app===k;}))addEv({k:"step",app:k,label:"Read before",text:nm(k)+" was read in full on "+lxDate(run.finished||run.updated)+(run.depth==="thorough"?", every line of its code":"")+". Lector uses that reading."+(staleRun(k,j.depth)?" It is the reading of an earlier copy ("+(run.version||"its version was not named")+"), as you chose.":"")});return nextApp();}
-      return readRun(run).then(function(){addEv({k:"done",app:k,label:"Read in full",text:"All "+(run.total||0)+" parts of "+run.name+" are read, the notes joined and the analysis written."});paintBrief();return nextApp();});});}
+      return readRun(run).then(function(){if(!j.fresh)j.fresh=[];if(j.fresh.indexOf(run.id)<0)j.fresh.push(run.id);addEv({k:"done",app:k,label:"Read in full",text:"All "+(run.total||0)+" parts of "+run.name+" are read, the notes joined and the analysis written."});paintBrief();return nextApp();});});}
   var p=j.status==="writing"?Promise.resolve():nextApp();
   p.then(function(){if(LX.stop)throw stopErr();if(j.doc)return;j.status="writing";saveState();paintAll();return writeAll(j);})
    .then(function(){if(LX.stop)throw stopErr();j.status="done";j.finished=Date.now();R7.step="";
      addEv({k:"done",label:"Finished",text:j.doc?"The analysis is written.":"Every document is written and checked: "+j.kinds.map(function(k){return docLabel(k,j.apps,j.purpose);}).join(", ")+". Choose one in the document panel and press Save."});
      ingToast(j.doc?"Lector has finished the analysis.":"Lector has finished. Your documents are ready to save.");if(one())setPanel("doc");})
    .catch(function(e){if(e&&e.stopped||LX.stop)j.status="paused";else{j.status="error";j.err=String(e&&e.message||e);addEv({k:"step",label:"Stopped",text:"Lector stopped: "+j.err+" Press Go on to try again from where it stopped."});}})
-   .then(function(){R7.running=false;R7.live=null;R7.step="";LX.writing=null;if(LX.busy&&!LX.runId)LX.busy=false;saveState();paintAll();paintLive();paintBrief();
+   .then(function(){R7.running=false;R7.live=null;R7.step="";LX.writing=null;if(LX.busy&&!LX.runId)LX.busy=false;
+     /* 6.44: her words (6 November 2026): "I want Lector to read my updated apps and spot additional skills and experience that I can add to
+        my resume ... I want it to be built-in for it." Each app read afresh in this job goes to the Career Studio, which spots what the
+        reading shows that her CV and profile do not show yet; what it finds is told here and kept in its room Your edge */
+     try{if(j.status==="done"&&j.fresh&&j.fresh.length&&window.IngCareer&&IngCareer.spotSkills){var fr=j.fresh.slice();j.fresh=[];
+       IngCareer.spotSkills(fr,function(r,text){try{addEv({k:"done",app:r.app,label:"Skills spotted",text:text});paintStream();}catch(e){}});}}catch(e){}
+     saveState();paintAll();paintLive();paintBrief();
      try{if(R7.pin==null){var last=null;R7.ev.forEach(function(e){if(e.k==="note")last=e;});if(last)showPart(last.runId,last.part,"back");}}catch(e){}});}
 
 /* ---------------- writing for the set ---------------- */
@@ -788,12 +989,27 @@ var PLAN={dossier:[["Title and summary","Begin with one title line in bold; then
    against the material a second time (the Examine switch in the brief), before Ingenium's own checks of figures and style. */
 var CHARTER="\n\nTHE STANDARD. Write as a doctoral candidate writes for an Oxford or Cambridge examiner. Each paragraph carries one idea: a topic sentence first, the evidence next (a measured fact or a passage of the analysis, named in the sentence), and a closing sentence that ties it to the aim of the section. Prefer the specific to the general, the concrete figure to the adjective, the plain word to the grand one. Every evaluative claim rests on something in the material; where the material is silent, say nothing rather than guess. Calibrate every hedge: what is measured is stated plainly, what is inferred is marked as inferred (\"the measures suggest\", \"on this reading\"), and nothing is called proven. No superlative without a measure beside it. Name each app exactly as the material names it, and use one term for one thing throughout. Define a technical term the first time it is needed, in a few words, and avoid jargon the examiner would have to look up. British spelling and punctuation; the formal register throughout; no contractions, no rhetorical questions, no exclamation marks, no lists or bullet points in prose sections, no sentence beyond about thirty words unless its structure needs it. Do not open with a generality about the world or close with a cliché; begin with the matter in hand. Do not repeat what another section is for: a dossier's Aims are not its Methods. Quote nothing that is not in the material. Where a list of her sources is given, cite a source by its number in square brackets only where it supports the sentence, and cite nothing that is not on that list.";
 var BANNED=["leverage","seamless","robust","cutting-edge","passionate","delve","tapestry","showcase","innovative","empower","harness","unlock","journey","testament","realm","game-changing","world-class","state-of-the-art","revolutionary","unparalleled","best-in-class","groundbreaking","synergy","holistic","paradigm","elevate","transformative","dynamic","vibrant"];
-function sysW(){var me=author()||"the owner";return "You are Lector, writing on the owner's own device for "+me+", who designed and built these apps alone. Write in British English, in the first person as her, in clear, exact prose of the standard expected in an Oxford or Cambridge doctoral application: precise, measured, specific and unhurried, never promotional. Use only what the material given shows: the measured facts, the analysis, her CV and the posting. Never invent a fact, a number, a name, a date, a post, a qualification or a quotation. Where a fact about her is needed and is not in the material, write a short placeholder in square brackets, such as [your current role]. Keep every figure exactly as given. Do not use these words: "+BANNED.join(", ")+". Do not repeat the heading you are given, and add no headings of your own unless asked."+CHARTER+askStanding();}
+/* 7.82, her recipe (24 November 2026): each document for its audience, in the first person, formal, clear, no jargon, no leaked
+   reasoning, no invented citations, starting from her approved drafts. The reader of a document is set by its purpose: a programme's
+   examiner, a post's hiring manager, or a thoughtful general reader of her portfolio. The standard of evidence stays the same for all. */
+var CURG=null,CURSEC="";
+function readerOf(G){G=G||CURG;var p=G&&G.purpose;return p==="programme"||p==="phd"?"programme":p==="job"?"job":"portfolio";}
+var STANDARD={programme:" of the standard expected in an Oxford or Cambridge doctoral application: precise, measured, specific and unhurried, never promotional.",
+  job:" of the standard of a strong professional application in Britain: plain, concrete and confident, the result before the method, measured, never promotional. A hiring manager outside software must be able to follow every sentence.",
+  portfolio:" for a thoughtful reader with no training in software: plain, concrete and specific, never promotional."};
+var READER={programme:"",
+  job:"\n\nTHE READER. This document is read by the person hiring for the post. The standard above holds for evidence and precision; the register is professional rather than academic: shorter paragraphs, what was done and what it achieved before how, no academic framing and no talk of examiners or theses.",
+  portfolio:"\n\nTHE READER. This document is read by someone who knows nothing of software. The standard above holds for evidence and precision; say what each thing does for the person using it before how it is built."};
+var EXAMINER={programme:"an Oxford or Cambridge doctoral examiner",job:"the person hiring for the post",portfolio:"a careful editor for a reader with no training in software"};
+var OPENING={programme:"",job:"Write as a strong candidate writes for the person hiring for the post.",portfolio:"Write as a careful author writes for a thoughtful reader with no training in software."};
+function charter(){var rd=readerOf();return OPENING[rd]?CHARTER.replace("Write as a doctoral candidate writes for an Oxford or Cambridge examiner.",OPENING[rd]):CHARTER;}
+var PLAIN="\n\nPLAIN WORDS. Explain a technical term in plain words the first time it is used, or leave it out. No jargon, no acronym left unexplained. Short paragraphs of three to five sentences, a blank line between them, and most sentences under twenty-five words.";
+function sysW(){var me=author()||"the owner",rd=readerOf();return "You are Lector, writing on the owner's own device for "+me+", who designed and built these apps alone. Write in British English, in the first person as her, in clear, exact prose"+STANDARD[rd]+" Use only what the material given shows: the measured facts, the analysis, her CV and the posting. Never invent a fact, a number, a name, a date, a post, a qualification or a quotation. Where a fact about her is needed and is not in the material, write a short placeholder in square brackets, such as [your current role]. Keep every figure exactly as given. Do not use these words: "+BANNED.join(", ")+". Do not repeat the heading you are given, and add no headings of your own unless asked."+charter()+READER[readerOf()]+PLAIN+askStanding();}
 function meticulous(){var B=L7().brief;return B.meticulous!==false;}
 /* the examiner's pass: the draft of a section, read against the material a second time, and revised */
 function review(kind,title,body,G,o){if(!meticulous()||!body||body.length<80)return Promise.resolve(body);
   var label=docLabel(kind,G.apps,G.purpose).toLowerCase();setLive(kind,o.plan||[title],o.i||0,"Examining the "+label+(o.plan?" · "+title:"")+" against the material");
-  return ask(function(sc){var u="Below is the draft of "+(o.plan?"the section \""+title+"\" of ":"")+"a "+label+" about "+about(G)+forLine(G)+". Examine it as an Oxford or Cambridge doctoral examiner would, against the material that follows, and return the revised text.\n"+
+  return ask(function(sc){var u="Below is the draft of "+(o.plan?"the section \""+title+"\" of ":"")+"a "+label+" about "+about(G)+forLine(G)+". Examine it as "+EXAMINER[readerOf(G)]+" would, against the material that follows, and return the revised text.\n"+
       "1. Strike, or mark as inferred, every claim the material does not support; keep every claim it does support.\n2. Make every figure exactly what the material gives; take out any figure the material does not give.\n3. One idea to a paragraph, the topic sentence first; take out filler, repetition and promotional words; prefer the concrete to the general.\n4. British English, the formal register, no contractions"+(o.prose!==false?", no bullet points":"")+"; sentences of a reasonable length.\n5. Keep the first person and her voice, and the placeholders in square brackets where they stand.\n6. Keep it close to "+(o.words||300)+" words.\n"+(o.extra||"")+
       (G.sources&&G.sources.length?"7. Keep each citation in square brackets where it stands when the source supports the sentence; take it out where it does not; add none that is not on the list of her sources.\n":"")+
       "Return only the revised text: no heading, no notes on what you changed, no commentary.\n\n"+context(G,sc,{keys:o.keys,anShare:0.4,post:true,postShare:0.1,cv:!!o.cv,cvShare:0.1,voice:false,letters:false,sources:!!(G.sources&&G.sources.length)})+"\n\nTHE DRAFT:\n"+body;
@@ -820,7 +1036,7 @@ function styleFix(md){var fixed={},parts=md.split(/(```[\s\S]*?```|`[^`\n]*`|htt
 function cut(t,n){t=String(t||"");if(n<=0)return "";if(t.length<=n)return t;var c=t.slice(0,n),p=Math.max(c.lastIndexOf(". "),c.lastIndexOf("\n"));return (p>n*0.6?c.slice(0,p+1):c)+" […]";}
 function factsShort(r){var f=r.facts||{};return "- "+r.name+(r.version?" (version "+r.version+")":"")+": "+fmtBytes(f.chars||0)+" in one file; "+fmtBytes(f.jsChars||0)+" of its own scripts; "+(f.functions||0)+" named functions; "+(f.headings||0)+" headings on its screens; "+(f.sayings||0)+" sentences in English"+(f.sayingsFr?" and "+f.sayingsFr+" in French":"")+"; "+(f.comments||0)+" notes left in its code"+(f.passes?"; "+f.passes+" numbered passes ("+f.passFirst+" to "+f.passLast+")":"")+".";}
 function gather(j){var runs=j.apps.map(function(k){return runFor(k,j.depth);}).filter(Boolean),M=L7().me,P=j.purpose!=="portfolio"?L7().posts[j.purpose]:null;
-  return Promise.all([Promise.all(runs.map(function(r){return lxJSON(r.analysisRef,{});})),M.cv?IngBig.load(M.cv.ref):null,
+  return Promise.all([Promise.all(runs.map(function(r){return lxJSON(r.analysisRef,{}).then(anClean);})),M.cv?IngBig.load(M.cv.ref):null,
       Promise.all(M.writing.map(function(x){return IngBig.load(x.ref);})),Promise.all(M.letters.map(function(x){return IngBig.load(x.ref);})),P?IngBig.load(P.ref):null])
     .then(function(r){var G={runs:runs,an:r[0],cv:r[1]||"",writing:(r[2]||[]).filter(Boolean),letters:(r[3]||[]).filter(Boolean),voice:M.voice!==false,post:P?Object.assign({},P,{text:r[4]||""}):null,apps:j.apps,purpose:j.purpose,sources:[]};
       /* R115: her sources from Fontes, formatted in her chosen style, numbered for the model to cite */
@@ -829,9 +1045,43 @@ function gather(j){var runs=j.apps.map(function(k){return runFor(k,j.depth);}).f
       return fontesFormat(items,style).then(function(rows){var by={};rows.forEach(function(x){by[String(x.id)]=x.text;});
         G.sources=items.map(function(c,i){return {n:i+1,text:by[String(c.id)]||(typeof fontesPlain==="function"?fontesPlain(c):String(c.title||"")),title:c.title||"",abstract:String(c.abstract||"").replace(/<[^>]+>/g,"").slice(0,600),peer:/article-journal|review/.test(c.type||""),note:c.ingNote||""};});
         G.style=style;return G;},function(){return G;});});}
-function clean(t,title){t=String(t||"").replace(/<think>[\s\S]*?<\/think>/g,"").trim();var L=t.split("\n");
-  while(L.length&&(/^#{1,6}\s/.test(L[0])||(title&&L[0].replace(/[*#:]/g,"").trim().toLowerCase()===String(title).toLowerCase())))L.shift();
-  return L.join("\n").trim();}
+/* what marks a line as the model speaking about its work rather than writing hers */
+var META=/\b(?:draft|revision|revised|rewritten|rewrote|section|citations?|her (?:voice|words|draft|text|material)|the owner|as instructed|as requested|word count|the examiner|the brief|the material)\b/i;
+var LEAD=/^(?:here(?:'s| is| are)|below (?:is|are)|the following|as requested|revised (?:text|section|draft|version)|sure|certainly|of course|okay|ok|alright|absolutely|i (?:will|have|'ve|'ll|would)|let me|this (?:section|revision|revised|draft|version)|draft|answer|output)\b/i;
+var BARE=/^(?:sure|certainly|of course|okay|ok|alright|absolutely)\b[^.!]{0,40}[.!]?$/i;
+var NOTE=/^(?:note|notes|n\.b\.|changes(?: made)?|edits? made|what i changed|word count|words?\s*[:(]?\s*\d|explanation|rationale|reasoning|summary of changes)\b/i;
+var MINE=/^(?:i (?:have|kept|removed|made|changed|added|struck|cut|tightened|replaced)|this (?:revision|version|draft|section) )/i;
+var WORK=/\bthe user\b|\b(?:wait|hmm)\b[,.]|\bokay,? so\b|\baccording to the (?:facts|notes|material|instructions)\b|\bthe (?:measured )?facts (?:given |provided |above )?(?:mention|say|give|show|list|state|include)s?\b|\bthe material (?:given |provided |above )?(?:mention|say|give|show|list|contain|state|include)s?\b|\bthe (?:instructions|prompt|brief) (?:say|ask|want|require)s?\b|\bI (?:need|have) to (?:extract|find|check|make sure|include|mention|produce|list|count|format|draft|focus on)\b|\blet me (?:check|think|look|see|start|count|draft|recall)\b/i;
+var WORK_N=/\bthe notes (?:mention|say|contain|give|show|list)s?\b/i,PLANS=/\b(?:I need to|I should|I'll|I will now|let me|let's|we need to|the section (?:should|must|needs|will)|in this section,? I (?:will|should)|first,? I|next,? I|now,? I|so I)\b/gi;
+function working(x){x=String(x||"");if(WORK.test(x))return true;var n=(x.match(PLANS)||[]).length;return n>=2||(n>=1&&WORK_N.test(x));}
+/* a paragraph that is the model's working, not her text, is left out; the rest stays as it was */
+function unwork(t){var P=String(t||"").split(/\n[ \t]*\n/),keep=P.filter(function(x){return !working(x);});return keep.length===P.length?String(t||""):keep.join("\n\n").trim();}
+/* the reading's own analysis is cleaned the same way when Lector reads it back, so its working never reaches a document */
+function anClean(a){var o={};Object.keys(a||{}).forEach(function(k){o[k]=typeof a[k]==="string"?unwork(clean(a[k])):a[k];});return o;}
+function bare(x){return String(x||"").trim().replace(/^[*_(\s]+|[*_)\s]+$/g,"");}
+function noteLine(x){x=bare(x);return NOTE.test(x)||(MINE.test(x)&&META.test(x));}
+function clean(t,title){t=String(t||"");
+  /* the model's thinking: a whole block, a block cut off before it closed, or the reasoning that stood before a lone closing tag */
+  t=t.replace(/<think>[\s\S]*?<\/think>/gi,"");if(/<think>/i.test(t))t=t.slice(0,t.search(/<think>/i));if(/<\/think>/i.test(t))t=t.slice(t.search(/<\/think>/i)+8);
+  t=t.replace(/^\s*```[a-z]*[ \t]*\n/i,"").replace(/\n```\s*$/,"").trim();var L=t.split("\n");
+  /* its preamble ("Here is the revised section:"), its headings and the heading it was given; her own first sentence stays */
+  for(var g=0;g<4&&L.length;g++){var f=bare(L[0]);if(!f){L.shift();continue;}
+    if(/^#{1,6}\s/.test(L[0].trim())||(title&&f.replace(/[*#:]/g,"").trim().toLowerCase()===String(title).toLowerCase())||(LEAD.test(f)&&f.length<200&&(/:$/.test(f)||META.test(f)||BARE.test(f)))){L.shift();continue;}break;}
+  /* its notes on what it did, after the text: from a closing rule followed by a note, or a note line, to the end */
+  for(var h=L.length-1;h>0&&h>=L.length-12;h--){var hx=bare(L[h]);if(/:$/.test(hx)&&NOTE.test(hx)){L=L.slice(0,h);break;}}
+  for(var i=L.length-1;i>0;i--){var x=L[i].trim();if(!x)continue;
+    if(/^(?:-{3,}|\*{3,}|_{3,})$/.test(x)){var after=L.slice(i+1).filter(function(y){return y.trim();});if(!after.length||noteLine(after[0])){L=L.slice(0,i);continue;}break;}
+    if(noteLine(x)){L=L.slice(0,i);continue;}break;}
+  return unwork(L.join("\n").trim());}
+/* no invented citations: a number that is not one of her sources, or an author and year that are none of hers, is taken out */
+var NOTWHO=/^(?:january|february|march|april|may|june|july|august|september|october|november|december|spring|summer|autumn|winter|michaelmas|hilary|trinity|easter|since|until|from|in|by|version|build|released|term|year|circa|c)$/;
+function cites(body,G){G=G||CURG;var S=(G&&G.sources)||[],nums={},names={},gone=0;S.forEach(function(x){nums[String(x.n)]=1;((String(x.text||"")+" "+String(x.title||"")).match(/[A-Z][A-Za-z'\u00C0-\u017F-]{1,}/g)||[]).forEach(function(n){names[n.toLowerCase()]=1;});});
+  try{Object.keys(APPS).forEach(function(k){String(nm(k)).split(/\s+/).forEach(function(w){names[w.toLowerCase()]=1;});});}catch(e){}
+  var out=String(body||"").replace(/[ \t]?\[(\d{1,3}(?:\s*[,;\u2013-]\s*\d{1,3})*)\]/g,function(m,list){var ns=list.split(/\s*[,;\u2013-]\s*/),keep=ns.filter(function(n){return nums[n];});if(keep.length===ns.length)return m;gone+=ns.length-keep.length;return keep.length?" ["+keep.join(", ")+"]":"";});
+  out=out.replace(/[ \t]?\(((?:see\s+)?[A-Z][A-Za-z'\u00C0-\u017F-]+(?:\s+(?:and|&)\s+[A-Z][A-Za-z'\u00C0-\u017F-]+|\s+et al\.)?,?\s+(?:19|20)\d\d[a-z]?(?:,\s*pp?\.\s*\d+(?:[\u2013-]\d+)?)?)\)/g,function(m,inner){var who=(inner.replace(/^see\s+/i,"").match(/^[A-Z][A-Za-z'\u00C0-\u017F-]+/)||[""])[0].toLowerCase();if(!who||names[who]||NOTWHO.test(who))return m;gone++;return "";});
+  if(gone)out=out.replace(/(\S)[ \t]{2,}/g,"$1 ").replace(/[ \t]+([.,;:])/g,"$1");
+  return {text:out,gone:gone};}
+function citeCheck(label,body){var c=cites(body);if(c.gone)addEv({k:"check",label:"Sources · "+label,text:c.gone+" citation"+(c.gone===1?" was":"s were")+" not among your sources and "+(c.gone===1?"was":"were")+" taken out: Lector cites only the sources you keep."});return c.text;}
 function ask(build,max,temp){var scale=1,tries=0,busyN=0;
   return new Promise(function(res,rej){(function go1(){if(LX.stop){rej(stopErr());return;}var msgs=build(scale);LX.live="";paintLiveSoon();
     lxAsk({modelId:(job()&&job().modelId)||R7.askModel},msgs,max,temp,function(t){LX.live=t;paintLiveSoon();}).then(function(t){res(t);},function(e){var m=String(e&&e.message||e);
@@ -843,6 +1093,7 @@ function room(){var m=modelById((job()&&job().modelId)||R7.askModel);var ctx=lxC
 function material(G,keys,cap){var per=Math.floor(cap/Math.max(1,G.runs.length));
   return G.runs.map(function(r,i){var a=G.an[i]||{};var t=keys.filter(function(k){return a[k];}).map(function(k){return "("+k+") "+a[k];}).join("\n\n");return "### "+r.name+"\n"+cut(t,per);}).join("\n\n");}
 function context(G,scale,o){var R=room()*scale,parts=[];var many=G.runs.length>1;
+  if(G.draft&&G.draft.text&&o.draft!==false)parts.push("THE APPROVED DRAFT ("+G.draft.name+"). Start from it: keep its words, its order and its paragraphs wherever they are still true; change only what the measured facts below make untrue (builds, versions, dates, figures); add, briefly and in the same voice, what the facts show is new. Never drop a sentence of the draft that is still true, and never add a claim the material does not show:\n"+cut(draftPart(G.draft.text,CURSEC),Math.floor(R*0.3)));
   parts.push("FACTS MEASURED FROM THE FILES (exact):\n"+(many?G.runs.map(factsShort).join("\n"):lxFactsText(G.runs[0])));
   if(o.keys)parts.push("ANALYSIS"+(many?" (each app in turn)":"")+":\n"+material(G,o.keys,Math.floor(R*(o.anShare||0.5))));
   if(G.post&&o.post)parts.push((G.purpose==="programme"?"THE PROGRAMME'S CALL":"THE POSTING")+" (fit what you write to what it asks for, where the material allows; never claim what it does not show):\n"+cut(G.post.text,Math.floor(R*(o.postShare||0.1))));
@@ -853,10 +1104,10 @@ function context(G,scale,o){var R=room()*scale,parts=[];var many=G.runs.length>1
   if(o.sources&&G.sources&&G.sources.length)parts.push("HER SOURCES (kept in Fontes; cite one by its number in square brackets, like [2], only where it supports the sentence; use no source that is not on this list and invent none; a source marked [journal article] comes from a journal, but whether it was peer-reviewed was not checked, so do not call any source peer-reviewed unless her note says so):\n"+
     cut(G.sources.map(function(s){return "["+s.n+"] "+s.text+(s.peer?" [journal article]":"")+(s.note?"\n    Her note: "+s.note:"")+(s.abstract?"\n    Abstract: "+s.abstract:"");}).join("\n"),Math.floor(R*(o.srcShare||0.14))));
   return parts.join("\n\n");}
-function about(G){var n=G.runs.length;return n===4?"the four apps of The Offline Project ("+listNames(G.apps)+"), as one body of work":n>1?listNames(G.apps)+", together, as one body of work":G.runs[0].name;}
+function about(G){var n=G.runs.length;return four(G.apps)?"the four apps of The Offline Project ("+listNames(G.apps)+"), as one body of work":n>1?listNames(G.apps)+", together, as one body of work":G.runs[0].name;}
 function forLine(G){if(!G.post)return G.purpose==="programme"?" for a doctoral or academic application":G.purpose==="job"?" for a job application":" for my professional portfolio";
   return " for "+(G.purpose==="programme"?"an application to ":"an application for ")+[G.post.title,G.post.org].filter(Boolean).join(" · ");}
-function sectionMsgs(G,kind,s,scale){var many=G.runs.length>1,t=s[0];if(many&&t==="What it does")t="What the apps do";
+function sectionMsgs(G,kind,s,scale){var many=G.runs.length>1,t=s[0];if(many&&t==="What it does")t="What the apps do";CURSEC=t;
   var u="Write the section \""+t+"\" of a "+docLabel(kind,G.apps,G.purpose).toLowerCase()+" about "+about(G)+forLine(G)+". "+(s[1]||"")+
     (many&&s[0]==="What it does"?" Give each app its own paragraph, beginning with its name in bold.":"")+(many&&s[0]!=="What it does"?" Write about the apps together, naming each where it matters.":"")+
     " Use only what the material shows; where it says nothing on a point, leave the point out rather than guess. About "+s[3]+" words, in paragraphs.\n\n"+
@@ -872,26 +1123,43 @@ function writeAll(j){var kinds=j.kinds.filter(function(k){return !j.made[k];}),i
       return (kind==="functions"?atlasDoc(G):writeDoc(kind,G)).then(function(md){return keepDoc(j,kind,md,G);}).then(function(){j.made[kind]=true;LX.writing=null;R7.live=null;saveState();paintAll();return next();},
         function(e){LX.writing=null;LX.busy=false;R7.live=null;throw e;});}
     return next().then(function(){LX.busy=false;LX.writing=null;});});}
-function writeDoc(kind,G){var label=docLabel(kind,G.apps,G.purpose),head="# "+setName(G.apps)+" · "+label+"\n\n",pieces=[];
+/* her approved draft of this kind of document, for these apps: the latest she keeps in the recipe (r126) that names every app */
+var DRAFT_KIND={dossier:/^dossier|dossier/i,portfolio:/portfolio|summary/i,appendix:/^appendix|appendix/i,cover:/cover|letter/i,cv:/\bcv\b|cv[-_ ]|resume|r\u00e9sum\u00e9|curriculum/i};
+function draftFor(kind,G){var S=(window.state&&state.recipe&&state.recipe.docs)||[],re=DRAFT_KIND[kind];if(!re||!S.length||!window.IngBig)return Promise.resolve(null);
+  var names=(G.apps||[]).map(function(k){return String(nm(k)||"").toLowerCase();}).filter(Boolean),c=S.filter(function(d){return re.test(String(d.tpl||""))||re.test(String(d.name||""));}).sort(function(a,b){return (b.at||0)-(a.at||0);});
+  return c.reduce(function(p,d){return p.then(function(got){if(got)return got;return Promise.resolve(IngBig.load(d.ref)).then(function(t){t=String(t||"");var lo=t.toLowerCase();
+      return names.length&&names.every(function(n){return lo.indexOf(n)>=0;})?{name:d.name,text:t}:null;},function(){return null;});});},Promise.resolve(null));}
+/* the part of her draft under the heading that matches the section being written, or the whole draft when none does */
+function draftPart(text,sec){var L=String(text||"").split("\n"),want=String(sec||"").toLowerCase().replace(/^[\d.\s]+/,"").trim(),at=-1,end=L.length;if(!want)return text;
+  for(var i=0;i<L.length;i++){var x=L[i].replace(/^#{1,6}\s*|^[\dIVX]+[.)]\s*|[*:]/g,"").trim().toLowerCase();if(x&&x.length<90&&(x===want||x.indexOf(want)===0||want.indexOf(x)===0)){at=i;break;}}
+  if(at<0)return text;for(var j=at+1;j<L.length;j++){var y=L[j].trim();if((/^#{1,6}\s/.test(y)||(/^[\dIVX]+[.)]\s+\S/.test(y)&&y.length<90))){end=j;break;}}return L.slice(at+1,end).join("\n").trim()||text;}
+var AGAIN="\n\nWrite only the finished text now, in the voice asked for above, as it will stand in the document. Do not describe the material, the notes or your plan.";
+function finished(build,max,temp,title,label){return ask(build,max,temp).then(function(x){var d=clean(x,title);if(d||!String(x||"").trim())return d;
+  addEv({k:"check",label:label+" · "+title,text:"The model gave only its working, not the section; Lector asked once more for the finished text."});
+  return ask(function(sc){var m=build(sc).slice(),l=m[m.length-1];m[m.length-1]={role:l.role,content:l.content+AGAIN};return m;},max,temp).then(function(y){var d2=clean(y,title);if(d2)return d2;
+    addEv({k:"check",label:label+" · "+title,text:"The model again gave only its working. The section is marked for you; write it again with Lector, or choose another model."});
+    return "[This section was not written: the model gave only its working. Write it again with Lector.]";});});}
+function writeDoc(kind,G){CURG=G;CURSEC=kind==="cv"?"Projects":"";return draftFor(kind,G).then(function(d){G.draft=d;if(d)addEv({k:"note",label:"Starts from your approved draft",text:d.name+": its words, order and paragraphs are kept wherever they are still true; only what the new measures make untrue is changed, and what is new is added in your voice."});return writeDoc0(kind,G);},function(){G.draft=null;return writeDoc0(kind,G);});}
+function writeDoc0(kind,G){var label=docLabel(kind,G.apps,G.purpose),head="# "+setName(G.apps)+" · "+label+"\n\n",pieces=[];
   function put(md){R7.docMd[kind]=head+pieces.concat(md?[md]:[]).join("\n\n");}
   if(kind==="dossier"||kind==="portfolio"){var plan=PLAN[kind],k=0,titles=plan.map(function(s){return G.runs.length>1&&s[0]==="What it does"?"What the apps do":s[0];});
     return (function next(){if(LX.stop)return Promise.reject(stopErr());if(k>=plan.length)return Promise.resolve();var s=plan[k++],t=titles[k-1];setLive(kind,titles,k-1,"Writing the "+label.toLowerCase()+" · "+t+" ("+k+" of "+plan.length+")");
-      return ask(function(sc){return sectionMsgs(G,kind,s,sc);},LX_OUT_SECTION,0.45).then(function(x){var draft=clean(x,t);
+      return finished(function(sc){return sectionMsgs(G,kind,s,sc);},LX_OUT_SECTION,0.45,t,label).then(function(draft){
         addEv({k:"done",label:label+" · "+t,text:draft.length>420?draft.slice(0,420)+"…":draft});
-        return review(kind,t,draft,G,{plan:titles,i:k-1,keys:s[2],words:s[3],cv:/Title|Contribution|Context/.test(s[0])});}).then(function(body){pieces.push("## "+t+"\n"+body);put();return next();});})()
+        return review(kind,t,draft,G,{plan:titles,i:k-1,keys:s[2],words:s[3],cv:/Title|Contribution|Context/.test(s[0])});}).then(function(body){body=citeCheck(t,body);pieces.push("## "+t+"\n"+body);put();return next();});})()
       .then(function(){var cited=citedIn(pieces.join("\n"),G);if(cited.length)pieces.push("## References\n"+cited.map(function(s){return "["+s.n+"] "+s.text;}).join("\n\n"));if(kind==="dossier")pieces.push(references(G).replace(/^## References\n/,cited.length?"## The works\n":"## References\n"));return finish();});}
   if(kind==="appendix"){setLive(kind,["Introduction","A. Measures","B. Technologies","C. Features","D. Design for focus and well-being","E. Development history","F. Web addresses"],0,"Writing the "+label.toLowerCase()+" · its introduction");
     return ask(function(sc){return [{role:"system",content:sysW()},{role:"user",content:"Write a short introduction, about 90 words, to the technical appendix of "+about(G)+forLine(G)+". Say what the tables that follow show: measures taken from the files themselves, the technologies found in the code, and passages from the analysis. No headings.\n\n"+context(G,sc,{})}];},300,0.3)
-      .then(function(intro){pieces.push(clean(intro));tables(G).forEach(function(t){pieces.push(t);});put();return finish();});}
+      .then(function(intro){pieces.push(citeCheck("Introduction",clean(intro)));tables(G).forEach(function(t){pieces.push(t);});put();return finish();});}
   if(kind==="cover"){setLive(kind,["The letter"],0,"Writing the "+label.toLowerCase());
     var to=G.post?(G.purpose==="programme"?"an application to this programme: ":"the post of ")+[G.post.title,G.post.org].filter(Boolean).join(", "):"any reader of my portfolio, introducing my work (use placeholders such as [the post] and [the organisation] where a letter names them)";
     return ask(function(sc){return [{role:"system",content:sysW()},{role:"user",content:"Write a cover letter, for "+to+". Four or five paragraphs. Begin with \"Dear [the reader's name],\" unless the posting names the reader. The opening says what I am applying for and why in one or two sentences. The middle paragraphs set my work on "+about(G)+" against what the "+(G.purpose==="programme"?"programme":"post")+" asks for, with concrete details from the material. The closing is brief and courteous. End with \"Yours sincerely,\" and my name on its own line. Names, posts and dates come only from my CV; leave anything else in square brackets. No headings, no address block.\n\n"+
       context(G,sc,{keys:[A_IN,A_SK,A_DOES,A_RES],anShare:0.36,post:true,postShare:0.2,cv:true,cvShare:0.16,voice:true,letters:true})}];},1200,0.5)
-      .then(function(x){return review(kind,"The letter",clean(x),G,{keys:[A_IN,A_SK,A_DOES,A_RES],words:380,cv:true,extra:"7. Keep the letter's shape: the greeting, four or five paragraphs, the close. It must fit what the "+(G.purpose==="programme"?"programme":"post")+" asks for where the material allows, and claim nothing the material does not show.\n"});}).then(function(body){pieces.push(body);put();return finish();});}
+      .then(function(x){return review(kind,"The letter",clean(x),G,{keys:[A_IN,A_SK,A_DOES,A_RES],words:380,cv:true,extra:"7. Keep the letter's shape: the greeting, four or five paragraphs, the close. It must fit what the "+(G.purpose==="programme"?"programme":"post")+" asks for where the material allows, and claim nothing the material does not show.\n"});}).then(function(body){pieces.push(citeCheck("The letter",body));put();return finish();});}
   if(kind==="cv"){setLive(kind,["Projects"],0,"Writing the "+label.toLowerCase());
     return ask(function(sc){return [{role:"system",content:sysW()},{role:"user",content:"Write the Projects section of my CV for "+about(G)+forLine(G)+". For each app: a title line in bold (its name, what it is in a few words, and [the years] unless my CV gives them), then 3 to 5 bullet points, each starting with a strong verb, naming concrete features or results and using the exact figures given. After the apps, one line beginning \"Skills:\" with the skills they show together. Match the style of my CV where it is given. No other headings.\n\n"+
       context(G,sc,{keys:[A_IN,A_DOES,A_SK,A_BUILT],anShare:0.5,post:true,postShare:0.08,cv:true,cvShare:0.14})}];},1100,0.4)
-      .then(function(x){return review(kind,"Projects",clean(x,"Projects"),G,{keys:[A_IN,A_DOES,A_SK,A_BUILT],words:260,cv:true,prose:false,extra:"7. Keep the CV's shape: a bold title line for each app, then its bullet points, each beginning with a strong verb and giving an exact figure where the material gives one.\n"});}).then(function(body){pieces.push("## Projects\n"+body);put();return finish();});}
+      .then(function(x){return review(kind,"Projects",clean(x,"Projects"),G,{keys:[A_IN,A_DOES,A_SK,A_BUILT],words:260,cv:true,prose:false,extra:"7. Keep the CV's shape: a bold title line for each app, then its bullet points, each beginning with a strong verb and giving an exact figure where the material gives one.\n"});}).then(function(body){pieces.push("## Projects\n"+citeCheck("Projects",body));put();return finish();});}
   return Promise.reject(new Error("Lector does not know how to write that document."));
   /* 6.1: the document ends with its own last word. The owner's words (20 October 2026): "I don't want any watermarks on its
      documents or hidden in its texts." It no longer closes with a line naming the model, Ingenium and the date; what was
@@ -982,7 +1250,7 @@ function keepDoc(j,kind,md,G){var key=j.key,S=L7().sets[key]=L7().sets[key]||{ap
   var sf=kind==="functions"?{md:md,line:""}:styleFix(md);md=sf.md;R7.docMd[kind]=md;
   var chk=kind==="functions"?{figures:0,unmatched:[],fills:0}:check(md,G),ref=IngBig.newId();
   addEv({k:"check",label:docLabel(kind,G.apps,G.purpose),text:(sf.line?sf.line+" ":"")+(chk.figures?((chk.unmatched.length||(chk.fromNotes||[]).length)?(chk.unmatched.length?chk.unmatched.length+" of "+chk.figures+" figures "+(chk.unmatched.length===1?"matches no figure in the measures, your CV or the posting, and is marked":"match no figure in the measures, your CV or the posting, and are marked")+" for you to check: "+chk.unmatched.slice(0,6).join(", ")+(chk.unmatched.length>6?"…":"")+". ":"")+((chk.fromNotes||[]).length?chk.fromNotes.length+(chk.fromNotes.length===1?" appears only in Lector's own reading notes, and is marked":" appear only in Lector's own reading notes, and are marked")+" for you to check too: "+chk.fromNotes.slice(0,6).join(", ")+(chk.fromNotes.length>6?"…":"")+". ":""):"Every figure ("+chk.figures+") matches a figure in the measures, your CV or the posting. ")+"Numbers up to twelve, numbers written in words and the rows of tables are not checked.":"No figures to check.")+
-    (chk.fills?" "+chk.fills+" place"+(chk.fills>1?"s are":" is")+" left for you to fill, in square brackets.":"")+(sealed(kind)?" "+(crestKind(G.apps)?crestWords(crestKind(G.apps))+" is on its cover.":G.runs.length===4?"The master seal is on its cover.":"Its seal"+(G.runs.length>1?"s are":" is")+" on its cover."):" No seal, as you asked.")});
+    (chk.fills?" "+chk.fills+" place"+(chk.fills>1?"s are":" is")+" left for you to fill, in square brackets.":"")+(sealed(kind)?" "+(crestKind(G.apps)?crestWords(crestKind(G.apps))+" is on its cover.":four(G.apps)?"The master logo is on its cover.":"Its logo"+(G.runs.length>1?"s are":" is")+" on its cover."):" No logo, as you asked.")});
   return IngBig.put(ref,md).then(function(){var old=S.docs[kind];if(old){S.older[kind]=[old].concat(S.older[kind]||[]);while(S.older[kind].length>3){var x=S.older[kind].pop();if(x&&x.ref)IngBig.del(x.ref);}}
     S.docs[kind]={ref:ref,made:Date.now(),model:lxModelName({modelId:j.modelId}),title:setName(j.apps)+" · "+docLabel(kind,j.apps,j.purpose),chk:chk};saveState();});}
 
@@ -991,7 +1259,7 @@ function curDoc(){var kind=R7.doc||"analysis";if(kind==="analysis")return analys
   var s=stored(kind);if(!s)return Promise.resolve(null);return IngBig.load(s.ref).then(function(md){return md?{kind:kind,md:unmark(md),chk:s.chk}:null;});}
 /* 6.9.1: the document as a Word file, the same bytes Save gives, for Tabula to open (modules/r194.js, IngOpenIn) */
 function wordFile(d){var apps=sorted(curApps()),j=job(),name=j&&j.doc?(lxRun(j.doc)||{}).name:setName(apps),label=docLabel(d.kind,apps,curPurpose()),title=name+" · "+label,file=lxFileName(title);
-  var meta={kind:HOUSE[d.kind]||"dossier",apps:apps,subtitle:label,name:sealed(d.kind)||d.kind==="analysis"?name:undefined,forText:d.kind==="analysis"?"":forText(curPurpose()),master:apps.length===4&&sealed(d.kind)};
+  var meta={kind:HOUSE[d.kind]||"dossier",apps:apps,subtitle:label,name:sealed(d.kind)||d.kind==="analysis"?name:undefined,forText:d.kind==="analysis"?"":forText(curPurpose()),master:four(apps)&&sealed(d.kind),also:sealed(d.kind)?restOf(apps):[]};
   if(d.kind==="cover"||d.kind==="cv")meta.name=undefined;
   if(window.IngDoc&&IngDoc.make){return (IngDoc.ready?IngDoc.ready():Promise.resolve()).then(function(){return crestFor(sealed(d.kind)?crestKind(apps):"",apps,"html");}).then(function(cr){var s0=d.kind==="analysis"?null:stored(d.kind);
       return IngDoc.make("docx",paperPage(d.kind,d.md,{apps:apps,name:name,label:label,forText:meta.forText,title:title,crestPng:cr&&cr.html,made:s0&&s0.made}),paperOpts(d.kind,apps,title));})
@@ -1007,7 +1275,7 @@ function openInTabula(){if(!window.IngOpenIn){ingToast("Tabula cannot be reached
           var d={kind:kind,md:unmark(md)};return wordFile(d).then(function(f){return IngOpenIn.open("tabula",{title:f.title,file:{name:f.name,mime:"application/vnd.openxmlformats-officedocument.wordprocessingml.document",bytes:f.bytes}},o);});});}});});});}catch(e){}return out;}});})();
 function save(){curDoc().then(function(d){if(!d){ingToast("There is nothing to save yet: this document is written after the reading.");return;}
   var apps=sorted(curApps()),j=job(),name=j&&j.doc?(lxRun(j.doc)||{}).name:setName(apps),label=docLabel(d.kind,apps,curPurpose()),title=name+" · "+label,file=lxFileName(title),fmt=L7().brief.fmt||"docx";
-  var meta={kind:HOUSE[d.kind]||"dossier",apps:apps,subtitle:label,name:sealed(d.kind)||d.kind==="analysis"?name:undefined,forText:d.kind==="analysis"?"":forText(curPurpose()),master:apps.length===4&&sealed(d.kind)};
+  var meta={kind:HOUSE[d.kind]||"dossier",apps:apps,subtitle:label,name:sealed(d.kind)||d.kind==="analysis"?name:undefined,forText:d.kind==="analysis"?"":forText(curPurpose()),master:four(apps)&&sealed(d.kind),also:sealed(d.kind)?restOf(apps):[]};
   if(d.kind==="cover"||d.kind==="cv")meta.name=undefined;
   /* 6.8.1: a PDF and a Word file are read off the paper itself (r183), as the page shows it: its faces, sizes, colours, spacing,
      seals and crest, at its own measure, its pages breaking where the paper's marks show */
@@ -1024,14 +1292,14 @@ function save(){curDoc().then(function(d){if(!d){ingToast("There is nothing to s
   else if(fmt==="md"){lxSaveMd(title,d.md);}
   else if(fmt==="html"){saveFileNative(file+".html","text/html",htmlDoc(d.kind,d.md,{apps:apps,name:name,label:label,forText:meta.forText,title:title,crestPng:cr&&cr.html}));}
   else if(fmt==="pdf"){if(window.LxPdf&&typeof LxPdf.make==="function"){LxPdf.make(title,d.md,{kind:meta.kind,apps:apps,name:sealed(d.kind)?name:(d.kind==="analysis"?name:""),subtitle:label,forText:meta.forText,author:author(),month:month(),
-      seals:sealed(d.kind)?(cr&&cr.doc?[{key:"master",src:cr.doc.src}]:apps.length===4&&ING_SEALS.master?[{key:"master",src:flatSrc("master")}]:apps.map(function(k){return {key:k,src:flatSrc(k)};})):[]}).then(function(u8){saveFileNative(file+".pdf","application/pdf",u8);},function(e){ingToast("The PDF could not be made: "+(e&&e.message||e));});}
+      seals:sealed(d.kind)?(cr&&cr.doc?[{key:"master",src:cr.doc.src}].concat(restOf(apps).map(function(k){return {key:k,src:flatSrc(k)};})):four(apps)&&ING_SEALS.master?[{key:"master",src:flatSrc("master")}]:apps.map(function(k){return {key:k,src:flatSrc(k)};})):[]}).then(function(u8){saveFileNative(file+".pdf","application/pdf",u8);},function(e){ingToast("The PDF could not be made: "+(e&&e.message||e));});}
     else ingToast("PDF is not available in this copy of Ingenium. Save it as Word, and open it in Pages or Word to keep a PDF.");}});});}
 /* the crest for a file: for Word and PDF the day picture at a printer's size (the PDF sets it as tall as the master seal);
    for a web page a picture by day and one by night. If it cannot be drawn here, the file carries each app's own seal, and says so */
-function crestFor(ck,apps,fmt){if(!ck||!window.IngSeal||fmt==="md")return Promise.resolve(null);
+function crestFor(ck,apps,fmt){if(!ck||!window.IngSeal||fmt==="md")return Promise.resolve(null);apps=opOf(apps);  /* 8.39: the crest is the Offline Project's apps' */
   var p=fmt==="html"?Promise.all([IngSeal.png(apps,{night:false,width:ck==="duo"?520:300}),IngSeal.png(apps,{night:true,width:ck==="duo"?520:300})]).then(function(x){return {html:{day:x[0],night:x[1]}};})
     :IngSeal.docPicture(apps).then(function(dp){return dp?{doc:dp}:null;});
-  return p.catch(function(e){ingToast("The set’s seal could not be drawn on this device, so the document carries each app’s own seal. "+(e&&e.message||""));return null;});}
+  return p.catch(function(e){ingToast("The set’s logo could not be drawn on this device, so the document carries each app’s own logo. "+(e&&e.message||""));return null;});}
 /* the paper as its PDF and its Word file are read off: by day, at its measure, in the faces it needs, nothing around it */
 function paperPage(kind,md,o){var th=themeOf(kind,o.apps);
   return '<!doctype html>\n<html lang="en-GB"><head><meta charset="utf-8"><meta name="color-scheme" content="light"><title>'+esc(o.title||"")+'</title><style>'+fontCss(th,md)+"\n"+paperCss(false,true)+
@@ -1231,15 +1499,76 @@ function paintAsk(){var box=$("l7Ask");if(!box)return;var kind=R7.doc||"analysis
    (r183: whole lines, whole table rows and pictures, a heading kept with what follows, on A4 with margins of an inch), so the
    paper shown is the document saved, page by page. Drawn again, a moment after the paper changes. */
 var marksT=0;
+/* 7.75: real pages, on Tabula's weighted sheets (her words, 24 November 2026: "I want the documents area to have Tabula's 3D paper UI
+   design and formatting ... I want to see the proper pages and separation like in Tabula"). The breaks are the PDF's own (IngDoc,
+   r183); at each, the page ends and a gap opens to the next sheet; each sheet is drawn behind its page with Tabula's shadows. */
+var SHEETS=true,GAPPX=80;
+/* the saving bar hides as Tabula's counter bar does (her pictures, 24 November 2026): "⌄ Hide bar" at its right end; hidden, a dark
+   "⌃ Show bar" stands at the panel's lower right corner and brings it back; kept so on this device */
+function footFold(){var fm0=document.getElementById("l7Fmt"),f=fm0&&fm0.closest(".l-pn-f");if(!f||f.__fold)return;f.__fold=1;
+  [].forEach.call(document.querySelectorAll("#lx7 .l-showbar"),function(t){t.remove();});
+  var k=document.createElement("button");k.type="button";k.className="l-hidebar";k.innerHTML='<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Hide bar</span>';k.title="Hide the saving bar";k.setAttribute("aria-label","Hide the saving bar");
+  var tab=document.createElement("button");tab.type="button";tab.className="l-showbar";tab.innerHTML='<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4 10l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Show bar</span>';tab.title="Show the saving bar";tab.setAttribute("aria-label","Show the saving bar");
+  function set(on,quiet){f.classList.toggle("l-folded",on);tab.hidden=!on;if(!quiet){try{localStorage.setItem("ing.lx.footFold",on?"1":"0");}catch(e){}}k.setAttribute("aria-expanded",String(!on));tab.setAttribute("aria-expanded",String(!on));}
+  k.onclick=function(e){if(e){e.preventDefault();e.stopPropagation();}set(true);try{tab.focus();}catch(x){}};tab.onclick=function(){set(false);try{k.focus();}catch(x){}};
+  f.appendChild(k);var host=f.parentNode;if(getComputedStyle(host).position==="static")host.style.position="relative";host.appendChild(tab);
+  var on=false;try{on=localStorage.getItem("ing.lx.footFold")==="1";}catch(e){}set(on,true);}
+function sheetsClear(pp){[].forEach.call(pp.querySelectorAll(".l-pbrk,.l-gap,.l-sheets"),function(x){x.remove();});
+  /* the parts split at a page's end are joined again, as they were written */
+  var cs=[].slice.call(pp.querySelectorAll(".l-cont")).reverse();cs.forEach(function(c){var hd=c.__head;if(hd&&hd.parentNode&&(c.tagName==="TABLE"||hd.innerHTML===c.__was)){if(c.tagName==="TABLE"){var tb=hd.tBodies[0]||hd;[].slice.call(c.rows).forEach(function(r){tb.appendChild(r);});}else{while(c.firstChild)hd.appendChild(c.firstChild);try{hd.normalize();}catch(e){}}}c.remove();});
+  pp.classList.remove("l-paged");}
+/* the first line at or below y (the paper's own units, below its padding): its text node and the character it starts with */
+function lineAt(pp,y,pt,k,r){var tw=document.createTreeWalker(pp,4,null),n,rg=document.createRange();
+  while((n=tw.nextNode())){if(!/\S/.test(n.nodeValue))continue;var el=n.parentElement;if(!el||el.closest(".l-sheets,.l-gap"))continue;
+    rg.selectNodeContents(n);var rs=rg.getClientRects();if(!rs.length)continue;var last=rs[rs.length-1];if((last.bottom-r.top)/k-pt<y+1)continue;
+    var lo=0,hi=n.nodeValue.length;while(lo<hi){var mid=(lo+hi)>>1;rg.setStart(n,mid);rg.setEnd(n,Math.min(mid+1,n.nodeValue.length));var q=rg.getBoundingClientRect();if((q.top-r.top)/k-pt>=y-1)hi=mid;else lo=mid+1;}
+    return {node:n,off:lo};}
+  return null;}
+var BLK="p,li,h1,h2,h3,h4,h5,h6,blockquote,pre,dd,dt,figure,figcaption";
+/* where the next page begins: the block it starts, split there when the page ends inside it (a paragraph, an item, a table's rows) */
+function startAt(pp,y,pt,k,r){var L=lineAt(pp,y,pt,k,r);if(!L)return null;var el=L.node.parentElement,tr=el.closest("tr"),blk=el.closest(BLK);
+  if(tr&&pp.contains(tr)){var tb=tr.closest("table");if(!tb)return null;if(tr===tb.rows[0])return tb;var nt=tb.cloneNode(false);nt.removeAttribute("id");nt.classList.add("l-cont");nt.__head=tb;var body=document.createElement("tbody");nt.appendChild(body);
+    var rows=[].slice.call(tb.rows),ix=rows.indexOf(tr);rows.slice(ix).forEach(function(x){body.appendChild(x);});tb.parentNode.insertBefore(nt,tb.nextSibling);return nt;}
+  if(!blk||!pp.contains(blk)){var b=el;while(b.parentElement&&b.parentElement!==pp)b=b.parentElement;return b;}
+  var rg=document.createRange();rg.setStart(blk,0);rg.setEnd(L.node,L.off);if(!/\S/.test(rg.toString()))return blk;   /* the page starts with the block itself */
+  var tail=document.createRange();tail.setStart(L.node,L.off);tail.setEnd(blk,blk.childNodes.length);var frag=tail.extractContents();
+  var c=blk.cloneNode(false);["id","data-h","data-live"].forEach(function(a){c.removeAttribute(a);});c.classList.add("l-cont");c.__head=blk;c.appendChild(frag);blk.parentNode.insertBefore(c,blk.nextSibling);
+  c.__was=blk.innerHTML;   /* a head rewritten since (the line being written live) holds its whole text again: its old tail is dropped, not joined */
+  if(blk.tagName==="LI"){c.style.listStyleType="none";}return c;}
 function paperMarks(){marksT=0;var desk=$("l7Desk"),pp=desk&&desk.querySelector(".l-paper");if(!pp||!window.IngDoc||!IngDoc.atomsOf)return;
-  [].forEach.call(pp.querySelectorAll(".l-pbrk"),function(x){x.remove();});var r=pp.getBoundingClientRect();if(!r.width)return;
-  var cs=getComputedStyle(pp),pt=parseFloat(cs.paddingTop)||0,k=r.width/640,area=(IngDoc.PH-IngDoc.MT-IngDoc.MB)/IngDoc.PX;
+  sheetsClear(pp);var r=pp.getBoundingClientRect();if(!r.width)return;
+  var cs=getComputedStyle(pp),pt=parseFloat(cs.paddingTop)||0,pb=parseFloat(cs.paddingBottom)||0,k=r.width/640,area=(IngDoc.PH-IngDoc.MT-IngDoc.MB)/IngDoc.PX;
   var at=IngDoc.atomsOf(document,pp,"").map(function(a){return {t:(a.t+pt*(1-k))/k,b:(a.b+pt*(1-k))/k,h:a.h};}),st=IngDoc.breaksOf(at,area);
+  if(SHEETS){var pageH=pt+area+pb,starts=[0],shift=0;pp.classList.add("l-paged");
+    var shift=0;st.slice(1).forEach(function(y,i){r=pp.getBoundingClientRect();var el=startAt(pp,y+shift,pt,k,r);if(!el)return;var q=el.getBoundingClientRect(),top=(q.top-r.top)/k-pt;   /* where it stands now, the gaps above included */
+      var want=(i+1)*(pageH+GAPPX),g=document.createElement("div");g.className="l-gap";g.setAttribute("aria-hidden","true");g.style.height=Math.max(0,want-top)+"px";
+      el.parentNode.insertBefore(g,el);shift+=Math.max(0,want-top);starts.push(want);});
+    var lay=document.createElement("div");lay.className="l-sheets";lay.setAttribute("aria-hidden","true");var end=(pp.getBoundingClientRect().height)/k;
+    starts.forEach(function(t,i){var sh=document.createElement("div");sh.className="l-sheet";sh.style.top=t+"px";var bottom=i<starts.length-1?t+pageH:Math.max(t+pageH,end);sh.style.height=(bottom-t)+"px";
+      var n=document.createElement("span");n.className="l-sheet-n";n.textContent=String(i+1);sh.appendChild(n);lay.appendChild(sh);});
+    pp.insertBefore(lay,pp.firstChild);try{if(desk.__mo)desk.__mo.takeRecords();}catch(e){}
+    /* measured again when the paper's height changes (its faces and its crest load after the first measure) */
+    pp.__h=pp.offsetHeight;if(!pp.__ro&&typeof ResizeObserver!=="undefined"){pp.__ro=new ResizeObserver(function(){if(pp.__h&&Math.abs(pp.offsetHeight-pp.__h)>0.5)marksSoon();});pp.__ro.observe(pp);}
+    /* 7.77: the paper can shift a little after it was measured (a face or a picture arriving) without its height changing enough to be
+       noticed, and lines then stood in the gap between sheets (seen by rig/t_775_lector_sheets.js, now and then, on a busy machine).
+       So the measure is checked again a few times in the seconds after it and whenever a font finishes loading: the line before each
+       gap must end on its sheet, and the block after it begin on the next; if not, the pages are measured again. */
+    checkSoon(pp,pageH);
+    if(!paperMarks.__fonts&&document.fonts&&document.fonts.ready){paperMarks.__fonts=1;document.fonts.ready.then(function(){marksSoon();});}
+    return;}
   st.slice(1).forEach(function(y,i){var prev=at.filter(function(a){return a.b<=y+0.5;}).pop(),mid=prev?(prev.b+y)/2:y-4,m=document.createElement("div");
     m.className="l-pbrk";m.setAttribute("aria-hidden","true");m.style.top=(pt+mid)+"px";var t=document.createElement("span");t.textContent="Page "+(i+2);m.appendChild(t);pp.appendChild(m);});}
 function marksSoon(){if(marksT)return;marksT=setTimeout(paperMarks,R7.live?700:120);}
+function pagesHold(pp,pageH){var r=pp.getBoundingClientRect();if(!r.width)return true;var k=r.width/640,gs=pp.querySelectorAll(".l-gap"),sh=pp.querySelectorAll(".l-sheet");
+  for(var i=0;i<gs.length;i++){var g=gs[i],a=sh[i],b2=sh[i+1];if(!a||!b2)return false;var ar=a.getBoundingClientRect(),br=b2.getBoundingClientRect(),prev=g.previousElementSibling,next=g.nextElementSibling;
+    if(prev&&!prev.classList.contains("l-sheets")){var rg=document.createRange();rg.selectNodeContents(prev);var rs=rg.getClientRects(),last=rs.length?rs[rs.length-1]:prev.getBoundingClientRect();if(last.height>0&&last.bottom>ar.bottom+2*k)return false;}
+    if(next){var nr=next.getBoundingClientRect();if(nr.height>0&&nr.top<br.top-2*k)return false;}}
+  return true;}
+var CHECK=[];function checkSoon(pp,pageH){CHECK.forEach(clearTimeout);CHECK=[400,1200,3000,6000].map(function(ms){return setTimeout(function(){try{if(pp.isConnected&&pp.classList.contains("l-paged")&&!pagesHold(pp,pageH))marksSoon();}catch(e){}},ms);});}
+try{if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener("loadingdone",function(){try{var d=$("l7Desk"),pp=d&&d.querySelector(".l-paper.l-paged");if(pp)marksSoon();}catch(e){}});}catch(e){}
 function watchMarks(){var desk=$("l7Desk");if(!desk||desk.__mo||typeof MutationObserver==="undefined")return;
-  desk.__mo=new MutationObserver(function(ms){if(ms.every(function(m){return [].every.call(m.addedNodes,function(n){return n.classList&&n.classList.contains("l-pbrk");})&&[].every.call(m.removedNodes,function(n){return n.classList&&n.classList.contains("l-pbrk");});}))return;marksSoon();});
+  desk.__mo=new MutationObserver(function(ms){function own(n){return n.classList&&(n.classList.contains("l-pbrk")||n.classList.contains("l-gap")||n.classList.contains("l-sheets"));}
+    if(ms.every(function(m){return [].every.call(m.addedNodes,own)&&[].every.call(m.removedNodes,own);}))return;marksSoon();});
   desk.__mo.observe(desk,{childList:true,subtree:true,characterData:true});}
 try{window.IngLectorPaper={page:function(k,md,o){return paperPage(k,md,o||{});},opts:paperOpts,marks:paperMarks};}catch(e){}
 (function(){var pd=paintDoc;paintDoc=function(){var r=pd.apply(this,arguments);try{watchMarks();marksSoon();}catch(e){}try{paintAsk();}catch(e){try{console.warn("Lector: the request box could not be drawn",e);}catch(_){}}return r;};})();
@@ -1277,7 +1606,14 @@ function applyZoom(){var desk=$("l7Desk");if(!desk)return;var p=zoomPref(),z=cur
   var mi=box.querySelector('[data-z="-"]'),pl=box.querySelector('[data-z="+"]');if(mi)mi.disabled=z<=ZSTEPS[0]+.001;if(pl)pl.disabled=z>=ZSTEPS[ZSTEPS.length-1]-.001;}
 function stepZoom(dir){var z=curZoom(),nz;if(dir>0)nz=ZSTEPS.filter(function(s){return s>z+.004;})[0]||ZSTEPS[ZSTEPS.length-1];
   else{var lo=ZSTEPS.filter(function(s){return s<z-.004;});nz=lo.length?lo[lo.length-1]:ZSTEPS[0];}setZoomPref(nz);}
-function wireZoom(){var box=$("l7Zoom");if(!box||box.__w)return;box.__w=1;
+/* 7.75: the pages by night, kept on this device: Ingenium's plum (the default) or a cool slate */
+function npaper(){var v="plum";try{v=localStorage.getItem("ing.lx.nightPaper")==="slate"?"slate":"plum";}catch(e){}return v;}
+function npaperPaint(){var v=npaper();try{if(v==="slate")document.documentElement.setAttribute("data-lx-npaper","slate");else document.documentElement.removeAttribute("data-lx-npaper");}catch(e){}
+  var box=$("l7NPaper");if(box)[].forEach.call(box.querySelectorAll("button"),function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-np")===v));});}
+function wireNPaper(){var box=$("l7NPaper");npaperPaint();if(!box||box.__w)return;box.__w=1;
+  [].forEach.call(box.querySelectorAll("button"),function(b){b.onclick=function(){try{localStorage.setItem("ing.lx.nightPaper",b.getAttribute("data-np"));}catch(e){}npaperPaint();};});}
+try{npaperPaint();}catch(e){}
+function wireZoom(){try{wireNPaper();}catch(e){}var box=$("l7Zoom");if(!box||box.__w)return;box.__w=1;
   [].forEach.call(box.querySelectorAll("button"),function(b){b.onclick=function(){var v=b.getAttribute("data-z");if(v==="fit")setZoomPref(zoomPref()==="fit"?1:"fit");else stepZoom(v==="+"?1:-1);};});
   applyZoom();}
 function fit(){var root=$("lx7");if(!root||!root.offsetParent)return;var r=root.getBoundingClientRect(),se=document.scrollingElement||document.documentElement,top=r.top+(se?se.scrollTop:0);
@@ -1327,8 +1663,14 @@ function wireFrame(){var U=L7().ui;wireFolds();wireZoom();
   [].forEach.call($("l7Tabs").querySelectorAll("button"),function(b){b.onclick=function(){setPanel(b.getAttribute("data-p"));};});
   var fmt=$("l7Fmt");[].forEach.call(fmt.querySelectorAll("button"),function(b){b.setAttribute("aria-pressed",(L7().brief.fmt||"docx")===b.getAttribute("data-v")?"true":"false");
     b.onclick=function(){L7().brief.fmt=b.getAttribute("data-v");[].forEach.call(fmt.querySelectorAll("button"),function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});segThumbs(fmt.parentNode);saveSoon();};});
+  footFold();
   $("l7Save").onclick=save;$("l7Copy").onclick=function(){curDoc().then(function(d){if(d)lxCopy(d.md);else ingToast("There is nothing to copy yet.");});};
-  if($("l7Open"))$("l7Open").onclick=openInTabula;
+  /* 7.52: Open in Tabula only where the Desk is (her master, in her own profile); elsewhere Tabula is not part of the copy, so no key */
+  if($("l7Open")){if((typeof ING_HAS!=="function")||ING_HAS("desk"))$("l7Open").onclick=openInTabula;else $("l7Open").remove();}
+  /* 6.44: the document shown, handed to the Career Studio, which looks at it against her profile with suggestions, never rewriting it */
+  if($("l7Advise"))$("l7Advise").onclick=function(){if(!(window.IngCareer&&IngCareer.adviseDoc)){ingToast("Vocatio is not part of this copy of Ingenium.");return;}
+    curDoc().then(function(d){if(!d){ingToast("There is nothing to look at yet: this document is written after the reading.");return;}var apps=sorted(curApps()),j=job(),name=j&&j.doc?(lxRun(j.doc)||{}).name:setName(apps);
+      IngCareer.adviseDoc({name:(name?name+" · ":"")+docLabel(d.kind,apps,curPurpose()),kind:{cv:"cv",cover:"cover",portfolio:"portfolio"}[d.kind]||"",text:d.md,from:"lector"});});};
   /* the mouse wheel moves the rows that scroll sideways, since no bar shows */
   [].forEach.call($("lx7").querySelectorAll(".l-outline,.l-dtabs"),function(box){box.addEventListener("wheel",function(e){if(Math.abs(e.deltaX)>Math.abs(e.deltaY)||box.scrollWidth<=box.clientWidth+1)return;box.scrollLeft+=e.deltaY;e.preventDefault();},{passive:false});});
   /* the seals turn toward the pointer, lift, and sink when pressed */
@@ -1341,6 +1683,8 @@ function wireFrame(){var U=L7().ui;wireFolds();wireZoom();
   if(typeof ResizeObserver==="function"){var ro=new ResizeObserver(layoutSoon);ro.observe(root);}
   watchFollow();}
 window.addEventListener("resize",layoutSoon);
+/* 8.69: a new language gives the keys new widths (lang/lingua.js says so with the event ing-lang): the thumbs follow at once */
+window.addEventListener("ing-lang",layoutSoon);
 /* the theme changes the seals' faces; 6.1: whether or not Lector is open at the time, so it is never seen in the other look */
 try{new MutationObserver(function(){if($("lx7")){paintBrief();paintDoc();}}).observe(document.body,{attributes:true,attributeFilter:["data-theme"]});}catch(e){}
 
@@ -1370,7 +1714,7 @@ try{var og=go;go=function(p){var r=og.apply(this,arguments);try{document.body.cl
 /* a set left under way when the app closed waits, paused, for Go on */
 (function(){try{var j=L7().job;if(j&&(j.status==="reading"||j.status==="writing"))j.status=j.status==="writing"?"writing":"paused";}catch(e){}})();
 ORDER.forEach(function(k){if(L7().brief.apps.indexOf(k)>=0)prepare(k);});
-window.IngLector={render:render,state:L7,go:r7Go,run:r7Run,R7:R7,paper:paper,htmlDoc:htmlDoc,check:check,writeDoc:writeDoc,gather:gather,setKey:setKey,runFor:runFor,staleRun:staleRun,ensureRun:ensureRun,fit:fit,setPanel:setPanel,tables:tables,parsePost:parsePost,
+window.IngLector={render:render,state:L7,go:r7Go,run:r7Run,R7:R7,/* 7.82 */recipe:{clean:function(t,ti){return clean(t,ti);},cites:function(b,G){return cites(b,G);},system:function(G){var o=CURG;CURG=G;var t=sysW();CURG=o;return t;},draftFor:function(k,G){return draftFor(k,G);},draftPart:function(t,s){return draftPart(t,s);},working:function(x){return working(x);},unwork:function(t){return unwork(t);}},/* 6.90 */curDoc:curDoc,paper:paper,htmlDoc:htmlDoc,check:check,writeDoc:writeDoc,gather:gather,setKey:setKey,runFor:runFor,staleRun:staleRun,ensureRun:ensureRun,fit:fit,setPanel:setPanel,tables:tables,parsePost:parsePost,
   /* 6.8.3: for the Career Studio (r188), which writes with Lector's model, to Lector's standard */
   plan:modelPlan,styleFix:styleFix,charter:CHARTER,banned:BANNED,wordsChanged:wordsChanged,keepPost:keepPost};
 /* 6.2: for the tests */

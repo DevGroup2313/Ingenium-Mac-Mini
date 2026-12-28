@@ -107,7 +107,7 @@ var AFTER_ROOM=1500,AFTER_ANY=450,AFTER_CHIME=2000;
 /* ---------- the seven kinds and Ingenium's names, in plain words (6.8.4; touching a key, 6.8.5) ---------- */
 var NAMES={firstLight:"First light",studyLamp:"Study lamp",evensong:"Evensong",
   studyChime:"Study chime",handBell:"Hand bell",inkDrop:"Ink drop",
-  sealMark:"Seal mark",pressClick:"Press click",feltSeal:"Felt seal",
+  sealMark:"Logo mark",pressClick:"Press click",feltSeal:"Felt logo",
   pageSet:"Page set",bookShut:"Book shut",lecternLift:"Lectern lift",stacksPass:"Stacks pass",
   keyPress:"Key press",softKey:"Soft key",keysOff:"No sound",cardLift:"Card lift",cardChime:"Card chime",cardsOff:"No sound",
   keyTouch:"Key touch",lightTouch:"Light touch",touchOff:"No sound"};
@@ -115,7 +115,7 @@ var ROLES=[
   ["notify","Notices and reminders","When a reminder or a notice appears.",["studyChime","handBell","inkDrop"],"for notices and reminders"],
   ["confirm","Keeping something","When something is saved, kept or copied.",["sealMark","pressClick","feltSeal"],"for keeping something"],
   ["room","Entering Ingenium","When you go through the welcome door.",["firstLight","studyLamp","evensong"],"for entering Ingenium"],
-  ["paper","Moving between pages","When you choose a page from the main menu, or press the seal on Home.",["pageSet","bookShut","lecternLift","stacksPass"],"for moving between pages"],
+  ["paper","Moving between pages","When you choose a page from the main menu, or press the logo on Home.",["pageSet","bookShut","lecternLift","stacksPass"],"for moving between pages"],
   ["keys","Pressing a key","When a raised key goes down under your finger or pointer.",["keyPress","softKey","keysOff"],"for pressing a key"],
   ["cards","A card opening","When a dialog, a panel or a card rises onto the screen.",["cardLift","cardChime","cardsOff"],"for a card opening"],
   ["hover","Touching a key","When the pointer comes onto a raised key, as in Carpe Diem and the Forge. A finger does not touch a key without pressing it, so a touch screen has only the press.",["keyTouch","lightTouch","touchOff"],"for touching a key"]];
@@ -342,7 +342,7 @@ function bind(root){
 function ensureDisplay(){var p=$("displayPanel");if(!p||$("dpSound"))return;
   var sec=mk("div","dp-sec","Sound");sec.id="dpSoundSec";
   var w=mk("div");w.id="dpSound";
-  w.innerHTML='<div class="dp-row"><div class="dp-label" id="dpSndOnL">Sounds</div><div class="seg" role="group" aria-labelledby="dpSndOnL" id="dpSndOn">'
+  w.innerHTML='<div class="dp-row"><div class="dp-label" id="dpSndOnL">Ingenium\'s sounds</div><div class="seg" role="group" aria-labelledby="dpSndOnL" id="dpSndOn">'
     +'<button type="button" class="seg-btn" data-snd-on="1" aria-pressed="false">On</button><button type="button" class="seg-btn" data-snd-on="0" aria-pressed="false">Off</button></div></div>'
     +'<div class="dp-row"><label class="dp-label" for="dpSndVol">Volume</label><div class="snd-vol"><input type="range" id="dpSndVol" data-snd-vol min="0" max="100" step="5" value="60">'
     +'<span class="snd-word" aria-hidden="true" data-snd-word></span></div></div>'
@@ -356,7 +356,7 @@ function ensureCard(){var pg=$("page-settings");if(!pg||$("ingSoundCard"))return
   var card=mk("div","card");card.id="ingSoundCard";
   card.innerHTML='<h2 class="sec" id="ingSoundH">Sound</h2>'
     +'<p class="snd-lede">Small, warm sounds: entering Ingenium, moving between pages, touching and pressing a key, a card opening, keeping something, and a reminder. Each one is made on this device as it plays, so nothing is downloaded.</p>'
-    +'<div class="snd-row"><span class="snd-lab" id="setSndOnL">Sounds</span><div class="seg" role="group" aria-labelledby="setSndOnL" id="setSndOn">'
+    +'<div class="snd-row"><span class="snd-lab" id="setSndOnL">Ingenium\'s sounds</span><div class="seg" role="group" aria-labelledby="setSndOnL" id="setSndOn">'
     +'<button type="button" class="seg-btn" data-snd-on="1" aria-pressed="false">On</button><button type="button" class="seg-btn" data-snd-on="0" aria-pressed="false">Off</button></div></div>'
     +'<div class="snd-row"><label class="snd-lab" for="setSndVol">Volume</label><div class="snd-vol"><input type="range" id="setSndVol" data-snd-vol min="0" max="100" step="5" value="60">'
     +'<span class="snd-word" aria-hidden="true" data-snd-word></span></div></div>'
@@ -468,8 +468,65 @@ D.addEventListener("keydown",function(e){if(!e.isTrusted||(e.key!=="Enter"&&e.ke
 /* 6.8.2: a raised key going down sounds as it moves (pointer or Enter and Space on it); never for typing, never inside the
    sound choices (Listen must be heard alone), never at the welcome door (it has its own). It never holds back the other
    sounds: a key's press is not counted as the last sound. */
-var KEYSEL='.btn,.seg-btn,.tc-key,.nav-btn,.hx-key,.f-btn,.cl-chev,.cl-key,[role="tab"],.ib-key,.chip,.menu-btn,.rail-btn,.chat-top-key,.effort-opt,.bk-key,.l-btn,.cs-key,.quick,.src-btn,.cplus-btn,.stage-pill,.fo-k,.rc-k,'+
-  '.hx-app,.c-btn,.c-item,.c-opp,.c-howk,.c-seg button,.ib-act',keyAt=0;   /* 6.8.5: the apps on Home, the Career Studio's keys, the Inbox's */
+var KEYSEL='#profKey,.r331-who,.r331-k,.r331-opt,.r331-sw,.r331-part,.r331-coin,.btn,.seg-btn,.tc-key,.nav-btn,.hx-key,.f-btn,.cl-chev,.cl-key,[role="tab"],.ib-key,.chip,.menu-btn,.rail-btn,.chat-top-key,.effort-opt,.bk-key,.l-btn,.cs-key,.quick,.src-btn,.cplus-btn,.stage-pill,.fo-k,.rc-k,'+
+  '.hx-app,.c-btn,.c-item,.c-opp,.c-howk,.c-seg button,.ib-act,.c-pill,.cn-aim,.cn-drop,'+  /* 6.90: the counsellor's chips, aims and drop zone (modules/r283.js) */
+  '.skh-k,.sks-step,.skc-cart,.skv-md,.lf-card,'+  /* 6.93: the heads of the Career Studio and Lector (modules/r290.js): their keys, step cards, the dial's stages and the documents */
+  /* 8.39: Lector's Your apps, each app's tile, which was never on this list (her words, 7 December 2026: "clicking on the apps logos on the
+     "Your apps" section on the Lector page have no sound and just feel hollow and heavy"): a faint tick under the pointer, the key's sound
+     as it goes down */
+  '#lx7 .l-app,'+
+  /* 6.55: Home's greeting card keys and its rows of recent work, which never had the keys' sound (her words: "I want both the sound and
+     animations restored for those buttons"); and the Check with Blend key under a reply */
+  '.hx-btn,.hx-item,.blx-chk,'+
+  /* 6.66: Fabrica's cards, tiles and choices, which lifted no key and made no sound (her words, 10 November 2026: "The newly added
+     Fabrica pages are still and not animated and clickable when I hover over them"; modules/r260.js) */
+  '#fb .f-lc,#fb .f-tile,#fb .f-way,#fb .f-x,#fb .f-sw button,#fb .f-rail button,#fb .f-opt,#fb .f-repo,'+
+  /* 6.74: a new app's logo on Fabrica's A new app panel, a key of its own (modules/r265.js) */
+  '#fb .f-new-prev .f-ls.mark.nl-on,'+
+  /* 6.77: the Models page's turret (modules/r269.js, in place of 6.75's): each model's lens and the empty port are keys (her words, 11
+     November 2026: "I choose the Turret, please push it everywhere"; "I want your turret to replace the other chat's turret design instead") */
+  '#page-models button.tr-port,#page-models .tm-key,'+
+  /* 6.78: the top bar's menu, Who answers, and its Load a model rows (modules/r244.js, modules/r270.js): every key there lifts, sinks and
+     sounds as the rest of the app's keys */
+  '#waPop button,'+
+  /* 6.79: memory from her chats (modules/r271.js): the tray above the conversation, Used N memories under an answer, and the Memory room
+     (her words, 11 November 2026: "I approve of the preview, please push it everywhere") */
+  '#memTray button,#memRoomCard button,#page-chat .msg-act.mt-used,'+
+  /* 6.81: sharing models between her devices (modules/r274.js): the card's keys, lenses, found computers and switches, and the top bar's rows
+     of her computers' models (her words, 11 November 2026: "I approve of the new design, please push it everywhere") */
+  '#linkCard .ld-root button,#waPop .ld-sec button,'+
+  /* 6.84: Settings as one console (modules/r278.js): Theme's and Motion's pills and the switches (her words, 12 November 2026: "I approve of
+     the preview, please push it everywhere") */
+  '#page-settings .st-pill,#page-settings .st-sw,'+
+  /* 7.28: Settings, raised (modules/r313.js): each tile's head, Memory's switches and How it works, Calm's groups (her words, 17 November
+     2026: "I approve of the raised Settings preview, please continue working on my requests") */
+  '#page-settings .st-th,#page-settings .st-memk,#page-settings .st-howk,#supRows .rm-fold,'+
+  /* 6.85: Folders' right-hand pull, which puts the folders in order (modules/r279.js; her words, 12 November 2026: "I approve pf the preview
+     with those changes") */
+  '#page-folders .fd-order,#page-folders .fd-label.fd-keyed,'+
+  /* 6.86: Fabrica's phase 2 (modules/r280.js): the Ingenium part's cards, its keys, the search's finds and the branch key's own list
+     (her words, 12 November 2026: "I approve, please push it everywhere") */
+  '#fb .r280-tile,#fb .r280-key,#fb .r280-hit,.r280-pop .r172-opt,'+
+  /* 7.08: Fabrica's runs, Needs you and Learn (modules/r298.js) */
+  '#fb .r298-run,#fb .r298-job,#fb .r298-need,#fb .r298-learnk,#fb .r298-more,'+
+  /* 6.88: a second copy on another drive and Find by what it means (modules/r281.js): the drive chip, when it is checked, how to find */
+  '#fb .r281-drive,#fb .r281-when button,#fb .r281-how button,'+
+  /* 6.89: people and milestones, a comment on any line, templates (modules/r282.js) */
+  '#fb .r282-mk,#fb .r282-lc,#fb .r282-tpl .f-chip,'+
+  /* 6.91: the row of what changed while she was away (modules/r285.js) */
+  '#fb .r285-away,'+
+  /* 6.83: Fabrica brings everything from GitHub (modules/r276.js): the sheet's choices, repositories and drives
+     (her words, 11 November 2026: "I like the preview please push it everywhere") */
+  '#fb .hb-opt,#fb .hb-pick,#fb .hb-drive,'+
+  /* 6.68: Blend in Home's language (modules/r262.js): the model rows, the ways, the steps and the ready-made cards (her words, 10
+     November 2026: "I want everything made clickable and popped out animated"); 6.70: Blend as a movement in 3D, each model's wheel
+     a key (her words, 10 November 2026: "I approve of this design, please push it everywhere") */
+  '#page-blend .bx-hit,#page-blend .bl-model,#page-blend .blend-strat,#page-blend .rm-step,#page-blend .bl-preset,'+
+  /* 6.69: Folders as a drawer of her apps (modules/r263.js): the folders in the drawer, the index cards, the bound build library and
+     the build notes (her words, 10 November 2026: "I really like this new design") */
+  '#page-folders .fd-file,#page-folders .fld-card,#page-folders .fd-book,#page-folders .bl-row,'+
+  /* 6.93: the parts of the pages' heads that are keys (modules/r284.js and the heads that use it): the sphere, the sheets */
+  '.hd-key',keyAt=0;   /* 6.8.5: the apps on Home, the Career Studio's keys, the Inbox's */
 function keyDown(k,e){if(!k||k.disabled||k.getAttribute("aria-disabled")==="true"||!allowed())return false;
   if(k.closest("#ingSoundChoices,#introDoor,[data-snd-test],[data-snd-on]"))return false;
   var now=Date.now();if(now-keyAt<(ROLE_GAP.keys||35))return false;var L=lvl("keys");if(!(L>0))return false;keyAt=now;
@@ -496,7 +553,9 @@ function cardUp(el){if(!allowed())return false;var now=Date.now();if(now-cardAt<
    presentation menu): heard as they rise, whether shown with hidden taken away or with their arrival drawn (r184's rcIn) */
 var CARDSEL="#displayPanel,#ihPanel,#remPanel,#bellPanel,#schedaePanel,#tourMenu,.pres-menu,.tour-card,#ing-export-choice,.isc-box";
 function isCard(n){try{return !!(n&&n.nodeType===1&&n.matches&&n.matches(CARDSEL));}catch(e){return false;}}
-D.addEventListener("animationstart",function(e){if(e.animationName==="rcIn"&&isCard(e.target))cardUp(e.target);},true);
+D.addEventListener("animationstart",function(e){if(e.animationName==="rcIn"&&isCard(e.target))cardUp(e.target);
+  /* 6.66: a Fabrica panel rising (Bring an app in, A new app, a name) is heard as the other panels are */
+  else if(e.animationName==="fbRise3"&&e.target&&e.target.matches&&e.target.matches("#fb .f-sheet"))cardUp(e.target);},true);
 function watchShown(){try{new MutationObserver(function(ms){ms.forEach(function(m){var n=m.target;if(isCard(n)&&!n.hidden&&m.oldValue!==null)cardUp(n);});})
   .observe(D.body,{attributes:true,attributeFilter:["hidden"],attributeOldValue:true,subtree:true});}catch(e){}}
 function watchModal(){var m=$("modalRoot");if(!m||m.__r176c)return;m.__r176c=1;var was=m.classList.contains("open");

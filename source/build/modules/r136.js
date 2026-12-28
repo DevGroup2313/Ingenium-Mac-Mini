@@ -24,6 +24,15 @@
 "use strict";
 var TE=new TextEncoder(),TD=new TextDecoder();
 function utf8(s){return TE.encode(String(s));}
+/* 7.62: a page signed with its maker's key (modules/r349.js) makes a package that says so (modules/r352.js): shell.json's
+   "signature" (and on Windows shell.txt's signature_kid and signature_app), so the shell refuses the page if its signature is
+   ever taken away. The tag is found as r349 finds it: the first that matches in the page's first MiB. Unsigned: null. */
+function signMark(html){try{var u8=typeof html==="string"?utf8(html):html;if(!u8||!u8.length)return null;
+  var s=new TextDecoder("iso-8859-1").decode(u8.subarray(0,Math.min(u8.length,1<<20)));
+  var m=/<meta name="ingenium-signature" content="([A-Za-z0-9_-]{0,8000})">/.exec(s);if(!m||!m[1])return null;
+  var b=m[1].replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";var bin=atob(b),raw=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)raw[i]=bin.charCodeAt(i);
+  var f=JSON.parse(new TextDecoder().decode(raw));
+  return f&&typeof f.kid==="string"&&f.kid&&f.release&&typeof f.release.app==="string"?{kid:f.kid,app:f.release.app}:null;}catch(e){return null;}}
 function cat(list){var n=0,i;for(i=0;i<list.length;i++)n+=list[i].length;var o=new Uint8Array(n),k=0;for(i=0;i<list.length;i++){o.set(list[i],k);k+=list[i].length;}return o;}
 function b64e(u8){var s="",CH=0x8000;for(var i=0;i<u8.length;i+=CH)s+=String.fromCharCode.apply(null,u8.subarray(i,i+CH));return btoa(s);}
 function b64d(s){var bin=atob(String(s).replace(/\s+/g,"")),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u;}
@@ -181,7 +190,7 @@ function importPkcs8(pk){return subtle().importKey("pkcs8",pk,RSA,false,["sign"]
 function makeKeyPair(cn){var s=subtle();return s.generateKey({name:"RSASSA-PKCS1-v1_5",modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:"SHA-256"},true,["sign","verify"]).then(function(kp){
     return Promise.all([s.exportKey("spki",kp.publicKey),s.exportKey("pkcs8",kp.privateKey)]).then(function(x){var spki=new Uint8Array(x[0]),pk8=new Uint8Array(x[1]);
       var now=new Date(),later=new Date(now.getTime()+36500*864e5),serial=new Uint8Array(16);(root.crypto||crypto).getRandomValues(serial);serial[0]&=0x7f;
-      var name=SEQ(SET(SEQ(OID(OIDS.cn),UTF8S(cn||"Ingenium"))),SET(SEQ(OID(OIDS.o),UTF8S("Yannie D. Forest"))));
+      var name=SEQ(SET(SEQ(OID(OIDS.cn),UTF8S(cn||"Ingenium"))),SET(SEQ(OID(OIDS.o),UTF8S(window.__ingGuest?((function(){try{return String(personaGet().name||"").trim();}catch(e){return "";}})()||cn||"Ingenium"):"Yannie D. Forest"))));
       var alg=SEQ(OID(OIDS.sha256rsa),NUL),tbs=SEQ(CTX(0,INT(2)),INTb(serial),alg,name,SEQ(timeDER(now),timeDER(later)),name,spki);
       return s.sign(RSA,kp.privateKey,tbs).then(function(sig){return {pkcs8:pk8,cert:SEQ(tbs,alg,BIT(new Uint8Array(sig))),made:Date.now()};});});});}
 /* PKCS #12, as keytool makes it today (PBES2: PBKDF2 with HMAC-SHA-256, AES-CBC); the integrity MAC is not checked:
@@ -241,9 +250,22 @@ function kput(rec){if(typeof indexedDB==="undefined"){MEMK[rec.id]=rec;return Pr
 function kdel(id){if(typeof indexedDB==="undefined"){delete MEMK[id];return Promise.resolve();}return ktx("readwrite",function(s){return s.delete(id);}).then(function(){diskDel(id);});}
 function kall(){if(typeof indexedDB==="undefined")return Promise.resolve(Object.keys(MEMK).map(function(k){return MEMK[k];}));return ktx("readonly",function(s){return s.getAll();}).then(function(a){return Promise.all((a||[]).map(openK));}).then(function(a){return a.filter(Boolean);});}
 function shell(){try{var a=typeof shellApi==="function"?shellApi():null;return a&&typeof a.big_put==="function"&&typeof a.big_get==="function"?a:null;}catch(e){return null;}}
-function diskPut(rec){var a=shell();if(!a)return;try{a.big_put("signing_"+rec.id,JSON.stringify({id:rec.id,label:rec.label,source:rec.source,made:rec.made,pkcs8:b64e(rec.pkcs8),cert:b64e(rec.cert)}));}catch(e){}}
-function diskDel(id){var a=shell();if(a&&typeof a.big_del==="function"){try{a.big_del("signing_"+id);}catch(e){}}}
-function diskGet(id){var a=shell();if(!a)return Promise.resolve(null);return Promise.resolve(a.big_get("signing_"+id)).then(function(r){if(!r||!r.ok)return null;var o=JSON.parse(r.text);
+/* 6.39: the copies on a computer app's disk. Until 6.38 they were written as "signing_<id>", a name the app refuses (it keeps only
+   big_ and seven to forty letters or digits: ingenium_app.py, _BIG_ID), so no copy was ever kept and a web view that forgot its
+   store took the keys with it. Now each key's copy is "big_sgn<id>" and a small index, "big_sgnindex", lists the keys copied; the
+   long texts' sweep keeps them (the app lets go of any big_ file the desk does not name, ten minutes after it was written), and
+   Reset everything deletes them (keys.diskIds) so that a key it cleared cannot come back from the disk. */
+var DISK_INDEX="big_sgnindex";
+function diskId(id){return "big_sgn"+String(id).toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,36);}
+function diskIndex(){var a=shell();if(!a)return Promise.resolve([]);return Promise.resolve(a.big_get(DISK_INDEX)).then(function(r){var l=[];try{l=r&&r.ok?JSON.parse(r.text):[];}catch(e){l=[];}
+  return Array.isArray(l)?l.filter(function(x){return typeof x==="string"&&x;}):[];}).catch(function(){return [];});}
+var diskQ=Promise.resolve();
+function indexEdit(fn){diskQ=diskQ.then(function(){return diskIndex().then(function(l){var n=fn(l.slice()),a=shell();if(a&&n)return Promise.resolve(a.big_put(DISK_INDEX,JSON.stringify(n)));});}).catch(function(){});return diskQ;}
+function diskPut(rec){var a=shell();if(!a)return;try{Promise.resolve(a.big_put(diskId(rec.id),JSON.stringify({id:rec.id,label:rec.label,source:rec.source,made:rec.made,pkcs8:b64e(rec.pkcs8),cert:b64e(rec.cert)}))).catch(function(){});
+  indexEdit(function(l){if(l.indexOf(rec.id)<0)l.push(rec.id);return l;});}catch(e){}}
+function diskDel(id){var a=shell();if(a&&typeof a.big_del==="function"){try{Promise.resolve(a.big_del(diskId(id))).catch(function(){});
+  indexEdit(function(l){return l.filter(function(x){return x!==id;});});}catch(e){}}}
+function diskGet(id){var a=shell();if(!a)return Promise.resolve(null);return Promise.resolve(a.big_get(diskId(id))).then(function(r){if(!r||!r.ok)return null;var o=JSON.parse(r.text);
   var rec={id:o.id,label:o.label,source:o.source,made:o.made,pkcs8:b64d(o.pkcs8),cert:b64d(o.cert)};return sealK(rec).then(function(sr){return ktx("readwrite",function(s){return s.put(sr,rec.id);});}).then(function(){return rec;});}).catch(function(){return null;});}
 function describe(rec){if(!rec)return Promise.resolve(null);var p=certParts(rec.cert);return sha256(rec.cert).then(function(h){return {id:rec.id,label:rec.label,source:rec.source,made:rec.made,cn:p.cn,fingerprint:hex(h)};});}
 var keys={
@@ -257,7 +279,13 @@ var keys={
   save:function(id,password){if(!password||password.length<6)return Promise.reject(new Error("choose a password of at least six characters"));
     return keys.get(id).then(function(r){if(!r)throw new Error("there is no such key here");return writeP12(r,password,"app");});},
   remove:function(id){if(id==="device")return Promise.reject(new Error("the device's own key stays: an app signed with it could not be updated without it"));return kdel(id);},
-  describe:function(id){return keys.get(id).then(describe);}};
+  describe:function(id){return keys.get(id).then(describe);},
+  /* 6.39: the names of the copies on a computer app's disk (each key's and the index), for Reset everything to delete */
+  diskIds:function(){return diskIndex().then(function(l){var out=[diskId("device"),DISK_INDEX];l.forEach(function(id){var d=diskId(id);if(out.indexOf(d)<0)out.push(d);});return out;});}};
+/* the long texts' sweep (IngBig.gc, which tells the app what to keep) keeps the keys' copies and their index */
+try{if(window.IngBig&&typeof IngBig.gc==="function"&&!IngBig.gc.__r136){var ogcK=IngBig.gc;var ngcK=function(live){live=live||{};
+    return diskIndex().then(function(l){if(l.length){live[DISK_INDEX]=1;l.forEach(function(id){live[diskId(id)]=1;});}return ogcK.call(IngBig,live);},function(){return ogcK.call(IngBig,live);});};
+  ngcK.__r136=true;IngBig.gc=ngcK;}}catch(e){}
 
 /* ---------- v1, the JAR signature ---------- */
 function mfLine(name,value){var s=utf8(name+": "+value),out=[],first=true,i=0;
@@ -316,11 +344,13 @@ function makeApk(o){var step=o.onStep||function(){};var id=cleanId(o.id);if(!id)
     var files=[{name:"AndroidManifest.xml",data:axml(manifest({id:id,versionCode:vc,versionName:vn,title:title,alias:o.alias||"",allowBackup:!!o.allowBackup}))},{name:"classes.dex",data:dex},
       {name:"resources.arsc",data:arsc(id),store:true,align:4}];
     DENSITIES.forEach(function(d){var png=o.icons&&o.icons[d[0]];if(!png)throw new Error("the "+d[0]+" icon is missing");files.push({name:iconPath(d),data:png,store:true,align:4});});
-    files.push({name:"assets/shell.json",data:utf8(JSON.stringify({page:page,background:o.background||"#ffffff",bridges:bridges,title:title,made:"Ingenium Fabrica"}))});
+/* 7.29: her apps carry no credit naming Ingenium (her words, 17 November 2026: "I don't want to keep seeing Ingenium's own app files and logo when I try to ship a new version of the Forge or Carpe Diem or Inkwell or any future app"). The audit of that day (rig/t_729_family_real.js) found "Ingenium Fabrica" in each ready-made app's shell.json and shell.txt, and in an APK's signature files (Created-By); no shell reads it. It says "Fabrica" now, as the kits' guides do. */
+    var mark=signMark(html),sj={page:page,background:o.background||"#ffffff",bridges:bridges,title:title,made:"Fabrica"};if(mark)sj.signature=mark;
+    files.push({name:"assets/shell.json",data:utf8(JSON.stringify(sj))});
     (o.files||[]).forEach(function(f){var p=String(f.path).replace(/^\/+/,"");if(!p||p===page||/^shell\.json$/.test(p))return;files.push({name:"assets/"+p,data:typeof f.data==="string"?utf8(f.data):f.data});});
     files.push({name:"assets/"+page,data:html});
     step("Signing it (v1)");
-    return signV1(files,key,"Ingenium Fabrica").then(function(v1){var all=[{name:"META-INF/MANIFEST.MF",data:v1.mf},{name:"META-INF/CERT.SF",data:v1.sf},{name:"META-INF/CERT.RSA",data:v1.rsa}].concat(files);
+    return signV1(files,key,"Fabrica").then(function(v1){var all=[{name:"META-INF/MANIFEST.MF",data:v1.mf},{name:"META-INF/CERT.SF",data:v1.sf},{name:"META-INF/CERT.RSA",data:v1.rsa}].concat(files);
       step("Packing it");return zipBuild(all);}).then(function(z){step("Signing it (v2)");return signV2(z,key);}).then(function(apk){
       return Promise.all([sha256(apk),describe(key)]).then(function(h){return {bytes:apk,size:apk.length,sha256:hex(h[0]),id:id,versionCode:vc,versionName:vn,title:title,key:h[1]};});});});}
 
@@ -352,7 +382,8 @@ function makeIpa(o){var step=o.onStep||function(){};var id=cleanId(o.id);if(!id)
           out.push({name:dest,data:data,mode:e.mode||0o100644,madeBy:3});});});},Promise.resolve()).then(function(){
       if(!out.some(function(f){return /\.app\/Info\.plist$/.test(f.name);}))throw new Error("the shell has no Info.plist");
       var www="Payload/"+folder+"/www/";if(!out.some(function(f){return f.name===www;}))out.push({name:www,dir:true,mode:0o40755,madeBy:3});
-      out.push({name:www+"shell.json",data:utf8(JSON.stringify({page:page,bridges:o.bridges||["CarpeNative"],title:title,made:"Ingenium Fabrica"})),mode:0o100644,madeBy:3});
+      var mark=signMark(html),sj={page:page,bridges:o.bridges||["CarpeNative"],title:title,made:"Fabrica"};if(mark)sj.signature=mark;
+      out.push({name:www+"shell.json",data:utf8(JSON.stringify(sj)),mode:0o100644,madeBy:3});
       (o.files||[]).forEach(function(f){var p=String(f.path).replace(/^\/+/,"");if(!p||p===page||p==="shell.json")return;out.push({name:www+p,data:typeof f.data==="string"?utf8(f.data):f.data,mode:0o100644,madeBy:3});});
       out.push({name:www+page,data:html,mode:0o100644,madeBy:3});
       out.unshift({name:"Payload/",dir:true,mode:0o40755,madeBy:3});
@@ -390,7 +421,7 @@ function iconsFor(html,title,colour,fallback){var src=iconSource(html)||fallback
 
 root.IngApk={make:makeApk,keys:keys,versionCodeNow:versionCodeNow,cleanId:cleanId,iconsFor:iconsFor,iconSource:iconSource,
   core:{axml:axml,arsc:arsc,manifest:manifest,zipBuild:zipBuild,zipRead:zipRead,signV1:signV1,signV2:signV2,readP12:readP12,writeP12:writeP12,makeKeyPair:makeKeyPair,certParts:certParts,
-    crc32:crc32,sha256:sha256,hex:hex,b64e:b64e,b64d:b64d,DENSITIES:DENSITIES}};
+    crc32:crc32,sha256:sha256,hex:hex,b64e:b64e,b64d:b64d,DENSITIES:DENSITIES,/* 7.62 */signMark:signMark}};
 root.IngIpa={make:makeIpa,iosName:iosName,icons:IOS_ICONS,has:function(){if(root.__ingIosShell)return true;var e=typeof document!=="undefined"&&document.getElementById("ing-ios-shell");return !!(e&&e.textContent.trim());}};
 })(typeof window!=="undefined"?window:globalThis);
 ;try{window.__ingParts["p57"]="running";}catch(_){}

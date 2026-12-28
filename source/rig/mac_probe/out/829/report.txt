@@ -1,0 +1,9 @@
+Ingenium 8.29 on a Mac's web view: the browser over a site ((Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko))
+PASS the browser shows a site ({'x': 1, 'y': 96, 'w': 1022, 'h': 544, 'dpr': 1})
+PASS the page is made clear over the site (html.wb-clear)
+PASS nothing set the site aside under a still picture (0)
+PASS the site's place shows through the page: 3113 of 3113 points magenta
+PASS each side key is drawn over the site (its glyph covers 81%, 61%, 59%, 100%, 81%, 51% of its box)
+PASS the note is drawn over the site (100% of it)
+PASS the page's ground round the site follows day and night (night to day: the ground rgb(245, 243, 247), the look's own rgb(245, 243, 247); and back: rgb(17, 13, 24), rgb(17, 13, 24))
+BROWSER-829: PASS

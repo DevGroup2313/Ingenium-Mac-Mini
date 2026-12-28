@@ -222,13 +222,16 @@ function save(){try{if(typeof W.saveState==="function")W.saveState();}catch(e){}
 function warn(e){try{console.warn("Help and the tour:",e&&e.message||e);}catch(_){}}
 function seen(n){if(!n||!n.getBoundingClientRect)return false;var r=n.getBoundingClientRect();return r.width>2&&r.height>2;}
 function typing(){var a=D.activeElement;return !!a&&(/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a.isContentEditable);}
-function firstSentence(t){var m=String(t||"").match(/^[\s\S]*?[.!?](?=\s|$)/);return m?m[0]:String(t||"");}
-function sentences(t){return String(t||"").match(/[^.!?]+(?:[.!?]+["'”)]*|$)\s*/g)||[String(t||"")];}
+/* 8.79: a sentence ends at . ! or ? only where the next word does not begin with a small letter ("What is this? key" is one sentence) */
+function firstSentence(t){var m=String(t||"").match(/^[\s\S]*?[.!?](?=\s+(?![a-z])|$)/);return m?m[0]:String(t||"");}
+function sentences(t){t=String(t||"");var out=[],re=/[.!?]+["'”)]*(?:\s+|$)/g,last=0,m;
+  while((m=re.exec(t))){var end=m.index+m[0].length;if(end>=t.length||!/[a-z]/.test(t.charAt(end))){out.push(t.slice(last,end));last=end;}}
+  if(last<t.length)out.push(t.slice(last));return out.length?out:[t];}
 
 /* a live line for screen readers: what changed, said once */
 var live=null;
 function announce(msg){try{if(!live){live=mk("div","ih-sr",null,{id:"ihLive",role:"status","aria-live":"polite"});D.body.appendChild(live);}
-  live.textContent="";setTimeout(function(){live.textContent=msg;},40);}catch(e){}}
+  live.textContent="";setTimeout(function(){if(Array.isArray(msg)){live.textContent="";msg.forEach(function(x){if(x)live.appendChild(D.createTextNode(x));});}else live.textContent=msg;},40);}catch(e){}}
 
 /* ---------- the level ---------- */
 var ORDER=["new","some","expert"];
@@ -240,8 +243,14 @@ function S(){var st=W.state;if(!st||typeof st!=="object")return {};st.v61=st.v61
 function level(){var l=S().level;return LV[l]?l:null;}
 function lvNow(){return level()||"some";}
 var onLevel=[];
-function setLevel(l){if(!LV[l])return;var s=S(),was=s.level;s.level=l;s.asked=true;save();paintLevels();
-  if(was!==l){announce("Your level is now "+LV[l].name+". "+LV[l].line);onLevel.forEach(function(f){try{f(l);}catch(e){warn(e);}});}}
+/* 6.90: her words (12 November 2026): "when I press on the card buttons, the reaction is delayed, it took a while for the "New to this"
+   button to look pressed after I clicked on it". Measured on 6.89: the press saved the whole of Ingenium's state (saveState) before the
+   card was marked, so the browser could not draw it pressed until the save ended: under 1 ms with an empty state, about 160 ms with
+   18 MB of conversations (rig/t_690_press.js). Now the card is marked at once and drawn; the save and what follows from the new level
+   (the tour drawn again, the help card refilled) come in the next frame, after the browser has drawn it. */
+function afterPaint(fn){if(D.hidden||typeof requestAnimationFrame!=="function"){setTimeout(fn,0);return;}requestAnimationFrame(function(){setTimeout(fn,0);});}
+function setLevel(l){if(!LV[l])return;var s=S(),was=s.level;s.level=l;s.asked=true;paintLevels();
+  afterPaint(function(){save();if(was!==l){announce("Your level is now "+LV[l].name+". "+LV[l].line);onLevel.forEach(function(f){try{f(l);}catch(e){warn(e);}});}});}
 /* a radio group: the arrows move and choose, as a radio group does; the chosen key sits pressed in */
 function levelGroup(label,withLines){var g=mk("div","ih-lv",null,{role:"radiogroup","aria-label":label||"Your level"});
   ORDER.forEach(function(k){var L=LV[k],b=key(null,"ih-lvk wrap",{role:"radio","data-lv":k,"aria-checked":"false"});
@@ -262,7 +271,7 @@ function paintLevels(){[].forEach.call(D.querySelectorAll(".ih-lv[role=radiogrou
    New to this: every card. Some experience: not the basics (what a model is, the doors from Home, a reply arriving, the
    seal, About). Expert: the first card of each part of a chapter and a few that matter to anyone, not the basics and not
    the slow demonstrations. A card may say for itself, with levels:[...]. The last card always shows. */
-var SOME_SKIP=/^(What a model is|The doors from Home|A reply arrives|The seal|About)$/;
+var SOME_SKIP=/^(What a model is|The doors from Home|A reply arrives|The logo|About)$/;
 var EXPERT_SKIP=/^(Home|Writing to the model|Reading its thinking|Notes|Done, and the next|Support|Your Ingenium)$/;
 var EXPERT_KEEP=/^(Choosing the model|Controls|Health|Catch, quiet, and out of the way|What is running|Display|Your sources, cited|Your data stays here|Help, wherever you are)$/;
 function bare(t){return String(t||"").replace(/^[^A-Za-z]+/,"").trim();}
@@ -404,7 +413,7 @@ function setChapKey(open){var c=D.querySelector("#ingTour .tour-chap");if(c)c.se
 /* the Guide's start of the tour: the level is shown and changed there too */
 function entryDress(){var g=$i("guideTour");if(!g)return;keyify(g);var go=$i("tourGo");if(go&&!go.classList.contains("ih-k")){go.classList.add("ih-k","pri");}
   if(!g.querySelector(".ih-lv")){var w=mk("div","ih-entrylv");w.appendChild(mk("p","small muted","How much the tour shows: choose your level."));
-    w.appendChild(levelGroup("Tour level"));var row=g.querySelector(".tour-entry-row");if(row)row.after(w);else g.appendChild(w);}
+    w.appendChild(levelGroup("Tour level",true));/* 6.45: each level with its line, stacked in the Guide's Start here (modules/r243.js) */var row=g.querySelector(".tour-entry-row");if(row)row.after(w);else g.appendChild(w);}
   paintLevels();}
 
 /* ---------- asked once, when the tour starts ---------- */
@@ -434,12 +443,12 @@ var PG={
     what:"Home is where Ingenium opens. It shows your next useful step, the rooms where you make things, and where you left off.",
     plain:"If you ever feel lost, come back here: the large key at the top always points to one small next step.",
     dos:[["Take your next step","The large key: bring in a model, load it, or start a chat.","#heroNext"],
-      ["Open a room","Chat, Code, Build, Fabrica, Lector and Focus each have a card.",".hx-work, .hx-key"],
+      ["Open a room","Chat, Code, Build, Fabrica, Lector and Focus each have a key.",".hx-work, .hx-key"],
       ["Pick up where you left off","Your latest conversations, apps and documents, one press away.",".hx-recent"],
       ["Open an app","Tabula, Abacus, Imago, Scriba and Fontes open on the Desk inside Ingenium. Each can also open in a window of its own.",".hx-appsec, .hx-app"]],
     tips:{"new":["Not sure what to do? Press the large purple key. It always points to one small step.","The guided tour shows every room in short chapters. Stop whenever you like."],
       some:["Each room keeps what you did there, so you can always carry on.","The side buttons on the right follow you to every page: notes, the focus clock, reminders and the quiet screen."],
-      expert:["F1 opens help on any page; Shift+F1 explains the control in focus.","The seal at the top left opens the introduction again."]}},
+      expert:["F1 opens help on any page; Shift+F1 explains the control in focus.","The logo at the top left opens the introduction again."]}},
   chat:{name:"Chat",tour:["Chat"],
     what:"Chat is where you talk with a model: ask, write, and make documents and pages.",
     plain:"Write as you would to a person. The model writes back word by word. With a model on this device, what you write stays here; with a cloud model chosen, or a web search on, it goes to that service.",
@@ -449,17 +458,18 @@ var PG={
       ["Find an older conversation","The list key at the top left shows every conversation.","#ccSideBtn"]],
     tips:{"new":["Be specific: say who it is for and how long it should be.","If no model is loaded yet, the key beside the send arrow helps you choose one."],
       some:["Controls sets the effort, the length of answers and how much of the conversation the model keeps in mind.","Fast answers at once, without thinking first: good for quick questions."],
-      expert:["Enter sends; Shift+Enter starts a new line.","The system prompt and context length are under Controls; a cloud model can be connected in Settings."]}},
+      expert:["Enter sends; Shift+Enter starts a new line.","The system prompt and context length are under Controls; a cloud model can be connected in Settings.","Connectors (the + menu) lend the model tools from outside services; one that changes something asks you first."]}},
   code:{name:"Code",tour:["Chat"],
     what:"Code is where you build an app with the model and watch it run beside the conversation.",
     plain:"Describe what you want in everyday words. The model writes the code, and the preview shows the app working.",
     dos:[["Choose an app","Pick one of your apps to work on, or start a new one.","#page-chat .cc-hello .btn.primary, #ccSideBtn"],
       ["Describe a change","Say what to add or fix, then press Enter.","#chatInput"],
       ["Choose the model","A model that writes code does this best.","#chatModelBtn"],
-      ["Save it, or make it an app","The More key saves the app or downloads it as an app for your devices.","#chatMoreBtn"]],
+      ["Save it, or make it an app","The More key saves the app or downloads it as an app for your devices.","#chatMoreBtn"],
+      ["Work on a GitHub repository","The Session column's Environment connects one: its changes go to a branch of their own, then a pull request.","#ccPanel .ghx .btn, #ccpSessKey"]],
     tips:{"new":["Ask for one change at a time, and look at the preview after each one.","Each app keeps its recent versions: many for a small app, fewer for a large one. Keep an app in Fabrica to keep every version."],
-      some:["Small, clear requests work best: one feature or one fix per message.","Apps made here can be kept in Fabrica, with every version."],
-      expert:["Enter sends; Shift+Enter starts a new line.","Expand gives the chat and the live preview the whole window."]}},
+      some:["Small, clear requests work best: one feature or one fix per message.","Apps made here can be kept in Fabrica, with every version.","Effort, beside the model's name, sets how hard it works; Ultracode plans, builds, checks and fixes until the checks pass."],
+      expert:["Enter sends; Shift+Enter starts a new line.","Expand gives the chat and the live preview the whole window.","In a session on a GitHub repository, type a slash for its commands: /status, /diff, /push, /pr, /review, /update."]}},
   focus:{name:"Focus",tour:["Focus"],
     what:"Focus is your support room: one step at a time, time you can see, and calm when you need it.",
     plain:"Write what you need to do and Focus breaks it into small steps, then shows only the next one.",
@@ -474,6 +484,7 @@ var PG={
     what:"Models holds the models that write the answers: Ingenium's own, in four houses, and any you bring.",
     plain:"A model is one large file. Bigger ones know more but need more memory; the page says which suit this device.",
     dos:[["Get one of Ingenium's models","Choose a size, then get it.","#lineupGrid"],
+      ["Load a model","Press Load beside it in Your models. The turret at the top is a toy: play with it; it loads nothing.","#modelList"],
       ["Bring your own","Drop a .gguf file on the page, or press to choose one.","#dropzone"],
       ["Check a model's health","Compare each listed model's file size with its listing, and see how fast it ran here.","#healthBox"],
       ["Build your own AI","A model with its own instructions and name.","#aiCard"]],
@@ -481,15 +492,16 @@ var PG={
       some:["Fast is quickest; Best is closest to the original and about twice the size.","Health compares each listed model's file with its listing and shows how fast it runs here."],
       expert:["Drop any .gguf file on the page to bring it in.","Your own AIs keep a model with its own instructions and name."]}},
   blend:{name:"Blend",tour:["Making things","Blend"],
-    what:"Blend asks two or more of your models the same question, one after another, and brings their answers together in the way you choose.",
+    what:"Blend asks two or more models the same question (the ones on this device one after another, your connected ones at the same time) and brings their answers together in the way you choose, showing how the final answer was reached.",
     plain:"Choose a ready blend, write your question once, and every model in it answers.",
     dos:[["Choose a ready blend","Press Use this blend on the one that fits.",".bl-presets, .bl-preset"],
+      ["Choose the effort","How hard each model works, and how often the final answer is checked. Ultra plans first and checks until the check passes.","#blxEffKey"],
       ["Write the task once","Every chosen model answers it.","#blendTask"],
-      ["Run it","The answers are brought together, or you keep the one you like best.","#blendRun"],
+      ["Run it","The answers are brought together, or you keep the one you like best. Under the answer: how it was settled.","#blendRun"],
       ["Keep it as a house","Choose it later like a model.","#blendSave"]],
     tips:{"new":["Start with a ready blend: press Use this blend, then write your task.","A blend takes longer than one model, because several answer."],
-      some:["Save a blend you like as a house and choose it like a model."],
-      expert:["Think first lets each model reason before it answers; it is slower."]}},
+      some:["Save a blend you like as a house and choose it like a model.","Under any reply in the chat, Check with Blend has the reply checked claim by claim."],
+      expert:["Extra and Max check the final answer; Ultra writes a plan first and checks until it passes.","Who writes the final answer can be chosen in step 2; Ingenium chooses by weight otherwise."]}},
   lector:{name:"Lector",tour:["Lector"],
     what:"Lector reads your apps and writes the documents you need from them: a dossier, an appendix, a portfolio.",
     plain:"It works in order: add your apps, say what the documents are for, then start reading. It works on this device, or with your other computer's model when you have linked one.",
@@ -569,11 +581,11 @@ function findIn(sel,scope){var list=String(sel||"").split(/\s*,\s*/),i,n;for(i=0
    [selector, name, what it does, more for someone new, more for an expert] */
 var WHAT=[
   ["#ingHelpKey","Help","Opens help about the page you are on: what it is for, what most people do there, and tips for your level.","Its What is this? key explains the next control you press.","F1 on any page; Shift+F1 explains the control in focus."],
-  ["#brandSealBtn","The seal","Opens the introduction again, the door you saw when Ingenium opened."],
+  ["#brandSealBtn","The logo","Opens the introduction again, the door you saw when Ingenium opened."],
   ["#topChevron","Fold the controls","Folds the keys in the top bar away for a quieter screen, or brings them back. The Help key stays."],
   ["#statusPill","Your status","Says whether you are at the desk, on a break or away. Press it to change it, link it to Clepsydra or see the time report."],
-  ["#enginePill","The engine","Shows whether the engine that runs models on this device is ready. Press it to open Models.","The engine is the program that runs a model; it needs no internet."],
-  ["#activeModelPill","The model in use","Names the model that answers right now. Press it to open Models and choose another."],
+  ["#enginePill","The engine","Shows whether the engine that runs models on this device is ready. Press it to open the Engine panel: the one model every page writes with, Load and Unload, and the model's Reply, Memory and Effort.","The engine is the program that runs a model; it needs no internet."],
+  ["#activeModelPill","Who answers","Names who answers right now: a model on this device, or a service you connected (Claude, OpenAI, Gemini, Ollama). Press it to switch from any page, or to connect a service."],
   ["#clockPill","The time","The time of day. Press it to open Focus."],
   ["#refreshBtn","Refresh","Starts Ingenium again if it glitches or stops answering. Your work is saved first.",null,"F5 or Ctrl+R; Command+R on a Mac."],
   ["#displayBtn","Display","Changes the look: day or night, depth, the navigation, the frame and how much things move."],
@@ -617,7 +629,7 @@ var WHAT=[
   ["#cpJump","The newest message","Scrolls down to the newest message."],
   ["#chatInput","The message box","Write your message here, in everyday words.","When you are ready, press Enter or the round arrow to send it.","Enter sends; Shift+Enter starts a new line."],
   ["#chatImgBtn","The + key","Adds more to a message: a file to read, a photo, a screenshot, a project or skills. A web search too, but only when you switch it on."],
-  ["#chatMicBtn","Dictate","Writes what you say into the message box. It uses your browser's own speech service: in Chrome, Edge and Safari the sound may be sent to Google, Microsoft or Apple to be written down. Type instead when your words must stay on this device."],
+  ["#chatMicBtn","Scriba","Scriba writes what you say into the message box, a phrase at a time, with its speech models on this device: your voice is never sent away. The first time, the speech model is fetched once and kept, so it works offline after that. The language, and getting it ready before you travel, are in Settings, Models and AI, Search, eyes and ears."],
   ["#cpFast","Fast","Answers at once, without thinking first. Good for quick questions."],
   ["#chatModelBtn","Choose the model","Chooses which model answers, and loads it."],
   ["#chatSend","Send","Sends your message to the model.",null,"Enter does the same."],
@@ -697,11 +709,16 @@ var WHAT=[
   ["#tourGo","Take the tour","Starts the guided tour, at your level."],
   [".tour-entry-chap","A chapter","Opens the tour at this chapter."],
   [".tip-fold-btn","A short note","Opens a short note; press again to fold it."],
-  ["#setAppName","The app's name","What Ingenium calls itself on this device."],
+  /* 7.29: the diamond's colours (modules/r314.js) */
+  ["#bdColours","The diamond's colours","The small diamond key in the corner of Adamas's head: it opens the diamond's colours beside the diamond: a family of gemstones (Sky blue among them) or a colour of your own, in four shades (by the hour, pastel, medium, deep) with a night shade of its own for the night theme; the northern lights take its colour; the holder's band and the light through it."],
+  ["#dmcCard","The diamond on Adamas","The same choices for Adamas's diamond as its Diamond colours key, kept with your settings."],
+  /* 7.28: Settings, raised (modules/r313.js) */
+  ["#page-settings .st-th, #page-settings .st-memk","A tile","A part of Settings, with what it holds in one line. Press it to open it; the one open before folds."],
   ["#ihSetCard","Help and the guided tour","Your level: how much the tour shows and how help is worded."],
   ["#supCard","Support","Switches for the supports: reminders, timers, text size and more."],
   ["#lkConnect","Connect","Connects to another computer's models with its address and code."],
   ["#linkCard","Your models on every device","Use a stronger computer's models from another device at home."],
+  ["#ldRuns","Run Fabrica's jobs for my devices","On this computer: your other devices can run their Fabrica workflows here, each seeing only its own runs. Off until you turn it on."],
   ["#psCustom","Your own instructions","Standing instructions every reply follows, such as British spelling."],
   ["#personaCard","Your Ingenium","How Ingenium writes to you: your name, the length, the tone, and your own instructions."],
   ["#cxProvider","A cloud or server model","Optional: connect a model run elsewhere. With None, everything stays offline."],
@@ -725,7 +742,11 @@ function entryOf(n){for(var i=0;i<WHAT.length;i++){try{if(n.matches(WHAT[i][0]))
 function labelOf(n){if(!n)return "";var t=n.getAttribute("aria-label")||n.getAttribute("title")||n.getAttribute("placeholder")||"";
   if(!t&&n.id){try{var l=D.querySelector('label[for="'+n.id+'"]');if(l)t=l.textContent;}catch(e){}}
   if(!t&&n.closest("label"))t=n.closest("label").textContent;if(!t)t=n.textContent||"";return String(t).replace(/\s+/g," ").trim().slice(0,70);}
-function wordsOf(e,lv){var t=e[2];if(lv==="expert")return firstSentence(t)+(e[4]?" "+e[4]:"");if(lv==="new"&&e[3])return t+" "+e[3];return t;}
+/* 8.75 (23 December 2026): a line joined from parts (the plainer sentence for someone new, the shortcut for an expert) is written as its
+   parts, each its own text, so the language chosen reads each part on its own. Joined into one text, the line matched no translation and
+   stayed in English at those two levels, though each part was translated. The line spoken for screen readers is written the same way. */
+function wordsList(e,lv){var t=e[2];if(lv==="expert")return e[4]?[firstSentence(t)," ",e[4]]:[firstSentence(t)];if(lv==="new"&&e[3])return [t," ",e[3]];return [t];}
+function parts(tag,cls,list,attrs){var n=mk(tag,cls,null,attrs);list.forEach(function(x){if(x)n.appendChild(D.createTextNode(x));});return n;}
 /* the deepest control with an explanation; a control without one inside an explained part says what part it sits in */
 function match(target){
   /* 6.7: a drop-down drawn by modules/r172.js stands for its select, whose help this is */
@@ -757,7 +778,7 @@ function fill(k){cur=k;var P=helpFor(k),lv=lvNow(),body=$i("ihBody");$i("ihTitle
   body.appendChild(mk("h3",null,"How help speaks to you"));body.appendChild(levelGroup("Your level for help and the tour"));
   body.appendChild(mk("p","ih-lvcap"));
   body.appendChild(mk("h3",null,"What it is for"));
-  body.appendChild(mk("p",null,lv==="expert"?firstSentence(P.what):P.what+(lv==="new"&&P.plain?" "+P.plain:"")));
+  body.appendChild(parts("p",null,lv==="expert"?[firstSentence(P.what)]:lv==="new"&&P.plain?[P.what," ",P.plain]:[P.what]));
   if(P.dos&&P.dos.length){body.appendChild(mk("h3",null,lv==="expert"?"What people do here":"What most people do here"));var ol=mk("ol","ih-dos");
     P.dos.forEach(function(d){var li=mk("li"),b=key(null,"ih-do");b.appendChild(mk("span","ih-dt",d[0]));if(lv!=="expert")b.appendChild(mk("span","ih-dd",d[1]));
       b.appendChild(mk("span","ih-show","Show me",{"aria-hidden":"true"}));b.setAttribute("aria-label",d[0]+". "+d[1]+" Press to show it on the page.");
@@ -770,7 +791,7 @@ function fill(k){cur=k;var P=helpFor(k),lv=lvNow(),body=$i("ihBody");$i("ihTitle
   body.appendChild(keys);
   /* every control on this page that has an explanation, each one opening its words in place */
   var list=controlsHere(k);if(list.length){var det=mk("details","ih-ctls"),sm=mk("summary",null,"Every control here, explained ("+list.length+")");det.appendChild(sm);
-    list.forEach(function(h,j){var wrap=mk("div","ih-ctl"),b=key(h.e[1],"sm",{"aria-expanded":"false","aria-controls":"ihCtl"+j}),t=mk("p","ih-ctl-t",wordsOf(h.e,lv),{id:"ihCtl"+j});t.hidden=true;
+    list.forEach(function(h,j){var wrap=mk("div","ih-ctl"),b=key(h.e[1],"sm",{"aria-expanded":"false","aria-controls":"ihCtl"+j}),t=parts("p","ih-ctl-t",wordsList(h.e,lv),{id:"ihCtl"+j});t.hidden=true;
       b.addEventListener("click",function(){var open=t.hidden;t.hidden=!open;b.setAttribute("aria-expanded",open?"true":"false");if(open)ring(h.el,true);});
       wrap.appendChild(b);wrap.appendChild(t);det.appendChild(wrap);});
     det.appendChild(mk("p","ih-note","The top bar, the side list and the side buttons are explained the same way: press What is this?, then press them."));body.appendChild(det);}
@@ -814,7 +835,7 @@ function closeBubble(quiet){if(!bubble||bubble.hidden)return;bubble.hidden=true;
   if(!quiet&&f&&f.focus&&D.contains(f)&&f.matches(INTERACTIVE))try{f.focus({preventScroll:true});}catch(e){}}
 function showBubble(n,e,byKey){if(!bubble){bubble=mk("div",null,null,{id:"ihBubble",role:"dialog","aria-labelledby":"ihBubT","aria-describedby":"ihBubP"});bubble.hidden=true;D.body.appendChild(bubble);}
   var lv=lvNow();bubble.innerHTML="";bubble.appendChild(mk("div","ih-eye","What is this?"));bubble.appendChild(mk("h4",null,e[1],{id:"ihBubT"}));
-  bubble.appendChild(mk("p",null,wordsOf(e,lv),{id:"ihBubP"}));
+  bubble.appendChild(parts("p",null,wordsList(e,lv),{id:"ihBubP"}));
   var ks=mk("div","ih-keys"),again=key("Explain another","sm"),done=key("Close","sm pri");
   again.addEventListener("click",function(){closeBubble(true);startAsk();});done.addEventListener("click",function(){closeBubble();});ks.appendChild(again);ks.appendChild(done);bubble.appendChild(ks);
   bubbleFor=n;bubble.hidden=false;ring(n,false);
@@ -823,7 +844,7 @@ function showBubble(n,e,byKey){if(!bubble){bubble=mk("div",null,null,{id:"ihBubb
   if(top+bh>vh-12)top=r.top-bh-12;if(top<12)top=Math.max(12,Math.min(vh-bh-12,r.top+12));
   bubble.style.left=Math.round(left)+"px";bubble.style.top=Math.round(top)+"px";
   bubble.classList.remove("lively");if(lively()){void bubble.offsetWidth;bubble.classList.add("lively");}
-  announce(e[1]+". "+wordsOf(e,lv));try{(byKey?done:again).focus({preventScroll:true});}catch(_){}}
+  announce([e[1],". "].concat(wordsList(e,lv)));try{(byKey?done:again).focus({preventScroll:true});}catch(_){}}
 /* while asking, a press reaches no control: it is caught before anything else hears it */
 function swallow(ev){if(!asking||mine(ev.target))return;ev.preventDefault();ev.stopPropagation();if(ev.stopImmediatePropagation)ev.stopImmediatePropagation();}
 ["pointerdown","mousedown","pointerup","mouseup","dblclick","contextmenu"].forEach(function(t){W.addEventListener(t,swallow,true);});

@@ -1,0 +1,52 @@
+
+<section class="room" id="room" hidden aria-labelledby="roomTitle">
+ <div class="wrap wide">
+  <div class="room-top">
+    <a class="key sm back" href="#" data-i18n="back">← The Offline Project</a>
+    <nav class="switch" id="switch" aria-label="The apps"></nav>
+  </div>
+  <!-- the app's name and keys above, the live demonstration across the page at a real screen's size (the owner's words,
+       1 November 2026: the demos must fit the preview), and what it is, what to try and where it runs below it -->
+  <div class="room-bar">
+    <div class="room-head"><div class="medal" id="roomMedal"></div><div><h1 id="roomTitle">Carpe Diem</h1><div class="date" id="roomDate"></div><div class="room-line" id="roomLine"></div></div></div>
+    <div class="room-keys">
+      <div id="variantBox" hidden><div class="seg" role="group" id="variants" aria-label="Demonstration"></div></div>
+      <button type="button" class="key pri" id="tourKey" disabled data-i18n="tour">Start the guided tour</button>
+      <a class="key" id="aloneKey" href="#" target="_blank" rel="noopener" data-i18n="alone">Open on its own ↗</a>
+    </div>
+  </div>
+  <div class="note" id="roomNote" aria-live="polite"></div>
+  <div class="dstage" id="stage" data-w="computer">
+    <div class="dstage-bar">
+      <div class="seg widths" role="group" aria-label="Screen"><button type="button" data-w="computer" aria-pressed="true" data-i18n="computer">Computer</button><button type="button" data-w="tablet" aria-pressed="false" data-i18n="tablet">Tablet</button><button type="button" data-w="phone" aria-pressed="false" data-i18n="phone">Phone</button></div>
+      <span class="status" id="stageStatus"></span>
+    </div>
+    <div class="well"><div class="frame" id="frameBox">
+      <iframe id="demoFrame" title="Live demonstration" allow="fullscreen *; clipboard-write *; microphone *"></iframe>
+      <div class="veil" id="veil"><div class="medal" id="veilMedal"></div><b id="veilTitle"></b><span id="veilLine"></span></div>
+    </div></div>
+  </div>
+  <div class="room-info">
+    <div class="room-about"><p id="roomAbout"></p><div class="runs-line" id="roomBuild"></div><div class="runs-line" id="roomRuns"></div></div>
+    <div class="tryb"><p class="try-h" id="tryH">Try this</p><ol class="try" id="roomTry" aria-labelledby="tryH"></ol></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="foot" id="foot">
+  <div class="wrap">
+    <div>
+      <span class="caps"><span class="iw-only">One project, three sites</span><span class="iw-not">One project, two sites</span></span>
+      <p style="margin-top:12px">The Offline Project gathers the argument, the study and its instruments. <span class="iw-only">Carpe Diem and Inkwell each keep a website of their own.</span><span class="iw-not">Carpe Diem keeps a website of its own.</span></p>
+      <p class="small">© 2026 Yannie D. Forest. <span data-i18n="rights">All rights reserved.</span></p>
+      <p class="small builds" id="builds"></p>
+    </div>
+    <div class="family">
+      <a class="here" href="https://theofflineproject.ink" aria-current="page"><b>The Offline Project</b><span>TheOfflineProject.ink</span></a>
+      <a href="https://carpediemoffline.com" rel="noopener"><b>Carpe Diem</b><span>Carpediemoffline.com</span></a>
+      <a class="iw-only" href="https://inkwell.ink" rel="noopener"><b>Inkwell</b><span>Inkwell.ink</span></a>
+    </div>
+  </div>
+</footer>
+</div>

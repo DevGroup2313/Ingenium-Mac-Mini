@@ -64,6 +64,8 @@ function todayRows(){var rs=[],now=new Date();
   if(ps.length&&!SC.on("inbox"))ps=[];
   if(ps.length)rs.push({ico:"💭",text:ps.length===1?"One thought waits in the Inbox.":ps.length+" thoughts wait in the Inbox.",acts:x?[["Open the Inbox",function(){x.inbox();}]]:null});
   try{var run=typeof lxActive==="function"?lxActive():null;if(run&&run.status==="reading")rs.push({ico:"📖",text:"Lector is reading "+(run.name||"an app")+": "+(run.done||0)+" of "+(run.total||0)+" parts.",acts:[["Open Lector",function(){go("lector");}]]});}catch(e){}
+  /* 7.83: what other parts add to today (Vocatio's closing dates and follow-ups, r382) */
+  try{(window.__ingTodayRows||[]).forEach(function(f){try{(f()||[]).forEach(function(r){if(r&&r.text)rs.push(r);});}catch(e){}});}catch(e){}
   try{if(state.clep)rs.push({ico:"⏳",text:pomoTodayText().replace(/^\w/,function(c){return c.toUpperCase();})+".",acts:pomo.running?null:[["Start one",function(){pomoReset();pomoStart();redraw();SC.refresh();}]]});}catch(e){}
   return rs;}
 
@@ -86,7 +88,7 @@ function apply(low){var b=document.body;if(!b)return;
 window.addEventListener("keydown",function(e){if(e.ctrlKey&&!e.altKey&&!e.metaKey&&(e.key==="."||e.code==="Period")&&!SC.on("inbox")){e.preventDefault();e.stopImmediatePropagation();
   toast("The Inbox is switched off. Focus, Your supports, turns it back on.");}},true);
 
-var SC=SupportCore.create({app:"ingenium",appName:function(){try{return ingAppName();}catch(e){return "Ingenium";}},
+var SC=SupportCore.create({app:"ingenium",lang:function(){try{return window.IngLang&&IngLang.lang()==="fr"?"fr":"en";}catch(e){return "en";}},appName:function(){try{return ingAppName();}catch(e){return "Ingenium";}},
   store:function(){return STORE;},save:function(){try{saveState();}catch(e){}},
   night:function(){return document.body.getAttribute("data-theme")==="night";},
   still:function(){return document.body.getAttribute("data-motion")==="minimal";},
@@ -99,7 +101,7 @@ var SC=SupportCore.create({app:"ingenium",appName:function(){try{return ingAppNa
     {id:"end",when:"end",icon:"🌙",en:"End of the day",steps:[{en:"Write where the work stopped, in one line"},{en:"Empty your head into the Inbox"},{en:"Choose tomorrow’s first small step"}]}];},
   lowActs:function(box,k){box.appendChild(k.btn("⏱ Just start · 2 min","primary",function(){SC.justStart();}));
     if(SC.on("focus"))box.appendChild(k.btn("🎧 Open the Focus room","ghost",function(){SC.openFocus();}));
-    box.appendChild(k.btn("🌿 I need quiet","ghost",function(){quietOpen();}));},
+    box.appendChild(k.btn("🕊️ I need quiet","ghost",function(){quietOpen();}));},
   applyLow:apply});
 
 /* ---------- the module's cards in Ingenium's Focus grid ---------- */

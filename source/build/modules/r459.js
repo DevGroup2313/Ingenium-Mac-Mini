@@ -1,0 +1,943 @@
+<style id="r459-css">
+/* ============ R459 · THE GUIDE AND SETTINGS IN HEADS OF THEIR OWN, AND THE INSTRUMENTS SHE APPROVED (27 December 2026) ============
+   The owner's words: "Ingenium's Settings and Guide pages need their own instruments and designs as well." Of a first live attempt: "These
+   are too light on Day mode and too dark on Night mode, They are overly smooth and glossy". She then chose from rendered previews (Blender,
+   Cycles): the compass's metal and crystal finish; for the Guide the star chart, the orrery, the guidebook and the celestial globe; for
+   Settings the watch movement, the combination dial, the gyroscope and the control panel; for Mentes and Concordia the turret and the
+   movement. Of a live redraw of those: "These are not the designs that I approved of. Please stop and put the ones that I chose and not
+   this mess." And of the previews: "the light silver metal is too smooth and glossy and [lacks] colour contrast and definition for the
+   Settings page instrument and the control panel, basically they all need to be sharpened and look more crisp and sharp, this goes for
+   all of the pages and their instruments."
+   So each instrument is the very picture she approved, refined as she asked (satin turned silver, darker steel and violet enamel beside
+   it, crisper), rendered in layers: what turns is a layer of its own, turned in its own plane as the camera saw it, so that at rest the
+   instrument is the picture itself. Its parts answer the pointer and a press (the rooms open, the wheels turn, the knobs click, the
+   toggles flip), it leans toward the pointer with its layers a little apart, sways slowly, sinks with a sound when pressed, and follows
+   Day and Night at once. With Minimal motion it rests. The pictures are in the block ing-scene-instruments, which Ingenium's build fills
+   in the master edition and carried.py keeps beside the page in the repositories (about 12 MB, which would otherwise take the page near
+   GitHub's limit for one file), read the first time an instrument is wanted (ingFill), its length and fingerprint checked. */
+/* INGENIUM · THE HEADS' CITIES: the city's layer inside each head, and the Guide's and Settings's new heads (in preparation) */
+.ihx-head{isolation:isolate}
+.ihx-head>.ihx-pool{position:absolute;inset:0;z-index:0;border-radius:inherit;overflow:hidden;pointer-events:none;background-size:cover;background-position:center 46%;background-repeat:no-repeat}
+.ihx-head>.ihx-pool>canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:inherit}
+#page-models .tr-head.ihx-head{overflow:hidden}
+#page-models .tr-head.ihx-head>.tr-words,#page-models .tr-head.ihx-head>.tr-scene{position:relative;z-index:2}
+/* the heads' own cards are drawn over by the city: their gradient stays beneath it, for the moment before the city is drawn */
+/* the Guide and Settings: their old title and opening line give way to the head, which carries them */
+#page-guide.ihx-on>.page-title,#page-guide.ihx-on>.lede,#page-settings.ihx-on>.page-title,#page-settings.ihx-on>.lede{display:none !important}
+.ihx-plaque .skh-hint:empty,.ihx-plaque .skh-keys:empty{display:none}
+/* the words over the city: no haze behind them (the owner's words of 26 December 2026, of Phaistos's: "I hate it and it makes the whole
+   thing look cheap"), only a close shadow round each letter, pearl by day and deep violet by night */
+html body .ihx-city :is(.tr-words,.bx-words,.skh-words) :is(h1,h2,p,small,b,span,.tr-eyebrow,.bx-eyebrow,.skh-eyebrow){text-shadow:0 0 1px rgba(255,255,255,.95),0 0 3px rgba(255,255,255,.85),0 1px 7px rgba(255,255,255,.6)}
+html body[data-theme="night"] .ihx-city :is(.tr-words,.bx-words,.skh-words) :is(h1,h2,p,small,b,span,.tr-eyebrow,.bx-eyebrow,.skh-eyebrow){text-shadow:0 0 1px rgba(10,5,22,.95),0 0 3px rgba(10,5,22,.85),0 1px 8px rgba(10,5,22,.6)}
+html body .ihx-city .tr-now{background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+html body[data-theme="night"] .ihx-city .tr-now{background:rgba(16,10,30,.28)}
+/* the Guide's What's new key stood at the page's top right corner, where the head's own key now is: it comes down, under the head */
+#page-guide.ihx-on>.gd-newwrap{position:relative !important;top:auto !important;right:auto !important;left:auto !important;display:flex !important;justify-content:flex-end;margin:0 0 10px !important}
+/* 8.92: no layer of its own, so its card (layer 300) still rises over the side keys, as before the head (a phone's rail chevron had covered it) */
+/* the new heads' words: the same soft blur of the city just behind them as Mentes's and Concordia's have (no tint), and by day a deeper
+   glow round each letter, for the cities are bright and busy behind them */
+html body .ihx-city .skh-words::before{content:"";position:absolute;left:-18px;top:-12px;right:-26px;bottom:-12px;z-index:-1;pointer-events:none;
+  -webkit-backdrop-filter:blur(2.6px);backdrop-filter:blur(2.6px);background:none;
+  -webkit-mask-image:radial-gradient(ellipse 72% 78% at 40% 50%,#000 52%,rgba(0,0,0,.6) 74%,transparent 100%);mask-image:radial-gradient(ellipse 72% 78% at 40% 50%,#000 52%,rgba(0,0,0,.6) 74%,transparent 100%)}
+html body .ihx-city.ihx-exploring .skh-words::before{display:none}
+html body:not([data-theme="night"]) .ihx-city :is(.tr-words,.bx-words,.skh-words) :is(h1,h2,p,small,b,span,.tr-eyebrow,.bx-eyebrow,.skh-eyebrow){text-shadow:0 0 1px #fff,0 0 2px #fff,0 0 5px rgba(255,255,255,.92),0 0 11px rgba(255,255,255,.7)}
+
+/* INGENIUM · THE HEADS' INSTRUMENTS (port_inst.py, from Phaistos's engine's sheet, in Ingenium's colours) */
+
+html body .ihx-has-i3 > .ihx-pl-art:not(#ihx-z),html body .ihx-has-i3 .tr-scene:not(#ihx-z),html body .ihx-has-i3 .bx-move:not(#ihx-z){visibility:hidden !important}
+html body .ihx-has-i3 .tr-scene:not(#ihx-z) *,html body .ihx-has-i3 .bx-move:not(#ihx-z) *{visibility:hidden !important}
+html body .ihx-has-i3 > .ihx-i3:not(#ihx-z){position:absolute;z-index:3;pointer-events:none;background:none !important;box-shadow:none !important;border:0 !important}
+.ihx-i3-stage{position:absolute;inset:0;pointer-events:auto;cursor:grab;outline:none;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.ihx-i3-stage:active{cursor:grabbing}
+.ihx-i3-stage:focus-visible{outline:2px solid rgba(201,164,86,.85);outline-offset:-8px;border-radius:22px}
+.ihx-i3-cv{display:block}
+html body .ihx-i3 > .ihx-i3-say:not(#ihx-z){position:absolute;left:-40px;right:-40px;bottom:0;text-align:center;font:600 10.5px/1.3 var(--px-sans,"Inter",system-ui,sans-serif);letter-spacing:.15em;text-transform:uppercase;color:#4b3282;
+  text-shadow:0 0 1px rgba(255,255,255,.95),0 0 4px rgba(255,255,255,.8);background:none !important;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body[data-theme="night"] .ihx-i3 > .ihx-i3-say:not(#ihx-z){color:#c9b4f0;text-shadow:0 0 1px rgba(2,8,20,.95),0 0 5px rgba(2,8,20,.8)}
+
+html body .ihx-ic-ck:not(#ihx-z){-webkit-appearance:none;appearance:none;width:34px;height:28px;margin:0 2px 0 0;padding:0;border:0;border-radius:999px;display:grid;place-items:center;cursor:pointer;background:transparent;color:#5e3fa0;
+  transition:color .2s ease,transform .25s ease}
+html body[data-theme="night"] .ihx-ic-ck:not(#ihx-z){color:#b49be6}
+html body .ihx-ic-ck:not(#ihx-z):hover,html body .ihx-ic-ck[aria-expanded="true"]:not(#ihx-z){color:#4b3282;transform:translateY(-1px)}
+html body[data-theme="night"] .ihx-ic-ck:not(#ihx-z):hover,html body[data-theme="night"] .ihx-ic-ck[aria-expanded="true"]:not(#ihx-z){color:#ddd0f6}
+html body .ihx-ic-ck:focus-visible{outline:2px solid #8f6ad0;outline-offset:3px}
+.ihx-ic-ck svg{width:16px;height:16px;display:block;transition:transform .5s cubic-bezier(.2,.9,.25,1.1)}
+.ihx-ic-ck[aria-expanded="true"] svg{transform:rotate(90deg)}
+.ihx-ic-corner{position:absolute;top:14px;right:14px;z-index:9;pointer-events:auto}
+.ihx-ic-well{display:inline-flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.56)}
+html body[data-theme="night"] .ihx-ic-well{background:rgba(8,18,34,.56)}
+
+html body .ihx-ic-panel:not(#ihx-z):not(#ihx-y){position:absolute;right:16px;width:min(330px,46%);max-height:calc(100% - 70px);overflow:auto;z-index:10;box-sizing:border-box;display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:20px;
+  border:1.5px solid transparent;background:linear-gradient(180deg,#ffffff,#f6f2fc) padding-box,linear-gradient(150deg,#ece4fb 0%,#a585dc 30%,#f7f2ff 55%,#8a66c8 80%,#e6dcf8 100%) border-box !important;background-color:#fcfaff !important;
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 12px 32px rgba(18,38,66,.22),0 2px 6px rgba(18,38,66,.12) !important;color:#1c1233}
+html body[data-theme="night"] .ihx-ic-panel:not(#ihx-z):not(#ihx-y){background:linear-gradient(180deg,#241a37,#120c20) padding-box,linear-gradient(150deg,#ddd0f6 0%,#5e3fa0 30%,#c9b4f0 55%,#47307a 80%,#b49be6 100%) border-box !important;background-color:#171025 !important;
+  box-shadow:0 12px 34px rgba(0,0,0,.5),0 0 0 1px rgba(232,196,121,.08) inset !important;color:#f3effa}
+.ihx-ic-panel[hidden]{display:none !important}
+.ihx-ic-panel.ihx-ic-unfold{animation:phxIcUnfold .46s cubic-bezier(.2,.9,.25,1.06) backwards}
+@keyframes phxIcUnfold{from{opacity:0;transform:translateY(-10px) scale(.97);transform-origin:100% 0}to{opacity:1;transform:none}}
+.ihx-ic-title{font:600 20px/1.2 var(--px-serif,"Cormorant Garamond",Georgia,serif);letter-spacing:.005em}
+.ihx-ic-hint{font:400 12px/1.45 var(--px-sans,"Inter",system-ui,sans-serif);opacity:.78;margin-top:-4px}
+.ihx-ic-list{display:flex;flex-direction:column;gap:7px;margin-top:2px}
+html body .ihx-ic-opt:not(#ihx-z){-webkit-appearance:none;appearance:none;text-align:left;display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:10px 12px;border-radius:14px;cursor:pointer;font:inherit;color:inherit;
+  border:1px solid rgba(184,141,62,.35);background:rgba(255,255,255,.7);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 1px 2px rgba(18,38,66,.08);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+html body[data-theme="night"] .ihx-ic-opt:not(#ihx-z){background:rgba(20,36,64,.75);border-color:rgba(232,196,121,.28);box-shadow:0 1px 0 rgba(255,255,255,.05) inset}
+html body .ihx-ic-opt:not(#ihx-z):hover{transform:translateY(-2px);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 8px 18px rgba(18,38,66,.16);border-color:rgba(184,141,62,.7)}
+html body[data-theme="night"] .ihx-ic-opt:not(#ihx-z):hover{box-shadow:0 8px 18px rgba(0,0,0,.4);border-color:rgba(232,196,121,.6)}
+html body .ihx-ic-opt.is-now:not(#ihx-z){border-color:#a585dc;box-shadow:0 0 0 1.5px rgba(201,164,86,.55),0 6px 14px rgba(18,38,66,.12)}
+.ihx-ic-opt b{font:600 14.5px/1.25 var(--px-sans,"Inter",system-ui,sans-serif);grid-column:1}
+.ihx-ic-opt span{font:400 12px/1.4 var(--px-sans,"Inter",system-ui,sans-serif);opacity:.8;grid-column:1 / span 2}
+.ihx-ic-opt em{grid-column:2;grid-row:1;align-self:center;font:700 9.5px/1 var(--px-sans,"Inter",system-ui,sans-serif);letter-spacing:.16em;text-transform:uppercase;font-style:normal;color:#5e3fa0}
+html body[data-theme="night"] .ihx-ic-opt em{color:#c9b4f0}
+html body .ihx-ic-opt:focus-visible{outline:2px solid #8f6ad0;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.ihx-ic-panel.ihx-ic-unfold{animation:none}.ihx-ic-ck svg{transition:none}}
+html body[data-ing-motion="minimal"] .ihx-ic-panel.ihx-ic-unfold{animation:none}
+
+html body .ihx-i3 > .ihx-i3-say:not(#ihx-z){opacity:0;transform:translateY(4px);transition:opacity .35s ease,transform .35s ease}
+html body .ihx-i3.is-saying > .ihx-i3-say:not(#ihx-z),html body .ihx-i3:hover > .ihx-i3-say:not(#ihx-z),html body .ihx-i3:focus-within > .ihx-i3-say:not(#ihx-z){opacity:1;transform:none}
+
+
+html body .ihx-cv-phone.ihx-has-i3 > .ihx-cv-spacer.ihx-cv-strip:not(#ihx-z){height:300px}
+html body .ihx-cv-phone.ihx-has-i3 > .ihx-pl-art:not(#ihx-z){display:none !important}
+
+html body .ihx-has-i3 > .ihx-i3:not(#ihx-z){transition:opacity .35s ease}
+html body .ihx-exploring.ihx-has-i3 > .ihx-i3:not(#ihx-z){opacity:0;pointer-events:none !important}
+html body .ihx-exploring.ihx-has-i3 > .ihx-i3:not(#ihx-z) .ihx-i3-stage{pointer-events:none !important}
+@media (prefers-reduced-motion:reduce){html body .ihx-has-i3 > .ihx-i3:not(#ihx-z){transition:none}}
+
+/* 27 December 2026: the approved pictures, in layers */
+html body .ihx-i3-stage .iil-tilt{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 50%;will-change:transform}
+html body .ihx-i3-stage .iil-full,html body .ihx-i3-stage .iil-l,html body .ihx-i3-stage .iil-fx{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;max-width:none}
+html body .ihx-i3-stage .iil-glow{position:absolute;left:0;top:0;border-radius:50%;pointer-events:none;transform-origin:0 0;mix-blend-mode:screen;background:radial-gradient(circle,rgba(214,196,255,.8),rgba(176,148,255,.3) 42%,rgba(150,120,255,0) 70%)}
+html body .ihx-i3-stage .iil-mark{background:radial-gradient(circle,rgba(226,210,255,.75),rgba(180,150,255,.32) 40%,rgba(150,120,255,0) 72%)}
+html body .ihx-i3-stage .iil-sheen{position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.22) 50%,rgba(255,255,255,0) 62%);background-size:260% 260%;mix-blend-mode:soft-light;opacity:.9}
+html body[data-theme=night] .ihx-i3-stage .iil-sheen{mix-blend-mode:screen;opacity:.35}
+html body .ihx-i3-stage .iil-planet{z-index:3}
+/* Adamas's holders: laid on the scene's canvas, beneath it; the pointer is the canvas's, handed on (modules/r292.js) */
+html body .ihx-i3.ihx-i3-build:not(#ihx-z){position:absolute;z-index:auto;pointer-events:none;background:none !important;box-shadow:none !important;border:0 !important;transition:transform .55s cubic-bezier(.25,.8,.3,1)}
+html body .ihx-i3.ihx-i3-build:not(#ihx-z) .ihx-i3-stage{position:absolute;inset:0;pointer-events:none !important}
+html body .ihx-i3.ihx-i3-build:not(#ihx-z) .ihx-i3-say{display:none !important}
+html body .ihx-i3.ihx-i3-build.down:not(#ihx-z){transform:scale(.99)}
+html body[data-motion="minimal"] .ihx-i3.ihx-i3-build:not(#ihx-z){transition:none}
+/* the holder's round key beside the diamond's own colours key (modules/r314.js), not over it */
+html body #page-build section.skh > .ihx-ic-corner:not(#ihx-z){right:62px;top:13px}
+
+</style>
+<script>
+/* INGENIUM · THE HEADS' CITIES, MOUNTED (in preparation, 26 December 2026)
+   The owner's words (26 December 2026): "I want for Ingenium's 3D headers to have their redesigned landscape 3D backgrounds as well", and
+   of the Guide and Settings: "Ingenium's Settings and Guide pages need their own instruments and designs as well." So Mentes stands before
+   Babylon, Concordia before the Roman Forum, and the Guide and Settings, which had no head, have one each, made with the heads' own kit
+   (IngStudios.kit.hero, modules/r290.js), before Alexandria and Athens. Each city is drawn by ing_pool.js behind the words and the
+   instrument; it is looked along with a drag, come nearer with the keys in the head's top right corner, a wheel or a pinch, and opened over
+   the whole window. One loop draws the head in view, and none while the window is hidden. */
+(function (W) {
+  "use strict";
+  var D = W.document;
+  if (W.IngHeadCities) return;
+  var KIND = { models: "summit", blend: "ridge2", guide: "sea", settings: "ridge" };
+  /* the line over the new heads' titles (as every head has: what the page is for) */
+  var EYE = {
+    guide: { en: "Your way through the app", fr: "Votre chemin dans l\u2019app", ht: "Chemen ou nan app la", es: "Tu camino por la app", pt: "Seu caminho pelo app", it: "La tua strada nell\u2019app", nl: "Jouw weg door de app", de: "Dein Weg durch die App" },
+    settings: { en: "Your own way of working", fr: "Votre fa\u00e7on de travailler", ht: "Fason pa w pou travay", es: "Tu propia forma de trabajar", pt: "Seu jeito de trabalhar", it: "Il tuo modo di lavorare", nl: "Jouw eigen manier van werken", de: "Deine eigene Arbeitsweise" } };
+  function lang() { try { return (W.IngLang && W.IngLang.lang && W.IngLang.lang()) || "en"; } catch (e) { return "en"; } }
+  function say(o) { return o[lang()] || o.en; }
+  var made = {}, live = [], raf = 0;
+  function plaque(pg) {
+    var sec = D.getElementById("page-" + pg), K = W.IngStudios && W.IngStudios.kit; if (!sec || !K || !K.hero) return null;
+    var h = sec.querySelector(":scope > .page-title"), l = sec.querySelector(":scope > .lede");
+    var o = made[pg];
+    if (!o) {
+      o = made[pg] = K.hero({ eyebrow: say(EYE[pg]), title: h ? h.textContent.trim() : "", lede: l ? l.textContent.trim() : "", keys: [], hint: "" });
+      o.el.classList.add("ihx-plaque", "ihx-" + pg); sec.insertBefore(o.el, h || sec.firstChild); sec.classList.add("sk-on", "ihx-on");
+      /* 8.92: the head says what the page's own title and lede say, whenever they change (the Guide's first title, "Short guide", is
+         put in the place of "Guide" when the page is first shown; the head had kept the first words). Any change in the page outside
+         the head is enough to read them again, once a frame; words() writes only words that differ, so the head's own changes never
+         call it back */
+      if (W.MutationObserver) try { var q = 0, hd = o.el;
+        new W.MutationObserver(function (rs) { for (var i = 0; i < rs.length; i++) if (!hd.contains(rs[i].target)) { if (!q) q = W.requestAnimationFrame(function () { q = 0; words(pg); }); return; } })
+          .observe(sec, { childList: true, characterData: true, subtree: true }); } catch (e) {}
+    }
+    words(pg); return o.el;
+  }
+  function words(pg) { var o = made[pg], sec = D.getElementById("page-" + pg); if (!o || !sec) return;
+    var h = sec.querySelector(":scope > .page-title"), l = sec.querySelector(":scope > .lede");
+    var eb = o.el.querySelector(".skh-eyebrow span"), t = o.el.querySelector(".skh-title"), le = o.el.querySelector(".skh-lede");
+    function put(n, v) { if (n && n.textContent !== v) n.textContent = v; }
+    put(eb, say(EYE[pg])); if (h) put(t, h.textContent.trim()); if (l) put(le, l.textContent.trim());
+    var al = h ? h.textContent.trim() : ""; if (o.el.getAttribute("aria-label") !== al) o.el.setAttribute("aria-label", al); }
+  function hostOf(pg) {
+    if (pg === "models") return D.querySelector("#page-models .tr-head");
+    if (pg === "blend") return D.querySelector("#page-blend .bx-head");
+    return plaque(pg);
+  }
+  function mount() {
+    Object.keys(KIND).forEach(function (pg) {
+      var host = hostOf(pg); if (!host) return; host.classList.add("ihx-head");
+      if (!W.IngHeadPool || !W.ING_HX_CITIES || !W.ING_HX_CITIES[KIND[pg]] || host.querySelector(":scope > .ihx-pool")) return;
+      host.classList.add("ihx-head");
+      try { var hd = W.IngHeadPool.head(host, KIND[pg]); if (hd) { live.push(hd); calm(host, hd); ask(); } } catch (e) { try { console.warn("Ingenium: the city of a head could not be drawn", e); } catch (x) {} }
+    });
+  }
+  /* 8.92, the owner's words (27 December 2026): "please also make sure that these new 3D animations and designs are not overheating my
+     devices and making my fans go louder". A city is drawn at most 30 times a second while it is only looked at (a screen of 120 Hz drew
+     it 120 times), as often as the screen allows for a moment and a half after a touch, a drag or a wheel over its head, and not at all
+     while its head is out of view (scrolled away, or its page not shown); the rest after 30 s without a touch (IngGate) holds it as before */
+  var t0 = Date.now(), LASTF = 0, HOT = 0;
+  var IO = W.IntersectionObserver ? new W.IntersectionObserver(function (es) { es.forEach(function (e) { var x = e.target.__ihxCity; if (x) x.ihxSeen = e.isIntersecting; }); ask(); }) : null;
+  function calm(host, hd) {
+    if (IO) { host.__ihxCity = hd; IO.observe(host); }
+    ["pointerdown", "pointermove", "wheel", "touchstart", "touchmove"].forEach(function (ev) { host.addEventListener(ev, function () { HOT = Date.now(); ask(); }, { passive: true }); });
+  }
+  function frame(ts) { raf = 0; if (D.hidden) return;
+    var on = live.filter(function (x) { return x.ihxSeen !== false && x.cv && x.cv.offsetParent; });
+    if (!on.length) { LASTF = 0; return; }   /* woken again when a head comes into view */
+    if (Date.now() - HOT > 1500 && LASTF && ts - LASTF < 32) { ask(); return; }
+    LASTF = ts; var t = (Date.now() - t0) / 1000;
+    on.forEach(function (x) { try { x.draw(t); } catch (e) {} });
+    ask(); }
+  function ask() { if (!raf && !D.hidden) raf = W.requestAnimationFrame(frame); }
+  D.addEventListener("visibilitychange", function () { if (!D.hidden) ask(); });
+  W.addEventListener("ing-lang", function () { W.requestAnimationFrame(function () { words("guide"); words("settings"); }); });
+  var tries = 0;
+  function start() { mount(); var want = W.ING_HX_CITIES ? Object.keys(W.ING_HX_CITIES).length : 0; if ((live.length < want || !made.guide || !made.settings) && ++tries < 120) setTimeout(start, 700); }
+  W.IngHeadCities = { mount: mount, heads: function () { return live; }, made: made };
+  if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", function () { setTimeout(start, 300); }); else setTimeout(start, 300);
+})(window);
+
+/* INGENIUM · THE HEADS' INSTRUMENTS, LIVE (in preparation, 26 December 2026; made by source/ingenium_heads/instruments/port_inst.py from
+   Phaistos's engine). The owner's words: "I want you to further improve and refine Ingenium's live 3D instruments so that they are on the
+   same level and standards as Phaistos", and "They need to match Ingenium's theme, design, animation and identity". */
+(function (W) {
+  "use strict";
+  var D = W.document;
+  if (W.IngInst3D) return;
+  var THREE = null;
+
+  /* ---------- words ---------- */
+  var T = {
+    en: { key: "Choose this header's instrument", title: "The instrument", hint: "Press one to set it here. It is kept on this device.", now: "shown now", close: "Close",
+          turret: ["The turret", "Five chambers round Ingenium's star. Drag it round and let it spin; press a chamber."],
+          movement: ["The movement", "A gear for each model, turning with the blend. Press a gear."],
+          cloches: ["Crystal minds", "Five violet stones, one for each model kept, each under its own glass bell round a column with Ingenium's star. Press a bell to lift it."],
+          bookwheel: ["The bookwheel", "A reading wheel with five lecterns, an open book for each model kept, kept level as the wheel turns. Press a book, or turn the wheel."],
+          valves: ["The valves", "Five glass valves, one for each model kept, glowing lilac on a silver chassis. Press a valve to light it."],
+          alembic: ["The alembic", "Two flasks, one for each model joined, distilled into one before them. Press a flask, or the still."],
+          harmonograph: ["The harmonograph", "Two pendulums, one for each model joined, drawing one figure together on a pearl card. Press a bob to set it swinging."],
+          forks: ["The tuning forks", "Two silver forks a fifth apart on a sounding box, one for each model joined. Press a fork, or the mallet."],
+          drum: ["The orrery drum", "The silver drum with the compass's orrery open in its seat and Ingenium's engine at its heart. Each part answers a press."],
+          hcradle: ["The armillary bowl", "A horizon ring in silver and violet enamel on four half meridians, over a round base with Ingenium's star engraved at its heart. The diamond floats above it."],
+          hcrown: ["The low coronet", "A band of eight faceted points and cut stones on a turned stem, Ingenium's star engraved in its floor. The diamond floats above it."],
+          hhalo: ["The halo plinth", "A plinth cut in eight facets as a stone is, its top a halo of violet stones round Ingenium's star. Press the halo to turn it."],
+          holdTitle: "The holder", holdKey: "Choose the diamond's holder",
+          starchart: ["Star chart", "A star wheel turning in its silver ring, the Guide's rooms named round the rim. Press a room's name; drag to turn the sky."],
+          globe: ["Celestial globe", "A star globe in its meridian and horizon rings, the rooms named on the horizon. Press a room's name; drag to spin it."],
+          watch: ["Watch movement", "A movement seen through its crystal back, the rooms engraved round the rim. Press a room's name, a wheel, or the balance."],
+          orrery: ["Orrery", "A planet for each room, round Ingenium's star. Press a planet; drag to set them turning."],
+          sextant: ["Sextant", "Its arm points at the room open, with a stud on the arc for each room. Press a stud or drag the arm."],
+          book: ["Guidebook", "Its pages turn to the room open. Press the right page for the next room, the left page for the one before."],
+          gyro: ["Gyroscope", "A rotor spinning in its rings, with a mark on the outer ring for each room. Press a mark."],
+          dial: ["Combination dial", "Each room is a sector under the index. Press a stud, or turn the knob."],
+          panel: ["Control panel", "A lamp for each room round the great knob, and switches and dials to play with. Press a lamp."],
+          model: "Model", room: "Room", none: "No model chosen yet", pick: "Choose two or more models in step 1", gb: "{n} GB for a model" },
+    fr: { key: "Choisir l\u2019instrument de cet en-t\u00eate", title: "L\u2019instrument", hint: "Appuyez sur l\u2019un d\u2019eux pour le mettre ici. Il est gard\u00e9 sur cet appareil.", now: "affich\u00e9", close: "Fermer",
+          turret: ["La tourelle", "Cinq chambres autour de l\u2019\u00e9toile d\u2019Ingenium. Faites-la tourner\u00a0; appuyez sur une chambre."],
+          movement: ["Le mouvement", "Un engrenage par mod\u00e8le, qui tourne avec le m\u00e9lange. Appuyez sur un engrenage."],
+          cloches: ["Esprits de cristal", "Cinq pierres violettes, une pour chaque modèle gardé, chacune sous sa cloche de verre autour d’une colonne à l’étoile d’Ingenium. Appuyez sur une cloche pour la soulever."],
+          bookwheel: ["La roue à livres", "Une roue de lecture à cinq pupitres, un livre ouvert pour chaque modèle gardé, toujours à plat quand la roue tourne. Appuyez sur un livre, ou faites tourner la roue."],
+          valves: ["Les lampes", "Cinq lampes de verre, une pour chaque modèle gardé, qui luisent lilas sur un châssis d’argent. Appuyez sur une lampe pour l’allumer."],
+          alembic: ["L’alambic", "Deux fioles, une pour chaque modèle réuni, distillées en une seule devant elles. Appuyez sur une fiole, ou sur l’alambic."],
+          harmonograph: ["L’harmonographe", "Deux pendules, un pour chaque modèle réuni, qui tracent ensemble une seule figure sur une carte nacrée. Appuyez sur un poids pour le lancer."],
+          forks: ["Les diapasons", "Deux diapasons d’argent à la quinte sur une caisse de résonance, un pour chaque modèle réuni. Appuyez sur un diapason, ou sur le maillet."],
+          drum: ["Le tambour au planétaire", "Le tambour d’argent, le planétaire de la boussole ouvert dans son siège et le moteur d’Ingenium en son cœur. Chaque partie répond à une pression."],
+          hcradle: ["La coupe armillaire", "Un anneau d’horizon en argent et émail violet sur quatre demi-méridiens, au-dessus d’un socle rond où l’étoile d’Ingenium est gravée. Le diamant flotte au-dessus."],
+          hcrown: ["La couronne basse", "Un bandeau de huit pointes à facettes et de pierres taillées sur une tige tournée, l’étoile d’Ingenium gravée en son fond. Le diamant flotte au-dessus."],
+          hhalo: ["Le socle au halo", "Un socle taillé en huit facettes comme une pierre, son sommet un halo de pierres violettes autour de l’étoile d’Ingenium. Appuyez sur le halo pour le faire tourner."],
+          holdTitle: "Le support", holdKey: "Choisir le support du diamant",
+          starchart: ["Carte du ciel", "Une roue d\\u2019\\u00e9toiles tournant dans son anneau d\\u2019argent, les salles du Guide nomm\\u00e9es tout autour. Appuyez sur le nom d\\u2019une salle\\u00a0; faites tourner le ciel."],
+          globe: ["Globe c\\u00e9leste", "Un globe d\\u2019\\u00e9toiles dans ses anneaux, les salles nomm\\u00e9es sur l\\u2019horizon. Appuyez sur le nom d\\u2019une salle\\u00a0; faites-le tourner."],
+          watch: ["Mouvement de montre", "Un mouvement vu par son fond de cristal, les salles grav\\u00e9es tout autour. Appuyez sur le nom d\\u2019une salle, une roue ou le balancier."],
+          orrery: ["Plan\u00e9taire", "Une plan\u00e8te par salle, autour de l\u2019\u00e9toile d\u2019Ingenium. Appuyez sur une plan\u00e8te\u00a0; faites-les tourner."],
+          sextant: ["Sextant", "Son bras montre la salle ouverte, avec un plot sur l\u2019arc pour chaque salle. Appuyez sur un plot ou faites glisser le bras."],
+          book: ["Livre-guide", "Ses pages tournent vers la salle ouverte. Appuyez sur la page de droite pour la salle suivante, sur celle de gauche pour la pr\u00e9c\u00e9dente."],
+          gyro: ["Gyroscope", "Un rotor qui tourne dans ses anneaux, avec une marque sur l\u2019anneau ext\u00e9rieur pour chaque salle. Appuyez sur une marque."],
+          dial: ["Cadran \u00e0 combinaison", "Chaque salle est un secteur sous l\u2019index. Appuyez sur un plot ou tournez le bouton."],
+          panel: ["Tableau de commande", "Un voyant par salle autour du grand bouton, et des interrupteurs et des cadrans pour jouer. Appuyez sur un voyant."],
+          model: "Mod\u00e8le", room: "Salle", none: "Aucun mod\u00e8le choisi", pick: "Choisissez deux mod\u00e8les ou plus \u00e0 l\u2019\u00e9tape 1", gb: "{n} Go par mod\u00e8le" },
+    ht: { key: "Chwazi enstriman t\u00e8t paj sa a", title: "Enstriman an", hint: "Peze youn pou mete l isit la. Li rete sou apar\u00e8y sa a.", now: "sa k la kounye a", close: "F\u00e8men",
+          turret: ["Touy\u00e8l la", "Senk chanm otou zetwal Ingenium. Fe l vire; peze yon chanm."],
+          movement: ["Mouvman an", "Yon angrenaj pou chak mod\u00e8l, ki vire ak melanj lan. Peze yon angrenaj."],
+          cloches: ["Lespri kristal", "Senk wòch vyolèt, youn pou chak modèl ou kenbe, chak anba pwòp klòch vè pa l alantou yon kolòn ak zetwal Ingenium. Peze yon klòch pou leve l."],
+          bookwheel: ["Wou liv la", "Yon wou lekti ak senk pipit, yon liv louvri pou chak modèl ou kenbe, toujou plat pandan wou a ap vire. Peze yon liv, oswa vire wou a."],
+          valves: ["Lanp yo", "Senk lanp vè, youn pou chak modèl ou kenbe, ki klere lila sou yon chasi ajan. Peze yon lanp pou limen l."],
+          alembic: ["Alanbik la", "De flakon, youn pou chak modèl ki mete ansanm, distile an youn devan yo. Peze yon flakon, oswa alanbik la."],
+          harmonograph: ["Amònograf la", "De pandil, youn pou chak modèl ki mete ansanm, ki desinen yon sèl figi ansanm sou yon kat koulè pèl. Peze yon pwa pou fè l balanse."],
+          forks: ["Dyapazon yo", "De dyapazon ajan a yon kent sou yon bòt rezonans, youn pou chak modèl ki mete ansanm. Peze yon dyapazon, oswa mayèt la."],
+          drum: ["Tanbou planetaryòm nan", "Tanbou ajan an, planetaryòm bousòl la louvri nan syèj li ak motè Ingenium nan kè l. Chak pati reponn yon peze."],
+          hcradle: ["Bòl amilè a", "Yon bag orizon an ajan ak emay vyolèt sou kat demi meridyen, anlè yon baz won ak zetwal Ingenium grave nan kè l. Dyaman an flote anlè l."],
+          hcrown: ["Ti kouwòn ba a", "Yon bann uit pwent ak fasèt ak wòch taye sou yon tij tounen, zetwal Ingenium grave nan fon l. Dyaman an flote anlè l."],
+          hhalo: ["Pyedestal limyè a", "Yon pyedestal taye an uit fasèt tankou yon wòch, tèt li yon wonn wòch vyolèt alantou zetwal Ingenium. Peze wonn nan pou vire l."],
+          holdTitle: "Sip\u00f2 a", holdKey: "Chwazi sip\u00f2 dyaman an",
+          starchart: ["Kat zetwal", "Yon wou zetwal k ap vire nan bag ajan li, sal Gid la ekri tout otou. Peze non yon sal; rale pou f\\u00e8 syel la vire."],
+          globe: ["Gl\\u00f2b syel", "Yon gl\\u00f2b zetwal nan bag li yo, sal yo ekri sou orizon an. Peze non yon sal; rale pou f\\u00e8 l vire."],
+          watch: ["Mekanis m\\u00f2nt", "Yon mekanis ou w\\u00e8 atrav\\u00e8 do kristal li, sal yo grave tout otou. Peze non yon sal, yon wou oswa balansye a."],
+          orrery: ["Planetary\u00f2m", "Yon plan\u00e8t pou chak sal, otou zetwal Ingenium. Peze yon plan\u00e8t; rale pou f\u00e8 yo vire."],
+          sextant: ["Sekstan", "Bra li montre sal ki louvri a, ak yon pwen sou ak la pou chak sal. Peze yon pwen oswa rale bra a."],
+          book: ["Liv gid", "Paj li yo vire sou sal ki louvri a. Peze paj adwat la pou sal ki vin apre a, paj agoch la pou sa ki te anvan an."],
+          gyro: ["Jiwosk\u00f2p", "Yon wot\u00f2 k ap vire nan bag li yo, ak yon mak sou bag dey\u00f2 a pou chak sal. Peze yon mak."],
+          dial: ["Kadran konbinezon", "Chak sal se yon sekt\u00e8 anba end\u00e8ks la. Peze yon pwen, oswa vire bouton an."],
+          panel: ["Tablo kontw\u00f2l", "Yon limy\u00e8 pou chak sal otou gwo bouton an, ak ent\u00e8ript\u00e8 ak kadran pou jwe. Peze yon limy\u00e8."],
+          model: "Mod\u00e8l", room: "Sal", none: "Pa gen mod\u00e8l ki chwazi", pick: "Chwazi de mod\u00e8l oswa plis nan etap 1", gb: "{n} GB pou yon mod\u00e8l" },
+    es: { key: "Elegir el instrumento de esta cabecera", title: "El instrumento", hint: "Pulsa uno para ponerlo aqu\u00ed. Se guarda en este dispositivo.", now: "a la vista", close: "Cerrar",
+          turret: ["La torreta", "Cinco c\u00e1maras alrededor de la estrella de Ingenium. Hazla girar; pulsa una c\u00e1mara."],
+          movement: ["El mecanismo", "Un engranaje por modelo, que gira con la mezcla. Pulsa un engranaje."],
+          cloches: ["Mentes de cristal", "Cinco piedras violetas, una por cada modelo guardado, cada una bajo su campana de vidrio alrededor de una columna con la estrella de Ingenium. Pulsa una campana para alzarla."],
+          bookwheel: ["La rueda de libros", "Una rueda de lectura con cinco atriles, un libro abierto por cada modelo guardado, siempre horizontal al girar la rueda. Pulsa un libro, o gira la rueda."],
+          valves: ["Las válvulas", "Cinco válvulas de vidrio, una por cada modelo guardado, que brillan lila sobre un chasis de plata. Pulsa una válvula para encenderla."],
+          alembic: ["El alambique", "Dos matraces, uno por cada modelo unido, destilados en uno solo ante ellos. Pulsa un matraz, o el alambique."],
+          harmonograph: ["El armonógrafo", "Dos péndulos, uno por cada modelo unido, que dibujan juntos una sola figura sobre una tarjeta nacarada. Pulsa una pesa para hacerla oscilar."],
+          forks: ["Los diapasones", "Dos diapasones de plata a una quinta sobre una caja de resonancia, uno por cada modelo unido. Pulsa un diapasón, o el mazo."],
+          drum: ["El tambor del planetario", "El tambor de plata con el planetario de la brújula abierto en su asiento y el motor de Ingenium en su centro. Cada parte responde a una pulsación."],
+          hcradle: ["El cuenco armilar", "Un anillo de horizonte en plata y esmalte violeta sobre cuatro medios meridianos, sobre una base redonda con la estrella de Ingenium grabada en su centro. El diamante flota encima."],
+          hcrown: ["La corona baja", "Una banda de ocho puntas facetadas y piedras talladas sobre un tallo torneado, la estrella de Ingenium grabada en su fondo. El diamante flota encima."],
+          hhalo: ["El pedestal del halo", "Un pedestal tallado en ocho facetas como una piedra, su cima un halo de piedras violetas alrededor de la estrella de Ingenium. Pulsa el halo para girarlo."],
+          holdTitle: "El soporte", holdKey: "Elegir el soporte del diamante",
+          starchart: ["Carta celeste", "Una rueda de estrellas que gira en su anillo de plata, con las salas de la Gu\\u00eda nombradas alrededor. Pulsa el nombre de una sala; arrastra para girar el cielo."],
+          globe: ["Globo celeste", "Un globo de estrellas en sus anillos, con las salas nombradas en el horizonte. Pulsa el nombre de una sala; arr\\u00e1stralo para girarlo."],
+          watch: ["Mecanismo de reloj", "Un mecanismo visto por su fondo de cristal, con las salas grabadas alrededor. Pulsa el nombre de una sala, una rueda o el volante."],
+          orrery: ["Planetario", "Un planeta por sala, alrededor de la estrella de Ingenium. Pulsa un planeta; arr\u00e1stralos para que giren."],
+          sextant: ["Sextante", "Su brazo se\u00f1ala la sala abierta, con un bot\u00f3n en el arco por cada sala. Pulsa un bot\u00f3n o arrastra el brazo."],
+          book: ["Libro gu\u00eda", "Sus p\u00e1ginas pasan a la sala abierta. Pulsa la p\u00e1gina derecha para la sala siguiente, la izquierda para la anterior."],
+          gyro: ["Giroscopio", "Un rotor que gira en sus anillos, con una marca en el anillo exterior por cada sala. Pulsa una marca."],
+          dial: ["Dial de combinaci\u00f3n", "Cada sala es un sector bajo el \u00edndice. Pulsa un bot\u00f3n o gira la perilla."],
+          panel: ["Panel de mandos", "Una luz por sala alrededor de la gran perilla, e interruptores y diales para jugar. Pulsa una luz."],
+          model: "Modelo", room: "Sala", none: "A\u00fan no hay modelo elegido", pick: "Elige dos o m\u00e1s modelos en el paso 1", gb: "{n} GB por modelo" },
+    pt: { key: "Escolher o instrumento deste cabe\u00e7alho", title: "O instrumento", hint: "Toque em um para coloc\u00e1-lo aqui. Ele fica guardado neste dispositivo.", now: "em exibi\u00e7\u00e3o", close: "Fechar",
+          turret: ["A torre", "Cinco c\u00e2maras em torno da estrela do Ingenium. Gire-a; toque em uma c\u00e2mara."],
+          movement: ["O mecanismo", "Uma engrenagem para cada modelo, girando com a mistura. Toque em uma engrenagem."],
+          cloches: ["Mentes de cristal", "Cinco pedras violeta, uma para cada modelo guardado, cada uma sob sua campana de vidro em volta de uma coluna com a estrela do Ingenium. Toque numa campana para erguê-la."],
+          bookwheel: ["A roda de livros", "Uma roda de leitura com cinco estantes, um livro aberto para cada modelo guardado, sempre na horizontal quando a roda gira. Toque num livro, ou gire a roda."],
+          valves: ["As válvulas", "Cinco válvulas de vidro, uma para cada modelo guardado, que brilham lilás num chassi de prata. Toque numa válvula para acendê-la."],
+          alembic: ["O alambique", "Dois frascos, um para cada modelo unido, destilados em um só diante deles. Toque num frasco, ou no alambique."],
+          harmonograph: ["O harmonógrafo", "Dois pêndulos, um para cada modelo unido, que desenham juntos uma só figura num cartão perolado. Toque num peso para fazê-lo balançar."],
+          forks: ["Os diapasões", "Dois diapasões de prata a uma quinta numa caixa de ressonância, um para cada modelo unido. Toque num diapasão, ou no martelo."],
+          drum: ["O tambor do planetário", "O tambor de prata com o planetário da bússola aberto no seu assento e o motor do Ingenium no centro. Cada parte responde a um toque."],
+          hcradle: ["A taça armilar", "Um anel de horizonte em prata e esmalte violeta sobre quatro meios meridianos, sobre uma base redonda com a estrela do Ingenium gravada no centro. O diamante flutua acima."],
+          hcrown: ["A coroa baixa", "Uma faixa de oito pontas facetadas e pedras lapidadas sobre uma haste torneada, a estrela do Ingenium gravada no fundo. O diamante flutua acima."],
+          hhalo: ["O pedestal do halo", "Um pedestal lapidado em oito facetas como uma pedra, o topo um halo de pedras violeta em volta da estrela do Ingenium. Toque no halo para girá-lo."],
+          holdTitle: "O suporte", holdKey: "Escolher o suporte do diamante",
+          starchart: ["Carta celeste", "Uma roda de estrelas girando em seu anel de prata, com as salas do Guia nomeadas ao redor. Toque no nome de uma sala; arraste para girar o c\\u00e9u."],
+          globe: ["Globo celeste", "Um globo de estrelas em seus an\\u00e9is, com as salas nomeadas no horizonte. Toque no nome de uma sala; arraste para gir\\u00e1-lo."],
+          watch: ["Mecanismo de rel\\u00f3gio", "Um mecanismo visto pelo fundo de cristal, com as salas gravadas ao redor. Toque no nome de uma sala, numa roda ou no balan\\u00e7o."],
+          orrery: ["Planet\u00e1rio", "Um planeta para cada sala, em torno da estrela do Ingenium. Toque em um planeta; arraste para faz\u00ea-los girar."],
+          sextant: ["Sextante", "Seu bra\u00e7o aponta a sala aberta, com um pino no arco para cada sala. Toque em um pino ou arraste o bra\u00e7o."],
+          book: ["Livro-guia", "Suas p\u00e1ginas viram para a sala aberta. Toque na p\u00e1gina da direita para a pr\u00f3xima sala, na da esquerda para a anterior."],
+          gyro: ["Girosc\u00f3pio", "Um rotor girando em seus an\u00e9is, com uma marca no anel externo para cada sala. Toque em uma marca."],
+          dial: ["Disco de combina\u00e7\u00e3o", "Cada sala \u00e9 um setor sob o \u00edndice. Toque em um pino ou gire o bot\u00e3o."],
+          panel: ["Painel de controle", "Uma luz para cada sala em torno do grande bot\u00e3o, e interruptores e mostradores para brincar. Toque em uma luz."],
+          model: "Modelo", room: "Sala", none: "Nenhum modelo escolhido ainda", pick: "Escolha dois ou mais modelos na etapa 1", gb: "{n} GB por modelo" },
+    it: { key: "Scegli lo strumento di questa intestazione", title: "Lo strumento", hint: "Premine uno per metterlo qui. Resta su questo dispositivo.", now: "in vista", close: "Chiudi",
+          turret: ["La torretta", "Cinque camere attorno alla stella di Ingenium. Falla girare; premi una camera."],
+          movement: ["Il movimento", "Un ingranaggio per ogni modello, che gira con la miscela. Premi un ingranaggio."],
+          cloches: ["Menti di cristallo", "Cinque pietre viola, una per ogni modello tenuto, ciascuna sotto la sua campana di vetro attorno a una colonna con la stella di Ingenium. Premi una campana per sollevarla."],
+          bookwheel: ["La ruota dei libri", "Una ruota da lettura con cinque leggii, un libro aperto per ogni modello tenuto, sempre in piano mentre la ruota gira. Premi un libro, o gira la ruota."],
+          valves: ["Le valvole", "Cinque valvole di vetro, una per ogni modello tenuto, che brillano lilla su un telaio d’argento. Premi una valvola per accenderla."],
+          alembic: ["L’alambicco", "Due fiasche, una per ogni modello unito, distillate in una sola davanti a loro. Premi una fiasca, o l’alambicco."],
+          harmonograph: ["L’armonografo", "Due pendoli, uno per ogni modello unito, che disegnano insieme una sola figura su un cartoncino perlato. Premi un peso per farlo oscillare."],
+          forks: ["I diapason", "Due diapason d’argento a una quinta su una cassa armonica, uno per ogni modello unito. Premi un diapason, o il martelletto."],
+          drum: ["Il tamburo del planetario", "Il tamburo d’argento con il planetario della bussola aperto nella sua sede e il motore di Ingenium al centro. Ogni parte risponde a una pressione."],
+          hcradle: ["La coppa armillare", "Un anello d’orizzonte in argento e smalto viola su quattro mezzi meridiani, sopra una base rotonda con la stella di Ingenium incisa al centro. Il diamante fluttua sopra."],
+          hcrown: ["La corona bassa", "Una fascia di otto punte sfaccettate e pietre tagliate su uno stelo tornito, la stella di Ingenium incisa sul fondo. Il diamante fluttua sopra."],
+          hhalo: ["Il piedistallo con l’alone", "Un piedistallo tagliato in otto facce come una pietra, la cima un alone di pietre viola attorno alla stella di Ingenium. Premi l’alone per farlo girare."],
+          holdTitle: "Il sostegno", holdKey: "Scegli il sostegno del diamante",
+          starchart: ["Carta celeste", "Una ruota di stelle che gira nel suo anello d\\u2019argento, con le sale della Guida nominate attorno. Premi il nome di una sala; trascina per girare il cielo."],
+          globe: ["Globo celeste", "Un globo di stelle nei suoi anelli, con le sale nominate sull\\u2019orizzonte. Premi il nome di una sala; trascinalo per farlo girare."],
+          watch: ["Movimento d\\u2019orologio", "Un movimento visto dal fondello di cristallo, con le sale incise attorno. Premi il nome di una sala, una ruota o il bilanciere."],
+          orrery: ["Planetario", "Un pianeta per ogni sala, attorno alla stella di Ingenium. Premi un pianeta; trascinali per farli girare."],
+          sextant: ["Sestante", "Il suo braccio indica la sala aperta, con un perno sull\u2019arco per ogni sala. Premi un perno o trascina il braccio."],
+          book: ["Libro guida", "Le sue pagine girano verso la sala aperta. Premi la pagina destra per la sala seguente, la sinistra per la precedente."],
+          gyro: ["Giroscopio", "Un rotore che gira nei suoi anelli, con un segno sull\u2019anello esterno per ogni sala. Premi un segno."],
+          dial: ["Quadrante a combinazione", "Ogni sala \u00e8 un settore sotto l\u2019indice. Premi un perno o gira la manopola."],
+          panel: ["Pannello di comando", "Una spia per ogni sala attorno alla grande manopola, e interruttori e quadranti con cui giocare. Premi una spia."],
+          model: "Modello", room: "Sala", none: "Nessun modello scelto", pick: "Scegli due o pi\u00f9 modelli al passo 1", gb: "{n} GB per un modello" },
+    nl: { key: "Kies het instrument van deze kop", title: "Het instrument", hint: "Druk op een om het hier te zetten. Het blijft op dit apparaat bewaard.", now: "nu te zien", close: "Sluiten",
+          turret: ["De revolver", "Vijf kamers rond de ster van Ingenium. Laat hem draaien; druk op een kamer."],
+          movement: ["Het uurwerk", "Een tandwiel voor elk model, dat met de mix meedraait. Druk op een tandwiel."],
+          cloches: ["Kristallen geesten", "Vijf violette stenen, één voor elk bewaard model, elk onder een eigen glazen stolp rond een zuil met de ster van Ingenium. Druk op een stolp om hem op te tillen."],
+          bookwheel: ["Het boekenrad", "Een leesrad met vijf lessenaars, een open boek voor elk bewaard model, steeds vlak terwijl het rad draait. Druk op een boek, of draai het rad."],
+          valves: ["De buizen", "Vijf glazen buizen, één voor elk bewaard model, die lila gloeien op een zilveren chassis. Druk op een buis om haar te laten gloeien."],
+          alembic: ["De distilleerkolf", "Twee kolven, één voor elk samengevoegd model, tot één gedistilleerd voor hen. Druk op een kolf, of op de ketel."],
+          harmonograph: ["De harmonograaf", "Twee slingers, één voor elk samengevoegd model, die samen één figuur tekenen op een parelmoeren kaart. Druk op een gewicht om het te laten slingeren."],
+          forks: ["De stemvorken", "Twee zilveren stemvorken een kwint uit elkaar op een klankkast, één voor elk samengevoegd model. Druk op een stemvork, of op de hamer."],
+          drum: ["De trommel met het planetarium", "De zilveren trommel met het planetarium van het kompas open in zijn zitting en de motor van Ingenium in het hart. Elk deel antwoordt op een druk."],
+          hcradle: ["De armillaire schaal", "Een horizonring in zilver en violet email op vier halve meridianen, boven een ronde voet met de ster van Ingenium in het hart gegraveerd. De diamant zweeft erboven."],
+          hcrown: ["De lage kroon", "Een band van acht gefacetteerde punten en geslepen stenen op een gedraaide steel, de ster van Ingenium in de bodem gegraveerd. De diamant zweeft erboven."],
+          hhalo: ["De sokkel met de halo", "Een sokkel in acht facetten geslepen zoals een steen, de top een halo van violette stenen rond de ster van Ingenium. Druk op de halo om hem te draaien."],
+          holdTitle: "De houder", holdKey: "Kies de houder van de diamant",
+          starchart: ["Sterrenkaart", "Een sterrenschijf die draait in zijn zilveren ring, met de zalen van de Gids rondom genoemd. Druk op de naam van een zaal; sleep om de hemel te draaien."],
+          globe: ["Hemelglobe", "Een sterrenglobe in zijn ringen, met de zalen op de horizon genoemd. Druk op de naam van een zaal; sleep om hem te draaien."],
+          watch: ["Uurwerk", "Een uurwerk gezien door zijn kristallen achterkant, met de zalen rondom gegraveerd. Druk op de naam van een zaal, een rad of de onrust."],
+          orrery: ["Planetarium", "Een planeet voor elke zaal, rond de ster van Ingenium. Druk op een planeet; sleep om ze te laten draaien."],
+          sextant: ["Sextant", "De arm wijst de open zaal aan, met een knopje op de boog voor elke zaal. Druk op een knopje of sleep de arm."],
+          book: ["Gidsboek", "De bladzijden slaan om naar de open zaal. Druk op de rechterbladzijde voor de volgende zaal, op de linker voor de vorige."],
+          gyro: ["Gyroscoop", "Een rotor die draait in zijn ringen, met een merkteken op de buitenste ring voor elke zaal. Druk op een merkteken."],
+          dial: ["Cijferslot", "Elke zaal is een vak onder de wijzer. Druk op een knopje of draai aan de knop."],
+          panel: ["Bedieningspaneel", "Een lampje voor elke zaal rond de grote knop, en schakelaars en meters om mee te spelen. Druk op een lampje."],
+          model: "Model", room: "Zaal", none: "Nog geen model gekozen", pick: "Kies twee of meer modellen in stap 1", gb: "{n} GB voor een model" },
+    de: { key: "Das Instrument dieses Kopfes w\u00e4hlen", title: "Das Instrument", hint: "Dr\u00fcck eines, um es hierher zu setzen. Es bleibt auf diesem Ger\u00e4t.", now: "jetzt zu sehen", close: "Schlie\u00dfen",
+          turret: ["Der Revolver", "F\u00fcnf Kammern um den Stern von Ingenium. Lass ihn drehen; dr\u00fcck eine Kammer."],
+          movement: ["Das Uhrwerk", "Ein Zahnrad f\u00fcr jedes Modell, das sich mit der Mischung dreht. Dr\u00fcck ein Zahnrad."],
+          cloches: ["Kristallgeister", "Fünf violette Steine, einer für jedes behaltene Modell, jeder unter seiner eigenen Glasglocke um eine Säule mit dem Stern von Ingenium. Drück eine Glocke, um sie zu heben."],
+          bookwheel: ["Das Bücherrad", "Ein Leserad mit fünf Pulten, ein offenes Buch für jedes behaltene Modell, stets waagerecht, während das Rad sich dreht. Drück ein Buch, oder dreh das Rad."],
+          valves: ["Die Röhren", "Fünf Glasröhren, eine für jedes behaltene Modell, die auf einem silbernen Chassis lila glühen. Drück eine Röhre, um sie glühen zu lassen."],
+          alembic: ["Der Destillierkolben", "Zwei Kolben, einer für jedes vereinte Modell, zu einem destilliert vor ihnen. Drück einen Kolben, oder den Brennhelm."],
+          harmonograph: ["Der Harmonograph", "Zwei Pendel, eines für jedes vereinte Modell, die zusammen eine einzige Figur auf eine perlmuttene Karte zeichnen. Drück ein Gewicht, um es schwingen zu lassen."],
+          forks: ["Die Stimmgabeln", "Zwei silberne Stimmgabeln eine Quinte auseinander auf einem Resonanzkasten, eine für jedes vereinte Modell. Drück eine Gabel, oder den Schlägel."],
+          drum: ["Die Trommel mit dem Planetarium", "Die silberne Trommel mit dem Planetarium des Kompasses offen in ihrem Sitz und dem Motor von Ingenium im Herzen. Jeder Teil antwortet auf einen Druck."],
+          hcradle: ["Die Armillarschale", "Ein Horizontring in Silber und violettem Email auf vier halben Meridianen, über einem runden Sockel mit dem Stern von Ingenium in der Mitte graviert. Der Diamant schwebt darüber."],
+          hcrown: ["Die niedrige Krone", "Ein Reif aus acht facettierten Spitzen und geschliffenen Steinen auf einem gedrechselten Stiel, der Stern von Ingenium in seinen Boden graviert. Der Diamant schwebt darüber."],
+          hhalo: ["Der Sockel mit dem Halo", "Ein Sockel, in acht Facetten geschliffen wie ein Stein, oben ein Halo aus violetten Steinen um den Stern von Ingenium. Drück den Halo, um ihn zu drehen."],
+          holdTitle: "Der Halter", holdKey: "Den Halter des Diamanten w\u00e4hlen",
+          starchart: ["Sternkarte", "Eine Sternscheibe, die sich in ihrem Silberring dreht, die R\\u00e4ume der Anleitung ringsum genannt. Dr\\u00fcck den Namen eines Raums; zieh, um den Himmel zu drehen."],
+          globe: ["Himmelsglobus", "Ein Sternglobus in seinen Ringen, die R\\u00e4ume am Horizont genannt. Dr\\u00fcck den Namen eines Raums; zieh, um ihn zu drehen."],
+          watch: ["Uhrwerk", "Ein Uhrwerk, durch seinen Kristallboden gesehen, die R\\u00e4ume ringsum graviert. Dr\\u00fcck den Namen eines Raums, ein Rad oder die Unruh."],
+          orrery: ["Planetarium", "Ein Planet f\u00fcr jeden Raum, um den Stern von Ingenium. Dr\u00fcck einen Planeten; zieh, damit sie kreisen."],
+          sextant: ["Sextant", "Sein Arm zeigt auf den offenen Raum, mit einem Knopf auf dem Bogen f\u00fcr jeden Raum. Dr\u00fcck einen Knopf oder zieh den Arm."],
+          book: ["Reisef\u00fchrer", "Seine Seiten bl\u00e4ttern zum offenen Raum. Dr\u00fcck die rechte Seite f\u00fcr den n\u00e4chsten Raum, die linke f\u00fcr den vorigen."],
+          gyro: ["Kreisel", "Ein Rotor, der sich in seinen Ringen dreht, mit einer Marke am \u00e4u\u00dferen Ring f\u00fcr jeden Raum. Dr\u00fcck eine Marke."],
+          dial: ["Zahlenschloss", "Jeder Raum ist ein Feld unter dem Zeiger. Dr\u00fcck einen Knopf oder dreh am Rad."],
+          panel: ["Schaltpult", "Eine Lampe f\u00fcr jeden Raum um den gro\u00dfen Drehknopf, und Schalter und Anzeigen zum Spielen. Dr\u00fcck eine Lampe."],
+          model: "Modell", room: "Raum", none: "Noch kein Modell gew\u00e4hlt", pick: "W\u00e4hle in Schritt 1 zwei oder mehr Modelle", gb: "{n} GB f\u00fcr ein Modell" }
+  };
+  function lang() { try { return (W.IngLang && W.IngLang.lang && W.IngLang.lang()) || "en"; } catch (e) { return "en"; } }
+  function t(k) { var w = T[lang()] || T.en; return w[k] != null ? w[k] : T.en[k]; }
+  function mk(tag, c, txt) { var e = D.createElement(tag); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; }
+  function night() { return D.body.getAttribute("data-theme") === "night"; }
+  function still() { try { if (D.body.getAttribute("data-motion") === "minimal") return true; return !!(W.matchMedia && W.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) { return false; } }
+  function resting() { try { return !!(W.IngStill && W.IngStill.on()); } catch (e) { return false; } }
+  function snd(role) { try { if (W.IngSound && W.IngSound.play) W.IngSound.play(role || "keys"); } catch (e) {} }
+
+  var PAGES = {
+    models: { head: ".tr-head", spot: ".tr-scene", list: ["turret", "cloches", "bookwheel", "valves"], kind: "models", grow: 1.0 },
+    blend: { head: ".bx-head", spot: ".bx-move", list: ["movement", "alembic", "harmonograph", "forks"], kind: "blend", grow: 1.0 },
+    guide: { head: ".ihx-plaque.ihx-guide", spot: ".skh-obj", list: ["starchart", "orrery", "book", "globe"], kind: "rooms", grow: 1.0 },
+    settings: { head: ".ihx-plaque.ihx-settings", spot: ".skh-obj", list: ["watch", "dial", "gyro", "panel"], kind: "rooms", grow: 1.0 },
+    build: { head: "section.skh", spot: ".skh-obj", list: ["drum", "hcradle", "hcrown", "hhalo"], kind: "holder", grow: 1.0 }
+  };
+  var KEEP = "ing-instruments";
+  function chosen(pg) { var c = {}; try { c = JSON.parse(localStorage.getItem(KEEP) || "{}") || {}; } catch (e) {} try { if (W.state && W.state.ingInst) c = Object.assign({}, c, W.state.ingInst); } catch (e) {}
+    return PAGES[pg].list.indexOf(c[pg]) >= 0 ? c[pg] : PAGES[pg].list[0]; }
+  function choose(pg, id) { var c = {}; try { c = JSON.parse(localStorage.getItem(KEEP) || "{}") || {}; } catch (e) {} c[pg] = id;
+    try { localStorage.setItem(KEEP, JSON.stringify(c)); } catch (e) {} try { if (W.state) { W.state.ingInst = Object.assign({}, W.state.ingInst || {}, c); if (typeof W.saveState === "function") W.saveState(); } } catch (e) {} }
+
+  /* ---------- what each instrument shows of the page: the models kept and chosen, the rooms ---------- */
+  function models() { var a = null; try { a = W.IngModelsTurret && typeof W.IngModelsTurret.chosen === "function" ? W.IngModelsTurret.chosen() : null; } catch (e) {} return (a || []).map(function (m) { return String(m.name || "Model"); }); }
+  function blendParts() { var a = []; try { a = W.IngBlend && typeof W.IngBlend.parts === "function" ? W.IngBlend.parts() : []; } catch (e) {} return (a || []).filter(function (p) { return p && p.ok !== false; }).map(function (p) { return String(p.name || "Model"); }); }
+  function tabs(pg) { var bar = D.getElementById("rmBar-" + pg); return bar ? [].slice.call(bar.querySelectorAll(".rm-tabs button")) : []; }
+  function roomNames(pg) { return tabs(pg).map(function (b) { return (b.textContent || "").replace(/\s+/g, " ").trim(); }); }
+  function roomOpen(pg) { var K = tabs(pg), i; for (i = 0; i < K.length; i++) { var b = K[i]; if (b.getAttribute("aria-selected") === "true" || b.getAttribute("aria-pressed") === "true" || /(^|\s)(on|is-on|active|is-active|sel|is-sel)(\s|$)/.test(b.className)) return i; }
+    var P = [].slice.call(D.querySelectorAll("#page-" + pg + " > .rm-panel")); for (i = 0; i < P.length; i++) if (!P[i].hidden && getComputedStyle(P[i]).display !== "none") return i; return 0; }
+  function openRoom(pg, i) { var K = tabs(pg); if (!K[i]) return; var y = W.scrollY; K[i].click(); if (W.scrollY !== y) W.scrollTo(W.scrollX, y); }
+
+  function spring(s, goal, dt, k, c) { s.v += (k * (goal - s.x) - c * s.v) * dt; s.x += s.v * dt; return s.x; }
+  var HEADS = {}, ACTIVE = null, RAF = 0, LAST = 0, INTER = 0;
+  /* ---------- the approved pictures, in layers (27 December 2026) ----------
+     The owner's words, of a live redraw of her approved instruments: "These are not the designs that I approved of. Please stop and put
+     the ones that I chose and not this mess." So each instrument here is the very picture she approved (Blender, Cycles; refined at her
+     word the same day: "the light silver metal is too smooth and glossy ... they all need to be sharpened and look more crisp and sharp"),
+     cut into layers (ing_layers.py): what turns is a layer of its own, turned in its own plane as the camera saw it (the plane's
+     homography, H R H^-1), so that at rest the instrument is the picture itself and in motion its wheels, dials and knobs turn as they
+     would. Around them: a lean toward the pointer with the layers a little apart (popped-out depth), a slow sway, a sink and a sound on a
+     press, a lilac light on what the pointer rests on, a sheen that follows the lean, and the open room lit. */
+  var IMG = null;
+  var IMGWAIT = null;
+  function imgs() {   /* the pictures: given whole (a trial), or in the page's own block, kept beside the page and fetched once (ingFill) */
+    if (IMG) return IMG; if (W.ING_INST_IMG) { IMG = W.ING_INST_IMG; return IMG; }
+    var el = D.getElementById("ing-scene-instruments"); if (!el) return null;
+    var txt = (el.textContent || "").trim(); if (txt.length > 16 && txt.charAt(0) === "{") { try { IMG = JSON.parse(txt); } catch (e) { IMG = null; } return IMG; }
+    if (!IMGWAIT && typeof W.ingFill === "function" && el.getAttribute("data-defer")) {
+      IMGWAIT = W.ingFill("ing-scene-instruments").then(function () { var s2 = (el.textContent || "").trim(); if (s2.charAt(0) === "{") { try { IMG = JSON.parse(s2); } catch (e) {} } if (IMG) makeAll(); }, function () {}); }
+    return null; }
+  function lookOf(id, nt) { var a = imgs() && imgs()[id]; return a ? (a[nt ? "night" : "day"] || a.day || null) : null; }
+  function cross(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
+  function norm(a) { var l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; }
+  function pr(P, p) { var w = P[2][0] * p[0] + P[2][1] * p[1] + P[2][2] * p[2] + P[2][3];
+    return [(P[0][0] * p[0] + P[0][1] * p[1] + P[0][2] * p[2] + P[0][3]) / w, (P[1][0] * p[0] + P[1][1] * p[1] + P[1][2] * p[2] + P[1][3]) / w, w]; }
+  function planeH(P, c, u, v) { var H = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], i;
+    for (i = 0; i < 3; i++) { H[i][0] = P[i][0] * u[0] + P[i][1] * u[1] + P[i][2] * u[2]; H[i][1] = P[i][0] * v[0] + P[i][1] * v[1] + P[i][2] * v[2]; H[i][2] = P[i][0] * c[0] + P[i][1] * c[1] + P[i][2] * c[2] + P[i][3]; } return H; }
+  function mul3(a, b) { var r = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], i, j; for (i = 0; i < 3; i++) for (j = 0; j < 3; j++) r[i][j] = a[i][0] * b[0][j] + a[i][1] * b[1][j] + a[i][2] * b[2][j]; return r; }
+  function inv3(m) { var a = m[0][0], b = m[0][1], c = m[0][2], d = m[1][0], e = m[1][1], f = m[1][2], g = m[2][0], h = m[2][1], k = m[2][2];
+    var A = e * k - f * h, B = -(d * k - f * g), Cc = d * h - e * g, det = a * A + b * B + c * Cc || 1e-12;
+    return [[A / det, -(b * k - c * h) / det, (b * f - c * e) / det], [B / det, (a * k - c * g) / det, -(a * f - c * d) / det], [Cc / det, -(a * h - b * g) / det, (a * e - b * d) / det]]; }
+  function ap3(m, x, y) { var w = m[2][0] * x + m[2][1] * y + m[2][2]; return [(m[0][0] * x + m[0][1] * y + m[0][2]) / w, (m[1][0] * x + m[1][1] * y + m[1][2]) / w]; }
+  function T3(x, y) { return [[1, 0, x], [0, 1, y], [0, 0, 1]]; }
+  function S3(k) { return [[k, 0, 0], [0, k, 0], [0, 0, 1]]; }
+  var I3 = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+  function css(m) { var v = [m[0][0], m[1][0], 0, m[2][0], m[0][1], m[1][1], 0, m[2][1], 0, 0, 1, 0, m[0][2], m[1][2], 0, m[2][2]]; return "matrix3d(" + v.map(function (x) { return +x.toFixed(7); }).join(",") + ")"; }
+  function basis(axis) { var a = norm(axis), t = Math.abs(a[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0], u = norm(cross(t, a)); return [u, cross(a, u)]; }
+  /* the picture's own motion for a turn of a layer about its axis (anticlockwise seen from the axis's tip) */
+  function spinM(Ly, P, ang) { if (!Ly.H) { var b = basis(Ly.axis); Ly.H = planeH(P, Ly.pivot, b[0], b[1]); Ly.Hi = inv3(Ly.H); }
+    var c = Math.cos(ang), s = Math.sin(ang); return mul3(Ly.H, mul3([[c, -s, 0], [s, c, 0], [0, 0, 1]], Ly.Hi)); }
+  function loadImg(src) { return new Promise(function (res) { var im = new Image(); im.decoding = "async"; im.onload = function () { res(im); }; im.onerror = function () { res(null); }; im.src = src; }); }
+  /* a press map: every part of a layer in its own flat colour (its index in red), at half the picture's size */
+  function idMap(im) { var c = D.createElement("canvas"); c.width = im.naturalWidth; c.height = im.naturalHeight; var g = c.getContext("2d"); g.imageSmoothingEnabled = false; g.drawImage(im, 0, 0);
+    var d = g.getImageData(0, 0, c.width, c.height).data, w = c.width, h = c.height, out = new Uint8Array(w * h), i;
+    for (i = 0; i < w * h; i++) out[i] = d[i * 4 + 3] > 127 ? d[i * 4] : 0;
+    var info = {}; for (var y = 0; y < h; y += 2) for (var x = 0; x < w; x += 2) { var v = out[y * w + x]; if (!v) continue; var q = info[v] || (info[v] = { n: 0, sx: 0, sy: 0, x0: 1e9, y0: 1e9, x1: -1, y1: -1 });
+      q.n++; q.sx += x; q.sy += y; if (x < q.x0) q.x0 = x; if (y < q.y0) q.y0 = y; if (x > q.x1) q.x1 = x; if (y > q.y1) q.y1 = y; }
+    Object.keys(info).forEach(function (k) { var q = info[k]; q.cx = q.sx / q.n * 2; q.cy = q.sy / q.n * 2; q.r = Math.max(q.x1 - q.x0, q.y1 - q.y0); });   /* (in picture pixels) */
+    return { w: w, h: h, at: function (x, y) { var X = Math.round(x / 2), Y = Math.round(y / 2); return X < 0 || Y < 0 || X >= w || Y >= h ? 0 : out[Y * w + X]; }, info: info }; }
+  /* a layer drawn once at the size it is shown (with the browser's best smoothing), so that it stays sharp as it turns */
+  function prep(im, k) { var dpr = Math.min(2.5, W.devicePixelRatio || 1), c = D.createElement("canvas"); c.width = Math.max(1, Math.ceil(im.naturalWidth * k * dpr)); c.height = Math.max(1, Math.ceil(im.naturalHeight * k * dpr));
+    var g = c.getContext("2d"); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "high"; g.drawImage(im, 0, 0, c.width, c.height); c.style.width = (im.naturalWidth * k) + "px"; c.style.height = (im.naturalHeight * k) + "px"; return c; }
+  var PERSP = 1400;
+  function fit(H) { var A = H.A, bw = H.box.clientWidth || 300, bh = H.box.clientHeight || 300;
+    if (A.exact) { var k0 = bh / A.size; H.k = k0; H.F = mul3(T3(bw / 2 - k0 * A.size / 2, 0), S3(k0)); H.Fi = inv3(H.F); H.cst = [bw / 2, bh / 2]; H.fitW = bw; H.fitH = bh; return; }   /* (Adamas's holders: the scene's own frame) */
+    var b = A.box, w = b[2] - b[0], h = b[3] - b[1], k = Math.min(bw * 0.985 / w, bh * 0.985 / h);
+    H.k = k; H.F = mul3(T3((bw - k * w) / 2 - k * b[0], (bh - k * h) / 2 - k * b[1]), S3(k)); H.Fi = inv3(H.F); H.cst = [bw / 2, bh / 2]; H.fitW = bw; H.fitH = bh; }
+  function place(H, el, M, at, depth, extra) {
+    /* element (its CSS size the crop's size times k) -> picture -> moved -> stage, with its depth apart and its size made good for the depth */
+    var k = H.k, d = (depth || 0) * k, s = (PERSP - d) / PERSP, G = mul3(H.F, mul3(M || I3, mul3(T3(at[0], at[1]), S3(1 / k))));
+    if (extra) G = mul3(extra, G);
+    G = mul3(T3(H.cst[0], H.cst[1]), mul3(S3(s), mul3(T3(-H.cst[0], -H.cst[1]), G)));
+    el.style.transform = (d ? "translateZ(" + d.toFixed(2) + "px) " : "") + css(G); }
+  function sprite(cls) { var e = mk("div", "iil-glow " + (cls || "")); e.style.opacity = "0"; return e; }
+  function partInfo(H, part) {
+    var mm = /^cup(\d)$/.exec(part || "");   /* (the bookwheel: a book carried round the wheel, lit where it is now) */
+    if (mm) for (var j = 0; j < H.L.length; j++) { var L2 = H.L[j]; if (!L2.upright || !L2.orbits) continue; var o = L2.orbits[+mm[1]]; if (!o) continue;
+      var p = pr(H.A.P, orbPt(o)), p0 = pr(H.A.P, o.centre), b = o.box;
+      return { Ly: { depth: L2.depth, M: null }, q: { cx: (b[0] + b[2]) / 2 + p[0] - p0[0], cy: (b[1] + b[3]) / 2 + p[1] - p0[1], r: Math.max(b[2] - b[0], b[3] - b[1]) / 2 } }; }
+    for (var i = H.L.length - 1; i >= 0; i--) { var Ly = H.L[i]; if (!Ly.idm) continue; var q = Ly.idm.info[H.A.parts.indexOf(part) + 1]; if (q) return { Ly: Ly, q: q }; } return null; }
+  function sayRoom2(ctx, i) { var n = roomNames(ctx.pg); ctx.say(t("room") + " " + (i + 1) + " \u00b7 " + (n[i] || "")); }
+  function build(H) {
+    var id = chosen(H.pg), nt = night(); if (H.inst && H.id === id && H.nt === nt) return;
+    H.id = id; H.nt = nt; var A = lookOf(id, nt); H.A = A; H.ready = false; H.inst = null; var gen = (H.gen = (H.gen || 0) + 1);
+    H.lampIm = H.lampEl = H.fxEl = null; H.lampOn = H.lampFlick = null;   /* (nothing of the instrument shown before: its lamps, its paint) */
+    H.stage.textContent = ""; H.box.setAttribute("data-instrument", id); paintPicker(H);
+    var ctx = { pg: H.pg, night: nt, say: function (s) { H.say.textContent = s || ""; H.box.classList.add("is-saying"); clearTimeout(H.sayT); H.sayT = setTimeout(function () { H.box.classList.remove("is-saying"); }, 4200); } };
+    H.ctx = ctx; H.say.textContent = H.base(); if (PAGES[H.pg] && PAGES[H.pg].kind === "holder") holdTell(H, A); if (!A) return;
+    var tilt = mk("div", "iil-tilt"); H.stage.appendChild(tilt); H.tiltEl = tilt; H.stage.style.perspective = PERSP + "px";
+    var full = mk("img", "iil-full"); full.alt = ""; full.draggable = false; full.src = A.full; tilt.appendChild(full); H.fullEl = full;
+    fit(H); full.style.width = (A.size * H.k) + "px"; full.style.height = (A.size * H.k) + "px"; full.style.transform = css(H.F) + " scale(" + (1 / H.k) + ")";
+    full.style.transform = css(mul3(H.F, S3(1 / H.k)));
+    var jobs = [];
+    H.L = A.layers.map(function (Ly0) { var Ly = {}; for (var kk in Ly0) Ly[kk] = Ly0[kk]; Ly.ang = 0; Ly.pop = { x: 0, v: 0 }; Ly.depth = Ly.depth || 0;
+      if (Ly.src) jobs.push(loadImg(Ly.src).then(function (im) { Ly.im = im; }));
+      if (Ly.ids) jobs.push(loadImg(Ly.ids).then(function (im) { if (im) Ly.idm = idMap(im); }));
+      if (Ly.srcs) jobs.push(Promise.all(Ly.srcs.map(loadImg)).then(function (ims) { Ly.ims = ims; }));
+      if (Ly.orbits) Ly.orbits.forEach(function (o) { jobs.push(loadImg(o.src).then(function (im) { o.im = im; })); });
+      return Ly; });
+    if (A.lamps) jobs.push(loadImg(A.lamps.src).then(function (im) { H.lampIm = im; }));
+    H.lay = {}; H.L.forEach(function (Ly) { H.lay[Ly.name] = Ly; });
+    H.wob = { x: 0, v: 0 }; H.sink = { x: 0, v: 0 }; H.hov = null; H.tilt = { x: 0, y: 0, vx: 0, vy: 0, gx: 0, gy: 0 };
+    Promise.all(jobs).then(function () { if (gen !== H.gen) return; mount(H); H.inst = (BEH[id] || BEH._)(H, ctx); H.ready = true; H.dirty = 3; wake(H); });
+  }
+  function mount(H) {
+    var A = H.A, tilt = H.tiltEl, k = H.k; tilt.querySelectorAll(".iil-l,.iil-glow,.iil-fx,.iil-sheen").forEach(function (e) { e.remove(); });
+    H.L.forEach(function (Ly) {
+      if (Ly.im) { Ly.el = prep(Ly.im, k); Ly.el.className = "iil-l iil-" + Ly.name; tilt.appendChild(Ly.el); }
+      if (Ly.ims) { Ly.els = Ly.ims.map(function (im, j) { var c = prep(im, k); c.className = "iil-l iil-" + Ly.name + " iil-sw" + j; tilt.appendChild(c); return c; }); Ly.state = Ly.on ? 0 : 0; Ly.fade = { x: 0, v: 0 }; }
+      if (Ly.orbits) { Ly.fx = mk("canvas", "iil-fx"); tilt.appendChild(Ly.fx); Ly.orbits.forEach(function (o) { o.el = prep(o.im, k); o.el.className = "iil-l iil-planet"; tilt.appendChild(o.el); o.ang = 0; }); }
+      if (Ly.kind === "marks") { var sp = H.lay.sphere; Ly.fx = mk("canvas", "iil-fx iil-marks"); tilt.appendChild(Ly.fx); Ly.ang = 0;
+        if (sp && sp.src) { Ly.fx.style.webkitMaskImage = Ly.fx.style.maskImage = "url(" + sp.src + ")"; Ly.fx.style.webkitMaskSize = Ly.fx.style.maskSize = "100% 100%"; } }
+    });
+    if (H.lampIm) { H.lampEl = prep(H.lampIm, k); H.lampEl.className = "iil-l iil-lamp"; tilt.appendChild(H.lampEl); }
+    if (A.fx || A.card || H.id === "forks") { H.fxEl = mk("canvas", "iil-fx iil-paint"); tilt.appendChild(H.fxEl); }
+    H.glowEl = sprite("iil-hover"); tilt.appendChild(H.glowEl); H.markEl = sprite("iil-mark"); tilt.appendChild(H.markEl);
+    var sh = mk("div", "iil-sheen"); sh.style.webkitMaskImage = sh.style.maskImage = "url(" + A.full + ")"; sh.style.webkitMaskRepeat = sh.style.maskRepeat = "no-repeat";
+    sh.style.webkitMaskSize = sh.style.maskSize = (A.size * k) + "px " + (A.size * k) + "px"; sh.style.webkitMaskPosition = sh.style.maskPosition = H.F[0][2] + "px " + H.F[1][2] + "px"; tilt.appendChild(sh); H.sheenEl = sh;
+    H.fullEl.style.opacity = "0";
+  }
+  function size(H) { var r = H.box.getBoundingClientRect(), w = Math.max(1, Math.round(r.width)), h = Math.max(1, Math.round(r.height));
+    if (H.w !== w || H.h !== h) { H.w = w; H.h = h; H.dirty = 2; if (H.A && H.fitW && (Math.abs(H.fitW - w) > 2 || Math.abs(H.fitH - h) > 2)) { fit(H); if (H.ready) mount(H); } } }
+  /* the open room's light on the band: a soft lilac glow where its name is engraved */
+  function bandH(H) { var b = H.A.band; if (!b) return null; if (!H.bH) { H.bH = planeH(H.A.P, b.centre, b.e1, b.e2); H.bHi = inv3(H.bH); } return H.bH; }
+  function bandAngle(H, x, y) { if (!bandH(H)) return null; var q = ap3(H.bHi, x, y); return Math.atan2(q[1], q[0]) * 180 / Math.PI; }
+  function bandRoom(H, x, y) { var b = H.A.band, a = bandAngle(H, x, y); if (a == null) return -1; var i = Math.round((a - b.first) / b.step); return ((i % b.n) + b.n) % b.n; }
+  function bandPoint(H, i, r) { var b = H.A.band, a = (b.first + i * b.step) * Math.PI / 180; return ap3(bandH(H), (r || b.r) * Math.cos(a), (r || b.r) * Math.sin(a)); }
+  function glowAt(H, el, x, y, r, op, depth) { var p = ap3(H.F, x, y), d = (depth || 0) * H.k, s = (PERSP - d) / PERSP, R = r * H.k;
+    p = [H.cst[0] + (p[0] - H.cst[0]) * s, H.cst[1] + (p[1] - H.cst[1]) * s];
+    el.style.width = el.style.height = (2 * R).toFixed(1) + "px"; el.style.transform = (d ? "translateZ(" + d.toFixed(2) + "px) " : "") + "translate(" + (p[0] - R).toFixed(1) + "px," + (p[1] - R).toFixed(1) + "px)"; el.style.opacity = op.toFixed(3); }
+  function draw(H, t0, dt) {
+    if (!H.A) return false; if (!H.ready || !H.inst) return true;
+    var calm = still() || resting(), A = H.A, moving = H.inst.tick(t0, dt, calm) || false;
+    var T0 = H.tilt; T0.vx += (40 * (T0.gx - T0.x) - 9 * T0.vx) * dt; T0.x += T0.vx * dt; T0.vy += (40 * (T0.gy - T0.y) - 9 * T0.vy) * dt; T0.y += T0.vy * dt;
+    spring(H.wob, 0, dt, 32, 3.2); spring(H.sink, 0, dt, 90, 11);
+    var ry = T0.x * 7 + (calm ? 0 : 1.6 * Math.sin(t0 * 0.35)) + H.wob.x * 2.2, rx = -T0.y * 5 + (calm ? 0 : 0.8 * Math.sin(t0 * 0.27 + 1)), sc = 1 - 0.018 * Math.max(0, H.sink.x);
+    H.tiltEl.style.transform = "rotateX(" + rx.toFixed(3) + "deg) rotateY(" + ry.toFixed(3) + "deg) scale(" + sc.toFixed(4) + ")";
+    if (H.sheenEl) H.sheenEl.style.backgroundPosition = (50 + ry * 6).toFixed(1) + "% " + (50 - rx * 6).toFixed(1) + "%";
+    if (H.ptr && H.ptr.dirty) { H.ptr.dirty = false; var hh = hitAt(H, H.ptr), o = hh ? hh.part : null; if (o !== H.hov) { H.hov = o; H.stage.style.cursor = o ? "pointer" : "grab"; if (o && H.inst.hover) H.inst.hover(o, hh); } }
+    var fidget = Math.abs(H.wob.v) > 0.01 || Math.abs(H.sink.v) > 0.01;
+    H.L.forEach(function (Ly, i) {
+      spring(Ly.pop, 0, dt, 120, 10); if (Math.abs(Ly.pop.v) > 0.01) fidget = true;
+      var ex = null; if (Math.abs(Ly.pop.x) > 0.0005 && Ly.popAt) { var c = ap3(H.F, Ly.popAt[0], Ly.popAt[1]); ex = mul3(T3(c[0], c[1]), mul3(S3(1 + 0.05 * Ly.pop.x), T3(-c[0], -c[1]))); }
+      if (Ly.kind === "spin") { Ly.M = spinM(Ly, A.P, Ly.ang); Ly.Mi = inv3(Ly.M); if (Ly.el) place(H, Ly.el, Ly.M, Ly.box, Ly.depth, ex); }
+      else if (Ly.el) { if (Ly.lift) { Ly.M = T3(0, -Ly.lift); Ly.Mi = T3(0, Ly.lift); } else Ly.M = null; place(H, Ly.el, Ly.M || I3, Ly.box, Ly.depth, ex); }
+      if (Ly.els) { spring(Ly.fade, Ly.state, dt, 160, 22); Ly.els.forEach(function (e, j) { place(H, e, I3, Ly.boxes[j], Ly.depth, ex); e.style.opacity = String(Math.max(0, Math.min(1, j ? Ly.fade.x : 1 - Ly.fade.x))); }); if (Math.abs(Ly.fade.v) > 0.01) fidget = true; }
+      if (Ly.orbits) orbitDraw(H, Ly);
+      if (Ly.kind === "marks") marksDraw(H, Ly);
+    });
+    if (H.lampEl) { place(H, H.lampEl, I3, A.lamps.box, 0.02, null); var li = H.lampOn == null ? roomOpen(H.pg) : H.lampOn;
+      if (A.lamps.boxes) { var bq = A.lamps.boxes[li] || A.lamps.boxes[0], lb = A.lamps.box, k2 = H.k;   /* (a valve: its own box) */
+        H.lampEl.style.clipPath = "inset(" + [(bq[1] - lb[1]) * k2, (lb[2] - bq[2]) * k2, (lb[3] - bq[3]) * k2, (bq[0] - lb[0]) * k2].map(function (v) { return Math.max(0, v).toFixed(1) + "px"; }).join(" ") + ")";
+        H.lampEl.style.opacity = String(H.lampFlick == null ? 1 : H.lampFlick); }
+      else { var lp = A.lamps.at[li] || A.lamps.at[0], lr = A.lamps.r * 1.6;
+        H.lampEl.style.clipPath = "circle(" + (lr * H.k).toFixed(1) + "px at " + ((lp[0] - A.lamps.box[0]) * H.k).toFixed(1) + "px " + ((lp[1] - A.lamps.box[1]) * H.k).toFixed(1) + "px)"; } }
+    if (H.fxEl && H.inst.paint) { var dpr2 = Math.min(2.5, W.devicePixelRatio || 1), fc = H.fxEl; if (fc.width !== Math.round(H.fitW * dpr2)) { fc.width = Math.round(H.fitW * dpr2); fc.height = Math.round(H.fitH * dpr2); fc.style.width = H.fitW + "px"; fc.style.height = H.fitH + "px"; }
+      var gx = fc.getContext("2d"); gx.setTransform(dpr2, 0, 0, dpr2, 0, 0); gx.clearRect(0, 0, H.fitW, H.fitH); if (H.inst.paint(H, gx, t0, calm)) fidget = true; }
+    /* the lilac light on what the pointer rests on */
+    var hv = H.hov && H.inst.glows && H.inst.glows.test(H.hov) ? partInfo(H, H.hov) : null; H.glowS = H.glowS || { x: 0, v: 0 }; spring(H.glowS, hv ? 1 : 0, dt, 60, 12);
+    if (hv) H.glowAt = hv; if (H.glowAt) { var q = H.glowAt.q, P0 = H.glowAt.Ly.M ? ap3(H.glowAt.Ly.M, q.cx, q.cy) : [q.cx, q.cy]; glowAt(H, H.glowEl, P0[0], P0[1], Math.max(14, q.r * 0.75), 0.75 * Math.max(0, H.glowS.x), H.glowAt.Ly.depth + 0.05); }
+    if (Math.abs(H.glowS.v) > 0.01) fidget = true;
+    /* the open room, lit on its band */
+    if (A.band) { var ri = roomOpen(H.pg), bp = bandPoint(H, ri); H.markS = H.markS || { x: 0, v: 0 }; spring(H.markS, 1, dt, 30, 8); glowAt(H, H.markEl, bp[0], bp[1], 34, (H.nt ? 0.85 : 0.6) * H.markS.x * (calm ? 1 : 0.9 + 0.1 * Math.sin(t0 * 2.2)), 0.2); }
+    var tilting = Math.abs(T0.vx) + Math.abs(T0.vy) > 0.001 || Math.abs(T0.gx - T0.x) + Math.abs(T0.gy - T0.y) > 0.001;
+    return moving || tilting || fidget || !calm;
+  }
+  function orbPt(o) { var a = o.a0 + o.ang, e1 = o.e1 || [1, 0, 0], e2 = o.e2 || [0, 1, 0], ap = o.axis_point, ca = Math.cos(a) * o.r, sa = Math.sin(a) * o.r;
+    return [ap[0] + ca * e1[0] + sa * e2[0], ap[1] + ca * e1[1] + sa * e2[1], ap[2] + ca * e1[2] + sa * e2[2]]; }
+  function orbitDraw(H, Ly) {
+    var A = H.A, P = A.P, fx = Ly.fx, bw = H.fitW, bh = H.fitH, dpr = Math.min(2.5, W.devicePixelRatio || 1);
+    if (fx.width !== Math.round(bw * dpr)) { fx.width = Math.round(bw * dpr); fx.height = Math.round(bh * dpr); fx.style.width = bw + "px"; fx.style.height = bh + "px"; }
+    var g = fx.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, bw, bh); var sunW = pr(P, [0, 0, 1.3])[2];
+    Ly.orbits.forEach(function (o) { var c = orbPt(o), p = pr(P, c), p0 = pr(P, o.centre), q0 = pr(P, o.axis_point);
+      if (Ly.upright) { place(H, o.el, T3(p[0] - p0[0], p[1] - p0[1]), o.box, Ly.depth + 0.4, null); return; }   /* (the bookwheel's books: before the wheel, as rendered) */
+      var s0 = ap3(H.F, q0[0], q0[1]), s1 = ap3(H.F, p[0], p[1]), gr = g.createLinearGradient(s0[0], s0[1], s1[0], s1[1]);
+      gr.addColorStop(0, H.nt ? "rgba(150,146,170,.9)" : "rgba(236,234,244,.95)"); gr.addColorStop(1, H.nt ? "rgba(96,92,114,.9)" : "rgba(176,172,190,.95)");
+      g.strokeStyle = gr; g.lineWidth = Math.max(1, 0.014 * 380 * H.k * 1.0); g.lineCap = "round"; g.beginPath(); g.moveTo(s0[0], s0[1]); g.lineTo(s1[0], s1[1]); g.stroke();
+      place(H, o.el, T3(p[0] - p0[0], p[1] - p0[1]), o.box, 0.3, null); o.el.style.zIndex = p[2] < sunW ? "6" : "3"; });
+  }
+  function marksDraw(H, Ly) {
+    var A = H.A, P = A.P, sp = H.lay.sphere, fx = Ly.fx, k = H.k, b = sp.box, w = (b[2] - b[0]), h = (b[3] - b[1]), dpr = Math.min(2.5, W.devicePixelRatio || 1);
+    if (fx.width !== Math.round(w * k * dpr)) { fx.width = Math.round(w * k * dpr); fx.height = Math.round(h * k * dpr); fx.style.width = (w * k) + "px"; fx.style.height = (h * k) + "px"; }
+    place(H, fx, I3, b, sp.depth, null);
+    var g = fx.getContext("2d"); g.setTransform(dpr * k, 0, 0, dpr * k, -b[0] * dpr * k, -b[1] * dpr * k); g.clearRect(b[0], b[1], w, h);
+    var ce = Ly.centre, a = Ly.ang, ca = Math.cos(a), sa = Math.sin(a), cw = pr(P, ce)[2];
+    function rot(p) { var x = p[0] - ce[0], y = p[1] - ce[1]; return [ce[0] + x * ca - y * sa, ce[1] + x * sa + y * ca, p[2]]; }
+    function face(p) { var R = Math.hypot(p[0] - ce[0], p[1] - ce[1], p[2] - ce[2]) || 1, f = pr(P, p)[2]; return (cw - f) / R; }   /* >0: on the near side */
+    g.lineCap = "round"; g.lineJoin = "round";
+    Ly.lines.forEach(function (L0) { var pts = L0.map(rot); for (var i = 0; i + 1 < pts.length; i++) { var f = Math.min(face(pts[i]), face(pts[i + 1])); if (f <= 0.02) continue; var p1 = pr(P, pts[i]), p2 = pr(P, pts[i + 1]);
+      g.globalAlpha = Math.min(1, f / 0.25); g.strokeStyle = H.nt ? "rgba(178,172,200,1)" : "rgba(244,243,250,1)"; g.lineWidth = 2.2; g.beginPath(); g.moveTo(p1[0], p1[1]); g.lineTo(p2[0], p2[1]); g.stroke(); } });
+    Ly.stars.forEach(function (s) { var p = rot(s), f = face(p); if (f <= 0.02) return; var q = pr(P, p), r = Math.max(1.4, s[3] * 380 * 1.1); g.globalAlpha = Math.min(1, f / 0.25);
+      var gr = g.createRadialGradient(q[0] - r * 0.3, q[1] - r * 0.3, 0, q[0], q[1], r * (H.nt && s[4] ? 2.4 : 1));
+      if (H.nt && s[4]) { gr.addColorStop(0, "rgba(246,240,255,1)"); gr.addColorStop(0.35, "rgba(200,176,255,.9)"); gr.addColorStop(1, "rgba(150,110,255,0)"); }
+      else { gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(0.6, H.nt ? "rgba(150,146,170,1)" : "rgba(214,211,226,1)"); gr.addColorStop(1, H.nt ? "rgba(70,66,86,.9)" : "rgba(128,124,146,.95)"); }
+      g.fillStyle = gr; g.beginPath(); g.arc(q[0], q[1], r * (H.nt && s[4] ? 2.4 : 1), 0, 6.2832); g.fill(); });
+    g.globalAlpha = 1;
+  }
+  function hitAt(H, e) {
+    if (!H.A || !H.ready) return null; var r = H.stage.getBoundingClientRect(), p = ap3(H.Fi, e.clientX - r.left, e.clientY - r.top);
+    for (var i = H.L.length - 1; i >= 0; i--) { var Ly = H.L[i]; if (Ly.orbits) { for (var j = 0; j < Ly.orbits.length; j++) { var o = Ly.orbits[j], c = pr(H.A.P, orbPt(o)), c0 = pr(H.A.P, o.centre), dx = c[0] - c0[0], dy = c[1] - c0[1];
+          if (Ly.upright) { var bx = o.box; if (p[0] >= bx[0] + dx && p[0] <= bx[2] + dx && p[1] >= bx[1] + dy && p[1] <= bx[3] + dy) return { part: "cup" + o.i, layer: Ly.name, x: p[0], y: p[1] }; continue; }
+          if (Math.hypot(p[0] - c[0], p[1] - c[1]) < Math.max(18, (o.box[2] - o.box[0]) * 0.6)) return { part: "pl" + o.i, layer: Ly.name, x: p[0], y: p[1] }; } continue; }
+      if (!Ly.idm) continue; var q = Ly.M ? ap3(Ly.Mi, p[0], p[1]) : p, v = Ly.idm.at(q[0], q[1]); if (v) return { part: H.A.parts[v - 1], layer: Ly.name, x: p[0], y: p[1], rx: q[0], ry: q[1] }; }
+    return null;
+  }
+  function px2st(H, p) { return ap3(H.F, p[0], p[1]); }
+  function pop(H, h) { var Ly = h && H.lay[h.layer]; if (Ly) { Ly.popAt = [h.x, h.y]; Ly.pop.v += 9; } H.sink.v += 6; }
+
+  /* ---------- what each instrument does ---------- */
+  function rot0() { return { x: 0, v: 0, goal: 0, free: false }; }
+  function turnSpring(r, dt, k, c) { if (r.free) { r.v *= Math.exp(-dt * 1.3); r.x += r.v * dt; if (Math.abs(r.v) < 0.08) { r.free = false; r.goal = r.x; } return true; } spring(r, r.goal, dt, k || 16, c || 6); return Math.abs(r.v) > 0.002 || Math.abs(r.goal - r.x) > 0.0008; }
+  function nearest(cur, want, period) { return want + Math.round((cur - want) / period) * period; }
+  var DEG = Math.PI / 180, BEH = {};
+  BEH._ = function () { return { tick: function () { return false; }, glows: /^$/ }; };
+  BEH.turret = function (H, ctx) {
+    var dr = H.lay.drum, r = rot0(), st = 72 * DEG;
+    return { glows: /^(cup\d|heart)$/,
+      tick: function (t, dt, calm) { var m = turnSpring(r, dt, 18, 6.5); dr.ang = r.x + (calm ? 0 : 0.012 * Math.sin(t * 0.6)); return m; },
+      hover: function (o) { if (/^cup/.test(o)) r.v += 0.25; },
+      press: function (o) { snd(); if (/^cup/.test(o)) { var i = +o.slice(3); r.free = false; r.goal = nearest(r.x, -i * st, 2 * Math.PI); var ms = models(); ctx.say(ms[i] ? t("model") + ": " + ms[i] : t("none")); return; }
+        if (o === "heart") { r.free = true; r.v += (Math.random() < 0.5 ? -1 : 1) * 9; return; } r.free = false; r.goal = nearest(r.x, r.x - st, st); },
+      drag: function (dx) { r.free = true; r.v -= dx * 26; } };
+  };
+  BEH.movement = function (H, ctx) {
+    var big = H.lay.big, L = H.lay.left, R = H.lay.right, a = 0, w = 0, kick = 0, nud = { x: 0, v: 0 }, ratio = 30 / 16;
+    return { glows: /^(left|right|big)$/,
+      tick: function (t, dt, calm) { w += ((calm ? 0 : 0.16) - w) * Math.min(1, dt * 0.8); kick *= Math.exp(-dt * 1.1); a += (w + kick) * dt; spring(nud, 0, dt, 40, 5);
+        big.ang = a + nud.x * 0.05; L.ang = -(a + nud.x * 0.05) * ratio; R.ang = -(a + nud.x * 0.05) * ratio; return Math.abs(kick) > 0.01 || Math.abs(nud.v) > 0.01 || !calm; },
+      hover: function () { nud.v += 0.8; },
+      press: function (o) { snd(); var ps = blendParts(); if (o === "left" || o === "right") { var i = o === "left" ? 0 : 1; nud.v += 6; kick += 1.6; ctx.say(ps[i] ? t("model") + ": " + ps[i] : t("pick")); return; }
+        if (o === "big") { kick += 5; ctx.say(ps.length ? ps.join(" \u00b7 ") : t("pick")); return; } nud.v += 3; },
+      drag: function (dx) { kick += dx * 14; } };
+  };
+  function roomsBand(H, ctx, o) {   /* the rooms named round a band: a press on a name opens its room; the turning part turns to it */
+    var r = rot0(), cur = -1, layer = o.layer ? H.lay[o.layer] : null, b = H.A.band;
+    var api = { glows: o.glows || /^$/,
+      tick: function (t, dt, calm) { var i = roomOpen(ctx.pg); if (i !== cur) { cur = i; if (layer && o.turnTo) { r.free = false; r.goal = nearest(r.x, -i * b.step * DEG * o.turnTo, 2 * Math.PI); } }
+        var m = turnSpring(r, dt, 12, 5); if (layer) layer.ang = r.x + (calm ? 0 : (o.idle || 0) * t); var m2 = o.tick ? o.tick(t, dt, calm) : false; return m || m2 || !calm; },
+      hover: function (p) { if (o.hover) o.hover(p); },
+      press: function (p, h) { snd(); if (p === "band" && h) { var i = bandRoom(H, h.x, h.y); if (i >= 0) { openRoom(ctx.pg, i); sayRoom2(ctx, i); } return; } if (o.press && o.press(p, h)) return; if (layer) { r.free = true; r.v += 1.5; } },
+      drag: function (dx) { if (layer) { r.free = true; r.v -= dx * 8; } } };
+    return api;
+  }
+  BEH.starchart = function (H, ctx) { return roomsBand(H, ctx, { layer: "wheel", turnTo: 1, idle: 0.004, glows: /^(pole)$/, press: function (p) { if (p === "pole") { H.wob.v += 4; return true; } return false; } }); };
+  BEH.watch = function (H, ctx) {
+    var g1 = H.lay.g1, g2 = H.lay.g2, g3 = H.lay.g3, bal = H.lay.bal, a = 0, kick = 0, amp = { x: 0.5, v: 0 }, ph = 0;
+    return roomsBand(H, ctx, { glows: /^(g1|g2|g3|bal)$/,
+      tick: function (t, dt, calm) { var s = calm ? 0 : 1; kick *= Math.exp(-dt * 1.2); a += (0.22 * s + kick) * dt; g1.ang = a; g2.ang = -a * 1.6; g3.ang = a * 2.1;
+        ph += dt * 2 * Math.PI / 1.1 * (s || (Math.abs(amp.x - 0.5) > 0.02 ? 1 : 0)); spring(amp, 0.5, dt, 1.4, 1.1); bal.ang = s ? amp.x * Math.sin(ph) : 0; return Math.abs(kick) > 0.01; },
+      press: function (p) { if (p === "bal") { amp.v += 3; return true; } if (/^g\d$/.test(p)) { kick += 3.5; return true; } if (p === "bridge") { H.wob.v += 3; return true; } return false; } });
+  };
+  BEH.dial = function (H, ctx) {
+    var lev = { x: 0, v: 0 }, lv = H.lay.lever, face = H.lay.face, clicks = 0;
+    var api = roomsBand(H, ctx, { layer: "face", turnTo: 1, glows: /^(knob|lever)$/,
+      tick: function (t, dt) { spring(lev, 0, dt, 40, 5); lv.ang = lev.x * 0.35; return Math.abs(lev.v) > 0.01; },
+      press: function (p) { if (p === "lever") { lev.v += 7; return true; } if (p === "knob") { clicks++; face.ang += 3.6 * DEG; return false; } return false; } });
+    return api;
+  };
+  BEH.gyro = function (H, ctx) {
+    var outer = H.lay.outer, rotor = H.lay.rotor, r = rot0(), w = 1.2, ra = 0, cur = -1;   /* (her star turns on the rotor's face: a calm spin at rest) */
+    function aim(i) { r.free = false; r.goal = nearest(r.x, i * 45 * DEG, 2 * Math.PI); }
+    return { glows: /^(s\d|rotor)$/,
+      tick: function (t, dt, calm) { var i = roomOpen(ctx.pg); if (i !== cur) { cur = i; aim(i); } w += ((calm ? 0 : 1.2) - w) * Math.min(1, dt * 0.3); ra += w * dt; rotor.ang = ra; var m = turnSpring(r, dt, 12, 4.5); outer.ang = r.x; return m || w > 0.01; },
+      hover: function (o) { if (o === "rotor") w += 0.8; },
+      press: function (o) { snd(); if (/^s\d$/.test(o)) { var i = +o.slice(1); openRoom(ctx.pg, i); aim(i); sayRoom2(ctx, i); return; } if (o === "rotor") { w += 10; return; } if (o === "outer") { r.free = true; r.v += 3; return; } H.wob.v += 3; },
+      drag: function (dx) { r.free = true; r.v += dx * 8; } };
+  };
+  BEH.panel = function (H, ctx) {
+    var sel = H.lay.sel, k0 = H.lay.kb0, k1 = H.lay.kb1, nd = H.lay.needle, tg = [H.lay.tg0, H.lay.tg1, H.lay.tg2], r = rot0(), ned = { x: 0, v: 0 }, cur = -1;
+    function selAng(i) { return ((200 - i * (220 / 7)) - 90) * DEG; }
+    return { glows: /^(lamp\d|sel|kb0|kb1|tg\d|meter)$/,
+      tick: function (t, dt, calm) { var i = roomOpen(ctx.pg); if (i !== cur) { if (cur >= 0) ned.v += 3; cur = i; r.free = false; r.goal = nearest(r.x, selAng(i), 2 * Math.PI); }
+        var m = turnSpring(r, dt, 14, 5); sel.ang = r.x; spring(ned, calm ? 0 : 0.12 * Math.sin(t * 1.7), dt, 16, 3); nd.ang = ned.x; return m || Math.abs(ned.v) > 0.01 || !calm; },
+      hover: function (o) { if (o === "meter") ned.v += 1; },
+      press: function (o) { snd(); var m = /^lamp(\d)$/.exec(o); if (m) { var i = +m[1]; openRoom(ctx.pg, i); sayRoom2(ctx, i); return; }
+        if (o === "sel") { var n = roomNames(ctx.pg).length || 8, to = (cur + 1) % n; openRoom(ctx.pg, to); sayRoom2(ctx, to); return; }
+        if (o === "kb0") { k0.ang -= 30 * DEG; ned.v += 2; return; } if (o === "kb1") { k1.ang -= 30 * DEG; ned.v += 2; return; }
+        var q = /^tg(\d)$/.exec(o); if (q) { var L0 = tg[+q[1]]; L0.state = L0.state ? 0 : 1; ned.v += 4; return; } ned.v += 5; },
+      drag: function (dx) { r.free = true; r.v -= dx * 6; } };
+  };
+  BEH.orrery = function (H, ctx) {
+    var Ly = H.lay.planets, burst = 0, cur = -1;
+    return { glows: /^(pl\d|sun)$/,
+      tick: function (t, dt, calm) { burst *= Math.exp(-dt * 1.2); Ly.orbits.forEach(function (o) { o.ang += ((calm ? 0 : 0.32 / Math.pow(0.38 + o.i * 0.15, 1.5)) + burst) * dt * 0.5; }); return Math.abs(burst) > 0.01 || !calm; },
+      press: function (o) { snd(); var m = /^pl(\d)$/.exec(o); if (m) { var i = +m[1]; openRoom(ctx.pg, i); sayRoom2(ctx, i); burst += 0.6; return; } if (o === "sun") { burst += 3; return; } H.wob.v += 3; },
+      drag: function (dx) { burst += dx * 10; } };
+  };
+  BEH.book = function (H, ctx) {
+    var words = H.lay.words;
+    return { glows: /^(right|left|clasp|ribbon)$/,
+      tick: function () { return false; },
+      press: function (o, h) { snd(); var n = roomNames(ctx.pg).length || 6, cur = roomOpen(ctx.pg);
+        if (o === "right") { var to = Math.min(n - 1, cur + 1); openRoom(ctx.pg, to); sayRoom2(ctx, to); if (words) { words.popAt = [h.x, h.y]; words.pop.v += 6; } return; }
+        if (o === "left") { var bk = Math.max(0, cur - 1); openRoom(ctx.pg, bk); sayRoom2(ctx, bk); return; } H.wob.v += 3; },
+      drag: function (dx) { var n = roomNames(ctx.pg).length || 6, cur = roomOpen(ctx.pg); if (Math.abs(dx) > 0.05) { var to = Math.max(0, Math.min(n - 1, cur + (dx < 0 ? 1 : -1))); if (to !== cur) { openRoom(ctx.pg, to); sayRoom2(ctx, to); } } } };
+  };
+  /* ---------- Mentes's new options (27 December 2026): five places, one for each model kept ---------- */
+  function sayModel(ctx, i) { var ms = models(); ctx.say(ms[i] ? t("model") + ": " + ms[i] : t("none")); }
+  BEH.cloches = function (H, ctx) {   /* crystal minds under glass: a press lifts a bell, and the mind beneath it is named */
+    var bells = [0, 1, 2, 3, 4].map(function (i) { return H.lay["bell" + i]; }), lift = bells.map(function () { return { x: 0, v: 0 }; }), hold = [0, 0, 0, 0, 0];
+    return { glows: /^(cup\d|heart)$/,
+      tick: function (t, dt, calm) { var m = false; bells.forEach(function (b, i) { hold[i] = Math.max(0, hold[i] - dt); spring(lift[i], hold[i] > 0 ? 1 : 0, dt, 24, 6.5); if (b) b.lift = Math.max(0, lift[i].x) * 60; if (Math.abs(lift[i].v) > 0.01 || hold[i] > 0) m = true; }); return m; },
+      hover: function (o) { var mm = /^cup(\d)$/.exec(o); if (mm) lift[+mm[1]].v += 0.7; },
+      press: function (o) { snd(); var mm = /^cup(\d)$/.exec(o); if (mm) { var i = +mm[1]; hold[i] = 1.3; sayModel(ctx, i); return; } if (o === "heart") { hold = [0.5, 0.7, 0.9, 1.1, 1.3]; return; } H.wob.v += 3; } };
+  };
+  BEH.bookwheel = function (H, ctx) {   /* the bookwheel: it turns a book to the top when pressed; its books stay level as it turns */
+    var wh = H.lay.wheel, bk = H.lay.books, r = rot0(), st = 72 * DEG;
+    return { glows: /^(cup\d|heart)$/,
+      tick: function (t, dt, calm) { if (!calm && !r.free && Math.abs(r.goal - r.x) < 0.001) r.goal += dt * 0.025; var m = turnSpring(r, dt, 10, 5); if (wh) wh.ang = r.x; if (bk) bk.orbits.forEach(function (o) { o.ang = r.x; }); return m || !calm; },
+      hover: function (o) { if (/^cup/.test(o)) r.v += 0.12; },
+      press: function (o) { snd(); var mm = /^cup(\d)$/.exec(o); if (mm) { var i = +mm[1]; r.free = false; r.goal = nearest(r.x, -i * st, 2 * Math.PI); sayModel(ctx, i); return; }
+        if (o === "heart") { r.free = true; r.v += 5; return; } r.free = true; r.v += 1.2; },
+      drag: function (dx) { r.free = true; r.v -= dx * 9; } };
+  };
+  BEH.valves = function (H, ctx) {   /* the valves: the one pressed (or under the pointer) glows; the meter's needle answers */
+    var nd = H.lay.needle, ned = { x: 0, v: 0 }; H.lampOn = 0;
+    return { glows: /^(cup\d|meter|lamp)$/,
+      tick: function (t, dt, calm) { spring(ned, calm ? 0 : 0.07 * Math.sin(t * 1.3), dt, 18, 3); if (nd) nd.ang = ned.x; H.lampFlick = calm ? 1 : 0.9 + 0.1 * Math.sin(t * 6.1 + Math.sin(t * 2.3) * 2); return !calm || Math.abs(ned.v) > 0.01; },
+      hover: function (o) { var mm = /^cup(\d)$/.exec(o); if (mm) H.lampOn = +mm[1]; },
+      press: function (o) { snd(); var mm = /^cup(\d)$/.exec(o); if (mm) { var i = +mm[1]; H.lampOn = i; ned.v += 4; sayModel(ctx, i); return; } if (o === "meter") { ned.v += 6; return; } H.wob.v += 3; } };
+  };
+  /* ---------- Concordia's new options: one place for each model joined, and their joining ---------- */
+  function sayPart(ctx, i) { var ps = blendParts(); ctx.say(ps[i] ? t("model") + ": " + ps[i] : t("pick")); }
+  function sayBlend(ctx) { var ps = blendParts(); ctx.say(ps.length ? ps.join(" \u00b7 ") : t("pick")); }
+  BEH.alembic = function (H, ctx) {   /* the alembic: bubbles rise in each flask, and drops fall from the still into the blend */
+    var fx = H.A.fx || { bubbles: [] }, bub = [], drops = [], rings = [], boil = [1, 1, 0.5], dripT = 1.2, seed = 7;
+    function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+    return { glows: /^(left|right|still|blend)$/,
+      tick: function (t, dt, calm) { var s = calm ? 0 : 1; boil = boil.map(function (b, k) { return b + ((k === 2 ? 0.5 : 1) - b) * Math.min(1, dt * 0.5); });
+        fx.bubbles.forEach(function (fb, k) { if (rnd() < dt * 3.2 * boil[k] * s) bub.push({ k: k, u: 0.2 + rnd() * 0.6, v: 0.95, r: 1.6 + rnd() * 2.6, w: rnd() * 6.28 }); });
+        bub.forEach(function (b) { b.v -= dt * (0.22 + b.r * 0.04); b.w += dt * 5; }); bub = bub.filter(function (b) { return b.v > 0.08; });
+        dripT -= dt * s; if (fx.drop && dripT <= 0) { drops.push({ y: 0, v: 0 }); dripT = 2.6 + rnd() * 1.5; }
+        drops.forEach(function (d) { d.v += dt * 1.9; d.y += d.v * dt; if (d.y >= 1 && !d.done) { d.done = true; rings.push({ a: 0 }); } }); drops = drops.filter(function (d) { return d.y < 1; });
+        rings.forEach(function (r) { r.a += dt * 1.6; }); rings = rings.filter(function (r) { return r.a < 1; }); return !!(s || bub.length || drops.length || rings.length); },
+      paint: function (H, g) {
+        fx.bubbles.forEach(function (fb, k) { var b0 = fb.box; bub.forEach(function (b) { if (b.k !== k) return; var x = b0[0] + (b0[2] - b0[0]) * (b.u + 0.04 * Math.sin(b.w)), y = b0[1] + (b0[3] - b0[1]) * b.v, q = px2st(H, [x, y]), r = b.r * H.k;
+          var gr = g.createRadialGradient(q[0] - r * 0.35, q[1] - r * 0.35, 0, q[0], q[1], r); gr.addColorStop(0, "rgba(255,255,255,.95)"); gr.addColorStop(0.5, H.nt ? "rgba(214,196,255,.55)" : "rgba(236,230,255,.5)"); gr.addColorStop(1, "rgba(200,180,255,0)");
+          g.fillStyle = gr; g.beginPath(); g.arc(q[0], q[1], r, 0, 6.2832); g.fill(); }); });
+        if (fx.drop) { var a = fx.drop[0], b = fx.drop[1]; drops.forEach(function (d) { var q = px2st(H, [a[0] + (b[0] - a[0]) * d.y, a[1] + (b[1] - a[1]) * d.y]), r = 3.4 * H.k + 1;
+            var gr = g.createRadialGradient(q[0] - r * 0.3, q[1] - r * 0.4, 0, q[0], q[1], r); gr.addColorStop(0, "rgba(240,232,255,1)"); gr.addColorStop(0.45, "rgba(150,110,250,.95)"); gr.addColorStop(1, "rgba(110,70,220,.2)");
+            g.fillStyle = gr; g.beginPath(); g.ellipse(q[0], q[1], r * 0.8, r * 1.15, 0, 0, 6.2832); g.fill(); });
+          rings.forEach(function (rr) { var q = px2st(H, b), R = (4 + 22 * rr.a) * H.k; g.strokeStyle = "rgba(220,206,255," + (0.7 * (1 - rr.a)).toFixed(3) + ")"; g.lineWidth = 1.2; g.beginPath(); g.ellipse(q[0], q[1], R, R * 0.32, 0, 0, 6.2832); g.stroke(); }); }
+        return bub.length > 0 || drops.length > 0 || rings.length > 0; },
+      press: function (o) { snd(); if (o === "left") { boil[0] = 4; sayPart(ctx, 0); return; } if (o === "right") { boil[1] = 4; sayPart(ctx, 1); return; }
+        if (o === "still") { dripT = 0; boil = [3, 3, 1]; return; } if (o === "blend") { boil[2] = 4; sayBlend(ctx); return; } H.wob.v += 3; } };
+  };
+  BEH.harmonograph = function (H, ctx) {   /* the harmonograph: two pendulums, and the one figure their two motions draw on the card */
+    var A = H.lay.penA, B = H.lay.penB, a = { x: 0.05, v: 0 }, b = { x: 0, v: 0.18 }, trail = [], wa = 2 * Math.PI * 0.52, wb = 2 * Math.PI * 0.78, cd = H.A.card;
+    return { glows: /^(left|right|card)$/,
+      tick: function (t, dt, calm) { var n = Math.max(1, Math.ceil(dt / 0.008)), h = dt / n;
+        for (var i = 0; i < n; i++) { a.v += (-wa * wa * a.x - 0.06 * a.v) * h; a.x += a.v * h; b.v += (-wb * wb * b.x - 0.06 * b.v) * h; b.x += b.v * h; }
+        if (!calm) { if (Math.abs(a.x) + Math.abs(a.v) / wa < 0.03) a.v += 0.04 * (a.v < 0 ? -1 : 1); if (Math.abs(b.x) + Math.abs(b.v) / wb < 0.03) b.v += 0.04 * (b.v < 0 ? -1 : 1); }
+        if (A) A.ang = calm ? 0 : a.x; if (B) B.ang = calm ? 0 : b.x; if (!calm) { trail.push([a.x, b.x]); if (trail.length > 1400) trail.shift(); } return !calm; },
+      paint: function (H, g, t0, calm) { if (!cd || calm || trail.length < 2) return false; var P = H.A.P, kk = cd.r / 0.16;
+        g.lineWidth = 1.3; g.lineCap = "round"; var n = trail.length, prev = null;
+        for (var i = 0; i < n; i += 2) { var u = Math.max(-cd.r, Math.min(cd.r, trail[i][0] * kk)), v = Math.max(-cd.r, Math.min(cd.r, trail[i][1] * kk)), q = pr(P, [cd.centre[0] + u, cd.centre[1] + v, cd.centre[2]]), s = px2st(H, q);
+          if (prev) { g.strokeStyle = H.nt ? "rgba(214,196,255," + (0.15 + 0.75 * i / n).toFixed(3) + ")" : "rgba(84,52,170," + (0.12 + 0.7 * i / n).toFixed(3) + ")"; g.beginPath(); g.moveTo(prev[0], prev[1]); g.lineTo(s[0], s[1]); g.stroke(); } prev = s; }
+        return true; },
+      press: function (o) { snd(); if (o === "left") { a.v += 0.9; sayPart(ctx, 0); return; } if (o === "right") { b.v += 0.9; sayPart(ctx, 1); return; } if (o === "card") { trail = []; sayBlend(ctx); return; } H.wob.v += 3; },
+      drag: function (dx) { a.v += dx * 3; } };
+  };
+  BEH.forks = function (H, ctx) {   /* the tuning forks: a press sets a fork's tines ringing, and its sound spreads in faint rings */
+    var L = { fa: [H.lay.fa_t0, H.lay.fa_t1], fb: [H.lay.fb_t0, H.lay.fb_t1] }, e = { fa: 0, fb: 0 }, ph = 0, rings = [], P = H.A.P;
+    var tips = { fa: pr(P, [-0.36, 0.05, 1.83]), fb: pr(P, [0.36, 0.05, 1.62]) };
+    function strike(f) { e[f] = 1; rings.push({ f: f, a: 0 }); }
+    return { glows: /^(left|right|mallet)$/,
+      tick: function (t, dt, calm) { ph += dt; ["fa", "fb"].forEach(function (f) { e[f] *= Math.exp(-dt * 1.4); var w = f === "fa" ? 9 : 13.5, A = 0.014 * e[f] * Math.sin(ph * 2 * Math.PI * w); if (L[f][0]) L[f][0].ang = A; if (L[f][1]) L[f][1].ang = -A; });
+        rings.forEach(function (r) { r.a += dt * 0.7; }); rings = rings.filter(function (r) { return r.a < 1; }); return e.fa > 0.005 || e.fb > 0.005 || rings.length > 0; },
+      paint: function (H, g) { rings.forEach(function (r) { var q = px2st(H, tips[r.f]), R = (10 + 120 * r.a) * H.k; g.strokeStyle = (H.nt ? "rgba(214,196,255," : "rgba(120,90,210,") + (0.5 * (1 - r.a)).toFixed(3) + ")"; g.lineWidth = 1.4; g.beginPath(); g.arc(q[0], q[1], R, 0, 6.2832); g.stroke(); }); return rings.length > 0; },
+      press: function (o) { snd(); if (o === "left") { strike("fa"); sayPart(ctx, 0); return; } if (o === "right") { strike("fb"); sayPart(ctx, 1); return; } if (o === "mallet") { strike("fa"); strike("fb"); sayBlend(ctx); return; } H.wob.v += 3; } };
+  };
+  /* ---------- Adamas's holders (8.92): beneath the page's own live diamond (modules/r292.js), which keeps every press of its own ----------
+     The owner's words (27 December 2026): "I don't want the diamond to be osbtructed, I want it in full view and with all of its
+     clickability and animation preserved"; her choices: the armillary bowl, the low coronet and the halo plinth, her drum kept as a choice.
+     The scene is told which holder stands beneath it (it hides its own drum, and raises the stone as far as a taller holder needs); a
+     press beneath the stone comes here from the scene; the star engraved in a holder sends the light through the stone. */
+  function holdTell(H, A) { H.holdWant = A ? [H.id, A.lift || 0] : ["", 0]; H.holdTries = 0; holdSend(H); }
+  function holdSend(H) { var w = H.holdWant; if (!w) return;
+    try { if (W.IngDiamond && IngDiamond.hold) { IngDiamond.hold(w[0], w[1]); holdVis(H); return; } } catch (e) {}
+    if (++H.holdTries < 90) setTimeout(function () { holdSend(H); }, 400); }
+  function holdVis(H) { var still = false; try { still = !!(W.IngDiamond && IngDiamond.still && IngDiamond.still()); } catch (e) {}   /* (the still stone, where the graphics card cannot draw the scene, has no holder) */
+    H.box.style.visibility = still ? "hidden" : ""; }
+  function holdShine() { try { if (W.IngDiamond && IngDiamond.shine) IngDiamond.shine(); } catch (e) {} }
+  function twinkle(H, n) { var u = 0, i = 0, chk = 0;   /* its stones lit one after another, softly; none at rest */
+    return function (t, dt, calm) { chk += dt; if (chk > 1.5) { chk = 0; holdVis(H); } if (calm) { H.lampOn = 0; H.lampFlick = 0; return false; }
+      u += dt / 1.1; if (u >= 1) { u = 0; i = (i + 1 + Math.floor(n / 3)) % n; } H.lampOn = i; H.lampFlick = Math.pow(Math.sin(Math.PI * u), 2); return true; }; }
+  BEH.hcradle = function (H, ctx) { var tw = twinkle(H, 4);
+    return { glows: /^(stones|horizon|meridians|star|base)$/, tick: function (t, dt, calm) { return tw(t, dt, calm); },
+      press: function (o) { snd(); if (o === "star") { holdShine(); return; } H.wob.v += 2.5; } };
+  };
+  BEH.hcrown = function (H, ctx) { var tw = twinkle(H, 8);
+    return { glows: /^(points|stones|coronet|star|foot)$/, tick: function (t, dt, calm) { return tw(t, dt, calm); },
+      press: function (o) { snd(); if (o === "star") { holdShine(); return; } H.wob.v += 2.5; } };
+  };
+  BEH.hhalo = function (H, ctx) { var ring = H.lay.halo, r = rot0(), st = 2 * Math.PI / 24, chk = 0;
+    return { glows: /^(halo|pearls|star|seat|plinth)$/,
+      tick: function (t, dt, calm) { chk += dt; if (chk > 1.5) { chk = 0; holdVis(H); } if (!calm && !r.free && Math.abs(r.goal - r.x) < 0.001) r.goal += dt * 0.05; var m = turnSpring(r, dt, 10, 5); if (ring) ring.ang = r.x; return m || !calm; },
+      press: function (o) { snd(); if (o === "halo") { r.free = false; r.goal = Math.round((r.x + 3 * st) / st) * st; return; } if (o === "star") { holdShine(); r.free = true; r.v += 3; return; } H.wob.v += 2.5; } };
+  };
+  BEH.globe = function (H, ctx) {
+    var mk2 = H.lay.marks, v = 0;
+    return roomsBand(H, ctx, { glows: /^(globe)$/,
+      tick: function (t, dt, calm) { v *= Math.exp(-dt * 0.9); if (mk2) mk2.ang += ((calm ? 0 : 0.1) + v) * dt; return Math.abs(v) > 0.01; },
+      press: function (p) { if (p === "globe") { v += 4; return true; } return false; } });
+  };
+
+  function loop(ts) {
+    RAF = 0; var H = ACTIVE; if (!H || !H.seen || D.hidden) return;
+    if (Date.now() - INTER > 2000 && !(H.dirty > 0) && LAST && ts - LAST < 30) { RAF = requestAnimationFrame(loop); return; }
+    var dt = LAST ? Math.min(0.05, (ts - LAST) / 1000) : 0.016; LAST = ts;
+    if (H.dirty > 0 || Date.now() - INTER < 1500 || H.live) { H.dirty = Math.max(0, H.dirty - 1); H.live = draw(H, ts / 1000, dt); }
+    if (H.live || H.dirty > 0 || Date.now() - INTER < 1500) RAF = requestAnimationFrame(loop); else LAST = 0;
+  }
+  function wake(H) { if (H) { H.live = true; H.dirty = Math.max(H.dirty || 0, 1); } if (!RAF) RAF = requestAnimationFrame(loop); }
+  function seatHold(H) {   /* (Adamas: the box laid exactly on the scene's canvas, beneath it) */
+    var cv = H.head.querySelector(".bd-cv:not(.ov)"); if (!cv || !cv.parentNode) return;
+    if (H.box.parentNode !== cv.parentNode || H.box.nextSibling !== cv) cv.parentNode.insertBefore(H.box, cv);
+    var bs = H.box.style; bs.left = cv.offsetLeft + "px"; bs.top = cv.offsetTop + "px"; bs.width = cv.offsetWidth + "px"; bs.height = cv.offsetHeight + "px";
+    if (!H.cvMo) { H.cvMo = new MutationObserver(function () { H.box.classList.toggle("down", cv.classList.contains("down")); }); H.cvMo.observe(cv, { attributes: true, attributeFilter: ["class"] }); }
+    if (H.A && H.fitW && (Math.abs(H.fitW - cv.offsetWidth) > 2 || Math.abs(H.fitH - cv.offsetHeight) > 2)) { fit(H); if (H.ready) mount(H); } wake(H); }
+  function seat(H) {
+    if (PAGES[H.pg].kind === "holder") { seatHold(H); return; }
+    var spot = H.head.querySelector(PAGES[H.pg].spot), P = H.head.getBoundingClientRect(); if (!P.width) return;
+    var S = spot ? spot.getBoundingClientRect() : null, side, cx, cy, strip = H.head.classList.contains("ihx-cv-phone") ? H.head.querySelector(".ihx-cv-spacer.ihx-cv-strip") : null;
+    /* 3.87: on a phone the instrument stands large in the city's own strip beneath the words, before the city, not small beside the title
+       (the owner's words: "Why is the 3D instument so small on the screen? The entire display looks off on that screen size") */
+    var Sr = strip ? strip.getBoundingClientRect() : null;
+    if (Sr && Sr.height > 60) { side = Math.min(Sr.height * 0.92, P.width * 0.66); cx = P.width / 2; cy = Sr.top - P.top + Sr.height * 0.52; }
+    else if (S && S.width) { side = Math.max(S.width, S.height) * PAGES[H.pg].grow; cx = S.left - P.left + S.width / 2; cy = S.top - P.top + S.height / 2; }
+    else {  /* where no medallion stands (Mentes and Concordia keep none in their heads), the head's right side, clear of its words */
+      var wd = H.head.querySelector(".tr-words,.bx-words,.ihx-pl-words"), Wr = wd ? wd.getBoundingClientRect() : null, free0 = Wr ? Wr.right - P.left + 24 : P.width * 0.55;
+      side = Math.min(P.height * 0.92, Math.max(220, (P.width - free0) * 0.9)); cx = Math.max(free0 + side / 2, P.width - side / 2 - 44); cy = P.height / 2 + 6; }
+    side = Math.min(side, P.height * 0.96); cy = Math.min(Math.max(cy, side / 2 + 2), P.height - side / 2 - 2); H.head.classList.toggle("ihx-i3-strip", !!(Sr && Sr.height > 60));
+    H.box.style.left = Math.round(cx - side / 2) + "px"; H.box.style.top = Math.round(cy - side / 2) + "px"; H.box.style.width = H.box.style.height = Math.round(side) + "px"; size(H); wake(H);
+  }
+  function wire(H) {
+    var st = H.stage, down = null;
+    st.addEventListener("pointermove", function (e) { var r = st.getBoundingClientRect(); H.tilt.gx = ((e.clientX - r.left) / r.width - 0.5) * 2; H.tilt.gy = ((e.clientY - r.top) / r.height - 0.5) * 2; INTER = Date.now();
+      H.ptr = { clientX: e.clientX, clientY: e.clientY, dirty: true };
+      if (down && H.inst && H.inst.drag) { var dx = (e.clientX - down.x) / r.width; if (Math.abs(dx) > 0.004) { down.moved = true; H.inst.drag(dx); down.x = e.clientX; } } wake(H); });
+    st.addEventListener("pointerleave", function () { H.tilt.gx = H.tilt.gy = 0; down = null; H.ptr = null; H.hov = null; st.style.cursor = "grab"; wake(H); });
+    st.addEventListener("pointerdown", function (e) { if (e.button) return; down = { x: e.clientX, y: e.clientY, moved: false }; try { st.setPointerCapture(e.pointerId); } catch (x) {} INTER = Date.now(); wake(H); });
+    st.addEventListener("pointerup", function (e) { var d = down; down = null; if (!d || d.moved || !H.inst) return; var h = hitAt(H, e), o = h ? h.part : null;
+      if (o && H.inst && H.inst.press) { pop(H, h); H.inst.press(o, h); } else { H.wob.v += (e.clientX < st.getBoundingClientRect().left + st.clientWidth / 2 ? 3 : -3); snd(); } INTER = Date.now(); wake(H); });
+    st.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (H.inst && H.inst.press) { H.sink.v += 6; H.inst.press("_key", null); } wake(H); } });
+    try { new IntersectionObserver(function (es) { H.seen = es[es.length - 1].isIntersecting; if (H.seen) { ACTIVE = H; wake(H); } }).observe(H.box); } catch (e) { H.seen = true; }
+    try { new ResizeObserver(function () { seat(H); }).observe(H.head); } catch (e) { W.addEventListener("resize", function () { seat(H); }); }
+    var mo = new MutationObserver(function () { if (H.nt !== night()) { build(H); } paintPicker(H); wake(H); });
+    mo.observe(D.body, { attributes: true, attributeFilter: ["data-theme", "data-motion"] });
+    D.addEventListener("visibilitychange", function () { if (!D.hidden) wake(H); });
+  }
+
+  /* ---------- the picker: one round key in the corner's well, its panel down the head's right side ---------- */
+  var GLYPH = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="12" cy="12" r="7.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 4.8v14.4M4.8 12h14.4" stroke="currentColor" stroke-width="1.1"/><ellipse cx="12" cy="12" rx="7.2" ry="3" fill="none" stroke="currentColor" stroke-width="1.1"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg>';
+  function picker(H) {
+    var corner = H.head.querySelector(".ihx-cv-corner"), well = corner && corner.querySelector(".ihx-cv-well");
+    var key = mk("button", "ihx-ic-ck"); key.type = "button"; key.innerHTML = GLYPH; key.setAttribute("aria-expanded", "false"); key.setAttribute("aria-haspopup", "true");
+    var panel = mk("div", "ihx-ic-panel"); panel.hidden = true; panel.setAttribute("role", "dialog");
+    if (well) well.insertBefore(key, well.firstChild); else { corner = mk("div", "ihx-ic-corner"); well = mk("div", "ihx-ic-well"); well.appendChild(key); corner.appendChild(well); H.head.appendChild(corner); }
+    H.head.appendChild(panel); H.key = key; H.panel = panel;
+    /* 3.87: the key joins the city's own in the corner's well whenever that well comes after it (the city is drawn once its pictures are in) */
+    function adopt() { var w = H.head.querySelector(".ihx-cv-corner .ihx-cv-well"); if (w && key.parentNode !== w) { var oc = key.closest(".ihx-ic-corner"); w.insertBefore(key, w.firstChild); if (oc) oc.remove(); } }
+    try { new MutationObserver(adopt).observe(H.head, { childList: true }); } catch (e) {} adopt();
+    key.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); open(H, panel.hidden); });
+    D.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { open(H, false); key.focus(); } });
+    D.addEventListener("pointerdown", function (e) { if (!panel.hidden && !panel.contains(e.target) && e.target !== key && !key.contains(e.target)) open(H, false); }, true);
+  }
+  function open(H, v) {
+    H.panel.hidden = !v; H.key.setAttribute("aria-expanded", v ? "true" : "false"); H.key.classList.toggle("is-on", !!v);
+    if (v) { var cvp = H.head.querySelector(".ihx-cv-panel"); if (cvp && !cvp.hidden) { var ck = H.head.querySelector(".ihx-cv-ck"); if (ck) ck.click(); }
+      var c = H.key.getBoundingClientRect(), P = H.head.getBoundingClientRect(); H.panel.style.top = Math.round(c.bottom - P.top + 8) + "px"; paintPicker(H);
+      H.panel.classList.remove("ihx-ic-unfold"); void H.panel.offsetWidth; H.panel.classList.add("ihx-ic-unfold"); var f = H.panel.querySelector("button.is-now") || H.panel.querySelector("button"); if (f) setTimeout(function () { f.focus(); }, 30); }
+  }
+  function paintPicker(H) {
+    if (!H.panel) return; var key = lang() + "|" + chosen(H.pg); var kw = PAGES[H.pg].kind === "holder" ? "holdKey" : "key"; H.key.setAttribute("aria-label", t(kw)); H.key.title = t(kw);
+    if (H.panel.__k === key) return; H.panel.__k = key; H.panel.innerHTML = ""; H.panel.setAttribute("aria-label", t(kw));
+    H.panel.appendChild(mk("div", "ihx-ic-title", t(PAGES[H.pg].kind === "holder" ? "holdTitle" : "title"))); H.panel.appendChild(mk("div", "ihx-ic-hint", t("hint")));
+    var list = mk("div", "ihx-ic-list"); H.panel.appendChild(list);
+    PAGES[H.pg].list.forEach(function (id) { var w = t(id), b = mk("button", "ihx-ic-opt" + (id === chosen(H.pg) ? " is-now" : "")); b.type = "button";
+      b.appendChild(mk("b", null, w[0])); b.appendChild(mk("span", null, w[1])); if (id === chosen(H.pg)) { b.setAttribute("aria-current", "true"); b.appendChild(mk("em", null, t("now"))); }
+      b.addEventListener("click", function () { choose(H.pg, id); build(H); H.panel.__k = ""; paintPicker(H); wake(H); snd(); }); list.appendChild(b); });
+  }
+
+  /* ---------- making a head's instrument, when its page is first shown ---------- */
+  function make(pg) {
+    var page = D.getElementById("page-" + pg); if (!page) return null; var head = page.querySelector(PAGES[pg].head); if (!head) return null;
+    if (HEADS[pg] && HEADS[pg].head === head) return HEADS[pg];
+    var box = mk("div", "ihx-i3 ihx-i3-" + pg), stage = mk("div", "ihx-i3-stage"), say = mk("div", "ihx-i3-say"); stage.tabIndex = 0; stage.setAttribute("role", "img");
+    box.appendChild(stage); box.appendChild(say); say.setAttribute("aria-live", "polite"); head.appendChild(box); head.classList.add("ihx-has-i3");
+    var H = { pg: pg, head: head, box: box, stage: stage, say: say, dirty: 2, seen: false };
+    H.base = function () { if (PAGES[pg].kind === "holder") return ""; if (PAGES[pg].kind === "rooms") { var i = roomOpen(pg), n = roomNames(pg); return n[i] ? t("room") + " " + (i + 1) + " \u00b7 " + n[i] : ""; } if (pg === "models") { var ms = models(); return ms.length ? t("model") + ": " + ms[0] : t("none"); } var ps = blendParts(); return ps.length ? ps.join(" \u00b7 ") : t("none"); };
+    HEADS[pg] = H; build(H); wire(H); if (PAGES[pg].list.length > 1) picker(H); seat(H);
+    if (PAGES[pg].kind === "rooms") { var bar = D.getElementById("rmBar-" + pg); if (bar) new MutationObserver(function () { H.say.textContent = H.base(); wake(H); }).observe(bar, { attributes: true, subtree: true, attributeFilter: ["class", "aria-selected", "aria-pressed"] }); }
+    return H;
+  }
+  var GLREADY = false;
+  function makeAll() { if (!imgs()) return false; Object.keys(PAGES).forEach(function (pg) { try { var H = make(pg); if (H) { seat(H); if (H.seen) { ACTIVE = H; wake(H); } } } catch (e) { try { console.warn("Ingenium: the instrument of " + pg, e && e.message || e); } catch (x) {} } }); return true; }
+  var og = W.go;
+  if (typeof og === "function" && !og.__ingI3) { var g2 = function () { var r = og.apply(this, arguments); setTimeout(makeAll, 80); return r; }; g2.__ingI3 = 1; W.go = g2; try { go = g2; } catch (e) {} }
+  (function wait(n) { if (makeAll()) return; if (n < 120) setTimeout(function () { wait(n + 1); }, 500); })(0);
+  /* Adamas: what the scene's canvas hands on of the pointer beneath its stone */
+  var HOLDAPI = {
+    move: function (e) { var H = HEADS.build; if (!H || !H.A || !H.ready) return null; var r = H.stage.getBoundingClientRect(); if (!r.width) return null;
+      H.tilt.gx = ((e.clientX - r.left) / r.width - 0.5) * 2; H.tilt.gy = ((e.clientY - r.top) / r.height - 0.5) * 2; INTER = Date.now(); H.ptr = { clientX: e.clientX, clientY: e.clientY, dirty: true }; wake(H);
+      var h = hitAt(H, e); return h ? h.part : null; },
+    leave: function () { var H = HEADS.build; if (!H) return; H.tilt.gx = H.tilt.gy = 0; H.ptr = null; H.hov = null; wake(H); },
+    press: function (e) { var H = HEADS.build; if (!H || !H.ready || !H.inst) return false; var h = hitAt(H, e), o = h ? h.part : null; if (!o) return false;
+      pop(H, h); if (H.inst.press) H.inst.press(o, h); INTER = Date.now(); wake(H); return true; },
+    on: function () { var H = HEADS.build; return !!(H && H.A && H.ready); } };
+  W.IngInst3D = { hold: HOLDAPI, make: makeAll, heads: function () { return HEADS; }, chosen: chosen, choose: function (pg, id) { choose(pg, id); if (HEADS[pg]) { build(HEADS[pg]); wake(HEADS[pg]); } }, list: function (pg) { return PAGES[pg].list.slice(); } };
+})(window);
+
+</script>
+<script type="text/plain" id="ing-scene-instruments">/*ING_INST_IMG*/</script>

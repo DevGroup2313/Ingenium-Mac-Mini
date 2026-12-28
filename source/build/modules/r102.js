@@ -136,6 +136,20 @@ function r2Fit(){R2.raf=0;var flow=r2Flow(),up=(window.innerHeight||800)>(window
     avail=Math.max(560,Math.floor(vh-top-below-12-pTop));fit=Math.max(240,avail-260);}
   R2.fit=fit;R2.stack=stack;
   var want=stack?(R2.h||Math.round(avail*0.52)):(R2.h||(flow?0:r2Saved())||fit),h=Math.max(240,Math.min(want,fit));
+  /* 6.11.2 (her report of 4 November 2026: "the chat inside of the panel keeps on glitching back and forth"): a height that swings
+     between two values within a moment (two layouts, each asking for the other, as a scroll bar that comes and goes can) settles on
+     the smaller of the two for a few seconds instead of swinging; a change she makes herself (the grip, a new window size) is not held */
+  var now=Date.now(),H=R2.hist=(R2.hist||[]).filter(function(x){return now-x[0]<1500&&x[2]===vh;});
+  /* 6.20: a swing seen once (as a page settles) is held for three seconds, as before; the same swing again, in the same layout (the
+     window's size, the chat's place, the preview and its view), is held until that layout changes, so it cannot come back every few
+     seconds; a change of layout lets go at once */
+  var bd=document.body,sig=[vh,window.innerWidth||0,Math.round(top),flow?1:0,stack?1:0,sheet>0?1:0,bd.classList.contains("cs-on")?1:0,
+    bd.getAttribute("data-csview")||"",bd.getAttribute("data-cschat")||""].join("|");
+  if(R2.holdSig&&R2.holdSig!==sig){R2.holdSig="";R2.holdTo=0;R2.holdUntil=0;R2.holdN=0;}
+  if(H.length>=2&&H[H.length-1][1]!==h&&H[H.length-2][1]===h&&Math.abs(H[H.length-1][1]-h)<120){R2.holdN=(R2.holdSig===sig?(R2.holdN||0):0)+1;R2.holdSig=sig;
+    R2.holdTo=Math.min(h,H[H.length-1][1]);R2.holdUntil=R2.holdN>1?Infinity:now+3000;}
+  if(R2.holdTo&&!R2.h&&h>R2.holdTo&&now<R2.holdUntil)h=R2.holdTo;
+  H.push([now,h,vh]);if(H.length>8)H.shift();
   root.style.setProperty("--r2-h",h+"px");
   if(stack)root.style.setProperty("--r2-ph",Math.max(260,avail-h)+"px");
   var dock=document.querySelector(".shell > .dock");if(dock)root.style.setProperty("--r2-docktop",Math.max(0,Math.round(dock.getBoundingClientRect().top+sy))+"px");
@@ -181,7 +195,7 @@ window.r2Grip=function(h,keep){h=Math.max(240,Math.min(R2.fit||h,Math.round(h)))
 function r2Straight(){try{return !!(state&&state.doorStraight)||localStorage.getItem("ingenium_door_straight")==="1";}catch(e){return !!(state&&state.doorStraight);}}
 function r2SetStraight(on){try{state.doorStraight=!!on;saveState();}catch(e){}try{localStorage.setItem("ingenium_door_straight",on?"1":"0");}catch(e){}}
 (function r2Door(){var card=document.querySelector("#introDoor .intro-card"),enter=$("introEnter");if(!card||!enter||$("introStraight"))return;
-  var lab=el("label","intro-straight");lab.id="introStraightRow";lab.title="When this is on, Ingenium opens on your desk instead of on this door. The seal in the top bar still opens the door.";
+  var lab=el("label","intro-straight");lab.id="introStraightRow";lab.title="When this is on, Ingenium opens on your desk instead of on this door. The logo in the top bar still opens the door.";
   lab.innerHTML='<span class="eswitch"><input type="checkbox" id="introStraight"'+(r2Straight()?" checked":"")+'><span class="etrack"></span></span><span>Open straight to the app from now on</span>';
   enter.parentNode.insertBefore(lab,enter.nextSibling);
   $("introStraight").addEventListener("change",function(){r2SetStraight(this.checked);});
