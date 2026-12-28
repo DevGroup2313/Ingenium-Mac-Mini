@@ -37,10 +37,10 @@ var ALL=[];
 function sel(id){
   var s=D.createElement("select");s.id=id;s.className="lg-sel";s.setAttribute("translate","no");s.setAttribute("aria-label","Language");
   L.langs().forEach(function(o){var op=D.createElement("option");op.value=o.c;op.textContent=o.n;op.setAttribute("lang",o.h||o.c);s.appendChild(op);});
-  s.value=L.lang();
-  s.addEventListener("change",function(){var v=s.value;if(v===L.lang())return;L.set(v);try{if(W.IngSound&&IngSound.play)IngSound.play("confirm",{});}catch(e){}});
+  s.value=L.code?L.code():L.lang();
+  s.addEventListener("change",function(){var v=s.value;if(v===(L.code?L.code():L.lang()))return;L.set(v);try{if(W.IngSound&&IngSound.play)IngSound.play("confirm",{});}catch(e){}});
   ALL.push(s);return s;}
-function sync(){ALL.forEach(function(s){if(s.value!==L.lang()){s.value=L.lang();try{if(W.IngSelect)IngSelect.refresh(s);}catch(e){}}
+function sync(){var cc=L.code?L.code():L.lang();ALL.forEach(function(s){if(s.value!==cc){s.value=cc;try{if(W.IngSelect)IngSelect.refresh(s);}catch(e){}}
   try{var o=W.IngSelect&&IngSelect.of(s);if(o)[o.field,o.list,o.box,o.el].forEach(function(e){if(e&&e.setAttribute)e.setAttribute("translate","no");});}catch(e){}});}
 
 /* a card of its own at the head of Settings' Everyday room (modules/r173.js places it by its id) */

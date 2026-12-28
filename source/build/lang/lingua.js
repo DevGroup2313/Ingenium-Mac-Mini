@@ -10,7 +10,12 @@
    What the person writes, the models' replies, code and file names are never touched. The code still reads its own English (a key's words,
    a tooltip, a label): each element and text it has changed answers in English to the code, so no part of Ingenium that looks for its own
    words can lose its way, and nothing loops. Dates, times and numbers are written as each language writes them. In English nothing here
-   runs: no watcher, no list read. Adding a language is one more file and one line in lang/languages.json. */
+   runs: no watcher, no list read. Adding a language is one more file and one line in lang/languages.json.
+   8.99 (28 December 2026): English (US) beside English (UK). Her words: "British English and American English in every app's language
+   chooser". English (UK) is the English above, and the language of a device set to any English until a language is chosen. English
+   (US) runs as the other languages run, with a list made when the page is built (lang/en-US.json, lang_build.py): the app's own
+   lines that the other languages know, in American spelling, and its dates with the month first. lang() answers "en" for both, so
+   every part of the app that writes or reads English works as it did; code() answers which English is chosen. */
 (function (W) {
   "use strict";
   if (W.IngLang) return;
@@ -25,6 +30,9 @@
   function dGet(t) { return NT.dt.get.call(t); }
   function dSet(t, v) { NT.dt.set.call(t, v); }
   function known(c) { for (var i = 0; i < LANGS.length; i++) if (LANGS[i].c === c) return LANGS[i]; return null; }
+  /* 8.99: a language may come in more than one form ("en-US", American English, beside "en", British English): the code asks
+     lang() for the language itself, so every part of the app that writes or reads English works as it did; the chooser asks code() */
+  function base(c) { return String(c || "en").split("-")[0]; }
   function stored() { try { return W.localStorage.getItem(KEY) || ""; } catch (e) { return ""; } }
   /* unless the person has chosen, the device's own language, when the app speaks it (as Clavis does) */
   function device() {
@@ -111,6 +119,8 @@
     return ip + (m[2] != null ? dec + m[2] : "");
   }
   function time(v) {
+    /* 8.99: American English writes a time as the app writes it */
+    if (DATA && DATA.us) return v;
     var m = /^(\d{1,2})(?::(\d{2}))?\s?([AaPp])\.?[Mm]\.?$/.exec(v);
     if (m) { var h = +m[1] % 12 + (/[Pp]/.test(m[3]) ? 12 : 0); return (DATA && DATA.time ? DATA.time : "{H}:{M}").replace("{H}", (h < 10 && DATA && DATA.pad === false ? "" : (h < 10 ? "0" : "")) + h).replace("{M}", m[2] || "00"); }
     m = /^(\d{1,2}):(\d{2})$/.exec(v); if (m && DATA && DATA.time) return DATA.time.replace("{H}", m[1]).replace("{M}", m[2]);
@@ -144,6 +154,22 @@
     var two = function (x) { return (+x < 10 ? "0" : "") + (+x); }, h = +m[4] % 12 + (/[Pp]/.test(m[7]) ? 12 : 0);
     var t = (DATA.time || "{H}:{M}").replace("{H}", (h < 10 && DATA.pad !== false ? "0" : "") + h).replace("{M}", m[5]) + (m[6] ? ":" + m[6] : "");
     return DATA.dnum.replace("{D}", two(m[2])).replace("{M}", two(m[1])).replace("{Y}", m[3]) + " " + t;
+  }
+
+  /* 8.99: a date in figures in the British order ("05/12/2026", "28/12/2026, 19:05:33", as toLocaleString writes it in British
+     English), written in the American order for American English ("12/5/2026", "12/28/2026, 7:05:33 PM"): an American reader takes
+     05/12 for the 12th of May. A date is changed only when it is surely in the British order: its day is past 12, a single figure is
+     written with a nought before it (as Britain writes it and the United States does not), or a time on the 24-hour clock follows it.
+     A date such as 10/11/2026 could be either, and is left as it is. */
+  var GBDT = /^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:,?\s(\d{1,2}):(\d{2})(?::(\d{2}))?)?$/;
+  function gbus(v) {
+    var m = GBDT.exec(v); if (!m || !DATA || !DATA.us) return null;
+    var d = +m[1], mo = +m[2];
+    if (mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+    if (!(d > 12 || /^0\d$/.test(m[1]) || /^0\d$/.test(m[2]) || m[4] != null)) return null;
+    var out = mo + "/" + d + "/" + m[3];
+    if (m[4] != null) { var h = +m[4]; if (h > 23) return null; out += ", " + ((h % 12) || 12) + ":" + m[5] + (m[6] ? ":" + m[6] : "") + " " + (h < 12 ? "AM" : "PM"); }
+    return out;
   }
 
   /* ---------- one English line, in the language chosen; null when the language has none for it ---------- */
@@ -224,6 +250,7 @@
     if (r == null && DATE_ONLY.test(k)) { var dv = date(k); if (dv !== k) r = dv; }
     if (r == null && /^\d{1,2}(?::\d{2})?\s?[AaPp]\.?[Mm]\.?$/.test(k)) { var tv2 = time(k); if (tv2 !== k) r = tv2; }
     if (r == null) { var ud = usdt(k); if (ud != null) r = ud; }
+    if (r == null && DATA && DATA.us) { var gb = gbus(k); if (gb != null) r = gb; }
     /* a line that names the app by another name is read with the name the file knows, its changing parts included ("Phaistos calls you
        {w}"); the line read again never names it twice over, so this cannot loop */
     if (r == null && APP !== APP0 && k.indexOf(APP) >= 0) { var k2 = k.split(APP).join(APP0); if (k2.indexOf(APP) < 0) { var r2 = look(k2, depth); if (r2 != null) r = appOut(r2); } }
@@ -233,12 +260,15 @@
   }
   function tr(s, cx) {
     if (CUR === "en" || !DATA) return null;
-    var k = norm(s); if (!k || !/[A-Za-z]{2}/.test(k)) return null;
+    var k = norm(s); if (!k) return null;
+    /* 8.99: a line without two letters together is not looked up, except, in American English, a date in figures written in the
+       British order, which reads in the American order (gbus) */
+    if (!/[A-Za-z]{2}/.test(k)) return DATA.us ? appOut(gbus(k)) : null;
     if (cx && CXK) { var rc = X["page|" + k]; if (rc != null && cxOf(cx) === "page") return appOut(rc); }
     if (cx && KXK) { var rk = X["key|" + k]; if (rk != null && onKey(cx)) return appOut(rk); }
     if (PRE) { try { var p = norm(PRE(k)); if (p !== k) { var rp = look(p, 0); if (rp != null) return appOut(rp); k = p; } } catch (e) {} }
     var r = look(k, 0);
-    if (r == null) MISS[k] = (MISS[k] || 0) + 1;
+    if (r == null && !DATA.us) MISS[k] = (MISS[k] || 0) + 1;
     return appOut(r);
   }
 
@@ -333,7 +363,7 @@
       to = G[k]; if (to == null && APP !== APP0 && k.indexOf(APP) >= 0) { to = G[k.split(APP).join(APP0)]; }
       if (to == null && GS.length && /\d/.test(k.replace(/\{\d+\}/g, ""))) for (var gi = 0; gi < GS.length; gi++) { var gm = GS[gi].rx.exec(k); if (gm) { to = fill(GS[gi], gm.slice(1)); break; } }
       if (to == null && PRE) { try { var pk = norm(PRE(k)); to = G[pk]; if (to == null && APP !== APP0 && pk.indexOf(APP) >= 0) { to = G[pk.split(APP).join(APP0)]; } } catch (e) {} }
-      if (to == null && T.texts > 1) MISS["\u00a7 " + k] = (MISS["\u00a7 " + k] || 0) + 1;
+      if (to == null && T.texts > 1 && !DATA.us) MISS["\u00a7 " + k] = (MISS["\u00a7 " + k] || 0) + 1;
     }
     if (to == null) { gaps.forEach(function (g) { g.forEach(function (t) { SEGT.delete(t); }); }); return restoreSeg(gaps); }
     to = appOut(to);
@@ -445,7 +475,8 @@
   });
 
   W.IngLang = {
-    lang: function () { return CUR; },
+    lang: function () { return base(CUR); },
+    code: function () { return CUR; },
     langs: function () { return LANGS.slice(); },
     info: function (c) { return known(c || CUR); },
     chosen: function () { return known(stored()) ? stored() : ""; },

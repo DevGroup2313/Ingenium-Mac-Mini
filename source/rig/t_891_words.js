@@ -88,7 +88,8 @@ const TROUBLE = ['Device memory', 'About 8 GB or more, as the browser rounds it.
   if (ed.lector) own.push(...LECTOR.map(reader));
   if (trouble) own.push(...TROUBLE, 'Ingenium ' + ed.v + ' (' + ed.d + '), the ' + ed.e + ' edition.');
   console.log('NOTE the ' + ed.e + ' edition: ' + own.length + " of the page's own lines checked besides What is new and the next steps");
-  const langs = await p.evaluate(() => IngLang.langs().map((L) => L.c || L.code || L).filter((c) => c && c !== 'en'));
+  // 8.99: English (US) is English too: its lines are the English ones in American spelling (t_899_us.js checks it)
+  const langs = await p.evaluate(() => IngLang.langs().map((L) => L.c || L.code || L).filter((c) => c && !/^en(-|$)/.test(c)));
   ok(langs.length === 7, 'seven languages besides English are offered', JSON.stringify(langs));
   for (const c of langs) {
     const miss = await p.evaluate(([c, L, N, O]) => {

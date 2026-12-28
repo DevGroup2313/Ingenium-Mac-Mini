@@ -1,5 +1,6 @@
 [
-  {"c": "en", "n": "English", "e": "English", "l": "en-GB", "h": "en"},
+  {"c": "en", "n": "English (UK)", "e": "British English", "l": "en-GB", "h": "en"},
+  {"c": "en-US", "n": "English (US)", "e": "American English", "l": "en-US", "h": "en-US"},
   {"c": "fr", "n": "Français", "e": "French", "l": "fr-FR", "h": "fr"},
   {"c": "ht", "n": "Kreyòl", "e": "Haitian Creole", "l": "fr-HT", "h": "ht"},
   {"c": "es", "n": "Español", "e": "Spanish", "l": "es-ES", "h": "es"},

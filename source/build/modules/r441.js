@@ -175,6 +175,7 @@ function reduced(){try{return W.matchMedia("(prefers-reduced-motion: reduce)").m
 
 /* ---------- the flags, flat, each its own small drawing (a country's flag for each language, as Carpe Diem shows them) ---------- */
 var F={
+  "en-US":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40"><rect width="60" height="40" fill="#fff"/><rect y="0.0" width="60" height="3.077" fill="#B22234"/><rect y="6.154" width="60" height="3.077" fill="#B22234"/><rect y="12.308" width="60" height="3.077" fill="#B22234"/><rect y="18.462" width="60" height="3.077" fill="#B22234"/><rect y="24.615" width="60" height="3.077" fill="#B22234"/><rect y="30.769" width="60" height="3.077" fill="#B22234"/><rect y="36.923" width="60" height="3.077" fill="#B22234"/><rect width="24.0" height="21.538" fill="#3C3B6E"/><path d="M1.99 2.16h.01M5.97 2.16h.01M9.95 2.16h.01M13.93 2.16h.01M17.91 2.16h.01M21.88 2.16h.01M3.98 4.32h.01M7.96 4.32h.01M11.94 4.32h.01M15.92 4.32h.01M19.89 4.32h.01M1.99 6.48h.01M5.97 6.48h.01M9.95 6.48h.01M13.93 6.48h.01M17.91 6.48h.01M21.88 6.48h.01M3.98 8.64h.01M7.96 8.64h.01M11.94 8.64h.01M15.92 8.64h.01M19.89 8.64h.01M1.99 10.8h.01M5.97 10.8h.01M9.95 10.8h.01M13.93 10.8h.01M17.91 10.8h.01M21.88 10.8h.01M3.98 12.96h.01M7.96 12.96h.01M11.94 12.96h.01M15.92 12.96h.01M19.89 12.96h.01M1.99 15.12h.01M5.97 15.12h.01M9.95 15.12h.01M13.93 15.12h.01M17.91 15.12h.01M21.88 15.12h.01M3.98 17.28h.01M7.96 17.28h.01M11.94 17.28h.01M15.92 17.28h.01M19.89 17.28h.01M1.99 19.44h.01M5.97 19.44h.01M9.95 19.44h.01M13.93 19.44h.01M17.91 19.44h.01M21.88 19.44h.01" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>',
   en:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40"><clipPath id="c"><path d="M30,20h30v20zv20h-30zh-30v-20zv-20h30z"/></clipPath><rect width="60" height="40" fill="#012169"/><path d="M0,0L60,40M60,0L0,40" stroke="#fff" stroke-width="8"/><path d="M0,0L60,40M60,0L0,40" clip-path="url(#c)" stroke="#C8102E" stroke-width="5.4"/><path d="M30,0v40M0,20h60" stroke="#fff" stroke-width="13.3"/><path d="M30,0v40M0,20h60" stroke="#C8102E" stroke-width="8"/></svg>',
   fr:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20"><rect width="10" height="20" fill="#0055A4"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#EF4135"/></svg>',
   ht:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20"><rect width="30" height="10" fill="#00209F"/><rect y="10" width="30" height="10" fill="#D21034"/><rect x="10.4" y="6.3" width="9.2" height="7.4" fill="#fff"/><path d="M15 8c-1.7 0-2.8.8-3.1 1.6 1.1-.5 2.1-.6 3.1-.3 1-.3 2-.2 3.1.3C17.8 8.8 16.7 8 15 8z" fill="#016A16"/><rect x="14.7" y="9.1" width=".6" height="2.9" fill="#016A16"/><rect x="11.6" y="10.6" width="1.7" height="1.3" fill="#00209F"/><rect x="16.7" y="10.6" width="1.7" height="1.3" fill="#D21034"/><rect x="11.4" y="12" width="7.2" height="1.1" fill="#016A16"/></svg>',
@@ -189,9 +190,13 @@ function flag(c){var s=D.createElement("span");s.className="ing-flag";s.setAttri
   if(svg){var im=new Image();im.alt="";im.draggable=false;try{im.decoding="async";}catch(e){}im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);s.appendChild(im);}
   else{s.classList.add("ing-flag-globe");s.innerHTML=GLOBE;}return s;}
 function info(c){return L.info(c)||{c:c,n:c,e:c,h:c};}
+/* 8.99 (28 December 2026): English comes in two forms, English (UK) and English (US) (her words: "British English and American
+   English in every app's language chooser"). The list and the flag keys show which form is set (code()); every other part of the
+   app asks for the language itself (lang(), "en" for both). Nine rows stay in one column, as the list she approved */
+function lc(){try{return L.code?L.code():L.lang();}catch(e){return "en";}}
 /* a key shows the flag of the language in use; when the language changes, the flag turns like a coin and is changed while edge on */
 function setFlag(k,c){k.textContent="";k.appendChild(flag(c));k.setAttribute("lang",info(c).h||c);}
-function flagKey(k){var c=L.lang();if(k.__lc===c)return;var first=k.__lc==null;k.__lc=c;
+function flagKey(k){var c=lc();if(k.__lc===c)return;var first=k.__lc==null;k.__lc=c;
   var seen=false;try{seen=k.isConnected&&k.getClientRects().length>0;}catch(e){}
   if(first||!seen||reduced()){setFlag(k,c);return;}
   k.classList.remove("lp-turn");void k.offsetWidth;k.classList.add("lp-turn");clearTimeout(k.__lt1);clearTimeout(k.__lt2);
@@ -202,7 +207,7 @@ function flagKey(k){var c=L.lang();if(k.__lc===c)return;var first=k.__lc==null;k
 function key(){var k=D.getElementById("ingLangKey");if(k)return k;var bar=D.getElementById("topTools");if(!bar)return null;
   k=D.createElement("button");k.type="button";k.className="cl-key ing-lk";k.id="ingLangKey";k.setAttribute("translate","no");
   bar.appendChild(k);wire(k);dress(k);return k;}
-function dress(k){k=k||D.getElementById("ingLangKey");if(!k)return;var o=info(L.lang()),said=T("Language")+": "+o.n;flagKey(k);
+function dress(k){k=k||D.getElementById("ingLangKey");if(!k)return;var o=info(lc()),said=T("Language")+": "+o.n;flagKey(k);
   if(k.getAttribute("aria-label")!==said){k.setAttribute("aria-label",said);k.title=said;}}
 /* the bar is drawn again now and then: the key is put back at its end */
 function keep(){var k=key();if(!k)return;var bar=k.parentNode;if(bar&&bar.lastElementChild!==k)bar.appendChild(k);dress(k);}
@@ -235,9 +240,9 @@ function build(){if(pop&&pop.isConnected)return pop;
   ["pointerup","pointercancel","pointerleave"].forEach(function(n){grid.addEventListener(n,function(){[].forEach.call(grid.querySelectorAll(".ing-lp-down"),function(r){r.classList.remove("ing-lp-down");});});});
   D.body.appendChild(pop);return pop;}
 /* the name under each: the language's name in the language in use, where the app knows it (in English, always) */
-function second(o,cur){if(o.c===cur)return "";var e=o.e||"";if(!e)return "";if(cur==="en")return e===o.n?"":e;
+function second(o,cur){if(o.c===cur)return "";var e=o.e||"";if(!e)return "";if(/^en(-|$)/.test(cur))return e===o.n?"":e;
   try{if(L.has(e)){var t=L.t(e);return t&&t!==o.n?t:"";}}catch(x){}return "";}
-function rows(){var cur=L.lang(),list=L.langs(),cols=list.length>8?2:1;grid.textContent="";grid.__over=null;
+function rows(){var cur=lc(),list=L.langs(),cols=list.length>9?2:1;grid.textContent="";grid.__over=null;
   grid.style.setProperty("--cols",String(cols));pop.style.setProperty("--lp-w",(cols>1?cols*236+18:292)+"px");
   seat=D.createElement("span");seat.className="ing-lp-seat";seat.setAttribute("aria-hidden","true");grid.appendChild(seat);
   list.forEach(function(o,i){var b=D.createElement("button");b.type="button";b.className="ing-lp-row";b.setAttribute("role","option");b.setAttribute("data-lang",o.c);
@@ -250,7 +255,7 @@ function rows(){var cur=L.lang(),list=L.langs(),cols=list.length>8?2:1;grid.text
     grid.appendChild(b);});
   subs();}
 /* the second names, in the language in use (also while the list says its words in a newly chosen language) */
-function subs(){var cur=L.lang(),ci=info(cur);if(!grid)return;
+function subs(){var cur=lc(),ci=info(cur);if(!grid)return;
   [].forEach.call(grid.querySelectorAll(".ing-lp-row"),function(b){var e=b.querySelector(".ing-lp-e");if(!e)return;var t=second(info(b.getAttribute("data-lang")),cur);
     if(e.textContent!==t)e.textContent=t;e.setAttribute("lang",ci.h||cur);});}
 function plain(s){try{return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();}catch(e){return String(s||"").toLowerCase();}}
@@ -283,7 +288,7 @@ function close(back){if(!pop||pop.hidden)return;var k=from;chooseT.forEach(clear
   pop.classList.remove("lp-open");void pop.offsetWidth;pop.classList.add("lp-shut");clearTimeout(shutT);
   shutT=setTimeout(function(){pop.hidden=true;pop.classList.remove("lp-shut");},160);}
 /* a choice: the seat glides to it and its tick draws itself; the app takes the language; the list says its words in it, and closes */
-function choose(c){var was=L.lang();if(!grid||!isOpen()){if(c!==was)try{L.set(c);}catch(e){}return;}
+function choose(c){var was=lc();if(!grid||!isOpen()){if(c!==was)try{L.set(c);}catch(e){}return;}
   if(c===was){close(true);return;}
   [].forEach.call(grid.querySelectorAll(".ing-lp-row"),function(r){var on=r.getAttribute("data-lang")===c;r.setAttribute("aria-selected",on?"true":"false");r.tabIndex=on?0:-1;});
   placeSeat(true);snd("confirm");

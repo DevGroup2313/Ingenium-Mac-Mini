@@ -204,9 +204,82 @@ def data_for(code, page, edition="master", unseen=None, said=None):
                 pats.append([k2, v2])
                 seen.add(k2)
     out = {"x": kept("x", lambda k: k not in unseen), "g": kept("g"), "p": pats}
-    for k in ("num", "time", "dates", "pad", "elide", "dnum", "and", "andBefore"):
+    # 8.99: "semi" too, the semicolon as the language writes it between the parts of a line (French puts a space before it); the
+    # French file had it, and no page received it until now
+    for k in ("num", "time", "dates", "pad", "elide", "dnum", "and", "andBefore", "semi"):
         if k in d:
             out[k] = d[k]
+    return out
+
+
+# 8.99 (28 December 2026): American English. Her words (28 December 2026): "British English and American English in every app's
+# language chooser". Ingenium is written in British English, and English (UK) is the language chosen until a person chooses another.
+# English (US) is a language file of its own kind (lang/en-US.json, "us": 1): it holds the spellings that differ (spell, whole words
+# only), a few words the United States says otherwise (phrases) and the American forms of a date. Its lines are made here, from the
+# lines the other languages' files know for this page, each written in American English; only those that change are kept, with the
+# lines that write a date ({d}). So, as in every other language, only the app's own lines change: what a person writes, a model's
+# reply, a file's name and code are never read, and a quotation keeps the spelling of the one quoted.
+_US_WORD = re.compile(r"[A-Za-z]+")
+_US_KEEP = re.compile(r"\u201c[^\u201d]*\u201d|\"[^\"\n]*\"|https?://\S+|\{[^{}]*\}")
+
+
+def _us_part(s, spell, phrases):
+    for a, b in phrases:
+        s = re.sub(r"(?<![A-Za-z])%s(?![A-Za-z])" % re.escape(a), lambda m, b=b: b, s)
+
+    def one(m):
+        w, a, b = m.group(0), m.start(), m.end()
+        before, after = (s[a - 1] if a else ""), (s[b] if b < len(s) else "")
+        # a word of a file's name, an address or code keeps its spelling (colour.css, LICENCE, user_colour, #grey)
+        if before and before in "/\\_@#.=" or after and after in "/\\_@=":
+            return w
+        if after == "." and b + 1 < len(s) and s[b + 1].isalpha():
+            return w
+        if len(w) > 1 and w.isupper():
+            return w
+        v = spell.get(w.lower())
+        if v is None:
+            return w
+        if w == w.lower():
+            return v
+        if w == w[0] + w[1:].lower():
+            return v[0].upper() + v[1:]
+        return w
+    return _US_WORD.sub(one, s)
+
+
+def us_text(t, spell, phrases):
+    """a line of the app in American English; a quotation, an address and a placeholder keep their words as written"""
+    out, last = [], 0
+    for m in _US_KEEP.finditer(t):
+        out.append(_us_part(t[last:m.start()], spell, phrases))
+        out.append(m.group(0))
+        last = m.end()
+    out.append(_us_part(t[last:], spell, phrases))
+    return "".join(out)
+
+
+def us_data(d, xs, gs, ps):
+    """English (US) for a page: its lines made from the lines the page's other languages know (xs, gs: their English; ps: their
+    patterns' English), each in American English"""
+    spell, phrases = d.get("spell") or {}, [tuple(x) for x in d.get("phrases") or []]
+    x, g, p = {}, {}, []
+    for k in xs:
+        k = k.split("|", 1)[1] if k.startswith(("page|", "key|")) else k
+        v = us_text(k, spell, phrases)
+        if v != k:
+            x.setdefault(k, v)
+    for k in gs:
+        v = us_text(k, spell, phrases)
+        if v != k:
+            g[k] = v
+    for k in ps:
+        v = us_text(k, spell, phrases)
+        if v != k or "{d" in k:
+            p.append([k, v])
+    out = {"us": 1, "x": x, "g": g, "p": p}
+    if d.get("dates"):
+        out["dates"] = d["dates"]
     return out
 
 
@@ -224,11 +297,33 @@ def insert(page, edition):
         asked |= set((d or {}).get("x") or {})
     said = said_for(page)
     unseen = unseen_news(page, said=said, only=asked)
+    made, xs, gs, ps = {}, {}, {}, {}
+    for L in langs:
+        if L["c"] == "en":
+            continue
+        raw = load(L["c"])
+        if raw is None or raw.get("us"):
+            continue
+        dd = data_for(L["c"], page, edition, unseen, said)
+        if dd is None:
+            continue
+        made[L["c"]] = dd
+        for k in dd["x"]:
+            xs.setdefault(k, 1)
+        for k in dd["g"]:
+            gs.setdefault(k, 1)
+        for pr in dd["p"]:
+            ps.setdefault(pr[0], 1)
+    # English (US), from the lines the other languages know on this page
+    for L in langs:
+        raw = load(L["c"]) if L["c"] != "en" else None
+        if raw and raw.get("us"):
+            made[L["c"]] = us_data(raw, xs, gs, ps)
     for L in langs:
         if L["c"] == "en":
             offer.append(L)
             continue
-        dd = data_for(L["c"], page, edition, unseen, said)
+        dd = made.get(L["c"])
         if dd is None:
             continue
         offer.append(L)

@@ -79,7 +79,11 @@ const setNight = (p, night) => p.evaluate((night) => { const isN = document.body
 
   const langs = await p.evaluate(() => IngLang.langs().map(o => ({ c: o.c, n: o.n, e: o.e, h: o.h })));
   console.log('languages offered:', langs.map(x => x.c + '=' + x.n).join(', '));
-  ok(langs.length === 8, 'eight languages are offered: English, French, Haitian Creole and the five new ones', String(langs.length));
+  // 8.99: English comes in two forms, English (UK) and English (US) (her words, 28 December 2026: "British English and American English
+  // in every app's language chooser"), so nine are offered
+  ok(langs.length === 9, 'nine languages are offered: English (UK), English (US), French, Haitian Creole and the five others', String(langs.length));
+  ok(langs[0] && langs[0].c === 'en' && langs[0].n === 'English (UK)' && langs[1] && langs[1].c === 'en-US' && langs[1].n === 'English (US)',
+    'English is offered first in its two forms, English (UK) and then English (US)', JSON.stringify(langs.slice(0, 2)));
   for (const c of Object.keys(WANT)) ok(langs.some(x => x.c === c && x.n === WANT[c].n), WANT[c].e + ' is offered, named in its own words (' + WANT[c].n + ')', JSON.stringify(langs.find(x => x.c === c)));
 
   await p.evaluate(() => { const k = document.getElementById('introEnter'); if (k) k.click(); try { tourEnd(); } catch (e) {} });
@@ -144,8 +148,8 @@ const setNight = (p, night) => p.evaluate((night) => { const isN = document.body
     const how = await choose(c);
     ok(how === 'key', W.e + ': chosen with the language key on the top bar and its panel', how);
     const pn = await panel(), wantLang = await p.evaluate(() => IngLang.t('Language'));
-    ok(pn && pn.t === wantLang && wantLang !== 'Language' && wantLang !== 'Langue' && pn.label === wantLang + ': ' + W.n && pn.rows.includes(c + '*') && pn.rows.split(' ').length === 8,
-      W.e + ': the language key and its panel speak ' + W.e + ' (' + (pn && pn.t) + '), with ' + W.n + ' ticked among the eight', JSON.stringify(pn));
+    ok(pn && pn.t === wantLang && wantLang !== 'Language' && wantLang !== 'Langue' && pn.label === wantLang + ': ' + W.n && pn.rows.includes(c + '*') && pn.rows.split(' ').length === 9,
+      W.e + ': the language key and its panel speak ' + W.e + ' (' + (pn && pn.t) + '), with ' + W.n + ' ticked among the nine', JSON.stringify(pn));
     const s = await p.evaluate((a) => {
       const T = id => { const e = document.getElementById(id); return e ? IngLang.native.text(e) : null; };
       let ears = null; try { ears = window.IngEars && IngEars.lang ? IngEars.lang() : null; } catch (e) { ears = 'error ' + e; }

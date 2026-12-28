@@ -45,7 +45,7 @@ var LK=function(){return W.IngLangKey&&typeof IngLangKey.key==="function"?IngLan
 
 /* ---------- the two flags: beside the door's lock, and in the head of the terms; each opens the list ---------- */
 var KEYS=[];
-function dress(k){var o=info(L.lang()),said=T("Language")+": "+o.n;
+function dress(k){var o=info(L.code?L.code():L.lang()),said=T("Language")+": "+o.n;
   if(k.getAttribute("aria-label")!==said){k.setAttribute("aria-label",said);k.title=said;}}
 function wire(k){k.type="button";k.classList.add("ing-dl-key");k.setAttribute("translate","no");k.setAttribute("data-snd-on","");
   k.addEventListener("pointerdown",function(e){if(e.button!=null&&e.button!==0)return;snd("keys",{event:e});});
