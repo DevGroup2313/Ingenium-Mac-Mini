@@ -4131,7 +4131,7 @@
 "Installed and checked": "Geïnstalleerd en gecontroleerd",
 "Put it in a house…": "In een huis zetten…",
 "Engine's own count": "Telling van de engine",
-"Unload the model now": "Het model nu uit het geheugen halen",
+"Unload the model now": "Het model nu ontladen",
 "The latest builds of your apps, kept in your app library.": "De nieuwste versies van je apps, bewaard in je app-bibliotheek.",
 "The studio keeps the three latest saved moments of your desk, at least 45 seconds apart. A desk of more than about a million characters is too large to keep this way: export a backup instead, in Settings. Each shows how it differs from what you have now, and the version of Ingenium that kept it. Returning to one saves what you have now first.": "De studio bewaart de drie laatst opgeslagen momenten van je bureau, minstens 45 seconden uit elkaar. Een bureau van meer dan ongeveer een miljoen tekens is te groot om zo te bewaren: exporteer in plaats daarvan een back-up, in Instellingen. Elk laat zien hoe het verschilt van wat je nu hebt, en welke versie van Ingenium het bewaarde. Teruggaan naar een ervan slaat eerst op wat je nu hebt.",
 "Nothing on the shelf yet. A moment is kept as you work, at most one every 45 seconds. A very large desk is not kept here, so export a backup now and then.": "Nog niets op de plank. Terwijl je werkt wordt een moment bewaard, hoogstens één per 45 seconden. Een heel groot bureau wordt hier niet bewaard, dus exporteer af en toe een back-up.",
@@ -5414,7 +5414,7 @@
 "Adamas: the diamond and its holder are drawn sharp again; a slower chip draws fewer frames rather than a blurred picture.": "Adamas: de diamant en zijn houder worden weer scherp getekend; een tragere chip tekent minder beelden in plaats van een wazig plaatje.",
 "The welcome door's paragraph is written in the greeting's serif, a little smaller.": "De alinea op de welkomstdeur staat in de schreefletter van de begroeting, iets kleiner.",
 "The welcome's orbs ride their orbit round the seal, as Home's do.": "De bollen van het welkom volgen hun baan rond het zegel, zoals die van Home.",
-"Engine: Stop writing stands beside Load and Unload, to end a reply at once.": "Engine: Stoppen met schrijven staat naast Laden en Uit geheugen halen, om een antwoord meteen te beëindigen.",
+"Engine: Stop writing stands beside Load and Unload, to end a reply at once.": "Engine: Stoppen met schrijven staat naast Laden en Ontladen, om een antwoord meteen te beëindigen.",
 "Folders: Ingenium asks before a model writes into a folder, and you pick which folders it reads.": "Mappen: Ingenium vraagt het voordat een model in een map schrijft, en jij kiest welke mappen het leest.",
 "Fabrica: its seal at the head is a key that answers you, its name is written whole, and its three panels open at their full length.": "Fabrica: het zegel bovenaan is een knop die je antwoordt, de naam staat er volledig, en de drie panelen gaan open over hun volle lengte.",
 "The welcome orbit has a second orb: every other profile on this device, or Someone else, to add one.": "De welkomstbaan heeft een tweede bol: elk ander profiel op dit apparaat, of Iemand anders, om er een toe te voegen.",
@@ -5465,7 +5465,7 @@
 "The Engine panel names the model in use in its lower section even when the model has no name of its own (it read For undefined).": "Het paneel Engine noemt het gebruikte model in zijn onderste deel, ook als het model geen eigen naam heeft (er stond ‘For undefined’).",
 "Mentes, Health: each model's card and the readings above it lie flat, as Your models' cards do, and pop out with Ingenium's raised lift only under the pointer.": "Mentes, Gezondheid: de kaart van elk model en de metingen erboven liggen vlak, zoals de kaarten van Je modellen, en komen alleen onder de aanwijzer naar voren met de verhoogde lift van Ingenium.",
 "Adamas: Show the preview and Show the code appear whenever their panel is closed or hidden, and bring it back; a large app opened part by part says so, and its Close key names it. Display has Bring back every panel, for every page.": "Adamas: De voorvertoning tonen en De code tonen verschijnen zodra hun paneel gesloten of verborgen is, en zetten het terug; een grote app die deel voor deel wordt geopend, zegt dat, en de knop Sluiten noemt hem. Weergave heeft Alle panelen terugzetten, voor elke pagina.",
-"The Engine panel, from the top bar: Unload, naming the model, and Load stand first, right under the model in use.": "Het paneel Engine, vanuit de bovenbalk: Uit geheugen halen, met de naam van het model, en Laden staan voorop, vlak onder het gebruikte model.",
+"The Engine panel, from the top bar: Unload, naming the model, and Load stand first, right under the model in use.": "Het paneel Engine, vanuit de bovenbalk: Ontladen, met de naam van het model, en Laden staan voorop, vlak onder het gebruikte model.",
 "Ingenia: an app's logo on its folder page is a real button: it goes down into a socket while you hold it, springs back, and plays a flourish, a different one each time; Ingenium's seal plays its own, as on Home.": "Ingenia: het logo van een app op zijn mappagina is een echte knop: het zakt in een houder zolang je het vasthoudt, veert terug, en maakt een zwierig gebaar, elke keer een ander; het zegel van Ingenium maakt zijn eigen, zoals op Home.",
 "Fabrica's tree: the little hand is back over the diamond, the glass bulbs and the parts, smaller, and it steps aside while the diamond spins.": "De boom van Fabrica: het handje is terug boven de diamant, de glazen bollen en de onderdelen, kleiner, en het gaat opzij terwijl de diamant draait.",
 "The Mac and Windows apps always quit when their window closes, stopping the engine first; a model's file is found again wherever Ingenium keeps models, built-in models included.": "De Mac- en Windows-apps sluiten altijd af als hun venster sluit, en stoppen eerst de engine; het bestand van een model wordt teruggevonden waar Ingenium ook modellen bewaart, ingebouwde modellen inbegrepen.",
@@ -6303,7 +6303,248 @@
 "Home's third and fourth steps now read whole in each of the eight languages.": "De derde en vierde stap op Home lezen nu volledig in elk van de acht talen.",
 "In Troubleshoot, the line that lists your computers in your order now reads whole in each of the eight languages.": "In Probleemoplossing is de regel die je computers in jouw volgorde opsomt nu in elk van de acht talen helemaal te lezen.",
 "While Opes's astrolabe is only looked at, it draws fewer pictures each second, 20 to 24 against 30, so your computer works less; under the pointer, in a press or a drag, and while a part still turns, it draws 30 as before.": "Zolang het astrolabium van Opes alleen bekeken wordt, tekent het minder beelden per seconde, 20 tot 24 in plaats van 30, zodat je computer minder werkt; onder de aanwijzer, bij een druk of een sleep, en zolang een onderdeel nog draait, tekent het er 30 zoals voorheen.",
-"On a large display, Mentes's head now spans the whole page, as the heads of the other pages do, by Day and by Night.": "Op een groot scherm loopt de kop van Mentes nu over de hele pagina, zoals de koppen van de andere pagina’s, bij Dag en bij Nacht."
+"On a large display, Mentes's head now spans the whole page, as the heads of the other pages do, by Day and by Night.": "Op een groot scherm loopt de kop van Mentes nu over de hele pagina, zoals de koppen van de andere pagina’s, bij Dag en bij Nacht.",
+"All notes": "Alle notities",
+"Any time": "Elke datum",
+"Back to the filters": "Terug naar de filters",
+"Close the filters": "De filters sluiten",
+"Earlier this month": "Eerder deze maand",
+"Earlier this week": "Eerder deze week",
+"Every paper": "Elk papier",
+"Filter notes": "Notities filteren",
+"Filter the notes": "De notities filteren",
+"Filter the notes: when, which, paper, order": "De notities filteren: wanneer, welke, papier, volgorde",
+"Newest first": "Nieuwste eerst",
+"Oldest first": "Oudste eerst",
+"Older": "Ouder",
+"Order": "Volgorde",
+"Paper": "Papier",
+"Pinned": "Vastgezet",
+"Put away": "Opgeborgen",
+"Search notes…": "Notities doorzoeken…",
+"The date on each note": "De datum op elke notitie",
+"The days as headings": "De dagen als kopjes",
+"This month": "Deze maand",
+"This week": "Deze week",
+"When": "Wanneer",
+"Which": "Welke",
+"Previous 7 days": "Afgelopen 7 dagen",
+"Previous 30 days": "Afgelopen 30 dagen",
+"Lavender": "Lavendel",
+"Vellum": "Velijn",
+"Antique gold": "Antiek goud",
+"Mist": "Nevel",
+"Midnight": "Middernacht",
+"Rose quartz": "Rozenkwarts",
+"Garnet": "Granaat",
+"Moss": "Mos",
+"Bronze": "Brons",
+"Unload": "Ontladen",
+"Unload the model": "Het model ontladen",
+"Stop writing": "Stoppen met schrijven",
+"Choose a model below.": "Kies hieronder een model.",
+"Close the engine panel": "Het paneel Engine sluiten",
+"Every page writes with it": "Elke pagina schrijft ermee",
+"Loading into this device's memory…": "Wordt in het geheugen van dit apparaat geladen…",
+"No model is ready on this device yet. Mentes brings one in.": "Er staat nog geen model klaar op dit apparaat. Mentes haalt er een binnen.",
+"No model loaded": "Geen model geladen",
+"Nothing was being written.": "Er werd niets geschreven.",
+"Running": "Actief",
+"Writing": "Schrijft",
+"Resting": "In rust",
+"Lent": "Geleend",
+"Stopped": "Gestopt",
+"Its model": "Het model ervan",
+"It could not load. Try Load again, or another model.": "Het kon niet laden. Probeer Laden opnieuw, of een ander model.",
+"Loaded and ready, for every page.": "Geladen en klaar, voor elke pagina.",
+"The model is not writing anything now": "Het model schrijft nu niets",
+"The engine and its model": "De engine en zijn model",
+"the model": "het model",
+"your model": "je model",
+"a reply": "een antwoord",
+"Ingenia, bringing an app's folder up to date": "Ingenia, die de map van een app bijwerkt",
+"Memory, noting a chat": "Het geheugen, dat een chat noteert",
+"A chat": "Een chat",
+"A memory": "Een herinnering",
+"Fabrica says": "Fabrica zegt",
+"Found on every plate": "Gevonden op elke plaat",
+"It learned": "Het leerde",
+"Its folder says": "De map ervan zegt",
+"Nothing found": "Niets gevonden",
+"Nothing on any plate holds those words.": "Geen enkele plaat bevat die woorden.",
+"Show fewer": "Minder tonen",
+"Something Ingenium should know about you": "Iets wat Ingenium over je zou moeten weten",
+"The back of the plate": "De achterkant van de plaat",
+"These two disagree. Which is right?": "Deze twee spreken elkaar tegen. Welke klopt?",
+"Use it again": "Opnieuw gebruiken",
+"What was found": "Wat er gevonden is",
+"Open it in From your chats": "Openen in de kamer Uit je chats",
+"Your words stay; the other is let go.": "Je woorden blijven; het andere wordt losgelaten.",
+"Wisteria": "Blauweregen",
+"Aubergine": "Aubergine",
+"Hydrangea": "Hortensia",
+"Twilight": "Schemering",
+"Orchid": "Orchidee",
+"Mulberry": "Moerbei",
+"Heather": "Heide",
+"Dusk": "Avondschemer",
+"White": "Wit",
+"Light grey": "Lichtgrijs",
+"Dark grey": "Donkergrijs",
+"Black": "Zwart",
+"Moonstone": "Maansteen",
+"Pewter": "Tin",
+"Graphite": "Grafiet",
+"Customise": "Aanpassen",
+"Add to the reading list": "Toevoegen aan leeslijst",
+"Open in your own browser": "Openen in je eigen browser",
+"Not this": "Niet dit",
+"Keep mine": "Het mijne behouden",
+"Keep the new one": "Het nieuwe behouden",
+"Back to the plate": "Terug naar de plaat",
+"Keep all that agree": "Alles behouden wat overeenkomt",
+"Bring my folders up to date by themselves while I am away": "Mijn mappen vanzelf bijwerken terwijl ik weg ben",
+"That fact is already on this plate.": "Dat feit staat al op deze plaat.",
+"The new fact is kept in place of yours.": "Het nieuwe feit wordt bewaard in plaats van het jouwe.",
+"Metal": "Metaal",
+"Logo": "Logo",
+"Where you are": "Waar je bent",
+"Back to all your folders": "Terug naar al je mappen",
+"The folder's new name": "De nieuwe naam van de map",
+"Keep the name": "Deze naam bewaren",
+"Start a conversation in this folder": "Een gesprek beginnen in deze map",
+"No summary yet. Ingenium reads the conversations in this folder once, and writes where things stand: what is done, the decisions, and what is open.": "Nog geen samenvatting. Ingenium leest de gesprekken in deze map één keer en schrijft op hoe het ervoor staat: wat klaar is, de beslissingen en wat nog openstaat.",
+"Seen in the conversations: how you like to work": "Gezien in de gesprekken: hoe je graag werkt",
+"Drop": "Afwijzen",
+"In your own words. It goes with every conversation in this folder, after How I work on every app.": "In je eigen woorden. Het gaat mee met elk gesprek in deze map, na Hoe ik werk, aan elke app.",
+"Kept by Ingenium when the summary is brought up to date; change or remove any.": "Ingenium houdt dit bij wanneer de samenvatting wordt bijgewerkt; je kunt alles wijzigen of verwijderen.",
+"Decisions so far": "Beslissingen tot nu toe",
+"Open next": "Hierna te doen",
+"Add one": "Toevoegen",
+"None yet.": "Nog niets.",
+"Decisions": "Beslissingen",
+"Open one to carry on: it starts from this folder's notes.": "Open er een om verder te gaan: het begint bij de notities van deze map.",
+"None yet. Bring in your work on the Folders page, or start one here.": "Nog geen. Haal je werk binnen op de pagina Mappen, of begin er hier een.",
+"None yet. Bring in your work on the Ingenia page, or start one here.": "Nog geen. Haal je werk binnen op de pagina Ingenia, of begin er hier een.",
+"A conversation that uses these words most is sorted into this folder: its name, and the names of its parts.": "Een gesprek dat deze woorden het meest gebruikt, wordt in deze map ingedeeld: de naam en de namen van de onderdelen.",
+"Another word, e.g. a part's name": "Een ander woord, bijvoorbeeld de naam van een onderdeel",
+"Another word that marks this folder": "Een ander woord dat deze map kenmerkt",
+"Its files and instructions": "De bestanden en instructies",
+"The project's window could not be opened.": "Het venster van het project kon niet worden geopend.",
+"Make the folder": "De map maken",
+"The app's name": "De naam van de app",
+"The new app's name": "De naam van de nieuwe app",
+"Tick at least one app.": "Vink ten minste één app aan.",
+"In your app library": "In je app-bibliotheek",
+"Read by Lector": "Gelezen door Lector",
+"a project": "een project",
+"Carried over": "Overgenomen",
+"Move it to a folder": "Naar een map verplaatsen",
+"sorted by its words": "ingedeeld op zijn woorden",
+"A conversation": "Een gesprek",
+"Read the sessions on this computer": "De sessies op deze computer lezen",
+"Read Ollama's chats on this computer": "De chats van Ollama op deze computer lezen",
+"Kept: it goes with every conversation in a folder.": "Bewaard: het gaat mee met elk gesprek in een map.",
+"Claude Code keeps each session in the .claude folder of your home folder. Ingenium reads them there, on your press, and only them.": "Claude Code bewaart elke sessie in de map .claude van je thuismap. Ingenium leest ze daar, wanneer je drukt, en alleen die.",
+"A model you made in Ollama keeps its instructions in its Modelfile: paste it, and they become a way of working.": "Een model dat je in Ollama maakte, bewaart zijn instructies in zijn Modelfile: plak het, en ze worden een manier van werken.",
+"Ollama's own app keeps your chats in a file on this computer. Ingenium reads a copy of it, on your press, shows you what it found, and brings in only what you choose; Ollama's file is never changed. A model you made in Ollama keeps its instructions in its Modelfile: paste it, and they become a way of working.": "De eigen app van Ollama bewaart je chats in een bestand op deze computer. Ingenium leest er een kopie van, wanneer je drukt, laat je zien wat het vond en haalt alleen binnen wat je kiest; het bestand van Ollama wordt nooit gewijzigd. Een model dat je in Ollama maakte, bewaart zijn instructies in zijn Modelfile: plak het, en ze worden een manier van werken.",
+"From Ollama": "Uit Ollama",
+"Ingenium is already bringing a folder up to date.": "Ingenium werkt al een map bij.",
+"A model is needed to bring the summary up to date: get one on the Models page, or choose your connected model in Lector or Vocatio.": "Er is een model nodig om de samenvatting bij te werken: haal er een op de pagina Modellen, of kies je verbonden model in Lector of Vocatio.",
+"Nothing new to read: the summary is up to date.": "Niets nieuws om te lezen: de samenvatting is bijgewerkt.",
+"stopped at your word": "gestopt op jouw woord",
+"no model can be asked from here": "vanaf hier kan geen model worden gevraagd",
+"This page cannot read exports.": "Deze pagina kan geen exports lezen.",
+"This page cannot read pasted conversations.": "Deze pagina kan geen geplakte gesprekken lezen.",
+"Only the Ingenium app on a computer can read Claude Code's sessions by itself. Here, choose the .jsonl files in the .claude/projects folder.": "Alleen de Ingenium-app op een computer kan de sessies van Claude Code zelf lezen. Kies hier de .jsonl-bestanden in de map .claude/projects.",
+"Looking for Claude Code's sessions on this computer…": "Zoeken naar de sessies van Claude Code op deze computer…",
+"no Claude Code sessions were found in .claude/projects on this computer": "er zijn geen sessies van Claude Code gevonden in .claude/projects op deze computer",
+"a session could not be read": "een sessie kon niet worden gelezen",
+"Only the Ingenium app on a Mac or Windows computer can read Ollama's chats.": "Alleen de Ingenium-app op een Mac of Windows-computer kan de chats van Ollama lezen.",
+"Looking for Ollama's chats on this computer…": "Zoeken naar de chats van Ollama op deze computer…",
+"Ollama's chats could not be read": "De chats van Ollama konden niet worden gelezen",
+"Ollama's app is here, but holds no chats yet": "De app van Ollama is er, maar bevat nog geen chats",
+"No SYSTEM instructions were found in what was pasted: paste the whole Modelfile.": "In wat er geplakt is, staan geen SYSTEM-instructies: plak het hele Modelfile.",
+"Your first folder starts below.": "Je eerste map begint hieronder.",
+"Name the new folder below.": "Geef de nieuwe map hieronder een naam.",
+"The folder is open below.": "De map is hieronder geopend.",
+"Your conversations and your ways of working from elsewhere, brought into Ingenium on this device.": "Je gesprekken en je werkwijzen van elders, binnengehaald in Ingenium op dit apparaat.",
+"no summary yet": "nog geen samenvatting",
+"Z to A": "Z tot A",
+"Every folder is read": "Elke map is gelezen",
+"Every conversation in your folders is read. Press the label to see every folder.": "Elk gesprek in je mappen is gelezen. Druk op het label om elke map te zien.",
+"The drawer: only the folders with conversations not read yet.": "De la: alleen de mappen met nog niet gelezen gesprekken.",
+"The drawer: every folder.": "De la: elke map.",
+"The drawer: used last.": "De la: op laatst gebruikt.",
+"The drawer: a to z.": "De la: van A tot Z.",
+"The drawer: z to a.": "De la: van Z tot A.",
+"The drawer: newest.": "De la: nieuwste eerst.",
+"The drawer: oldest.": "De la: oudste eerst.",
+"Showing only the folders with conversations not read yet. Press to show every folder.": "Alleen de mappen met nog niet gelezen gesprekken worden getoond. Druk om elke map te tonen.",
+"Show every folder": "Elke map tonen",
+"The folder's papers": "De papieren van de map",
+"Turn the wheel to flip through them all": "Draai aan het wieltje om ze allemaal door te bladeren",
+"How to bring it in": "Hoe je het binnenhaalt",
+"Its logo": "Het logo",
+"Choose a picture": "Een afbeelding kiezen",
+"A picture of the logo, or a Mac app's icon file (.icns)": "Een afbeelding van het logo, of het pictogrambestand van een Mac-app (.icns)",
+"From the app's page": "Van de pagina van de app",
+"The app's own page: Ingenium reads the logo it names": "De eigen pagina van de app: Ingenium leest het logo dat erin genoemd wordt",
+"Its own logo again": "Weer het eigen logo",
+"Or drop a picture or the app's page on its logo.": "Of zet een afbeelding of de pagina van de app neer op het logo.",
+"That picture could not be read: choose another.": "Die afbeelding kon niet worden gelezen: kies een andere.",
+"Choose a picture (PNG, JPEG, WebP, GIF, SVG, ICO or AVIF), a Mac app's icon file (.icns), or the app's own page.": "Kies een afbeelding (PNG, JPEG, WebP, GIF, SVG, ICO of AVIF), het pictogrambestand van een Mac-app (.icns) of de eigen pagina van de app.",
+"That picture is too large to keep as a logo: choose a smaller one.": "Die afbeelding is te groot om als logo te bewaren: kies een kleinere.",
+"That page names no logo of its own.": "Die pagina noemt geen eigen logo.",
+"That icon file holds no picture this page can read: choose a PNG of the icon.": "Dat pictogrambestand bevat geen afbeelding die deze pagina kan lezen: kies een PNG van het pictogram.",
+"The app's logo": "Het logo van de app",
+"The app's logo: press it": "Het logo van de app: druk erop",
+"Linked to it": "Wat ermee verbonden is",
+"Open in Memory": "Openen in Geheugen",
+"Forget": "Vergeten",
+"The fact, in your words": "Het feit, in je eigen woorden",
+"Keep it so": "Zo bewaren",
+"Its notes brought up to date": "De notities bijgewerkt",
+"Its timeline": "De tijdlijn",
+"Update the ones I picked": "De gekozen mappen bijwerken",
+"Bring your apps' folders up to date?": "De mappen van je apps bijwerken?",
+"in Memory above": "in Geheugen hierboven",
+"From a chat": "Uit een chat",
+"From its folder's decisions": "Uit de beslissingen van de map",
+"see them": "bekijken",
+"untitled": "zonder titel",
+"Its repository in Fabrica": "De repository in Fabrica",
+"All in one place": "Alles op één plek",
+"Open in Fabrica": "Openen in Fabrica",
+"Open in Code": "Openen in Code",
+"Open in Adamas": "Openen in Adamas",
+"Open the folder": "De map openen",
+"Make its folder": "De map ervan maken",
+"Its repository": "De repository",
+"Its releases": "De releases",
+"Looking in Fabrica…": "Zoeken in Fabrica…",
+"Its folder, its repository, its releases and its conversations, together.": "De map, de repository, de releases en de gesprekken, samen.",
+"No summary yet: bring it up to date on the Folders page.": "Nog geen samenvatting: werk die bij op de pagina Mappen.",
+"No summary yet: bring it up to date on the Ingenia page.": "Nog geen samenvatting: werk die bij op de pagina Ingenia.",
+"No release made yet: a release is a version Fabrica tags and ships.": "Nog geen release gemaakt: een release is een versie die Fabrica een tag geeft en uitbrengt.",
+"A run failed": "Een run is mislukt",
+"Adamas opens an app from Fabrica with its Open an app key.": "Adamas opent een app uit Fabrica met de knop Een app openen.",
+"Ingenium's own rules": "De eigen regels van Ingenium",
+"Press to read your own words": "Druk om je eigen woorden te lezen",
+"Press to fold your words away": "Druk om je woorden weg te vouwen",
+"Pages may grow": "Pagina’s mogen groeien",
+"Fabrica, and every other page of Ingenium, is never limited to one page and its tabs. A page may have pages of its own beyond its main one, and more tabs and sections, wherever the work needs the room, as Fabrica does to reach full parity with GitHub. Nothing is squeezed onto one page. Each new page, tab or section keeps the app's design and template, and is made tastefully, to enhance the app and what it can do.": "Fabrica, en elke andere pagina van Ingenium, is nooit beperkt tot één pagina en de tabbladen ervan. Een pagina mag eigen pagina’s hebben naast de hoofdpagina, en meer tabbladen en secties, overal waar het werk ruimte nodig heeft, zoals Fabrica doet om volledige gelijkwaardigheid met GitHub te bereiken. Niets wordt op één pagina geperst. Elke nieuwe pagina, elk tabblad en elke sectie behoudt het ontwerp en de opzet van de app, en wordt met smaak gemaakt, om de app en wat die kan te verrijken.",
+"No flat or plain surfaces": "Geen vlakke of kale oppervlakken",
+"Every surface of Ingenium is raised, layered or sunk with care, never flat or plain: every card, note, sheet, key and field has its depth (its edge, its light and its shadow, by day and by night), and every key lifts, sinks and sounds. A new page, card or sheet is made so from the start, and a flat one found is raised. Raised does not mean heavier or thicker: it keeps the app's own measured surfaces.": "Elk oppervlak van Ingenium is met zorg verhoogd, gelaagd of verzonken, nooit vlak of kaal: elke kaart, notitie, pagina, knop en elk veld heeft diepte (een rand, licht en schaduw, overdag en ’s nachts), en elke knop komt omhoog, zakt in en klinkt. Een nieuwe pagina, kaart of pagina wordt vanaf het begin zo gemaakt, en een vlak oppervlak dat wordt gevonden, wordt verhoogd. Verhoogd betekent niet zwaarder of dikker: het behoudt de afgemeten oppervlakken van de app zelf.",
+"An Ollama model's instructions": "De instructies van een Ollama-model",
+"Name it": "Geef het een naam",
+"The Modelfile": "Het Modelfile",
+"e.g. My Ingenium helper": "bijv. Mijn Ingenium-helper",
+"Keep it as a way of working": "Bewaren als werkwijze",
+"In your profile: a project": "In je profiel: een project",
+"The language key now stands at the end of the top bar and shows the flag of the language in use. Press it to choose another language from a small panel with room for many more.": "De taalknop staat nu aan het eind van de bovenbalk en toont de vlag van de taal die in gebruik is. Druk erop om een andere taal te kiezen uit een klein paneel met ruimte voor veel meer.",
+"Ingenia's folders now read in your language: the drawer, each folder's notes and timeline, and what Ingenia says as it makes folders and brings their notes up to date.": "De mappen van Ingenia zijn nu in je taal te lezen: de la, de notities en de tijdlijn van elke map, en wat Ingenia zegt terwijl het mappen maakt en hun notities bijwerkt.",
+"More of Ingenium reads in your language too: Schedae's filters and the headings of its days, the names of the papers, the headings of the chat lists, the Engine card and its keys, Memoria's plates and some keys of the browser.": "Ook meer van Ingenium is in je taal te lezen: de filters van Schedae en de koppen van zijn dagen, de namen van de papieren, de koppen van de chatlijsten, de kaart Engine en zijn knoppen, de platen van Memoria en enkele knoppen van de browser."
 },
 "g": {
 "Status: {1}. The app needs its engine once before models can run.": "Status: {1}. De app heeft zijn engine één keer nodig voordat modellen kunnen draaien.",
@@ -6354,7 +6595,10 @@
 "{1} Nothing needs doing yet. When you like, Clean the library frees old copies, and at 90 % old copies go on their own.": "{1} Er hoeft nog niets te gebeuren. Wanneer je wilt, maakt ‘De bibliotheek opschonen’ oude kopieën vrij, en bij 90% gaan oude kopieën vanzelf weg.",
 "{1} Nothing needs doing yet. When you like, Clean the library frees old copies.": "{1} Er hoeft nog niets te gebeuren. Wanneer je wilt, maakt ‘De bibliotheek opschonen’ oude kopieën vrij.",
 "What you asked Ingenium to remember. It goes with every conversation, to any model, so it knows these things. Say {1} in a message, or press the bookmark under one of yours.": "Wat je Ingenium hebt gevraagd te onthouden. Het gaat mee met elk gesprek, naar elk model, zodat het deze dingen weet. Zeg {1} in een bericht, of druk op de bladwijzer onder een van de jouwe.",
-"{1} your password and your ten words. One more, kept somewhere else, makes being locked out very unlikely.": "{1} je wachtwoord en je tien woorden. Nog een, ergens anders bewaard, maakt buitengesloten raken heel onwaarschijnlijk."
+"{1} your password and your ten words. One more, kept somewhere else, makes being locked out very unlikely.": "{1} je wachtwoord en je tien woorden. Nog een, ergens anders bewaard, maakt buitengesloten raken heel onwaarschijnlijk.",
+"Used {n} facts Ingenium knows: {1}": "{n} feiten gebruikt die Ingenium kent: {1}",
+"Used {n} fact Ingenium knows: {1}": "{n} feit gebruikt dat Ingenium kent: {1}",
+"A model you made in Ollama keeps its instructions in its Modelfile. In a terminal, {1} followed by the model's name prints it. Paste it here: its instructions become a way of working, which any conversation can switch on with the + key, and a folder can carry.": "Een model dat je in Ollama maakte, bewaart zijn instructies in zijn Modelfile. In een terminal toont {1} gevolgd door de naam van het model het. Plak het hier: de instructies worden een werkwijze, die elk gesprek met de +-knop kan aanzetten en die een map kan meedragen."
 },
 "p": [
 [
@@ -9372,6 +9616,570 @@
 [
 "{#}. {w}: away.",
 "{#}. {w}: weg."
+],
+[
+"Filters on: {#1} of {#2} notes shown",
+"Filters aan: {#1} van {#2} notities getoond"
+],
+[
+"Paper: {s}",
+"Papier: {s}"
+],
+[
+"Unload {w}",
+"{w} ontladen"
+],
+[
+"It answers from {w}; this device keeps its memory free.",
+"Het antwoordt vanaf {w}; dit apparaat houdt zijn geheugen vrij."
+],
+[
+"It could not load: {w}",
+"Het kon niet laden: {w}"
+],
+[
+"Loaded and ready, for every page. Its file is about {n1} GB of this device's {n2} GB.",
+"Geladen en klaar, voor elke pagina. Het bestand neemt ongeveer {n1} GB van de {n2} GB van dit apparaat in."
+],
+[
+"Loaded for a page's work; {s} is the app's model.",
+"Geladen voor het werk van een pagina; {s} is het model van de app."
+],
+[
+"Loaded for a page's work; {s} is the app's model. Its file is about {n1} GB of this device's {n2} GB.",
+"Geladen voor het werk van een pagina; {s} is het model van de app. Het bestand neemt ongeveer {n1} GB van de {n2} GB van dit apparaat in."
+],
+[
+"Pages load {s} when they need it, or press Load.",
+"Pagina’s laden {s} wanneer ze het nodig hebben, of druk op Laden."
+],
+[
+"Stopped: {s}.",
+"Gestopt: {s}."
+],
+[
+"Stops the model now: it is writing for {s}",
+"Stopt het model nu: het schrijft voor {s}"
+],
+[
+"Writing now: {s}.",
+"Nu aan het schrijven: {s}."
+],
+[
+"A new fact about {s}",
+"Een nieuw feit over {s}"
+],
+[
+"Plate {w}",
+"Plaat {w}"
+],
+[
+"Show every star ({#})",
+"Alle sterren tonen ({#})"
+],
+[
+"Star {#} · {s}",
+"Ster {#} · {s}"
+],
+[
+"Star {#}: {w}",
+"Ster {#}: {w}"
+],
+[
+"Used in {#} chat this week.",
+"Deze week gebruikt in {#} chat."
+],
+[
+"Used in {#} chats this week.",
+"Deze week gebruikt in {#} chats."
+],
+[
+"New conversations wait in these folders. {s} can read them and write each folder's notes, one at a time. Nothing is written until you say so; tick the ones you want.",
+"Er wachten nieuwe gesprekken in deze mappen. {s} kan ze lezen en de notities van elke map schrijven, één voor één. Er wordt niets geschreven tot jij het zegt; vink aan wat je wilt."
+],
+[
+"New conversations wait in this folder. {s} can read them and write each folder's notes, one at a time. Nothing is written until you say so; tick the ones you want.",
+"Er wachten nieuwe gesprekken in deze map. {s} kan ze lezen en de notities van elke map schrijven, één voor één. Er wordt niets geschreven tot jij het zegt; vink aan wat je wilt."
+],
+[
+"Nothing yet. Add what is true of {w} in your own words; Ingenium also suggests what it learns from this folder and from Fabrica, and asks you first.",
+"Nog niets. Voeg in je eigen woorden toe wat waar is over {w}; Ingenium stelt ook voor wat het uit deze map en uit Fabrica leert, en vraagt het je eerst."
+],
+[
+"{s} is reading its new conversations and writing the folder's notes. The notes as they were are kept, and the folder offers Undo.",
+"{s} leest de nieuwe gesprekken en schrijft de notities van de map. De notities zoals ze waren blijven bewaard, en de map biedt Ongedaan maken."
+],
+[
+"Fabrica keeps no app named {w} yet. Bring its files into Fabrica, or open it in Code from Fabrica, and its repository shows here.",
+"Fabrica bewaart nog geen app met de naam {w}. Haal de bestanden ervan binnen in Fabrica, of open de app in Code vanuit Fabrica, en de repository verschijnt hier."
+],
+[
+"{n} folders made. No conversation could be sorted by its words: move them by hand under Not sorted yet.",
+"{n} mappen gemaakt. Geen enkel gesprek kon op zijn woorden worden ingedeeld: verplaats ze met de hand onder Nog niet ingedeeld."
+],
+[
+"{n} folder made. No conversation could be sorted by its words: move them by hand under Not sorted yet.",
+"{n} map gemaakt. Geen enkel gesprek kon op zijn woorden worden ingedeeld: verplaats ze met de hand onder Nog niet ingedeeld."
+],
+[
+"No folder for {w} yet. Make one, and its notes go with every conversation and Code session on it.",
+"Nog geen map voor {w}. Maak er een, en de notities gaan mee met elk gesprek en elke Code-sessie eraan."
+],
+[
+"No folder not read yet matches {q}. Clear the left pull, or press the label to see every folder.",
+"Geen nog niet gelezen map voor de zoekopdracht {q}. Maak de linkergreep leeg, of druk op het label om elke map te zien."
+],
+[
+"Built in at your word. They go with every conversation in this folder, after How I work on {w}.",
+"Op jouw woord ingebouwd. Ze gaan mee met elk gesprek in deze map, na Hoe ik aan {w} werk."
+],
+[
+"All of {w}: its folder, its repository, its releases and its conversations, in one place",
+"Alles van {w}: de map, de repository, de releases en de gesprekken, op één plek"
+],
+[
+"{w} wears its own logo now: on its folder in the drawer, its card and its cover.",
+"{w} draagt nu een eigen logo: op de map in de la, op de kaart en op de omslag."
+],
+[
+"Kept as a way of working: {w}. Switch it on in any conversation with the + key.",
+"Bewaard als werkwijze: {w}. Zet die aan in elk gesprek met de +-knop."
+],
+[
+"{w}: its folder's notes go with this session. Press for all of it in one place.",
+"{w}: de notities van de map gaan mee met deze sessie. Druk om alles op één plek te zien."
+],
+[
+"{w}: {n1} conversations · summary of {d}, {n2} not read yet. Opens the folder.",
+"{w}: {n1} gesprekken · samenvatting van {d}, {n2} nog niet gelezen. Opent de map."
+],
+[
+"{w}: {n1} conversation · summary of {d}, {n2} not read yet. Opens the folder.",
+"{w}: {n1} gesprek · samenvatting van {d}, {n2} nog niet gelezen. Opent de map."
+],
+[
+"Brought up to date {d} with {w}. Every conversation in this folder is read.",
+"Bijgewerkt op {d} met {w}. Elk gesprek in deze map is gelezen."
+],
+[
+"No folder for {w} yet: make one, and its notes go with every session on it.",
+"Nog geen map voor {w}: maak er een, en de notities gaan mee met elke sessie eraan."
+],
+[
+"Brought up to date by itself {d}, while you were away from the keyboard.",
+"Vanzelf bijgewerkt op {d}, terwijl je niet achter het toetsenbord zat."
+],
+[
+"It could not be finished: {s} ({n} conversations were read and kept.)",
+"Het kon niet worden afgemaakt: {s} ({n} gesprekken zijn gelezen en bewaard.)"
+],
+[
+"Ollama's app keeps no chats on this computer (Ingenium looked in {w})",
+"De app van Ollama bewaart geen chats op deze computer (Ingenium zocht in {w})"
+],
+[
+"A folder for {w} is made: its notes go with every Code session on it.",
+"Er is een map voor {w} gemaakt: de notities gaan mee met elke Code-sessie eraan."
+],
+[
+"It could not be finished: {s} ({n} conversation were read and kept.)",
+"Het kon niet worden afgemaakt: {s} ({n} gesprek is gelezen en bewaard.)"
+],
+[
+"Brought up to date {d}. Every conversation in this folder is read.",
+"Bijgewerkt op {d}. Elk gesprek in deze map is gelezen."
+],
+[
+"Keep the ones that are right, in How I work on {w}; drop the rest.",
+"Bewaar de juiste, in Hoe ik aan {w} werk; wijs de rest af."
+],
+[
+"Brought up to date {d} with {w}. {n} conversations not read yet.",
+"Bijgewerkt op {d} met {w}. {n} gesprekken nog niet gelezen."
+],
+[
+"Brought up to date {d} with {w}. {n} conversation not read yet.",
+"Bijgewerkt op {d} met {w}. {n} gesprek nog niet gelezen."
+],
+[
+"The summary of {w} is up to date: {n} conversations read, once.",
+"De samenvatting van {w} is bijgewerkt: {n} gesprekken gelezen, één keer."
+],
+[
+"Disagrees with what you said: {q}. Keep it only if it is right.",
+"Spreekt tegen wat je zei: {q}. Bewaar het alleen als het klopt."
+],
+[
+"The summary of {w} is up to date: {n} conversation read, once.",
+"De samenvatting van {w} is bijgewerkt: {n} gesprek gelezen, één keer."
+],
+[
+"A new conversation in {w}: it starts from the folder's notes.",
+"Een nieuw gesprek in {w}: het begint bij de notities van de map."
+],
+[
+"No folder matches {q}. Clear the left pull to see them all.",
+"Geen map voor de zoekopdracht {q}. Maak de linkergreep leeg om ze allemaal te zien."
+],
+[
+"{w}: {n} conversations · no summary yet. Opens the folder.",
+"{w}: {n} gesprekken · nog geen samenvatting. Opent de map."
+],
+[
+"{w}: {n} conversations · summary of {d}. Opens the folder.",
+"{w}: {n} gesprekken · samenvatting van {d}. Opent de map."
+],
+[
+"{w}: {n} conversation · no summary yet. Opens the folder.",
+"{w}: {n} gesprek · nog geen samenvatting. Opent de map."
+],
+[
+"{w}: {n} conversation · summary of {d}. Opens the folder.",
+"{w}: {n} gesprek · samenvatting van {d}. Opent de map."
+],
+[
+"Brought up to date {d}. {n} conversations not read yet.",
+"Bijgewerkt op {d}. {n} gesprekken nog niet gelezen."
+],
+[
+"Brought up to date {d}. {n} conversation not read yet.",
+"Bijgewerkt op {d}. {n} gesprek nog niet gelezen."
+],
+[
+"Folder made for {w1}. {n} conversations sorted: {w2}.",
+"Map gemaakt voor {w1}. {n} gesprekken ingedeeld: {w2}."
+],
+[
+"Folder made for {w1}. {n} conversation sorted: {w2}.",
+"Map gemaakt voor {w1}. {n} gesprek ingedeeld: {w2}."
+],
+[
+"{n1} of {n2} not read yet, used last, the first six",
+"{n1} van {n2} nog niet gelezen, op laatst gebruikt, de eerste zes"
+],
+[
+"The order of the folders: {s}. Press for the next.",
+"De volgorde van de mappen: {s}. Druk voor de volgende."
+],
+[
+"{n1} folders made. {n2} conversations sorted: {w}.",
+"{n1} mappen gemaakt. {n2} gesprekken ingedeeld: {w}."
+],
+[
+"{n1} folder made. {n2} conversations sorted: {w}.",
+"{n1} map gemaakt. {n2} gesprekken ingedeeld: {w}."
+],
+[
+"{n1} folders made. {n2} conversation sorted: {w}.",
+"{n1} mappen gemaakt. {n2} gesprek ingedeeld: {w}."
+],
+[
+"{n1} of {n2} not read yet, a to z, the first six",
+"{n1} van {n2} nog niet gelezen, van A tot Z, de eerste zes"
+],
+[
+"{n1} of {n2} not read yet, z to a, the first six",
+"{n1} van {n2} nog niet gelezen, van Z tot A, de eerste zes"
+],
+[
+"{n1} of {n2} not read yet, newest, the first six",
+"{n1} van {n2} nog niet gelezen, nieuwste eerst, de eerste zes"
+],
+[
+"{n1} of {n2} not read yet, oldest, the first six",
+"{n1} van {n2} nog niet gelezen, oudste eerst, de eerste zes"
+],
+[
+"{n1} folder made. {n2} conversation sorted: {w}.",
+"{n1} map gemaakt. {n2} gesprek ingedeeld: {w}."
+],
+[
+"Reading part {n1} of {n2} ({n3} conversations)…",
+"Deel {n1} van {n2} lezen ({n3} gesprekken)…"
+],
+[
+"Reading part {n1} of {n2} ({n3} conversation)…",
+"Deel {n1} van {n2} lezen ({n3} gesprek)…"
+],
+[
+"A conversation could not be started: {s}",
+"Er kon geen gesprek worden begonnen: {s}"
+],
+[
+"{n1} of {n2} not read yet, used last",
+"{n1} van {n2} nog niet gelezen, op laatst gebruikt"
+],
+[
+"{n1} of {n2} not read yet match {q}",
+"{n1} van {n2} nog niet gelezen voor de zoekopdracht {q}"
+],
+[
+"Kept for every conversation in {w}.",
+"Bewaard voor elk gesprek in {w}."
+],
+[
+"Nothing Ingenium knows matches {q}.",
+"Niets wat Ingenium weet komt overeen met {q}."
+],
+[
+"Writing {w}'s folder ({n1} of {n2})",
+"De map van {w} schrijven ({n1} van {n2})"
+],
+[
+"{n} folders, a to z, the first six",
+"{n} mappen, van A tot Z, de eerste zes"
+],
+[
+"{n} folders, z to a, the first six",
+"{n} mappen, van Z tot A, de eerste zes"
+],
+[
+"{n} folders, newest, the first six",
+"{n} mappen, nieuwste eerst, de eerste zes"
+],
+[
+"{n} folders, oldest, the first six",
+"{n} mappen, oudste eerst, de eerste zes"
+],
+[
+"{n1} of {n2} not read yet, a to z",
+"{n1} van {n2} nog niet gelezen, van A tot Z"
+],
+[
+"{n1} of {n2} not read yet, z to a",
+"{n1} van {n2} nog niet gelezen, van Z tot A"
+],
+[
+"{n1} of {n2} not read yet, newest",
+"{n1} van {n2} nog niet gelezen, nieuwste eerst"
+],
+[
+"{n1} of {n2} not read yet, oldest",
+"{n1} van {n2} nog niet gelezen, oudste eerst"
+],
+[
+"{n} conversation · no summary yet",
+"{n} gesprek · nog geen samenvatting"
+],
+[
+"Puts back the logo {w} had before",
+"Zet het logo terug dat {w} eerder had"
+],
+[
+"summary of {d}, {n} not read yet",
+"samenvatting van {d}, {n} nog niet gelezen"
+],
+[
+"A fact about {w}, in your words",
+"Een feit over {w}, in je eigen woorden"
+],
+[
+"{n} folders, the six used last",
+"{n} mappen, de zes laatst gebruikte"
+],
+[
+"{n} conversations sorted: {w}.",
+"{n} gesprekken ingedeeld: {w}."
+],
+[
+"Reading {n} chats from Ollama…",
+"{n} chats uit Ollama lezen…"
+],
+[
+"None not read yet matches {q}",
+"Geen nog niet gelezen map voor de zoekopdracht {q}"
+],
+[
+"{n} conversation sorted: {w}.",
+"{n} gesprek ingedeeld: {w}."
+],
+[
+"Reading {n} chat from Ollama…",
+"{n} chat uit Ollama lezen…"
+],
+[
+"It could not be finished: {s}",
+"Het kon niet worden afgemaakt: {s}"
+],
+[
+"{w} wears its own logo again.",
+"{w} draagt weer een eigen logo."
+],
+[
+"They could not be read: {s}",
+"Ze konden niet worden gelezen: {s}"
+],
+[
+"Looking for {w} in Fabrica…",
+"Zoeken naar {w} in Fabrica…"
+],
+[
+"Reading {n} conversations…",
+"{n} gesprekken lezen…"
+],
+[
+"Bring it up to date ({n})",
+"Bijwerken ({n})"
+],
+[
+"Reading {n} conversation…",
+"{n} gesprek lezen…"
+],
+[
+"{n1} of {n2} match {q}",
+"{n1} van {n2} voor de zoekopdracht {q}"
+],
+[
+"{n} folder, used last",
+"{n} map, op laatst gebruikt"
+],
+[
+"No folder matches {q}",
+"Geen map voor de zoekopdracht {q}"
+],
+[
+"Reading {n} sessions…",
+"{n} sessies lezen…"
+],
+[
+"{w}: all in one place",
+"{w}: alles op één plek"
+],
+[
+"Open the drawer: {s}",
+"De la openen: {s}"
+],
+[
+"Shut the drawer: {s}",
+"De la sluiten: {s}"
+],
+[
+"Not sorted yet ({n})",
+"Nog niet ingedeeld ({n})"
+],
+[
+"Folder made for {w}.",
+"Map gemaakt voor {w}."
+],
+[
+"In your profile: {w}",
+"In je profiel: {w}"
+],
+[
+"Reading {n} session…",
+"{n} sessie lezen…"
+],
+[
+"{w}'s logo: press it",
+"Het logo van {w}: druk erop"
+],
+[
+"Writing {w}'s folder",
+"De map van {w} schrijven"
+],
+[
+"{n} folders, a to z",
+"{n} mappen, van A tot Z"
+],
+[
+"{n} folders, z to a",
+"{n} mappen, van Z tot A"
+],
+[
+"{n} folders, newest",
+"{n} mappen, nieuwste eerst"
+],
+[
+"{n} folders, oldest",
+"{n} mappen, oudste eerst"
+],
+[
+"Conversations ({n})",
+"Gesprekken ({n})"
+],
+[
+"{n} folder, a to z",
+"{n} map, van A tot Z"
+],
+[
+"{n} folder, z to a",
+"{n} map, van Z tot A"
+],
+[
+"{n} folder, newest",
+"{n} map, nieuwste eerst"
+],
+[
+"{n} folder, oldest",
+"{n} map, oudste eerst"
+],
+[
+"{w} is open below.",
+"De map {w} is hieronder geopend."
+],
+[
+"{n} conversations",
+"{n} gesprekken"
+],
+[
+"How I work on {w}",
+"Hoe ik aan {w} werk"
+],
+[
+"Conversation: {w}",
+"Gesprek: {w}"
+],
+[
+"{n} conversation",
+"{n} gesprek"
+],
+[
+"From Ollama: {w}",
+"Uit Ollama: {w}"
+],
+[
+"Your words: {q}",
+"Je woorden: {q}"
+],
+[
+"summary of {d}",
+"samenvatting van {d}"
+],
+[
+"its parts: {w}",
+"de onderdelen: {w}"
+],
+[
+"{w}: its logo",
+"{w}: het logo"
+],
+[
+"Fabrica: {w}",
+"Fabrica: {w}"
+],
+[
+"{n} folders",
+"{n} mappen"
+],
+[
+"{n} folder",
+"{n} map"
+],
+[
+"Add to {s}",
+"Toevoegen aan {s}"
+],
+[
+"{w}'s logo",
+"Het logo van {w}"
+],
+[
+"Kept: {w}",
+"Bewaard: {w}"
+],
+[
+"{n} new",
+"{n} nieuw"
 ]
 ]
 }

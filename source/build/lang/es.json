@@ -4153,7 +4153,7 @@
 "Installed and checked": "Instalado y comprobado",
 "Put it in a house…": "Ponerlo en una casa…",
 "Engine's own count": "Recuento del motor",
-"Unload the model now": "Descargar el modelo ahora",
+"Unload the model now": "Liberar el modelo ahora",
 "The latest builds of your apps, kept in your app library.": "Las últimas versiones de tus apps, guardadas en tu biblioteca de apps.",
 "The studio keeps the three latest saved moments of your desk, at least 45 seconds apart. A desk of more than about a million characters is too large to keep this way: export a backup instead, in Settings. Each shows how it differs from what you have now, and the version of Ingenium that kept it. Returning to one saves what you have now first.": "El estudio guarda los tres últimos momentos guardados de tu escritorio, con al menos 45 segundos entre ellos. Un escritorio de más de aproximadamente un millón de caracteres es demasiado grande para guardarlo así: exporta una copia de seguridad, en Ajustes. Cada uno muestra en qué se diferencia de lo que tienes ahora y la versión de Ingenium que lo guardó. Volver a uno guarda primero lo que tienes ahora.",
 "Nothing on the shelf yet. A moment is kept as you work, at most one every 45 seconds. A very large desk is not kept here, so export a backup now and then.": "Todavía no hay nada en la estantería. Se guarda un momento mientras trabajas, como mucho uno cada 45 segundos. Un escritorio muy grande no se guarda aquí, así que exporta una copia de seguridad de vez en cuando.",
@@ -5069,8 +5069,8 @@
 "The first key shows your status: At the desk, Stepped away, Deep in study, In a session or Out of session. Starting the focus clock marks you In a session and gives your status back when it stops.": "El primer botón muestra tu estado: En mi escritorio, Ausente un momento, Estudiando a fondo, En sesión o Fuera de sesión. Al iniciar el reloj de concentración quedas En sesión, y tu estado vuelve cuando se detiene.",
 "These show the engine, the part that runs models, and who answers. A green dot means ready. The Engine key opens the engine's panel, shown next; the second key lets you choose who answers, a model on this device or a service you connected, from any page.": "Estos muestran el motor, la parte que ejecuta los modelos, y quién responde. Un punto verde significa que está listo. El botón Motor abre el panel del motor, que se muestra a continuación; el segundo botón te deja elegir quién responde, un modelo en este dispositivo o un servicio que conectaste, desde cualquier página.",
 "These show the engine, the part that runs models, and who answers. A green dot means ready.": "Estos muestran el motor, la parte que ejecuta los modelos, y quién responde. Un punto verde significa que está listo.",
-"The Engine key opens the engine's own panel: the one model every page writes with, chosen from the models ready on this device or lent by your other computers. Its state and gauge show whether it is running and how much of this device's memory its file takes; Load and Unload are here, with the model's Reply, Memory and Effort, which stay the same in every place. The tour only points: it changes nothing here.": "El botón Motor abre el panel propio del motor: el único modelo con el que escribe cada página, elegido entre los modelos listos en este dispositivo o prestados por tus otros ordenadores. Su estado y su indicador muestran si está en marcha y cuánta memoria de este dispositivo ocupa su archivo; Cargar y Descargar están aquí, con la Respuesta, la Memoria y el Esfuerzo del modelo, que siguen iguales en todas partes. La visita solo señala: aquí no cambia nada.",
-"The Engine key opens the engine's own panel: the one model every page writes with, chosen from the models ready on this device or lent by your other computers. Its state and gauge show whether it is running and how much of this device's memory its file takes; Load and Unload are here, with the model's Reply, Memory and Effort, which stay the same in every place.": "El botón Motor abre el panel propio del motor: el único modelo con el que escribe cada página, elegido entre los modelos listos en este dispositivo o prestados por tus otros ordenadores. Su estado y su indicador muestran si está en marcha y cuánta memoria de este dispositivo ocupa su archivo; Cargar y Descargar están aquí, con la Respuesta, la Memoria y el Esfuerzo del modelo, que siguen iguales en todas partes.",
+"The Engine key opens the engine's own panel: the one model every page writes with, chosen from the models ready on this device or lent by your other computers. Its state and gauge show whether it is running and how much of this device's memory its file takes; Load and Unload are here, with the model's Reply, Memory and Effort, which stay the same in every place. The tour only points: it changes nothing here.": "El botón Motor abre el panel propio del motor: el único modelo con el que escribe cada página, elegido entre los modelos listos en este dispositivo o prestados por tus otros ordenadores. Su estado y su indicador muestran si está en marcha y cuánta memoria de este dispositivo ocupa su archivo; Cargar y Liberar están aquí, con la Respuesta, la Memoria y el Esfuerzo del modelo, que siguen iguales en todas partes. La visita solo señala: aquí no cambia nada.",
+"The Engine key opens the engine's own panel: the one model every page writes with, chosen from the models ready on this device or lent by your other computers. Its state and gauge show whether it is running and how much of this device's memory its file takes; Load and Unload are here, with the model's Reply, Memory and Effort, which stay the same in every place.": "El botón Motor abre el panel propio del motor: el único modelo con el que escribe cada página, elegido entre los modelos listos en este dispositivo o prestados por tus otros ordenadores. Su estado y su indicador muestran si está en marcha y cuánta memoria de este dispositivo ocupa su archivo; Cargar y Liberar están aquí, con la Respuesta, la Memoria y el Esfuerzo del modelo, que siguen iguales en todas partes.",
 "Display changes the look: day or night, raised or flat, the navigation at the side or along the top, and how much moves on screen. Calm and Minimal motion are there for days that need quiet.": "Visualización cambia el aspecto: día o noche, en relieve o plano, la navegación al lado o arriba, y cuánto se mueve en pantalla. Los movimientos Calmado y Mínimo están para los días que piden calma.",
 "About shows the version and build number of this copy, which helps when you update.": "Acerca de muestra la versión y el número de build de esta copia, lo que ayuda cuando actualizas.",
 "Tell Ingenium your name, a little about you, and how you like answers: short or detailed, warm or plain. Every model is given it at the start of each chat, unless you switch it off.": "Dile a Ingenium tu nombre, un poco sobre ti y cómo te gustan las respuestas: breves o detalladas, cálidas o sencillas. Cada modelo lo recibe al empezar cada chat, salvo que lo desactives.",
@@ -5436,7 +5436,7 @@
 "Adamas: the diamond and its holder are drawn sharp again; a slower chip draws fewer frames rather than a blurred picture.": "Adamas: el diamante y su soporte vuelven a dibujarse nítidos; un chip más lento dibuja menos fotogramas en lugar de una imagen borrosa.",
 "The welcome door's paragraph is written in the greeting's serif, a little smaller.": "El párrafo de la puerta de bienvenida está escrito con la letra con remates del saludo, un poco más pequeña.",
 "The welcome's orbs ride their orbit round the seal, as Home's do.": "Los orbes de la bienvenida recorren su órbita alrededor del sello, como los de Inicio.",
-"Engine: Stop writing stands beside Load and Unload, to end a reply at once.": "Motor: Dejar de escribir está junto a Cargar y Descargar, para terminar una respuesta al instante.",
+"Engine: Stop writing stands beside Load and Unload, to end a reply at once.": "Motor: Dejar de escribir está junto a Cargar y Liberar, para terminar una respuesta al instante.",
 "Folders: Ingenium asks before a model writes into a folder, and you pick which folders it reads.": "Carpetas: Ingenium pregunta antes de que un modelo escriba en una carpeta, y tú eliges qué carpetas lee.",
 "Fabrica: its seal at the head is a key that answers you, its name is written whole, and its three panels open at their full length.": "Fabrica: su sello en la cabecera es un botón que te responde, su nombre se escribe entero, y sus tres paneles se abren a todo su largo.",
 "The welcome orbit has a second orb: every other profile on this device, or Someone else, to add one.": "La órbita de la bienvenida tiene un segundo orbe: cada otro perfil de este dispositivo, u Otra persona, para añadir uno.",
@@ -5487,7 +5487,7 @@
 "The Engine panel names the model in use in its lower section even when the model has no name of its own (it read For undefined).": "El panel Motor nombra el modelo en uso en su parte inferior incluso cuando el modelo no tiene nombre propio (ponía «For undefined»).",
 "Mentes, Health: each model's card and the readings above it lie flat, as Your models' cards do, and pop out with Ingenium's raised lift only under the pointer.": "Mentes, Salud: la tarjeta de cada modelo y las lecturas de encima quedan planas, como las tarjetas de Tus modelos, y solo se elevan con el relieve de Ingenium bajo el puntero.",
 "Adamas: Show the preview and Show the code appear whenever their panel is closed or hidden, and bring it back; a large app opened part by part says so, and its Close key names it. Display has Bring back every panel, for every page.": "Adamas: Mostrar la vista previa y Mostrar el código aparecen siempre que su panel esté cerrado u oculto, y lo recuperan; una app grande abierta parte por parte lo indica, y su botón Cerrar la nombra. Visualización tiene Recuperar todos los paneles, para cada página.",
-"The Engine panel, from the top bar: Unload, naming the model, and Load stand first, right under the model in use.": "El panel Motor, desde la barra superior: Descargar, que nombra el modelo, y Cargar van primero, justo debajo del modelo en uso.",
+"The Engine panel, from the top bar: Unload, naming the model, and Load stand first, right under the model in use.": "El panel Motor, desde la barra superior: Liberar, que nombra el modelo, y Cargar van primero, justo debajo del modelo en uso.",
 "Ingenia: an app's logo on its folder page is a real button: it goes down into a socket while you hold it, springs back, and plays a flourish, a different one each time; Ingenium's seal plays its own, as on Home.": "Ingenia: el logo de una app en su página de carpeta es un botón de verdad: baja a un hueco mientras lo mantienes pulsado, vuelve de golpe y hace una floritura, distinta cada vez; el sello de Ingenium hace la suya, como en Inicio.",
 "Fabrica's tree: the little hand is back over the diamond, the glass bulbs and the parts, smaller, and it steps aside while the diamond spins.": "El árbol de Fabrica: la manita vuelve sobre el diamante, las bombillas de cristal y las piezas, más pequeña, y se aparta mientras el diamante gira.",
 "The Mac and Windows apps always quit when their window closes, stopping the engine first; a model's file is found again wherever Ingenium keeps models, built-in models included.": "Las apps de Mac y Windows siempre se cierran al cerrar su ventana, deteniendo antes el motor; el archivo de un modelo vuelve a encontrarse dondequiera que Ingenium guarde modelos, incluidos los modelos integrados.",
@@ -6327,7 +6327,248 @@
 "Home's third and fourth steps now read whole in each of the eight languages.": "Los pasos tercero y cuarto de Inicio se leen ahora completos en cada uno de los ocho idiomas.",
 "In Troubleshoot, the line that lists your computers in your order now reads whole in each of the eight languages.": "En Solucionar problemas, la línea que enumera tus ordenadores en tu orden ahora se lee entera en cada uno de los ocho idiomas.",
 "While Opes's astrolabe is only looked at, it draws fewer pictures each second, 20 to 24 against 30, so your computer works less; under the pointer, in a press or a drag, and while a part still turns, it draws 30 as before.": "Mientras el astrolabio de Opes solo se mira, dibuja menos imágenes por segundo, de 20 a 24 en lugar de 30, así que tu ordenador trabaja menos; bajo el puntero, al pulsar o arrastrar, y mientras una pieza aún gira, dibuja 30 como antes.",
-"On a large display, Mentes's head now spans the whole page, as the heads of the other pages do, by Day and by Night.": "En una pantalla grande, la cabecera de Mentes ocupa ahora toda la página, como las cabeceras de las demás páginas, de Día y de Noche."
+"On a large display, Mentes's head now spans the whole page, as the heads of the other pages do, by Day and by Night.": "En una pantalla grande, la cabecera de Mentes ocupa ahora toda la página, como las cabeceras de las demás páginas, de Día y de Noche.",
+"All notes": "Todas las notas",
+"Any time": "Cualquier fecha",
+"Back to the filters": "Volver a los filtros",
+"Close the filters": "Cerrar los filtros",
+"Earlier this month": "Antes este mes",
+"Earlier this week": "Antes esta semana",
+"Every paper": "Todos los papeles",
+"Filter notes": "Filtrar notas",
+"Filter the notes": "Filtrar las notas",
+"Filter the notes: when, which, paper, order": "Filtrar las notas: cuándo, cuáles, papel, orden",
+"Newest first": "Las más recientes primero",
+"Oldest first": "Las más antiguas primero",
+"Older": "Más antiguo",
+"Order": "Orden",
+"Paper": "Papel",
+"Pinned": "Fijadas",
+"Put away": "Guardadas",
+"Search notes…": "Buscar en las notas…",
+"The date on each note": "La fecha en cada nota",
+"The days as headings": "Los días como encabezados",
+"This month": "Este mes",
+"This week": "Esta semana",
+"When": "Cuándo",
+"Which": "Cuáles",
+"Previous 7 days": "Últimos 7 días",
+"Previous 30 days": "Últimos 30 días",
+"Lavender": "Lavanda",
+"Vellum": "Vitela",
+"Antique gold": "Oro antiguo",
+"Mist": "Bruma",
+"Midnight": "Medianoche",
+"Rose quartz": "Cuarzo rosa",
+"Garnet": "Granate",
+"Moss": "Musgo",
+"Bronze": "Bronce",
+"Unload": "Liberar",
+"Unload the model": "Liberar el modelo",
+"Stop writing": "Dejar de escribir",
+"Choose a model below.": "Elige un modelo abajo.",
+"Close the engine panel": "Cerrar el panel Motor",
+"Every page writes with it": "Todas las páginas escriben con él",
+"Loading into this device's memory…": "Cargando en la memoria de este dispositivo…",
+"No model is ready on this device yet. Mentes brings one in.": "Aún no hay ningún modelo listo en este dispositivo. Mentes trae uno.",
+"No model loaded": "Ningún modelo cargado",
+"Nothing was being written.": "No se estaba escribiendo nada.",
+"Running": "En marcha",
+"Writing": "Escribiendo",
+"Resting": "En reposo",
+"Lent": "Prestado",
+"Stopped": "Detenido",
+"Its model": "Su modelo",
+"It could not load. Try Load again, or another model.": "No se pudo cargar. Prueba Cargar de nuevo u otro modelo.",
+"Loaded and ready, for every page.": "Cargado y listo, para todas las páginas.",
+"The model is not writing anything now": "El modelo no está escribiendo nada ahora",
+"The engine and its model": "El motor y su modelo",
+"the model": "el modelo",
+"your model": "tu modelo",
+"a reply": "una respuesta",
+"Ingenia, bringing an app's folder up to date": "Ingenia, que pone al día la carpeta de una app",
+"Memory, noting a chat": "La memoria, que anota un chat",
+"A chat": "Un chat",
+"A memory": "Un recuerdo",
+"Fabrica says": "Fabrica dice",
+"Found on every plate": "Encontrado en cada lámina",
+"It learned": "Aprendió",
+"Its folder says": "Su carpeta dice",
+"Nothing found": "No se encontró nada",
+"Nothing on any plate holds those words.": "Ninguna lámina contiene esas palabras.",
+"Show fewer": "Mostrar menos",
+"Something Ingenium should know about you": "Algo que Ingenium debería saber de ti",
+"The back of the plate": "El reverso de la lámina",
+"These two disagree. Which is right?": "Estos dos no coinciden. ¿Cuál es el correcto?",
+"Use it again": "Volver a usarlo",
+"What was found": "Lo que se encontró",
+"Open it in From your chats": "Abrirlo en la sala De tus chats",
+"Your words stay; the other is let go.": "Tus palabras se quedan; el otro se descarta.",
+"Wisteria": "Glicinia",
+"Aubergine": "Berenjena",
+"Hydrangea": "Hortensia",
+"Twilight": "Crepúsculo",
+"Orchid": "Orquídea",
+"Mulberry": "Mora",
+"Heather": "Brezo",
+"Dusk": "Anochecer",
+"White": "Blanco",
+"Light grey": "Gris claro",
+"Dark grey": "Gris oscuro",
+"Black": "Negro",
+"Moonstone": "Piedra luna",
+"Pewter": "Peltre",
+"Graphite": "Grafito",
+"Customise": "Personalizar",
+"Add to the reading list": "Añadir a la lista de lectura",
+"Open in your own browser": "Abrir en tu propio navegador",
+"Not this": "Esto no",
+"Keep mine": "Conservar el mío",
+"Keep the new one": "Conservar el nuevo",
+"Back to the plate": "Volver a la lámina",
+"Keep all that agree": "Conservar todos los que coinciden",
+"Bring my folders up to date by themselves while I am away": "Poner mis carpetas al día solas mientras no estoy",
+"That fact is already on this plate.": "Ese dato ya está en esta lámina.",
+"The new fact is kept in place of yours.": "El dato nuevo se guarda en lugar del tuyo.",
+"Metal": "Metal",
+"Logo": "Logotipo",
+"Where you are": "Dónde estás",
+"Back to all your folders": "Volver a todas tus carpetas",
+"The folder's new name": "El nuevo nombre de la carpeta",
+"Keep the name": "Conservar este nombre",
+"Start a conversation in this folder": "Empezar una conversación en esta carpeta",
+"No summary yet. Ingenium reads the conversations in this folder once, and writes where things stand: what is done, the decisions, and what is open.": "Aún sin resumen. Ingenium lee una sola vez las conversaciones de esta carpeta y escribe en qué punto están las cosas: lo que está hecho, las decisiones y lo que queda abierto.",
+"Seen in the conversations: how you like to work": "Visto en las conversaciones: cómo te gusta trabajar",
+"Drop": "Descartar",
+"In your own words. It goes with every conversation in this folder, after How I work on every app.": "Con tus propias palabras. Acompaña a cada conversación de esta carpeta, después de Cómo trabajo, en cada app.",
+"Kept by Ingenium when the summary is brought up to date; change or remove any.": "Ingenium lo lleva cuando pone al día el resumen; puedes cambiar o quitar cualquier cosa.",
+"Decisions so far": "Decisiones hasta ahora",
+"Open next": "Por hacer a continuación",
+"Add one": "Añadir",
+"None yet.": "Nada todavía.",
+"Decisions": "Decisiones",
+"Open one to carry on: it starts from this folder's notes.": "Abre una para continuar: empieza desde las notas de esta carpeta.",
+"None yet. Bring in your work on the Folders page, or start one here.": "Ninguna todavía. Trae tu trabajo en la página Carpetas, o empieza una aquí.",
+"None yet. Bring in your work on the Ingenia page, or start one here.": "Ninguna todavía. Trae tu trabajo en la página Ingenia, o empieza una aquí.",
+"A conversation that uses these words most is sorted into this folder: its name, and the names of its parts.": "Una conversación que usa más estas palabras se clasifica en esta carpeta: su nombre y los nombres de sus partes.",
+"Another word, e.g. a part's name": "Otra palabra, por ejemplo el nombre de una parte",
+"Another word that marks this folder": "Otra palabra que identifica esta carpeta",
+"Its files and instructions": "Sus archivos e instrucciones",
+"The project's window could not be opened.": "No se pudo abrir la ventana del proyecto.",
+"Make the folder": "Crear la carpeta",
+"The app's name": "El nombre de la app",
+"The new app's name": "El nombre de la nueva app",
+"Tick at least one app.": "Marca al menos una app.",
+"In your app library": "En tu biblioteca de apps",
+"Read by Lector": "Leído por Lector",
+"a project": "un proyecto",
+"Carried over": "Importada",
+"Move it to a folder": "Moverla a una carpeta",
+"sorted by its words": "clasificada por sus palabras",
+"A conversation": "Una conversación",
+"Read the sessions on this computer": "Leer las sesiones de este ordenador",
+"Read Ollama's chats on this computer": "Leer los chats de Ollama en este ordenador",
+"Kept: it goes with every conversation in a folder.": "Guardado: acompaña a cada conversación de una carpeta.",
+"Claude Code keeps each session in the .claude folder of your home folder. Ingenium reads them there, on your press, and only them.": "Claude Code guarda cada sesión en la carpeta .claude de tu carpeta personal. Ingenium las lee allí, cuando pulsas, y solo a ellas.",
+"A model you made in Ollama keeps its instructions in its Modelfile: paste it, and they become a way of working.": "Un modelo que hiciste en Ollama guarda sus instrucciones en su Modelfile: pégalo y se convierten en una forma de trabajar.",
+"Ollama's own app keeps your chats in a file on this computer. Ingenium reads a copy of it, on your press, shows you what it found, and brings in only what you choose; Ollama's file is never changed. A model you made in Ollama keeps its instructions in its Modelfile: paste it, and they become a way of working.": "La propia app de Ollama guarda tus chats en un archivo de este ordenador. Ingenium lee una copia, cuando pulsas, te muestra lo que encontró y trae solo lo que eliges; el archivo de Ollama nunca se cambia. Un modelo que hiciste en Ollama guarda sus instrucciones en su Modelfile: pégalo y se convierten en una forma de trabajar.",
+"From Ollama": "Desde Ollama",
+"Ingenium is already bringing a folder up to date.": "Ingenium ya está poniendo al día una carpeta.",
+"A model is needed to bring the summary up to date: get one on the Models page, or choose your connected model in Lector or Vocatio.": "Hace falta un modelo para poner al día el resumen: consigue uno en la página Modelos, o elige tu modelo conectado en Lector o Vocatio.",
+"Nothing new to read: the summary is up to date.": "Nada nuevo que leer: el resumen está al día.",
+"stopped at your word": "detenido a petición tuya",
+"no model can be asked from here": "desde aquí no se puede consultar ningún modelo",
+"This page cannot read exports.": "Esta página no puede leer exportaciones.",
+"This page cannot read pasted conversations.": "Esta página no puede leer conversaciones pegadas.",
+"Only the Ingenium app on a computer can read Claude Code's sessions by itself. Here, choose the .jsonl files in the .claude/projects folder.": "Solo la app Ingenium en un ordenador puede leer por sí misma las sesiones de Claude Code. Aquí, elige los archivos .jsonl de la carpeta .claude/projects.",
+"Looking for Claude Code's sessions on this computer…": "Buscando las sesiones de Claude Code en este ordenador…",
+"no Claude Code sessions were found in .claude/projects on this computer": "no se encontró ninguna sesión de Claude Code en .claude/projects en este ordenador",
+"a session could not be read": "no se pudo leer una sesión",
+"Only the Ingenium app on a Mac or Windows computer can read Ollama's chats.": "Solo la app Ingenium en un Mac o un ordenador con Windows puede leer los chats de Ollama.",
+"Looking for Ollama's chats on this computer…": "Buscando los chats de Ollama en este ordenador…",
+"Ollama's chats could not be read": "No se pudieron leer los chats de Ollama",
+"Ollama's app is here, but holds no chats yet": "La app de Ollama está aquí, pero aún no tiene chats",
+"No SYSTEM instructions were found in what was pasted: paste the whole Modelfile.": "No se encontraron instrucciones SYSTEM en lo pegado: pega el Modelfile completo.",
+"Your first folder starts below.": "Tu primera carpeta empieza abajo.",
+"Name the new folder below.": "Pon nombre a la nueva carpeta abajo.",
+"The folder is open below.": "La carpeta está abierta abajo.",
+"Your conversations and your ways of working from elsewhere, brought into Ingenium on this device.": "Tus conversaciones y tus formas de trabajar de otros sitios, traídas a Ingenium en este dispositivo.",
+"no summary yet": "aún sin resumen",
+"Z to A": "De la Z a la A",
+"Every folder is read": "Todas las carpetas están leídas",
+"Every conversation in your folders is read. Press the label to see every folder.": "Todas las conversaciones de tus carpetas están leídas. Pulsa la etiqueta para ver todas las carpetas.",
+"The drawer: only the folders with conversations not read yet.": "El cajón: solo las carpetas con conversaciones sin leer.",
+"The drawer: every folder.": "El cajón: todas las carpetas.",
+"The drawer: used last.": "El cajón: por último uso.",
+"The drawer: a to z.": "El cajón: de la A a la Z.",
+"The drawer: z to a.": "El cajón: de la Z a la A.",
+"The drawer: newest.": "El cajón: las más recientes primero.",
+"The drawer: oldest.": "El cajón: las más antiguas primero.",
+"Showing only the folders with conversations not read yet. Press to show every folder.": "Se muestran solo las carpetas con conversaciones sin leer. Pulsa para mostrar todas las carpetas.",
+"Show every folder": "Mostrar todas las carpetas",
+"The folder's papers": "Los papeles de la carpeta",
+"Turn the wheel to flip through them all": "Gira la rueda para hojearlos todos",
+"How to bring it in": "Cómo traerlo",
+"Its logo": "Su logotipo",
+"Choose a picture": "Elegir una imagen",
+"A picture of the logo, or a Mac app's icon file (.icns)": "Una imagen del logotipo, o el archivo de icono de una app de Mac (.icns)",
+"From the app's page": "Desde la página de la app",
+"The app's own page: Ingenium reads the logo it names": "La página propia de la app: Ingenium lee el logotipo que nombra",
+"Its own logo again": "Otra vez su propio logotipo",
+"Or drop a picture or the app's page on its logo.": "O suelta una imagen o la página de la app sobre su logotipo.",
+"That picture could not be read: choose another.": "No se pudo leer esa imagen: elige otra.",
+"Choose a picture (PNG, JPEG, WebP, GIF, SVG, ICO or AVIF), a Mac app's icon file (.icns), or the app's own page.": "Elige una imagen (PNG, JPEG, WebP, GIF, SVG, ICO o AVIF), el archivo de icono de una app de Mac (.icns) o la página propia de la app.",
+"That picture is too large to keep as a logo: choose a smaller one.": "Esa imagen es demasiado grande para guardarla como logotipo: elige una más pequeña.",
+"That page names no logo of its own.": "Esa página no nombra ningún logotipo propio.",
+"That icon file holds no picture this page can read: choose a PNG of the icon.": "Ese archivo de icono no contiene ninguna imagen que esta página pueda leer: elige un PNG del icono.",
+"The app's logo": "El logotipo de la app",
+"The app's logo: press it": "El logotipo de la app: púlsalo",
+"Linked to it": "Lo que está vinculado",
+"Open in Memory": "Abrir en Memoria",
+"Forget": "Olvidar",
+"The fact, in your words": "El dato, con tus palabras",
+"Keep it so": "Dejarlo así",
+"Its notes brought up to date": "Sus notas puestas al día",
+"Its timeline": "Su cronología",
+"Update the ones I picked": "Actualizar los que elegí",
+"Bring your apps' folders up to date?": "¿Poner al día las carpetas de tus apps?",
+"in Memory above": "en Memoria, más arriba",
+"From a chat": "De un chat",
+"From its folder's decisions": "De las decisiones de su carpeta",
+"see them": "verlos",
+"untitled": "sin título",
+"Its repository in Fabrica": "Su repositorio en Fabrica",
+"All in one place": "Todo en un solo lugar",
+"Open in Fabrica": "Abrir en Fabrica",
+"Open in Code": "Abrir en Código",
+"Open in Adamas": "Abrir en Adamas",
+"Open the folder": "Abrir la carpeta",
+"Make its folder": "Crear su carpeta",
+"Its repository": "Su repositorio",
+"Its releases": "Sus versiones publicadas",
+"Looking in Fabrica…": "Buscando en Fabrica…",
+"Its folder, its repository, its releases and its conversations, together.": "Su carpeta, su repositorio, sus versiones publicadas y sus conversaciones, juntos.",
+"No summary yet: bring it up to date on the Folders page.": "Aún sin resumen: ponlo al día en la página Carpetas.",
+"No summary yet: bring it up to date on the Ingenia page.": "Aún sin resumen: ponlo al día en la página Ingenia.",
+"No release made yet: a release is a version Fabrica tags and ships.": "Aún no se ha publicado ninguna versión: una versión publicada es una versión que Fabrica etiqueta y entrega.",
+"A run failed": "Una ejecución falló",
+"Adamas opens an app from Fabrica with its Open an app key.": "Adamas abre una app de Fabrica con su tecla Abrir una app.",
+"Ingenium's own rules": "Las reglas propias de Ingenium",
+"Press to read your own words": "Pulsa para leer tus propias palabras",
+"Press to fold your words away": "Pulsa para plegar tus palabras",
+"Pages may grow": "Las páginas pueden crecer",
+"Fabrica, and every other page of Ingenium, is never limited to one page and its tabs. A page may have pages of its own beyond its main one, and more tabs and sections, wherever the work needs the room, as Fabrica does to reach full parity with GitHub. Nothing is squeezed onto one page. Each new page, tab or section keeps the app's design and template, and is made tastefully, to enhance the app and what it can do.": "Fabrica, como cualquier otra página de Ingenium, nunca se limita a una sola página y sus pestañas. Una página puede tener páginas propias más allá de la principal, y más pestañas y secciones, dondequiera que el trabajo necesite espacio, como hace Fabrica para alcanzar la paridad completa con GitHub. Nada se apretuja en una sola página. Cada página, pestaña o sección nueva conserva el diseño y la plantilla de la app, y se hace con buen gusto, para enriquecer la app y lo que puede hacer.",
+"No flat or plain surfaces": "Ninguna superficie plana ni sosa",
+"Every surface of Ingenium is raised, layered or sunk with care, never flat or plain: every card, note, sheet, key and field has its depth (its edge, its light and its shadow, by day and by night), and every key lifts, sinks and sounds. A new page, card or sheet is made so from the start, and a flat one found is raised. Raised does not mean heavier or thicker: it keeps the app's own measured surfaces.": "Cada superficie de Ingenium está elevada, en capas o hundida con cuidado, nunca plana ni sosa: cada tarjeta, nota, hoja, tecla y campo tiene su profundidad (su borde, su luz y su sombra, de día y de noche), y cada tecla se eleva, se hunde y suena. Una página, tarjeta u hoja nueva se hace así desde el principio, y una plana que se encuentre se eleva. Elevada no significa más pesada ni más gruesa: conserva las superficies medidas propias de la app.",
+"An Ollama model's instructions": "Las instrucciones de un modelo de Ollama",
+"Name it": "Ponle nombre",
+"The Modelfile": "El Modelfile",
+"e.g. My Ingenium helper": "p. ej. Mi ayudante de Ingenium",
+"Keep it as a way of working": "Guardarlo como forma de trabajar",
+"In your profile: a project": "En tu perfil: un proyecto",
+"The language key now stands at the end of the top bar and shows the flag of the language in use. Press it to choose another language from a small panel with room for many more.": "El botón del idioma está ahora al final de la barra superior y muestra la bandera del idioma en uso. Púlsalo para elegir otro idioma en un panel pequeño con sitio para muchos más.",
+"Ingenia's folders now read in your language: the drawer, each folder's notes and timeline, and what Ingenia says as it makes folders and brings their notes up to date.": "Las carpetas de Ingenia se leen ahora en tu idioma: el cajón, las notas y la cronología de cada carpeta, y lo que Ingenia dice al crear carpetas y poner al día sus notas.",
+"More of Ingenium reads in your language too: Schedae's filters and the headings of its days, the names of the papers, the headings of the chat lists, the Engine card and its keys, Memoria's plates and some keys of the browser.": "Más partes de Ingenium se leen también en tu idioma: los filtros de Schedae y los títulos de sus días, los nombres de los papeles, los títulos de las listas de chats, la tarjeta Motor y sus botones, las láminas de Memoria y algunos botones del navegador."
 },
 "g": {
 "Status: {1}. The app needs its engine once before models can run.": "Estado: {1}. La app necesita su motor una vez antes de que los modelos puedan funcionar.",
@@ -6378,7 +6619,10 @@
 "{1} Nothing needs doing yet. When you like, Clean the library frees old copies, and at 90 % old copies go on their own.": "{1} Aún no hace falta hacer nada. Cuando quieras, «Limpiar la biblioteca» libera copias antiguas, y al 90 % las copias antiguas se van solas.",
 "{1} Nothing needs doing yet. When you like, Clean the library frees old copies.": "{1} Aún no hace falta hacer nada. Cuando quieras, «Limpiar la biblioteca» libera copias antiguas.",
 "What you asked Ingenium to remember. It goes with every conversation, to any model, so it knows these things. Say {1} in a message, or press the bookmark under one of yours.": "Lo que le pediste a Ingenium que recordara. Va con cada conversación, a cualquier modelo, para que sepa estas cosas. Di {1} en un mensaje, o pulsa el marcador bajo uno de los tuyos.",
-"{1} your password and your ten words. One more, kept somewhere else, makes being locked out very unlikely.": "{1} tu contraseña y tus diez palabras. Una más, guardada en otro sitio, hace muy improbable que te quedes fuera."
+"{1} your password and your ten words. One more, kept somewhere else, makes being locked out very unlikely.": "{1} tu contraseña y tus diez palabras. Una más, guardada en otro sitio, hace muy improbable que te quedes fuera.",
+"Used {n} facts Ingenium knows: {1}": "Usó {n} datos que Ingenium conoce: {1}",
+"Used {n} fact Ingenium knows: {1}": "Usó {n} dato que Ingenium conoce: {1}",
+"A model you made in Ollama keeps its instructions in its Modelfile. In a terminal, {1} followed by the model's name prints it. Paste it here: its instructions become a way of working, which any conversation can switch on with the + key, and a folder can carry.": "Un modelo que hiciste en Ollama guarda sus instrucciones en su Modelfile. En una terminal, {1} seguido del nombre del modelo lo muestra. Pégalo aquí: sus instrucciones se convierten en una forma de trabajar, que cualquier conversación puede activar con la tecla + y que una carpeta puede llevar."
 },
 "p": [
 [
@@ -9396,6 +9640,570 @@
 [
 "{#}. {w}: away.",
 "{#}. {w}: ausente."
+],
+[
+"Filters on: {#1} of {#2} notes shown",
+"Filtros activos: se muestran {#1} de {#2} notas"
+],
+[
+"Paper: {s}",
+"Papel: {s}"
+],
+[
+"Unload {w}",
+"Liberar {w}"
+],
+[
+"It answers from {w}; this device keeps its memory free.",
+"Responde desde {w}; este dispositivo mantiene libre su memoria."
+],
+[
+"It could not load: {w}",
+"No se pudo cargar: {w}"
+],
+[
+"Loaded and ready, for every page. Its file is about {n1} GB of this device's {n2} GB.",
+"Cargado y listo, para todas las páginas. Su archivo ocupa unos {n1} GB de los {n2} GB de este dispositivo."
+],
+[
+"Loaded for a page's work; {s} is the app's model.",
+"Cargado para el trabajo de una página; {s} es el modelo de la app."
+],
+[
+"Loaded for a page's work; {s} is the app's model. Its file is about {n1} GB of this device's {n2} GB.",
+"Cargado para el trabajo de una página; {s} es el modelo de la app. Su archivo ocupa unos {n1} GB de los {n2} GB de este dispositivo."
+],
+[
+"Pages load {s} when they need it, or press Load.",
+"Las páginas cargan {s} cuando lo necesitan, o pulsa Cargar."
+],
+[
+"Stopped: {s}.",
+"Detenido: {s}."
+],
+[
+"Stops the model now: it is writing for {s}",
+"Detiene el modelo ahora: está escribiendo para {s}"
+],
+[
+"Writing now: {s}.",
+"Escribiendo ahora: {s}."
+],
+[
+"A new fact about {s}",
+"Un dato nuevo sobre {s}"
+],
+[
+"Plate {w}",
+"Lámina {w}"
+],
+[
+"Show every star ({#})",
+"Mostrar todas las estrellas ({#})"
+],
+[
+"Star {#} · {s}",
+"Estrella {#} · {s}"
+],
+[
+"Star {#}: {w}",
+"Estrella {#}: {w}"
+],
+[
+"Used in {#} chat this week.",
+"Usado en {#} chat esta semana."
+],
+[
+"Used in {#} chats this week.",
+"Usado en {#} chats esta semana."
+],
+[
+"New conversations wait in these folders. {s} can read them and write each folder's notes, one at a time. Nothing is written until you say so; tick the ones you want.",
+"Hay conversaciones nuevas esperando en estas carpetas. {s} puede leerlas y escribir las notas de cada carpeta, una a una. No se escribe nada hasta que lo digas; marca las que quieras."
+],
+[
+"New conversations wait in this folder. {s} can read them and write each folder's notes, one at a time. Nothing is written until you say so; tick the ones you want.",
+"Hay conversaciones nuevas esperando en esta carpeta. {s} puede leerlas y escribir las notas de cada carpeta, una a una. No se escribe nada hasta que lo digas; marca las que quieras."
+],
+[
+"Nothing yet. Add what is true of {w} in your own words; Ingenium also suggests what it learns from this folder and from Fabrica, and asks you first.",
+"Nada todavía. Añade lo que es cierto de {w} con tus propias palabras; Ingenium también sugiere lo que aprende de esta carpeta y de Fabrica, y te pregunta primero."
+],
+[
+"{s} is reading its new conversations and writing the folder's notes. The notes as they were are kept, and the folder offers Undo.",
+"{s} está leyendo las conversaciones nuevas y escribiendo las notas de la carpeta. Las notas tal como estaban se conservan, y la carpeta ofrece Deshacer."
+],
+[
+"Fabrica keeps no app named {w} yet. Bring its files into Fabrica, or open it in Code from Fabrica, and its repository shows here.",
+"Fabrica aún no guarda ninguna app llamada {w}. Trae sus archivos a Fabrica, o ábrela en Código desde Fabrica, y su repositorio aparecerá aquí."
+],
+[
+"{n} folders made. No conversation could be sorted by its words: move them by hand under Not sorted yet.",
+"{n} carpetas creadas. Ninguna conversación se pudo clasificar por sus palabras: muévelas a mano a Aún sin clasificar."
+],
+[
+"{n} folder made. No conversation could be sorted by its words: move them by hand under Not sorted yet.",
+"{n} carpeta creada. Ninguna conversación se pudo clasificar por sus palabras: muévelas a mano a Aún sin clasificar."
+],
+[
+"No folder for {w} yet. Make one, and its notes go with every conversation and Code session on it.",
+"Aún no hay carpeta para {w}. Crea una, y sus notas acompañarán a cada conversación y sesión de Código sobre ella."
+],
+[
+"No folder not read yet matches {q}. Clear the left pull, or press the label to see every folder.",
+"Ninguna carpeta sin leer para la búsqueda {q}. Vacía el tirador izquierdo, o pulsa la etiqueta para ver todas las carpetas."
+],
+[
+"Built in at your word. They go with every conversation in this folder, after How I work on {w}.",
+"Incorporadas a petición tuya. Acompañan a cada conversación de esta carpeta, después de Cómo trabajo en {w}."
+],
+[
+"All of {w}: its folder, its repository, its releases and its conversations, in one place",
+"Todo {w}: su carpeta, su repositorio, sus versiones publicadas y sus conversaciones, en un solo lugar"
+],
+[
+"{w} wears its own logo now: on its folder in the drawer, its card and its cover.",
+"{w} lleva ahora su propio logotipo: en su carpeta del cajón, en su tarjeta y en su portada."
+],
+[
+"Kept as a way of working: {w}. Switch it on in any conversation with the + key.",
+"Guardado como forma de trabajar: {w}. Actívala en cualquier conversación con la tecla +."
+],
+[
+"{w}: its folder's notes go with this session. Press for all of it in one place.",
+"{w}: las notas de su carpeta acompañan a esta sesión. Pulsa para verlo todo en un solo lugar."
+],
+[
+"{w}: {n1} conversations · summary of {d}, {n2} not read yet. Opens the folder.",
+"{w}: {n1} conversaciones · resumen del {d}, {n2} sin leer. Abre la carpeta."
+],
+[
+"{w}: {n1} conversation · summary of {d}, {n2} not read yet. Opens the folder.",
+"{w}: {n1} conversación · resumen del {d}, {n2} sin leer. Abre la carpeta."
+],
+[
+"Brought up to date {d} with {w}. Every conversation in this folder is read.",
+"Puesto al día el {d} con {w}. Todas las conversaciones de esta carpeta están leídas."
+],
+[
+"No folder for {w} yet: make one, and its notes go with every session on it.",
+"Aún no hay carpeta para {w}: crea una, y sus notas acompañarán a cada sesión sobre ella."
+],
+[
+"Brought up to date by itself {d}, while you were away from the keyboard.",
+"Puesto al día por sí solo el {d}, mientras estabas lejos del teclado."
+],
+[
+"It could not be finished: {s} ({n} conversations were read and kept.)",
+"No se pudo terminar: {s} (se leyeron y guardaron {n} conversaciones.)"
+],
+[
+"Ollama's app keeps no chats on this computer (Ingenium looked in {w})",
+"La app de Ollama no guarda ningún chat en este ordenador (Ingenium buscó en {w})"
+],
+[
+"A folder for {w} is made: its notes go with every Code session on it.",
+"Se ha creado una carpeta para {w}: sus notas acompañan a cada sesión de Código sobre ella."
+],
+[
+"It could not be finished: {s} ({n} conversation were read and kept.)",
+"No se pudo terminar: {s} (se leyó y guardó {n} conversación.)"
+],
+[
+"Brought up to date {d}. Every conversation in this folder is read.",
+"Puesto al día el {d}. Todas las conversaciones de esta carpeta están leídas."
+],
+[
+"Keep the ones that are right, in How I work on {w}; drop the rest.",
+"Conserva las que sean correctas, en Cómo trabajo en {w}; descarta el resto."
+],
+[
+"Brought up to date {d} with {w}. {n} conversations not read yet.",
+"Puesto al día el {d} con {w}. {n} conversaciones sin leer."
+],
+[
+"Brought up to date {d} with {w}. {n} conversation not read yet.",
+"Puesto al día el {d} con {w}. {n} conversación sin leer."
+],
+[
+"The summary of {w} is up to date: {n} conversations read, once.",
+"El resumen de {w} está al día: {n} conversaciones leídas, una sola vez."
+],
+[
+"Disagrees with what you said: {q}. Keep it only if it is right.",
+"Contradice lo que dijiste: {q}. Consérvalo solo si es correcto."
+],
+[
+"The summary of {w} is up to date: {n} conversation read, once.",
+"El resumen de {w} está al día: {n} conversación leída, una sola vez."
+],
+[
+"A new conversation in {w}: it starts from the folder's notes.",
+"Una conversación nueva en {w}: empieza desde las notas de la carpeta."
+],
+[
+"No folder matches {q}. Clear the left pull to see them all.",
+"Ninguna carpeta para la búsqueda {q}. Vacía el tirador izquierdo para verlas todas."
+],
+[
+"{w}: {n} conversations · no summary yet. Opens the folder.",
+"{w}: {n} conversaciones · aún sin resumen. Abre la carpeta."
+],
+[
+"{w}: {n} conversations · summary of {d}. Opens the folder.",
+"{w}: {n} conversaciones · resumen del {d}. Abre la carpeta."
+],
+[
+"{w}: {n} conversation · no summary yet. Opens the folder.",
+"{w}: {n} conversación · aún sin resumen. Abre la carpeta."
+],
+[
+"{w}: {n} conversation · summary of {d}. Opens the folder.",
+"{w}: {n} conversación · resumen del {d}. Abre la carpeta."
+],
+[
+"Brought up to date {d}. {n} conversations not read yet.",
+"Puesto al día el {d}. {n} conversaciones sin leer."
+],
+[
+"Brought up to date {d}. {n} conversation not read yet.",
+"Puesto al día el {d}. {n} conversación sin leer."
+],
+[
+"Folder made for {w1}. {n} conversations sorted: {w2}.",
+"Carpeta creada para {w1}. {n} conversaciones clasificadas: {w2}."
+],
+[
+"Folder made for {w1}. {n} conversation sorted: {w2}.",
+"Carpeta creada para {w1}. {n} conversación clasificada: {w2}."
+],
+[
+"{n1} of {n2} not read yet, used last, the first six",
+"{n1} de {n2} sin leer, por último uso, las seis primeras"
+],
+[
+"The order of the folders: {s}. Press for the next.",
+"El orden de las carpetas: {s}. Pulsa para el siguiente."
+],
+[
+"{n1} folders made. {n2} conversations sorted: {w}.",
+"{n1} carpetas creadas. {n2} conversaciones clasificadas: {w}."
+],
+[
+"{n1} folder made. {n2} conversations sorted: {w}.",
+"{n1} carpeta creada. {n2} conversaciones clasificadas: {w}."
+],
+[
+"{n1} folders made. {n2} conversation sorted: {w}.",
+"{n1} carpetas creadas. {n2} conversación clasificada: {w}."
+],
+[
+"{n1} of {n2} not read yet, a to z, the first six",
+"{n1} de {n2} sin leer, de la A a la Z, las seis primeras"
+],
+[
+"{n1} of {n2} not read yet, z to a, the first six",
+"{n1} de {n2} sin leer, de la Z a la A, las seis primeras"
+],
+[
+"{n1} of {n2} not read yet, newest, the first six",
+"{n1} de {n2} sin leer, las más recientes primero, las seis primeras"
+],
+[
+"{n1} of {n2} not read yet, oldest, the first six",
+"{n1} de {n2} sin leer, las más antiguas primero, las seis primeras"
+],
+[
+"{n1} folder made. {n2} conversation sorted: {w}.",
+"{n1} carpeta creada. {n2} conversación clasificada: {w}."
+],
+[
+"Reading part {n1} of {n2} ({n3} conversations)…",
+"Leyendo la parte {n1} de {n2} ({n3} conversaciones)…"
+],
+[
+"Reading part {n1} of {n2} ({n3} conversation)…",
+"Leyendo la parte {n1} de {n2} ({n3} conversación)…"
+],
+[
+"A conversation could not be started: {s}",
+"No se pudo empezar una conversación: {s}"
+],
+[
+"{n1} of {n2} not read yet, used last",
+"{n1} de {n2} sin leer, por último uso"
+],
+[
+"{n1} of {n2} not read yet match {q}",
+"{n1} de {n2} sin leer para la búsqueda {q}"
+],
+[
+"Kept for every conversation in {w}.",
+"Guardado para cada conversación de {w}."
+],
+[
+"Nothing Ingenium knows matches {q}.",
+"Nada de lo que Ingenium sabe coincide con {q}."
+],
+[
+"Writing {w}'s folder ({n1} of {n2})",
+"Escribiendo la carpeta de {w} ({n1} de {n2})"
+],
+[
+"{n} folders, a to z, the first six",
+"{n} carpetas, de la A a la Z, las seis primeras"
+],
+[
+"{n} folders, z to a, the first six",
+"{n} carpetas, de la Z a la A, las seis primeras"
+],
+[
+"{n} folders, newest, the first six",
+"{n} carpetas, las más recientes primero, las seis primeras"
+],
+[
+"{n} folders, oldest, the first six",
+"{n} carpetas, las más antiguas primero, las seis primeras"
+],
+[
+"{n1} of {n2} not read yet, a to z",
+"{n1} de {n2} sin leer, de la A a la Z"
+],
+[
+"{n1} of {n2} not read yet, z to a",
+"{n1} de {n2} sin leer, de la Z a la A"
+],
+[
+"{n1} of {n2} not read yet, newest",
+"{n1} de {n2} sin leer, las más recientes primero"
+],
+[
+"{n1} of {n2} not read yet, oldest",
+"{n1} de {n2} sin leer, las más antiguas primero"
+],
+[
+"{n} conversation · no summary yet",
+"{n} conversación · aún sin resumen"
+],
+[
+"Puts back the logo {w} had before",
+"Devuelve el logotipo que {w} tenía antes"
+],
+[
+"summary of {d}, {n} not read yet",
+"resumen del {d}, {n} sin leer"
+],
+[
+"A fact about {w}, in your words",
+"Un dato sobre {w}, con tus palabras"
+],
+[
+"{n} folders, the six used last",
+"{n} carpetas, las seis usadas más recientemente"
+],
+[
+"{n} conversations sorted: {w}.",
+"{n} conversaciones clasificadas: {w}."
+],
+[
+"Reading {n} chats from Ollama…",
+"Leyendo {n} chats de Ollama…"
+],
+[
+"None not read yet matches {q}",
+"Ninguna carpeta sin leer para la búsqueda {q}"
+],
+[
+"{n} conversation sorted: {w}.",
+"{n} conversación clasificada: {w}."
+],
+[
+"Reading {n} chat from Ollama…",
+"Leyendo {n} chat de Ollama…"
+],
+[
+"It could not be finished: {s}",
+"No se pudo terminar: {s}"
+],
+[
+"{w} wears its own logo again.",
+"{w} vuelve a llevar su propio logotipo."
+],
+[
+"They could not be read: {s}",
+"No se pudieron leer: {s}"
+],
+[
+"Looking for {w} in Fabrica…",
+"Buscando {w} en Fabrica…"
+],
+[
+"Reading {n} conversations…",
+"Leyendo {n} conversaciones…"
+],
+[
+"Bring it up to date ({n})",
+"Ponerlo al día ({n})"
+],
+[
+"Reading {n} conversation…",
+"Leyendo {n} conversación…"
+],
+[
+"{n1} of {n2} match {q}",
+"{n1} de {n2} para la búsqueda {q}"
+],
+[
+"{n} folder, used last",
+"{n} carpeta, por último uso"
+],
+[
+"No folder matches {q}",
+"Ninguna carpeta para la búsqueda {q}"
+],
+[
+"Reading {n} sessions…",
+"Leyendo {n} sesiones…"
+],
+[
+"{w}: all in one place",
+"{w}: todo en un solo lugar"
+],
+[
+"Open the drawer: {s}",
+"Abrir el cajón: {s}"
+],
+[
+"Shut the drawer: {s}",
+"Cerrar el cajón: {s}"
+],
+[
+"Not sorted yet ({n})",
+"Aún sin clasificar ({n})"
+],
+[
+"Folder made for {w}.",
+"Carpeta creada para {w}."
+],
+[
+"In your profile: {w}",
+"En tu perfil: {w}"
+],
+[
+"Reading {n} session…",
+"Leyendo {n} sesión…"
+],
+[
+"{w}'s logo: press it",
+"El logotipo de {w}: púlsalo"
+],
+[
+"Writing {w}'s folder",
+"Escribiendo la carpeta de {w}"
+],
+[
+"{n} folders, a to z",
+"{n} carpetas, de la A a la Z"
+],
+[
+"{n} folders, z to a",
+"{n} carpetas, de la Z a la A"
+],
+[
+"{n} folders, newest",
+"{n} carpetas, las más recientes primero"
+],
+[
+"{n} folders, oldest",
+"{n} carpetas, las más antiguas primero"
+],
+[
+"Conversations ({n})",
+"Conversaciones ({n})"
+],
+[
+"{n} folder, a to z",
+"{n} carpeta, de la A a la Z"
+],
+[
+"{n} folder, z to a",
+"{n} carpeta, de la Z a la A"
+],
+[
+"{n} folder, newest",
+"{n} carpeta, las más recientes primero"
+],
+[
+"{n} folder, oldest",
+"{n} carpeta, las más antiguas primero"
+],
+[
+"{w} is open below.",
+"La carpeta {w} está abierta abajo."
+],
+[
+"{n} conversations",
+"{n} conversaciones"
+],
+[
+"How I work on {w}",
+"Cómo trabajo en {w}"
+],
+[
+"Conversation: {w}",
+"Conversación: {w}"
+],
+[
+"{n} conversation",
+"{n} conversación"
+],
+[
+"From Ollama: {w}",
+"Desde Ollama: {w}"
+],
+[
+"Your words: {q}",
+"Tus palabras: {q}"
+],
+[
+"summary of {d}",
+"resumen del {d}"
+],
+[
+"its parts: {w}",
+"sus partes: {w}"
+],
+[
+"{w}: its logo",
+"{w}: su logotipo"
+],
+[
+"Fabrica: {w}",
+"Fabrica: {w}"
+],
+[
+"{n} folders",
+"{n} carpetas"
+],
+[
+"{n} folder",
+"{n} carpeta"
+],
+[
+"Add to {s}",
+"Añadir a {s}"
+],
+[
+"{w}'s logo",
+"El logotipo de {w}"
+],
+[
+"Kept: {w}",
+"Guardado: {w}"
+],
+[
+"{n} new",
+"{n} nuevas"
 ]
 ]
 }
