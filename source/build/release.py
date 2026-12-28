@@ -9,6 +9,8 @@
   python3 release.py edition full|gift|demo OUT    -> that edition's release page (stamped, with the kit store), into OUT only
   python3 release.py editions                      -> the three other editions into the Mac mini repository's editions/, with their fingerprints
                                                       (from 6.77 the demo edition is the one "page" built, the very one the master page carries)
+  python3 release.py main                          -> 8.96: after the release is pushed, each repository's main follows it (a merge holding the
+                                                      release branch's files exactly, marked [skip ci]), as the owner asked: "Every release"
 """
 import sys, os, re, json, gzip, base64, subprocess, datetime, shutil, hashlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -497,6 +499,7 @@ def editions():
     rows = ["  %s  %s (%d bytes)" % (fingerprint.sha(os.path.join(d, n)), n, os.path.getsize(os.path.join(d, n))) for n in names]
     open(p, "w", encoding="utf-8", newline="").write(s[:k] + head + "\n" + "\n".join(rows) + "\n")
     print("\n".join(rows))
+    print("next, once the editions are committed and pushed: release.py main (main follows every release)")
 
 
 def sync_sources():
@@ -520,6 +523,49 @@ def sync_sources():
     shutil.copy2(os.path.join(H, "recipe", "recipe.json"), os.path.join(dst, "recipe", "recipe.json"))
     print("sources copied to", os.path.dirname(dst))
 
+def to_main():
+    """8.96 (28 December 2026): each repository's main follows every release. GitHub shows a repository's main on its front page, and
+    main had stood at 14 November while every release since was made on another branch. The owner's words: "the Ingenium new builds are
+    still not on GitHub"; asked to merge into main, "Merge into main"; asked whether to do so at every release, "Every release".
+    After a release is pushed, main becomes a merge of the release branch (the branch each repository here stands on): its two parents
+    are main and the branch, and its files are the branch's exactly. It is marked [skip ci], so no build starts from it. If main has a
+    change of its own since the last such merge, nothing is merged in that repository: the change is shown, to be kept by hand.
+    RELEASE_TRAILERS, if set, ends the merge's message (the lines a session adds to its commits)."""
+    v = json.load(open(os.path.join(H, "version.json")))["v"]
+    run = lambda repo, *a: subprocess.run(["git", "-C", repo] + list(a), capture_output=True, text=True)
+    for k, repo in R.items():
+        br = git(repo, "rev-parse", "--abbrev-ref", "HEAD").decode().strip()
+        mine = "+refs/heads/%s:refs/remotes/origin/%s" % (br, br)
+        if git(repo, "rev-parse", "--is-shallow-repository").decode().strip() == "true":
+            git(repo, "fetch", "-q", "--unshallow", "origin", mine)   # the whole history, before anything is merged
+        git(repo, "fetch", "-q", "origin", "+refs/heads/main:refs/remotes/origin/main", mine)
+        b = git(repo, "rev-parse", "origin/" + br).decode().strip()
+        m = git(repo, "rev-parse", "origin/main").decode().strip()
+        if git(repo, "rev-parse", "HEAD").decode().strip() != b:
+            sys.exit("%s: %s here is not the branch as it stands on GitHub: push it (or bring it up to date) first" % (k, br))
+        if run(repo, "merge-base", "--is-ancestor", b, m).returncode == 0:
+            print("%s: main already holds %s" % (k, b[:7]))
+            continue
+        last = run(repo, "rev-parse", "-q", "--verify", "origin/main^2").stdout.strip()
+        tree = lambda c: git(repo, "rev-parse", c + "^{tree}").decode().strip()
+        if not last or tree(m) != tree(last):
+            own = run(repo, "log", "--oneline", "--no-merges", "-n", "5", "origin/main", "^" + (last or b)).stdout.strip()
+            sys.exit("%s: main has changes of its own since the last merge from %s, so nothing was merged:\n%s" % (k, br, own or "(see main)"))
+        msg = ("Ingenium %s: main follows the release [skip ci]\n\nThe owner's word (28 December 2026), asked whether main should follow "
+               "every release: \"Every release\". Its files are those of %s at %s, exactly; release.py main made this merge.\n" % (v, br, b[:7]))
+        if os.environ.get("RELEASE_TRAILERS"):
+            msg += "\n" + os.environ["RELEASE_TRAILERS"].strip() + "\n"
+        c = subprocess.run(["git", "-C", repo, "commit-tree", tree(b), "-p", m, "-p", b], input=msg, capture_output=True, text=True, check=True).stdout.strip()
+        if run(repo, "diff", "--quiet", b, c).returncode != 0:
+            sys.exit("%s: the merge's files differ from the branch's; nothing was pushed" % k)
+        for i in range(3):
+            if run(repo, "push", "-q", "origin", "%s:refs/heads/main" % c).returncode == 0:
+                break
+        else:
+            sys.exit("%s: main could not be pushed (GitHub refused it three times); nothing else changed" % k)
+        print("%s: main follows the release: %s, the files of %s at %s" % (k, c[:7], br, b[:7]))
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "bump":
         bump(sys.argv[2], sys.argv[3])
@@ -533,5 +579,7 @@ if __name__ == "__main__":
         ship_rag()
     elif sys.argv[1] == "editions":
         editions()
+    elif sys.argv[1] == "main":
+        to_main()
     elif sys.argv[1] == "edition":
         build(sys.argv[3], sys.argv[2])
