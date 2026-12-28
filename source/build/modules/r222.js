@@ -281,6 +281,7 @@ function help(){var P=W.IngHelp&&IngHelp.pages;if(!P||typeof P!=="object")return
 
 /* ================= 5. the Guide: what is new, Folders, the Career Studio, the models ================= */
 var NEW=[
+  ["8.99", "The language list now offers English (UK) and English (US). In English (US), Ingenium's own words take American spelling (“color”, “center”, “organize”), a date puts the month first (“December 28, 2026”), and a few words change, such as “period” for “full stop”. On a device set to English, Ingenium still opens in English (UK) until you choose another language. What you write, a model's reply and your files keep their own spelling."],
   ["8.98", "The lilac light that lit the part of an instrument under the pointer is gone, on Concordia's instrument and on those of Mentes, the Guide and Settings; each part still turns, opens or clicks as before."],
   ["8.98", "Your app library carries Carpe Diem 1119, whose introduction door wears its own colours with its logo's shelf of books in 3D, and The Forge 674, whose door has its 3D anvil again, with Inkwell 7.56, Lakay 44, Clavis 214, Phaistos 3.92 and Lares 0.17.", "master"],
   ["8.97", "Ingenia's folders now read in your language: the drawer, each folder's notes and timeline, and what Ingenia says as it makes folders and brings their notes up to date."],
