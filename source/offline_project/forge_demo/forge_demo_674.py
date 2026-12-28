@@ -1,5 +1,5 @@
-"""The demonstration of The Forge, made from Forge 674 (Ingenium 8.99, 28 December 2026: its recipe is 656's, run on 674, as 673's
-was run on 673 (the Offline Project), 671's on 671 (Ingenium 8.92), 669's on 669, 666's on 666, 665's on 665, 664's on 664, 662's on 662, 661's on 661 and 659's on 659; as 656's was made from 656 and 653's from 653): the whole workshop, live on the
+"""The demonstration of The Forge, made from Forge 674 (the Offline Project, 28 December 2026: its recipe is 656's, run on 674, as 673's
+was run on 673, 671's on 671 (Ingenium 8.92), 669's on 669, 666's on 666, 665's on 665, 664's on 664, 662's on 662, 661's on 661 and 659's on 659; as 656's was made from 656 and 653's from 653): the whole workshop, live on the
 visitor's own device, which shows every step of making an app and makes none. It carries one of Carpe Diem's own
 demonstrations, and no other app.
 
