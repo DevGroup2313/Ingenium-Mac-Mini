@@ -281,6 +281,7 @@ function help(){var P=W.IngHelp&&IngHelp.pages;if(!P||typeof P!=="object")return
 
 /* ================= 5. the Guide: what is new, Folders, the Career Studio, the models ================= */
 var NEW=[
+  ["8.96", "On a large display, Mentes's head now spans the whole page, as the heads of the other pages do, by Day and by Night."],
   ["8.95", "In Troubleshoot, the line that lists your computers in your order now reads whole in each of the eight languages.", "trouble"],
   ["8.95", "While Opes's astrolabe is only looked at, it draws fewer pictures each second, 20 to 24 against 30, so your computer works less; under the pointer, in a press or a drag, and while a part still turns, it draws 30 as before."],
   ["8.94", "The side bar has a group of its own for the web: The web, just under Studio, holds the Browser and Clavis. Clavis's key opens the browser with Clavis's tab in front, and the group folds away as the others do."],

@@ -6,6 +6,24 @@ See LICENCE.txt. Every distributed copy carries a build marker.
 
 # Ingenium for macOS — standalone app
 
+## Download Ingenium
+
+The newest build is always on this repository's Releases page, under
+"Ingenium for Mac (latest build)". Its name gives its version and the day it
+was built. Each version is kept there too, under its own number.
+
+| Your Mac | Download |
+| --- | --- |
+| Apple silicon (M1 and later, such as a Mac mini), macOS 13.3 or newer | [Ingenium-Mac-Apple-Silicon.zip](https://github.com/DevGroup2313/Ingenium-Mac-Mini/releases/download/latest/Ingenium-Mac-Apple-Silicon.zip) |
+| Intel, macOS 13.3 or newer | [Ingenium-Mac-Intel.zip](https://github.com/DevGroup2313/Ingenium-Mac-Mini/releases/download/latest/Ingenium-Mac-Intel.zip) |
+
+Unzip it and drag the app to Applications. The first time, right-click it and
+choose Open (on macOS 15 and later, open System Settings, Privacy and
+Security, and choose Open Anyway). MACOS_IF_BLOCKED.txt has the details. The
+first time it opens, it downloads its two models (about 2 GB, once).
+[Every file of the newest build](https://github.com/DevGroup2313/Ingenium-Mac-Mini/releases/tag/latest) is on its page, with a copy
+for a Mac without internet.
+
 Two ways in. The first needs nothing at all.
 
 ---
