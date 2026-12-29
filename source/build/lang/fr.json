@@ -7522,7 +7522,20 @@
 "Open in Krita": "Ouvrir dans Krita",
 "Krita opens the picture.": "Krita ouvre l’image.",
 "It could not be shown.": "Il n’a pas pu être montré.",
-"Opes gets four more programs, each checked, as Blender is, against the fingerprint published by those who make or build it: Krita for painting and photos, Inkscape for drawings, FFmpeg for films (a film from Day to Night of any work in Made in Opes) and glTF Transform, which makes a model lighter for live pages.": "Opes reçoit quatre programmes de plus, chacun vérifié, comme Blender, avec l’empreinte publiée par ceux qui le font ou le construisent : Krita pour peindre et retoucher les photos, Inkscape pour les dessins, FFmpeg pour les films (un film du Jour à la Nuit de toute œuvre de Fait dans Opes) et glTF Transform, qui allège un modèle pour les pages vivantes."
+"Opes gets four more programs, each checked, as Blender is, against the fingerprint published by those who make or build it: Krita for painting and photos, Inkscape for drawings, FFmpeg for films (a film from Day to Night of any work in Made in Opes) and glTF Transform, which makes a model lighter for live pages.": "Opes reçoit quatre programmes de plus, chacun vérifié, comme Blender, avec l’empreinte publiée par ceux qui le font ou le construisent : Krita pour peindre et retoucher les photos, Inkscape pour les dessins, FFmpeg pour les films (un film du Jour à la Nuit de toute œuvre de Fait dans Opes) et glTF Transform, qui allège un modèle pour les pages vivantes.",
+"The Quiet Screen all round: the lake of the four quiet scenes now turns the whole way round, by Day and by Night, its far shore and its woods going on behind you. From where you sit, small lights on the water lead to two other spots, by the island and by the wooded point; press one, and the boat goes there.": "L’Écran calme tout autour : le lac des quatre scènes calmes tourne désormais sur tout le tour, de jour comme de nuit, sa rive lointaine et ses bois continuant derrière vous. D’où vous êtes, de petites lumières sur l’eau mènent à deux autres endroits, près de l’île et près de la pointe boisée ; appuyez sur l’une, et la barque s’y rend.",
+"Each page's head now stands before a place of its own from the Quiet Screen, behind its instrument: Ingenia before Alexandria, Mentes before La Citadelle, Concordia before Tenochtitlan, Lector before Thebes, Vocatio before Angkor, Fabrica before the elven valley, Custodia before Babylon, the Guide before the lake and Settings before Velaris, with Memoria's stars over a Minoan town; by Day in the sun, by Night with their lights, each moving a little with the pointer.": "La tête de chaque page se tient désormais devant un lieu à elle de l’Écran calme, derrière son instrument : Ingenia devant Alexandrie, Mentes devant La Citadelle, Concordia devant Tenochtitlan, Lector devant Thèbes, Vocatio devant Angkor, Fabrica devant la vallée des elfes, Custodia devant Babylone, le Guide devant le lac et les Réglages devant Velaris, avec les étoiles de Memoria sur une ville minoenne ; de jour au soleil, de nuit avec leurs lumières, chacun bougeant un peu avec le pointeur.",
+"The Quiet Screen's ancient cities now stand in the sun by Day, each rendered again in Blender by daylight; until now they kept the night's shadow by Day.": "Les cités anciennes de l’Écran calme se tiennent désormais au soleil de jour, chacune rendue à nouveau dans Blender à la lumière du jour ; jusqu’ici, elles gardaient l’ombre de la nuit en plein jour.",
+"Alexandria": "Alexandrie",
+"A Minoan town": "Une ville minoenne",
+"La Citadelle": "La Citadelle",
+"Tenochtitlan": "Tenochtitlan",
+"Thebes": "Thèbes",
+"Angkor": "Angkor",
+"The elven valley": "La vallée des elfes",
+"Babylon": "Babylone",
+"The lake": "Le lac",
+"Velaris": "Velaris"
 },
 "g": {
 "Status: {1}. The app needs its engine once before models can run.": "Statut : {1}. L’app a besoin de son moteur une fois avant que les modèles puissent fonctionner.",
