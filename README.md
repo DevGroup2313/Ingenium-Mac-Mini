@@ -24,7 +24,7 @@ the app to Applications. The first time, right-click it and choose Open (on
 macOS 15 and later, open System Settings, Privacy and Security, and choose
 Open Anyway). MACOS_IF_BLOCKED.txt has the details.
 [Every file of the newest build](https://github.com/DevGroup2313/Ingenium-Mac-Mini/releases/tag/latest) is on its page, with a copy
-for a Mac without internet (about 1 GB, with about 2.5 GB free to unpack it).
+for a Mac without internet (about 1 GB, with about 3 GB free to unpack it).
 
 **If the download or the unzipping fails:** Archive Utility's "Error 640" is
 macOS's code for "There isn't enough space", and a download that stops
