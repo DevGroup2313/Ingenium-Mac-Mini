@@ -23,7 +23,9 @@ concurrency:
 jobs:
   probe:
     name: Open the sites, time them, and note every failure
-    runs-on: macos-15
+    # GitHub's Apple silicon Macs were too few to take the first run (29 December 2026: "not acquired ... even after multiple
+    # attempts"), so the probe runs on its Intel Mac, as The Forge's Mac build does; WebKit and the tab host are the same there.
+    runs-on: macos-15-intel
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v5
