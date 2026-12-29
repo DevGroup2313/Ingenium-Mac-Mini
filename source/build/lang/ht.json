@@ -7314,7 +7314,225 @@
 "A warm day in autumn. Enjoy it while it lasts, then back to the work.": "Yon jou cho an otòn. Pwofite l pandan l la, epi tounen nan travay la.",
 "Dark comes early in autumn. Quiet hours for deep work.": "Fènwa rive bonè an otòn. Lè trankil pou yon travay ki fon.",
 "Pressing the time in the top bar now opens the sky and the day instead of Vesta, and Vesta is one key inside it. Each sky has its own colours by Day and by Night, and every key rises and leans under the pointer. A sky you wear can set Day or Night and the motion. You can add skies of your own, and choose the season, the place and the shape of today. The lines that greet you there are Ingenium's own.": "Kounye a, si ou peze lè a nan ba anlè a, li louvri syèl la ak jounen an olye Vesta, epi Vesta se yon bouton ladan l. Chak syèl gen pwòp koulè pa l, lajounen kou lannwit, epi chak bouton leve epi panche anba kousè a. Yon syèl ou mete ka regle Jou oswa Lannwit ak mouvman an. Ou ka ajoute pwòp syèl pa w, epi chwazi sezon an, kote a ak fòm jounen an. Liy ki akeyi w yo se pwòp liy Ingenium.",
-"Your app library carries Carpe Diem 1120, whose introduction door is refined: its top bar sits on the door's frame, the shapes of the day are light blue again, and its books lift whole.": "Bibliyotèk aplikasyon ou gen Carpe Diem 1120 ladan l, ak yon pòt antre ki pi fin: ba anlè li chita sou ankadreman pòt la, fòm jounen yo ble klè ankò, epi liv li yo leve tout ansanm."
+"Your app library carries Carpe Diem 1120, whose introduction door is refined: its top bar sits on the door's frame, the shapes of the day are light blue again, and its books lift whole.": "Bibliyotèk aplikasyon ou gen Carpe Diem 1120 ladan l, ak yon pòt antre ki pi fin: ba anlè li chita sou ankadreman pòt la, fòm jounen yo ble klè ankò, epi liv li yo leve tout ansanm.",
+"Add-ons": "Ekstansyon",
+"Comes later": "Ap vini pita",
+"With the computer app": "Avèk app òdinatè a",
+"Coming…": "Ap vini…",
+"Made by Blender's community": "Fèt pa kominote Blender a",
+"Made by Blender’s community": "Fèt pa kominote Blender a",
+"It comes only from extensions.blender.org, Blender's own platform; any other address is refused.": "Li sèlman soti nan extensions.blender.org, platfòm Blender li menm; nenpòt lòt adrès refize.",
+"Its makers, as Blender's platform names them.": "Moun ki fè l yo, jan platfòm Blender a nonmen yo.",
+"In the Blender kept here": "Nan Blender ki kenbe isit la",
+"Where to find it": "Ki kote pou jwenn li",
+"Blender is needed first: get it, then this.": "Fòk Blender la anvan: jwenn li, epi sa a.",
+"It needs a newer Blender.": "Li bezwen yon Blender ki pi nouvo.",
+"Not added yet. It is added to the Blender kept by Opes, in its own settings.": "Poko ajoute. Li ajoute nan Blender Opes kenbe a, nan pwòp reglaj li.",
+"Add-ons come to this computer app in a coming build.": "Ekstansyon yo ap vini nan app òdinatè sa a nan yon pwochen vèsyon.",
+"Add-ons are added on your Mac or PC, in the Ingenium app.": "Ekstansyon yo ajoute sou Mac oswa PC ou, nan app Ingenium nan.",
+"Add-ons are added on your Mac or PC, in the Phaistos app.": "Ekstansyon yo ajoute sou Mac oswa PC ou, nan app Phaistos la.",
+"Open Ingenium on your Mac or PC to add it.": "Louvri Ingenium sou Mac oswa PC ou pou ajoute l.",
+"Open Phaistos on your Mac or PC to add it.": "Louvri Phaistos sou Mac oswa PC ou pou ajoute l.",
+"Get Blender first": "Jwenn Blender anvan",
+"Open Blender": "Louvri Blender",
+"Getting it…": "Ap jwenn li…",
+"Your add-ons, again": "Ekstansyon ou yo, ankò",
+"Your add-ons are being got again.": "Y ap jwenn ekstansyon ou yo ankò.",
+"They could not be got.": "Yo pa t ka jwenn yo.",
+"It could not be got.": "Yo pa t ka jwenn li.",
+"the fingerprint did not match": "anprent lan pa t matche",
+"It could not be opened.": "Yo pa t ka louvri l.",
+"It was not removed.": "Yo pa t retire l.",
+"Mountains, valleys and rolling hills grown from noise, as ground you can shape: the land of a scene in a few presses.": "Mòn, vale ak ti kolin ki soti nan bri, tankou yon tè ou ka bay fòm: tè yon sèn nan kèk klik.",
+"In Blender: Add, Mesh, Landscape.": "Nan Blender: Add, Mesh, Landscape.",
+"Trees grown from a few numbers: their trunk, branches and leaves, and the wind in them. It needs Blender 5.2 or newer.": "Pye bwa ki soti nan kèk chif: twon yo, branch yo, fèy yo, ak van ki pase ladan yo. Li bezwen Blender 5.2 oswa pi nouvo.",
+"In Blender: Add, Curve, Sapling Tree Gen.": "Nan Blender: Add, Curve, Sapling Tree Gen.",
+"Rooms, walls, doors, windows, stairs and roofs, made to measure: buildings for a scene.": "Chanm, mi, pòt, fenèt, eskalye ak twati, fèt sou mezi: bilding pou yon sèn.",
+"In Blender: Add, Mesh, Archimesh.": "Nan Blender: Add, Mesh, Archimesh.",
+"More shapes to begin from: gems, gears, pipes, stars, twisted forms and more.": "Plis fòm pou kòmanse: bijou, angrenaj, tiyo, zetwal, fòm tòde ak plis ankò.",
+"In Blender: Add, Mesh, Extra Objects.": "Nan Blender: Add, Mesh, Extra Objects.",
+"The true sun of a place, a day and an hour, so a scene's Day light falls as it would there; it suits the Day and Night views.": "Vrè solèy yon kote, yon jou ak yon lè, pou limyè lajounen yon sèn tonbe jan l ta tonbe la; li bon pou vi Lajounen ak Lannwit yo.",
+"In Blender: the World's properties, Sun Position.": "Nan Blender: pwopriyete World la, Sun Position.",
+"Tools for shaping a model by hand: rings made round, curves made smooth, two edges bridged.": "Zouti pou bay yon modèl fòm ak men: wonn ki fèt byen won, koub ki fèt dous, de bò ki konekte.",
+"In Blender: in Edit Mode, the right-click menu, LoopTools.": "Nan Blender: nan Edit Mode, meni klik dwat la, LoopTools.",
+"Real ground and maps in Blender: heights of the land and streets from OpenStreetMap, credited as their licence asks.": "Vrè tè ak kat nan Blender: wotè tè a ak lari OpenStreetMap yo, avèk kredi jan lisans yo mande.",
+"In Blender: the GIS menu.": "Nan Blender: meni GIS la.",
+"BlenderGIS is not on Blender's platform: it comes from its maker's own page, which Opes could not check yet. It comes in a later build, checked as the others are.": "BlenderGIS pa sou platfòm Blender a: li soti nan pwòp paj moun ki fè l la, Opes poko ka verifye l. L ap vini nan yon vèsyon pita, verifye tankou lòt yo.",
+"The queue": "Liy datant lan",
+"Nothing waiting. The last renders are below.": "Anyen p ap tann. Dènye rann yo anba a.",
+"Nothing waiting. A scene from Chat or from Made in Opes waits here for its turn, one at a time.": "Anyen p ap tann. Yon sèn ki soti nan Chat oswa nan Fèt nan Opes ap tann tou pa l isit la, youn apre lòt.",
+"Hold": "Kenbe",
+"Carry on": "Kontinye",
+"See it": "Gade l",
+"Building the scene": "Sèn nan ap bati",
+"Lighting the scene": "Sèn nan ap limen",
+"Keeping the picture": "Imaj la ap kenbe",
+"Waiting its turn": "L ap tann tou pa l",
+"Waiting for mains power": "L ap tann kouran",
+"one render ahead of it": "yon rann devan l",
+"held, it waits until you carry it on": "kenbe, l ap tann ou kontinye l",
+"paused, the computer is resting from it": "an poz, òdinatè a ap repoze",
+"done": "fini",
+"stopped": "kanpe",
+"at work": "nan travay",
+"It could not be done.": "Sa pa t ka fèt.",
+"The heat guard": "Pwoteksyon kont chalè a",
+"How hard Blender may work, and when.": "Ki jan Blender ka travay di, ak ki lè.",
+"Processor cores": "Nwayo pwosesè a",
+"The graphics chip": "Chip grafik la",
+"Cycles draws with the graphics chip where it can (Metal on a Mac with Apple silicon); where it cannot, the processor draws.": "Cycles desine ak chip grafik la lè li kapab (Metal sou yon Mac ak chip Apple); lè li pa kapab, pwosesè a desine.",
+"The processor draws. The graphics chip is often quicker, and warmer.": "Pwosesè a desine. Chip grafik la souvan pi rapid, e pi cho.",
+"A new render begins": "Yon nouvo rann kòmanse",
+"At once": "Touswit",
+"On mains power": "Sou kouran",
+"A new render waits until the computer is on mains power.": "Yon nouvo rann ap tann òdinatè a sou kouran.",
+"A new render begins as soon as its turn comes.": "Yon nouvo rann kòmanse depi tou pa l rive.",
+"Made in Opes": "Fèt nan Opes",
+"Your works": "Travay ou yo",
+"A temple by the water": "Yon tanp bò dlo a",
+"Marble columns and a terracotta roof on a green rise, a golden sphere, trees and stones.": "Kolòn mab ak yon twati tè kwit sou yon ti mòn vèt, yon boul an lò, pye bwa ak wòch.",
+"An observatory on a hill": "Yon obsèvatwa sou yon ti mòn",
+"A white dome with its telescope on a hill, a path of stones, the stars over it by Night.": "Yon dòm blan ak teleskòp li sou yon ti mòn, yon chemen wòch, zetwal yo anwo l lannwit.",
+"A garden of columns": "Yon jaden kolòn",
+"Two rows of columns and an arch among trees, on stone, with lanterns that shine by Night.": "De ranje kolòn ak yon ak pami pye bwa, sou wòch, ak lantèn ki klere lannwit.",
+"Hills under the sky": "Ti mòn anba syèl la",
+"Rolling hills, a few trees and rocks, the open sky: a calm ground for any page.": "Ti mòn ki woule, kèk pye bwa ak wòch, syèl la louvri: yon fon kalm pou nenpòt paj.",
+"A page head, by Day and by Night": "Yon tèt paj, lajounen ak lannwit",
+"A view all round, by Day and by Night": "Yon vi tout otou, lajounen ak lannwit",
+"A picture for a phone, by Day and by Night": "Yon imaj pou yon telefòn, lajounen ak lannwit",
+"Ask Chat to make one": "Mande Chat fè youn",
+"Made in Opes comes to this computer app in a coming build.": "Fèt nan Opes ap vini nan app òdinatè sa a nan yon pwochen vèsyon.",
+"Made in Opes keeps what Blender makes for you on your Mac or PC, in the Ingenium app.": "Fèt nan Opes kenbe sa Blender fè pou ou sou Mac oswa PC ou, nan app Ingenium nan.",
+"Made in Opes keeps what Blender makes for you on your Mac or PC, in the Phaistos app.": "Fèt nan Opes kenbe sa Blender fè pou ou sou Mac oswa PC ou, nan app Phaistos la.",
+"Reading your works…": "Ap li travay ou yo…",
+"Nothing made yet. Choose one of the three above, or ask Chat: Blender draws it on this computer, by Day and by Night, and it is kept here.": "Anyen poko fèt. Chwazi youn nan twa ki anwo yo, oswa mande Chat: Blender desine l sou òdinatè sa a, lajounen ak lannwit, epi li kenbe isit la.",
+"Blender is drawing it…": "Blender ap desine l…",
+"No picture yet": "Poko gen imaj",
+"Blender draws the whole view around one place, as a picture all round (a panorama), first as a quick look, by Day and by Night.": "Blender desine tout vi a otou yon kote, tankou yon imaj tout otou (yon panorama), premye kòm yon ti apèsi rapid, lajounen ak lannwit.",
+"Blender draws it upright, the shape of a phone's screen, first as a quick look, by Day and by Night.": "Blender desine l kanpe, fòm ekran yon telefòn, premye kòm yon ti apèsi rapid, lajounen ak lannwit.",
+"Blender draws it wide, the shape of a page's head, first as a quick look, by Day and by Night.": "Blender desine l laj, fòm tèt yon paj, premye kòm yon ti apèsi rapid, lajounen ak lannwit.",
+"It begins": "Li kòmanse",
+"It could not begin.": "Li pa t ka kòmanse.",
+"Blender draws it now, by Day and then by Night. It waits its turn in the queue.": "Blender ap desine l kounye a, lajounen epi lannwit. L ap tann tou pa l nan liy lan.",
+"It waits in the queue for its hour.": "L ap tann lè pa l nan liy lan.",
+"‹ All your works": "‹ Tout travay ou yo",
+"By Day": "Lajounen",
+"By Night": "Lannwit",
+"Open in Blender": "Louvri nan Blender",
+"Blender opens its scene.": "Blender ap louvri sèn li.",
+"The full picture": "Imaj konplè a",
+"The full picture waits its turn in the queue.": "Imaj konplè a ap tann tou pa l nan liy lan.",
+"The full picture waits its turn in Opes's queue.": "Imaj konplè a ap tann tou pa l nan liy Opes la.",
+"Show in the Finder": "Montre nan Finder",
+"Show in the Explorer": "Montre nan Explorer",
+"It was not saved.": "Li pa t anrejistre.",
+"Removed.": "Retire.",
+"Its record": "Dosye li",
+"Free software (GPL): what you make with it is yours.": "Lojisyèl lib (GPL): sa ou fè avè l se pou ou.",
+"Opes's scene script": "Script sèn Opes la",
+"Opes’s scene script": "Script sèn Opes la",
+"It built the scene from its recipe: no code of the model ran.": "Li bati sèn nan apati resèt li: okenn kòd modèl la pa t kouri.",
+"By Day, a quick look": "Lajounen, yon ti apèsi rapid",
+"By Day, the full picture": "Lajounen, imaj konplè a",
+"By Night, a quick look": "Lannwit, yon ti apèsi rapid",
+"By Night, the full picture": "Lannwit, imaj konplè a",
+"Free for any use": "Lib pou tout itilizasyon",
+"It is made only of Opes's own shapes and materials, with nothing from a library.": "Li fèt sèlman ak fòm ak materyèl Opes yo, san anyen ki soti nan yon bibliyotèk.",
+"Credits are needed": "Fòk gen kredi",
+"Some of its parts ask that their makers be named.": "Kèk nan pati li yo mande pou yo nonmen moun ki fè yo.",
+"Its recipe": "Resèt li",
+"Room on this computer": "Plas sou òdinatè sa a",
+"Press to measure what Blender, its add-ons and your works take here.": "Peze pou mezire sa Blender, ekstansyon li yo ak travay ou yo pran isit la.",
+"It could not be measured.": "Yo pa t ka mezire l.",
+"Blender's settings and add-ons": "Reglaj ak ekstansyon Blender yo",
+"Blender 4.5 LTS's settings and add-ons": "Reglaj ak ekstansyon Blender 4.5 LTS yo",
+"Downloads stopped part way": "Telechajman ki kanpe nan mitan",
+"It was not cleared.": "Anyen pa t netwaye.",
+"Newer versions": "Vèsyon ki pi nouvo",
+"Opes looks only when you press, in its makers' own lists, and never gets anything on its own.": "Opes gade sèlman lè ou peze, nan pwòp lis moun ki fè yo, epi li pa janm jwenn anyen pou kont li.",
+"Opes looks only when you press, in its makers’ own lists, and never gets anything on its own.": "Opes gade sèlman lè ou peze, nan pwòp lis moun ki fè yo, epi li pa janm jwenn anyen pou kont li.",
+"Reading its makers' lists…": "Ap li lis moun ki fè yo…",
+"Its makers' lists could not be read now.": "Yo pa t ka li lis moun ki fè yo kounye a.",
+"One newer version is listed.": "Gen yon vèsyon ki pi nouvo nan lis la.",
+"Everything kept here is the newest its makers list.": "Tout sa ki kenbe isit la se sa ki pi nouvo nan lis moun ki fè yo.",
+"Get the newer one": "Jwenn sa ki pi nouvo a",
+"Its makers list it; Opes gets a newer Blender in a coming build of the app, checked as this one was.": "Moun ki fè l yo mete l nan lis; Opes ap jwenn yon Blender ki pi nouvo nan yon pwochen vèsyon app la, verifye tankou sa a.",
+"Press Get the newer one: it comes from its makers' list, checked against the fingerprint that list gives.": "Peze Jwenn sa ki pi nouvo a: li soti nan lis moun ki fè l yo, verifye ak anprent lis sa a bay.",
+"download.blender.org could not be read now": "yo pa t ka li download.blender.org kounye a",
+"extensions.blender.org could not be read now": "yo pa t ka li extensions.blender.org kounye a",
+"Made in Opes:": "Fèt nan Opes:",
+"This picture is kept on the computer that made it, in Made in Opes.": "Imaj sa a kenbe sou òdinatè ki fè l la, nan Fèt nan Opes.",
+"This picture is no longer kept here: it was removed, or it was made on another computer.": "Imaj sa a pa kenbe isit la ankò: yo te retire l, oswa li te fèt sou yon lòt òdinatè.",
+"Blender is still drawing: its pictures come here as they are done.": "Blender toujou ap desine: imaj li yo ap vini isit la lè yo fini.",
+"Make it larger": "Fè l pi gwo",
+"See it in Opes": "Gade l nan Opes",
+"Let the model make a 3D picture in Blender?": "Kite modèl la fè yon imaj 3D nan Blender?",
+"Always allow it": "Toujou otorize l",
+"Allow once": "Otorize yon fwa",
+"Tools for this page": "Zouti pou paj sa a",
+"Tools for this page (Opes)": "Zouti pou paj sa a (Opes)",
+"A picture for this page's head": "Yon imaj pou tèt paj sa a",
+"By Day and by Night: choose a scene in Made in Opes, and Blender draws it.": "Lajounen ak lannwit: chwazi yon sèn nan Fèt nan Opes, epi Blender desine l.",
+"Ask Chat for a 3D picture": "Mande Chat yon imaj 3D",
+"Say what you see in your own words; the model writes its recipe, and Blender draws it.": "Di sa ou wè ak pwòp mo ou; modèl la ekri resèt li, epi Blender desine l.",
+"A cover for a document": "Yon kouvèti pou yon dokiman",
+"Ask Chat for a 3D cover, drawn by Blender, for the document you are reading.": "Mande Chat yon kouvèti 3D, Blender desine, pou dokiman w ap li a.",
+"A light, a surface or a model": "Yon limyè, yon sifas oswa yon modèl",
+"From Poly Haven, ambientCG and Sketchfab, in Opes's Libraries.": "Soti nan Poly Haven, ambientCG ak Sketchfab, nan Bibliyotèk Opes yo.",
+"Blender's add-ons": "Ekstansyon Blender yo",
+"Landscapes, trees, buildings and the true sun, added to the Blender kept by Opes.": "Peyizaj, pye bwa, bilding ak vrè solèy la, ajoute nan Blender Opes kenbe a.",
+"Every work, with its Day and Night pictures and its record.": "Chak travay, ak imaj lajounen ak lannwit li yo ak dosye li.",
+"Connectors on this page": "Konektè sou paj sa a",
+"Connections on this page": "Koneksyon sou paj sa a",
+"No connector is on here. A connector lends the model tools from an outside service.": "Pa gen okenn konektè ki limen isit la. Yon konektè prete modèl la zouti yon sèvis deyò.",
+"Settings, Connectors": "Reglaj, Konektè",
+"Make a 3D picture with Opes and Blender, by Day and by Night, for this page:": "Fè yon imaj 3D ak Opes ak Blender, lajounen ak lannwit, pou paj sa a:",
+"Make a 3D cover picture with Opes and Blender for my document, by Day and by Night:": "Fè yon imaj kouvèti 3D ak Opes ak Blender pou dokiman mwen an, lajounen ak lannwit:",
+"Make a 3D picture with Opes and Blender, by Day and by Night:": "Fè yon imaj 3D ak Opes ak Blender, lajounen ak lannwit:",
+"Build": "Build",
+"Only read": "Li sèlman",
+"On: only its tools that read are offered, none that change anything.": "Limen: se sèlman zouti li yo ki li yo ofri, okenn ki chanje anyen.",
+"Ask before every change": "Mande anvan chak chanjman",
+"On: each tool that changes something asks you first, every time. Off: it does not ask, on this connector only.": "Limen: chak zouti ki chanje yon bagay mande ou anvan, chak fwa. Etenn: li pa mande, sou konektè sa a sèlman.",
+"Its uses": "Fwa li sèvi",
+"Not used yet. Each use is noted here, on this device only.": "Poko sèvi. Chak fwa li sèvi, sa note isit la, sou aparèy sa a sèlman.",
+"it reported a problem": "li siyale yon pwoblèm",
+"Clear its uses": "Efase fwa li sèvi yo",
+"It only reads.": "Li li sèlman.",
+"It works on no page now.": "Li pa travay sou okenn paj kounye a.",
+"Nothing waits for you here. When a model would use a tool that changes something, such as asking Blender for a 3D picture, it asks you first in its conversation: once, always, or not now.": "Anyen p ap tann ou isit la. Lè yon modèl ta vle sèvi ak yon zouti ki chanje yon bagay, tankou mande Blender yon imaj 3D, li mande ou anvan nan konvèsasyon li: yon fwa, toujou, oswa pa kounye a.",
+"Nothing waits for you here. When the model would use a tool that changes something, such as asking Blender for a 3D picture, it asks you first in its conversation: once, always, or not now.": "Anyen p ap tann ou isit la. Lè modèl la ta vle sèvi ak yon zouti ki chanje yon bagay, tankou mande Blender yon imaj 3D, li mande ou anvan nan konvèsasyon li: yon fwa, toujou, oswa pa kounye a.",
+"On: in Chat and Code, a model may ask Blender for a 3D picture, and asks you first each time unless you say always. Off: it may not.": "Limen: nan Chat ak Kòd, yon modèl ka mande Blender yon imaj 3D, epi li mande ou anvan chak fwa sof si ou di toujou. Etenn: li pa kapab.",
+"Opes, further: Blender's add-ons join the shelf (A.N.T. Landscape, Sapling Tree Gen, Archimesh, Extra Mesh Objects, Sun Position and LoopTools), each from Blender's own platform, checked against its makers' fingerprint and added to the Blender kept by Opes. Blender's card now shows the room it takes, clears what can be made again, and looks for newer versions only when you press.": "Opes, pi lwen: ekstansyon Blender yo antre sou etajè a (A.N.T. Landscape, Sapling Tree Gen, Archimesh, Extra Mesh Objects, Sun Position ak LoopTools), chak soti nan pwòp platfòm Blender, verifye ak anprent moun ki fè l yo, epi ajoute nan Blender Opes kenbe a. Kat Blender a montre kounye a plas li pran, li netwaye sa ki ka refèt, epi li chèche vèsyon ki pi nouvo sèlman lè ou peze.",
+"Made in Opes: a picture for a page head, a view all round or a picture for a phone, drawn by Blender on your Mac or PC by Day and by Night, and kept with its record (what made it, and its licence). Renders wait their turn in a queue you can pause, carry on and stop, with a heat guard for the processor and the graphics chip, and quiet hours: at night, or on mains power.": "Fèt nan Opes: yon imaj pou yon tèt paj, yon vi tout otou oswa yon imaj pou yon telefòn, Blender desine sou Mac oswa PC ou lajounen ak lannwit, epi li kenbe ak dosye li (sa ki fè l, ak lisans li). Rann yo tann tou pa yo nan yon liy ou ka mete an poz, kontinye ak kanpe, ak yon pwoteksyon kont chalè pou pwosesè a ak chip grafik la, ak lè trankil: lannwit, oswa sou kouran.",
+"In Chat, a model may now ask Blender for a 3D picture: it sends only a recipe of shapes, materials and light, never code; you are asked first, and the picture shows under its answer with keys to open it in Blender, make it larger or save a copy. A Tools key in the top bar shows what Opes can make for the page you are on. Each connector now has the pages where it works, a choice to only read, a choice to ask before every change, and a list of its uses.": "Nan Chat, yon modèl ka mande Blender yon imaj 3D kounye a: li voye sèlman yon resèt fòm, materyèl ak limyè, janm kòd; yo mande ou anvan, epi imaj la parèt anba repons li ak bouton pou louvri l nan Blender, fè l pi gwo oswa anrejistre yon kopi. Yon bouton Zouti nan ba anwo a montre sa Opes ka fè pou paj ou ye a. Chak konektè genyen kounye a paj kote li travay, yon chwa pou li sèlman, yon chwa pou mande anvan chak chanjman, ak yon lis fwa li sèvi.",
+"From KDE's own server, download.kde.org, which sends each download on to one of KDE's mirrors: its size and fingerprint, written into Opes from KDE's own list, decide. On a Mac, KDE's signature is checked too.": "Soti nan sèvè KDE a, download.kde.org, ki voye chak telechajman bay youn nan miwa KDE yo: gwosè li ak anprent li, ki ekri nan Opes dapre lis KDE a, se yo ki deside. Sou yon Mac, yo verifye siyati KDE a tou.",
+"From Inkscape's own server, media.inkscape.org, checked against the fingerprint Inkscape lists beside each file. On a Mac, Inkscape's signature is checked too; on Windows, Windows's own installer unpacks Inkscape's signed package into Opes's folder, and nothing is installed.": "Soti nan sèvè Inkscape a, media.inkscape.org, verifye ak anprent Inkscape pibliye bò chak fichye. Sou yon Mac, yo verifye siyati Inkscape a tou; sou Windows, enstalatè Windows la menm debale pakè siyen Inkscape a nan dosye Opes la, e anyen pa enstale.",
+"FFmpeg's makers publish its source only. On a Mac, Opes gets the build signed by Martin Riedl, for Apple silicon and Intel; on Windows, the build by gyan.dev, which FFmpeg's own page names. Each is checked against its builder's fingerprint.": "Moun ki fè FFmpeg yo pibliye sèlman kòd sous li. Sou yon Mac, Opes pran vèsyon Martin Riedl siyen an, pou Apple silicon ak Intel; sou Windows, vèsyon gyan.dev la, ke paj FFmpeg la menm nonmen. Yo verifye chak ak anprent moun ki konstwi l la.",
+"From npm's own registry, run by Node.js from nodejs.org, which Opes keeps for it alone, in its folder. Node.js is checked against its makers' fingerprint list, and npm checks each package against the registry's.": "Soti nan rejis npm la, li mache ak Node.js ki soti nan nodejs.org, ke Opes kenbe pou li sèlman, nan dosye li. Yo verifye Node.js ak lis anprent moun ki fè l yo, e npm verifye chak pakè ak anprent rejis la.",
+"Models made lighter for live pages: their meshes packed, their textures made WebP.": "Modèl ki vin pi lejè pou paj vivan yo: maya yo konprese, teksti yo an WebP.",
+"GIMP comes in a later build. Krita already paints and retouches photos in Opes.": "GIMP ap vini nan yon vèsyon pita. Krita deja pentire e retouche foto nan Opes.",
+"Open Krita": "Louvri Krita",
+"Open Inkscape": "Louvri Inkscape",
+"Make a drawing a picture": "Fè yon desen tounen yon imaj",
+"Make a film in Made in Opes": "Fè yon fim nan Fèt nan Opes",
+"Make a model lighter": "Fè yon modèl vin pi lejè",
+"The picture is beside the drawing.": "Imaj la bò desen an.",
+"It could not be made.": "Li pa t ka fèt.",
+"Open a work that has both its pictures, then press A film from Day to Night.": "Louvri yon travay ki gen de imaj li yo, epi peze Yon fim soti Jou rive Nwit.",
+"It was not made lighter.": "Li pa t vin pi lejè.",
+"Where it comes from": "Kote li soti",
+"See the film": "Gade fim nan",
+"Make the film again": "Refè fim nan",
+"A film from Day to Night": "Yon fim soti Jou rive Nwit",
+"FFmpeg is making the film…": "FFmpeg ap fè fim nan…",
+"The film is made: it is beside the work's pictures.": "Fim nan fèt: li bò imaj travay la.",
+"It was not made.": "Li pa t fèt.",
+"A film needs both its pictures, by Day and by Night.": "Yon fim bezwen de imaj li yo, Lajounen ak Lannwit.",
+"Open in Krita": "Louvri nan Krita",
+"Krita opens the picture.": "Krita ap louvri imaj la.",
+"It could not be shown.": "Li pa t ka montre.",
+"Opes gets four more programs, each checked, as Blender is, against the fingerprint published by those who make or build it: Krita for painting and photos, Inkscape for drawings, FFmpeg for films (a film from Day to Night of any work in Made in Opes) and glTF Transform, which makes a model lighter for live pages.": "Opes resevwa kat lòt pwogram, yo verifye chak, menm jan ak Blender, ak anprent moun ki fè l oswa ki konstwi l pibliye: Krita pou pentire ak retouche foto, Inkscape pou desen, FFmpeg pou fim (yon fim soti Jou rive Nwit pou nenpòt travay nan Fèt nan Opes) ak glTF Transform, ki fè yon modèl vin pi lejè pou paj vivan yo."
 },
 "g": {
 "Status: {1}. The app needs its engine once before models can run.": "Estati: {1}. Aplikasyon an bezwen motè li yon fwa anvan modèl yo ka mache.",
@@ -7370,7 +7588,10 @@
 "Used {n} fact Ingenium knows: {1}": "Li sèvi ak {n} fè Ingenium konnen: {1}",
 "A model you made in Ollama keeps its instructions in its Modelfile. In a terminal, {1} followed by the model's name prints it. Paste it here: its instructions become a way of working, which any conversation can switch on with the + key, and a folder can carry.": "Yon modèl ou fè nan Ollama kenbe enstriksyon li yo nan Modelfile li. Nan yon tèminal, {1} swivi pa non modèl la montre l. Kole l isit la: enstriksyon li yo tounen yon fason pou travay, ke nenpòt konvèsasyon ka limen ak bouton + la, e ke yon dosye ka pote.",
 "GitHub calls it {1}": "GitHub rele l {1}",
-"Point at the tree to still it; {1} to see what it changed, in the panels below.": "Mete kousè a sou pyebwa a pou l rete; {1} pou w wè sa li chanje, nan panèl ki anba yo."
+"Point at the tree to still it; {1} to see what it changed, in the panels below.": "Mete kousè a sou pyebwa a pou l rete; {1} pou w wè sa li chanje, nan panèl ki anba yo.",
+"{1} Made in Opes: {2}": "{1} Fèt nan Opes: {2}",
+"It works only in {1}.": "Li travay sèlman nan {1}.",
+"It works only in {1} and {2}.": "Li travay sèlman nan {1} ak {2}."
 },
 "p": [
 [
@@ -11828,6 +12049,310 @@
 [
 "break, {#} min",
 "poz, {#} min"
+],
+[
+"On in Blender {#}",
+"Limen nan Blender {#}"
+],
+[
+"Needs Blender {#}",
+"Bezwen Blender {#}"
+],
+[
+"{#} · GPL licence · a Blender add-on",
+"{#} · lisans GPL · yon ekstansyon Blender"
+],
+[
+"{#} KB",
+"{#} KB"
+],
+[
+"Made by {w}",
+"Fèt pa {w}"
+],
+[
+"On in Blender {#} kept by Opes, in its own settings. A Blender you installed yourself is never touched.",
+"Limen nan Blender {#} Opes kenbe a, nan pwòp reglaj li. Yo pa janm manyen yon Blender ou te enstale tèt ou."
+],
+[
+"It needs Blender {#1} or newer; the Blender kept here is {#2}.",
+"Li bezwen Blender {#1} oswa pi nouvo; Blender ki kenbe isit la se {#2}."
+],
+[
+"Blender opens, with {w} on.",
+"Blender ap louvri, ak {w} limen."
+],
+[
+"{w} was removed.",
+"Yo retire {w}."
+],
+[
+"It was not removed: {s}",
+"Yo pa t retire l: {s}"
+],
+[
+"Getting {w} from extensions.blender.org…",
+"Ap jwenn {w} nan extensions.blender.org…"
+],
+[
+"It could not be got: {s}",
+"Yo pa t ka jwenn li: {s}"
+],
+[
+"{w} is on in Blender, checked against its makers' fingerprint.",
+"{w} limen nan Blender, verifye ak anprent moun ki fè l yo."
+],
+[
+"It was not added: {s}",
+"Yo pa t ajoute l: {s}"
+],
+[
+"{#} of your add-ons are not in this Blender. Press to get them back.",
+"{#} nan ekstansyon ou yo pa nan Blender sa a. Peze pou jwenn yo ankò."
+],
+[
+"They could not be got: {s}",
+"Yo pa t ka jwenn yo: {s}"
+],
+[
+"By Day, a quick look: {s}",
+"Lajounen, yon ti apèsi rapid: {s}"
+],
+[
+"By Day, the full picture: {s}",
+"Lajounen, imaj konplè a: {s}"
+],
+[
+"By Night, a quick look: {s}",
+"Lannwit, yon ti apèsi rapid: {s}"
+],
+[
+"By Night, the full picture: {s}",
+"Lannwit, imaj konplè a: {s}"
+],
+[
+"Tracing the light: sample {#1} of {#2}",
+"Limyè a ap trase: echantiyon {#1} sou {#2}"
+],
+[
+"Waiting for the night ({#})",
+"L ap tann lannwit ({#})"
+],
+[
+"{#} renders ahead of it",
+"{#} rann devan l"
+],
+[
+"not drawn ({s})",
+"pa desine ({s})"
+],
+[
+"Made by Day: {w}. It is in Made in Opes.",
+"Fèt lajounen: {w}. Li nan Fèt nan Opes."
+],
+[
+"Made by Night: {w}. It is in Made in Opes.",
+"Fèt lannwit: {w}. Li nan Fèt nan Opes."
+],
+[
+"Blender could not draw {w}: {s}",
+"Blender pa t ka desine {w}: {s}"
+],
+[
+"It could not be done: {s}",
+"Sa pa t ka fèt: {s}"
+],
+[
+"{#1} of {#2}",
+"{#1} sou {#2}"
+],
+[
+"All {#}",
+"Tout {#}"
+],
+[
+"A new render waits for the night, from {#1} to {#2}.",
+"Yon nouvo rann ap tann lannwit, depi {#1} rive {#2}."
+],
+[
+"{d} · from Opes",
+"{d} · soti nan Opes"
+],
+[
+"{d} · from Chat",
+"{d} · soti nan Chat"
+],
+[
+"{d} · from a page",
+"{d} · soti nan yon paj"
+],
+[
+"{d} · from Opes · being drawn",
+"{d} · soti nan Opes · y ap desine l"
+],
+[
+"{d} · from Chat · being drawn",
+"{d} · soti nan Chat · y ap desine l"
+],
+[
+"Made {d} in Opes · a quick look",
+"Fèt {d} nan Opes · yon ti apèsi rapid"
+],
+[
+"Made {d} in Opes · the full picture",
+"Fèt {d} nan Opes · imaj konplè a"
+],
+[
+"Made {d} from Chat · a quick look",
+"Fèt {d} soti nan Chat · yon ti apèsi rapid"
+],
+[
+"Made {d} from Chat · the full picture",
+"Fèt {d} soti nan Chat · imaj konplè a"
+],
+[
+"Made {d} in Opes · being drawn",
+"Fèt {d} nan Opes · y ap desine l"
+],
+[
+"Made {d} from Chat · being drawn",
+"Fèt {d} soti nan Chat · y ap desine l"
+],
+[
+"It could not begin: {s}",
+"Li pa t ka kòmanse: {s}"
+],
+[
+"Saved: {w}",
+"Anrejistre: {w}"
+],
+[
+"It was not saved: {s}",
+"Li pa t anrejistre: {s}"
+],
+[
+"{#1} × {#2} points, {#3} samples, drawn by the graphics chip in {#4} seconds",
+"{#1} × {#2} pwen, {#3} echantiyon, chip grafik la desine l nan {#4} segonn"
+],
+[
+"{#1} × {#2} points, {#3} samples, drawn by the processor in {#4} seconds",
+"{#1} × {#2} pwen, {#3} echantiyon, pwosesè a desine l nan {#4} segonn"
+],
+[
+"{#1} shapes, {#2} lights of its own. Kept beside its pictures: {w}",
+"{#1} fòm, {#2} limyè pa l. Kenbe bò kote imaj li yo: {w}"
+],
+[
+"{#1} shapes, {#2} light of its own. Kept beside its pictures: {w}",
+"{#1} fòm, {#2} limyè pa l. Kenbe bò kote imaj li yo: {w}"
+],
+[
+"{#1} shape, {#2} lights of its own. Kept beside its pictures: {w}",
+"{#1} fòm, {#2} limyè pa l. Kenbe bò kote imaj li yo: {w}"
+],
+[
+"{#1} shape, {#2} light of its own. Kept beside its pictures: {w}",
+"{#1} fòm, {#2} limyè pa l. Kenbe bò kote imaj li yo: {w}"
+],
+[
+"{#1} GB in all; {#2} GB free on this computer.",
+"{#1} GB antou; {#2} GB lib sou òdinatè sa a."
+],
+[
+"{#1} MB in all; {#2} GB free on this computer.",
+"{#1} MB antou; {#2} GB lib sou òdinatè sa a."
+],
+[
+"Clear what can be made again ({#} MB)",
+"Netwaye sa ki ka refèt ({#} MB)"
+],
+[
+"Clear what can be made again ({#} GB)",
+"Netwaye sa ki ka refèt ({#} GB)"
+],
+[
+"{#} MB freed.",
+"{#} MB libere."
+],
+[
+"{#} GB freed.",
+"{#} GB libere."
+],
+[
+"It was not cleared: {s}",
+"Anyen pa t netwaye: {s}"
+],
+[
+"{#} newer versions are listed.",
+"Gen {#} vèsyon ki pi nouvo nan lis la."
+],
+[
+"(you have {#}). {s}",
+"(ou genyen {#}). {s}"
+],
+[
+"“{w}”: {#1} shapes, {#2} lights. Blender draws a quick look by Day and by Night on this computer, about a minute of its work. The model sends only this recipe, never code.",
+"« {w} »: {#1} fòm, {#2} limyè. Blender desine yon ti apèsi rapid lajounen ak lannwit sou òdinatè sa a, apeprè yon minit travay. Modèl la voye resèt sa a sèlman, janm kòd."
+],
+[
+"What Opes can make for {w}: Blender draws on this computer, by Day and by Night, and nothing runs without your yes.",
+"Sa Opes ka fè pou {w}: Blender desine sou òdinatè sa a, lajounen ak lannwit, e anyen pa kouri san ou di wi."
+],
+[
+"What Opes can make for {w}. Blender draws on your Mac or PC, in the Ingenium app.",
+"Sa Opes ka fè pou {w}. Blender desine sou Mac oswa PC ou, nan app Ingenium nan."
+],
+[
+"What Opes can make for {w}. Blender draws on your Mac or PC, in the Phaistos app.",
+"Sa Opes ka fè pou {w}. Blender desine sou Mac oswa PC ou, nan app Phaistos la."
+],
+[
+"{w} is on in conversations.",
+"{w} limen nan konvèsasyon yo."
+],
+[
+"{w} are on in conversations.",
+"{w} limen nan konvèsasyon yo."
+],
+[
+"Remove {w} from this computer? Its folder goes with it.",
+"Retire {w} sou òdinatè sa a? Dosye li ale avè l."
+],
+[
+"{w} opens in its own window.",
+"{w} ap louvri nan pwòp fenèt li."
+],
+[
+"{w} is not kept on this computer yet: press Get it.",
+"{w} poko sou òdinatè sa a: peze Jwenn li."
+],
+[
+"{w} comes to this computer app in a coming build.",
+"{w} ap vini nan app òdinatè a nan yon pwochen vèsyon."
+],
+[
+"The lighter model is beside the first one: {#}% of its size.",
+"Modèl ki pi lejè a bò premye a: {#}% gwosè li."
+],
+[
+"Made by FFmpeg on {d}.",
+"FFmpeg fè l {d}."
+],
+[
+"It could not be made: {s}",
+"Li pa t ka fèt: {s}"
+],
+[
+"It was not made lighter: {s}",
+"Li pa t vin pi lejè: {s}"
+],
+[
+"It was not made: {s}",
+"Li pa t fèt: {s}"
+],
+[
+"It could not be shown: {s}",
+"Li pa t ka montre: {s}"
 ]
 ],
 "dnum": "{D}/{M}/{Y}",

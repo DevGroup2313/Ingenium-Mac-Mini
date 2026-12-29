@@ -162,7 +162,9 @@ DESKTOP = [("app_lite_62", "_window_page", ("mini", "intel", "win")), ("app_refr
            ("app_sib_865", "_sib_desk", ("mini", "intel", "win")),  # 8.65: the other app of the family, its work read on this computer (r449)
            ("app_tools_866", "_tools_rec_866", ("mini", "intel", "win")),  # 8.66: Blender 4.5 LTS on Opes, its own copy beside Blender (r433)
            ("app_engine4_867", "_ENGINE_PROVEN_FAILED", ("mini", "intel", "win")),  # 8.68: the newer engine opens a model the proven one refuses
-           ("app_usage_868", "_usage_limits_868", ("mini", "intel", "win"))]  # 8.68: each answer's limits travel back to the Usage panel (r451)
+           ("app_usage_868", "_usage_limits_868", ("mini", "intel", "win")),  # 8.68: each answer's limits travel back to the Usage panel (r451)
+           ("app_opes_903", "_opes_903", ("mini", "intel", "win")),  # 9.04: Opes, further: add-ons, scenes from recipes, the queue, Made in Opes (r433, r463)
+           ("app_opes_904", "_opes_904", ("mini", "intel", "win"))]  # 9.04: Opes, the programs beside Blender: Krita, Inkscape, FFmpeg, glTF Transform (r433)
 
 
 def desktop():
@@ -537,13 +539,21 @@ def to_main():
         br = git(repo, "rev-parse", "--abbrev-ref", "HEAD").decode().strip()
         mine = "+refs/heads/%s:refs/remotes/origin/%s" % (br, br)
         if git(repo, "rev-parse", "--is-shallow-repository").decode().strip() == "true":
-            git(repo, "fetch", "-q", "--unshallow", "origin", mine)   # the whole history, before anything is merged
-        git(repo, "fetch", "-q", "origin", "+refs/heads/main:refs/remotes/origin/main", mine)
+            # 9.03: a copy holding little history (a shallow one) fetches main's last two commits alone, without their files: the
+            # whole history (several gigabytes) filled this computer's disk on 29 December 2026. The merge needs only main's commit and
+            # its parents' (their trees are named inside them), and the branch's files, which are here.
+            git(repo, "config", "extensions.partialClone", "origin")
+            git(repo, "config", "remote.origin.promisor", "true")
+            git(repo, "fetch", "-q", "--depth=2", "--filter=tree:0", "origin", "+refs/heads/main:refs/remotes/origin/main")
+            git(repo, "fetch", "-q", "origin", mine)
+        else:
+            git(repo, "fetch", "-q", "origin", "+refs/heads/main:refs/remotes/origin/main", mine)
         b = git(repo, "rev-parse", "origin/" + br).decode().strip()
         m = git(repo, "rev-parse", "origin/main").decode().strip()
         if git(repo, "rev-parse", "HEAD").decode().strip() != b:
             sys.exit("%s: %s here is not the branch as it stands on GitHub: push it (or bring it up to date) first" % (k, br))
-        if run(repo, "merge-base", "--is-ancestor", b, m).returncode == 0:
+        parents = git(repo, "rev-list", "--parents", "-n", "1", m).decode().split()[1:]
+        if b == m or b in parents or run(repo, "merge-base", "--is-ancestor", b, m).returncode == 0:
             print("%s: main already holds %s" % (k, b[:7]))
             continue
         last = run(repo, "rev-parse", "-q", "--verify", "origin/main^2").stdout.strip()

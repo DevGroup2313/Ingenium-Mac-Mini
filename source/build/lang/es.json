@@ -7332,7 +7332,225 @@
 "A warm day in autumn. Enjoy it while it lasts, then back to the work.": "Un día cálido en otoño. Disfrútalo mientras dure, y luego, de vuelta al trabajo.",
 "Dark comes early in autumn. Quiet hours for deep work.": "En otoño oscurece pronto. Horas tranquilas para un trabajo profundo.",
 "Pressing the time in the top bar now opens the sky and the day instead of Vesta, and Vesta is one key inside it. Each sky has its own colours by Day and by Night, and every key rises and leans under the pointer. A sky you wear can set Day or Night and the motion. You can add skies of your own, and choose the season, the place and the shape of today. The lines that greet you there are Ingenium's own.": "Ahora, al pulsar la hora en la barra superior se abren el cielo y el día en lugar de Vesta, y Vesta es un botón dentro. Cada cielo tiene sus propios colores de día y de noche, y cada botón se eleva y se inclina bajo el puntero. Un cielo que llevas puede elegir el Día o la Noche y el movimiento. Puedes añadir tus propios cielos y elegir la estación, el lugar y la forma del día. Las líneas que te reciben allí son las de Ingenium.",
-"Your app library carries Carpe Diem 1120, whose introduction door is refined: its top bar sits on the door's frame, the shapes of the day are light blue again, and its books lift whole.": "Tu biblioteca de apps incluye Carpe Diem 1120, cuya puerta de entrada está más refinada: su barra superior descansa sobre el marco de la puerta, las formas del día vuelven a ser azul claro y sus libros se elevan enteros."
+"Your app library carries Carpe Diem 1120, whose introduction door is refined: its top bar sits on the door's frame, the shapes of the day are light blue again, and its books lift whole.": "Tu biblioteca de apps incluye Carpe Diem 1120, cuya puerta de entrada está más refinada: su barra superior descansa sobre el marco de la puerta, las formas del día vuelven a ser azul claro y sus libros se elevan enteros.",
+"Add-ons": "Complementos",
+"Comes later": "Llegará más tarde",
+"With the computer app": "Con la app del ordenador",
+"Coming…": "En camino…",
+"Made by Blender's community": "Hecho por la comunidad de Blender",
+"Made by Blender’s community": "Hecho por la comunidad de Blender",
+"It comes only from extensions.blender.org, Blender's own platform; any other address is refused.": "Solo llega de extensions.blender.org, la propia plataforma de Blender; cualquier otra dirección se rechaza.",
+"Its makers, as Blender's platform names them.": "Sus autores, tal como los nombra la plataforma de Blender.",
+"In the Blender kept here": "En el Blender que se guarda aquí",
+"Where to find it": "Dónde encontrarlo",
+"Blender is needed first: get it, then this.": "Primero hace falta Blender: consíguelo y luego esto.",
+"It needs a newer Blender.": "Necesita un Blender más reciente.",
+"Not added yet. It is added to the Blender kept by Opes, in its own settings.": "Aún no se ha añadido. Se añade al Blender que guarda Opes, en sus propios ajustes.",
+"Add-ons come to this computer app in a coming build.": "Los complementos llegan a esta app del ordenador en una próxima versión.",
+"Add-ons are added on your Mac or PC, in the Ingenium app.": "Los complementos se añaden en tu Mac o PC, en la app Ingenium.",
+"Add-ons are added on your Mac or PC, in the Phaistos app.": "Los complementos se añaden en tu Mac o PC, en la app Phaistos.",
+"Open Ingenium on your Mac or PC to add it.": "Abre Ingenium en tu Mac o PC para añadirlo.",
+"Open Phaistos on your Mac or PC to add it.": "Abre Phaistos en tu Mac o PC para añadirlo.",
+"Get Blender first": "Primero Blender",
+"Open Blender": "Abrir Blender",
+"Getting it…": "Consiguiéndolo…",
+"Your add-ons, again": "Tus complementos, otra vez",
+"Your add-ons are being got again.": "Tus complementos se están consiguiendo de nuevo.",
+"They could not be got.": "No se pudieron conseguir.",
+"It could not be got.": "No se pudo conseguir.",
+"the fingerprint did not match": "la huella no coincidía",
+"It could not be opened.": "No se pudo abrir.",
+"It was not removed.": "No se quitó.",
+"Mountains, valleys and rolling hills grown from noise, as ground you can shape: the land of a scene in a few presses.": "Montañas, valles y colinas nacidos del ruido, como un suelo que puedes moldear: el terreno de una escena en pocos clics.",
+"In Blender: Add, Mesh, Landscape.": "En Blender: Añadir, Malla, Landscape.",
+"Trees grown from a few numbers: their trunk, branches and leaves, and the wind in them. It needs Blender 5.2 or newer.": "Árboles nacidos de unos pocos números: su tronco, sus ramas y hojas, y el viento en ellos. Necesita Blender 5.2 o más reciente.",
+"In Blender: Add, Curve, Sapling Tree Gen.": "En Blender: Añadir, Curva, Sapling Tree Gen.",
+"Rooms, walls, doors, windows, stairs and roofs, made to measure: buildings for a scene.": "Habitaciones, muros, puertas, ventanas, escaleras y tejados, a medida: edificios para una escena.",
+"In Blender: Add, Mesh, Archimesh.": "En Blender: Añadir, Malla, Archimesh.",
+"More shapes to begin from: gems, gears, pipes, stars, twisted forms and more.": "Más formas para empezar: gemas, engranajes, tubos, estrellas, formas retorcidas y más.",
+"In Blender: Add, Mesh, Extra Objects.": "En Blender: Añadir, Malla, Extra Objects.",
+"The true sun of a place, a day and an hour, so a scene's Day light falls as it would there; it suits the Day and Night views.": "El sol verdadero de un lugar, un día y una hora, para que la luz de día de una escena caiga como caería allí; va bien con las vistas de día y de noche.",
+"In Blender: the World's properties, Sun Position.": "En Blender: las propiedades del Mundo, Sun Position.",
+"Tools for shaping a model by hand: rings made round, curves made smooth, two edges bridged.": "Herramientas para dar forma a un modelo a mano: anillos redondeados, curvas suavizadas, dos aristas unidas.",
+"In Blender: in Edit Mode, the right-click menu, LoopTools.": "En Blender: en el modo Edición, el menú del clic derecho, LoopTools.",
+"Real ground and maps in Blender: heights of the land and streets from OpenStreetMap, credited as their licence asks.": "Suelo real y mapas en Blender: las alturas del terreno y las calles de OpenStreetMap, con el crédito que pide su licencia.",
+"In Blender: the GIS menu.": "En Blender: el menú GIS.",
+"BlenderGIS is not on Blender's platform: it comes from its maker's own page, which Opes could not check yet. It comes in a later build, checked as the others are.": "BlenderGIS no está en la plataforma de Blender: llega de la página de su autor, que Opes aún no pudo comprobar. Llegará en una versión posterior, comprobado como los demás.",
+"The queue": "La cola",
+"Nothing waiting. The last renders are below.": "Nada espera. Los últimos renders están debajo.",
+"Nothing waiting. A scene from Chat or from Made in Opes waits here for its turn, one at a time.": "Nada espera. Una escena de Chat o de Hecho en Opes espera aquí su turno, una a la vez.",
+"Hold": "Retener",
+"Carry on": "Seguir",
+"See it": "Verla",
+"Building the scene": "Construyendo la escena",
+"Lighting the scene": "Iluminando la escena",
+"Keeping the picture": "Guardando la imagen",
+"Waiting its turn": "Espera su turno",
+"Waiting for mains power": "Espera la corriente",
+"one render ahead of it": "un render antes",
+"held, it waits until you carry it on": "retenido, espera a que lo sigas",
+"paused, the computer is resting from it": "en pausa, el ordenador descansa",
+"done": "hecho",
+"stopped": "detenido",
+"at work": "en marcha",
+"It could not be done.": "No se pudo hacer.",
+"The heat guard": "El control del calor",
+"How hard Blender may work, and when.": "Cuánto puede trabajar Blender, y cuándo.",
+"Processor cores": "Núcleos del procesador",
+"The graphics chip": "El chip gráfico",
+"Cycles draws with the graphics chip where it can (Metal on a Mac with Apple silicon); where it cannot, the processor draws.": "Cycles dibuja con el chip gráfico cuando puede (Metal en un Mac con chip de Apple); cuando no puede, dibuja el procesador.",
+"The processor draws. The graphics chip is often quicker, and warmer.": "Dibuja el procesador. El chip gráfico suele ser más rápido, y más caliente.",
+"A new render begins": "Un nuevo render empieza",
+"At once": "Enseguida",
+"On mains power": "Con corriente",
+"A new render waits until the computer is on mains power.": "Un nuevo render espera a que el ordenador tenga corriente.",
+"A new render begins as soon as its turn comes.": "Un nuevo render empieza en cuanto le llega su turno.",
+"Made in Opes": "Hecho en Opes",
+"Your works": "Tus obras",
+"A temple by the water": "Un templo junto al agua",
+"Marble columns and a terracotta roof on a green rise, a golden sphere, trees and stones.": "Columnas de mármol y un tejado de terracota sobre una loma verde, una esfera dorada, árboles y piedras.",
+"An observatory on a hill": "Un observatorio en una colina",
+"A white dome with its telescope on a hill, a path of stones, the stars over it by Night.": "Una cúpula blanca con su telescopio en una colina, un camino de piedras, las estrellas encima de noche.",
+"A garden of columns": "Un jardín de columnas",
+"Two rows of columns and an arch among trees, on stone, with lanterns that shine by Night.": "Dos filas de columnas y un arco entre árboles, sobre piedra, con faroles que brillan de noche.",
+"Hills under the sky": "Colinas bajo el cielo",
+"Rolling hills, a few trees and rocks, the open sky: a calm ground for any page.": "Colinas onduladas, algunos árboles y rocas, el cielo abierto: un fondo tranquilo para cualquier página.",
+"A page head, by Day and by Night": "Una cabecera de página, de día y de noche",
+"A view all round, by Day and by Night": "Una vista en redondo, de día y de noche",
+"A picture for a phone, by Day and by Night": "Una imagen para un teléfono, de día y de noche",
+"Ask Chat to make one": "Pedir a Chat que haga una",
+"Made in Opes comes to this computer app in a coming build.": "Hecho en Opes llega a esta app del ordenador en una próxima versión.",
+"Made in Opes keeps what Blender makes for you on your Mac or PC, in the Ingenium app.": "Hecho en Opes guarda lo que Blender hace para ti en tu Mac o PC, en la app Ingenium.",
+"Made in Opes keeps what Blender makes for you on your Mac or PC, in the Phaistos app.": "Hecho en Opes guarda lo que Blender hace para ti en tu Mac o PC, en la app Phaistos.",
+"Reading your works…": "Leyendo tus obras…",
+"Nothing made yet. Choose one of the three above, or ask Chat: Blender draws it on this computer, by Day and by Night, and it is kept here.": "Aún no hay nada hecho. Elige una de las tres de arriba, o pídeselo a Chat: Blender la dibuja en este ordenador, de día y de noche, y se guarda aquí.",
+"Blender is drawing it…": "Blender lo está dibujando…",
+"No picture yet": "Aún no hay imagen",
+"Blender draws the whole view around one place, as a picture all round (a panorama), first as a quick look, by Day and by Night.": "Blender dibuja toda la vista alrededor de un lugar, como una imagen en redondo (un panorama), primero como un vistazo rápido, de día y de noche.",
+"Blender draws it upright, the shape of a phone's screen, first as a quick look, by Day and by Night.": "Blender la dibuja en vertical, con la forma de la pantalla de un teléfono, primero como un vistazo rápido, de día y de noche.",
+"Blender draws it wide, the shape of a page's head, first as a quick look, by Day and by Night.": "Blender la dibuja ancha, con la forma de la cabecera de una página, primero como un vistazo rápido, de día y de noche.",
+"It begins": "Empieza",
+"It could not begin.": "No pudo empezar.",
+"Blender draws it now, by Day and then by Night. It waits its turn in the queue.": "Blender la dibuja ahora, de día y luego de noche. Espera su turno en la cola.",
+"It waits in the queue for its hour.": "Espera su hora en la cola.",
+"‹ All your works": "‹ Todas tus obras",
+"By Day": "De día",
+"By Night": "De noche",
+"Open in Blender": "Abrir en Blender",
+"Blender opens its scene.": "Blender abre su escena.",
+"The full picture": "La imagen completa",
+"The full picture waits its turn in the queue.": "La imagen completa espera su turno en la cola.",
+"The full picture waits its turn in Opes's queue.": "La imagen completa espera su turno en la cola de Opes.",
+"Show in the Finder": "Mostrar en el Finder",
+"Show in the Explorer": "Mostrar en el Explorador",
+"It was not saved.": "No se guardó.",
+"Removed.": "Quitado.",
+"Its record": "Su registro",
+"Free software (GPL): what you make with it is yours.": "Software libre (GPL): lo que haces con él es tuyo.",
+"Opes's scene script": "El guion de escena de Opes",
+"Opes’s scene script": "El guion de escena de Opes",
+"It built the scene from its recipe: no code of the model ran.": "Construyó la escena a partir de su receta: no se ejecutó ningún código del modelo.",
+"By Day, a quick look": "De día, un vistazo rápido",
+"By Day, the full picture": "De día, la imagen completa",
+"By Night, a quick look": "De noche, un vistazo rápido",
+"By Night, the full picture": "De noche, la imagen completa",
+"Free for any use": "Libre para cualquier uso",
+"It is made only of Opes's own shapes and materials, with nothing from a library.": "Está hecha solo con las formas y materiales de Opes, sin nada de una biblioteca.",
+"Credits are needed": "Hacen falta créditos",
+"Some of its parts ask that their makers be named.": "Algunas de sus partes piden que se nombre a sus autores.",
+"Its recipe": "Su receta",
+"Room on this computer": "El espacio en este ordenador",
+"Press to measure what Blender, its add-ons and your works take here.": "Pulsa para medir lo que ocupan aquí Blender, sus complementos y tus obras.",
+"It could not be measured.": "No se pudo medir.",
+"Blender's settings and add-ons": "Los ajustes y complementos de Blender",
+"Blender 4.5 LTS's settings and add-ons": "Los ajustes y complementos de Blender 4.5 LTS",
+"Downloads stopped part way": "Descargas detenidas a medias",
+"It was not cleared.": "No se vació.",
+"Newer versions": "Versiones más recientes",
+"Opes looks only when you press, in its makers' own lists, and never gets anything on its own.": "Opes solo mira cuando pulsas, en las listas de sus autores, y nunca consigue nada por sí solo.",
+"Opes looks only when you press, in its makers’ own lists, and never gets anything on its own.": "Opes solo mira cuando pulsas, en las listas de sus autores, y nunca consigue nada por sí solo.",
+"Reading its makers' lists…": "Leyendo las listas de sus autores…",
+"Its makers' lists could not be read now.": "Las listas de sus autores no se pudieron leer ahora.",
+"One newer version is listed.": "Hay una versión más reciente en la lista.",
+"Everything kept here is the newest its makers list.": "Todo lo que se guarda aquí es lo más reciente que listan sus autores.",
+"Get the newer one": "Conseguir la más reciente",
+"Its makers list it; Opes gets a newer Blender in a coming build of the app, checked as this one was.": "Sus autores lo listan; Opes consigue un Blender más reciente en una próxima versión de la app, comprobado como este.",
+"Press Get the newer one: it comes from its makers' list, checked against the fingerprint that list gives.": "Pulsa Conseguir la más reciente: llega de la lista de sus autores, comprobada con la huella que da esa lista.",
+"download.blender.org could not be read now": "download.blender.org no se pudo leer ahora",
+"extensions.blender.org could not be read now": "extensions.blender.org no se pudo leer ahora",
+"Made in Opes:": "Hecho en Opes:",
+"This picture is kept on the computer that made it, in Made in Opes.": "Esta imagen se guarda en el ordenador que la hizo, en Hecho en Opes.",
+"This picture is no longer kept here: it was removed, or it was made on another computer.": "Esta imagen ya no se guarda aquí: se quitó, o se hizo en otro ordenador.",
+"Blender is still drawing: its pictures come here as they are done.": "Blender aún dibuja: sus imágenes llegan aquí cuando están hechas.",
+"Make it larger": "Hacerla más grande",
+"See it in Opes": "Verla en Opes",
+"Let the model make a 3D picture in Blender?": "¿Dejar que el modelo haga una imagen 3D en Blender?",
+"Always allow it": "Permitirlo siempre",
+"Allow once": "Permitir una vez",
+"Tools for this page": "Herramientas para esta página",
+"Tools for this page (Opes)": "Herramientas para esta página (Opes)",
+"A picture for this page's head": "Una imagen para la cabecera de esta página",
+"By Day and by Night: choose a scene in Made in Opes, and Blender draws it.": "De día y de noche: elige una escena en Hecho en Opes, y Blender la dibuja.",
+"Ask Chat for a 3D picture": "Pedir a Chat una imagen 3D",
+"Say what you see in your own words; the model writes its recipe, and Blender draws it.": "Di lo que ves con tus palabras; el modelo escribe su receta, y Blender la dibuja.",
+"A cover for a document": "Una portada para un documento",
+"Ask Chat for a 3D cover, drawn by Blender, for the document you are reading.": "Pide a Chat una portada 3D, dibujada por Blender, para el documento que lees.",
+"A light, a surface or a model": "Una luz, una superficie o un modelo",
+"From Poly Haven, ambientCG and Sketchfab, in Opes's Libraries.": "De Poly Haven, ambientCG y Sketchfab, en las Bibliotecas de Opes.",
+"Blender's add-ons": "Los complementos de Blender",
+"Landscapes, trees, buildings and the true sun, added to the Blender kept by Opes.": "Paisajes, árboles, edificios y el sol verdadero, añadidos al Blender que guarda Opes.",
+"Every work, with its Day and Night pictures and its record.": "Cada obra, con sus imágenes de día y de noche y su registro.",
+"Connectors on this page": "Conectores en esta página",
+"Connections on this page": "Conexiones en esta página",
+"No connector is on here. A connector lends the model tools from an outside service.": "Aquí no hay ningún conector activo. Un conector presta al modelo herramientas de un servicio externo.",
+"Settings, Connectors": "Ajustes, Conectores",
+"Make a 3D picture with Opes and Blender, by Day and by Night, for this page:": "Haz una imagen 3D con Opes y Blender, de día y de noche, para esta página:",
+"Make a 3D cover picture with Opes and Blender for my document, by Day and by Night:": "Haz una imagen de portada 3D con Opes y Blender para mi documento, de día y de noche:",
+"Make a 3D picture with Opes and Blender, by Day and by Night:": "Haz una imagen 3D con Opes y Blender, de día y de noche:",
+"Build": "Build",
+"Only read": "Solo leer",
+"On: only its tools that read are offered, none that change anything.": "Activado: solo se ofrecen sus herramientas que leen, ninguna que cambie nada.",
+"Ask before every change": "Preguntar antes de cada cambio",
+"On: each tool that changes something asks you first, every time. Off: it does not ask, on this connector only.": "Activado: cada herramienta que cambia algo te pregunta primero, cada vez. Desactivado: no pregunta, solo en este conector.",
+"Its uses": "Sus usos",
+"Not used yet. Each use is noted here, on this device only.": "Aún sin usar. Cada uso se anota aquí, solo en este dispositivo.",
+"it reported a problem": "informó de un problema",
+"Clear its uses": "Borrar sus usos",
+"It only reads.": "Solo lee.",
+"It works on no page now.": "Ahora no funciona en ninguna página.",
+"Nothing waits for you here. When a model would use a tool that changes something, such as asking Blender for a 3D picture, it asks you first in its conversation: once, always, or not now.": "Nada te espera aquí. Cuando un modelo quiera usar una herramienta que cambia algo, como pedir a Blender una imagen 3D, te pregunta primero en su conversación: una vez, siempre o ahora no.",
+"Nothing waits for you here. When the model would use a tool that changes something, such as asking Blender for a 3D picture, it asks you first in its conversation: once, always, or not now.": "Nada te espera aquí. Cuando el modelo quiera usar una herramienta que cambia algo, como pedir a Blender una imagen 3D, te pregunta primero en su conversación: una vez, siempre o ahora no.",
+"On: in Chat and Code, a model may ask Blender for a 3D picture, and asks you first each time unless you say always. Off: it may not.": "Activado: en Chat y Código, un modelo puede pedir a Blender una imagen 3D, y te pregunta primero cada vez, salvo que digas siempre. Desactivado: no puede.",
+"Opes, further: Blender's add-ons join the shelf (A.N.T. Landscape, Sapling Tree Gen, Archimesh, Extra Mesh Objects, Sun Position and LoopTools), each from Blender's own platform, checked against its makers' fingerprint and added to the Blender kept by Opes. Blender's card now shows the room it takes, clears what can be made again, and looks for newer versions only when you press.": "Opes, más allá: los complementos de Blender se suman al estante (A.N.T. Landscape, Sapling Tree Gen, Archimesh, Extra Mesh Objects, Sun Position y LoopTools), cada uno de la propia plataforma de Blender, comprobado con la huella de sus autores y añadido al Blender que guarda Opes. La tarjeta de Blender muestra ahora el espacio que ocupa, vacía lo que se puede rehacer y busca versiones más recientes solo cuando pulsas.",
+"Made in Opes: a picture for a page head, a view all round or a picture for a phone, drawn by Blender on your Mac or PC by Day and by Night, and kept with its record (what made it, and its licence). Renders wait their turn in a queue you can pause, carry on and stop, with a heat guard for the processor and the graphics chip, and quiet hours: at night, or on mains power.": "Hecho en Opes: una imagen para una cabecera de página, una vista en redondo o una imagen para un teléfono, dibujada por Blender en tu Mac o PC de día y de noche, y guardada con su registro (qué la hizo, y su licencia). Los renders esperan su turno en una cola que puedes pausar, seguir y detener, con un control del calor para el procesador y el chip gráfico, y horas tranquilas: de noche, o con corriente.",
+"In Chat, a model may now ask Blender for a 3D picture: it sends only a recipe of shapes, materials and light, never code; you are asked first, and the picture shows under its answer with keys to open it in Blender, make it larger or save a copy. A Tools key in the top bar shows what Opes can make for the page you are on. Each connector now has the pages where it works, a choice to only read, a choice to ask before every change, and a list of its uses.": "En Chat, un modelo puede ahora pedir a Blender una imagen 3D: solo envía una receta de formas, materiales y luz, nunca código; se te pregunta primero, y la imagen aparece bajo su respuesta con teclas para abrirla en Blender, hacerla más grande o guardar una copia. Una tecla Herramientas en la barra superior muestra lo que Opes puede hacer para la página en la que estás. Cada conector tiene ahora las páginas donde funciona, una opción para solo leer, otra para preguntar antes de cada cambio, y una lista de sus usos.",
+"From KDE's own server, download.kde.org, which sends each download on to one of KDE's mirrors: its size and fingerprint, written into Opes from KDE's own list, decide. On a Mac, KDE's signature is checked too.": "Desde el servidor de KDE, download.kde.org, que pasa cada descarga a uno de sus espejos: su tamaño y su huella, escritos en Opes según la lista de KDE, deciden. En un Mac también se comprueba la firma de KDE.",
+"From Inkscape's own server, media.inkscape.org, checked against the fingerprint Inkscape lists beside each file. On a Mac, Inkscape's signature is checked too; on Windows, Windows's own installer unpacks Inkscape's signed package into Opes's folder, and nothing is installed.": "Desde el servidor de Inkscape, media.inkscape.org, comprobado con la huella que Inkscape publica junto a cada archivo. En un Mac también se comprueba la firma de Inkscape; en Windows, el propio instalador de Windows desempaqueta el paquete firmado de Inkscape en la carpeta de Opes, y no se instala nada.",
+"FFmpeg's makers publish its source only. On a Mac, Opes gets the build signed by Martin Riedl, for Apple silicon and Intel; on Windows, the build by gyan.dev, which FFmpeg's own page names. Each is checked against its builder's fingerprint.": "Los autores de FFmpeg solo publican su código fuente. En un Mac, Opes toma la compilación firmada por Martin Riedl, para Apple silicon e Intel; en Windows, la de gyan.dev, que la propia página de FFmpeg nombra. Cada una se comprueba con la huella de quien la compiló.",
+"From npm's own registry, run by Node.js from nodejs.org, which Opes keeps for it alone, in its folder. Node.js is checked against its makers' fingerprint list, and npm checks each package against the registry's.": "Desde el registro de npm, ejecutado por Node.js de nodejs.org, que Opes guarda solo para él, en su carpeta. Node.js se comprueba con la lista de huellas de sus autores, y npm comprueba cada paquete con la del registro.",
+"Models made lighter for live pages: their meshes packed, their textures made WebP.": "Modelos más ligeros para las páginas vivas: sus mallas compactadas, sus texturas en WebP.",
+"GIMP comes in a later build. Krita already paints and retouches photos in Opes.": "GIMP llegará en una versión posterior. Krita ya pinta y retoca fotos en Opes.",
+"Open Krita": "Abrir Krita",
+"Open Inkscape": "Abrir Inkscape",
+"Make a drawing a picture": "Convertir un dibujo en imagen",
+"Make a film in Made in Opes": "Hacer una película en Hecho en Opes",
+"Make a model lighter": "Aligerar un modelo",
+"The picture is beside the drawing.": "La imagen está junto al dibujo.",
+"It could not be made.": "No se pudo hacer.",
+"Open a work that has both its pictures, then press A film from Day to Night.": "Abre una obra que tenga sus dos imágenes y pulsa Una película del Día a la Noche.",
+"It was not made lighter.": "No se aligeró.",
+"Where it comes from": "De dónde viene",
+"See the film": "Ver la película",
+"Make the film again": "Hacer la película de nuevo",
+"A film from Day to Night": "Una película del Día a la Noche",
+"FFmpeg is making the film…": "FFmpeg está haciendo la película…",
+"The film is made: it is beside the work's pictures.": "La película está hecha: está junto a las imágenes de la obra.",
+"It was not made.": "No se hizo.",
+"A film needs both its pictures, by Day and by Night.": "Una película necesita sus dos imágenes, de Día y de Noche.",
+"Open in Krita": "Abrir en Krita",
+"Krita opens the picture.": "Krita abre la imagen.",
+"It could not be shown.": "No se pudo mostrar.",
+"Opes gets four more programs, each checked, as Blender is, against the fingerprint published by those who make or build it: Krita for painting and photos, Inkscape for drawings, FFmpeg for films (a film from Day to Night of any work in Made in Opes) and glTF Transform, which makes a model lighter for live pages.": "Opes recibe cuatro programas más, cada uno comprobado, como Blender, con la huella que publican quienes lo hacen o lo compilan: Krita para pintar y retocar fotos, Inkscape para dibujos, FFmpeg para películas (una película del Día a la Noche de cualquier obra de Hecho en Opes) y glTF Transform, que aligera un modelo para las páginas vivas."
 },
 "g": {
 "Status: {1}. The app needs its engine once before models can run.": "Estado: {1}. La app necesita su motor una vez antes de que los modelos puedan funcionar.",
@@ -7388,7 +7606,10 @@
 "Used {n} fact Ingenium knows: {1}": "Usó {n} dato que Ingenium conoce: {1}",
 "A model you made in Ollama keeps its instructions in its Modelfile. In a terminal, {1} followed by the model's name prints it. Paste it here: its instructions become a way of working, which any conversation can switch on with the + key, and a folder can carry.": "Un modelo que hiciste en Ollama guarda sus instrucciones en su Modelfile. En una terminal, {1} seguido del nombre del modelo lo muestra. Pégalo aquí: sus instrucciones se convierten en una forma de trabajar, que cualquier conversación puede activar con la tecla + y que una carpeta puede llevar.",
 "GitHub calls it {1}": "GitHub lo llama {1}",
-"Point at the tree to still it; {1} to see what it changed, in the panels below.": "Señala el árbol para detenerlo; {1} para ver lo que cambió, en los paneles de abajo."
+"Point at the tree to still it; {1} to see what it changed, in the panels below.": "Señala el árbol para detenerlo; {1} para ver lo que cambió, en los paneles de abajo.",
+"{1} Made in Opes: {2}": "{1} Hecho en Opes: {2}",
+"It works only in {1}.": "Solo funciona en {1}.",
+"It works only in {1} and {2}.": "Solo funciona en {1} y {2}."
 },
 "p": [
 [
@@ -11858,6 +12079,310 @@
 [
 "break, {#} min",
 "descanso, {#} min"
+],
+[
+"On in Blender {#}",
+"Activo en Blender {#}"
+],
+[
+"Needs Blender {#}",
+"Necesita Blender {#}"
+],
+[
+"{#} · GPL licence · a Blender add-on",
+"{#} · licencia GPL · un complemento de Blender"
+],
+[
+"{#} KB",
+"{#} KB"
+],
+[
+"Made by {w}",
+"Hecho por {w}"
+],
+[
+"On in Blender {#} kept by Opes, in its own settings. A Blender you installed yourself is never touched.",
+"Activo en el Blender {#} que guarda Opes, en sus propios ajustes. Un Blender que instalaste tú nunca se toca."
+],
+[
+"It needs Blender {#1} or newer; the Blender kept here is {#2}.",
+"Necesita Blender {#1} o más reciente; el Blender que se guarda aquí es {#2}."
+],
+[
+"Blender opens, with {w} on.",
+"Blender se abre, con {w} activo."
+],
+[
+"{w} was removed.",
+"{w} se quitó."
+],
+[
+"It was not removed: {s}",
+"No se quitó: {s}"
+],
+[
+"Getting {w} from extensions.blender.org…",
+"Consiguiendo {w} de extensions.blender.org…"
+],
+[
+"It could not be got: {s}",
+"No se pudo conseguir: {s}"
+],
+[
+"{w} is on in Blender, checked against its makers' fingerprint.",
+"{w} está activo en Blender, comprobado con la huella de sus autores."
+],
+[
+"It was not added: {s}",
+"No se añadió: {s}"
+],
+[
+"{#} of your add-ons are not in this Blender. Press to get them back.",
+"{#} de tus complementos no están en este Blender. Pulsa para recuperarlos."
+],
+[
+"They could not be got: {s}",
+"No se pudieron conseguir: {s}"
+],
+[
+"By Day, a quick look: {s}",
+"De día, un vistazo rápido: {s}"
+],
+[
+"By Day, the full picture: {s}",
+"De día, la imagen completa: {s}"
+],
+[
+"By Night, a quick look: {s}",
+"De noche, un vistazo rápido: {s}"
+],
+[
+"By Night, the full picture: {s}",
+"De noche, la imagen completa: {s}"
+],
+[
+"Tracing the light: sample {#1} of {#2}",
+"Trazando la luz: muestra {#1} de {#2}"
+],
+[
+"Waiting for the night ({#})",
+"Espera la noche ({#})"
+],
+[
+"{#} renders ahead of it",
+"{#} renders antes"
+],
+[
+"not drawn ({s})",
+"no dibujada ({s})"
+],
+[
+"Made by Day: {w}. It is in Made in Opes.",
+"Hecha de día: {w}. Está en Hecho en Opes."
+],
+[
+"Made by Night: {w}. It is in Made in Opes.",
+"Hecha de noche: {w}. Está en Hecho en Opes."
+],
+[
+"Blender could not draw {w}: {s}",
+"Blender no pudo dibujar {w}: {s}"
+],
+[
+"It could not be done: {s}",
+"No se pudo hacer: {s}"
+],
+[
+"{#1} of {#2}",
+"{#1} de {#2}"
+],
+[
+"All {#}",
+"Los {#}"
+],
+[
+"A new render waits for the night, from {#1} to {#2}.",
+"Un nuevo render espera la noche, de {#1} a {#2}."
+],
+[
+"{d} · from Opes",
+"{d} · desde Opes"
+],
+[
+"{d} · from Chat",
+"{d} · desde Chat"
+],
+[
+"{d} · from a page",
+"{d} · desde una página"
+],
+[
+"{d} · from Opes · being drawn",
+"{d} · desde Opes · dibujándose"
+],
+[
+"{d} · from Chat · being drawn",
+"{d} · desde Chat · dibujándose"
+],
+[
+"Made {d} in Opes · a quick look",
+"Hecha el {d} en Opes · un vistazo rápido"
+],
+[
+"Made {d} in Opes · the full picture",
+"Hecha el {d} en Opes · la imagen completa"
+],
+[
+"Made {d} from Chat · a quick look",
+"Hecha el {d} desde Chat · un vistazo rápido"
+],
+[
+"Made {d} from Chat · the full picture",
+"Hecha el {d} desde Chat · la imagen completa"
+],
+[
+"Made {d} in Opes · being drawn",
+"Hecha el {d} en Opes · dibujándose"
+],
+[
+"Made {d} from Chat · being drawn",
+"Hecha el {d} desde Chat · dibujándose"
+],
+[
+"It could not begin: {s}",
+"No pudo empezar: {s}"
+],
+[
+"Saved: {w}",
+"Guardada: {w}"
+],
+[
+"It was not saved: {s}",
+"No se guardó: {s}"
+],
+[
+"{#1} × {#2} points, {#3} samples, drawn by the graphics chip in {#4} seconds",
+"{#1} × {#2} puntos, {#3} muestras, dibujada por el chip gráfico en {#4} segundos"
+],
+[
+"{#1} × {#2} points, {#3} samples, drawn by the processor in {#4} seconds",
+"{#1} × {#2} puntos, {#3} muestras, dibujada por el procesador en {#4} segundos"
+],
+[
+"{#1} shapes, {#2} lights of its own. Kept beside its pictures: {w}",
+"{#1} formas, {#2} luces propias. Guardada junto a sus imágenes: {w}"
+],
+[
+"{#1} shapes, {#2} light of its own. Kept beside its pictures: {w}",
+"{#1} formas, {#2} luz propia. Guardada junto a sus imágenes: {w}"
+],
+[
+"{#1} shape, {#2} lights of its own. Kept beside its pictures: {w}",
+"{#1} forma, {#2} luces propias. Guardada junto a sus imágenes: {w}"
+],
+[
+"{#1} shape, {#2} light of its own. Kept beside its pictures: {w}",
+"{#1} forma, {#2} luz propia. Guardada junto a sus imágenes: {w}"
+],
+[
+"{#1} GB in all; {#2} GB free on this computer.",
+"{#1} GB en total; {#2} GB libres en este ordenador."
+],
+[
+"{#1} MB in all; {#2} GB free on this computer.",
+"{#1} MB en total; {#2} GB libres en este ordenador."
+],
+[
+"Clear what can be made again ({#} MB)",
+"Vaciar lo que se puede rehacer ({#} MB)"
+],
+[
+"Clear what can be made again ({#} GB)",
+"Vaciar lo que se puede rehacer ({#} GB)"
+],
+[
+"{#} MB freed.",
+"{#} MB liberados."
+],
+[
+"{#} GB freed.",
+"{#} GB liberados."
+],
+[
+"It was not cleared: {s}",
+"No se vació: {s}"
+],
+[
+"{#} newer versions are listed.",
+"Hay {#} versiones más recientes en la lista."
+],
+[
+"(you have {#}). {s}",
+"(tienes {#}). {s}"
+],
+[
+"“{w}”: {#1} shapes, {#2} lights. Blender draws a quick look by Day and by Night on this computer, about a minute of its work. The model sends only this recipe, never code.",
+"«{w}»: {#1} formas, {#2} luces. Blender dibuja un vistazo rápido de día y de noche en este ordenador, cerca de un minuto de trabajo. El modelo solo envía esta receta, nunca código."
+],
+[
+"What Opes can make for {w}: Blender draws on this computer, by Day and by Night, and nothing runs without your yes.",
+"Lo que Opes puede hacer para {w}: Blender dibuja en este ordenador, de día y de noche, y nada se ejecuta sin tu sí."
+],
+[
+"What Opes can make for {w}. Blender draws on your Mac or PC, in the Ingenium app.",
+"Lo que Opes puede hacer para {w}. Blender dibuja en tu Mac o PC, en la app Ingenium."
+],
+[
+"What Opes can make for {w}. Blender draws on your Mac or PC, in the Phaistos app.",
+"Lo que Opes puede hacer para {w}. Blender dibuja en tu Mac o PC, en la app Phaistos."
+],
+[
+"{w} is on in conversations.",
+"{w} está activo en las conversaciones."
+],
+[
+"{w} are on in conversations.",
+"{w} están activos en las conversaciones."
+],
+[
+"Remove {w} from this computer? Its folder goes with it.",
+"¿Quitar {w} de este ordenador? Su carpeta se va con él."
+],
+[
+"{w} opens in its own window.",
+"{w} se abre en su propia ventana."
+],
+[
+"{w} is not kept on this computer yet: press Get it.",
+"{w} aún no está en este ordenador: pulsa Conseguirlo."
+],
+[
+"{w} comes to this computer app in a coming build.",
+"{w} llega a la app del ordenador en una próxima versión."
+],
+[
+"The lighter model is beside the first one: {#}% of its size.",
+"El modelo más ligero está junto al primero: {#} % de su tamaño."
+],
+[
+"Made by FFmpeg on {d}.",
+"Hecho por FFmpeg el {d}."
+],
+[
+"It could not be made: {s}",
+"No se pudo hacer: {s}"
+],
+[
+"It was not made lighter: {s}",
+"No se aligeró: {s}"
+],
+[
+"It was not made: {s}",
+"No se hizo: {s}"
+],
+[
+"It could not be shown: {s}",
+"No se pudo mostrar: {s}"
 ]
 ]
 }
