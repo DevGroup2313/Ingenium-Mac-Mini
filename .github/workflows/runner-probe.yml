@@ -1,0 +1,30 @@
+# Which of GitHub's Apple silicon Mac machines take a job today (29 December 2026). Since about 08:30 UTC no job asking for macos-15
+# (Apple silicon) has found a machine in these repositories, while Intel Macs (macos-15-intel), Windows and Linux have. This asks each
+# Apple silicon kind for one short job and says which answered; nothing is built or kept. Started by hand, or by a change to this file.
+name: Which Apple silicon Macs answer (probe)
+
+on:
+  push:
+    branches: ['claude/tender-fermat-3f415n']
+    paths:
+      - '.github/workflows/runner-probe.yml'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-14, macos-15, macos-26, macos-latest]
+    steps:
+      - name: The machine that answered
+        run: |
+          uname -m
+          sw_vers
+          sysctl -n machdep.cpu.brand_string || true
