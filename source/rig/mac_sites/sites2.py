@@ -28,6 +28,10 @@ import webview  # noqa: E402
 import ing_tabs  # noqa: E402
 
 MAC = sys.platform == "darwin"
+try:   # Windows's console speaks cp1252: a page's title in another script must not stop the probe (it did, on 例え.jp)
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+except Exception:
+    pass
 MODE = sys.argv[1] if len(sys.argv) > 1 else "host"
 OUT = os.path.abspath(sys.argv[2] if len(sys.argv) > 2 else "out")
 os.makedirs(OUT, exist_ok=True)
@@ -46,7 +50,7 @@ FRONT = [
 EDGE = [
     "http://neverssl.com/", "https://neverssl.com/", "https://expired.badssl.com/", "https://self-signed.badssl.com/",
     "https://wrong.host.badssl.com/", "https://untrusted-root.badssl.com/",
-    "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf", "https://xn--r8jz45g.jp/",
+    "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf", "https://ja.wikipedia.org/wiki/バビロン",
     "https://httpbin.org/redirect/6", "https://httpbin.org/delay/8",
     "https://accounts.google.com/", "https://login.microsoftonline.com/", "https://appleid.apple.com/", "https://www.paypal.com/signin",
     "https://mail.google.com/", "https://www.icloud.com/", "https://web.whatsapp.com/", "https://teams.microsoft.com/",
@@ -237,7 +241,11 @@ def peek(tid, wait=5.0):
         o = json.loads(str(raw))
         if "error" in o:
             return "the page could not be read: %s" % o["error"][:80]
-        return "title %r; it shows: %r" % (o.get("title"), o.get("words"))
+        w = (o.get("words") or "").lower()
+        turned = [k for k in ("browser or app may not be secure", "browser is not supported", "unsupported browser", "update your browser",
+                              "switch to a supported browser", "this browser isn't supported", "browser isn’t supported",
+                              "doesn't support this browser", "not supported in this browser") if k in w]
+        return "title %r; it shows: %r%s" % (o.get("title"), o.get("words"), ("\n      TURNED AWAY: " + turned[0]) if turned else "")
     except Exception:
         return "the page gave no answer (%r)" % (raw,)
 
