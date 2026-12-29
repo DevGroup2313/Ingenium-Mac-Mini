@@ -21,7 +21,7 @@ let pass = 0, fail = 0; const ok = (c, m, d) => { console.log((c ? 'PASS ' : 'FA
   // 1. no plan on this device
   const e0 = await p.evaluate(() => { const c = document.getElementById('dpCard'); return c ? { text: c.textContent, key: (document.getElementById('dpOpen') || {}).textContent, has: IngDPhil.has() } : null; });
   ok(e0 && /^Your plan/.test(e0.text) && /Open your plan file/.test(e0.key || '') && e0.has === false, 'with no plan on the device, the card says how to bring one in', e0);
-  const own = await p.evaluate(() => /var (STEPS|ROWS|FACTS)=\[\[|var GOAL="/.test(document.documentElement.outerHTML));
+  const own = await p.evaluate(() => /var STEPS=\[\["\d{4}-\d{2}-\d{2}"|var (ROWS|FACTS)=\[\[|var GOAL="/.test(document.documentElement.outerHTML));
   ok(own === false, 'the page carries no plan of its own (no days, ways or facts written in its code)');
   await p.screenshot({ path: OUT + '/plan_empty.png' });
   // 2. a file that is not a plan

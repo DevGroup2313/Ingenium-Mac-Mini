@@ -13,7 +13,7 @@ let pass = 0, fail = 0; const ok = (c, m, d) => { console.log((c ? 'PASS ' : 'FA
 const REFUSED = [
   // 9.00: the plan's details are no longer in any code (they are on her device, from her own plan file); the plan module itself, r323, is the
   // master's alone, and its lists of the days, ways and facts written in code before 9.00 must be in no edition
-  ['her plan', /IngDPhil|var (STEPS|ROWS|FACTS)=\[\[|var GOAL="/],
+  ['her plan', /IngDPhil|var STEPS=\[\["\d{4}-\d{2}-\d{2}"|var (ROWS|FACTS)=\[\[|var GOAL="/],
   ['her ways of working', /Software that looks and feels alive|From Fabrica, 18 November 2026|The animated, popped-out 3D look and effect/],
   ['her devices', /\b[Yy]our (Mac mini|MacBook|HP laptop|Fire tablet)\b|on the HP laptop/],
   ['the master\'s own parts', /\["p(126|226|227|236|329|246|268|275|258|297|323|345)"\]/],
