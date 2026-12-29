@@ -31,8 +31,10 @@ night sky: "there are no clouds, the stars still look super fake and there is no
   with scanned olives and bushes. The head's view: `CAMX=-6 CAMY=25 CAMZ=2 PITCH=20 blender -b -P forum2.py -- h_day.png 2254 940 64 day`
   (and `... 96 night`).
 - `compose2.py`: by Day, the render over the real photographed sky (kloofendal_48d_partly_cloudy_puresky, azimuth 150) softened toward
-  Ingenium's pastel. `compose3.py`: by Night, a real moonlit night (rogland_moonlit_night: its stars, parted from its sky so only the
-  brighter remain as points; its moon drawn as a small disk with its seas, read 5 degrees higher to stand above the temples) with the
-  Day's very clouds lit by the moon. `python3 compose3.py h_night.png h_night_mist0001.png <kloofendal.jpg> <rogland.jpg> out 150 210.2 54 20 5`
+  Ingenium's pastel. `compose3.py`: by Night, the render over a real photographed moonlit sky (solitude_night: the moon among fair clouds
+  that it lights), turned round so its moonlit streaks stand beside the moon, read 13.95 degrees higher so the moon stands above the
+  temples, its over-exposed moon drawn in toward its centre (nothing painted), darkened to a true night and drawn a little toward
+  Ingenium's indigo. `MIRROR=1 CLARITY=2.2 NEXP=0.5 python3 compose3.py h_night.png h_night_mist0001.png <solitude_night.jpg> out 291.5 54 20 13.95`
+  (A first Night sky, a drawn moon over the Day's clouds, had a drawn edge to its clouds and was not used.)
 - The pictures, as WebP, are carried by `source/build/modules/r465.js` (the card: no veil, halos round the letters, the movement in gold
   a little smaller and further right).

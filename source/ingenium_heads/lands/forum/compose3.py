@@ -1,16 +1,17 @@
-"""The Forum's Night picture over a real night sky: the stars and the moon of a photographed moonlit night (Poly Haven,
-rogland_moonlit_night, CC0) and, across it, the very clouds of the Day picture (Poly Haven, kloofendal_48d_partly_cloudy_puresky, CC0)
-lit as the moon lights clouds (silver near the moon, dimmer away from it), hiding the stars behind them. Her words of the first night
-sky: "there are no clouds, the stars still look super fake and there is no moon". Both photographs are enlarged with a sharp filter
-first, so that a star stays a point. The far stone takes the haze's colour from the mist pass.
-    python3 compose3.py <render.png> <mist.png> <day sky.jpg> <night sky.jpg> <out base> <day az°> <night az°> <fov°> <pitch°>"""
+"""The Forum's Night picture over a real photographed moonlit sky: Poly Haven's solitude_night (CC0), a long exposure of a night with
+the moon high among fair clouds that the moon itself lights. Her words of the first night sky: "there are no clouds, the stars still
+look super fake and there is no moon"; of the second, made by drawing a moon over the Day's clouds: its clouds had a drawn edge. So
+nothing is drawn here: the photograph's own moon, clouds and stars, only darkened to a true night and drawn a little toward Ingenium's
+indigo. The photograph is read a few degrees higher than the camera looks (DE), so its moon stands in the open sky above the temples,
+and its buildings and trees, far below, never show. The far stone takes the haze's colour from the mist pass.
+    python3 compose3.py <render.png> <mist.png> <night sky.jpg> <out base> <az°> <fov°> <pitch°> <DE°>"""
 import math, sys
 import numpy as np
 from PIL import Image, ImageFilter
 Image.MAX_IMAGE_PIXELS = None
 
-src, mistp, dayp, nightp, base = sys.argv[1:6]
-AZD, AZN, FOV, PITCH = float(sys.argv[6]), float(sys.argv[7]), math.radians(float(sys.argv[8])), math.radians(float(sys.argv[9]))
+src, mistp, nightp, base = sys.argv[1:5]
+AZN, FOV, PITCH, DE = float(sys.argv[5]), math.radians(float(sys.argv[6])), math.radians(float(sys.argv[7])), float(sys.argv[8])
 im = np.asarray(Image.open(src).convert("RGBA")).astype(np.float32) / 255.0
 H, W = im.shape[:2]
 
@@ -21,72 +22,55 @@ cp, sp = math.cos(PITCH), math.sin(PITCH)
 dx = nx; dy = cp - ny * sp; dz = sp + ny * cp
 az = np.degrees(np.arctan2(dx, dy)); el = np.maximum(np.degrees(np.arctan2(dz, np.sqrt(dx * dx + dy * dy))), 0.4)
 
-def sample(path, AZ, up, dE=0.0):
-    """the sky's photograph seen through the camera: only the band in view is read, enlarged with a sharp filter, then sampled"""
+def sample(path, AZ, up, dE):
+    """the photograph seen through the camera: only the band in view is read, enlarged with a sharp filter, then sampled"""
     sky = Image.open(path).convert("RGB"); SW, SH = sky.size
+    if MIRROR:
+        sky = sky.transpose(Image.FLIP_LEFT_RIGHT)              # the photograph turned round: its moonlit streaks come beside the moon
     a0, a1 = float(az.min()) + AZ - 1.0, float(az.max()) + AZ + 1.0; e0, e1 = max(0.0, float(el.min()) + dE - 1.0), float(el.max()) + dE + 1.0
     u0 = int(math.floor(a0 / 360.0 * SW)); u1 = int(math.ceil(a1 / 360.0 * SW)); r0 = int((0.5 - e1 / 180.0) * SH); r1 = int((0.5 - e0 / 180.0) * SH) + 2
     cols = [(u % SW) for u in range(u0, u1 + 1)]
-    band = np.asarray(sky.crop((0, r0, SW, r1))).astype(np.uint8)[:, cols]
-    big = Image.fromarray(band).resize((band.shape[1] * up, band.shape[0] * up), Image.LANCZOS)
+    band = Image.fromarray(np.asarray(sky.crop((0, r0, SW, r1))).astype(np.uint8)[:, cols])
+    band = band.filter(ImageFilter.MedianFilter(3))            # the long exposure's grain, not the clouds' detail
+    big = band.resize((band.size[0] * up, band.size[1] * up), Image.LANCZOS)
     B = np.asarray(big).astype(np.float32) / 255.0
     u = ((az + AZ) / 360.0 * SW - u0) * up; v = ((0.5 - (el + dE) / 180.0) * SH - r0) * up
     ui = np.clip(np.floor(u).astype(int), 0, B.shape[1] - 2); vi = np.clip(np.floor(v).astype(int), 0, B.shape[0] - 2)
     fu = np.clip(u - ui, 0, 1)[..., None]; fv = np.clip(v - vi, 0, 1)[..., None]
     return (B[vi, ui] * (1 - fu) * (1 - fv) + B[vi, ui + 1] * fu * (1 - fv) + B[vi + 1, ui] * (1 - fu) * fv + B[vi + 1, ui + 1] * fu * fv)
 
+import os
+MIRROR = os.environ.get("MIRROR") == "1"
 UP = max(1, int(round((W / math.degrees(FOV)) / (8192 / 360.0))))
-DE = float(sys.argv[10]) if len(sys.argv) > 10 else 0.0      # the night photograph read a little higher, to bring its moon into the open sky
-day = sample(dayp, AZD, UP); night = sample(nightp, AZN, UP, DE)
-# the clouds of the Day sky: where its blue gives way to white (its saturation under the clear sky's own at that height)
-mx = day.max(axis=2); mn = day.min(axis=2); S = np.where(mx > 1e-4, (mx - mn) / np.maximum(mx, 1e-4), 0.0)
-S_clear = np.percentile(S, 88, axis=1, keepdims=True)          # each band of height: its clear sky's own saturation
-m = np.clip((S_clear - S) / (0.62 * np.maximum(S_clear, 1e-3)), 0.0, 1.0) ** 1.3
-m = np.asarray(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.6))).astype(np.float32) / 255.0    # the photograph's steps smoothed out of the clouds' edges
-Vd = mx
-# the moon of the night photograph: its brightest point, and every pixel's angle from it
-lum = night.mean(axis=2)
-blur = np.asarray(Image.fromarray((lum * 255).astype(np.uint8)).filter(ImageFilter.BoxBlur(10))).astype(np.float32)
-iy, ix = np.unravel_index(np.argmax(blur), blur.shape)        # the moon: the brightest region, not a single white star
-mv = np.array([dx[iy, ix], dy[iy, ix], dz[iy, ix]]); mv /= np.linalg.norm(mv)
-dn = np.sqrt(dx * dx + dy * dy + dz * dz); ang = np.degrees(np.arccos(np.clip((dx * mv[0] + dy * mv[1] + dz * mv[2]) / dn, -1, 1)))
-# the night sky: the photograph parted into its smooth sky (darkened to a true night, drawn a little toward Ingenium's indigo) and its
-# stars (only the brighter ones kept, as points: a moonlit sky shows few); the moon a small bright disk with a modest glow
-def gblur(x, r):
-    return np.asarray(Image.fromarray((np.clip(x, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(r))).astype(np.float32) / 255.0
-bg = gblur(night, 7.0)
-hp = np.clip(night - bg, 0, 1).max(axis=2, keepdims=True)
-stars = np.clip((hp - 0.2) / 0.5, 0, 1) ** 1.4
-# the moon drawn as a moon: a small disk (its true size a little enlarged), brighter at its middle, its darker seas, a soft edge
-MR = float(__import__("os").environ.get("MOONDEG", "0.62"))      # its radius in degrees
-rr = ang / MR
-rng = np.random.RandomState(4)
-seas = np.zeros_like(rr)
-for cx_, cy_, r_, d_ in ((-0.25, 0.2, 0.42, 0.22), (0.18, 0.28, 0.3, 0.2), (0.05, -0.25, 0.36, 0.16), (-0.35, -0.3, 0.22, 0.14), (0.38, -0.05, 0.2, 0.12)):
-    # (each sea measured in the moon's own frame: across and up, from the pixel's offset to the moon's direction)
-    pass
-gx = (xs - ix) / (W / math.degrees(FOV)) / MR; gy = (ys - iy) / (W / math.degrees(FOV)) / MR
-for cx_, cy_, r_, d_ in ((-0.25, -0.2, 0.42, 0.24), (0.2, -0.3, 0.3, 0.2), (0.05, 0.25, 0.36, 0.18), (-0.38, 0.3, 0.22, 0.15), (0.4, 0.05, 0.2, 0.12)):
-    seas += 1.7 * d_ * np.exp(-(((gx - cx_) ** 2 + (gy - cy_) ** 2) / (r_ * r_)))
-disk = np.clip((1.0 - rr) / 0.08, 0, 1)
-limb = 0.82 + 0.18 * np.sqrt(np.clip(1 - rr * rr, 0, 1))
-core = (disk * limb * (1 - np.clip(seas, 0, 0.45)))[..., None]
-glow = (np.exp(-np.maximum(rr - 1, 0) * MR / 2.6) * (rr > 1))[..., None]
-sky = bg * 0.26
-sky = sky * 0.82 + np.array([0.035, 0.03, 0.085]) * 0.18 + np.array([0.035, 0.035, 0.06]) * (1 - ys[..., None] / H) * 0.5
-sky = sky + np.array([0.92, 0.94, 1.0]) * stars * 0.7 * (1 - np.clip(glow * 3, 0, 1))
-sky = sky + np.array([0.55, 0.6, 0.72]) * 0.34 * glow
-moon = core
-# the clouds by moonlight: their own light and shade from the Day photograph, silver near the moon, a cool grey away from it
-lit = (0.4 + 1.5 * np.exp(-ang / 12.0))[..., None]
-cloud = np.array([0.58, 0.64, 0.82]) * (0.08 + 0.3 * Vd[..., None]) * lit
-edge = np.clip(m * (1 - m) * 4.0, 0, 1)[..., None] * np.exp(-ang / 9.0)[..., None]        # their thin edges near the moon catch it: a silver lining
-cloud = cloud + np.array([0.75, 0.78, 0.86]) * 0.35 * edge
-cloud = cloud + np.array([0.9, 0.92, 1.0]) * 0.35 * np.exp(-ang / 4.0)[..., None] * (1 - m[..., None]) * 0      # (the moon's own disk is the photograph's)
-mm = m[..., None]
-sky = sky * (1 - 0.94 * mm) + cloud * mm
-sky = sky * (1 - moon) + np.array([1.0, 0.98, 0.93]) * moon * (1 - 0.35 * mm) + sky * moon * 0.35 * mm   # the moon's disk, softly veiled where a cloud passes
-sky = np.clip(sky, 0, 1)
+night = sample(nightp, AZN, UP, DE)
+# the photograph's moon, over-exposed by the long exposure into a wide white blot, drawn in toward its centre (the photograph's own
+# moon and glow, only narrowed): its bright core about the size the eye sees, its glow tighter; nothing painted
+L0 = night.mean(axis=2)
+my, mx_ = np.unravel_index(np.argmax(np.asarray(Image.fromarray((L0 * 255).astype(np.uint8)).filter(ImageFilter.BoxBlur(8)))), L0.shape)
+R, PINCH = float(os.environ.get("MOONR", "300")), float(os.environ.get("PINCH", "0.55"))
+ddx, ddy = xs - mx_, ys - my; d = np.sqrt(ddx * ddx + ddy * ddy); inn = d < R
+s = np.where(inn, R * np.power(np.clip(d / R, 1e-6, 1.0), PINCH), d)
+f = np.where(d > 1e-6, s / np.maximum(d, 1e-6), 0.0)
+sx = np.clip(mx_ + ddx * f, 0, W - 1.001); sy = np.clip(my + ddy * f, 0, H - 1.001)
+x0 = np.floor(sx).astype(int); y0 = np.floor(sy).astype(int); fx = (sx - x0)[..., None]; fy = (sy - y0)[..., None]
+pin = night[y0, x0] * (1 - fx) * (1 - fy) + night[y0, x0 + 1] * fx * (1 - fy) + night[y0 + 1, x0] * (1 - fx) * fy + night[y0 + 1, x0 + 1] * fx * fy
+night = np.where(inn[..., None], pin, night)
+# the clouds a little crisper: the enlargement's softness taken back at a small radius
+night = np.asarray(Image.fromarray((np.clip(night, 0, 1) * 255 + 0.5).astype(np.uint8)).filter(ImageFilter.UnsharpMask(radius=2.2, percent=int(os.environ.get("SKYSHARP", "70")), threshold=1))).astype(np.float32) / 255.0
+# the grade: the long exposure brought down to a true night, its darks deepened more than its lights, so the moonlit clouds keep
+# their silver; a little of Ingenium's indigo; the moon and the clouds beside it keep their light
+lum = night.mean(axis=2, keepdims=True)
+# the clouds' own shapes made clearer (a long exposure flattens them): their light over the sky's, at a broad radius, raised
+CL = float(os.environ.get("CLARITY", "1.8"))
+base_l = np.asarray(Image.fromarray((np.clip(lum[..., 0], 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(45))).astype(np.float32)[..., None] / 255.0
+night = np.clip(night + (lum - base_l) * (CL - 1.0), 0, 1)
+lum = night.mean(axis=2, keepdims=True)
+EXP = float(os.environ.get("NEXP", "0.42"))
+g = EXP * np.power(np.clip(night, 0, 1), 1.18)
+g = g * 0.85 + np.array([0.05, 0.06, 0.16]) * lum * 0.5 + np.array([0.01, 0.012, 0.03])
+hi = np.clip((lum - 0.8) / 0.2, 0, 1)
+sky = np.clip(g * (1 - hi) + night * hi * 0.95, 0, 1)
+iy, ix = np.unravel_index(np.argmax(np.asarray(Image.fromarray((lum[..., 0] * 255).astype(np.uint8)).filter(ImageFilter.BoxBlur(8)))), lum.shape[:2])
 # the stone over its sky, the far stone in the haze of the night
 haze = sky[np.clip(int(H * 0.8), 0, H - 1)][None, :, :] * 0.9
 mist = np.asarray(Image.open(mistp)).astype(np.float32); mist = mist / (65535.0 if mist.max() > 255 else 255.0)
@@ -98,4 +82,4 @@ a = im[..., 3:4]
 res = rgb * a + sky * (1 - a)
 out = Image.fromarray((np.clip(res, 0, 1) * 255 + 0.5).astype(np.uint8))
 out.save(base + ".png"); out.save(base + ".jpg", quality=91)
-print("composed", base, W, H, "moon at", int(ix), int(iy), "up", UP, "cloud cover %.0f%%" % (100 * float(m.mean())))
+print("composed", base, W, H, "moon at", int(ix), int(iy), "up", UP)
