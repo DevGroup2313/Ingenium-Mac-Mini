@@ -6556,7 +6556,657 @@
 "The language list now offers English (UK) and English (US). In English (US), Ingenium's own words take American spelling (“color”, “center”, “organize”), a date puts the month first (“December 28, 2026”), and a few words change, such as “period” for “full stop”. On a device set to English, Ingenium still opens in English (UK) until you choose another language. What you write, a model's reply and your files keep their own spelling.": "Lis lang yo gen English (UK) ak English (US) kounye a. Nan English (US), pwòp mo Ingenium yo pran òtograf ameriken an (« color », « center », « organize »), yon dat kòmanse ak mwa a (« December 28, 2026 »), epi kèk mo chanje, tankou « period » pou « full stop ». Sou yon aparèy ki an angle, Ingenium toujou louvri nan English (UK) jiskaske ou chwazi yon lòt lang. Sa ou ekri, repons yon modèl ak fichye ou yo kenbe pwòp òtograf yo.",
 "Your plan in Vocatio now keeps its details on your own device, and Ingenium's code carries none of them. Open your plan file once on each device to bring it in; your lean and your ticks in Goals and plan stay as they were.": "Plan ou nan Vocatio kounye a kenbe detay li yo sou pwòp aparèy ou, e kòd Ingenium pa genyen okenn nan yo. Louvri fichye plan ou a yon fwa sou chak aparèy pou mete l ladan; preferans ou ak tik ou yo nan Objektif ak plan rete jan yo te ye a.",
 "Vocatio, Your counsellor, Where you could go: your plan, with the days left to its deadline, its two ways side by side, its weeks as steps that are also a goal in Goals and plan, and where each fact came from.": "Vocatio, Konseye ou, Ki kote ou ta ka ale: plan ou, ak jou ki rete jiska dat limit li, de chemen li yo kòt a kòt, semèn li yo kòm etap ki se yon objektif tou nan Objektif ak plan, epi kote chak enfòmasyon soti.",
-"Your app library carries Clavis 215, whose bookcase keeps its books as they were, without the candle light that followed the pointer by night, and Phaistos 3.94, whose language list offers English (UK) and English (US).": "Bibliyotèk aplikasyon ou gen Clavis 215 ladan l, ak etajè li ki kenbe liv li yo jan yo te ye a, san limyè bouji ki te swiv kousè a lannwit, ansanm ak Phaistos 3.94, ak lis lang li ki ofri English (UK) ak English (US)."
+"Your app library carries Clavis 215, whose bookcase keeps its books as they were, without the candle light that followed the pointer by night, and Phaistos 3.94, whose language list offers English (UK) and English (US).": "Bibliyotèk aplikasyon ou gen Clavis 215 ladan l, ak etajè li ki kenbe liv li yo jan yo te ye a, san limyè bouji ki te swiv kousè a lannwit, ansanm ak Phaistos 3.94, ak lis lang li ki ofri English (UK) ak English (US).",
+"Português (Portuguese)": "Português (pòtigè)",
+"Italiano (Italian)": "Italiano (italyen)",
+"Nederlands (Dutch)": "Nederlands (neyèlandè)",
+"Deutsch (German)": "Deutsch (alman)",
+"Bring in a GitHub repository": "Pote yon depo GitHub",
+"Its README joins the folder's files and goes with every conversation in it; its text files and its issues, with their comments, are kept in the folder for you to show or use. This uses the internet, on your press only.": "README li antre nan fichye dosye a epi li ale ak chak konvèsasyon ladan l; fichye tèks li yo ak pwoblèm li yo, ak kòmantè yo, rete nan dosye a pou ou montre oswa sèvi ak yo. Sa sèvi ak entènèt, sèlman lè ou peze.",
+"The repository's link": "Lyen depo a",
+"Into the folder": "Nan dosye a",
+"A new folder, named after the repository": "Yon nouvo dosye, ki pote non depo a",
+"A public repository needs nothing more. A private one needs a token: the one Add from GitHub keeps on this device (there is one).": "Yon depo piblik pa bezwen anyen ankò. Yon depo prive bezwen yon jeton: sa Ajoute depi GitHub kenbe sou aparèy sa a (gen youn).",
+"A public repository needs nothing more. A private one needs a token: the one Add from GitHub keeps on this device (none yet).": "Yon depo piblik pa bezwen anyen ankò. Yon depo prive bezwen yon jeton: sa Ajoute depi GitHub kenbe sou aparèy sa a (poko genyen).",
+"That is not a repository's link. It looks like https://github.com/owner/repository.": "Sa a se pa lyen yon depo. Li sanble ak https://github.com/owner/repository.",
+"That is not a repository's link.": "Sa a se pa lyen yon depo.",
+"A repository is already being read.": "Y ap li yon depo deja.",
+"The folder could not be made.": "Yo pa t ka fè dosye a.",
+"GitHub did not accept the token kept on this device. Replace it in Chat, the + key, Add from GitHub.": "GitHub pa t aksepte jeton ki sou aparèy sa a. Ranplase l nan Chat, bouton + a, Ajoute depi GitHub.",
+"GitHub's limit of requests without a token is reached for this hour. A token (Chat, the + key, Add from GitHub) raises the limit.": "Limit demann GitHub san jeton an rive pou lè sa a. Yon jeton (Chat, bouton + a, Ajoute depi GitHub) monte limit lan.",
+"GitHub could not be reached. Check the connection and try again.": "Nou pa t ka rive jwenn GitHub. Tcheke koneksyon an epi eseye ankò.",
+"Stopped. Nothing was changed in the folder.": "Kanpe. Anyen pa t chanje nan dosye a.",
+"GitHub answered with an error.": "GitHub reponn ak yon erè.",
+"Reading its list of files…": "N ap li lis fichye li yo…",
+"Reading its README…": "N ap li README li…",
+"Reading its issues…": "N ap li pwoblèm li yo…",
+"Reading the comments…": "N ap li kòmantè yo…",
+"Take it out": "Retire l",
+"Bring one into this folder: its README goes with every conversation here, and its files and issues are kept here for you to show or use.": "Pote youn nan dosye sa a: README li ale ak chak konvèsasyon isit la, epi fichye li yo ak pwoblèm li yo rete isit la pou ou montre oswa sèvi ak yo.",
+"Open on GitHub": "Louvri sou GitHub",
+"Remove from this folder": "Retire nan dosye sa a",
+"Reads the README, the files and the issues again": "Li README a, fichye yo ak pwoblèm yo ankò",
+"The repository's parts": "Pati depo a",
+"This repository has no README.": "Depo sa a pa gen README.",
+"Find a file": "Jwenn yon fichye",
+"(this file is no longer on this device: bring the repository up to date)": "(fichye sa a pa sou aparèy sa a ankò: mete depo a ajou)",
+"This file is no longer on this device: bring the repository up to date.": "Fichye sa a pa sou aparèy sa a ankò: mete depo a ajou.",
+"Use in a conversation": "Sèvi ak li nan yon konvèsasyon",
+"Starts a conversation in this folder with this file": "Kòmanse yon konvèsasyon nan dosye sa a ak fichye sa a",
+"No file has these letters in its name.": "Pa gen fichye ki gen lèt sa yo nan non li.",
+"No text file was kept.": "Yo pa t kenbe okenn fichye tèks.",
+"Which issues": "Ki pwoblèm",
+"Every issue": "Tout pwoblèm yo",
+"(this issue is no longer on this device)": "(pwoblèm sa a pa sou aparèy sa a ankò)",
+"This issue is no longer on this device: bring the repository up to date.": "Pwoblèm sa a pa sou aparèy sa a ankò: mete depo a ajou.",
+"Starts a conversation in this folder with this issue and its comments": "Kòmanse yon konvèsasyon nan dosye sa a ak pwoblèm sa a ak kòmantè li yo",
+"None of these.": "Pa gen pwoblèm konsa.",
+"This repository has no issues.": "Depo sa a pa gen pwoblèm.",
+"Teach me as I go": "Esplike m pandan m ap avanse",
+"Go to anything": "Ale nenpòt kote",
+"Go to anything (/ or Ctrl K)": "Ale nenpòt kote (/ oswa Ctrl K)",
+"Map": "Kat",
+"The whole of Fabrica, as a map (M)": "Tout Fabrica, tankou yon kat (M)",
+"Keys": "Rakousi",
+"Keys (?)": "Rakousi (?)",
+"Your app": "Aplikasyon ou",
+"Parts of Fabrica learned": "Pati Fabrica ou aprann",
+"Next: Keep a version of your change": "Apre sa: kenbe yon vèsyon chanjman ou an",
+"Next: Test this version": "Apre sa: teste vèsyon sa a",
+"Next: Look at what the test found": "Apre sa: gade sa tès la jwenn",
+"Next: Ship it to your devices": "Apre sa: livre l nan aparèy ou yo",
+"Next: All caught up": "Apre sa: tout bagay ajou",
+"Fabrica's five checks read the page, its files, its errors, its self-test and its build number, before it ships.": "Senk verifikasyon Fabrica yo li paj la, fichye li yo, erè li yo, pwòp tès li ak nimewo build li, anvan aplikasyon an livre.",
+"One of the five checks did not pass: each says what it found and how to fix it.": "Youn nan senk verifikasyon yo pa pase: chak di sa li jwenn ak kijan pou ranje l.",
+"Make the app for each of your devices from this tested version.": "Fè aplikasyon an pou chak aparèy ou yo apati vèsyon ki teste sa a.",
+"Every change is kept, tested and shipped. Plans holds your issues and ideas when you want something next.": "Chak chanjman kenbe, teste epi livre. Plan gen pwoblèm ak lide ou yo lè w vle yon lòt bagay.",
+"Test it": "Teste l",
+"Open Test": "Louvri Teste",
+"Open Ship": "Louvri Livre",
+"Open Plans": "Louvri Plan",
+"the last test found something to look at": "dènye tès la jwenn yon bagay pou gade",
+"On GitHub: the Code tab and your uncommitted changes": "Sou GitHub: onglè Code a ak chanjman ou poko anrejistre yo",
+"On GitHub: Commits, Compare and Releases": "Sou GitHub: Commits, Compare ak Releases",
+"On GitHub: Branches, Issues, Pull requests, Projects and the Wiki": "Sou GitHub: Branches, Issues, Pull requests, Projects ak Wiki a",
+"On GitHub: Actions": "Sou GitHub: Actions",
+"On GitHub: Checks, Insights and Settings": "Sou GitHub: Checks, Insights ak Settings",
+"✓ learned": "✓ aprann",
+"new to you": "nouvo pou ou",
+"What it is": "Sa li ye",
+"Show me where": "Montre m kote",
+"A room, a part, an issue, an app, or something to do": "Yon chanm, yon pati, yon pwoblèm, yon aplikasyon, oswa yon bagay pou fè",
+"Places": "Kote",
+"Do": "Fè",
+"In this app": "Nan aplikasyon sa a",
+"Keep a version": "Kenbe yon vèsyon",
+"Make a point you can come back to": "Fè yon pwen ou ka retounen",
+"Fabrica's five checks": "Senk verifikasyon Fabrica yo",
+"A new issue": "Yon nouvo pwoblèm",
+"Something to fix or add": "Yon bagay pou ranje oswa ajoute",
+"Compare two versions": "Konpare de vèsyon",
+"Any two side by side": "Nenpòt de, kòt a kòt",
+"Run a workflow": "Lanse yon pwosesis travay",
+"On this computer or one of yours": "Sou òdinatè sa a oswa youn nan pa w yo",
+"Add a machine": "Ajoute yon òdinatè",
+"Pair another of your computers": "Konekte yon lòt nan òdinatè ou yo",
+"Every app kept here": "Chak aplikasyon ki kenbe isit la",
+"An issue": "Yon pwoblèm",
+"A pull request": "Yon demann fizyon",
+"Open this app": "Louvri aplikasyon sa a",
+"Nothing by that name": "Anyen ak non sa a",
+"Now › Changes": "Kounye a › Chanjman",
+"Now › Files": "Kounye a › Fichye",
+"Now › Code": "Kounye a › Kòd",
+"Story › History": "Istwa › Istwa",
+"Story › Compare": "Istwa › Konpare",
+"Story › Releases": "Istwa › Vèsyon yo",
+"Plans › Ideas": "Plan › Lide",
+"Plans › Issues": "Plan › Pwoblèm",
+"Plans › Pull requests": "Plan › Demann fizyon",
+"Plans › Projects": "Plan › Pwojè",
+"Plans › Wiki": "Plan › Wiki",
+"Runs › Runs": "Egzekisyon › Egzekisyon",
+"Runs › Workflows": "Egzekisyon › Pwosesis travay",
+"Runs › Machines": "Egzekisyon › Òdinatè",
+"Care › Checks": "Swen › Verifikasyon",
+"Care › Overview": "Swen › Apèsi",
+"Care › Settings": "Swen › Reglaj",
+"Test and ship › Test": "Teste epi livre › Teste",
+"Test and ship › Ship": "Teste epi livre › Livre",
+"Test and ship › Copies": "Teste epi livre › Kopi",
+"Test and ship › Ingenium": "Teste epi livre › Ingenium",
+"Plans › Issues · open": "Plan › Pwoblèm · louvri",
+"Plans › Issues · closed": "Plan › Pwoblèm · fèmen",
+"Plans › Pull requests · open": "Plan › Demann fizyon · louvri",
+"Plans › Pull requests · merged": "Plan › Demann fizyon · fizyone",
+"Plans › Pull requests · closed": "Plan › Demann fizyon · fèmen",
+"The map of Fabrica": "Kat Fabrica a",
+"The panel on the right": "Panèl ki adwat la",
+"Keys in Fabrica": "Rakousi nan Fabrica",
+"The map": "Kat la",
+"These keys": "Rakousi sa yo",
+"G then N": "G apre N",
+"G then S": "G apre S",
+"G then P": "G apre P",
+"G then R": "G apre R",
+"G then C": "G apre C",
+"The newest version": "Vèsyon ki pi resan an",
+"no version kept yet": "poko gen vèsyon ki kenbe",
+"no version kept yet.": "poko gen vèsyon ki kenbe.",
+"an older version": "yon vèsyon ki pi ansyen",
+"the newest on main": "pi resan sou main",
+"the newest on master": "pi resan sou master",
+"press a version": "peze yon vèsyon",
+"1 kept here": "1 kenbe isit la",
+"Kept, not tested": "Kenbe, poko teste",
+"you are here": "ou la a",
+"Save the whole history (git bundle)": "Anrejistre tout istwa a (git bundle)",
+"The app's logo. Press it for fun.": "Logo aplikasyon an. Peze l pou w pran plezi.",
+"Press me": "Peze m",
+"GitHub: Your uncommitted changes (in your working copy)": "GitHub: Chanjman ou poko anrejistre yo, uncommitted changes (nan kopi travay ou)",
+"GitHub: Your uncommitted changes (in your working copy) · What you changed since the version you kept last, file by file, before you keep it.": "GitHub: Chanjman ou poko anrejistre yo, uncommitted changes (nan kopi travay ou) · Sa ou chanje depi dènye vèsyon ou te kenbe a, fichye pa fichye, anvan ou kenbe l.",
+"Every file of the app, folder by folder, at the version shown.": "Chak fichye aplikasyon an, dosye pa dosye, nan vèsyon ki montre a.",
+"An app is a set of files; here you see them all, as they were at any version.": "Yon aplikasyon se yon pakèt fichye; isit la ou wè yo tout, jan yo te ye nan nenpòt vèsyon.",
+"The Code tab: the repository's files": "Onglè Code a: fichye depo a",
+"GitHub: The Code tab: the repository's files": "GitHub: Onglè Code a: fichye depo a",
+"GitHub: The Code tab: the repository's files · Every file of the app, folder by folder, at the version shown.": "GitHub: Onglè Code a: fichye depo a · Chak fichye aplikasyon an, dosye pa dosye, nan vèsyon ki montre a.",
+"A file's text with its line numbers, who last changed each line and when, and a search.": "Tèks yon fichye ak nimewo liy li yo, ki moun ki te chanje chak liy dènye fwa ak ki lè, epi yon rechèch.",
+"When a line misbehaves, you see the version that wrote it, and why.": "Lè yon liy pa mache byen, ou wè vèsyon ki te ekri l la, ak poukisa.",
+"Code, and Blame": "Code, ak Blame",
+"GitHub: Code, and Blame": "GitHub: Code, ak Blame",
+"GitHub: Code, and Blame · A file's text with its line numbers, who last changed each line and when, and a search.": "GitHub: Code, ak Blame · Tèks yon fichye ak nimewo liy li yo, ki moun ki te chanje chak liy dènye fwa ak ki lè, epi yon rechèch.",
+"Every version you kept, newest first, each with what it changed and why.": "Chak vèsyon ou te kenbe, sa ki pi resan an anvan, chak ak sa li chanje ak poukisa.",
+"Nothing kept is ever lost: any version can be read, compared or opened as the app was then.": "Anyen ou kenbe pa janm pèdi: nenpòt vèsyon ka li, konpare oswa louvri jan aplikasyon an te ye lè sa a.",
+"GitHub: Commits": "GitHub: Commits",
+"GitHub: Commits · Every version you kept, newest first, each with what it changed and why.": "GitHub: Commits · Chak vèsyon ou te kenbe, sa ki pi resan an anvan, chak ak sa li chanje ak poukisa.",
+"Any two versions side by side: what was added and what was taken out.": "Nenpòt de vèsyon kòt a kòt: sa ki te ajoute ak sa ki te retire.",
+"Before a release, you see exactly what changed since the last one.": "Anvan yon vèsyon pibliye, ou wè egzakteman sa ki chanje depi dènye a.",
+"GitHub: Compare": "GitHub: Compare",
+"GitHub: Compare · Any two versions side by side: what was added and what was taken out.": "GitHub: Compare · Nenpòt de vèsyon kòt a kòt: sa ki te ajoute ak sa ki te retire.",
+"A version named for others, with everything made from it: an app for each device, and the kits to build them.": "Yon vèsyon ki gen non pou lòt moun, ak tout sa ki fèt avè l: yon aplikasyon pou chak aparèy, ak twous pou bati yo.",
+"A release is what you hand over: one version, ready for every device.": "Yon vèsyon pibliye se sa ou remèt: yon sèl vèsyon, pare pou chak aparèy.",
+"Releases, and their assets": "Releases, ak assets yo (fichye ki mache avè l)",
+"GitHub: Releases, and their assets": "GitHub: Releases, ak assets yo (fichye ki mache avè l)",
+"GitHub: Releases, and their assets · A version named for others, with everything made from it: an app for each device, and the kits to build them.": "GitHub: Releases, ak assets yo (fichye ki mache avè l) · Yon vèsyon ki gen non pou lòt moun, ak tout sa ki fèt avè l: yon aplikasyon pou chak aparèy, ak twous pou bati yo.",
+"Work tried on the side, apart from the main line, so the main line stays sound.": "Travay ou eseye sou kote, apa de liy prensipal la, pou liy prensipal la rete solid.",
+"You can try anything without risk; an idea joins the main line only when it is ready.": "Ou ka eseye nenpòt bagay san risk; yon lide antre nan liy prensipal la sèlman lè li pare.",
+"GitHub: Branches": "GitHub: Branches",
+"GitHub: Branches · Work tried on the side, apart from the main line, so the main line stays sound.": "GitHub: Branches · Travay ou eseye sou kote, apa de liy prensipal la, pou liy prensipal la rete solid.",
+"Things to fix or to add, each with its conversation, people, labels, milestone and date.": "Bagay pou ranje oswa ajoute, chak ak konvèsasyon li, moun li yo, etikèt li yo, etap li ak dat li.",
+"Every task is written down where the work is, and closed by the version that does it.": "Chak travay ekri kote travay la ye, epi vèsyon ki fè l la fèmen l.",
+"GitHub: Issues": "GitHub: Issues",
+"GitHub: Issues · Things to fix or to add, each with its conversation, people, labels, milestone and date.": "GitHub: Issues · Bagay pou ranje oswa ajoute, chak ak konvèsasyon li, moun li yo, etikèt li yo, etap li ak dat li.",
+"An idea asking to join the main line: its versions, its changes and its review.": "Yon lide k ap mande pou antre nan liy prensipal la: vèsyon li yo, chanjman li yo ak revizyon li.",
+"A second look before anything reaches the main line: by you, or by your own model.": "Yon dezyèm gade anvan anyen rive nan liy prensipal la: pa ou, oswa pa pwòp modèl ou.",
+"GitHub: Pull requests": "GitHub: Pull requests",
+"GitHub: Pull requests · An idea asking to join the main line: its versions, its changes and its review.": "GitHub: Pull requests · Yon lide k ap mande pou antre nan liy prensipal la: vèsyon li yo, chanjman li yo ak revizyon li.",
+"A board of the work: to do, in progress, done.": "Yon tablo travay la: pou fè, k ap fèt, fini.",
+"You see the whole of the work at once, and what comes next.": "Ou wè tout travay la an menm tan, ak sa k ap vini apre.",
+"GitHub: Projects": "GitHub: Projects",
+"GitHub: Projects · A board of the work: to do, in progress, done.": "GitHub: Projects · Yon tablo travay la: pou fè, k ap fèt, fini.",
+"The app's notes and guides, each page with its own history.": "Nòt ak gid aplikasyon an, chak paj ak pwòp istwa li.",
+"What you learn while building stays with the app.": "Sa ou aprann pandan w ap bati rete ak aplikasyon an.",
+"GitHub: Wiki": "GitHub: Wiki",
+"GitHub: Wiki · The app's notes and guides, each page with its own history.": "GitHub: Wiki · Nòt ak gid aplikasyon an, chak paj ak pwòp istwa li.",
+"Fabrica's checks on every version, and Safety: no secret left in the code, the parts used and their licences.": "Verifikasyon Fabrica sou chak vèsyon, ak Sekirite: okenn sekrè ki rete nan kòd la, pati yo itilize ak lisans yo.",
+"A fault is found when it is made, not when the app is in someone's hands.": "Yon erè jwenn lè li fèt, pa lè aplikasyon an deja nan men yon moun.",
+"Checks, code scanning and secret scanning": "Checks, code scanning ak secret scanning",
+"GitHub: Checks, code scanning and secret scanning": "GitHub: Checks, code scanning ak secret scanning",
+"GitHub: Checks, code scanning and secret scanning · Fabrica's checks on every version, and Safety: no secret left in the code, the parts used and their licences.": "GitHub: Checks, code scanning ak secret scanning · Verifikasyon Fabrica sou chak vèsyon, ak Sekirite: okenn sekrè ki rete nan kòd la, pati yo itilize ak lisans yo.",
+"The app's activity: versions kept, ideas, issues and releases over time.": "Aktivite aplikasyon an: vèsyon ki kenbe, lide, pwoblèm ak vèsyon pibliye avèk tan.",
+"You see how the work is going, across weeks.": "Ou wè kijan travay la ap mache, semèn apre semèn.",
+"GitHub: Insights": "GitHub: Insights",
+"GitHub: Insights · The app's activity: versions kept, ideas, issues and releases over time.": "GitHub: Insights · Aktivite aplikasyon an: vèsyon ki kenbe, lide, pwoblèm ak vèsyon pibliye avèk tan.",
+"The app's description, its labels, and the rules before the main line.": "Deskripsyon aplikasyon an, etikèt li yo, ak règ yo anvan liy prensipal la.",
+"Rules keep the main line sound: a review, or every check passed, before anything joins it.": "Règ yo kenbe liy prensipal la solid: yon revizyon, oswa tout verifikasyon yo pase, anvan anyen antre ladan l.",
+"Settings, and branch protection rules": "Settings, ak branch protection rules (règ pou pwoteje branch)",
+"GitHub: Settings, and branch protection rules": "GitHub: Settings, ak branch protection rules (règ pou pwoteje branch)",
+"GitHub: Settings, and branch protection rules · The app's description, its labels, and the rules before the main line.": "GitHub: Settings, ak branch protection rules (règ pou pwoteje branch) · Deskripsyon aplikasyon an, etikèt li yo, ak règ yo anvan liy prensipal la.",
+"Each time a workflow ran: on which machine, every job and step, its whole log, and the files it made.": "Chak fwa yon pwosesis travay te egzekite: sou ki òdinatè, chak travay ak chak etap, tout jounal li, ak fichye li te fè yo.",
+"Building and testing happen the same way each time, by themselves, and nothing of it is forgotten.": "Bati ak teste fèt menm jan chak fwa, poukont yo, epi anyen pa bliye.",
+"Actions: workflow runs": "Actions: workflow runs (egzekisyon)",
+"GitHub: Actions: workflow runs": "GitHub: Actions: workflow runs (egzekisyon)",
+"GitHub: Actions: workflow runs · Each time a workflow ran: on which machine, every job and step, its whole log, and the files it made.": "GitHub: Actions: workflow runs (egzekisyon) · Chak fwa yon pwosesis travay te egzekite: sou ki òdinatè, chak travay ak chak etap, tout jounal li, ak fichye li te fè yo.",
+"Recipes of steps a machine follows when something happens: a new version, a release tag, a time of day, or your press.": "Resèt etap yon òdinatè swiv lè yon bagay rive: yon nouvo vèsyon, yon etikèt vèsyon pibliye, yon lè nan jounen an, oswa lè ou peze.",
+"The same file runs here, on this computer, and on GitHub's machines, as written.": "Menm fichye a egzekite isit la, sou òdinatè sa a, ak sou machin GitHub yo, jan li ekri a.",
+"Actions: workflows": "Actions: workflows (pwosesis travay)",
+"GitHub: Actions: workflows": "GitHub: Actions: workflows (pwosesis travay)",
+"GitHub: Actions: workflows · Recipes of steps a machine follows when something happens: a new version, a release tag, a time of day, or your press.": "GitHub: Actions: workflows (pwosesis travay) · Resèt etap yon òdinatè swiv lè yon bagay rive: yon nouvo vèsyon, yon etikèt vèsyon pibliye, yon lè nan jounen an, oswa lè ou peze.",
+"The computers that run your workflows, and the tools each one has.": "Òdinatè ki egzekite pwosesis travay ou yo, ak zouti chak genyen.",
+"Your own computers build and test for you, with every log kept, and no minutes counted.": "Pwòp òdinatè ou yo bati epi teste pou ou, chak jounal kenbe, e pa gen minit ki konte.",
+"Runners: self-hosted, and GitHub-hosted": "Runners: self-hosted (pa w yo) ak GitHub-hosted (pa GitHub yo)",
+"GitHub: Runners: self-hosted, and GitHub-hosted": "GitHub: Runners: self-hosted (pa w yo) ak GitHub-hosted (pa GitHub yo)",
+"GitHub: Runners: self-hosted, and GitHub-hosted · The computers that run your workflows, and the tools each one has.": "GitHub: Runners: self-hosted (pa w yo) ak GitHub-hosted (pa GitHub yo) · Òdinatè ki egzekite pwosesis travay ou yo, ak zouti chak genyen.",
+"Learning mode": "Mòd aprantisaj",
+"Learning mode: on": "Mòd aprantisaj: limen",
+"Learning mode: point at any key in Fabrica to see its names on GitHub and in git.": "Mòd aprantisaj: mete kousè a sou nenpòt bouton nan Fabrica pou w wè non li sou GitHub ak nan git.",
+"This room's work is in the list below it.": "Travay chanm sa a nan lis ki anba l la.",
+"Fabrica's words, GitHub's and git's": "Mo Fabrica, mo GitHub ak mo git",
+"Fabrica's words are plain on purpose; this is what each is called on GitHub and in git, so you can read either.": "Mo Fabrica yo senp espre; men jan chak rele sou GitHub ak nan git, pou ou ka li youn oswa lòt.",
+"git, and what it means": "git, ak sa sa vle di",
+"A version": "Yon vèsyon",
+"An idea": "Yon lide",
+"The main idea": "Lide prensipal la",
+"A release": "Yon vèsyon pibliye",
+"A package": "Yon pake",
+"A run": "Yon egzekisyon",
+"A workflow": "Yon pwosesis travay",
+"A machine": "Yon òdinatè",
+"What a run made": "Sa yon egzekisyon fè",
+"Put back": "Remete",
+"A copy to work apart": "Yon kopi pou travay apa",
+"The rules before main": "Règ yo anvan main",
+"Safety": "Sekirite",
+"GitHub: the Code tab and your uncommitted changes": "GitHub: onglè Code a ak chanjman ou poko anrejistre yo",
+"GitHub: Commits, Compare and Releases": "GitHub: Commits, Compare ak Releases",
+"GitHub: Branches, Issues, Pull requests, Projects and the Wiki": "GitHub: Branches, Issues, Pull requests, Projects ak Wiki a",
+"GitHub: Actions": "GitHub: Actions",
+"GitHub: Checks, Insights and Settings": "GitHub: Checks, Insights ak Settings",
+"GitHub: status checks · Fabrica's own, on this device": "GitHub: status checks · pa Fabrica yo, sou aparèy sa a",
+"GitHub: a release's assets · an app for each device": "GitHub: assets yon release · yon aplikasyon pou chak aparèy",
+"git: clone, bundle · GitHub: download, fork": "git: clone, bundle · GitHub: download, fork",
+"GitHub: Copilot · here your own model, offline": "GitHub: Copilot · isit la, pwòp modèl ou, san entènèt",
+"GitHub: Run workflow (workflow_dispatch)": "GitHub: Run workflow (workflow_dispatch)",
+"GitHub: Re-run failed jobs": "GitHub: Re-run failed jobs",
+"GitHub: Re-run all jobs": "GitHub: Re-run all jobs",
+"your own model reads the log": "pwòp modèl ou li jounal la",
+"copies the app into Applications": "kopye aplikasyon an nan Applications",
+"opens its installer: for everyone on this PC or just for you": "louvri pwogram enstalasyon li: pou tout moun sou PC sa a oswa pou ou sèlman",
+"a release's assets, made here": "assets yon release, fèt isit la",
+"GitHub: New workflow": "GitHub: New workflow",
+"GitHub: Cancel workflow": "GitHub: Cancel workflow",
+"GitHub: Delete workflow run": "GitHub: Delete workflow run",
+"GitHub: View workflow file": "GitHub: View workflow file",
+"GitHub: upload a release asset": "GitHub: upload a release asset (mete yon asset)",
+"Open or closed": "Louvri oswa fèmen",
+"Search the issues": "Chèche nan pwoblèm yo",
+"Search: words, label:bug, #3": "Chèche: mo, label:bug, #3",
+"New issue": "Nouvo pwoblèm",
+"Show one label only": "Montre yon sèl etikèt",
+"Nothing open": "Anyen pa louvri",
+"Every issue is closed.": "Tout pwoblèm yo fèmen.",
+"No closed issue yet.": "Poko gen pwoblèm ki fèmen.",
+"No open issue matches.": "Pa gen pwoblèm louvri ki koresponn.",
+"No closed issue matches.": "Pa gen pwoblèm fèmen ki koresponn.",
+"No labels yet: make some in Settings.": "Poko gen etikèt: kreye kèk nan Reglaj.",
+"Something does not work": "Yon bagay pa mache",
+"Something new, or something better": "Yon bagay nouvo, oswa yon bagay ki pi bon",
+"The guide, the notes, the README": "Gid la, nòt yo, README a",
+"Something to find out": "Yon bagay pou chèche konnen",
+"A thought to try one day": "Yon panse pou eseye yon jou",
+"Its title": "Tit li",
+"What is it, in a few words?": "Kisa li ye, an kèk mo?",
+"What happened, or what you would like": "Sa k te pase, oswa sa ou ta renmen",
+"Its labels": "Etikèt li yo",
+"Open the issue": "Louvri pwoblèm nan",
+"A title first: what is it, in a few words?": "Yon tit anvan: kisa li ye, an kèk mo?",
+"A few words first.": "Kèk mo anvan.",
+"All issues": "Tout pwoblèm yo",
+"‹ All issues": "‹ Tout pwoblèm yo",
+"Edit the title": "Modifye tit la",
+"Labels": "Etikèt",
+"People": "Moun",
+"People:": "Moun:",
+"No one": "Pèsonn",
+"Milestone": "Etap",
+"Milestone:": "Etap:",
+"No milestone": "Pa gen etap",
+"opened it": "louvri l",
+"wrote": "ekri",
+"approved these changes": "apwouve chanjman sa yo",
+"asked for changes": "mande chanjman",
+"No words given.": "Pa gen tèks.",
+"Write or preview": "Ekri oswa gade davans",
+"A comment": "Yon kòmantè",
+"Write here. Markdown works: **bold**, _italic_, `code`, lists, links, tables, and #3 to point at an issue.": "Ekri isit la. Markdown mache: **gra**, _italik_, `kòd`, lis, lyen, tablo, ak #3 pou montre yon pwoblèm.",
+"Nothing to preview yet.": "Poko gen anyen pou gade davans.",
+"Reopen": "Relouvri",
+"Reopened": "Relouvri",
+"Comment": "Kòmante",
+"Close the issue": "Fèmen pwoblèm nan",
+"Close with comment": "Fèmen ak kòmantè a",
+"Delete this issue": "Efase pwoblèm sa a",
+"Delete it": "Efase l",
+"Its words, comments and labels go. Its number is not given again.": "Tèks li, kòmantè li yo ak etikèt li yo ale. Nimewo li p ap bay ankò.",
+"Press a label to give it, or to take it away.": "Peze yon etikèt pou bay li, oswa pou retire l.",
+"Mentioned in": "Mansyone nan",
+"0 comments": "0 kòmantè",
+"1 comment": "1 kòmantè",
+"Give it to": "Bay li a",
+"Someone else…": "Yon lòt moun…",
+"Their name, as you would call them. It is kept with this repository, on this computer.": "Non moun nan, jan ou ta di l. Li kenbe ak depo sa a, sou òdinatè sa a.",
+"Their name": "Non li",
+"Give it to them": "Bay li",
+"A name, and the day it is due if it has one. Its issues and pull requests are counted as they close.": "Yon non, ak jou li dwe fini si li genyen youn. Pwoblèm li yo ak demann fizyon li yo konte pandan y ap fèmen.",
+"Due (if it has a day)": "Dat limit (si genyen)",
+"The milestone's name": "Non etap la",
+"The day it is due": "Jou li dwe fini",
+"Opened again": "Relouvri",
+"Viewed": "Wè",
+"Viewed: fold this file away until it changes again": "Wè: pliye fichye sa a jiskaske li chanje ankò",
+"Marked as viewed: it folds away until it changes again.": "Make kòm wè: li pliye jiskaske li chanje ankò.",
+"Not viewed yet.": "Poko wè.",
+"A reply": "Yon repons",
+"Resolved: the thread folds away, kept with the pull request.": "Rezoud: fil la pliye, li kenbe ak demann fizyon an.",
+"Open again.": "Relouvri.",
+"(as it was)": "(jan li te ye a)",
+"The template": "Modèl la",
+"Start from a template": "Kòmanse ak yon modèl",
+"Its words take the place of what you wrote.": "Mo li yo pran plas sa ou te ekri a.",
+"Use the template": "Itilize modèl la",
+"Keep what I wrote": "Kenbe sa m te ekri a",
+"Search the pull requests": "Chèche nan demann fizyon yo",
+"New pull request": "Nouvo demann fizyon",
+"No pull requests yet": "Poko gen demann fizyon",
+"A pull request asks to bring one idea into another: its versions, its files changed line by line, and what you think of them, in one place. When it is right, merge it.": "Yon demann fizyon mande pou mete yon lide nan yon lòt: vèsyon li yo, fichye li chanje liy pa liy, ak sa ou panse de yo, nan yon sèl kote. Lè li bon, fizyone l.",
+"No pull request matches.": "Pa gen demann fizyon ki koresponn.",
+"Every pull request is merged or closed.": "Tout demann fizyon yo fizyone oswa fèmen.",
+"None is merged or closed yet.": "Poko gen youn ki fizyone oswa fèmen.",
+"Changes asked for": "Chanjman mande",
+"Changes asked for.": "Chanjman mande.",
+"All pull requests": "Tout demann fizyon yo",
+"‹ All pull requests": "‹ Tout demann fizyon yo",
+"A pull request needs two ideas": "Yon demann fizyon bezwen de lide",
+"Go to Ideas": "Ale nan Lide",
+"Looking for an idea with something to bring in…": "N ap chèche yon lide ki gen yon bagay pou mete…",
+"The idea to bring in": "Lide pou mete a",
+"The idea it goes into": "Lide kote l prale a",
+"Choose two different ideas.": "Chwazi de lide diferan.",
+"Looking at both ideas…": "N ap gade de lide yo…",
+"These two ideas share no version, so one cannot be brought into the other.": "De lide sa yo pa gen okenn vèsyon an komen, kidonk yonn pa ka antre nan lòt la.",
+"What it does, and why": "Sa li fè, ak poukisa",
+"What it changes, and why. “Fixes #3” here closes issue 3 when it is merged.": "Sa li chanje, ak poukisa. « Fixes #3 » isit la fèmen pwoblèm 3 lè yo fizyone l.",
+"Open the pull request": "Louvri demann fizyon an",
+"Parts of the pull request": "Pati demann fizyon an",
+"Files changed": "Fichye ki chanje",
+"Reading its versions…": "N ap li vèsyon li yo…",
+"No version to bring in.": "Pa gen vèsyon pou mete.",
+"The ideas this pull request named are no longer both here, so its files cannot be shown.": "De lide demann fizyon sa a te nonmen yo pa la tou de ankò, kidonk yo pa ka montre fichye li yo.",
+"A comment or a review": "Yon kòmantè oswa yon revizyon",
+"Comment kept.": "Kòmantè a kenbe.",
+"Ask for changes": "Mande chanjman",
+"Say what to change first.": "Di sa pou chanje anvan.",
+"Close the pull request": "Fèmen demann fizyon an",
+"Merged": "Fizyone",
+"Closed": "Fèmen",
+"Open Changes": "Louvri Chanjman",
+"Stop the merge": "Kanpe fizyon an",
+"Another merge is under way": "Gen yon lòt fizyon k ap fèt",
+"Finish it under Changes, or stop it, before merging this one.": "Fini l nan Chanjman, oswa kanpe l, anvan ou fizyone sa a.",
+"Nothing left to bring in": "Pa gen anyen ki rete pou mete",
+"Bring the idea back": "Remete lide a",
+"The merge was stopped": "Fizyon an te kanpe",
+"To do": "Pou fè",
+"In progress": "An kou",
+"Nothing to do yet.": "Poko gen anyen pou fè.",
+"Nothing in progress.": "Anyen pa an kou.",
+"Nothing done yet.": "Poko gen anyen ki fini.",
+"＋ Note": "＋ Nòt",
+"A note for the board": "Yon nòt pou tablo a",
+"Anything: a reminder, a step, a thought.": "Nenpòt bagay: yon rapèl, yon etap, yon panse.",
+"a few words first": "kèk mo anvan",
+"Add issues and pull requests": "Ajoute pwoblèm ak demann fizyon",
+"Add to the board": "Ajoute nan tablo a",
+"Choose what to add. Each one goes to To do, or to Done when it is closed.": "Chwazi sa pou ajoute. Chak va nan Pou fè, oswa nan Fini lè li fèmen.",
+"Every issue and pull request is on the board already.": "Tout pwoblèm ak tout demann fizyon deja sou tablo a.",
+"Add 0": "Ajoute 0",
+"Take it off the board": "Retire l sou tablo a",
+"Taken off the board.": "Retire sou tablo a.",
+"The note": "Nòt la",
+"a few words first, or take the note off the board": "kèk mo anvan, oswa retire nòt la sou tablo a",
+"Drag a card to move it, or choose it and press ← or →; Alt with ↑ or ↓ moves it up or down. A closed issue, and a pull request merged or closed, moves to Done by itself.": "Trennen yon kat pou deplase l, oswa chwazi l epi peze ← oswa →; Alt ak ↑ oswa ↓ fè l monte oswa desann. Yon pwoblèm ki fèmen, ak yon demann fizyon ki fizyone oswa ki fèmen, ale nan Fini pou kont yo.",
+"No wiki yet": "Poko gen wiki",
+"A wiki holds the longer words about an app: how it works, what is planned, notes for later. Its pages link to each other with [[Page name]]. It starts with its Home page.": "Yon wiki kenbe tèks ki pi long yo sou yon aplikasyon: kijan li mache, sa ki planifye, nòt pou pita. Paj li yo konekte youn ak lòt ak [[Non paj la]]. Li kòmanse ak paj Home li.",
+"Write the Home page": "Ekri paj Home la",
+"The wiki's pages": "Paj wiki a",
+"＋ New page": "＋ Nouvo paj",
+"This page is empty.": "Paj sa a vid.",
+"Delete this page": "Efase paj sa a",
+"The page and all its revisions go. Links to it then offer to write it again.": "Paj la ak tout revizyon li yo ale. Lè sa a, lyen ki mennen sou li yo ap pwopoze ekri l ankò.",
+"A new page": "Yon nouvo paj",
+"How it works, Plans, Notes…": "Kijan li mache, Plan, Nòt…",
+"Write the page. Markdown works, and [[Another page]] links to another page of the wiki.": "Ekri paj la. Markdown mache, epi [[Yon lòt paj]] mennen sou yon lòt paj nan wiki a.",
+"What changed, in a few words (kept in the page's history)": "Sa k chanje, an kèk mo (kenbe nan istwa paj la)",
+"What changed?": "Kisa k chanje?",
+"First version": "Premye vèsyon",
+"A name for the page first.": "Yon non pou paj la anvan.",
+"What this revision changed": "Sa revizyon sa a chanje",
+"The first revision": "Premye revizyon an",
+"Back to the page": "Retounen nan paj la",
+"Bring this revision back": "Remete revizyon sa a",
+"That revision is the page again; the history keeps every one.": "Revizyon sa a se paj la ankò; istwa a kenbe yo tout.",
+"Not written yet: press to write it": "Poko ekri: peze pou ekri l",
+"The lines that changed": "Liy ki chanje yo",
+"Search the code": "Chèche nan kòd la",
+"Search the code at this version": "Chèche nan kòd vèsyon sa a",
+"Match capitals exactly": "Respekte lèt majiskil yo",
+"Which idea, release or version": "Ki lide, vèsyon pibliye oswa vèsyon",
+"Where you are in the app": "Kote ou ye nan aplikasyon an",
+"Folders and files": "Dosye ak fichye",
+"up a folder": "yon dosye pi wo",
+"Reading the files…": "N ap li fichye yo…",
+"Reading the file…": "N ap li fichye a…",
+"Reading it…": "N ap li l…",
+"It could not be read.": "Yo pa t ka li l.",
+"Latest": "Dènye",
+"Download this version (zip)": "Telechaje vèsyon sa a (zip)",
+"Edit a file": "Modifye yon fichye",
+"How to look at this file": "Kijan pou gade fichye sa a",
+"Back to the search": "Retounen nan rechèch la",
+"Its History": "Istwa li",
+"Back to the folder": "Retounen nan dosye a",
+"It may have come later, or been taken away. Its History shows every version that held it.": "Petèt li te vini pita, oswa yo te retire l. Istwa li montre chak vèsyon ki te genyen l.",
+"Edit (on the idea you work on)": "Modifye (sou lide w ap travay la)",
+"You can edit the files of the idea you work on only": "Ou ka modifye fichye lide w ap travay la sèlman",
+"That did not work": "Sa pa t mache",
+"Find and replace…": "Chèche epi ranplase…",
+"Replace words in every file of the app, after seeing each change": "Ranplase mo nan chak fichye aplikasyon an, apre ou fin wè chak chanjman",
+"Show what would change": "Montre sa ki ta chanje",
+"Looking in every file…": "N ap gade nan chak fichye…",
+"Replace in the chosen files": "Ranplase nan fichye yo chwazi yo",
+"Undo the replacement": "Anile ranplasman an",
+"The replacement is undone.": "Ranplasman an anile.",
+"Put back this part if you do not want it; it returns to the version kept.": "Remete pati sa a si ou pa vle l; li tounen jan li te ye nan vèsyon yo kenbe a.",
+"Put this part back": "Remete pati sa a",
+"this copy of Fabrica cannot read changes part by part": "kopi Fabrica sa a pa ka li chanjman pati pa pati",
+"Nothing yet (the start)": "Anyen ankò (kòmansman an)",
+"Before": "Anvan",
+"⇄ Swap": "⇄ Chanje kote",
+"Swap the two sides": "Chanje de bò yo",
+"“The start” can only be the first side.": "« Kòmansman an » ka sèlman premye bò a.",
+"The same on both sides": "Menm bagay la sou de bò yo",
+"Choose two different versions.": "Chwazi de vèsyon diferan.",
+"These are the same version": "Se menm vèsyon an",
+"Nothing differs.": "Pa gen anyen ki diferan.",
+"No file differs": "Pa gen fichye ki diferan",
+"The versions between them changed nothing that is still different.": "Vèsyon ki ant yo pa chanje anyen ki toujou diferan.",
+"1 file changed": "1 fichye chanje",
+"The versions between them": "Vèsyon ki ant yo",
+"Every file changed": "Chak fichye ki chanje",
+"Compare this version with the one before it": "Konpare vèsyon sa a ak sa ki te anvan l",
+"added": "ajoute",
+"taken away": "retire",
+"working here": "w ap travay la a",
+"An idea of yours. main is not touched until you bring it in.": "Yon lide pa w. Yo pa touche main jiskaske ou mete l ladan l.",
+"Work on this": "Travay sou sa a",
+"Bring it into main": "Mete l nan main",
+"Brought into main: no two changes crossed. Next: test it.": "Li antre nan main: okenn de chanjman pa kwaze. Apre sa: teste l.",
+"Both versions are in some file(s): open them in Code, keep one of each, then keep this version.": "De vèsyon yo nan kèk fichye: louvri yo nan Kòd, kenbe youn nan chak, epi kenbe vèsyon sa a.",
+"Take it away": "Retire l",
+"Ideas come after the first version": "Lide yo vini apre premye vèsyon an",
+"Keep a first version; then any idea can branch from it, and main stays as it is until you bring the idea in.": "Kenbe yon premye vèsyon; apre sa nenpòt lide ka soti ladan l, epi main rete jan li ye jiskaske ou mete lide a ladan l.",
+"＋ New idea from here": "＋ Nouvo lide apati isit la",
+"Open it in Code": "Louvri l nan Kòd",
+"No releases yet": "Poko gen vèsyon pibliye",
+"Keep a first version, test it, and make its packages: they are kept here with the version they came from, one row for each device.": "Kenbe yon premye vèsyon, teste l, epi kreye pakè li yo: yo kenbe isit la ak vèsyon yo soti a, yon liy pou chak aparèy.",
+"Reading the releases…": "N ap li vèsyon pibliye yo…",
+"Make the missing ones": "Kreye sa ki manke yo",
+"Mark the version kept now as a release": "Make vèsyon yo kenbe kounye a kòm vèsyon pibliye",
+"Mark a release": "Make yon vèsyon pibliye",
+"A name for this version, as a release: v1, 6.0, autumn.": "Yon non pou vèsyon sa a, kòm vèsyon pibliye: v1, 6.0, otòn.",
+"Runs happen in Ingenium's Mac and Windows apps: this copy of Ingenium cannot start programs on this device.": "Egzekisyon yo fèt nan aplikasyon Mac ak Windows Ingenium yo: kopi Ingenium sa a pa ka lanse pwogram sou aparèy sa a.",
+"Runs happen in Ingenium's Mac and Windows apps: this copy of Ingenium cannot start programs on this device. Pair one of your computers under Machines, Add a machine, and this device sends its runs there. Your workflows are under Workflows, to read here.": "Egzekisyon yo fèt nan aplikasyon Mac ak Windows Ingenium yo: kopi Ingenium sa a pa ka lanse pwogram sou aparèy sa a. Asosye youn nan òdinatè ou yo nan Òdinatè, Ajoute yon òdinatè, epi aparèy sa a ap voye egzekisyon li yo la. Pwosesis travay ou yo nan Pwosesis travay, pou li isit la.",
+"Runs happen in Ingenium's Mac and Windows apps: this copy of Ingenium cannot start programs on this device. It sends its runs to your computers below.": "Egzekisyon yo fèt nan aplikasyon Mac ak Windows Ingenium yo: kopi Ingenium sa a pa ka lanse pwogram sou aparèy sa a. Li voye egzekisyon li yo bay òdinatè ou yo ki anba a.",
+"Runs happen in Ingenium's Mac and Windows apps: this copy of Ingenium cannot start programs on this device. Pair one of your computers (Add a machine, below), and this device sends its runs there.": "Egzekisyon yo fèt nan aplikasyon Mac ak Windows Ingenium yo: kopi Ingenium sa a pa ka lanse pwogram sou aparèy sa a. Asosye youn nan òdinatè ou yo (Ajoute yon òdinatè, anba a), epi aparèy sa a ap voye egzekisyon li yo la.",
+"Runs happen on a computer": "Egzekisyon yo fèt sou yon òdinatè",
+"No workflows yet": "Poko gen pwosesis travay",
+"Keep a first version of the app; then a workflow can run on it.": "Kenbe yon premye vèsyon aplikasyon an; apre sa yon pwosesis travay ka egzekite sou li.",
+"This device runs no workflows itself": "Aparèy sa a pa egzekite okenn pwosesis travay li menm",
+"Not paired yet": "Poko asosye",
+"GitHub's machines": "Òdinatè GitHub yo",
+"Only on GitHub's machines": "Sèlman sou òdinatè GitHub yo",
+"In a coming release: GitHub's macOS, Windows and Linux machines, with your sign-in": "Nan yon pwochen vèsyon: òdinatè macOS, Windows ak Linux GitHub yo, ak koneksyon ou",
+"Coming next": "Ap vini talè",
+"The version to check": "Vèsyon pou verifye a",
+"Run the checks": "Lanse verifikasyon yo",
+"Run them on every version kept": "Lanse yo sou chak vèsyon yo kenbe",
+"No runs yet": "Poko gen egzekisyon",
+"Rules before main": "Règ anvan main",
+"Only through a pull request": "Sèlman pa yon demann fizyon",
+"no version goes straight into main": "pa gen vèsyon ki antre dirèkteman nan main",
+"Your review first": "Revizyon ou an premye",
+"main waits for an approval": "main ap tann yon apwobasyon",
+"The checks pass first": "Verifikasyon yo pase an premye",
+"Fabrica's checks, on the pull request's newest version": "Verifikasyon Fabrica yo, sou vèsyon ki pi nouvo nan demann fizyon an",
+"Kept versions stay as they are": "Vèsyon yo kenbe yo rete jan yo ye",
+"no rewriting of main's history": "pa gen reekri istwa main",
+"Reading the newest versions…": "N ap li vèsyon ki pi nouvo yo…",
+"its files, the parts it uses, its large files": "fichye li yo, pati li itilize yo, gwo fichye li yo",
+"Read it again": "Li l ankò",
+"No secrets left in the code": "Pa gen sekrè ki rete nan kòd la",
+"A secret stays in the history even when taken out of the newest version: make a new key where the old one was made, and stop the old one there.": "Yon sekrè rete nan istwa a menm lè yo retire l nan vèsyon ki pi nouvo a: kreye yon nouvo kle kote yo te kreye ansyen an, epi kanpe ansyen an la.",
+"an AWS access key": "yon kle aksè AWS",
+"a GitHub token": "yon jeton GitHub",
+"a Slack token": "yon jeton Slack",
+"a Google API key": "yon kle API Google",
+"a Stripe live key": "yon kle Stripe pou pwodiksyon",
+"an Anthropic key": "yon kle Anthropic",
+"an OpenAI key": "yon kle OpenAI",
+"a Hugging Face token": "yon jeton Hugging Face",
+"a private key": "yon kle prive",
+"a password or key in an environment file": "yon modpas oswa yon kle nan yon fichye anviwònman",
+"no part made by others kept in it": "pa gen pati lòt moun fè ki kenbe ladan l",
+"no licence of its own": "pa gen pwòp lisans li",
+"no part made by others kept in it; no licence of its own": "pa gen pati lòt moun fè ki kenbe ladan l; pa gen pwòp lisans li",
+"The parts it uses, and their licences": "Pati li itilize yo, ak lisans yo",
+"Large files kept whole": "Gwo fichye kenbe antye",
+"no file over 48 MB in this version": "pa gen fichye ki depase 48 MB nan vèsyon sa a",
+"It could not be read": "Yo pa t ka li l",
+"the drive is not connected": "disk la pa konekte",
+"While you were away": "Pandan ou pa t la",
+"Nothing new since you looked": "Pa gen anyen nouvo depi ou te gade",
+"Reading its pages, scripts and styles…": "N ap li paj li yo, script li yo ak stil li yo…",
+"Offline and in-house": "San entènèt epi fèt nan kay",
+"It would not work fully with no connection. Keep these files inside the app instead.": "Li pa t ap mache nèt san koneksyon. Kenbe fichye sa yo anndan aplikasyon an pito.",
+"What this version would load or call from outside itself, read on this computer.": "Sa vèsyon sa a ta chaje oswa rele andeyò li menm, li sou òdinatè sa a.",
+"Keep the notes": "Kenbe nòt yo",
+"Draft with my model": "Ekri bouyon an ak modèl mwen",
+"Draft them in Ask your model, Release notes, then paste them here.": "Ekri yo nan Mande modèl ou, Nòt vèsyon, epi kole yo isit la.",
+"No insights yet": "Poko gen analiz",
+"Keep a first version, and what the app holds and how it grows shows here.": "Kenbe yon premye vèsyon, epi sa aplikasyon an genyen ak kijan li grandi ap parèt isit la.",
+"Counting…": "N ap konte…",
+"versions kept": "vèsyon yo kenbe",
+"idea": "lide",
+"ideas": "lide",
+"release": "vèsyon pibliye",
+"releases": "vèsyon pibliye",
+"files now": "fichye kounye a",
+"1 closed issues": "1 pwoblèm fèmen",
+"run of the checks": "egzekisyon verifikasyon yo",
+"runs of the checks": "egzekisyon verifikasyon yo",
+"Versions kept each week": "Vèsyon yo kenbe chak semèn",
+"the last 16 weeks": "16 dènye semèn yo",
+"Show as bars": "Montre an ba",
+"Show as a table": "Montre an tablo",
+"The week of": "Semèn",
+"Contributors": "Kontribitè",
+"Languages": "Langaj",
+"No text files to count.": "Pa gen fichye tèks pou konte.",
+"Lines added and taken away": "Liy ajoute ak liy retire",
+"Counted when you ask: each of the last 20 versions is read against the one before it.": "Konte lè ou mande: yo li chak nan 20 dènye vèsyon yo konpare ak sa ki te anvan l.",
+"Count the lines": "Konte liy yo",
+"Reading the last 20 versions, line by line…": "N ap li 20 dènye vèsyon yo, liy pa liy…",
+"Its description": "Deskripsyon li",
+"What it is, in one line": "Kisa li ye, nan yon liy",
+"Its website": "Sit entènèt li",
+"Where it lives on the web, if anywhere.": "Kote li ye sou entènèt la, si li genyen.",
+"Its topics": "Sijè li yo",
+"Words to find it by, separated by commas.": "Mo pou jwenn li, separe ak vigil.",
+"A website begins with https://": "Yon sit entènèt kòmanse ak https://",
+"A star": "Yon zetwal",
+"A starred app stands first in Your apps.": "Yon aplikasyon ki gen zetwal vini an premye nan Aplikasyon ou yo.",
+"☆ Star": "☆ Zetwal",
+"★ Starred": "★ Ak zetwal",
+"The star is taken away.": "Zetwal la retire.",
+"Where pull requests go by default, and where a version that says “fixes #3” closes issue 3.": "Kote demann fizyon yo ale pa defo, epi kote yon vèsyon ki di « fixes #3 » fèmen pwoblèm 3.",
+"The label's name": "Non etikèt la",
+"What it means": "Sa sa vle di",
+"The colour of bug": "Koulè bug",
+"What bug means": "Sa bug vle di",
+"The colour of enhancement": "Koulè enhancement",
+"What enhancement means": "Sa enhancement vle di",
+"The colour of documentation": "Koulè documentation",
+"What documentation means": "Sa documentation vle di",
+"The colour of question": "Koulè question",
+"What question means": "Sa question vle di",
+"The colour of idea": "Koulè idea",
+"What idea means": "Sa idea vle di",
+"It is taken off every issue that has it.": "Yo retire l sou chak pwoblèm ki genyen l.",
+"＋ New label": "＋ Nouvo etikèt",
+"A new label": "Yon nouvo etikèt",
+"Its name: urgent, design, later…": "Non li: ijan, desen, pita…",
+"Put back the first five": "Remete senk premye yo",
+"A new app with this one's whole history: every version, idea and release, to take in another direction. This app is not touched. Changes not kept yet stay here.": "Yon nouvo aplikasyon ak tout istwa sa a: chak vèsyon, lide ak vèsyon pibliye, pou mennen l nan yon lòt direksyon. Yo pa touche aplikasyon sa a. Chanjman yo poko kenbe yo rete isit la.",
+"Keep a first version first.": "Kenbe yon premye vèsyon anvan.",
+"The new app's name.": "Non nouvo aplikasyon an.",
+"Use as a template": "Itilize kòm modèl",
+"A new app that starts from this one's files as they are in the version kept now, with a fresh history of its own.": "Yon nouvo aplikasyon ki kòmanse ak fichye sa a jan yo ye nan vèsyon yo kenbe kounye a, ak yon istwa tou nèf pa l.",
+"Issues and pages, in one file": "Pwoblèm ak paj, nan yon sèl fichye",
+"The issues, pull requests, wiki, board, runs and labels of every app in Fabrica, in one file to keep, or to bring to another device. The apps themselves are saved apart, as A folder for git under Test and ship; on another device each app's notes find it by its name.": "Pwoblèm, demann fizyon, wiki, tablo, egzekisyon ak etikèt chak aplikasyon nan Fabrica, nan yon sèl fichye pou kenbe, oswa pou pote sou yon lòt aparèy. Aplikasyon yo menm anrejistre apa, kòm Yon dosye pou git nan Teste epi livre; sou yon lòt aparèy nòt chak aplikasyon jwenn li pa non li.",
+"Save a copy": "Anrejistre yon kopi",
+"Bring a copy back": "Remete yon kopi",
+"A copy of Fabrica's issues and pages to bring back": "Yon kopi pwoblèm ak paj Fabrica pou remete",
+"that is not a backup of Fabrica's issues and pages": "sa a se pa yon sovgad pwoblèm ak paj Fabrica",
+"It holds the notes of 1 app. For each of them, what the copy holds takes the place of what is here now. Apps the copy does not name are not touched.": "Li genyen nòt 1 aplikasyon. Pou chak, sa kopi a genyen pran plas sa ki la kounye a. Yo pa touche aplikasyon kopi a pa nonmen yo.",
+"Bring them back": "Remete yo",
+"To rename this app, or to remove it from Fabrica, use ⋯ beside its name above.": "Pou chanje non aplikasyon sa a, oswa pou retire l nan Fabrica, itilize ⋯ bò kote non li anlè a.",
+"After a first version": "Apre yon premye vèsyon",
+"After its test": "Apre tès li",
+"Made": "Kreye",
+"Signed": "Siyen",
+"Scrambled": "Melanje",
+"Chosen: made with the others you chose. Press to leave it out.": "Chwazi: y ap kreye l ak lòt ou te chwazi yo. Peze pou kite l deyò.",
+"Make and save": "Kreye epi anrejistre",
+"Make and save again": "Kreye epi anrejistre ankò",
+"Choose a way": "Chwazi yon fason",
+"signed with this device's key": "siyen ak kle aparèy sa a",
+"signed with this device's key and with your owner key": "siyen ak kle aparèy sa a epi ak kle pwopriyetè ou",
+"signed with a key you brought in": "siyen ak yon kle ou te mete",
+"signed with a key you brought in and with your owner key": "siyen ak yon kle ou te mete epi ak kle pwopriyetè ou",
+"its code scrambled": "kòd li melanje",
+"Package details": "Detay pakè a",
+"Check a package": "Verifye yon pakè",
+"📦 Download as an app…": "📦 Telechaje kòm aplikasyon…",
+"A folder for git": "Yon dosye pou git",
+"Its files with their whole history (.git inside), zipped: any git opens it": "Fichye li yo ak tout istwa yo (.git anndan), konprese: nenpòt git louvri l",
+"The whole history in one file": "Tout istwa a nan yon sèl fichye",
+"A git bundle: one file to keep, or to clone anywhere": "Yon git bundle: yon sèl fichye pou kenbe, oswa pou klone nenpòt kote",
+"A zip of its files": "Yon zip fichye li yo",
+"Its files as they are, in one zip": "Fichye li yo jan yo ye, nan yon sèl zip",
+"GitHub, only when you choose": "GitHub, sèlman lè ou chwazi",
+"A copy there, when you want one. Nothing leaves this device until you send it yourself.": "Yon kopi la, lè ou vle youn. Anyen pa kite aparèy sa a jiskaske ou voye l ou menm.",
+"Off. Everything works without it.": "Dezaktive. Tout bagay mache san li.",
+"Testing…": "N ap teste…",
+"Passed": "Pase",
+"Faults found": "Yo jwenn pwoblèm",
+"No page found": "Pa jwenn okenn paj",
+"Nothing to test yet": "Poko gen anyen pou teste",
+"Keep first, then test": "Kenbe anvan, epi teste",
+"Test it again": "Teste l ankò",
+"Fabrica's tree of versions now asks your device for its power-saving graphics chip when it draws its diamonds and glass beads, as every other 3D drawing in Ingenium already does. They look just as before. On a computer with two graphics chips, this can let the larger chip rest, for less heat, quieter fans and a longer battery.": "Pyebwa vèsyon Fabrica a mande aparèy ou a chip grafik li ki ekonomize enèji kounye a lè l ap desinen dyaman li yo ak ti boul an vè li yo, jan tout lòt desen 3D nan Ingenium deja fè l. Yo parèt menm jan ak anvan. Sou yon òdinatè ki gen de chip grafik, sa ka kite pi gwo chip la repoze, pou mwens chalè, vantilatè ki fè mwens bri ak yon batri ki dire pi lontan.",
+"Most of Fabrica now reads in your language. This covers its map and lessons, its glossary and the captions of its learning mode. It also covers the Plans room, with its issues, pull requests, board and wiki, and the other rooms, from Code and Compare to Releases, Runs, Checks and Settings. Where a lesson names a part of GitHub, that part keeps the name GitHub gives it.": "Pi fò nan Fabrica li nan lang ou kounye a. Sa gen ladan kat li ak leson li yo, glosè li ak ti tèks mòd aprantisaj li yo. Sa gen ladan tou chanm Plan an, ak pwoblèm li yo, demann fizyon li yo, tablo li ak wiki li, ansanm ak lòt chanm yo, depi Kòd ak Konpare rive nan Vèsyon yo, Egzekisyon, Verifikasyon ak Reglaj. Lè yon leson nonmen yon pati nan GitHub, pati sa a kenbe non GitHub ba li a.",
+"A folder's GitHub card and Scriba's list of languages in Settings now read in your language.": "Kat GitHub yon dosye ak lis lang Scriba nan Reglaj li nan lang ou kounye a.",
+"Your app library carries Phaistos 3.95, whose Settings has a new card, Your pages, ready for the day Vesta, Memoria, Ingenia and Adamas are sold (nothing is sold yet), and Clavis 217, whose language list offers English (UK) and English (US), and whose volume cards on Home wear the aubergine of its Night panels by Night.": "Bibliyotèk aplikasyon ou gen Phaistos 3.95 ladan l, ak Reglaj li ki gen yon nouvo kat, Paj ou yo, ki pare pou jou yo va vann Vesta, Memoria, Ingenia ak Adamas (yo poko vann anyen), ansanm ak Clavis 217, ak lis lang li ki ofri English (UK) ak English (US), epi kat volim li yo sou Akèy ki mete koulè obèjin panno lannwit li yo lannwit."
 },
 "g": {
 "Status: {1}. The app needs its engine once before models can run.": "Estati: {1}. Aplikasyon an bezwen motè li yon fwa anvan modèl yo ka mache.",
@@ -6610,7 +7260,9 @@
 "{1} your password and your ten words. One more, kept somewhere else, makes being locked out very unlikely.": "{1} modpas ou ak dis mo ou yo. Yon lòt ankò, ou kenbe yon lòt kote, fè li prèske enposib pou w rete bloke deyò.",
 "Used {n} facts Ingenium knows: {1}": "Li sèvi ak {n} fè Ingenium konnen: {1}",
 "Used {n} fact Ingenium knows: {1}": "Li sèvi ak {n} fè Ingenium konnen: {1}",
-"A model you made in Ollama keeps its instructions in its Modelfile. In a terminal, {1} followed by the model's name prints it. Paste it here: its instructions become a way of working, which any conversation can switch on with the + key, and a folder can carry.": "Yon modèl ou fè nan Ollama kenbe enstriksyon li yo nan Modelfile li. Nan yon tèminal, {1} swivi pa non modèl la montre l. Kole l isit la: enstriksyon li yo tounen yon fason pou travay, ke nenpòt konvèsasyon ka limen ak bouton + la, e ke yon dosye ka pote."
+"A model you made in Ollama keeps its instructions in its Modelfile. In a terminal, {1} followed by the model's name prints it. Paste it here: its instructions become a way of working, which any conversation can switch on with the + key, and a folder can carry.": "Yon modèl ou fè nan Ollama kenbe enstriksyon li yo nan Modelfile li. Nan yon tèminal, {1} swivi pa non modèl la montre l. Kole l isit la: enstriksyon li yo tounen yon fason pou travay, ke nenpòt konvèsasyon ka limen ak bouton + la, e ke yon dosye ka pote.",
+"GitHub calls it {1}": "GitHub rele l {1}",
+"Point at the tree to still it; {1} to see what it changed, in the panels below.": "Mete kousè a sou pyebwa a pou l rete; {1} pou w wè sa li chanje, nan panèl ki anba yo."
 },
 "p": [
 [
@@ -10180,6 +10832,886 @@
 [
 "{n} new",
 "{n} nouvo"
+],
+[
+"GitHub's limit of requests without a token is reached for this hour; it opens again at {t}. A token (Chat, the + key, Add from GitHub) raises the limit.",
+"Limit demann GitHub san jeton an rive pou lè sa a; l ap rekòmanse a {t}. Yon jeton (Chat, bouton + a, Ajoute depi GitHub) monte limit lan."
+],
+[
+"GitHub refused to show {w} to this device.",
+"GitHub refize montre aparèy sa a {w}."
+],
+[
+"{w} was not found on GitHub. Check the link; if it is private, add a token (Chat, the + key, Add from GitHub) and try again.",
+"Yo pa jwenn {w} sou GitHub. Tcheke lyen an; si li prive, ajoute yon jeton (Chat, bouton + a, Ajoute depi GitHub) epi eseye ankò."
+],
+[
+"GitHub answered with an error ({#}).",
+"GitHub reponn ak yon erè ({#})."
+],
+[
+"Asking GitHub for {w}…",
+"N ap mande GitHub {w}…"
+],
+[
+"Reading its files: {#1} of {#2}…",
+"N ap li fichye li yo: {#1} sou {#2}…"
+],
+[
+"Reading its issues: {#} so far…",
+"N ap li pwoblèm li yo: {#} jiskaprezan…"
+],
+[
+"Reading the comments: {#} so far…",
+"N ap li kòmantè yo: {#} jiskaprezan…"
+],
+[
+"{w1} is in the folder {w2}: its README, {#1} files and {#2} issues ({#3} open).",
+"{w1} nan dosye {w2} a: README li, {#1} fichye ak {#2} pwoblèm ({#3} louvri)."
+],
+[
+"{w} is up to date: {#1} files and {#2} issues ({#3} open).",
+"{w} ajou: {#1} fichye ak {#2} pwoblèm ({#3} louvri)."
+],
+[
+"{w1} is in the folder {w2}: its README, {#1} files and {#2} issue ({#3} open).",
+"{w1} nan dosye {w2} a: README li, {#1} fichye ak {#2} pwoblèm ({#3} louvri)."
+],
+[
+"{w} is up to date: {#1} files and {#2} issue ({#3} open).",
+"{w} ajou: {#1} fichye ak {#2} pwoblèm ({#3} louvri)."
+],
+[
+"{w1} is in the folder {w2}: its README, {#1} file and {#2} issues ({#3} open).",
+"{w1} nan dosye {w2} a: README li, {#1} fichye ak {#2} pwoblèm ({#3} louvri)."
+],
+[
+"{w} is up to date: {#1} file and {#2} issues ({#3} open).",
+"{w} ajou: {#1} fichye ak {#2} pwoblèm ({#3} louvri)."
+],
+[
+"{w1} is in the folder {w2}: its README, {#1} file and {#2} issue ({#3} open).",
+"{w1} nan dosye {w2} a: README li, {#1} fichye ak {#2} pwoblèm ({#3} louvri)."
+],
+[
+"{w} is up to date: {#1} file and {#2} issue ({#3} open).",
+"{w} ajou: {#1} fichye ak {#2} pwoblèm ({#3} louvri)."
+],
+[
+"{w1} goes with your next message, in a new conversation in {w2}.",
+"{w1} ap ale ak pwochen mesaj ou, nan yon nouvo konvèsasyon nan {w2}."
+],
+[
+"It could not be added: {w}",
+"Yo pa t ka ajoute l: {w}"
+],
+[
+"{w1} was taken out of {w2}.",
+"Yo retire {w1} nan {w2}."
+],
+[
+"Take {w1} out of {w2}? Its README, files and issues kept here go; the repository on GitHub is not touched.",
+"Retire {w1} nan {w2}? README li, fichye li yo ak pwoblèm li yo ki kenbe isit la ap ale; yo pa touche depo a sou GitHub."
+],
+[
+"GitHub repository: {w}",
+"Depo GitHub: {w}"
+],
+[
+"{w1} Branch {w2}, brought in {d}, private. Its README goes with every conversation in this folder; a file or an issue goes with a conversation when you use it.",
+"{w1} Branch {w2}, depo prive a antre {d}. README li ale ak chak konvèsasyon nan dosye sa a; fichye yo ak pwoblèm yo ale ak yon konvèsasyon lè ou sèvi ak yo."
+],
+[
+"{w1} Branch {w2}, brought in {d}. Its README goes with every conversation in this folder; a file or an issue goes with a conversation when you use it.",
+"{w1} Branch {w2}, depo a antre {d}. README li ale ak chak konvèsasyon nan dosye sa a; fichye yo ak pwoblèm yo ale ak yon konvèsasyon lè ou sèvi ak yo."
+],
+[
+"Branch {w}, brought in {d}, private. Its README goes with every conversation in this folder; a file or an issue goes with a conversation when you use it.",
+"Branch {w}, depo prive a antre {d}. README li ale ak chak konvèsasyon nan dosye sa a; fichye yo ak pwoblèm yo ale ak yon konvèsasyon lè ou sèvi ak yo."
+],
+[
+"Branch {w}, brought in {d}. Its README goes with every conversation in this folder; a file or an issue goes with a conversation when you use it.",
+"Branch {w}, depo a antre {d}. README li ale ak chak konvèsasyon nan dosye sa a; fichye yo ak pwoblèm yo ale ak yon konvèsasyon lè ou sèvi ak yo."
+],
+[
+"Files ({#})",
+"Fichye ({#})"
+],
+[
+"Issues ({#})",
+"Pwoblèm ({#})"
+],
+[
+"Left out: {r}. GitHub gave only part of a very large file list. Only the first 5,000 issues or 10,000 comments were read.",
+"Kite deyò: {r}. GitHub bay sèlman yon pati nan yon lis fichye ki trè long. Se sèlman 5 000 premye pwoblèm yo oswa 10 000 premye kòmantè yo ki te li."
+],
+[
+"Left out: {r}. GitHub gave only part of a very large file list.",
+"Kite deyò: {r}. GitHub bay sèlman yon pati nan yon lis fichye ki trè long."
+],
+[
+"Left out: {r}. Only the first 5,000 issues or 10,000 comments were read.",
+"Kite deyò: {r}. Se sèlman 5 000 premye pwoblèm yo oswa 10 000 premye kòmantè yo ki te li."
+],
+[
+"Left out: {r}.",
+"Kite deyò: {r}."
+],
+[
+"{#} not text (pictures, archives and the like)",
+"{#} ki pa tèks (foto, achiv ak lòt bagay konsa)"
+],
+[
+"{#} over 1 MB",
+"{#} ki depase 1 MB"
+],
+[
+"{#} beyond 3,000 files or 25 MB of text",
+"{#} ki depase 3 000 fichye oswa 25 MB tèks"
+],
+[
+"{#} GitHub did not give",
+"{#} GitHub pa t bay"
+],
+[
+"Find a file in {w}",
+"Jwenn yon fichye nan {w}"
+],
+[
+"{#} more: type a few letters of a name to find them.",
+"{#} ankò: tape kèk lèt nan yon non pou jwenn yo."
+],
+[
+"{#} comment",
+"{#} kòmantè"
+],
+[
+"{#} comments",
+"{#} kòmantè"
+],
+[
+"None of these. ({#} pull request was left out.)",
+"Pa gen pwoblèm konsa. ({#} demann fizyon te rete deyò.)"
+],
+[
+"None of these. ({#} pull requests were left out.)",
+"Pa gen pwoblèm konsa. ({#} demann fizyon te rete deyò.)"
+],
+[
+"This repository has no issues. ({#} pull request was left out.)",
+"Depo sa a pa gen pwoblèm. ({#} demann fizyon te rete deyò.)"
+],
+[
+"This repository has no issues. ({#} pull requests were left out.)",
+"Depo sa a pa gen pwoblèm. ({#} demann fizyon te rete deyò.)"
+],
+[
+"You agreed to these terms (Version {#}, {d1}) on {d2} at {t}. Kept on this device only.",
+"Ou te dakò ak kondisyon sa yo (Vèsyon {#}, {d1}) {d2} a {t}. Kenbe sou aparèy sa a sèlman."
+],
+[
+"{n} file changed since the last version. Keeping it makes a point you can always come back to.",
+"{n} fichye chanje depi dènye vèsyon an. Lè w kenbe chanjman an, sa fè yon pwen ou ka toujou retounen."
+],
+[
+"{n} files changed since the last version. Keeping it makes a point you can always come back to.",
+"{n} fichye chanje depi dènye vèsyon an. Lè w kenbe chanjman an, sa fè yon pwen ou ka toujou retounen."
+],
+[
+"{n} change not kept yet",
+"{n} chanjman poko kenbe"
+],
+[
+"{n} changes not kept yet",
+"{n} chanjman poko kenbe"
+],
+[
+"{n} change not kept yet.",
+"{n} chanjman poko kenbe."
+],
+[
+"{n} changes not kept yet.",
+"{n} chanjman poko kenbe."
+],
+[
+"{n} run failed",
+"{n} egzekisyon echwe"
+],
+[
+"{n} runs failed",
+"{n} egzekisyon echwe"
+],
+[
+"{n} run failed.",
+"{n} egzekisyon echwe."
+],
+[
+"{n} runs failed.",
+"{n} egzekisyon echwe."
+],
+[
+"{n1} open issue and {n2} open pull request",
+"{n1} pwoblèm louvri ak {n2} demann fizyon louvri"
+],
+[
+"{n1} open issue and {n2} open pull requests",
+"{n1} pwoblèm louvri ak {n2} demann fizyon louvri"
+],
+[
+"{n1} open issues and {n2} open pull request",
+"{n1} pwoblèm louvri ak {n2} demann fizyon louvri"
+],
+[
+"{n1} open issues and {n2} open pull requests",
+"{n1} pwoblèm louvri ak {n2} demann fizyon louvri"
+],
+[
+"A lesson: {s}",
+"Yon leson: {s}"
+],
+[
+"GitHub: {w} · {s}",
+"GitHub: {w} · {s}"
+],
+[
+"The tree of {w}'s versions",
+"Pyebwa vèsyon {w} yo"
+],
+[
+"{n} version",
+"{n} vèsyon"
+],
+[
+"{n} versions",
+"{n} vèsyon"
+],
+[
+"{n} version.",
+"{n} vèsyon."
+],
+[
+"{n} versions.",
+"{n} vèsyon."
+],
+[
+"{n} idea",
+"{n} lide"
+],
+[
+"{n} ideas",
+"{n} lide"
+],
+[
+"{n} idea.",
+"{n} lide."
+],
+[
+"{n} ideas.",
+"{n} lide."
+],
+[
+"{n} release",
+"{n} vèsyon pibliye"
+],
+[
+"{n} releases",
+"{n} vèsyon pibliye"
+],
+[
+"{n} release.",
+"{n} vèsyon pibliye."
+],
+[
+"{n} releases.",
+"{n} vèsyon pibliye."
+],
+[
+"{#} and more versions",
+"{#} vèsyon oswa plis"
+],
+[
+"{#} and more versions.",
+"{#} vèsyon oswa plis."
+],
+[
+"{n} kept here",
+"{n} kenbe isit la"
+],
+[
+"{w}'s logo. Press it for fun.",
+"Logo {w}. Peze l pou w pran plezi."
+],
+[
+"{w}: press me",
+"{w}: peze m"
+],
+[
+"This is the room's main key: {w}.",
+"Men bouton prensipal chanm nan: {w}."
+],
+[
+"{s} ✓",
+"{s} ✓"
+],
+[
+"#{#} opened Today, {t}",
+"#{#} louvri jodi a, {t}"
+],
+[
+"#{#} closed Today, {t}",
+"#{#} fèmen jodi a, {t}"
+],
+[
+"#{#} closed Today, {t} by version {w}",
+"#{#} fèmen jodi a, {t} pa vèsyon {w}"
+],
+[
+"#{#1} closed Today, {t} by pull request #{#2}",
+"#{#1} fèmen jodi a, {t} pa demann fizyon #{#2}"
+],
+[
+"You opened it Today, {t}",
+"Ou louvri l jodi a, {t}"
+],
+[
+"{w} opened it Today, {t}",
+"{w} louvri l jodi a, {t}"
+],
+[
+"opened Today, {t}",
+"louvri jodi a, {t}"
+],
+[
+"merged Today, {t}",
+"fizyone jodi a, {t}"
+],
+[
+"closed Today, {t}",
+"fèmen jodi a, {t}"
+],
+[
+"#{#} · {w1} into {w2} · opened Today, {t}",
+"#{#} · {w1} nan {w2} · louvri jodi a, {t}"
+],
+[
+"#{#} · {w1} into {w2} · merged Today, {t}",
+"#{#} · {w1} nan {w2} · fizyone jodi a, {t}"
+],
+[
+"#{#} · {w1} into {w2} · closed Today, {t}",
+"#{#} · {w1} nan {w2} · fèmen jodi a, {t}"
+],
+[
+"Closed Today, {t} without being merged. Reopen it to merge it.",
+"Fèmen jodi a, {t} san yo pa t fizyone l. Relouvri l pou fizyone l."
+],
+[
+"#{#} opened Yesterday, {t}",
+"#{#} louvri yè, {t}"
+],
+[
+"#{#} closed Yesterday, {t}",
+"#{#} fèmen yè, {t}"
+],
+[
+"#{#} closed Yesterday, {t} by version {w}",
+"#{#} fèmen yè, {t} pa vèsyon {w}"
+],
+[
+"#{#1} closed Yesterday, {t} by pull request #{#2}",
+"#{#1} fèmen yè, {t} pa demann fizyon #{#2}"
+],
+[
+"You opened it Yesterday, {t}",
+"Ou louvri l yè, {t}"
+],
+[
+"{w} opened it Yesterday, {t}",
+"{w} louvri l yè, {t}"
+],
+[
+"opened Yesterday, {t}",
+"louvri yè, {t}"
+],
+[
+"merged Yesterday, {t}",
+"fizyone yè, {t}"
+],
+[
+"closed Yesterday, {t}",
+"fèmen yè, {t}"
+],
+[
+"#{#} · {w1} into {w2} · opened Yesterday, {t}",
+"#{#} · {w1} nan {w2} · louvri yè, {t}"
+],
+[
+"#{#} · {w1} into {w2} · merged Yesterday, {t}",
+"#{#} · {w1} nan {w2} · fizyone yè, {t}"
+],
+[
+"#{#} · {w1} into {w2} · closed Yesterday, {t}",
+"#{#} · {w1} nan {w2} · fèmen yè, {t}"
+],
+[
+"Closed Yesterday, {t} without being merged. Reopen it to merge it.",
+"Fèmen yè, {t} san yo pa t fizyone l. Relouvri l pou fizyone l."
+],
+[
+"#{#} opened {d}, {t}",
+"#{#} louvri {d}, {t}"
+],
+[
+"#{#} closed {d}, {t}",
+"#{#} fèmen {d}, {t}"
+],
+[
+"#{#} closed {d}, {t} by version {w}",
+"#{#} fèmen {d}, {t} pa vèsyon {w}"
+],
+[
+"#{#1} closed {d}, {t} by pull request #{#2}",
+"#{#1} fèmen {d}, {t} pa demann fizyon #{#2}"
+],
+[
+"You opened it {d}, {t}",
+"Ou louvri l {d}, {t}"
+],
+[
+"{w} opened it {d}, {t}",
+"{w} louvri l {d}, {t}"
+],
+[
+"opened {d}, {t}",
+"louvri {d}, {t}"
+],
+[
+"merged {d}, {t}",
+"fizyone {d}, {t}"
+],
+[
+"closed {d}, {t}",
+"fèmen {d}, {t}"
+],
+[
+"#{#} · {w1} into {w2} · opened {d}, {t}",
+"#{#} · {w1} nan {w2} · louvri {d}, {t}"
+],
+[
+"#{#} · {w1} into {w2} · merged {d}, {t}",
+"#{#} · {w1} nan {w2} · fizyone {d}, {t}"
+],
+[
+"#{#} · {w1} into {w2} · closed {d}, {t}",
+"#{#} · {w1} nan {w2} · fèmen {d}, {t}"
+],
+[
+"Closed {d}, {t} without being merged. Reopen it to merge it.",
+"Fèmen {d}, {t} san yo pa t fizyone l. Relouvri l pou fizyone l."
+],
+[
+"Today, {t}",
+"Jodi a, {t}"
+],
+[
+"Yesterday, {t}",
+"Yè, {t}"
+],
+[
+"Issue {#}, open: {w}",
+"Pwoblèm {#}, louvri: {w}"
+],
+[
+"Issue {#}, closed: {w}",
+"Pwoblèm {#}, fèmen: {w}"
+],
+[
+"Pull request {#}, open: {w}",
+"Demann fizyon {#}, louvri: {w}"
+],
+[
+"Pull request {#}, merged: {w}",
+"Demann fizyon {#}, fizyone: {w}"
+],
+[
+"Pull request {#}, closed: {w}",
+"Demann fizyon {#}, fèmen: {w}"
+],
+[
+"Issue #{#} is open.",
+"Pwoblèm #{#} louvri."
+],
+[
+"Delete issue #{#}?",
+"Efase pwoblèm #{#}?"
+],
+[
+"Issue #{#} is closed.",
+"Pwoblèm #{#} fèmen."
+],
+[
+"Issue #{#} is closed, with your comment.",
+"Pwoblèm #{#} fèmen, ak kòmantè ou a."
+],
+[
+"Issue #{#} is open again.",
+"Pwoblèm #{#} relouvri."
+],
+[
+"Issue #{#} is deleted.",
+"Pwoblèm #{#} efase."
+],
+[
+"The title of #{#}",
+"Tit #{#}"
+],
+[
+"The labels of #{#}",
+"Etikèt #{#} yo"
+],
+[
+"Labels given: {w}",
+"Etikèt yo bay: {w}"
+],
+[
+"Labels given: {w1}; taken away: {w2}",
+"Etikèt yo bay: {w1}; yo retire: {w2}"
+],
+[
+"taken away: {w}",
+"yo retire: {w}"
+],
+[
+"The title was “{w}”",
+"Tit la te « {w} »"
+],
+[
+"{n} comments",
+"{n} kòmantè"
+],
+[
+"There is already a milestone called “{w}”.",
+"Gen yon etap ki rele « {w} » deja."
+],
+[
+"Added to the milestone “{w}”",
+"Ajoute nan etap « {w} »"
+],
+[
+"Taken out of the milestone “{w}”",
+"Retire nan etap « {w} »"
+],
+[
+"Moved from the milestone “{w1}” to “{w2}”",
+"Deplase soti nan etap « {w1} » pou ale nan « {w2} »"
+],
+[
+"Start a new idea in Ideas, keep a version on it, and come back: it can then ask to be brought into {w}.",
+"Kòmanse yon nouvo lide nan Lide, kenbe yon vèsyon sou li, epi tounen: lè sa a li ka mande pou yo mete l nan {w}."
+],
+[
+"Nothing to bring in: {w1} already has every version of {w2}.",
+"Anyen pou mete: {w1} deja gen tout vèsyon {w2}."
+],
+[
+"Pull request #{#} already asks for this.",
+"Demann fizyon #{#} deja mande sa."
+],
+[
+"Pull request #{#} is open.",
+"Demann fizyon #{#} louvri."
+],
+[
+"Its versions are in {w}.",
+"Vèsyon li yo nan {w}."
+],
+[
+"What {w1} changed since it parted from {w2} (at version {w3}). Press a file to see it line by line.",
+"Sa {w1} chanje depi li te separe ak {w2} (nan vèsyon {w3}). Peze yon fichye pou w wè l liy pa liy."
+],
+[
+"Pull request #{#} is closed. Its idea stays in Ideas.",
+"Demann fizyon #{#} fèmen. Lide li rete nan Lide."
+],
+[
+"The idea “{w}” is no longer here.",
+"Lide « {w} » la pa la ankò."
+],
+[
+"Nothing in {w} crossed these changes: they come in cleanly.",
+"Anyen nan {w} pa kwaze chanjman sa yo: yo antre pwòp."
+],
+[
+"{w1} has every version of {w2}.",
+"{w1} gen tout vèsyon {w2}."
+],
+[
+"Delete the idea “{w}”",
+"Efase lide « {w} » la"
+],
+[
+"You are working on “{w1}”: switch to {w2} in Ideas first.",
+"W ap travay sou « {w1} »: pase sou {w2} nan Lide anvan."
+],
+[
+"The idea “{w1}” is deleted. Its versions stay in {w2}.",
+"Lide « {w1} » la efase. Vèsyon li yo rete nan {w2}."
+],
+[
+"“{w}” is back in Ideas.",
+"« {w} » tounen nan Lide."
+],
+[
+"The idea “{w}” was deleted",
+"Lide « {w} » la te efase"
+],
+[
+"Moved to {s}.",
+"Deplase nan {s}."
+],
+[
+"Add {n}",
+"Ajoute {n}"
+],
+[
+"Delete the page “{w}”?",
+"Efase paj « {w} » la?"
+],
+[
+"Editing “{w}”",
+"N ap modifye « {w} »"
+],
+[
+"Writing “{w}”",
+"N ap ekri « {w} »"
+],
+[
+"There is a page called “{w}” already.",
+"Gen yon paj ki rele « {w} » deja."
+],
+[
+"“{w}” is saved.",
+"Paj « {w} » la anrejistre."
+],
+[
+"The history of “{w}”",
+"Istwa « {w} »"
+],
+[
+"{w} (working here)",
+"{w} (w ap travay la a)"
+],
+[
+"“{w}” is not in this version",
+"« {w} » pa nan vèsyon sa a"
+],
+[
+"Editing is for the idea you are working on, {w}: choose it above, or switch to this one in Ideas.",
+"Modifikasyon fèt sou lide w ap travay la, {w}: chwazi l anlè a, oswa pase sou sa a nan Lide."
+],
+[
+"You can edit the files of {w} only",
+"Ou ka modifye fichye {w} sèlman"
+],
+[
+"In every file of {w} as it is now. Nothing changes until you press Replace; then each change waits under Changes, where any part can be put back.",
+"Nan chak fichye {w} jan li ye kounye a. Anyen pa chanje jiskaske ou peze Ranplase; lè sa a chak chanjman ap tann nan Chanjman, kote nenpòt pati ka remete."
+],
+[
+"Part {n} is put back as it was in the version kept. The other changes stay.",
+"Pati {n} remete jan li te ye nan vèsyon yo kenbe a. Lòt chanjman yo rete."
+],
+[
+"Setting the start and {w} side by side…",
+"N ap mete kòmansman an ak {w} kòt a kòt…"
+],
+[
+"Setting {w1} and {w2} side by side…",
+"N ap mete {w1} ak {w2} kòt a kòt…"
+],
+[
+"1 version from the start to {w}",
+"1 vèsyon depi kòmansman an rive nan {w}"
+],
+[
+"{n} versions from the start to {w}",
+"{n} vèsyon depi kòmansman an rive nan {w}"
+],
+[
+"1 version from {w1} to {w2}",
+"1 vèsyon depi {w1} rive nan {w2}"
+],
+[
+"{n} versions from {w1} to {w2}",
+"{n} vèsyon depi {w1} rive nan {w2}"
+],
+[
+"{n} files changed",
+"{n} fichye chanje"
+],
+[
+"Where {w} ships from. Every package is made from here.",
+"Kote yo livre {w} soti. Chak pakè kreye apati isit la."
+],
+[
+"Now working on “{w}”. Your files follow it.",
+"Kounye a w ap travay sou « {w} ». Fichye ou yo swiv li."
+],
+[
+"main already has everything from “{w}”.",
+"main deja gen tout sa ki nan « {w} »."
+],
+[
+"Both versions are in {n} file(s): open them in Code, keep one of each, then keep this version.",
+"De vèsyon yo nan {n} fichye: louvri yo nan Kòd, kenbe youn nan chak, epi kenbe vèsyon sa a."
+],
+[
+"Saved: {w1}, {w2}. Any git clones it.",
+"Anrejistre: {w1}, {w2}. Nenpòt git ka klone l."
+],
+[
+"Saved: {w1}, {w2}.",
+"Anrejistre: {w1}, {w2}."
+],
+[
+"Release {w} marked.",
+"Vèsyon pibliye {w} make."
+],
+[
+"What must be true before anything joins {w}. Fabrica holds to them on this computer; a program other than Fabrica that writes to the repository is not held by them.",
+"Sa ki dwe vre anvan anyen antre nan {w}. Fabrica respekte yo sou òdinatè sa a; yon lòt pwogram ki pa Fabrica ki ekri nan depo a pa oblije respekte yo."
+],
+[
+"Rules before main: everything {w} waits for is here.",
+"Règ anvan main: tout sa {w} ap tann yo la a."
+],
+[
+"{n} left in the code",
+"{n} ki rete nan kòd la"
+],
+[
+"Fabrica could not name the licence of: {w}",
+"Fabrica pa t ka nonmen lisans: {w}"
+],
+[
+"{n} new while you were away",
+"{n} bagay nouvo pandan ou pa t la"
+],
+[
+"nothing loaded or called from outside the app, in {n} files read",
+"anyen pa chaje ni rele andeyò aplikasyon an, nan {n} fichye yo li"
+],
+[
+"Release notes for {w}",
+"Nòt vèsyon pou {w}"
+],
+[
+"over {n}",
+"plis pase {n}"
+],
+[
+"files now · {w}",
+"fichye kounye a · {w}"
+],
+[
+"{n} open",
+"{n} louvri"
+],
+[
+"{n} closed issues",
+"{n} pwoblèm fèmen"
+],
+[
+"{n1} merged · {n2} closed pull requests",
+"{n1} fizyone · {n2} demann fizyon fèmen"
+],
+[
+"the last 16 weeks · {n}",
+"16 dènye semèn yo · {n}"
+],
+[
+"The week of {d}",
+"Semèn {d}"
+],
+[
+"1 version · since {d}",
+"1 vèsyon · depi {d}"
+],
+[
+"{n} versions · since {d}",
+"{n} vèsyon · depi {d}"
+],
+[
+"Other ({w})",
+"Lòt ({w})"
+],
+[
+"{w} is starred: it stands first in Your apps.",
+"{w} gen yon zetwal: li vini an premye nan Aplikasyon ou yo."
+],
+[
+"Forked from {w}",
+"Fork {w}"
+],
+[
+"Made from the template {w}",
+"Kreye apati modèl {w}"
+],
+[
+"{w} is the main idea.",
+"{w} se lide prensipal la."
+],
+[
+"There is a label called “{w}” already.",
+"Gen yon etikèt ki rele « {w} » deja."
+],
+[
+"The label “{w}” is kept.",
+"Etikèt « {w} » la kenbe."
+],
+[
+"Remove the label “{w}”?",
+"Retire etikèt « {w} » la?"
+],
+[
+"{w1} is here, with the whole history of {w2}.",
+"{w1} la a, ak tout istwa {w2}."
+],
+[
+"A new app from {w}",
+"Yon nouvo aplikasyon apati {w}"
+],
+[
+"{w1} is here, made from {w2}.",
+"{w1} la a, kreye apati {w2}."
+],
+[
+"Bring back the issues and pages in “{w}”?",
+"Remete pwoblèm ak paj ki nan « {w} »?"
+],
+[
+"It holds the notes of {n} apps. For each of them, what the copy holds takes the place of what is here now. Apps the copy does not name are not touched.",
+"Li genyen nòt {n} aplikasyon. Pou chak, sa kopi a genyen pran plas sa ki la kounye a. Yo pa touche aplikasyon kopi a pa nonmen yo."
+],
+[
+"Made · {w}",
+"Kreye · {w}"
+],
+[
+"Make and save: {s}",
+"Kreye epi anrejistre: {s}"
+],
+[
+"Make and save again: {s}",
+"Kreye epi anrejistre ankò: {s}"
+],
+[
+"Choose a way: {s}",
+"Chwazi yon fason: {s}"
+],
+[
+"Make the chosen ({n})",
+"Kreye seleksyon an ({n})"
 ]
 ],
 "dnum": "{D}/{M}/{Y}",

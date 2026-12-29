@@ -6550,7 +6550,657 @@
 "The language list now offers English (UK) and English (US). In English (US), Ingenium's own words take American spelling (“color”, “center”, “organize”), a date puts the month first (“December 28, 2026”), and a few words change, such as “period” for “full stop”. On a device set to English, Ingenium still opens in English (UK) until you choose another language. What you write, a model's reply and your files keep their own spelling.": "De lijst met talen biedt nu English (UK) en English (US). In English (US) volgen de woorden van Ingenium de Amerikaanse spelling (‘color’, ‘center’, ‘organize’), begint een datum met de maand (‘December 28, 2026’) en veranderen een paar woorden, zoals ‘period’ in plaats van ‘full stop’. Op een apparaat in het Engels opent Ingenium nog steeds in English (UK) tot je een andere taal kiest. Wat je schrijft, het antwoord van een model en je bestanden houden hun eigen spelling.",
 "Your plan in Vocatio now keeps its details on your own device, and Ingenium's code carries none of them. Open your plan file once on each device to bring it in; your lean and your ticks in Goals and plan stay as they were.": "Je plan in Vocatio bewaart zijn gegevens nu op je eigen apparaat, en de code van Ingenium bevat er geen. Open je planbestand één keer op elk apparaat om het binnen te halen; je voorkeur en je vinkjes in Doelen en plan blijven zoals ze waren.",
 "Vocatio, Your counsellor, Where you could go: your plan, with the days left to its deadline, its two ways side by side, its weeks as steps that are also a goal in Goals and plan, and where each fact came from.": "Vocatio, Je adviseur, Waar je heen zou kunnen: je plan, met de dagen tot de deadline, de twee wegen naast elkaar, de weken als stappen die ook een doel zijn in Doelen en plan, en waar elk feit vandaan komt.",
-"Your app library carries Clavis 215, whose bookcase keeps its books as they were, without the candle light that followed the pointer by night, and Phaistos 3.94, whose language list offers English (UK) and English (US).": "Je app-bibliotheek bevat Clavis 215, waarvan de boekenkast zijn boeken houdt zoals ze waren, zonder het kaarslicht dat ’s nachts de aanwijzer volgde, en Phaistos 3.94, waarvan de talenlijst English (UK) en English (US) biedt."
+"Your app library carries Clavis 215, whose bookcase keeps its books as they were, without the candle light that followed the pointer by night, and Phaistos 3.94, whose language list offers English (UK) and English (US).": "Je app-bibliotheek bevat Clavis 215, waarvan de boekenkast zijn boeken houdt zoals ze waren, zonder het kaarslicht dat ’s nachts de aanwijzer volgde, en Phaistos 3.94, waarvan de talenlijst English (UK) en English (US) biedt.",
+"Português (Portuguese)": "Português (Portugees)",
+"Italiano (Italian)": "Italiano (Italiaans)",
+"Nederlands (Dutch)": "Nederlands",
+"Deutsch (German)": "Deutsch (Duits)",
+"Bring in a GitHub repository": "Een GitHub-repository binnenhalen",
+"Its README joins the folder's files and goes with every conversation in it; its text files and its issues, with their comments, are kept in the folder for you to show or use. This uses the internet, on your press only.": "De README ervan komt bij de bestanden van de map en gaat mee met elk gesprek erin; de tekstbestanden en de issues, met hun opmerkingen, worden in de map bewaard zodat je ze kunt tonen of gebruiken. Dit gebruikt internet, alleen als jij drukt.",
+"The repository's link": "De link van de repository",
+"Into the folder": "In de map",
+"A new folder, named after the repository": "Een nieuwe map, vernoemd naar de repository",
+"A public repository needs nothing more. A private one needs a token: the one Add from GitHub keeps on this device (there is one).": "Een openbare repository heeft niets meer nodig. Een privérepository heeft een token nodig: het token dat Toevoegen vanuit GitHub op dit apparaat bewaart (er is er een).",
+"A public repository needs nothing more. A private one needs a token: the one Add from GitHub keeps on this device (none yet).": "Een openbare repository heeft niets meer nodig. Een privérepository heeft een token nodig: het token dat Toevoegen vanuit GitHub op dit apparaat bewaart (nog geen).",
+"That is not a repository's link. It looks like https://github.com/owner/repository.": "Dat is geen link van een repository. Die ziet eruit als https://github.com/owner/repository.",
+"That is not a repository's link.": "Dat is geen link van een repository.",
+"A repository is already being read.": "Er wordt al een repository gelezen.",
+"The folder could not be made.": "De map kon niet worden gemaakt.",
+"GitHub did not accept the token kept on this device. Replace it in Chat, the + key, Add from GitHub.": "GitHub accepteerde het token op dit apparaat niet. Vervang het in Chat, de knop +, Toevoegen vanuit GitHub.",
+"GitHub's limit of requests without a token is reached for this hour. A token (Chat, the + key, Add from GitHub) raises the limit.": "GitHubs limiet voor verzoeken zonder token is voor dit uur bereikt. Een token (Chat, de knop +, Toevoegen vanuit GitHub) verhoogt de limiet.",
+"GitHub could not be reached. Check the connection and try again.": "GitHub was niet bereikbaar. Controleer de verbinding en probeer het opnieuw.",
+"Stopped. Nothing was changed in the folder.": "Gestopt. Er is niets veranderd in de map.",
+"GitHub answered with an error.": "GitHub antwoordde met een fout.",
+"Reading its list of files…": "De lijst met bestanden lezen…",
+"Reading its README…": "De README lezen…",
+"Reading its issues…": "De issues lezen…",
+"Reading the comments…": "De opmerkingen lezen…",
+"Take it out": "Eruit halen",
+"Bring one into this folder: its README goes with every conversation here, and its files and issues are kept here for you to show or use.": "Haal er een binnen in deze map: de README ervan gaat mee met elk gesprek hier, en de bestanden en issues worden hier bewaard zodat je ze kunt tonen of gebruiken.",
+"Open on GitHub": "Openen op GitHub",
+"Remove from this folder": "Uit deze map halen",
+"Reads the README, the files and the issues again": "Leest de README, de bestanden en de issues opnieuw",
+"The repository's parts": "De onderdelen van de repository",
+"This repository has no README.": "Deze repository heeft geen README.",
+"Find a file": "Een bestand zoeken",
+"(this file is no longer on this device: bring the repository up to date)": "(dit bestand staat niet meer op dit apparaat: werk de repository bij)",
+"This file is no longer on this device: bring the repository up to date.": "Dit bestand staat niet meer op dit apparaat: werk de repository bij.",
+"Use in a conversation": "Gebruiken in een gesprek",
+"Starts a conversation in this folder with this file": "Begint een gesprek in deze map met dit bestand",
+"No file has these letters in its name.": "Geen enkel bestand heeft deze letters in zijn naam.",
+"No text file was kept.": "Er is geen tekstbestand bewaard.",
+"Which issues": "Welke issues",
+"Every issue": "Alle issues",
+"(this issue is no longer on this device)": "(dit issue staat niet meer op dit apparaat)",
+"This issue is no longer on this device: bring the repository up to date.": "Dit issue staat niet meer op dit apparaat: werk de repository bij.",
+"Starts a conversation in this folder with this issue and its comments": "Begint een gesprek in deze map met dit issue en de opmerkingen erbij",
+"None of these.": "Geen issues van deze soort.",
+"This repository has no issues.": "Deze repository heeft geen issues.",
+"Teach me as I go": "Leg het me onderweg uit",
+"Go to anything": "Ga overal heen",
+"Go to anything (/ or Ctrl K)": "Ga overal heen (/ of Ctrl K)",
+"Map": "Kaart",
+"The whole of Fabrica, as a map (M)": "Heel Fabrica, als kaart (M)",
+"Keys": "Sneltoetsen",
+"Keys (?)": "Sneltoetsen (?)",
+"Your app": "Je app",
+"Parts of Fabrica learned": "Geleerde delen van Fabrica",
+"Next: Keep a version of your change": "Volgende stap: bewaar een versie van je wijziging",
+"Next: Test this version": "Volgende stap: test deze versie",
+"Next: Look at what the test found": "Volgende stap: bekijk wat de test vond",
+"Next: Ship it to your devices": "Volgende stap: breng hem uit naar je apparaten",
+"Next: All caught up": "Volgende stap: alles is bij",
+"Fabrica's five checks read the page, its files, its errors, its self-test and its build number, before it ships.": "De vijf controles van Fabrica lezen de pagina, de bestanden, de fouten, de zelftest en het buildnummer, voordat de app wordt uitgebracht.",
+"One of the five checks did not pass: each says what it found and how to fix it.": "Een van de vijf controles is niet geslaagd: elke controle zegt wat ze vond en hoe je het oplost.",
+"Make the app for each of your devices from this tested version.": "Maak de app voor elk van je apparaten vanuit deze geteste versie.",
+"Every change is kept, tested and shipped. Plans holds your issues and ideas when you want something next.": "Elke wijziging is bewaard, getest en uitgebracht. Plannen bewaart je issues en ideeën voor als je iets nieuws wilt.",
+"Test it": "Testen",
+"Open Test": "Testen openen",
+"Open Ship": "Uitbrengen openen",
+"Open Plans": "Plannen openen",
+"the last test found something to look at": "de laatste test vond iets om naar te kijken",
+"On GitHub: the Code tab and your uncommitted changes": "Op GitHub: het tabblad Code en je niet-vastgelegde wijzigingen",
+"On GitHub: Commits, Compare and Releases": "Op GitHub: Commits, Compare en Releases",
+"On GitHub: Branches, Issues, Pull requests, Projects and the Wiki": "Op GitHub: Branches, Issues, Pull requests, Projects en de Wiki",
+"On GitHub: Actions": "Op GitHub: Actions",
+"On GitHub: Checks, Insights and Settings": "Op GitHub: Checks, Insights en Settings",
+"✓ learned": "✓ geleerd",
+"new to you": "nieuw voor je",
+"What it is": "Wat het is",
+"Show me where": "Laat zien waar",
+"A room, a part, an issue, an app, or something to do": "Een ruimte, een onderdeel, een issue, een app, of iets om te doen",
+"Places": "Plekken",
+"Do": "Doen",
+"In this app": "In deze app",
+"Keep a version": "Een versie bewaren",
+"Make a point you can come back to": "Een punt maken om naar terug te keren",
+"Fabrica's five checks": "De vijf controles van Fabrica",
+"A new issue": "Een nieuwe issue",
+"Something to fix or add": "Iets om te repareren of toe te voegen",
+"Compare two versions": "Twee versies vergelijken",
+"Any two side by side": "Twee naar keuze, naast elkaar",
+"Run a workflow": "Een workflow uitvoeren",
+"On this computer or one of yours": "Op deze computer of een van de jouwe",
+"Add a machine": "Een machine toevoegen",
+"Pair another of your computers": "Nog een van je computers koppelen",
+"Every app kept here": "Elke app die hier bewaard is",
+"An issue": "Een issue",
+"A pull request": "Een pull request",
+"Open this app": "Deze app openen",
+"Nothing by that name": "Niets met die naam",
+"Now › Changes": "Nu › Wijzigingen",
+"Now › Files": "Nu › Bestanden",
+"Now › Code": "Nu › Code",
+"Story › History": "Geschiedenis › Geschiedenis",
+"Story › Compare": "Geschiedenis › Vergelijken",
+"Story › Releases": "Geschiedenis › Releases",
+"Plans › Ideas": "Plannen › Ideeën",
+"Plans › Issues": "Plannen › Issues",
+"Plans › Pull requests": "Plannen › Pull requests",
+"Plans › Projects": "Plannen › Projecten",
+"Plans › Wiki": "Plannen › Wiki",
+"Runs › Runs": "Uitvoeringen › Uitvoeringen",
+"Runs › Workflows": "Uitvoeringen › Workflows",
+"Runs › Machines": "Uitvoeringen › Machines",
+"Care › Checks": "Onderhoud › Controles",
+"Care › Overview": "Onderhoud › Overzicht",
+"Care › Settings": "Onderhoud › Instellingen",
+"Test and ship › Test": "Testen en uitbrengen › Testen",
+"Test and ship › Ship": "Testen en uitbrengen › Uitbrengen",
+"Test and ship › Copies": "Testen en uitbrengen › Kopieën",
+"Test and ship › Ingenium": "Testen en uitbrengen › Ingenium",
+"Plans › Issues · open": "Plannen › Issues · open",
+"Plans › Issues · closed": "Plannen › Issues · gesloten",
+"Plans › Pull requests · open": "Plannen › Pull requests · open",
+"Plans › Pull requests · merged": "Plannen › Pull requests · samengevoegd",
+"Plans › Pull requests · closed": "Plannen › Pull requests · gesloten",
+"The map of Fabrica": "De kaart van Fabrica",
+"The panel on the right": "Het paneel rechts",
+"Keys in Fabrica": "Sneltoetsen in Fabrica",
+"The map": "De kaart",
+"These keys": "Deze sneltoetsen",
+"G then N": "G en dan N",
+"G then S": "G en dan S",
+"G then P": "G en dan P",
+"G then R": "G en dan R",
+"G then C": "G en dan C",
+"The newest version": "De nieuwste versie",
+"no version kept yet": "nog geen versie bewaard",
+"no version kept yet.": "nog geen versie bewaard.",
+"an older version": "een oudere versie",
+"the newest on main": "de nieuwste op main",
+"the newest on master": "de nieuwste op master",
+"press a version": "druk op een versie",
+"1 kept here": "1 hier bewaard",
+"Kept, not tested": "Bewaard, niet getest",
+"you are here": "je bent hier",
+"Save the whole history (git bundle)": "De hele geschiedenis opslaan (git bundle)",
+"The app's logo. Press it for fun.": "Het logo van de app. Druk erop voor de lol.",
+"Press me": "Druk op mij",
+"GitHub: Your uncommitted changes (in your working copy)": "GitHub: Je niet-vastgelegde wijzigingen, uncommitted changes (in je werkkopie)",
+"GitHub: Your uncommitted changes (in your working copy) · What you changed since the version you kept last, file by file, before you keep it.": "GitHub: Je niet-vastgelegde wijzigingen, uncommitted changes (in je werkkopie) · Wat je hebt veranderd sinds de laatst bewaarde versie, bestand voor bestand, voordat je haar bewaart.",
+"Every file of the app, folder by folder, at the version shown.": "Elk bestand van de app, map voor map, in de getoonde versie.",
+"An app is a set of files; here you see them all, as they were at any version.": "Een app is een verzameling bestanden; hier zie je ze allemaal, zoals ze waren in elke versie.",
+"The Code tab: the repository's files": "Het tabblad Code: de bestanden van de repository",
+"GitHub: The Code tab: the repository's files": "GitHub: Het tabblad Code: de bestanden van de repository",
+"GitHub: The Code tab: the repository's files · Every file of the app, folder by folder, at the version shown.": "GitHub: Het tabblad Code: de bestanden van de repository · Elk bestand van de app, map voor map, in de getoonde versie.",
+"A file's text with its line numbers, who last changed each line and when, and a search.": "De tekst van een bestand met regelnummers, wie elke regel het laatst veranderde en wanneer, en een zoekfunctie.",
+"When a line misbehaves, you see the version that wrote it, and why.": "Als een regel misgaat, zie je de versie die hem schreef, en waarom.",
+"Code, and Blame": "Code, en Blame",
+"GitHub: Code, and Blame": "GitHub: Code, en Blame",
+"GitHub: Code, and Blame · A file's text with its line numbers, who last changed each line and when, and a search.": "GitHub: Code, en Blame · De tekst van een bestand met regelnummers, wie elke regel het laatst veranderde en wanneer, en een zoekfunctie.",
+"Every version you kept, newest first, each with what it changed and why.": "Elke versie die je bewaarde, de nieuwste eerst, elk met wat ze veranderde en waarom.",
+"Nothing kept is ever lost: any version can be read, compared or opened as the app was then.": "Niets wat bewaard is gaat verloren: elke versie kan worden gelezen, vergeleken of geopend zoals de app toen was.",
+"GitHub: Commits": "GitHub: Commits",
+"GitHub: Commits · Every version you kept, newest first, each with what it changed and why.": "GitHub: Commits · Elke versie die je bewaarde, de nieuwste eerst, elk met wat ze veranderde en waarom.",
+"Any two versions side by side: what was added and what was taken out.": "Twee versies naar keuze naast elkaar: wat is toegevoegd en wat is weggehaald.",
+"Before a release, you see exactly what changed since the last one.": "Voor een release zie je precies wat er sinds de vorige veranderd is.",
+"GitHub: Compare": "GitHub: Compare",
+"GitHub: Compare · Any two versions side by side: what was added and what was taken out.": "GitHub: Compare · Twee versies naar keuze naast elkaar: wat is toegevoegd en wat is weggehaald.",
+"A version named for others, with everything made from it: an app for each device, and the kits to build them.": "Een versie met een naam voor anderen, met alles wat ervan gemaakt is: een app voor elk apparaat, en de kits om ze te bouwen.",
+"A release is what you hand over: one version, ready for every device.": "Een release is wat je overdraagt: één versie, klaar voor elk apparaat.",
+"Releases, and their assets": "Releases, en hun assets (bijgevoegde bestanden)",
+"GitHub: Releases, and their assets": "GitHub: Releases, en hun assets (bijgevoegde bestanden)",
+"GitHub: Releases, and their assets · A version named for others, with everything made from it: an app for each device, and the kits to build them.": "GitHub: Releases, en hun assets (bijgevoegde bestanden) · Een versie met een naam voor anderen, met alles wat ervan gemaakt is: een app voor elk apparaat, en de kits om ze te bouwen.",
+"Work tried on the side, apart from the main line, so the main line stays sound.": "Werk dat je apart probeert, los van de hoofdlijn, zodat de hoofdlijn gezond blijft.",
+"You can try anything without risk; an idea joins the main line only when it is ready.": "Je kunt alles zonder risico proberen; een idee komt pas bij de hoofdlijn als het klaar is.",
+"GitHub: Branches": "GitHub: Branches",
+"GitHub: Branches · Work tried on the side, apart from the main line, so the main line stays sound.": "GitHub: Branches · Werk dat je apart probeert, los van de hoofdlijn, zodat de hoofdlijn gezond blijft.",
+"Things to fix or to add, each with its conversation, people, labels, milestone and date.": "Dingen om te repareren of toe te voegen, elk met een gesprek, mensen, labels, mijlpaal en datum.",
+"Every task is written down where the work is, and closed by the version that does it.": "Elke taak wordt opgeschreven waar het werk is, en gesloten door de versie die hem uitvoert.",
+"GitHub: Issues": "GitHub: Issues",
+"GitHub: Issues · Things to fix or to add, each with its conversation, people, labels, milestone and date.": "GitHub: Issues · Dingen om te repareren of toe te voegen, elk met een gesprek, mensen, labels, mijlpaal en datum.",
+"An idea asking to join the main line: its versions, its changes and its review.": "Een idee dat vraagt om bij de hoofdlijn te komen: de versies, de wijzigingen en de beoordeling.",
+"A second look before anything reaches the main line: by you, or by your own model.": "Een tweede blik voordat iets de hoofdlijn bereikt: van jou, of van je eigen model.",
+"GitHub: Pull requests": "GitHub: Pull requests",
+"GitHub: Pull requests · An idea asking to join the main line: its versions, its changes and its review.": "GitHub: Pull requests · Een idee dat vraagt om bij de hoofdlijn te komen: de versies, de wijzigingen en de beoordeling.",
+"A board of the work: to do, in progress, done.": "Een bord van het werk: te doen, bezig, klaar.",
+"You see the whole of the work at once, and what comes next.": "Je ziet al het werk in één keer, en wat er daarna komt.",
+"GitHub: Projects": "GitHub: Projects",
+"GitHub: Projects · A board of the work: to do, in progress, done.": "GitHub: Projects · Een bord van het werk: te doen, bezig, klaar.",
+"The app's notes and guides, each page with its own history.": "De notities en handleidingen van de app, elke pagina met een eigen geschiedenis.",
+"What you learn while building stays with the app.": "Wat je leert tijdens het bouwen blijft bij de app.",
+"GitHub: Wiki": "GitHub: Wiki",
+"GitHub: Wiki · The app's notes and guides, each page with its own history.": "GitHub: Wiki · De notities en handleidingen van de app, elke pagina met een eigen geschiedenis.",
+"Fabrica's checks on every version, and Safety: no secret left in the code, the parts used and their licences.": "De controles van Fabrica op elke versie, en Veiligheid: geen geheim achtergelaten in de code, de gebruikte onderdelen en hun licenties.",
+"A fault is found when it is made, not when the app is in someone's hands.": "Een fout wordt gevonden wanneer hij ontstaat, niet wanneer de app al in iemands handen is.",
+"Checks, code scanning and secret scanning": "Checks, code scanning en secret scanning",
+"GitHub: Checks, code scanning and secret scanning": "GitHub: Checks, code scanning en secret scanning",
+"GitHub: Checks, code scanning and secret scanning · Fabrica's checks on every version, and Safety: no secret left in the code, the parts used and their licences.": "GitHub: Checks, code scanning en secret scanning · De controles van Fabrica op elke versie, en Veiligheid: geen geheim achtergelaten in de code, de gebruikte onderdelen en hun licenties.",
+"The app's activity: versions kept, ideas, issues and releases over time.": "De activiteit van de app: bewaarde versies, ideeën, issues en releases door de tijd.",
+"You see how the work is going, across weeks.": "Je ziet hoe het werk gaat, week na week.",
+"GitHub: Insights": "GitHub: Insights",
+"GitHub: Insights · The app's activity: versions kept, ideas, issues and releases over time.": "GitHub: Insights · De activiteit van de app: bewaarde versies, ideeën, issues en releases door de tijd.",
+"The app's description, its labels, and the rules before the main line.": "De beschrijving van de app, de labels, en de regels voor de hoofdlijn.",
+"Rules keep the main line sound: a review, or every check passed, before anything joins it.": "Regels houden de hoofdlijn gezond: een beoordeling, of elke controle geslaagd, voordat er iets bij komt.",
+"Settings, and branch protection rules": "Settings, en de branch protection rules (regels voor branchbeveiliging)",
+"GitHub: Settings, and branch protection rules": "GitHub: Settings, en de branch protection rules (regels voor branchbeveiliging)",
+"GitHub: Settings, and branch protection rules · The app's description, its labels, and the rules before the main line.": "GitHub: Settings, en de branch protection rules (regels voor branchbeveiliging) · De beschrijving van de app, de labels, en de regels voor de hoofdlijn.",
+"Each time a workflow ran: on which machine, every job and step, its whole log, and the files it made.": "Elke keer dat een workflow liep: op welke machine, elke job en stap, het hele logboek, en de bestanden die hij maakte.",
+"Building and testing happen the same way each time, by themselves, and nothing of it is forgotten.": "Bouwen en testen gaan elke keer op dezelfde manier, vanzelf, en niets ervan wordt vergeten.",
+"Actions: workflow runs": "Actions: de workflow runs (uitvoeringen)",
+"GitHub: Actions: workflow runs": "GitHub: Actions: de workflow runs (uitvoeringen)",
+"GitHub: Actions: workflow runs · Each time a workflow ran: on which machine, every job and step, its whole log, and the files it made.": "GitHub: Actions: de workflow runs (uitvoeringen) · Elke keer dat een workflow liep: op welke machine, elke job en stap, het hele logboek, en de bestanden die hij maakte.",
+"Recipes of steps a machine follows when something happens: a new version, a release tag, a time of day, or your press.": "Recepten van stappen die een machine volgt als er iets gebeurt: een nieuwe versie, een release-tag, een tijdstip van de dag, of jouw druk op de knop.",
+"The same file runs here, on this computer, and on GitHub's machines, as written.": "Hetzelfde bestand draait hier, op deze computer, en op de machines van GitHub, zoals het geschreven is.",
+"Actions: workflows": "Actions: workflows",
+"GitHub: Actions: workflows": "GitHub: Actions: workflows",
+"GitHub: Actions: workflows · Recipes of steps a machine follows when something happens: a new version, a release tag, a time of day, or your press.": "GitHub: Actions: workflows · Recepten van stappen die een machine volgt als er iets gebeurt: een nieuwe versie, een release-tag, een tijdstip van de dag, of jouw druk op de knop.",
+"The computers that run your workflows, and the tools each one has.": "De computers die je workflows uitvoeren, en de hulpmiddelen van elk.",
+"Your own computers build and test for you, with every log kept, and no minutes counted.": "Je eigen computers bouwen en testen voor je, met elk logboek bewaard, en zonder minuten te tellen.",
+"Runners: self-hosted, and GitHub-hosted": "Runners: self-hosted (die van jou) en GitHub-hosted (die van GitHub)",
+"GitHub: Runners: self-hosted, and GitHub-hosted": "GitHub: Runners: self-hosted (die van jou) en GitHub-hosted (die van GitHub)",
+"GitHub: Runners: self-hosted, and GitHub-hosted · The computers that run your workflows, and the tools each one has.": "GitHub: Runners: self-hosted (die van jou) en GitHub-hosted (die van GitHub) · De computers die je workflows uitvoeren, en de hulpmiddelen van elk.",
+"Learning mode": "Leermodus",
+"Learning mode: on": "Leermodus: aan",
+"Learning mode: point at any key in Fabrica to see its names on GitHub and in git.": "Leermodus: wijs een willekeurige knop in Fabrica aan om de namen op GitHub en in git te zien.",
+"This room's work is in the list below it.": "Het werk van deze ruimte staat in de lijst eronder.",
+"Fabrica's words, GitHub's and git's": "De woorden van Fabrica, die van GitHub en die van git",
+"Fabrica's words are plain on purpose; this is what each is called on GitHub and in git, so you can read either.": "De woorden van Fabrica zijn met opzet eenvoudig; zo heet elk ervan op GitHub en in git, zodat je beide kunt lezen.",
+"git, and what it means": "git, en wat het betekent",
+"A version": "Een versie",
+"An idea": "Een idee",
+"The main idea": "Het hoofdidee",
+"A release": "Een release",
+"A package": "Een pakket",
+"A run": "Een uitvoering",
+"A workflow": "Een workflow",
+"A machine": "Een machine",
+"What a run made": "Wat een uitvoering maakte",
+"Put back": "Terugzetten",
+"A copy to work apart": "Een kopie om apart te werken",
+"The rules before main": "De regels voor main",
+"Safety": "Veiligheid",
+"GitHub: the Code tab and your uncommitted changes": "GitHub: het tabblad Code en je niet-vastgelegde wijzigingen",
+"GitHub: Commits, Compare and Releases": "GitHub: Commits, Compare en Releases",
+"GitHub: Branches, Issues, Pull requests, Projects and the Wiki": "GitHub: Branches, Issues, Pull requests, Projects en de Wiki",
+"GitHub: Actions": "GitHub: Actions",
+"GitHub: Checks, Insights and Settings": "GitHub: Checks, Insights en Settings",
+"GitHub: status checks · Fabrica's own, on this device": "GitHub: status checks · die van Fabrica, op dit apparaat",
+"GitHub: a release's assets · an app for each device": "GitHub: de assets van een release · een app voor elk apparaat",
+"git: clone, bundle · GitHub: download, fork": "git: clone, bundle · GitHub: download, fork",
+"GitHub: Copilot · here your own model, offline": "GitHub: Copilot · hier je eigen model, offline",
+"GitHub: Run workflow (workflow_dispatch)": "GitHub: Run workflow (workflow_dispatch)",
+"GitHub: Re-run failed jobs": "GitHub: Re-run failed jobs",
+"GitHub: Re-run all jobs": "GitHub: Re-run all jobs",
+"your own model reads the log": "je eigen model leest het logboek",
+"copies the app into Applications": "kopieert de app naar Apps",
+"opens its installer: for everyone on this PC or just for you": "opent het installatieprogramma: voor iedereen op deze pc of alleen voor jou",
+"a release's assets, made here": "de assets van een release, hier gemaakt",
+"GitHub: New workflow": "GitHub: New workflow",
+"GitHub: Cancel workflow": "GitHub: Cancel workflow",
+"GitHub: Delete workflow run": "GitHub: Delete workflow run",
+"GitHub: View workflow file": "GitHub: View workflow file",
+"GitHub: upload a release asset": "GitHub: upload a release asset (een asset uploaden)",
+"Open or closed": "Open of gesloten",
+"Search the issues": "Zoeken in de issues",
+"Search: words, label:bug, #3": "Zoeken: woorden, label:bug, #3",
+"New issue": "Nieuwe issue",
+"Show one label only": "Eén label tonen",
+"Nothing open": "Niets open",
+"Every issue is closed.": "Elke issue is gesloten.",
+"No closed issue yet.": "Nog geen gesloten issues.",
+"No open issue matches.": "Geen open issue komt overeen.",
+"No closed issue matches.": "Geen gesloten issue komt overeen.",
+"No labels yet: make some in Settings.": "Nog geen labels: maak er een paar in Instellingen.",
+"Something does not work": "Iets werkt niet",
+"Something new, or something better": "Iets nieuws, of iets beters",
+"The guide, the notes, the README": "De gids, de notities, de README",
+"Something to find out": "Iets om uit te zoeken",
+"A thought to try one day": "Een gedachte om ooit te proberen",
+"Its title": "De titel",
+"What is it, in a few words?": "Wat is het, in een paar woorden?",
+"What happened, or what you would like": "Wat er gebeurde, of wat je zou willen",
+"Its labels": "De labels",
+"Open the issue": "Issue openen",
+"A title first: what is it, in a few words?": "Eerst een titel: wat is het, in een paar woorden?",
+"A few words first.": "Eerst een paar woorden.",
+"All issues": "Alle issues",
+"‹ All issues": "‹ Alle issues",
+"Edit the title": "Titel bewerken",
+"Labels": "Labels",
+"People": "Mensen",
+"People:": "Mensen:",
+"No one": "Niemand",
+"Milestone": "Mijlpaal",
+"Milestone:": "Mijlpaal:",
+"No milestone": "Geen mijlpaal",
+"opened it": "opende dit",
+"wrote": "schreef",
+"approved these changes": "keurde deze wijzigingen goed",
+"asked for changes": "vroeg om wijzigingen",
+"No words given.": "Geen tekst.",
+"Write or preview": "Schrijven of voorbeeld",
+"A comment": "Een opmerking",
+"Write here. Markdown works: **bold**, _italic_, `code`, lists, links, tables, and #3 to point at an issue.": "Schrijf hier. Markdown werkt: **vet**, _cursief_, `code`, lijsten, links, tabellen, en #3 om naar een issue te verwijzen.",
+"Nothing to preview yet.": "Nog niets om te tonen.",
+"Reopen": "Heropenen",
+"Reopened": "Heropend",
+"Comment": "Reageren",
+"Close the issue": "Issue sluiten",
+"Close with comment": "Sluiten met opmerking",
+"Delete this issue": "Deze issue verwijderen",
+"Delete it": "Verwijderen",
+"Its words, comments and labels go. Its number is not given again.": "De tekst, opmerkingen en labels verdwijnen. Het nummer wordt niet opnieuw gegeven.",
+"Press a label to give it, or to take it away.": "Druk op een label om het toe te kennen, of om het weg te halen.",
+"Mentioned in": "Genoemd in",
+"0 comments": "0 opmerkingen",
+"1 comment": "1 opmerking",
+"Give it to": "Toewijzen aan",
+"Someone else…": "Iemand anders…",
+"Their name, as you would call them. It is kept with this repository, on this computer.": "De naam, zoals jij die zou zeggen. Die wordt bij deze repository bewaard, op deze computer.",
+"Their name": "Naam",
+"Give it to them": "Toewijzen",
+"A name, and the day it is due if it has one. Its issues and pull requests are counted as they close.": "Een naam, en de dag waarop hij afloopt als die er is. De issues en pull requests worden geteld zodra ze sluiten.",
+"Due (if it has a day)": "Afloopdatum (als die er is)",
+"The milestone's name": "De naam van de mijlpaal",
+"The day it is due": "De dag waarop hij afloopt",
+"Opened again": "Weer geopend",
+"Viewed": "Bekeken",
+"Viewed: fold this file away until it changes again": "Bekeken: dit bestand inklappen tot het weer verandert",
+"Marked as viewed: it folds away until it changes again.": "Gemarkeerd als bekeken: het klapt in tot het weer verandert.",
+"Not viewed yet.": "Nog niet bekeken.",
+"A reply": "Een antwoord",
+"Resolved: the thread folds away, kept with the pull request.": "Opgelost: de draad klapt in en blijft bij de pull request bewaard.",
+"Open again.": "Weer geopend.",
+"(as it was)": "(zoals het was)",
+"The template": "Het sjabloon",
+"Start from a template": "Beginnen met een sjabloon",
+"Its words take the place of what you wrote.": "De tekst ervan vervangt wat je schreef.",
+"Use the template": "Het sjabloon gebruiken",
+"Keep what I wrote": "Houden wat ik schreef",
+"Search the pull requests": "Zoeken in de pull requests",
+"New pull request": "Nieuwe pull request",
+"No pull requests yet": "Nog geen pull requests",
+"A pull request asks to bring one idea into another: its versions, its files changed line by line, and what you think of them, in one place. When it is right, merge it.": "Een pull request vraagt om het ene idee in het andere te brengen: de versies, de bestanden regel voor regel gewijzigd, en wat je ervan vindt, op één plek. Als het goed is, voeg je hem samen.",
+"No pull request matches.": "Geen pull request komt overeen.",
+"Every pull request is merged or closed.": "Elke pull request is samengevoegd of gesloten.",
+"None is merged or closed yet.": "Nog geen enkele is samengevoegd of gesloten.",
+"Changes asked for": "Wijzigingen gevraagd",
+"Changes asked for.": "Wijzigingen gevraagd.",
+"All pull requests": "Alle pull requests",
+"‹ All pull requests": "‹ Alle pull requests",
+"A pull request needs two ideas": "Een pull request heeft twee ideeën nodig",
+"Go to Ideas": "Naar Ideeën",
+"Looking for an idea with something to bring in…": "Op zoek naar een idee met iets om binnen te brengen…",
+"The idea to bring in": "Het idee om binnen te brengen",
+"The idea it goes into": "Het idee waar het in gaat",
+"Choose two different ideas.": "Kies twee verschillende ideeën.",
+"Looking at both ideas…": "Beide ideeën bekijken…",
+"These two ideas share no version, so one cannot be brought into the other.": "Deze twee ideeën delen geen versie, dus het ene kan niet in het andere gebracht worden.",
+"What it does, and why": "Wat hij doet, en waarom",
+"What it changes, and why. “Fixes #3” here closes issue 3 when it is merged.": "Wat hij verandert, en waarom. ‘Fixes #3’ sluit hier issue 3 zodra hij is samengevoegd.",
+"Open the pull request": "Pull request openen",
+"Parts of the pull request": "Delen van de pull request",
+"Files changed": "Gewijzigde bestanden",
+"Reading its versions…": "De versies lezen…",
+"No version to bring in.": "Geen versie om binnen te brengen.",
+"The ideas this pull request named are no longer both here, so its files cannot be shown.": "De ideeën die deze pull request noemde zijn er niet meer allebei, dus de bestanden kunnen niet getoond worden.",
+"A comment or a review": "Een opmerking of een review",
+"Comment kept.": "Opmerking bewaard.",
+"Ask for changes": "Wijzigingen vragen",
+"Say what to change first.": "Zeg eerst wat er moet veranderen.",
+"Close the pull request": "Pull request sluiten",
+"Merged": "Samengevoegd",
+"Closed": "Gesloten",
+"Open Changes": "Wijzigingen openen",
+"Stop the merge": "Het samenvoegen stoppen",
+"Another merge is under way": "Er loopt al een andere samenvoeging",
+"Finish it under Changes, or stop it, before merging this one.": "Maak die af onder Wijzigingen, of stop die, voordat je deze samenvoegt.",
+"Nothing left to bring in": "Niets meer om binnen te brengen",
+"Bring the idea back": "Het idee terugzetten",
+"The merge was stopped": "Het samenvoegen is gestopt",
+"To do": "Te doen",
+"In progress": "Bezig",
+"Nothing to do yet.": "Nog niets te doen.",
+"Nothing in progress.": "Niets bezig.",
+"Nothing done yet.": "Nog niets klaar.",
+"＋ Note": "＋ Notitie",
+"A note for the board": "Een notitie voor het bord",
+"Anything: a reminder, a step, a thought.": "Wat dan ook: een herinnering, een stap, een gedachte.",
+"a few words first": "eerst een paar woorden",
+"Add issues and pull requests": "Issues en pull requests toevoegen",
+"Add to the board": "Aan het bord toevoegen",
+"Choose what to add. Each one goes to To do, or to Done when it is closed.": "Kies wat je toevoegt. Elk gaat naar Te doen, of naar Klaar als het gesloten is.",
+"Every issue and pull request is on the board already.": "Elke issue en pull request staat al op het bord.",
+"Add 0": "0 toevoegen",
+"Take it off the board": "Van het bord halen",
+"Taken off the board.": "Van het bord gehaald.",
+"The note": "De notitie",
+"a few words first, or take the note off the board": "eerst een paar woorden, of haal de notitie van het bord",
+"Drag a card to move it, or choose it and press ← or →; Alt with ↑ or ↓ moves it up or down. A closed issue, and a pull request merged or closed, moves to Done by itself.": "Sleep een kaart om hem te verplaatsen, of kies hem en druk op ← of →; Alt met ↑ of ↓ zet hem hoger of lager. Een gesloten issue, en een samengevoegde of gesloten pull request, gaan vanzelf naar Klaar.",
+"No wiki yet": "Nog geen wiki",
+"A wiki holds the longer words about an app: how it works, what is planned, notes for later. Its pages link to each other with [[Page name]]. It starts with its Home page.": "Een wiki bevat de langere teksten over een app: hoe hij werkt, wat er gepland is, notities voor later. De pagina’s verwijzen naar elkaar met [[Paginanaam]]. Hij begint met zijn Home-pagina.",
+"Write the Home page": "De Home-pagina schrijven",
+"The wiki's pages": "De pagina’s van de wiki",
+"＋ New page": "＋ Nieuwe pagina",
+"This page is empty.": "Deze pagina is leeg.",
+"Delete this page": "Deze pagina verwijderen",
+"The page and all its revisions go. Links to it then offer to write it again.": "De pagina en al haar versies verdwijnen. Links ernaar bieden dan aan haar opnieuw te schrijven.",
+"A new page": "Een nieuwe pagina",
+"How it works, Plans, Notes…": "Hoe het werkt, Plannen, Notities…",
+"Write the page. Markdown works, and [[Another page]] links to another page of the wiki.": "Schrijf de pagina. Markdown werkt, en [[Andere pagina]] verwijst naar een andere pagina van de wiki.",
+"What changed, in a few words (kept in the page's history)": "Wat er veranderde, in een paar woorden (bewaard in de geschiedenis van de pagina)",
+"What changed?": "Wat is er veranderd?",
+"First version": "Eerste versie",
+"A name for the page first.": "Eerst een naam voor de pagina.",
+"What this revision changed": "Wat deze versie veranderde",
+"The first revision": "De eerste versie",
+"Back to the page": "Terug naar de pagina",
+"Bring this revision back": "Deze versie terugzetten",
+"That revision is the page again; the history keeps every one.": "Die versie is weer de pagina; de geschiedenis bewaart ze allemaal.",
+"Not written yet: press to write it": "Nog niet geschreven: druk om haar te schrijven",
+"The lines that changed": "De regels die veranderden",
+"Search the code": "Zoeken in de code",
+"Search the code at this version": "Zoeken in de code van deze versie",
+"Match capitals exactly": "Hoofdletters precies volgen",
+"Which idea, release or version": "Welk idee, welke release of versie",
+"Where you are in the app": "Waar je bent in de app",
+"Folders and files": "Mappen en bestanden",
+"up a folder": "map omhoog",
+"Reading the files…": "De bestanden lezen…",
+"Reading the file…": "Het bestand lezen…",
+"Reading it…": "Lezen…",
+"It could not be read.": "Het kon niet worden gelezen.",
+"Latest": "Nieuwste",
+"Download this version (zip)": "Deze versie downloaden (zip)",
+"Edit a file": "Een bestand bewerken",
+"How to look at this file": "Hoe je dit bestand bekijkt",
+"Back to the search": "Terug naar de zoekopdracht",
+"Its History": "De geschiedenis",
+"Back to the folder": "Terug naar de map",
+"It may have come later, or been taken away. Its History shows every version that held it.": "Het kwam misschien later, of is weggehaald. De geschiedenis toont elke versie waarin het stond.",
+"Edit (on the idea you work on)": "Bewerken (op het idee waaraan je werkt)",
+"You can edit the files of the idea you work on only": "Je kunt alleen de bestanden bewerken van het idee waaraan je werkt",
+"That did not work": "Dat lukte niet",
+"Find and replace…": "Zoeken en vervangen…",
+"Replace words in every file of the app, after seeing each change": "Woorden vervangen in elk bestand van de app, nadat je elke wijziging hebt gezien",
+"Show what would change": "Laten zien wat er zou veranderen",
+"Looking in every file…": "In elk bestand kijken…",
+"Replace in the chosen files": "Vervangen in de gekozen bestanden",
+"Undo the replacement": "De vervanging ongedaan maken",
+"The replacement is undone.": "De vervanging is ongedaan gemaakt.",
+"Put back this part if you do not want it; it returns to the version kept.": "Zet dit deel terug als je het niet wilt; het keert terug naar de bewaarde versie.",
+"Put this part back": "Dit deel terugzetten",
+"this copy of Fabrica cannot read changes part by part": "deze kopie van Fabrica kan wijzigingen niet deel voor deel lezen",
+"Nothing yet (the start)": "Nog niets (het begin)",
+"Before": "Ervoor",
+"⇄ Swap": "⇄ Omwisselen",
+"Swap the two sides": "De twee kanten omwisselen",
+"“The start” can only be the first side.": "‘Het begin’ kan alleen de eerste kant zijn.",
+"The same on both sides": "Aan beide kanten dezelfde",
+"Choose two different versions.": "Kies twee verschillende versies.",
+"These are the same version": "Dit is dezelfde versie",
+"Nothing differs.": "Er is geen verschil.",
+"No file differs": "Geen bestand verschilt",
+"The versions between them changed nothing that is still different.": "De versies ertussen veranderden niets dat nog verschilt.",
+"1 file changed": "1 bestand gewijzigd",
+"The versions between them": "De versies ertussen",
+"Every file changed": "Elk gewijzigd bestand",
+"Compare this version with the one before it": "Deze versie vergelijken met de vorige",
+"added": "toegevoegd",
+"taken away": "weggehaald",
+"working here": "hier werk je",
+"An idea of yours. main is not touched until you bring it in.": "Een idee van jou. main wordt niet aangeraakt tot je het binnenbrengt.",
+"Work on this": "Hieraan werken",
+"Bring it into main": "In main brengen",
+"Brought into main: no two changes crossed. Next: test it.": "In main gebracht: geen wijzigingen kruisten elkaar. Volgende stap: test het.",
+"Both versions are in some file(s): open them in Code, keep one of each, then keep this version.": "Beide versies staan in sommige bestanden: open ze in Code, houd van elk er één, en bewaar dan deze versie.",
+"Take it away": "Weghalen",
+"Ideas come after the first version": "Ideeën komen na de eerste versie",
+"Keep a first version; then any idea can branch from it, and main stays as it is until you bring the idea in.": "Bewaar een eerste versie; daarna kan elk idee ervan aftakken, en main blijft zoals hij is tot je het idee binnenbrengt.",
+"＋ New idea from here": "＋ Nieuw idee vanaf hier",
+"Open it in Code": "Openen in Code",
+"No releases yet": "Nog geen releases",
+"Keep a first version, test it, and make its packages: they are kept here with the version they came from, one row for each device.": "Bewaar een eerste versie, test die en maak de pakketten: ze worden hier bewaard bij de versie waar ze vandaan komen, één rij per apparaat.",
+"Reading the releases…": "De releases lezen…",
+"Make the missing ones": "De ontbrekende maken",
+"Mark the version kept now as a release": "De nu bewaarde versie als release markeren",
+"Mark a release": "Een release markeren",
+"A name for this version, as a release: v1, 6.0, autumn.": "Een naam voor deze versie, als release: v1, 6.0, herfst.",
+"Runs happen in Ingenium's Mac and Windows apps: this copy of Ingenium cannot start programs on this device.": "Uitvoeringen gebeuren in de Mac- en Windows-apps van Ingenium: deze kopie van Ingenium kan geen programma’s starten op dit apparaat.",
+"Runs happen in Ingenium's Mac and Windows apps: this copy of Ingenium cannot start programs on this device. Pair one of your computers under Machines, Add a machine, and this device sends its runs there. Your workflows are under Workflows, to read here.": "Uitvoeringen gebeuren in de Mac- en Windows-apps van Ingenium: deze kopie van Ingenium kan geen programma’s starten op dit apparaat. Koppel een van je computers onder Machines, Een machine toevoegen, en dit apparaat stuurt zijn uitvoeringen daarheen. Je workflows staan onder Workflows, om hier te lezen.",
+"Runs happen in Ingenium's Mac and Windows apps: this copy of Ingenium cannot start programs on this device. It sends its runs to your computers below.": "Uitvoeringen gebeuren in de Mac- en Windows-apps van Ingenium: deze kopie van Ingenium kan geen programma’s starten op dit apparaat. Het stuurt zijn uitvoeringen naar je computers hieronder.",
+"Runs happen in Ingenium's Mac and Windows apps: this copy of Ingenium cannot start programs on this device. Pair one of your computers (Add a machine, below), and this device sends its runs there.": "Uitvoeringen gebeuren in de Mac- en Windows-apps van Ingenium: deze kopie van Ingenium kan geen programma’s starten op dit apparaat. Koppel een van je computers (Een machine toevoegen, hieronder), en dit apparaat stuurt zijn uitvoeringen daarheen.",
+"Runs happen on a computer": "Uitvoeringen gebeuren op een computer",
+"No workflows yet": "Nog geen workflows",
+"Keep a first version of the app; then a workflow can run on it.": "Bewaar een eerste versie van de app; daarna kan er een workflow op draaien.",
+"This device runs no workflows itself": "Dit apparaat voert zelf geen workflows uit",
+"Not paired yet": "Nog niet gekoppeld",
+"GitHub's machines": "De machines van GitHub",
+"Only on GitHub's machines": "Alleen op de machines van GitHub",
+"In a coming release: GitHub's macOS, Windows and Linux machines, with your sign-in": "In een komende release: de macOS-, Windows- en Linux-machines van GitHub, met je aanmelding",
+"Coming next": "Binnenkort",
+"The version to check": "De versie om te controleren",
+"Run the checks": "De controles uitvoeren",
+"Run them on every version kept": "Ze uitvoeren op elke bewaarde versie",
+"No runs yet": "Nog geen uitvoeringen",
+"Rules before main": "Regels vóór main",
+"Only through a pull request": "Alleen via een pull request",
+"no version goes straight into main": "geen versie gaat rechtstreeks naar main",
+"Your review first": "Eerst jouw review",
+"main waits for an approval": "main wacht op een goedkeuring",
+"The checks pass first": "Eerst slagen de controles",
+"Fabrica's checks, on the pull request's newest version": "De controles van Fabrica, op de nieuwste versie van de pull request",
+"Kept versions stay as they are": "Bewaarde versies blijven zoals ze zijn",
+"no rewriting of main's history": "geen herschrijven van de geschiedenis van main",
+"Reading the newest versions…": "De nieuwste versies lezen…",
+"its files, the parts it uses, its large files": "zijn bestanden, de onderdelen die het gebruikt, zijn grote bestanden",
+"Read it again": "Opnieuw lezen",
+"No secrets left in the code": "Geen geheimen achtergelaten in de code",
+"A secret stays in the history even when taken out of the newest version: make a new key where the old one was made, and stop the old one there.": "Een geheim blijft in de geschiedenis, ook als het uit de nieuwste versie is gehaald: maak een nieuwe sleutel waar de oude is gemaakt, en zet de oude daar stop.",
+"an AWS access key": "een AWS-toegangssleutel",
+"a GitHub token": "een GitHub-token",
+"a Slack token": "een Slack-token",
+"a Google API key": "een Google-API-sleutel",
+"a Stripe live key": "een live-sleutel van Stripe",
+"an Anthropic key": "een Anthropic-sleutel",
+"an OpenAI key": "een OpenAI-sleutel",
+"a Hugging Face token": "een Hugging Face-token",
+"a private key": "een privésleutel",
+"a password or key in an environment file": "een wachtwoord of sleutel in een omgevingsbestand",
+"no part made by others kept in it": "er zit geen door anderen gemaakt onderdeel in",
+"no licence of its own": "geen eigen licentie",
+"no part made by others kept in it; no licence of its own": "er zit geen door anderen gemaakt onderdeel in; geen eigen licentie",
+"The parts it uses, and their licences": "De onderdelen die het gebruikt, en hun licenties",
+"Large files kept whole": "Grote bestanden heel bewaard",
+"no file over 48 MB in this version": "geen bestand boven 48 MB in deze versie",
+"It could not be read": "Het kon niet worden gelezen",
+"the drive is not connected": "de schijf is niet verbonden",
+"While you were away": "Terwijl je weg was",
+"Nothing new since you looked": "Niets nieuws sinds je keek",
+"Reading its pages, scripts and styles…": "De pagina’s, scripts en stijlen lezen…",
+"Offline and in-house": "Offline en in eigen huis",
+"It would not work fully with no connection. Keep these files inside the app instead.": "Hij zou zonder verbinding niet volledig werken. Bewaar deze bestanden liever in de app.",
+"What this version would load or call from outside itself, read on this computer.": "Wat deze versie van buiten zichzelf zou laden of aanroepen, gelezen op deze computer.",
+"Keep the notes": "De notities bewaren",
+"Draft with my model": "Opstellen met mijn model",
+"Draft them in Ask your model, Release notes, then paste them here.": "Stel ze op in Vraag je model, Releasenotities, en plak ze dan hier.",
+"No insights yet": "Nog geen inzichten",
+"Keep a first version, and what the app holds and how it grows shows here.": "Bewaar een eerste versie, dan verschijnt hier wat de app bevat en hoe hij groeit.",
+"Counting…": "Tellen…",
+"versions kept": "bewaarde versies",
+"idea": "idee",
+"ideas": "ideeën",
+"release": "release",
+"releases": "releases",
+"files now": "bestanden nu",
+"1 closed issues": "1 gesloten issue",
+"run of the checks": "uitvoering van de controles",
+"runs of the checks": "uitvoeringen van de controles",
+"Versions kept each week": "Bewaarde versies per week",
+"the last 16 weeks": "de laatste 16 weken",
+"Show as bars": "Als staven tonen",
+"Show as a table": "Als tabel tonen",
+"The week of": "De week van",
+"Contributors": "Bijdragers",
+"Languages": "Talen",
+"No text files to count.": "Geen tekstbestanden om te tellen.",
+"Lines added and taken away": "Regels toegevoegd en weggehaald",
+"Counted when you ask: each of the last 20 versions is read against the one before it.": "Geteld wanneer je erom vraagt: elk van de laatste 20 versies wordt vergeleken met de vorige.",
+"Count the lines": "De regels tellen",
+"Reading the last 20 versions, line by line…": "De laatste 20 versies regel voor regel lezen…",
+"Its description": "De beschrijving",
+"What it is, in one line": "Wat het is, in één regel",
+"Its website": "De website",
+"Where it lives on the web, if anywhere.": "Waar hij op het web staat, als dat zo is.",
+"Its topics": "De onderwerpen",
+"Words to find it by, separated by commas.": "Woorden om hem mee te vinden, gescheiden door komma’s.",
+"A website begins with https://": "Een website begint met https://",
+"A star": "Een ster",
+"A starred app stands first in Your apps.": "Een app met een ster staat bovenaan in Je apps.",
+"☆ Star": "☆ Ster",
+"★ Starred": "★ Met ster",
+"The star is taken away.": "De ster is weggehaald.",
+"Where pull requests go by default, and where a version that says “fixes #3” closes issue 3.": "Waar pull requests standaard heen gaan, en waar een versie die ‘fixes #3’ zegt issue 3 sluit.",
+"The label's name": "De naam van het label",
+"What it means": "Wat het betekent",
+"The colour of bug": "De kleur van bug",
+"What bug means": "Wat bug betekent",
+"The colour of enhancement": "De kleur van enhancement",
+"What enhancement means": "Wat enhancement betekent",
+"The colour of documentation": "De kleur van documentation",
+"What documentation means": "Wat documentation betekent",
+"The colour of question": "De kleur van question",
+"What question means": "Wat question betekent",
+"The colour of idea": "De kleur van idea",
+"What idea means": "Wat idea betekent",
+"It is taken off every issue that has it.": "Het wordt van elke issue gehaald die het heeft.",
+"＋ New label": "＋ Nieuw label",
+"A new label": "Een nieuw label",
+"Its name: urgent, design, later…": "De naam: dringend, ontwerp, later…",
+"Put back the first five": "De eerste vijf terugzetten",
+"A new app with this one's whole history: every version, idea and release, to take in another direction. This app is not touched. Changes not kept yet stay here.": "Een nieuwe app met de hele geschiedenis van deze: elke versie, elk idee en elke release, om een andere kant op te gaan. Deze app wordt niet aangeraakt. Wijzigingen die nog niet zijn bewaard, blijven hier.",
+"Keep a first version first.": "Bewaar eerst een eerste versie.",
+"The new app's name.": "De naam van de nieuwe app.",
+"Use as a template": "Als sjabloon gebruiken",
+"A new app that starts from this one's files as they are in the version kept now, with a fresh history of its own.": "Een nieuwe app die begint met de bestanden van deze zoals ze in de nu bewaarde versie staan, met een eigen, nieuwe geschiedenis.",
+"Issues and pages, in one file": "Issues en pagina’s, in één bestand",
+"The issues, pull requests, wiki, board, runs and labels of every app in Fabrica, in one file to keep, or to bring to another device. The apps themselves are saved apart, as A folder for git under Test and ship; on another device each app's notes find it by its name.": "De issues, pull requests, wiki, het bord, de uitvoeringen en labels van elke app in Fabrica, in één bestand om te bewaren of naar een ander apparaat mee te nemen. De apps zelf worden apart bewaard, als Een map voor git onder Testen en uitbrengen; op een ander apparaat vinden de notities van elke app die terug aan de naam.",
+"Save a copy": "Een kopie bewaren",
+"Bring a copy back": "Een kopie terugzetten",
+"A copy of Fabrica's issues and pages to bring back": "Een kopie van de issues en pagina’s van Fabrica om terug te zetten",
+"that is not a backup of Fabrica's issues and pages": "dat is geen back-up van de issues en pagina’s van Fabrica",
+"It holds the notes of 1 app. For each of them, what the copy holds takes the place of what is here now. Apps the copy does not name are not touched.": "Hij bevat de notities van 1 app. Voor elk ervan neemt wat de kopie bevat de plaats in van wat hier nu staat. Apps die de kopie niet noemt, worden niet aangeraakt.",
+"Bring them back": "Terugzetten",
+"To rename this app, or to remove it from Fabrica, use ⋯ beside its name above.": "Gebruik ⋯ naast de naam hierboven om deze app een andere naam te geven, of hem uit Fabrica te halen.",
+"After a first version": "Na een eerste versie",
+"After its test": "Na de test",
+"Made": "Gemaakt",
+"Signed": "Ondertekend",
+"Scrambled": "Versleuteld",
+"Chosen: made with the others you chose. Press to leave it out.": "Gekozen: gemaakt met de andere die je koos. Druk om het weg te laten.",
+"Make and save": "Maken en bewaren",
+"Make and save again": "Opnieuw maken en bewaren",
+"Choose a way": "Een manier kiezen",
+"signed with this device's key": "ondertekend met de sleutel van dit apparaat",
+"signed with this device's key and with your owner key": "ondertekend met de sleutel van dit apparaat en met je eigenaarssleutel",
+"signed with a key you brought in": "ondertekend met een sleutel die je hebt binnengebracht",
+"signed with a key you brought in and with your owner key": "ondertekend met een sleutel die je hebt binnengebracht en met je eigenaarssleutel",
+"its code scrambled": "de code versleuteld",
+"Package details": "Pakketgegevens",
+"Check a package": "Een pakket controleren",
+"📦 Download as an app…": "📦 Downloaden als app…",
+"A folder for git": "Een map voor git",
+"Its files with their whole history (.git inside), zipped: any git opens it": "De bestanden met hun hele geschiedenis (.git erin), gezipt: elke git opent het",
+"The whole history in one file": "De hele geschiedenis in één bestand",
+"A git bundle: one file to keep, or to clone anywhere": "Een git bundle: één bestand om te bewaren, of overal te klonen",
+"A zip of its files": "Een zip van de bestanden",
+"Its files as they are, in one zip": "De bestanden zoals ze zijn, in één zip",
+"GitHub, only when you choose": "GitHub, alleen als jij ervoor kiest",
+"A copy there, when you want one. Nothing leaves this device until you send it yourself.": "Een kopie daar, als je er een wilt. Niets verlaat dit apparaat tot je het zelf verstuurt.",
+"Off. Everything works without it.": "Uit. Alles werkt zonder.",
+"Testing…": "Testen…",
+"Passed": "Geslaagd",
+"Faults found": "Fouten gevonden",
+"No page found": "Geen pagina gevonden",
+"Nothing to test yet": "Nog niets om te testen",
+"Keep first, then test": "Eerst bewaren, dan testen",
+"Test it again": "Opnieuw testen",
+"Fabrica's tree of versions now asks your device for its power-saving graphics chip when it draws its diamonds and glass beads, as every other 3D drawing in Ingenium already does. They look just as before. On a computer with two graphics chips, this can let the larger chip rest, for less heat, quieter fans and a longer battery.": "De boom van versies in Fabrica vraagt je apparaat nu om zijn zuinige grafische chip wanneer hij zijn diamanten en glazen kralen tekent, zoals elke andere 3D-tekening in Ingenium al doet. Ze zien er net zo uit als voorheen. Op een computer met twee grafische chips kan de grotere chip zo rusten, voor minder warmte, stillere ventilatoren en een batterij die langer meegaat.",
+"Most of Fabrica now reads in your language. This covers its map and lessons, its glossary and the captions of its learning mode. It also covers the Plans room, with its issues, pull requests, board and wiki, and the other rooms, from Code and Compare to Releases, Runs, Checks and Settings. Where a lesson names a part of GitHub, that part keeps the name GitHub gives it.": "Het grootste deel van Fabrica is nu in je taal te lezen. Dat omvat de kaart en de lessen, de woordenlijst en de bijschriften van de leermodus. Het omvat ook de ruimte Plannen, met de issues, pull requests, het bord en de wiki, en de andere ruimtes, van Code en Vergelijken tot Releases, Uitvoeringen, Controles en Instellingen. Waar een les een deel van GitHub noemt, houdt dat deel de naam die GitHub het geeft.",
+"A folder's GitHub card and Scriba's list of languages in Settings now read in your language.": "De GitHub-kaart van een map en de talenlijst van Scriba in Instellingen zijn nu in je taal te lezen.",
+"Your app library carries Phaistos 3.95, whose Settings has a new card, Your pages, ready for the day Vesta, Memoria, Ingenia and Adamas are sold (nothing is sold yet), and Clavis 217, whose language list offers English (UK) and English (US), and whose volume cards on Home wear the aubergine of its Night panels by Night.": "Je app-bibliotheek bevat Phaistos 3.95, waarvan Instellingen een nieuwe kaart heeft, Je pagina’s, klaar voor de dag dat Vesta, Memoria, Ingenia en Adamas worden verkocht (er wordt nog niets verkocht), en Clavis 217, waarvan de talenlijst English (UK) en English (US) biedt, en waarvan de kaarten van de banden op Home ’s nachts de aubergine van zijn nachtpanelen dragen."
 },
 "g": {
 "Status: {1}. The app needs its engine once before models can run.": "Status: {1}. De app heeft zijn engine één keer nodig voordat modellen kunnen draaien.",
@@ -6604,7 +7254,9 @@
 "{1} your password and your ten words. One more, kept somewhere else, makes being locked out very unlikely.": "{1} je wachtwoord en je tien woorden. Nog een, ergens anders bewaard, maakt buitengesloten raken heel onwaarschijnlijk.",
 "Used {n} facts Ingenium knows: {1}": "{n} feiten gebruikt die Ingenium kent: {1}",
 "Used {n} fact Ingenium knows: {1}": "{n} feit gebruikt dat Ingenium kent: {1}",
-"A model you made in Ollama keeps its instructions in its Modelfile. In a terminal, {1} followed by the model's name prints it. Paste it here: its instructions become a way of working, which any conversation can switch on with the + key, and a folder can carry.": "Een model dat je in Ollama maakte, bewaart zijn instructies in zijn Modelfile. In een terminal toont {1} gevolgd door de naam van het model het. Plak het hier: de instructies worden een werkwijze, die elk gesprek met de +-knop kan aanzetten en die een map kan meedragen."
+"A model you made in Ollama keeps its instructions in its Modelfile. In a terminal, {1} followed by the model's name prints it. Paste it here: its instructions become a way of working, which any conversation can switch on with the + key, and a folder can carry.": "Een model dat je in Ollama maakte, bewaart zijn instructies in zijn Modelfile. In een terminal toont {1} gevolgd door de naam van het model het. Plak het hier: de instructies worden een werkwijze, die elk gesprek met de +-knop kan aanzetten en die een map kan meedragen.",
+"GitHub calls it {1}": "GitHub noemt het {1}",
+"Point at the tree to still it; {1} to see what it changed, in the panels below.": "Wijs de boom aan om hem stil te zetten; {1} om te zien wat ze veranderde, in de panelen hieronder."
 },
 "p": [
 [
@@ -10186,6 +10838,886 @@
 [
 "{n} new",
 "{n} nieuw"
+],
+[
+"GitHub's limit of requests without a token is reached for this hour; it opens again at {t}. A token (Chat, the + key, Add from GitHub) raises the limit.",
+"GitHubs limiet voor verzoeken zonder token is voor dit uur bereikt; die begint om {t} opnieuw. Een token (Chat, de knop +, Toevoegen vanuit GitHub) verhoogt de limiet."
+],
+[
+"GitHub refused to show {w} to this device.",
+"GitHub weigerde {w} aan dit apparaat te tonen."
+],
+[
+"{w} was not found on GitHub. Check the link; if it is private, add a token (Chat, the + key, Add from GitHub) and try again.",
+"{w} is niet gevonden op GitHub. Controleer de link; als die privé is, voeg dan een token toe (Chat, de knop +, Toevoegen vanuit GitHub) en probeer het opnieuw."
+],
+[
+"GitHub answered with an error ({#}).",
+"GitHub antwoordde met een fout ({#})."
+],
+[
+"Asking GitHub for {w}…",
+"{w} opvragen bij GitHub…"
+],
+[
+"Reading its files: {#1} of {#2}…",
+"De bestanden lezen: {#1} van {#2}…"
+],
+[
+"Reading its issues: {#} so far…",
+"De issues lezen: {#} tot nu toe…"
+],
+[
+"Reading the comments: {#} so far…",
+"De opmerkingen lezen: {#} tot nu toe…"
+],
+[
+"{w1} is in the folder {w2}: its README, {#1} files and {#2} issues ({#3} open).",
+"{w1} staat in de map {w2}: de README, {#1} bestanden en {#2} issues ({#3} open)."
+],
+[
+"{w} is up to date: {#1} files and {#2} issues ({#3} open).",
+"{w} is bijgewerkt: {#1} bestanden en {#2} issues ({#3} open)."
+],
+[
+"{w1} is in the folder {w2}: its README, {#1} files and {#2} issue ({#3} open).",
+"{w1} staat in de map {w2}: de README, {#1} bestanden en {#2} issue ({#3} open)."
+],
+[
+"{w} is up to date: {#1} files and {#2} issue ({#3} open).",
+"{w} is bijgewerkt: {#1} bestanden en {#2} issue ({#3} open)."
+],
+[
+"{w1} is in the folder {w2}: its README, {#1} file and {#2} issues ({#3} open).",
+"{w1} staat in de map {w2}: de README, {#1} bestand en {#2} issues ({#3} open)."
+],
+[
+"{w} is up to date: {#1} file and {#2} issues ({#3} open).",
+"{w} is bijgewerkt: {#1} bestand en {#2} issues ({#3} open)."
+],
+[
+"{w1} is in the folder {w2}: its README, {#1} file and {#2} issue ({#3} open).",
+"{w1} staat in de map {w2}: de README, {#1} bestand en {#2} issue ({#3} open)."
+],
+[
+"{w} is up to date: {#1} file and {#2} issue ({#3} open).",
+"{w} is bijgewerkt: {#1} bestand en {#2} issue ({#3} open)."
+],
+[
+"{w1} goes with your next message, in a new conversation in {w2}.",
+"{w1} gaat mee met je volgende bericht, in een nieuw gesprek in {w2}."
+],
+[
+"It could not be added: {w}",
+"Het kon niet worden toegevoegd: {w}"
+],
+[
+"{w1} was taken out of {w2}.",
+"{w1} is uit {w2} gehaald."
+],
+[
+"Take {w1} out of {w2}? Its README, files and issues kept here go; the repository on GitHub is not touched.",
+"{w1} uit {w2} halen? De README, de bestanden en de issues die hier bewaard zijn, gaan weg; de repository op GitHub blijft onaangeroerd."
+],
+[
+"GitHub repository: {w}",
+"GitHub-repository: {w}"
+],
+[
+"{w1} Branch {w2}, brought in {d}, private. Its README goes with every conversation in this folder; a file or an issue goes with a conversation when you use it.",
+"{w1} Branch {w2}, privérepository binnengehaald op {d}. De README gaat mee met elk gesprek in deze map; bestanden en issues gaan mee met een gesprek als je ze gebruikt."
+],
+[
+"{w1} Branch {w2}, brought in {d}. Its README goes with every conversation in this folder; a file or an issue goes with a conversation when you use it.",
+"{w1} Branch {w2}, repository binnengehaald op {d}. De README gaat mee met elk gesprek in deze map; bestanden en issues gaan mee met een gesprek als je ze gebruikt."
+],
+[
+"Branch {w}, brought in {d}, private. Its README goes with every conversation in this folder; a file or an issue goes with a conversation when you use it.",
+"Branch {w}, privérepository binnengehaald op {d}. De README gaat mee met elk gesprek in deze map; bestanden en issues gaan mee met een gesprek als je ze gebruikt."
+],
+[
+"Branch {w}, brought in {d}. Its README goes with every conversation in this folder; a file or an issue goes with a conversation when you use it.",
+"Branch {w}, repository binnengehaald op {d}. De README gaat mee met elk gesprek in deze map; bestanden en issues gaan mee met een gesprek als je ze gebruikt."
+],
+[
+"Files ({#})",
+"Bestanden ({#})"
+],
+[
+"Issues ({#})",
+"Issues ({#})"
+],
+[
+"Left out: {r}. GitHub gave only part of a very large file list. Only the first 5,000 issues or 10,000 comments were read.",
+"Weggelaten: {r}. GitHub gaf maar een deel van een zeer lange lijst met bestanden. Alleen de eerste 5.000 issues of 10.000 opmerkingen zijn gelezen."
+],
+[
+"Left out: {r}. GitHub gave only part of a very large file list.",
+"Weggelaten: {r}. GitHub gaf maar een deel van een zeer lange lijst met bestanden."
+],
+[
+"Left out: {r}. Only the first 5,000 issues or 10,000 comments were read.",
+"Weggelaten: {r}. Alleen de eerste 5.000 issues of 10.000 opmerkingen zijn gelezen."
+],
+[
+"Left out: {r}.",
+"Weggelaten: {r}."
+],
+[
+"{#} not text (pictures, archives and the like)",
+"{#} geen tekst (afbeeldingen, archieven en dergelijke)"
+],
+[
+"{#} over 1 MB",
+"{#} groter dan 1 MB"
+],
+[
+"{#} beyond 3,000 files or 25 MB of text",
+"{#} boven 3.000 bestanden of 25 MB tekst"
+],
+[
+"{#} GitHub did not give",
+"{#} die GitHub niet gaf"
+],
+[
+"Find a file in {w}",
+"Een bestand zoeken in {w}"
+],
+[
+"{#} more: type a few letters of a name to find them.",
+"Nog {#}: typ een paar letters van een naam om ze te vinden."
+],
+[
+"{#} comment",
+"{#} opmerking"
+],
+[
+"{#} comments",
+"{#} opmerkingen"
+],
+[
+"None of these. ({#} pull request was left out.)",
+"Geen issues van deze soort. ({#} pull request is weggelaten.)"
+],
+[
+"None of these. ({#} pull requests were left out.)",
+"Geen issues van deze soort. ({#} pull requests zijn weggelaten.)"
+],
+[
+"This repository has no issues. ({#} pull request was left out.)",
+"Deze repository heeft geen issues. ({#} pull request is weggelaten.)"
+],
+[
+"This repository has no issues. ({#} pull requests were left out.)",
+"Deze repository heeft geen issues. ({#} pull requests zijn weggelaten.)"
+],
+[
+"You agreed to these terms (Version {#}, {d1}) on {d2} at {t}. Kept on this device only.",
+"Je bent op {d2} om {t} akkoord gegaan met deze voorwaarden (Versie {#}, {d1}). Alleen op dit apparaat bewaard."
+],
+[
+"{n} file changed since the last version. Keeping it makes a point you can always come back to.",
+"{n} bestand gewijzigd sinds de laatste versie. De wijziging bewaren maakt een punt waar je altijd naar terug kunt."
+],
+[
+"{n} files changed since the last version. Keeping it makes a point you can always come back to.",
+"{n} bestanden gewijzigd sinds de laatste versie. De wijziging bewaren maakt een punt waar je altijd naar terug kunt."
+],
+[
+"{n} change not kept yet",
+"{n} wijziging nog niet bewaard"
+],
+[
+"{n} changes not kept yet",
+"{n} wijzigingen nog niet bewaard"
+],
+[
+"{n} change not kept yet.",
+"{n} wijziging nog niet bewaard."
+],
+[
+"{n} changes not kept yet.",
+"{n} wijzigingen nog niet bewaard."
+],
+[
+"{n} run failed",
+"{n} uitvoering mislukt"
+],
+[
+"{n} runs failed",
+"{n} uitvoeringen mislukt"
+],
+[
+"{n} run failed.",
+"{n} uitvoering mislukt."
+],
+[
+"{n} runs failed.",
+"{n} uitvoeringen mislukt."
+],
+[
+"{n1} open issue and {n2} open pull request",
+"{n1} open issue en {n2} open pull request"
+],
+[
+"{n1} open issue and {n2} open pull requests",
+"{n1} open issue en {n2} open pull requests"
+],
+[
+"{n1} open issues and {n2} open pull request",
+"{n1} open issues en {n2} open pull request"
+],
+[
+"{n1} open issues and {n2} open pull requests",
+"{n1} open issues en {n2} open pull requests"
+],
+[
+"A lesson: {s}",
+"Een les: {s}"
+],
+[
+"GitHub: {w} · {s}",
+"GitHub: {w} · {s}"
+],
+[
+"The tree of {w}'s versions",
+"De boom van versies van {w}"
+],
+[
+"{n} version",
+"{n} versie"
+],
+[
+"{n} versions",
+"{n} versies"
+],
+[
+"{n} version.",
+"{n} versie."
+],
+[
+"{n} versions.",
+"{n} versies."
+],
+[
+"{n} idea",
+"{n} idee"
+],
+[
+"{n} ideas",
+"{n} ideeën"
+],
+[
+"{n} idea.",
+"{n} idee."
+],
+[
+"{n} ideas.",
+"{n} ideeën."
+],
+[
+"{n} release",
+"{n} release"
+],
+[
+"{n} releases",
+"{n} releases"
+],
+[
+"{n} release.",
+"{n} release."
+],
+[
+"{n} releases.",
+"{n} releases."
+],
+[
+"{#} and more versions",
+"{#} versies en meer"
+],
+[
+"{#} and more versions.",
+"{#} versies en meer."
+],
+[
+"{n} kept here",
+"{n} hier bewaard"
+],
+[
+"{w}'s logo. Press it for fun.",
+"Het logo van {w}. Druk erop voor de lol."
+],
+[
+"{w}: press me",
+"{w}: druk op mij"
+],
+[
+"This is the room's main key: {w}.",
+"Dit is de hoofdknop van de ruimte: {w}."
+],
+[
+"{s} ✓",
+"{s} ✓"
+],
+[
+"#{#} opened Today, {t}",
+"#{#} geopend vandaag om {t}"
+],
+[
+"#{#} closed Today, {t}",
+"#{#} gesloten vandaag om {t}"
+],
+[
+"#{#} closed Today, {t} by version {w}",
+"#{#} gesloten vandaag om {t} door versie {w}"
+],
+[
+"#{#1} closed Today, {t} by pull request #{#2}",
+"#{#1} gesloten vandaag om {t} door pull request #{#2}"
+],
+[
+"You opened it Today, {t}",
+"Je opende het vandaag om {t}"
+],
+[
+"{w} opened it Today, {t}",
+"{w} opende het vandaag om {t}"
+],
+[
+"opened Today, {t}",
+"geopend vandaag om {t}"
+],
+[
+"merged Today, {t}",
+"samengevoegd vandaag om {t}"
+],
+[
+"closed Today, {t}",
+"gesloten vandaag om {t}"
+],
+[
+"#{#} · {w1} into {w2} · opened Today, {t}",
+"#{#} · {w1} naar {w2} · geopend vandaag om {t}"
+],
+[
+"#{#} · {w1} into {w2} · merged Today, {t}",
+"#{#} · {w1} naar {w2} · samengevoegd vandaag om {t}"
+],
+[
+"#{#} · {w1} into {w2} · closed Today, {t}",
+"#{#} · {w1} naar {w2} · gesloten vandaag om {t}"
+],
+[
+"Closed Today, {t} without being merged. Reopen it to merge it.",
+"Gesloten vandaag om {t} zonder samengevoegd te zijn. Heropen hem om hem samen te voegen."
+],
+[
+"#{#} opened Yesterday, {t}",
+"#{#} geopend gisteren om {t}"
+],
+[
+"#{#} closed Yesterday, {t}",
+"#{#} gesloten gisteren om {t}"
+],
+[
+"#{#} closed Yesterday, {t} by version {w}",
+"#{#} gesloten gisteren om {t} door versie {w}"
+],
+[
+"#{#1} closed Yesterday, {t} by pull request #{#2}",
+"#{#1} gesloten gisteren om {t} door pull request #{#2}"
+],
+[
+"You opened it Yesterday, {t}",
+"Je opende het gisteren om {t}"
+],
+[
+"{w} opened it Yesterday, {t}",
+"{w} opende het gisteren om {t}"
+],
+[
+"opened Yesterday, {t}",
+"geopend gisteren om {t}"
+],
+[
+"merged Yesterday, {t}",
+"samengevoegd gisteren om {t}"
+],
+[
+"closed Yesterday, {t}",
+"gesloten gisteren om {t}"
+],
+[
+"#{#} · {w1} into {w2} · opened Yesterday, {t}",
+"#{#} · {w1} naar {w2} · geopend gisteren om {t}"
+],
+[
+"#{#} · {w1} into {w2} · merged Yesterday, {t}",
+"#{#} · {w1} naar {w2} · samengevoegd gisteren om {t}"
+],
+[
+"#{#} · {w1} into {w2} · closed Yesterday, {t}",
+"#{#} · {w1} naar {w2} · gesloten gisteren om {t}"
+],
+[
+"Closed Yesterday, {t} without being merged. Reopen it to merge it.",
+"Gesloten gisteren om {t} zonder samengevoegd te zijn. Heropen hem om hem samen te voegen."
+],
+[
+"#{#} opened {d}, {t}",
+"#{#} geopend op {d} om {t}"
+],
+[
+"#{#} closed {d}, {t}",
+"#{#} gesloten op {d} om {t}"
+],
+[
+"#{#} closed {d}, {t} by version {w}",
+"#{#} gesloten op {d} om {t} door versie {w}"
+],
+[
+"#{#1} closed {d}, {t} by pull request #{#2}",
+"#{#1} gesloten op {d} om {t} door pull request #{#2}"
+],
+[
+"You opened it {d}, {t}",
+"Je opende het op {d} om {t}"
+],
+[
+"{w} opened it {d}, {t}",
+"{w} opende het op {d} om {t}"
+],
+[
+"opened {d}, {t}",
+"geopend op {d} om {t}"
+],
+[
+"merged {d}, {t}",
+"samengevoegd op {d} om {t}"
+],
+[
+"closed {d}, {t}",
+"gesloten op {d} om {t}"
+],
+[
+"#{#} · {w1} into {w2} · opened {d}, {t}",
+"#{#} · {w1} naar {w2} · geopend op {d} om {t}"
+],
+[
+"#{#} · {w1} into {w2} · merged {d}, {t}",
+"#{#} · {w1} naar {w2} · samengevoegd op {d} om {t}"
+],
+[
+"#{#} · {w1} into {w2} · closed {d}, {t}",
+"#{#} · {w1} naar {w2} · gesloten op {d} om {t}"
+],
+[
+"Closed {d}, {t} without being merged. Reopen it to merge it.",
+"Gesloten op {d} om {t} zonder samengevoegd te zijn. Heropen hem om hem samen te voegen."
+],
+[
+"Today, {t}",
+"Vandaag, {t}"
+],
+[
+"Yesterday, {t}",
+"Gisteren, {t}"
+],
+[
+"Issue {#}, open: {w}",
+"Issue {#}, open: {w}"
+],
+[
+"Issue {#}, closed: {w}",
+"Issue {#}, gesloten: {w}"
+],
+[
+"Pull request {#}, open: {w}",
+"Pull request {#}, open: {w}"
+],
+[
+"Pull request {#}, merged: {w}",
+"Pull request {#}, samengevoegd: {w}"
+],
+[
+"Pull request {#}, closed: {w}",
+"Pull request {#}, gesloten: {w}"
+],
+[
+"Issue #{#} is open.",
+"Issue #{#} is geopend."
+],
+[
+"Delete issue #{#}?",
+"Issue #{#} verwijderen?"
+],
+[
+"Issue #{#} is closed.",
+"Issue #{#} is gesloten."
+],
+[
+"Issue #{#} is closed, with your comment.",
+"Issue #{#} is gesloten, met je opmerking."
+],
+[
+"Issue #{#} is open again.",
+"Issue #{#} is weer geopend."
+],
+[
+"Issue #{#} is deleted.",
+"Issue #{#} is verwijderd."
+],
+[
+"The title of #{#}",
+"De titel van #{#}"
+],
+[
+"The labels of #{#}",
+"De labels van #{#}"
+],
+[
+"Labels given: {w}",
+"Labels toegekend: {w}"
+],
+[
+"Labels given: {w1}; taken away: {w2}",
+"Labels toegekend: {w1}; weggehaald: {w2}"
+],
+[
+"taken away: {w}",
+"weggehaald: {w}"
+],
+[
+"The title was “{w}”",
+"De titel was ‘{w}’"
+],
+[
+"{n} comments",
+"{n} opmerkingen"
+],
+[
+"There is already a milestone called “{w}”.",
+"Er is al een mijlpaal die ‘{w}’ heet."
+],
+[
+"Added to the milestone “{w}”",
+"Toegevoegd aan de mijlpaal ‘{w}’"
+],
+[
+"Taken out of the milestone “{w}”",
+"Uit de mijlpaal ‘{w}’ gehaald"
+],
+[
+"Moved from the milestone “{w1}” to “{w2}”",
+"Verplaatst van de mijlpaal ‘{w1}’ naar ‘{w2}’"
+],
+[
+"Start a new idea in Ideas, keep a version on it, and come back: it can then ask to be brought into {w}.",
+"Begin een nieuw idee in Ideeën, bewaar er een versie op en kom terug: dan kan het vragen om in {w} gebracht te worden."
+],
+[
+"Nothing to bring in: {w1} already has every version of {w2}.",
+"Niets om binnen te brengen: {w1} heeft al elke versie van {w2}."
+],
+[
+"Pull request #{#} already asks for this.",
+"Pull request #{#} vraagt hier al om."
+],
+[
+"Pull request #{#} is open.",
+"Pull request #{#} is geopend."
+],
+[
+"Its versions are in {w}.",
+"De versies zitten in {w}."
+],
+[
+"What {w1} changed since it parted from {w2} (at version {w3}). Press a file to see it line by line.",
+"Wat {w1} veranderde sinds het zich afsplitste van {w2} (bij versie {w3}). Druk op een bestand om het regel voor regel te zien."
+],
+[
+"Pull request #{#} is closed. Its idea stays in Ideas.",
+"Pull request #{#} is gesloten. Het idee blijft in Ideeën."
+],
+[
+"The idea “{w}” is no longer here.",
+"Het idee ‘{w}’ is er niet meer."
+],
+[
+"Nothing in {w} crossed these changes: they come in cleanly.",
+"Niets in {w} kruiste deze wijzigingen: ze komen er netjes in."
+],
+[
+"{w1} has every version of {w2}.",
+"{w1} heeft elke versie van {w2}."
+],
+[
+"Delete the idea “{w}”",
+"Het idee ‘{w}’ verwijderen"
+],
+[
+"You are working on “{w1}”: switch to {w2} in Ideas first.",
+"Je werkt aan ‘{w1}’: schakel eerst over naar {w2} in Ideeën."
+],
+[
+"The idea “{w1}” is deleted. Its versions stay in {w2}.",
+"Het idee ‘{w1}’ is verwijderd. De versies blijven in {w2}."
+],
+[
+"“{w}” is back in Ideas.",
+"‘{w}’ staat weer in Ideeën."
+],
+[
+"The idea “{w}” was deleted",
+"Het idee ‘{w}’ is verwijderd"
+],
+[
+"Moved to {s}.",
+"Verplaatst naar {s}."
+],
+[
+"Add {n}",
+"{n} toevoegen"
+],
+[
+"Delete the page “{w}”?",
+"De pagina ‘{w}’ verwijderen?"
+],
+[
+"Editing “{w}”",
+"‘{w}’ bewerken"
+],
+[
+"Writing “{w}”",
+"‘{w}’ schrijven"
+],
+[
+"There is a page called “{w}” already.",
+"Er is al een pagina die ‘{w}’ heet."
+],
+[
+"“{w}” is saved.",
+"De pagina ‘{w}’ is bewaard."
+],
+[
+"The history of “{w}”",
+"De geschiedenis van ‘{w}’"
+],
+[
+"{w} (working here)",
+"{w} (hier werk je)"
+],
+[
+"“{w}” is not in this version",
+"‘{w}’ staat niet in deze versie"
+],
+[
+"Editing is for the idea you are working on, {w}: choose it above, or switch to this one in Ideas.",
+"Bewerken gebeurt op het idee waaraan je werkt, {w}: kies het hierboven, of schakel over naar dit idee in Ideeën."
+],
+[
+"You can edit the files of {w} only",
+"Je kunt alleen de bestanden van {w} bewerken"
+],
+[
+"In every file of {w} as it is now. Nothing changes until you press Replace; then each change waits under Changes, where any part can be put back.",
+"In elk bestand van {w} zoals het nu is. Er verandert niets tot je op Vervangen drukt; dan wacht elke wijziging onder Wijzigingen, waar elk deel kan worden teruggezet."
+],
+[
+"Part {n} is put back as it was in the version kept. The other changes stay.",
+"Deel {n} is teruggezet zoals het in de bewaarde versie was. De andere wijzigingen blijven."
+],
+[
+"Setting the start and {w} side by side…",
+"Het begin en {w} naast elkaar zetten…"
+],
+[
+"Setting {w1} and {w2} side by side…",
+"{w1} en {w2} naast elkaar zetten…"
+],
+[
+"1 version from the start to {w}",
+"1 versie van het begin tot {w}"
+],
+[
+"{n} versions from the start to {w}",
+"{n} versies van het begin tot {w}"
+],
+[
+"1 version from {w1} to {w2}",
+"1 versie van {w1} tot {w2}"
+],
+[
+"{n} versions from {w1} to {w2}",
+"{n} versies van {w1} tot {w2}"
+],
+[
+"{n} files changed",
+"{n} bestanden gewijzigd"
+],
+[
+"Where {w} ships from. Every package is made from here.",
+"Vanwaar {w} wordt uitgebracht. Elk pakket wordt hiervandaan gemaakt."
+],
+[
+"Now working on “{w}”. Your files follow it.",
+"Je werkt nu aan ‘{w}’. Je bestanden volgen het."
+],
+[
+"main already has everything from “{w}”.",
+"main heeft al alles uit ‘{w}’."
+],
+[
+"Both versions are in {n} file(s): open them in Code, keep one of each, then keep this version.",
+"Beide versies staan in {n} bestand(en): open ze in Code, houd van elk er één, en bewaar dan deze versie."
+],
+[
+"Saved: {w1}, {w2}. Any git clones it.",
+"Bewaard: {w1}, {w2}. Elke git kan het klonen."
+],
+[
+"Saved: {w1}, {w2}.",
+"Bewaard: {w1}, {w2}."
+],
+[
+"Release {w} marked.",
+"Release {w} gemarkeerd."
+],
+[
+"What must be true before anything joins {w}. Fabrica holds to them on this computer; a program other than Fabrica that writes to the repository is not held by them.",
+"Wat waar moet zijn voordat iets bij {w} komt. Fabrica houdt zich er op deze computer aan; een ander programma dan Fabrica dat naar de repository schrijft, is er niet aan gebonden."
+],
+[
+"Rules before main: everything {w} waits for is here.",
+"Regels vóór main: alles waarop {w} wacht, staat hier."
+],
+[
+"{n} left in the code",
+"{n} achtergelaten in de code"
+],
+[
+"Fabrica could not name the licence of: {w}",
+"Fabrica kon de licentie niet noemen van: {w}"
+],
+[
+"{n} new while you were away",
+"{n} nieuw terwijl je weg was"
+],
+[
+"nothing loaded or called from outside the app, in {n} files read",
+"niets geladen of aangeroepen van buiten de app, in {n} gelezen bestanden"
+],
+[
+"Release notes for {w}",
+"Releasenotities voor {w}"
+],
+[
+"over {n}",
+"meer dan {n}"
+],
+[
+"files now · {w}",
+"bestanden nu · {w}"
+],
+[
+"{n} open",
+"{n} open"
+],
+[
+"{n} closed issues",
+"{n} gesloten issues"
+],
+[
+"{n1} merged · {n2} closed pull requests",
+"{n1} samengevoegd · {n2} gesloten pull requests"
+],
+[
+"the last 16 weeks · {n}",
+"de laatste 16 weken · {n}"
+],
+[
+"The week of {d}",
+"De week van {d}"
+],
+[
+"1 version · since {d}",
+"1 versie · sinds {d}"
+],
+[
+"{n} versions · since {d}",
+"{n} versies · sinds {d}"
+],
+[
+"Other ({w})",
+"Overig ({w})"
+],
+[
+"{w} is starred: it stands first in Your apps.",
+"{w} heeft een ster: hij staat bovenaan in Je apps."
+],
+[
+"Forked from {w}",
+"Fork van {w}"
+],
+[
+"Made from the template {w}",
+"Gemaakt van het sjabloon {w}"
+],
+[
+"{w} is the main idea.",
+"{w} is het hoofdidee."
+],
+[
+"There is a label called “{w}” already.",
+"Er is al een label dat ‘{w}’ heet."
+],
+[
+"The label “{w}” is kept.",
+"Het label ‘{w}’ is bewaard."
+],
+[
+"Remove the label “{w}”?",
+"Het label ‘{w}’ verwijderen?"
+],
+[
+"{w1} is here, with the whole history of {w2}.",
+"{w1} is er, met de hele geschiedenis van {w2}."
+],
+[
+"A new app from {w}",
+"Een nieuwe app van {w}"
+],
+[
+"{w1} is here, made from {w2}.",
+"{w1} is er, gemaakt van {w2}."
+],
+[
+"Bring back the issues and pages in “{w}”?",
+"De issues en pagina’s in ‘{w}’ terugzetten?"
+],
+[
+"It holds the notes of {n} apps. For each of them, what the copy holds takes the place of what is here now. Apps the copy does not name are not touched.",
+"Hij bevat de notities van {n} apps. Voor elk ervan neemt wat de kopie bevat de plaats in van wat hier nu staat. Apps die de kopie niet noemt, worden niet aangeraakt."
+],
+[
+"Made · {w}",
+"Gemaakt · {w}"
+],
+[
+"Make and save: {s}",
+"Maken en bewaren: {s}"
+],
+[
+"Make and save again: {s}",
+"Opnieuw maken en bewaren: {s}"
+],
+[
+"Choose a way: {s}",
+"Een manier kiezen: {s}"
+],
+[
+"Make the chosen ({n})",
+"De keuze maken ({n})"
 ]
 ]
 }
