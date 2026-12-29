@@ -479,12 +479,18 @@ function wire(){var p=pill();if(!p)return null;if(p.__r462)return p;p.__r462=1;
   return p;}
 /* the base's own keys (Enter and Space) opened Focus: here they open the sky, and nothing else hears them */
 D.addEventListener("keydown",function(e){var p=pill();if(!p||e.target!==p||(e.key!=="Enter"&&e.key!==" "))return;e.preventDefault();e.stopPropagation();toggle(p,true);},true);
+/* Ingenium 9.04: the time is painted each second while Clepsydra runs, so each part below is written only when it changes. In 9.03
+   the small sign's "hidden", its sky and the time's title were written again every second: each write is a change to the page, and
+   every watcher of the page woke for it, at rest too (the rest check counted 50 wakes in 30 seconds besides Clepsydra's own, against
+   28 in 8.99). The owner's words (28 December 2026): "Performance on every device: no heat, no fans, no battery drain, no lag". */
 function paintPill(){var p=wire();if(!p)return;var id=current(),g=p.querySelector(".isky-cg");
-  if(g){var sig=id?glyphOf(id):"";if(g.__sig!==sig){g.__sig=sig;g.innerHTML=id?svg(sig,1.9):"";}g.hidden=!id;g.setAttribute("data-sky",skyOf(id));}
+  if(g){var sig=id?glyphOf(id):"",ds=skyOf(id);if(g.__sig!==sig){g.__sig=sig;g.innerHTML=id?svg(sig,1.9):"";}
+    if(g.hidden!==!id)g.hidden=!id;if(g.getAttribute("data-sky")!==ds)g.setAttribute("data-sky",ds);}
   var t=D.getElementById("clockText"),z=zone();
   if(t&&z&&!p.hidden){var dev="";try{dev=W.supTime?W.supTime():"";}catch(e){}var cur=t.textContent||"";
-    if(dev&&cur.indexOf(dev)===0)t.textContent=hm()+cur.slice(dev.length);}
-  var r=running();p.title=r?"The time, and your focus timer. Press it for the sky and the day.":"The time. Press it for the sky and the day.";}
+    if(dev&&cur.indexOf(dev)===0){var nt=hm()+cur.slice(dev.length);if(nt!==cur)t.textContent=nt;}}
+  var r=running(),tl=r?"The time, and your focus timer. Press it for the sky and the day.":"The time. Press it for the sky and the day.";
+  if(p.getAttribute("title")!==tl)p.title=tl;}
 var _clock=W.supClock;
 if(typeof _clock==="function"&&!_clock.__r462){W.supClock=function(){var r=_clock.apply(this,arguments);try{paintPill();}catch(e){}return r;};W.supClock.__r462=1;}
 /* once a minute, on the minute; a hidden window wakes it as it comes back */

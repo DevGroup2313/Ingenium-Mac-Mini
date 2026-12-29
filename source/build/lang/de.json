@@ -7540,7 +7540,9 @@
 "The elven valley": "Das Elfental",
 "Babylon": "Babylon",
 "The lake": "Der See",
-"Velaris": "Velaris"
+"Velaris": "Velaris",
+"While Clepsydra runs, the sky's small sign beside the time and the time's title are now written only when they change, not every second. Ingenium wakes less often at rest, for less heat and a longer battery.": "Während Clepsydra läuft, werden das kleine Himmelszeichen neben der Uhrzeit und der Titel der Uhrzeit nur noch geschrieben, wenn sie sich ändern, nicht mehr jede Sekunde. Ingenium wacht in Ruhe seltener auf, für weniger Wärme und einen Akku, der länger hält.",
+"Your app library carries Phaistos 4.02. In Phaistos, pressing the time in the top bar now opens the sky and the day, and Clepsydra is one key inside it. Its Opes gains Blender's add-ons, Made in Opes and four more programs: Krita, Inkscape, FFmpeg and glTF Transform. The lake of its Quiet Screen now turns the whole way round, and its ancient cities stand in the sun by Day. Phaistos also wakes less often at rest while Clepsydra runs.": "Deine App-Bibliothek enthält Phaistos 4.02. In Phaistos öffnet ein Druck auf die Uhrzeit in der oberen Leiste jetzt den Himmel und den Tag, und Clepsydra ist eine Taste darin. Sein Opes bekommt Blenders Add-ons, In Opes gemacht und vier weitere Programme: Krita, Inkscape, FFmpeg und glTF Transform. Der See seines ruhigen Bildschirms dreht sich jetzt ganz herum, und seine alten Städte stehen bei Tag in der Sonne. Phaistos wacht außerdem in Ruhe seltener auf, während Clepsydra läuft."
 },
 "g": {
 "Status: {1}. The app needs its engine once before models can run.": "Status: {1}. Die App braucht ihre Engine einmal, bevor Modelle laufen können.",
