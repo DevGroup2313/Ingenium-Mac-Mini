@@ -787,11 +787,15 @@ function freq(){var hid={},by={},since=Date.now()-90*864e5,favd={};(DATA.hide||[
   return Object.keys(by).map(function(k){return by[k];}).sort(function(a,b){return b.n-a.n||b.at-a.at;}).slice(0,12);}
 function hideHost(host){var h=(DATA.hide||[]).slice();if(h.indexOf(host)<0)h.push(host);DATA.hide=h.slice(-200);store();paint();}
 /* the tabs open last time and not open now */
-function lastLeft(){var open={};natives().forEach(function(t){open[t.url]=1;});return (LAST||[]).filter(function(t){return t&&t.url&&!open[t.url];});}
+function lastLeft(){var open={};list.forEach(function(t){if(!t.internal||t.internal==="sleep")open[t.url]=1;});return (LAST||[]).filter(function(t){return t&&t.url&&!open[t.url];});}
 function lastBar(left){var b=mk("div","nt-last");b.appendChild(mk("span",null,T.last+": "+left.length+" "+(left.length===1?T.tab1:T.tabN)));
   var k=mk("button","wb-k wb-wide",T.reopenAll);k.type="button";k.addEventListener("click",reopenLast);b.appendChild(k);return b;}
-function reopenLast(){var left=lastLeft();LAST=[];if(!left.length){paint();return;}var first=0;
-  left.reduce(function(p,t,i){return p.then(function(){return openUrl(t.url,{active:false}).then(function(id){if(!first&&id)first=id;});});},Promise.resolve()).then(function(){if(first)showTab(first);else paint();});}
+function reopenLast(){var left=lastLeft();LAST=[];if(!left.length){paint();return;}
+  /* 9.02: each tab comes back asleep (its name and its logo), and its page is opened only when the tab is first shown: twelve opened at
+     once took 38 seconds on GitHub's Mac, each alone 1 to 7 */
+  var first=null;left.forEach(function(t){var o=addSleep(t.url,t.title);if(!first)first=o;});saveSession();if(first)showTab(first.id);else paint();}
+function addSleep(u,title){var o={id:nextNew--,internal:"sleep",url:u,title:trunc(String(title||""),160),private:false,loading:false,back:false,fwd:false,err:"",progress:0,
+  icon:ICONS[hostOf(u)]||"",zoom:1};list.push(o);return o;}
 /* 8.26: the browser's Home is a calm hall, as Clavis's is (Clavis build 169, which she chose: "I really like the new Home page look for Clavis'
    browser"; and of this one, 2 December 2026: "I have the same complaint for Phaistos' and Ingenium's web broswer's Home page and wanting a
    redesign for it, please redesign the page and give it the same treatment as the Clavis web browser home page"). The welcome first and alone
@@ -895,12 +899,12 @@ function showHistory(){if(!sec)return;VIEW="history";hideTab();paint();try{if(!V
 /* ---------- going somewhere ---------- */
 /* 8.23: an address opens in the tab it was typed in (a site's, or a New tab, which it becomes); words are searched in the search engine's own tab
    where one is carried (r429: Clavis), else on DuckDuckGo; a private tab's words go to DuckDuckGo in a private tab, which keeps nothing */
-function goTo(v){var a=asAddress(v),t=cur(),priv=!!(t&&t.private&&t.internal!=="home"&&t.internal!=="clavis");
+function goTo(v){var a=asAddress(v),t=cur(),priv=!!(t&&t.private&&t.internal!=="home"&&t.internal!=="clavis");var fb=a&&/^https:\/\//i.test(a)&&!/^[a-z][a-z0-9+.\-]*:/i.test(String(v||"").trim())?safe("http://"+String(v||"").trim()):"";
   if(!a){var q=String(v||"").trim();if(!q)return;
     if(engOk()&&!priv){var nt=t&&t.internal==="newtab"?t.id:0;engShow(q);if(nt)dropInt(nt);addr.blur();return;}
     a=searchUrl(q);}
-  if(NATIVE&&t&&!t.internal&&VIEW==="site"){a=clean(a,t.private);upsert({id:t.id,url:a,loading:true,err:""});call("tabs_load",t.id,a);saveSession();paint();addr.blur();return;}
-  openUrl(a,{private:priv,replace:t&&t.internal==="newtab"?t.id:0});addr.blur();}
+  if(NATIVE&&t&&!t.internal&&VIEW==="site"){a=clean(a,t.private);var tu=upsert({id:t.id,url:a,loading:true,err:""});tu.fb=fb;tu.fbTried=false;call("tabs_load",t.id,a);saveSession();paint();addr.blur();return;}
+  openUrl(a,{private:priv,replace:t&&t.internal==="newtab"?t.id:0,fb:fb});addr.blur();}
 /* a page opened where she is: in a site's own tab, in it; on a New tab, the New tab becomes it; elsewhere, in a new tab */
 function openHere(u){var t=cur();if(!safe(u))return;
   if(NATIVE&&t&&!t.internal&&VIEW==="site"){var c=clean(safe(u),t.private);upsert({id:t.id,url:c,loading:true,err:""});call("tabs_load",t.id,c);saveSession();paint();return;}
@@ -909,12 +913,12 @@ function openUrl(u,o){o=o||{};u=safe(u);if(!u){say(T.refused);return Promise.res
   if(!NATIVE){o.__rec=rec;return hello().then(function(ok){if(ok)return openUrl(u,o);rec.apart=true;apart(clean(u,o.private||privNext));return 0;});}
   var priv=!!o.private&&!!FEAT.private;u=clean(u,priv);
   return call("tabs_open",u,o.active!==false,priv).then(function(id){rec.t1=Date.now();rec.id=id||0;if(!id){rec.err="the tab host refused it";say(T.refused);return 0;}
-    var at=-1,r=o.replace?byId(o.replace):null;if(r&&r.internal==="newtab"){at=list.indexOf(r);list.splice(at,1);}
-    var t=upsert({id:id,url:u,loading:true,private:priv});if(at>=0){list.splice(list.indexOf(t),1);list.splice(Math.min(at,list.length),0,t);}
+    var at=-1,r=o.replace?byId(o.replace):null;if(r&&(r.internal==="newtab"||r.internal==="sleep")){at=list.indexOf(r);list.splice(at,1);}
+    var t=upsert({id:id,url:u,loading:true,private:priv});if(o.fb){t.fb=o.fb;t.fbTried=false;}if(at>=0){list.splice(list.indexOf(t),1);list.splice(Math.min(at,list.length),0,t);}
     if(o.active!==false){active=id;VIEW="site";privNext=false;call("tabs_show",id);}saveSession();paint();return id;});}
 /* where there is no tab host, the device's own browser opens it (the app's open_url, else a new window) */
 function apart(u){if(!privNext)remember({url:u,title:hostOf(u)});var a=api();if(a&&typeof a.open_url==="function"){call("open_url",u);return;}try{W.open(u,"_blank","noopener");}catch(e){}}
-function showTab(id){var t=byId(id);if(!t)return;active=id;closeFind();
+function showTab(id){var t=byId(id);if(!t)return;if(t.internal==="sleep"){if(!t.waking){t.waking=true;openUrl(t.url,{replace:t.id});}return;}active=id;closeFind();
   if(t.internal){VIEW=t.internal;privNext=t.internal==="newtab"&&!!t.private;hideTab();paint();if(t.internal==="engine")engOpen("");else setTimeout(focusAddr,30);return;}
   VIEW="site";privNext=false;call("tabs_show",id);paint();}
 function hideTab(){if(NATIVE)call("tabs_show",0);setLowered(false);}
@@ -925,14 +929,14 @@ function newTab(priv){var p=!!priv&&(NATIVE?!!FEAT.private:false);if(priv&&!p&&N
 function dropInt(id){var t=byId(id);if(!t||!t.internal||t.internal==="engine")return;list.splice(list.indexOf(t),1);if(active===id)fallback();paint();}
 function closable(t){return !!t;}   /* 8.24: the search engine's tab too */
 function closeTab(id){var t=byId(id);if(!closable(t))return;var i=list.indexOf(t);list.splice(i,1);
-  if(!t.internal&&t.url&&!t.private){shut.push({url:t.url,title:t.title});if(shut.length>25)shut.shift();}
+  if((!t.internal||t.internal==="sleep")&&t.url&&!t.private){shut.push({url:t.url,title:t.title});if(shut.length>25)shut.shift();}
   var was=active===id;
   if(was){var n=list[i]||list[i-1]||null;if(!n){fallback();}else{active=n.id;VIEW=n.internal||"site";privNext=n.internal==="newtab"&&!!n.private;}}
   var c=cur(),show=VIEW==="site"&&c&&!c.internal?c.id:0;
   if(!t.internal)call("tabs_close",id,show);else if(was&&show)call("tabs_show",show);
   if(was&&VIEW==="engine")engOpen("");
   if(t.internal==="engine"){try{if(ENG&&ENG.close)ENG.close();}catch(e){}}
-  if(!t.internal)saveSession();paint();}
+  if(!t.internal||t.internal==="sleep")saveSession();paint();}
 function reopen(){var s=shut.pop();if(s)openUrl(s.url,{});else paint();}
 function nav(what){var t=cur();if(!t||VIEW!=="site")return;call("tabs_go",t.id,what);}
 function cycle(d){if(!list.length)return;var i=list.indexOf(cur());var n=list[(i+d+list.length)%list.length];if(n)showTab(n.id);}
@@ -1044,7 +1048,7 @@ function countMark(n){var k=dayKey(),p=DATA.priv||(DATA.priv={});p[k]=(p[k]||0)+
 function cut30(){var n=0,since=Date.now()-31*864e5,p=DATA.priv||{};Object.keys(p).forEach(function(k){var a=k.split("-");if(new Date(+a[0],+a[1]-1,+a[2]).getTime()>=since)n+=+p[k]||0;});return n;}
 /* 8.23: the tabs open, kept (never a private one) so the New tab and Home can offer them again the next time (Clavis's lastSession) */
 var ssT=0;
-function saveSession(){if(!LOADED)return;clearTimeout(ssT);ssT=setTimeout(function(){var n=natives().filter(function(t){return !t.private&&/^https?:\/\//i.test(t.url||"");})
+function saveSession(){if(!LOADED)return;clearTimeout(ssT);ssT=setTimeout(function(){var n=list.filter(function(t){return (!t.internal||t.internal==="sleep")&&!t.private&&/^https?:\/\//i.test(t.url||"");})
     .map(function(t){return {url:t.url,title:trunc(t.title||"",140)};}).slice(0,40);if(JSON.stringify(n)===JSON.stringify(DATA.last||[]))return;DATA.last=n;DATA.lastSet=true;store();},800);}
 
 /* ---------- where the site lies: the view's own place, told to the app (its Mac zoom and the screen's true pixels counted) ---------- */
@@ -1147,7 +1151,7 @@ function native(ev){if(!ev||typeof ev!=="object")return;
   switch(ev.t){
     case "tab":var rr=recBy(ev.id);if(rr){if(!rr.t2&&(ev.progress>0||ev.loading===false))rr.t2=Date.now();if(ev.loading===false&&!rr.t3&&!ev.err)rr.t3=Date.now();
         if(ev.err)rr.err=String(ev.err).slice(0,90);rr.low=lowered;}
-      var o=byId(ev.id),was=!!(o&&o.loading),t=upsert(ev);if(was&&!t.loading&&!t.err&&!t.private)remember({url:t.url,title:t.title});
+      var o=byId(ev.id),was=!!(o&&o.loading),t=upsert(ev);if(ev.err&&t.fb&&!t.fbTried&&(!t.url||hostOf(t.url)===hostOf(t.fb))){t.fbTried=true;var fbu=t.fb;t.fb="";t.err="";t.loading=true;t.url=fbu;call("tabs_load",t.id,fbu);soon();break;}if(ev.loading===false&&!ev.err)t.fb="";if(was&&!t.loading&&!t.err&&!t.private)remember({url:t.url,title:t.title});
       else if(!t.loading&&!t.private&&t.title&&DATA.hist[0]&&DATA.hist[0].url===t.url&&!DATA.hist[0].title)remember({url:t.url,title:t.title});if(ev.url!==undefined)saveSession();soon();break;
     case "new":upsert(ev);if(ev.active){active=ev.id;VIEW="site";privNext=false;}saveSession();soon();break;
     case "close":var c=byId(ev.id);if(c&&!c.internal){list.splice(list.indexOf(c),1);if(c.url&&!c.private)shut.push({url:c.url,title:c.title});
