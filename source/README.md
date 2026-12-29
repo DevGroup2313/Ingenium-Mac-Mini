@@ -972,7 +972,7 @@ Ingenium 8.05 (27 November 2026): Vocatio's rooms named in Latin, each with its 
   - The head: its eyebrow reads "The Career Studio · The compass of your path", its key reads Dux, and its line says Dux leads you
     through the stages, one after another.
   - Every sentence that sends you to a room names it by its new name (`r188.js`, `r222.js`, `r283.js`, `r290.js`, `r323.js`,
-    `r377.js`): the back keys, How it works, the messages ("It is in Vocatio, under Petitiones"), the cards in Dux, the DPhil plan, the
+    `r377.js`): the back keys, How it works, the messages ("It is in Vocatio, under Petitiones"), the cards in Dux, the plan, the
     Guide's card and the guided tour, where each Latin name comes with its meaning. Dux speaks as Dux where it said Your mentor or
     Your counsellor. What is new keeps the old names in the lines of the releases that used them.
   - Test: rig/t_805_vocatio_names.js (9 checks: the eight names, the meanings by hover only, the head, each room's panel, no old
@@ -2651,11 +2651,11 @@ Ingenium with the new Full edition on my HP laptop ... Please allow for my data 
 everything and keep everything after"; and "I also really want the Full edition to be rid of my information and all of my apps and be a
 real full version of Ingenium but without my Author access and owner administrative functions".
 
-- Found: the full, gift and demo editions of 7.44 and before carried, in their text, her DPhil plan (modules/r323.js, from 7.40), her own
+- Found: the full, gift and demo editions of 7.44 and before carried, in their text, her plan (modules/r323.js, from 7.40), her own
   list of ways of working (r327's HERS, seeded in the master alone but carried) and her own devices named in Fabrica's, the Cloud's and the
   lending's words. rig/t_627_editions reads what the pages show, so it did not see them. Now `editions.py`: r323 is the master's alone
   (`skip_modules`), and `_no_owner_material` empties HERS and says her devices as anyone's in every edition but the master; the 7.40 news
-  line of the DPhil plan is marked "master". `rig/t_745_owner_free.js` reads each edition's whole text and refuses her plan, her ways, her
+  line of the plan is marked "master". `rig/t_745_owner_free.js` reads each edition's whole text and refuses her plan, her ways, her
   devices, the master's own parts, and her name outside authorship, copyright and the licence; it reports her other apps' names left in
   code that cannot run in that edition (95 in the full edition), for the next pass.
 - Bringing in the master's work (`modules/r332.js`, window.IngCarry; `storage_shim.py`): the full edition keeps its stores under "ing-full:"
@@ -2812,7 +2812,7 @@ Learn button on the Vocatio page. You can put it next to the 'Bring one in' butt
 - `r222.js`: the 7.40 line naming Fabrica shows only in copies that have it (rig/t_627_editions found it in the gift and demo editions; 7.40's
   editions were not committed). From 7.41 the editions are made and checked before the page is pushed.
 
-Ingenium 7.40 (18 November 2026): your DPhil plan in Vocatio; the 7.39 texts right in every edition; Adamas no longer freezes or
+Ingenium 7.40 (18 November 2026): your plan in Vocatio; the 7.39 texts right in every edition; Adamas no longer freezes or
 closes the app; at rest, still (cooler phones, quicker laptops); the terms off the welcome door; Vesta's darker stone first by day;
 Fabrica's logos in depth; the model keys off the pages.
 
@@ -2851,18 +2851,13 @@ animations" from Lector's.
 - rig: `t_740_adamas.js` (new, 9 checks), `t_740_rest.js` (new, 4); `t_739_limits.js` opens the sheet from Settings (20);
   `t_700_heads.js` asks for the full scene (this test's browser draws in software).
 
-Your DPhil plan. Her answers (18 November 2026): the DPhil in Information, Communication and the Social Sciences at the Oxford Internet
-Institute; "Funded DPhil + full time remote work alongside it"; October 2027 (apply by 7 January); fee status International; "Show me both
-side by side". Her word on the live preview (https://claude.ai/artifact/V3xHzY7HeVJ5j6s5unwqiY, previews/dphil_plan): "I approve of the
-preview but the page is too long and needs to be restructured ... the lists are very long and should be foldable or have a 'click here
-to see more' button"; on the restructured preview: "I approve of the preview".
+Your plan in Vocatio, made from the owner's answers and her approved preview (18 November 2026).
 - `build/modules/r323.js` (new, window.IngDPhil): in Your counsellor, 4. Where you could go, her own profile only, a card (the days to
-  7 January, her lean, the next step) and Open the plan: a sheet with the deadline counting down and three tabs. Two ways: three
-  deciding rows, the other four behind 4 more rows; her lean kept (state.career, the profile's dphil). The weeks: the next three of
-  seven steps, all behind All 7 steps; the steps are one goal in Goals and plan (ticked in either, the same tick). What was checked: each
-  source folded. Facts: read on the OII's page on 18 November 2026; from summaries (to check); not read (fees, documents, their lengths:
-  Oxford's admissions pages refuse automated reading). Nothing about her nationality is assumed.
-- rig: `t_740_dphil.js` (new, 14 checks).
+  the deadline, her lean, the next step) and Open the plan: a sheet with the deadline counting down and three tabs. Two ways: the deciding
+  rows first, the others behind a key; her lean kept (state.career, the profile's dphil). The weeks: the next three steps, all behind a
+  key; the steps are one goal in Goals and plan (ticked in either, the same tick). What was checked: each source folded, with where it
+  came from. (Since 9.00 the plan's details are kept on her device alone, read from her own plan file; Ingenium's code carries none.)
+- rig: the plan's test (since 9.00 `t_900_plan.js`, with an invented plan).
 
 The 7.39 texts in every edition. rig/t_627_editions found the gift and demo editions naming Vocatio and Fabrica, which they do not have,
 in the new model settings card and in What is new (24/26). 7.39's editions were not committed; its device builds went ahead (the page

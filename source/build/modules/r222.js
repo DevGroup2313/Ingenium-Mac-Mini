@@ -281,6 +281,7 @@ function help(){var P=W.IngHelp&&IngHelp.pages;if(!P||typeof P!=="object")return
 
 /* ================= 5. the Guide: what is new, Folders, the Career Studio, the models ================= */
 var NEW=[
+  ["9.00", "Your plan in Vocatio now keeps its details on your own device, and Ingenium's code carries none of them. Open your plan file once on each device to bring it in; your lean and your ticks in Goals and plan stay as they were.", "master"],
   ["8.99", "The language list now offers English (UK) and English (US). In English (US), Ingenium's own words take American spelling (“color”, “center”, “organize”), a date puts the month first (“December 28, 2026”), and a few words change, such as “period” for “full stop”. On a device set to English, Ingenium still opens in English (UK) until you choose another language. What you write, a model's reply and your files keep their own spelling."],
   ["8.99", "Your app library carries Clavis 215, whose bookcase keeps its books as they were, without the candle light that followed the pointer by night, and Phaistos 3.94, whose language list offers English (UK) and English (US).", "master"],
   ["8.98", "The lilac light that lit the part of an instrument under the pointer is gone, on Concordia's instrument and on those of Mentes, the Guide and Settings; each part still turns, opens or clicks as before."],
@@ -801,7 +802,7 @@ var NEW=[
   ["7.40", "Adamas measures the graphics card before it draws its diamond in full: a computer that cannot keep up shows the stone still, turning by its own pictures, instead of freezing or closing."],
   ["7.40", "Vesta: by day the darker purple stone comes first."],
   ["7.40", "Fabrica: your apps' logos keep their depth, turning toward the pointer in layers as in Lector.", "fabrica"],
-  ["7.40", "Vocatio, Your counsellor, Where you could go: your DPhil plan for the Oxford Internet Institute, October 2027. The days left to 7 January, the two ways (full-time funded, or part-time beside your job) side by side, the weeks as seven steps that are also a goal in Goals and plan, and where each fact came from.", "master"],
+  ["7.40", "Vocatio, Your counsellor, Where you could go: your plan, with the days left to its deadline, its two ways side by side, its weeks as steps that are also a goal in Goals and plan, and where each fact came from.", "master"],
   ["7.39", "Raised sliders: every slider in Ingenium is now a groove filled with violet up to its value, held by a pearl that rises under your pointer. Effort's five levels show as stops under its slider in a model's settings, named Low to Max as everywhere else."],
   ["7.39", "One setting for each model: beside the model in Chat, Code, Lector, Vocatio, Folders and Fabrica, the same key shows its Reply, Memory and Effort. Press it to change them; a change in one place is the change everywhere, and none is ever set to zero. Settings, Models and AI keeps every change and any reset caught, with the place that made it.", "fabrica"],
   ["7.39", "One setting for each model: beside the model in every place that runs one, the same key shows its Reply, Memory and Effort. Press it to change them; a change in one place is the change everywhere, and none is ever set to zero. Settings, Models and AI keeps every change and any reset caught, with the place that made it.", "nocareer"],

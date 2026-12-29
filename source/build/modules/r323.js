@@ -1,15 +1,14 @@
 <style id="r323-css">
-/* ============ R323 · YOUR DPHIL PLAN, IN VOCATIO (Ingenium 7.40, 18 November 2026) ============
-   Her answers (18 November 2026): the DPhil in Information, Communication and the Social Sciences at the Oxford Internet Institute;
-   "Funded DPhil + full time remote work alongside it"; October 2027 (apply by 7 January); fee status International; "Show me both side
-   by side". Her word on the live preview (https://claude.ai/artifact/V3xHzY7HeVJ5j6s5unwqiY, source/previews/dphil_plan): "I approve of
-   the preview but the page is too long and needs to be restructured ... the lists are very long and should be foldable or have a
-   'click here to see more' button", then, on the restructured preview, "I approve of the preview".
-   In Your counsellor, 4. Where you could go (her own profile only): a small card (the days left, her lean, the next step) and Open the
-   plan, which shows the plan in a sheet: the deadline counting down; three tabs (Two ways, The weeks, What was checked); the two ways
-   on their three deciding rows, the other four behind a key; the next three steps, all seven behind a key. The seven steps are a goal in
-   Goals and plan (one record: ticked here or there, it is the same tick). Each fact says where it came from: read on the OII's own page
-   (18 November 2026), from a summary, or not read (Oxford's admissions pages refuse automated reading); nothing about her nationality. */
+/* ============ R323 · YOUR PLAN, IN VOCATIO (Ingenium 7.40, 18 November 2026; 9.00, 28 December 2026: its details on the owner's device alone) ============
+   In Your counsellor, 4. Where you could go (the owner's own profile only): a small card (the days left, the lean, the next step) and Open
+   the plan, which shows the plan in a sheet: the deadline counting down; three tabs (Two ways, The weeks, What was checked); the two ways
+   on their deciding rows, the others behind a key; the next three steps, all of them behind a key. The steps are a goal in Goals and plan
+   (one record: ticked here or there, it is the same tick). Each fact says where it came from.
+   9.00. The owner's word (28 December 2026), asked whether to move her plan's details out of Ingenium's public code: "Move plan details".
+   Ingenium's code carries no plan of anyone's: the title, the dates, the two ways, the steps and the facts are read from the owner's own
+   plan file, opened once on each device (Open your plan file), checked field by field, kept as text, and stored in Vocatio's own record
+   on that device (state.dphil.plan), as her lean and her ticks already were. With no plan there, the card and the sheet say how to bring
+   it in. The lean and the goal kept before 9.00 stay as they were, and a plan file whose steps have the same words finds their ticks. */
 .dp-card{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;margin:0 0 14px;padding:13px 15px;border-radius:14px;border:1px solid var(--c-line,rgba(34,26,46,.12));
   background:linear-gradient(160deg,rgba(106,63,181,.09),rgba(106,63,181,.03));box-shadow:0 1px 0 rgba(40,22,68,.06),0 4px 12px rgba(40,22,68,.07);transition:transform .25s cubic-bezier(.2,.9,.25,1.2),box-shadow .2s}
 .dp-card:hover{transform:translateY(-2px);box-shadow:0 2px 0 rgba(40,22,68,.08),0 8px 18px rgba(40,22,68,.12)}
@@ -107,62 +106,75 @@ body[data-theme="night"] .dp-card b{color:#f6f1fd}body[data-theme="night"] .dp-c
 @media (prefers-reduced-motion: reduce){.dp-card,.dp,.dp *,.dp-veil{transition:none!important;animation:none!important}}
 </style>
 <script>try{(window.__ingParts=window.__ingParts||{})["p323"]="started";}catch(_){}
-/* R323 · your DPhil plan in Vocatio: see the note at the top of its styles. window.IngDPhil */
+/* R323 · your plan in Vocatio: see the note at the top of its styles. window.IngDPhil */
 (function r323(){
 "use strict";
 if(window.IngDPhil)return;
 var W=window,D=document;
-var DUE=Date.UTC(2027,0,7,12,0,0);   /* 12 noon in Oxford on 7 January 2027 (GMT in winter, so 12:00 UTC) */
-var GOAL="DPhil at the Oxford Internet Institute, October 2027 (apply by 12 noon on 7 January 2027)";
-var STEPS=[
-  ["2026-11-22","Choose a way, or ask whether you may apply for both","Read the two ways. Lector drafts the email to Oxford's admissions team for you to send."],
-  ["2026-11-29","Ask your referees","Give them five weeks and the Christmas break. Note who you asked, and when."],
-  ["2026-12-06","Look up the documents and their lengths","On Oxford's course page: the proposal's length, the references, the transcripts, the fee."],
-  ["2026-12-13","Turn your research idea into a proposal","Lector writes with you, from your notes and sources, and reviews it the way you choose: gentle, kind or examiner."],
-  ["2026-12-20","Your academic CV and statement","From your CV, LinkedIn and your apps in Fabrica, each claim tied to its evidence."],
-  ["2027-01-03","Final read and the funding boxes","Every document against Oxford's list; Grand Union chosen in the form if you want it; references received."],
-  ["2027-01-05","Submit, two days early","Room for an upload that fails. The deadline is 12 noon on 7 January."]];
-/* the two ways, row for row: [label, full-time, part-time], each [bold, line, chip class, chip] */
-var ROWS=[
-  ["How long",["3 to 4 years","","ok","OII page"],["6 to 8 years","Another part of the page says 5 to 6.","chk","Check which"]],
-  ["Your full-time remote job",["Does not fit","Beyond Oxford's guideline, a Student visa allows at most 20 hours of work a week in term.","no","Not alongside"],["Fits","This way is made for study beside work.","ok","Alongside"]],
-  ["Funding named by the OII",["Clarendon · ESRC Grand Union DTP · Academic Futures · OII Shirley Scholarships","For Grand Union, choose it in the application.","ok","OII page"],["OII Shirley Scholarships","Named for full-time and part-time. Whether the others fund part-time study, check each one.","chk","Check each"]],
-  ["Time it asks",["Study as your main work","Oxford's guideline: paid work should still leave at least 40 hours a week of study, for 44 weeks a year.","chk","From a summary: check"],["About 20 hours a week","And at least 30 days a year in Oxford.","chk","From a summary: check"]],
-  ["Where you live",["In Oxford, on a Student visa","As an international student.","chk","Check the visa terms"],["Where you are, with visits","Whether a part-time DPhil needs a visa for its days in Oxford, and which one, is not confirmed.","chk","Ask Oxford's Student Immigration team"]],
-  ["Fees",["International fee, full-time","The amount is on Oxford's course page.","chk","Check the amount"],["International fee, part-time","The same: on Oxford's course page.","chk","Check the amount"]],
-  ["Against your answer",["Gives the funding, not the job","Your words: “Funded DPhil + full time remote work alongside it”.","",""],["Gives the job; less funding open to it","A narrower list of funders, and twice the years.","",""]]];
-var FACTS=[["ok","Read on the page","The OII's DPhil page (18 November 2026)","October 2027; 12 noon on Thursday 7 January 2027; complete applications with references by then; full-time 3 to 4 years; part-time 6 to 8 years in its header."],
-  ["chk","From summaries","Part-time hours, paid work, visa hours","About 20 hours a week and 30 days a year in Oxford (part-time); at least 40 hours a week for 44 weeks of study; at most 20 hours of work a week in term on a Student visa. Oxford's own pages refused automated reading when this was checked."],
-  ["chk","Not read","Fees, documents and their lengths","The research proposal's length, the number of references, transcripts and the international fee are on Oxford's course page. Look there first."]];
+var TONES={ok:1,chk:1,no:1,sky:1,lav:1};
+function txt(x,n){return typeof x==="string"?x.slice(0,n||600):"";}
+function tone(c){return TONES[c]?c:"";}
+/* the plan file, read as data: every field checked, every text kept as text (it is only ever set with textContent) */
+function clean(o){
+  if(!o||typeof o!=="object"||o.format!=="ingenium-plan")return null;
+  var due=Date.parse(o.due);if(!isFinite(due))return null;
+  var steps=(Array.isArray(o.steps)?o.steps:[]).filter(function(x){return Array.isArray(x)&&/^\d{4}-\d{2}-\d{2}$/.test(x[0])&&typeof x[1]==="string"&&x[1];}).slice(0,40)
+    .map(function(x){return [x[0],txt(x[1],200),txt(x[2],600)];});
+  if(!steps.length)return null;
+  var cell=function(c){c=Array.isArray(c)?c:[];return [txt(c[0],200),txt(c[1],600),tone(c[2]),txt(c[3],120)];};
+  var rows=(Array.isArray(o.rows)?o.rows:[]).filter(Array.isArray).slice(0,30).map(function(r){return [txt(r[0],120),cell(r[1]),cell(r[2])];});
+  var ways=[0,1].map(function(i){var w=(Array.isArray(o.ways)&&o.ways[i])||{},dflt=i?"The second way":"The first way";
+    return {key:i?"pt":"ft",name:txt(w.name,120)||dflt,chip:txt(w.chip,60),tone:tone(w.tone),lean:txt(w.lean,80)||txt(w.name,80)||dflt};});
+  var facts=(Array.isArray(o.facts)?o.facts:[]).filter(Array.isArray).slice(0,30).map(function(f){return [tone(f[0]),txt(f[1],80),txt(f[2],200),txt(f[3],900)];});
+  return {format:"ingenium-plan",version:1,title:txt(o.title,120)||"Your plan",card:txt(o.card,160),lede:txt(o.lede,700),due:new Date(due).toISOString(),
+    due_short:txt(o.due_short,60),due_text:txt(o.due_text,400),goal:txt(o.goal,300)||txt(o.title,120)||"Your plan",goal_by:txt(o.goal_by,80),
+    ways:ways,ways_note:txt(o.ways_note,400),ways_fine:txt(o.ways_fine,400),rows:rows,steps:steps,facts_note:txt(o.facts_note,400),facts:facts};}
 function C(){return W.IngCareer&&IngCareer.ui&&typeof IngCareer.state==="function"?IngCareer:null;}
 function S(){var c=C();return c?c.state():null;}
 function mine(){try{return !!(C()&&IngCareer.ui.isMe());}catch(e){return false;}}
 function save(){try{IngCareer.ui.save();}catch(e){try{saveState();}catch(x){}}}
+function say(m){try{IngCareer.ui.say(m);}catch(e){}}
 function st(){var s=S();if(!s)return {lean:""};if(!s.dphil||typeof s.dphil!=="object")s.dphil={lean:"",goal:""};return s.dphil;}
+function P(){var p=st().plan;return p&&p.format==="ingenium-plan"&&Array.isArray(p.steps)&&p.steps.length?p:null;}
+function STEPS(){var p=P();return p?p.steps:[];}
 function mk(t,c,x){var e=D.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
-function days(){return Math.max(0,Math.ceil((DUE-Date.now())/864e5));}
+function days(){var p=P();return p?Math.max(0,Math.ceil((Date.parse(p.due)-Date.now())/864e5)):0;}
 function dayOf(s){var d=new Date(s+"T12:00:00Z");return d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"});}
 function longDay(s){var d=new Date(s+"T12:00:00Z");return d.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});}
-/* the steps are a goal in Goals and plan: one record */
-function goal(make){var s=S();if(!s)return null;if(!Array.isArray(s.goals))s.goals=[];var p=st(),g=null;
+/* the steps are a goal in Goals and plan: one record (made when the plan is first opened, from the plan on this device) */
+function goal(make){var s=S();if(!s)return null;if(!Array.isArray(s.goals))s.goals=[];var p=st(),pl=P(),g=null;
   if(p.goal)g=s.goals.filter(function(x){return x.id===p.goal;})[0]||null;
   if(!g)g=s.goals.filter(function(x){return x&&x.dphil;})[0]||null;
-  if(!g&&make){var uid=function(pre){try{return IngCareer.ui.uid(pre);}catch(e){return pre+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}};
-    g={id:uid("g"),text:GOAL,kind:"academic",by:"7 January 2027",at:Date.now(),dphil:true,
-      steps:STEPS.map(function(x){return {id:uid("st"),text:x[1],by:"by "+longDay(x[0]),done:false};})};s.goals.unshift(g);p.goal=g.id;save();
-    try{IngCareer.ui.say("Your DPhil plan's seven steps are in Cursus too.");}catch(e){}}
+  if(!g&&make&&pl){var uid=function(pre){try{return IngCareer.ui.uid(pre);}catch(e){return pre+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}};
+    g={id:uid("g"),text:pl.goal,kind:"academic",by:pl.goal_by||longDay(pl.due.slice(0,10)),at:Date.now(),dphil:true,
+      steps:pl.steps.map(function(x){return {id:uid("st"),text:x[1],by:"by "+longDay(x[0]),done:false};})};s.goals.unshift(g);p.goal=g.id;save();
+    say("Your plan's "+pl.steps.length+" steps are in Cursus too.");}
   if(g&&p.goal!==g.id){p.goal=g.id;}
   return g;}
-function doneOf(g,i){var x=g&&g.steps&&g.steps.filter(function(s){return s.text===STEPS[i][1];})[0];return !!(x&&x.done);}
-function setDone(g,i,v){var x=g&&g.steps&&g.steps.filter(function(s){return s.text===STEPS[i][1];})[0];if(x){x.done=!!v;save();}}
-function nextI(g){for(var i=0;i<STEPS.length;i++)if(!doneOf(g,i))return i;return -1;}
-var LEAN={ft:"Full-time, funded",pt:"Part-time, with my job","":"Not decided"};
+function doneOf(g,i){var T=STEPS()[i];var x=T&&g&&g.steps&&g.steps.filter(function(s){return s.text===T[1];})[0];return !!(x&&x.done);}
+function setDone(g,i,v){var T=STEPS()[i];var x=T&&g&&g.steps&&g.steps.filter(function(s){return s.text===T[1];})[0];if(x){x.done=!!v;save();}}
+function nextI(g){var T=STEPS();for(var i=0;i<T.length;i++)if(!doneOf(g,i))return i;return -1;}
+function leanName(k){var p=P();if(!k||!p)return "Not decided";return p.ways[k==="pt"?1:0].lean;}
+/* Open your plan file: the file stays the owner's; what it says is checked, then kept on this device alone */
+function pick(cls,label){var b=mk("button",cls,label);b.type="button";
+  b.addEventListener("click",function(e){e.preventDefault();var f=D.createElement("input");f.type="file";f.accept=".json,application/json";f.style.display="none";
+    f.addEventListener("change",function(){var file=f.files&&f.files[0];if(f.parentNode)f.parentNode.removeChild(f);if(!file)return;var r=new FileReader();
+      r.onload=function(){var o=null;try{o=clean(JSON.parse(String(r.result)));}catch(x){o=null;}
+        if(!o){say("This file is not a plan for Ingenium.");return;}
+        st().plan=o;save();say("Your plan is on this device now.");repaintCard();if(V){var pp=V.querySelector(".dp");if(pp)paint(pp,goal(true));}};
+      r.readAsText(file);});
+    D.body.appendChild(f);f.click();});
+  return b;}
 
 /* ---------- the card in 4. Where you could go ---------- */
-function card(){var g=goal(false),n=g?nextI(g):0,c=mk("div","dp-card");c.id="dpCard";
-  var t=mk("div","dp-t");t.appendChild(mk("b",null,"Your DPhil plan"));
-  t.appendChild(mk("small",null,"The OII, October 2027 · Leaning: "+LEAN[st().lean||""]+" · "+(n<0?"All seven steps done.":"Next: "+STEPS[n][1]+" (by "+dayOf(STEPS[n][0])+")")));
-  c.appendChild(t);var d=mk("span","dp-days");d.appendChild(mk("strong",null,String(days())));d.appendChild(D.createTextNode(" days to 7 January"));c.appendChild(d);
+function card(){var pl=P(),g=goal(false),c=mk("div","dp-card");c.id="dpCard";var t=mk("div","dp-t");
+  if(!pl){t.appendChild(mk("b",null,"Your plan"));
+    t.appendChild(mk("small",null,g?"Its steps are in Goals and plan. Its details now stay on this device alone: open your plan file to see the whole plan.":"A plan's details stay on this device alone. Open your plan file to bring it in."));
+    c.appendChild(t);var o=pick("c-btn pri","Open your plan file");o.id="dpOpen";c.appendChild(o);return c;}
+  var T=pl.steps,n=g?nextI(g):0;
+  t.appendChild(mk("b",null,pl.title));
+  t.appendChild(mk("small",null,(pl.card?pl.card+" · ":"")+"Leaning: "+leanName(st().lean||"")+" · "+(n<0?"All "+T.length+" steps done.":"Next: "+T[n][1]+" (by "+dayOf(T[n][0])+")")));
+  c.appendChild(t);var d=mk("span","dp-days");d.appendChild(mk("strong",null,String(days())));d.appendChild(D.createTextNode(pl.due_short?" days to "+pl.due_short:" days left"));c.appendChild(d);
   var k=mk("button","c-btn pri","Open the plan");k.type="button";k.id="dpOpen";k.addEventListener("click",function(e){e.preventDefault();open();});c.appendChild(k);return c;}
 function place(){try{if(!mine())return;var w=D.getElementById("csWork");if(!w)return;var h2=w.querySelector(".c-pn-h h2");if(!h2||!/^4\.\s*Where you could go/.test(h2.textContent))return;
   var b=w.querySelector(".c-pn-b");if(!b)return;var old=D.getElementById("dpCard");if(old&&old.parentNode===b)return;if(old)old.remove();b.insertBefore(card(),b.firstChild);}catch(e){}}
@@ -173,49 +185,59 @@ var V=null,TAB="ways",ROWS_OPEN=false,ALL=false;
 function close(){if(!V)return;V.remove();V=null;D.removeEventListener("keydown",esc,true);repaintCard();try{var k=D.getElementById("dpOpen");if(k)k.focus();}catch(e){}}
 function esc(e){if(e.key==="Escape"&&V){e.stopPropagation();close();}}
 function open(){close();var g=goal(true);V=mk("div","dp-veil");V.addEventListener("click",function(e){if(e.target===V)close();});
-  var p=mk("div","dp");p.setAttribute("role","dialog");p.setAttribute("aria-modal","true");p.setAttribute("aria-label","Your DPhil plan");V.appendChild(p);D.body.appendChild(V);
-  D.addEventListener("keydown",esc,true);paint(p,g);try{p.querySelector(".dp-tab[aria-selected=true]").focus({preventScroll:true});}catch(e){}}
-function paint(p,g){p.innerHTML="";
+  var p=mk("div","dp");p.setAttribute("role","dialog");p.setAttribute("aria-modal","true");p.setAttribute("aria-label",(P()||{}).title||"Your plan");V.appendChild(p);D.body.appendChild(V);
+  D.addEventListener("keydown",esc,true);paint(p,g);try{(p.querySelector(".dp-tab[aria-selected=true]")||p.querySelector("button")).focus({preventScroll:true});}catch(e){}}
+function paint(p,g){p.innerHTML="";var pl=P();
   /* head */
-  var hd=mk("section","dp-head"),l=mk("div");l.appendChild(mk("div","dp-eye","Vocatio · Dux · Where you could go"));l.appendChild(mk("h1",null,"Your DPhil plan"));
-  l.appendChild(mk("p","dp-lede","The DPhil in Information, Communication and the Social Sciences at the Oxford Internet Institute, from October 2027. The two ways Oxford offers, side by side, and the weeks to the deadline."));hd.appendChild(l);
+  var hd=mk("section","dp-head"),l=mk("div");l.appendChild(mk("div","dp-eye","Vocatio · Dux · Where you could go"));
+  if(!pl){l.appendChild(mk("h1",null,"Your plan"));
+    l.appendChild(mk("p","dp-lede","A plan's details are yours alone: they stay on this device, and Ingenium's own code carries none of them. Open your plan file to bring it in. Your steps in Goals and plan stay as they are."));
+    hd.appendChild(l);p.appendChild(hd);var row0=mk("div","dp-row");row0.appendChild(pick("c-btn pri","Open your plan file"));var cl0=mk("button","dp-key","Close");cl0.type="button";cl0.addEventListener("click",close);row0.appendChild(cl0);p.appendChild(row0);return;}
+  var T=pl.steps,R=pl.rows;
+  l.appendChild(mk("h1",null,pl.title));if(pl.lede)l.appendChild(mk("p","dp-lede",pl.lede));hd.appendChild(l);
   var ct=mk("div","dp-count");var w=Math.floor(days()/7);[[days(),"days"],[w,"weeks"]].forEach(function(x){var t=mk("div","dp-tile");t.appendChild(mk("b",null,String(x[0])));t.appendChild(mk("span",null,x[1]));ct.appendChild(t);});hd.appendChild(ct);
-  var du=mk("div","dp-due");du.appendChild(mk("span","dp-chip chk","Deadline"));du.appendChild(D.createTextNode("12 noon (UK time) on Thursday 7 January 2027, for October 2027. Complete applications only, references included."));hd.appendChild(du);p.appendChild(hd);
+  if(pl.due_text){var du=mk("div","dp-due");du.appendChild(mk("span","dp-chip chk","Deadline"));du.appendChild(D.createTextNode(pl.due_text));hd.appendChild(du);}p.appendChild(hd);
   /* tabs, and Close */
-  var bar=mk("div","dp-bar"),tabs=mk("div","dp-tabs");tabs.setAttribute("role","tablist");tabs.setAttribute("aria-label","Your DPhil plan");
-  var nd=STEPS.filter(function(x,i){return doneOf(g,i);}).length;
-  [["ways","Two ways",""],["weeks","The weeks",nd+" of "+STEPS.length],["facts","What was checked",""]].forEach(function(t){var b=mk("button","dp-tab");b.type="button";b.setAttribute("role","tab");b.setAttribute("aria-selected",String(TAB===t[0]));
+  var bar=mk("div","dp-bar"),tabs=mk("div","dp-tabs");tabs.setAttribute("role","tablist");tabs.setAttribute("aria-label",pl.title);
+  var nd=T.filter(function(x,i){return doneOf(g,i);}).length;
+  [["ways","Two ways",""],["weeks","The weeks",nd+" of "+T.length],["facts","What was checked",""]].forEach(function(t){var b=mk("button","dp-tab");b.type="button";b.setAttribute("role","tab");b.setAttribute("aria-selected",String(TAB===t[0]));
     b.appendChild(D.createTextNode(t[1]));if(t[2])b.appendChild(mk("span","n",t[2]));b.addEventListener("click",function(){TAB=t[0];paint(p,g);try{p.querySelector(".dp-tab[aria-selected=true]").focus({preventScroll:true});}catch(e){}});tabs.appendChild(b);});
   bar.appendChild(tabs);var cl=mk("button","dp-key","Close");cl.type="button";cl.addEventListener("click",close);bar.appendChild(cl);p.appendChild(bar);
   var pane=mk("section","dp-pane");pane.setAttribute("role","tabpanel");p.appendChild(pane);
-  if(TAB==="ways"){pane.appendChild(mk("h2",null,"Two ways, side by side"));pane.appendChild(mk("p","dp-sub","Fee status: International. Green: read on the OII's page. Amber: check on Oxford's pages first."));
+  if(TAB==="ways"){pane.appendChild(mk("h2",null,"Two ways, side by side"));if(pl.ways_note)pane.appendChild(mk("p","dp-sub",pl.ways_note));
     var cmp=mk("div","dp-cmp"),lean=st().lean||"";cmp.appendChild(mk("div","hd corner"));
-    [["ft","Full-time, funded","sky","Funding first"],["pt","Part-time, beside a full-time job","lav","Your job first"]].forEach(function(x){var h=mk("div","hd"+(lean===x[0]?" lean":""));h.appendChild(mk("span","nm",x[1]));h.appendChild(mk("span","dp-chip "+x[2],x[3]));cmp.appendChild(h);});
-    ROWS.forEach(function(r,i){var f=i>=3&&!ROWS_OPEN;var lb=mk("div","lab"+(f?" folded":""),r[0]);lb.setAttribute("data-r","");cmp.appendChild(lb);
+    pl.ways.forEach(function(x){var h=mk("div","hd"+(lean===x.key?" lean":""));h.appendChild(mk("span","nm",x.name));if(x.chip)h.appendChild(mk("span","dp-chip "+x.tone,x.chip));cmp.appendChild(h);});
+    R.forEach(function(r,i){var f=i>=3&&!ROWS_OPEN;var lb=mk("div","lab"+(f?" folded":""),r[0]);lb.setAttribute("data-r","");cmp.appendChild(lb);
       [r[1],r[2]].forEach(function(c){var v=mk("div","v"+(f?" folded":""));v.setAttribute("data-r","");v.appendChild(mk("b",null,c[0]));if(c[1])v.appendChild(mk("span",null,c[1]));if(c[3])v.appendChild(mk("span","dp-chip "+c[2],c[3]));cmp.appendChild(v);});});
     pane.appendChild(cmp);
-    var row=mk("div","dp-row"),mr=mk("button","dp-key",ROWS_OPEN?"Fewer rows":"4 more rows");mr.type="button";mr.setAttribute("aria-expanded",String(ROWS_OPEN));mr.addEventListener("click",function(){ROWS_OPEN=!ROWS_OPEN;paint(p,g);});row.appendChild(mr);pane.appendChild(row);
+    if(R.length>3){var row=mk("div","dp-row"),mr=mk("button","dp-key",ROWS_OPEN?"Fewer rows":(R.length-3)+" more row"+(R.length-3===1?"":"s"));mr.type="button";mr.setAttribute("aria-expanded",String(ROWS_OPEN));mr.addEventListener("click",function(){ROWS_OPEN=!ROWS_OPEN;paint(p,g);});row.appendChild(mr);pane.appendChild(row);}
     var lr=mk("div","dp-row");lr.appendChild(mk("span",null,"You lean toward:"));
-    [["ft","Full-time, funded"],["pt","Part-time, with my job"],["","Not decided"]].forEach(function(x){var b=mk("button","dp-key",x[1]);b.type="button";b.setAttribute("aria-pressed",String(lean===x[0]));
+    [["ft",pl.ways[0].lean],["pt",pl.ways[1].lean],["","Not decided"]].forEach(function(x){var b=mk("button","dp-key",x[1]);b.type="button";b.setAttribute("aria-pressed",String(lean===x[0]));
       b.addEventListener("click",function(){st().lean=x[0];save();paint(p,g);});lr.appendChild(b);});pane.appendChild(lr);
-    pane.appendChild(mk("p","dp-fine","Leaning marks a way and changes nothing else. One application form serves both, so the weeks are the same either way."));}
-  else if(TAB==="weeks"){pane.appendChild(mk("h2",null,"The weeks to 7 January"));pane.appendChild(mk("p","dp-sub","The next steps first. Tick a step when it is done: it is ticked in Cursus too."));
-    var pg=mk("div","dp-prog"),pi=mk("i");pi.style.width=(nd/STEPS.length*100)+"%";pg.appendChild(pi);pane.appendChild(pg);pane.appendChild(mk("div","dp-sub",nd+" of "+STEPS.length+" done"));
-    var n=nextI(g),start=n<0?STEPS.length-3:n,box=mk("div","dp-steps");
-    STEPS.forEach(function(s,i){if(!ALL&&(i<start||i>=start+3))return;var on=doneOf(g,i),b=mk("button","dp-step");b.type="button";b.setAttribute("aria-pressed",String(on));
+    pane.appendChild(mk("p","dp-fine",pl.ways_fine||"Leaning marks a way and changes nothing else."));}
+  else if(TAB==="weeks"){pane.appendChild(mk("h2",null,pl.due_short?"The weeks to "+pl.due_short:"The weeks to the deadline"));pane.appendChild(mk("p","dp-sub","The next steps first. Tick a step when it is done: it is ticked in Cursus too."));
+    var pg=mk("div","dp-prog"),pi=mk("i");pi.style.width=(nd/T.length*100)+"%";pg.appendChild(pi);pane.appendChild(pg);pane.appendChild(mk("div","dp-sub",nd+" of "+T.length+" done"));
+    var n=nextI(g),start=n<0?Math.max(0,T.length-3):n,box=mk("div","dp-steps");
+    T.forEach(function(s,i){if(!ALL&&(i<start||i>=start+3))return;var on=doneOf(g,i),b=mk("button","dp-step");b.type="button";b.setAttribute("aria-pressed",String(on));
       b.appendChild(mk("span","dp-tick",on?"✓":""));b.appendChild(mk("span","dp-when"+(i===n?" now":""),(i===n?"Next · ":"")+"By "+dayOf(s[0])));
-      var wt=mk("span","dp-what",s[1]);wt.appendChild(mk("span","dp-how",s[2]));b.appendChild(wt);
+      var wt=mk("span","dp-what",s[1]);if(s[2])wt.appendChild(mk("span","dp-how",s[2]));b.appendChild(wt);
       b.addEventListener("click",function(){setDone(g,i,!doneOf(g,i));paint(p,g);});box.appendChild(b);});
-    pane.appendChild(box);var row2=mk("div","dp-row"),ms=mk("button","dp-key",ALL?"Fewer steps":"All "+STEPS.length+" steps");ms.type="button";ms.setAttribute("aria-expanded",String(ALL));
-    ms.addEventListener("click",function(){ALL=!ALL;paint(p,g);});row2.appendChild(ms);pane.appendChild(row2);}
-  else{pane.appendChild(mk("h2",null,"What was checked"));pane.appendChild(mk("p","dp-sub","Read on 18 November 2026. Things change: look again on Oxford's pages before each step that depends on them."));
-    var src=mk("div","dp-src");FACTS.forEach(function(f){var d=mk("details","dp-s"),sm=mk("summary");sm.appendChild(mk("span","dp-chip "+f[0],f[1]));sm.appendChild(mk("b",null,f[2]));d.appendChild(sm);d.appendChild(mk("small",null,f[3]));src.appendChild(d);});pane.appendChild(src);}}
+    pane.appendChild(box);if(T.length>3){var row2=mk("div","dp-row"),ms=mk("button","dp-key",ALL?"Fewer steps":"All "+T.length+" steps");ms.type="button";ms.setAttribute("aria-expanded",String(ALL));
+    ms.addEventListener("click",function(){ALL=!ALL;paint(p,g);});row2.appendChild(ms);pane.appendChild(row2);}}
+  else{pane.appendChild(mk("h2",null,"What was checked"));if(pl.facts_note)pane.appendChild(mk("p","dp-sub",pl.facts_note));
+    var src=mk("div","dp-src");pl.facts.forEach(function(f){var d=mk("details","dp-s"),sm=mk("summary");if(f[1])sm.appendChild(mk("span","dp-chip "+f[0],f[1]));sm.appendChild(mk("b",null,f[2]));d.appendChild(sm);if(f[3])d.appendChild(mk("small",null,f[3]));src.appendChild(d);});pane.appendChild(src);
+    /* the plan's own keys: another file in its place, or none on this device */
+    var rr=mk("div","dp-row");rr.appendChild(pick("dp-key","Open another plan file"));var rm=mk("button","dp-key","Remove from this device");rm.type="button";rm.id="dpRemove";
+    rm.addEventListener("click",function(){if(rm.getAttribute("data-sure")!=="1"){rm.setAttribute("data-sure","1");rm.textContent="Press again to remove it";return;}
+      delete st().plan;save();say("The plan's details are gone from this device. Its steps stay in Goals and plan.");paint(p,g);});
+    rr.appendChild(rm);pane.appendChild(rr);pane.appendChild(mk("p","dp-fine","This plan's details are kept on this device alone. Ingenium's own code carries none of them."));}}
 
 /* ---------- kept in step with the studio ---------- */
-var T=0;function soon(){if(T)return;T=setTimeout(function(){T=0;place();},60);}
+var T0=0;function soon(){if(T0)return;T0=setTimeout(function(){T0=0;place();},60);}
 (function wait(n){var cs=D.getElementById("cs");if(W.__ingReady===true&&C()&&cs){try{new MutationObserver(soon).observe(cs,{childList:true,subtree:true});}catch(e){}place();return;}
   if(n<480)setTimeout(function(){wait(n+1);},500);})(0);
-W.IngDPhil={version:1,open:open,close:close,goal:goal,place:place,steps:STEPS,rows:ROWS,days:days};
+W.IngDPhil={version:2,open:open,close:close,goal:goal,place:place,steps:STEPS,days:days,has:function(){return !!P();},clean:clean,
+  load:function(o){var c=clean(o);if(!c)return false;st().plan=c;save();repaintCard();return true;}};
 })();
 ;try{window.__ingParts["p323"]="running";}catch(_){}
 </script>

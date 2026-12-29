@@ -84,7 +84,7 @@ def skip_modules(ed):
     out |= {"r275.js"}  # 6.82: puts back the copy of itself an app carried inside the page leaves out; only the master carries the apps
     out |= {"r258.js"}  # 6.65: her build library on the Folders page, the master's alone (it names her apps; modules/r208.js calls it only where it is)
     out |= {"r297.js"}  # 7.07: Ingenium's own rules in Ingenium's folder, the master's alone (her rules for building Ingenium)
-    out |= {"r323.js"}  # 7.45: her DPhil plan in Vocatio (7.40), the master's alone: her plans, her answers and her deadline
+    out |= {"r323.js"}  # 7.45: her plan in Vocatio (7.40), the master's alone (9.00: its details are on her device, not in the code)
     out |= {"r388.js"}  # 7.87: each of her apps' logos with a press of its own (it names her apps), the master's alone
     out |= {"r387.js"}  # 7.86: what her apps are, in her words (it names her apps), the master's alone
     out |= {"r345.js"}  # 7.55: the record of Ingenium's security, profiles and design, put into Ingenium's folder, the master's alone (her ways and her apps' plans)
@@ -1014,7 +1014,7 @@ def apply(out, ed):
 
 # 7.45 (19 November 2026), her words: "I also really want the Full edition to be rid of my information and all of my apps and be a real
 # full version of Ingenium but without my Author access and owner administrative functions like I have made clear many times." Read in
-# the full and gift editions' text (not only what their pages show): her DPhil plan (modules/r323.js, now the master's alone), her own
+# the full and gift editions' text (not only what their pages show): her plan (modules/r323.js, now the master's alone), her own
 # list of ways of working written into r327 (seeded in the master alone, but carried), and her own devices named in the words of
 # Fabrica's machines, the Cloud, the lending and Ship. Each edition but the master carries none of them: her ways list is empty there
 # (each person writes their own), and her devices are said as any person's computers, tablets and phones.

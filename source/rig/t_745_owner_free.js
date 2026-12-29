@@ -2,7 +2,7 @@
 // only in what its pages show (rig/t_627_editions reads the pages). Her words (19 November 2026): "I also really want the Full edition
 // to be rid of my information and all of my apps and be a real full version of Ingenium but without my Author access and owner
 // administrative functions like I have made clear many times."
-//   Refused anywhere in the file: her DPhil plan (modules/r323.js) and its facts, her own list of ways of working (r327's HERS), her own
+//   Refused anywhere in the file: her plan (modules/r323.js), her own list of ways of working (r327's HERS), her own
 //   devices named as hers, the parts that run in the master alone (Lector's recipe, the Workshop, the Author Studio, Troubleshoot, the
 //   Offline Project, her apps' demonstrations and copies, the build library, Ingenium's own rules).
 //   Her name: only where authorship, copyright and the licence stand (and the licence's owner keys, which every copy checks against).
@@ -11,7 +11,9 @@
 const fs = require('fs');
 let pass = 0, fail = 0; const ok = (c, m, d) => { console.log((c ? 'PASS ' : 'FAIL ') + m + (c || d === undefined ? '' : '  ' + JSON.stringify(d).slice(0, 900))); c ? pass++ : fail++; return !!c; };
 const REFUSED = [
-  ['her DPhil plan', /IngDPhil|Your DPhil plan|Internet Institute|Shirley Scholarships|Funded DPhil|Grand Union DTP|apply by 12 noon/],
+  // 9.00: the plan's details are no longer in any code (they are on her device, from her own plan file); the plan module itself, r323, is the
+  // master's alone, and its lists of the days, ways and facts written in code before 9.00 must be in no edition
+  ['her plan', /IngDPhil|var STEPS=\[\["\d{4}-\d{2}-\d{2}"|var (ROWS|FACTS)=\[\[|var GOAL="/],
   ['her ways of working', /Software that looks and feels alive|From Fabrica, 18 November 2026|The animated, popped-out 3D look and effect/],
   ['her devices', /\b[Yy]our (Mac mini|MacBook|HP laptop|Fire tablet)\b|on the HP laptop/],
   ['the master\'s own parts', /\["p(126|226|227|236|329|246|268|275|258|297|323|345)"\]/],
@@ -37,8 +39,17 @@ const WAYS = (() => {
     return [...new Set(grab('HERS', 0).concat(grab('LATER', 1)))].filter(t => t.length >= 12 && !wn.includes(t) && !wn.includes(JSON.stringify(t).slice(1, -1)));
   } catch (e) { return null; }
 })();
+// 9.00: OWNER_PLAN names the owner's own plan file, kept outside every repository. Each of its lines of 20 letters or more must be in
+// no page given, the master's included (master=ingenium.html may be given for this alone: the master's own parts are not refused in it).
+const PLAN = (() => { const f = process.env.OWNER_PLAN; if (!f) return null; const out = []; const walk = v => { if (typeof v === 'string') { if (v.length >= 20 && !/^\d{4}-/.test(v)) out.push(v); }
+  else if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === 'object') Object.keys(v).filter(k => k !== 'about').forEach(k => walk(v[k])); };
+  walk(JSON.parse(fs.readFileSync(f, 'utf8'))); return [...new Set(out)]; })();
 for (const pair of process.argv.slice(2)) {
   const [ed, file] = pair.split('='); const s = fs.readFileSync(file, 'utf8');
+  if (PLAN) { const found = PLAN.filter(t => s.includes(t) || s.includes(JSON.stringify(t).slice(1, -1)));
+    ok(found.length === 0, ed + ': none of the ' + PLAN.length + ' lines of her own plan file', found.length + ' found'); }
+  else console.log('NOTE ' + ed + ': no OWNER_PLAN given, so her plan file\'s own lines were not looked for');
+  if (ed === 'master') continue;
   const edv = (/var ING_EDITION="([a-z]+)"/.exec(s) || [])[1];
   ok(edv === ed, ed + ': the file is the ' + ed + ' edition', edv);
   for (const [what, re0] of REFUSED) {
