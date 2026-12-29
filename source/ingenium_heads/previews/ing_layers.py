@@ -122,7 +122,11 @@ def crisp(path):
     from PIL import Image, ImageFilter
     import numpy as np
     im = Image.open(path).convert("RGBA"); a = np.asarray(im).astype(np.float32) / 255.0; al = a[..., 3:4]
-    pm = Image.fromarray((np.clip(a[..., :3] * al, 0, 1) * 255 + 0.5).astype(np.uint8)); sh = np.asarray(pm.filter(ImageFilter.UnsharpMask(radius=1.1, percent=55, threshold=1))).astype(np.float32) / 255.0
+    pm = Image.fromarray((np.clip(a[..., :3] * al, 0, 1) * 255 + 0.5).astype(np.uint8))
+    pc = int(os.environ.get("ING_CRISP", "55")); f = pm.filter(ImageFilter.UnsharpMask(radius=1.1, percent=pc, threshold=1))
+    if os.environ.get("ING_CRISP2"):      # a second, finer pass for the edges and engraved lines
+        f = f.filter(ImageFilter.UnsharpMask(radius=0.6, percent=int(os.environ["ING_CRISP2"]), threshold=0))
+    sh = np.asarray(f).astype(np.float32) / 255.0
     rgb = np.where(al > 0.004, np.clip(sh / np.maximum(al, 0.004), 0, 1), 0.0); out = np.concatenate([rgb, al], axis=-1)
     Image.fromarray((out * 255 + 0.5).astype(np.uint8), "RGBA").save(path)
 def bbox(path):

@@ -20,3 +20,19 @@ lamps in the Tabularium's arcade.
   stone_tiles, clay_roof_tiles, large_red_bricks, saved as `<name>_diff.jpg`, `_nor.jpg`, `_rough.jpg` in /home/user/tools/assets/tex;
   clay_plaster and clay_block_wall come from the same place. The scanned trees and bushes (island_tree_01, island_tree_02,
   searsia_burchellii; Poly Haven, CC0) are .blend files in /home/user/tools/assets/models/<name>/ (`get_models.py`).
+
+## The second making (29 December 2026, built into Ingenium 9.08)
+
+Her words of the first: "The Roman forum looks poorly, the trees ... look marshmallow-like ... The buildings looks legos-like"; of the
+night sky: "there are no clouds, the stars still look super fake and there is no moon". She asked for it to be built into the app.
+- `forum2.py` and `forum2_rest.py`: the scene again, every moulding a swept profile, fluted columns, Corinthian and Ionic capitals made
+  once and repeated, roofs of real cover tiles, stone in courses with rounded edges and weather, statues modelled, the hill's ground a
+  photographed ground (aerial_grass_rock, dry_ground_rocks), the trees of thousands of foliage cards (`foliage_tex.py` makes the sprays)
+  with scanned olives and bushes. The head's view: `CAMX=-6 CAMY=25 CAMZ=2 PITCH=20 blender -b -P forum2.py -- h_day.png 2254 940 64 day`
+  (and `... 96 night`).
+- `compose2.py`: by Day, the render over the real photographed sky (kloofendal_48d_partly_cloudy_puresky, azimuth 150) softened toward
+  Ingenium's pastel. `compose3.py`: by Night, a real moonlit night (rogland_moonlit_night: its stars, parted from its sky so only the
+  brighter remain as points; its moon drawn as a small disk with its seas, read 5 degrees higher to stand above the temples) with the
+  Day's very clouds lit by the moon. `python3 compose3.py h_night.png h_night_mist0001.png <kloofendal.jpg> <rogland.jpg> out 150 210.2 54 20 5`
+- The pictures, as WebP, are carried by `source/build/modules/r465.js` (the card: no veil, halos round the letters, the movement in gold
+  a little smaller and further right).

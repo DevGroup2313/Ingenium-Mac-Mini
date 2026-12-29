@@ -30,7 +30,11 @@ def build(s, look):
     if look == "night":
         import random; rnd = random.Random(7)
         for k in range(46):
-            a = rnd.random() * 6.283; r = 0.15 + rnd.random() * 0.8; C.sphere("star%d" % k, 0.006 + rnd.random() * 0.007, I.glow(look, 0.8), loc=(r * math.cos(a), r * math.sin(a), 0.072), segs=6)
+            a = rnd.random() * 6.283; r = 0.15 + rnd.random() * 0.8; st = C.sphere("star%d" % k, 0.006 + rnd.random() * 0.007, I.glow(look, 0.8), loc=(r * math.cos(a), r * math.sin(a), 0.072), segs=6)
+            # (29 December 2026) her words: "four lines at the bottom ... only on there on Night mode ... it looks weird": each star was
+            # mirrored in the turned floor, whose grain drew the reflection out into a long line; the stars shine, unmirrored
+            if st is not None:
+                st.visible_glossy = False; st.visible_shadow = False
     big = gear("big", 0.58, 30, 0.07, I.silver(look, True), (0, 0, 0.12), spokes=6)
     C.lathe("ring", [(0.22, 0.155), (0.38, 0.155), (0.39, 0.17), (0.38, 0.185), (0.22, 0.185), (0.21, 0.17)], 120, I.enamel(look))
     I.engraved_star("heart", 0.15, look, loc=(0, 0, 0.155), plate_r=0.205, into=[big])   # her star engraved flush at the heart (27 December 2026)
