@@ -7308,7 +7308,225 @@
 "A warm day in autumn. Enjoy it while it lasts, then back to the work.": "Een warme herfstdag. Geniet ervan zolang het duurt, en dan weer aan het werk.",
 "Dark comes early in autumn. Quiet hours for deep work.": "In de herfst wordt het vroeg donker. Stille uren voor diep werk.",
 "Pressing the time in the top bar now opens the sky and the day instead of Vesta, and Vesta is one key inside it. Each sky has its own colours by Day and by Night, and every key rises and leans under the pointer. A sky you wear can set Day or Night and the motion. You can add skies of your own, and choose the season, the place and the shape of today. The lines that greet you there are Ingenium's own.": "Drukken op de tijd in de bovenbalk opent nu de lucht en de dag in plaats van Vesta, en Vesta is een knop daarbinnen. Elke lucht heeft zijn eigen kleuren, overdag en ’s nachts, en elke knop komt omhoog en kantelt onder de aanwijzer. Een lucht die je draagt, kan Dag of Nacht en de beweging kiezen. Je kunt je eigen luchten toevoegen, en het seizoen, de plek en de vorm van de dag kiezen. De regels die je daar begroeten, zijn van Ingenium zelf.",
-"Your app library carries Carpe Diem 1120, whose introduction door is refined: its top bar sits on the door's frame, the shapes of the day are light blue again, and its books lift whole.": "Je app-bibliotheek bevat Carpe Diem 1120, waarvan de toegangsdeur verfijnd is: de bovenbalk rust op het kozijn van de deur, de vormen van de dag zijn weer lichtblauw en de boeken komen in hun geheel omhoog."
+"Your app library carries Carpe Diem 1120, whose introduction door is refined: its top bar sits on the door's frame, the shapes of the day are light blue again, and its books lift whole.": "Je app-bibliotheek bevat Carpe Diem 1120, waarvan de toegangsdeur verfijnd is: de bovenbalk rust op het kozijn van de deur, de vormen van de dag zijn weer lichtblauw en de boeken komen in hun geheel omhoog.",
+"Add-ons": "Add-ons",
+"Comes later": "Komt later",
+"With the computer app": "Met de computer-app",
+"Coming…": "Onderweg…",
+"Made by Blender's community": "Gemaakt door de gemeenschap van Blender",
+"Made by Blender’s community": "Gemaakt door de gemeenschap van Blender",
+"It comes only from extensions.blender.org, Blender's own platform; any other address is refused.": "Het komt alleen van extensions.blender.org, het eigen platform van Blender; elk ander adres wordt geweigerd.",
+"Its makers, as Blender's platform names them.": "De makers, zoals het platform van Blender ze noemt.",
+"In the Blender kept here": "In de Blender die hier bewaard wordt",
+"Where to find it": "Waar je het vindt",
+"Blender is needed first: get it, then this.": "Eerst is Blender nodig: haal het op, dan dit.",
+"It needs a newer Blender.": "Het heeft een nieuwere Blender nodig.",
+"Not added yet. It is added to the Blender kept by Opes, in its own settings.": "Nog niet toegevoegd. Het wordt toegevoegd aan de Blender die Opes bewaart, in zijn eigen instellingen.",
+"Add-ons come to this computer app in a coming build.": "Add-ons komen in een volgende versie naar deze computer-app.",
+"Add-ons are added on your Mac or PC, in the Ingenium app.": "Add-ons worden toegevoegd op je Mac of pc, in de Ingenium-app.",
+"Add-ons are added on your Mac or PC, in the Phaistos app.": "Add-ons worden toegevoegd op je Mac of pc, in de Phaistos-app.",
+"Open Ingenium on your Mac or PC to add it.": "Open Ingenium op je Mac of pc om het toe te voegen.",
+"Open Phaistos on your Mac or PC to add it.": "Open Phaistos op je Mac of pc om het toe te voegen.",
+"Get Blender first": "Eerst Blender ophalen",
+"Open Blender": "Blender openen",
+"Getting it…": "Bezig met ophalen…",
+"Your add-ons, again": "Je add-ons, opnieuw",
+"Your add-ons are being got again.": "Je add-ons worden opnieuw opgehaald.",
+"They could not be got.": "Ze konden niet worden opgehaald.",
+"It could not be got.": "Het kon niet worden opgehaald.",
+"the fingerprint did not match": "de vingerafdruk kwam niet overeen",
+"It could not be opened.": "Het kon niet worden geopend.",
+"It was not removed.": "Het is niet verwijderd.",
+"Mountains, valleys and rolling hills grown from noise, as ground you can shape: the land of a scene in a few presses.": "Bergen, dalen en heuvels gegroeid uit ruis, als grond die je kunt vormen: het land van een scène in een paar klikken.",
+"In Blender: Add, Mesh, Landscape.": "In Blender: Toevoegen, Mesh, Landscape.",
+"Trees grown from a few numbers: their trunk, branches and leaves, and the wind in them. It needs Blender 5.2 or newer.": "Bomen gegroeid uit een paar getallen: hun stam, takken en bladeren, en de wind erin. Het heeft Blender 5.2 of nieuwer nodig.",
+"In Blender: Add, Curve, Sapling Tree Gen.": "In Blender: Toevoegen, Curve, Sapling Tree Gen.",
+"Rooms, walls, doors, windows, stairs and roofs, made to measure: buildings for a scene.": "Kamers, muren, deuren, ramen, trappen en daken, op maat: gebouwen voor een scène.",
+"In Blender: Add, Mesh, Archimesh.": "In Blender: Toevoegen, Mesh, Archimesh.",
+"More shapes to begin from: gems, gears, pipes, stars, twisted forms and more.": "Meer vormen om mee te beginnen: edelstenen, tandwielen, buizen, sterren, gedraaide vormen en meer.",
+"In Blender: Add, Mesh, Extra Objects.": "In Blender: Toevoegen, Mesh, Extra Objects.",
+"The true sun of a place, a day and an hour, so a scene's Day light falls as it would there; it suits the Day and Night views.": "De echte zon van een plek, een dag en een uur, zodat het daglicht van een scène valt zoals het daar zou vallen; past bij de dag- en nachtweergaven.",
+"In Blender: the World's properties, Sun Position.": "In Blender: de eigenschappen van de Wereld, Sun Position.",
+"Tools for shaping a model by hand: rings made round, curves made smooth, two edges bridged.": "Gereedschap om een model met de hand te vormen: ringen rond gemaakt, bochten glad gemaakt, twee randen verbonden.",
+"In Blender: in Edit Mode, the right-click menu, LoopTools.": "In Blender: in Bewerkmodus, het rechtsklikmenu, LoopTools.",
+"Real ground and maps in Blender: heights of the land and streets from OpenStreetMap, credited as their licence asks.": "Echte grond en kaarten in Blender: de hoogten van het land en straten van OpenStreetMap, met de vermelding die hun licentie vraagt.",
+"In Blender: the GIS menu.": "In Blender: het GIS-menu.",
+"BlenderGIS is not on Blender's platform: it comes from its maker's own page, which Opes could not check yet. It comes in a later build, checked as the others are.": "BlenderGIS staat niet op het platform van Blender: het komt van de eigen pagina van de maker, die Opes nog niet kon controleren. Het komt in een latere versie, gecontroleerd zoals de andere.",
+"The queue": "De wachtrij",
+"Nothing waiting. The last renders are below.": "Niets wacht. De laatste renders staan hieronder.",
+"Nothing waiting. A scene from Chat or from Made in Opes waits here for its turn, one at a time.": "Niets wacht. Een scène uit Chat of uit Gemaakt in Opes wacht hier op haar beurt, één tegelijk.",
+"Hold": "Vasthouden",
+"Carry on": "Doorgaan",
+"See it": "Bekijken",
+"Building the scene": "De scène wordt gebouwd",
+"Lighting the scene": "De scène wordt belicht",
+"Keeping the picture": "Het beeld wordt bewaard",
+"Waiting its turn": "Wacht op zijn beurt",
+"Waiting for mains power": "Wacht op netstroom",
+"one render ahead of it": "één render ervoor",
+"held, it waits until you carry it on": "vastgehouden, het wacht tot je doorgaat",
+"paused, the computer is resting from it": "gepauzeerd, de computer rust even",
+"done": "klaar",
+"stopped": "gestopt",
+"at work": "bezig",
+"It could not be done.": "Het kon niet worden gedaan.",
+"The heat guard": "De hittewacht",
+"How hard Blender may work, and when.": "Hoe hard Blender mag werken, en wanneer.",
+"Processor cores": "Processorkernen",
+"The graphics chip": "De grafische chip",
+"Cycles draws with the graphics chip where it can (Metal on a Mac with Apple silicon); where it cannot, the processor draws.": "Cycles tekent met de grafische chip waar het kan (Metal op een Mac met Apple-chip); waar het niet kan, tekent de processor.",
+"The processor draws. The graphics chip is often quicker, and warmer.": "De processor tekent. De grafische chip is vaak sneller, en warmer.",
+"A new render begins": "Een nieuwe render begint",
+"At once": "Meteen",
+"On mains power": "Op netstroom",
+"A new render waits until the computer is on mains power.": "Een nieuwe render wacht tot de computer op netstroom staat.",
+"A new render begins as soon as its turn comes.": "Een nieuwe render begint zodra het zijn beurt is.",
+"Made in Opes": "Gemaakt in Opes",
+"Your works": "Je werken",
+"A temple by the water": "Een tempel aan het water",
+"Marble columns and a terracotta roof on a green rise, a golden sphere, trees and stones.": "Marmeren zuilen en een terracotta dak op een groene heuvel, een gouden bol, bomen en stenen.",
+"An observatory on a hill": "Een sterrenwacht op een heuvel",
+"A white dome with its telescope on a hill, a path of stones, the stars over it by Night.": "Een witte koepel met zijn telescoop op een heuvel, een pad van stenen, de sterren erboven 's nachts.",
+"A garden of columns": "Een tuin van zuilen",
+"Two rows of columns and an arch among trees, on stone, with lanterns that shine by Night.": "Twee rijen zuilen en een boog tussen bomen, op steen, met lantaarns die 's nachts schijnen.",
+"Hills under the sky": "Heuvels onder de hemel",
+"Rolling hills, a few trees and rocks, the open sky: a calm ground for any page.": "Glooiende heuvels, een paar bomen en rotsen, de open hemel: een rustige grond voor elke pagina.",
+"A page head, by Day and by Night": "Een paginakop, overdag en 's nachts",
+"A view all round, by Day and by Night": "Een uitzicht rondom, overdag en 's nachts",
+"A picture for a phone, by Day and by Night": "Een beeld voor een telefoon, overdag en 's nachts",
+"Ask Chat to make one": "Chat vragen er een te maken",
+"Made in Opes comes to this computer app in a coming build.": "Gemaakt in Opes komt in een volgende versie naar deze computer-app.",
+"Made in Opes keeps what Blender makes for you on your Mac or PC, in the Ingenium app.": "Gemaakt in Opes bewaart wat Blender voor je maakt op je Mac of pc, in de Ingenium-app.",
+"Made in Opes keeps what Blender makes for you on your Mac or PC, in the Phaistos app.": "Gemaakt in Opes bewaart wat Blender voor je maakt op je Mac of pc, in de Phaistos-app.",
+"Reading your works…": "Je werken worden gelezen…",
+"Nothing made yet. Choose one of the three above, or ask Chat: Blender draws it on this computer, by Day and by Night, and it is kept here.": "Nog niets gemaakt. Kies een van de drie hierboven, of vraag het Chat: Blender tekent het op deze computer, overdag en 's nachts, en het wordt hier bewaard.",
+"Blender is drawing it…": "Blender tekent het…",
+"No picture yet": "Nog geen beeld",
+"Blender draws the whole view around one place, as a picture all round (a panorama), first as a quick look, by Day and by Night.": "Blender tekent het hele uitzicht rond één plek, als een beeld rondom (een panorama), eerst als een snelle blik, overdag en 's nachts.",
+"Blender draws it upright, the shape of a phone's screen, first as a quick look, by Day and by Night.": "Blender tekent het rechtop, in de vorm van een telefoonscherm, eerst als een snelle blik, overdag en 's nachts.",
+"Blender draws it wide, the shape of a page's head, first as a quick look, by Day and by Night.": "Blender tekent het breed, in de vorm van een paginakop, eerst als een snelle blik, overdag en 's nachts.",
+"It begins": "Het begint",
+"It could not begin.": "Het kon niet beginnen.",
+"Blender draws it now, by Day and then by Night. It waits its turn in the queue.": "Blender tekent het nu, overdag en dan 's nachts. Het wacht op zijn beurt in de wachtrij.",
+"It waits in the queue for its hour.": "Het wacht in de wachtrij op zijn uur.",
+"‹ All your works": "‹ Al je werken",
+"By Day": "Overdag",
+"By Night": "'s Nachts",
+"Open in Blender": "Openen in Blender",
+"Blender opens its scene.": "Blender opent de scène.",
+"The full picture": "Het volledige beeld",
+"The full picture waits its turn in the queue.": "Het volledige beeld wacht op zijn beurt in de wachtrij.",
+"The full picture waits its turn in Opes's queue.": "Het volledige beeld wacht op zijn beurt in de wachtrij van Opes.",
+"Show in the Finder": "Tonen in de Finder",
+"Show in the Explorer": "Tonen in de Verkenner",
+"It was not saved.": "Het is niet bewaard.",
+"Removed.": "Verwijderd.",
+"Its record": "Het verslag",
+"Free software (GPL): what you make with it is yours.": "Vrije software (GPL): wat je ermee maakt, is van jou.",
+"Opes's scene script": "Het scènescript van Opes",
+"Opes’s scene script": "Het scènescript van Opes",
+"It built the scene from its recipe: no code of the model ran.": "Het bouwde de scène uit het recept: er draaide geen code van het model.",
+"By Day, a quick look": "Overdag, een snelle blik",
+"By Day, the full picture": "Overdag, het volledige beeld",
+"By Night, a quick look": "'s Nachts, een snelle blik",
+"By Night, the full picture": "'s Nachts, het volledige beeld",
+"Free for any use": "Vrij voor elk gebruik",
+"It is made only of Opes's own shapes and materials, with nothing from a library.": "Het is alleen gemaakt van de eigen vormen en materialen van Opes, met niets uit een bibliotheek.",
+"Credits are needed": "Vermeldingen zijn nodig",
+"Some of its parts ask that their makers be named.": "Sommige delen vragen dat hun makers worden genoemd.",
+"Its recipe": "Het recept",
+"Room on this computer": "Ruimte op deze computer",
+"Press to measure what Blender, its add-ons and your works take here.": "Druk om te meten wat Blender, de add-ons en je werken hier innemen.",
+"It could not be measured.": "Het kon niet worden gemeten.",
+"Blender's settings and add-ons": "De instellingen en add-ons van Blender",
+"Blender 4.5 LTS's settings and add-ons": "De instellingen en add-ons van Blender 4.5 LTS",
+"Downloads stopped part way": "Downloads halverwege gestopt",
+"It was not cleared.": "Het is niet leeggemaakt.",
+"Newer versions": "Nieuwere versies",
+"Opes looks only when you press, in its makers' own lists, and never gets anything on its own.": "Opes kijkt alleen als je drukt, in de eigen lijsten van de makers, en haalt nooit iets uit zichzelf op.",
+"Opes looks only when you press, in its makers’ own lists, and never gets anything on its own.": "Opes kijkt alleen als je drukt, in de eigen lijsten van de makers, en haalt nooit iets uit zichzelf op.",
+"Reading its makers' lists…": "De lijsten van de makers worden gelezen…",
+"Its makers' lists could not be read now.": "De lijsten van de makers konden nu niet worden gelezen.",
+"One newer version is listed.": "Er staat één nieuwere versie in de lijst.",
+"Everything kept here is the newest its makers list.": "Alles wat hier bewaard wordt, is het nieuwste dat de makers vermelden.",
+"Get the newer one": "De nieuwere ophalen",
+"Its makers list it; Opes gets a newer Blender in a coming build of the app, checked as this one was.": "De makers vermelden het; Opes haalt een nieuwere Blender in een volgende versie van de app, gecontroleerd zoals deze.",
+"Press Get the newer one: it comes from its makers' list, checked against the fingerprint that list gives.": "Druk op De nieuwere ophalen: het komt uit de lijst van de makers, gecontroleerd met de vingerafdruk die die lijst geeft.",
+"download.blender.org could not be read now": "download.blender.org kon nu niet worden gelezen",
+"extensions.blender.org could not be read now": "extensions.blender.org kon nu niet worden gelezen",
+"Made in Opes:": "Gemaakt in Opes:",
+"This picture is kept on the computer that made it, in Made in Opes.": "Dit beeld wordt bewaard op de computer die het maakte, in Gemaakt in Opes.",
+"This picture is no longer kept here: it was removed, or it was made on another computer.": "Dit beeld wordt hier niet meer bewaard: het is verwijderd, of op een andere computer gemaakt.",
+"Blender is still drawing: its pictures come here as they are done.": "Blender tekent nog: de beelden komen hier zodra ze klaar zijn.",
+"Make it larger": "Groter maken",
+"See it in Opes": "Bekijken in Opes",
+"Let the model make a 3D picture in Blender?": "Het model een 3D-beeld laten maken in Blender?",
+"Always allow it": "Altijd toestaan",
+"Allow once": "Eén keer toestaan",
+"Tools for this page": "Gereedschap voor deze pagina",
+"Tools for this page (Opes)": "Gereedschap voor deze pagina (Opes)",
+"A picture for this page's head": "Een beeld voor de kop van deze pagina",
+"By Day and by Night: choose a scene in Made in Opes, and Blender draws it.": "Overdag en 's nachts: kies een scène in Gemaakt in Opes, en Blender tekent het.",
+"Ask Chat for a 3D picture": "Chat om een 3D-beeld vragen",
+"Say what you see in your own words; the model writes its recipe, and Blender draws it.": "Zeg in je eigen woorden wat je ziet; het model schrijft het recept, en Blender tekent het.",
+"A cover for a document": "Een omslag voor een document",
+"Ask Chat for a 3D cover, drawn by Blender, for the document you are reading.": "Vraag Chat om een 3D-omslag, getekend door Blender, voor het document dat je leest.",
+"A light, a surface or a model": "Een licht, een oppervlak of een model",
+"From Poly Haven, ambientCG and Sketchfab, in Opes's Libraries.": "Van Poly Haven, ambientCG en Sketchfab, in de Bibliotheken van Opes.",
+"Blender's add-ons": "De add-ons van Blender",
+"Landscapes, trees, buildings and the true sun, added to the Blender kept by Opes.": "Landschappen, bomen, gebouwen en de echte zon, toegevoegd aan de Blender die Opes bewaart.",
+"Every work, with its Day and Night pictures and its record.": "Elk werk, met de beelden overdag en 's nachts en het verslag.",
+"Connectors on this page": "Connectoren op deze pagina",
+"Connections on this page": "Verbindingen op deze pagina",
+"No connector is on here. A connector lends the model tools from an outside service.": "Hier staat geen connector aan. Een connector leent het model gereedschap van een externe dienst.",
+"Settings, Connectors": "Instellingen, Connectoren",
+"Make a 3D picture with Opes and Blender, by Day and by Night, for this page:": "Maak een 3D-beeld met Opes en Blender, overdag en 's nachts, voor deze pagina:",
+"Make a 3D cover picture with Opes and Blender for my document, by Day and by Night:": "Maak een 3D-omslagbeeld met Opes en Blender voor mijn document, overdag en 's nachts:",
+"Make a 3D picture with Opes and Blender, by Day and by Night:": "Maak een 3D-beeld met Opes en Blender, overdag en 's nachts:",
+"Build": "Build",
+"Only read": "Alleen lezen",
+"On: only its tools that read are offered, none that change anything.": "Aan: alleen het gereedschap dat leest wordt aangeboden, niets dat iets verandert.",
+"Ask before every change": "Vragen vóór elke wijziging",
+"On: each tool that changes something asks you first, every time. Off: it does not ask, on this connector only.": "Aan: elk gereedschap dat iets verandert, vraagt het je eerst, elke keer. Uit: het vraagt niet, alleen bij deze connector.",
+"Its uses": "Het gebruik",
+"Not used yet. Each use is noted here, on this device only.": "Nog niet gebruikt. Elk gebruik wordt hier genoteerd, alleen op dit apparaat.",
+"it reported a problem": "het meldde een probleem",
+"Clear its uses": "Het gebruik wissen",
+"It only reads.": "Het leest alleen.",
+"It works on no page now.": "Het werkt nu op geen enkele pagina.",
+"Nothing waits for you here. When a model would use a tool that changes something, such as asking Blender for a 3D picture, it asks you first in its conversation: once, always, or not now.": "Hier wacht niets op je. Als een model gereedschap wil gebruiken dat iets verandert, zoals Blender om een 3D-beeld vragen, vraagt het je eerst in het gesprek: één keer, altijd, of niet nu.",
+"Nothing waits for you here. When the model would use a tool that changes something, such as asking Blender for a 3D picture, it asks you first in its conversation: once, always, or not now.": "Hier wacht niets op je. Als het model gereedschap wil gebruiken dat iets verandert, zoals Blender om een 3D-beeld vragen, vraagt het je eerst in het gesprek: één keer, altijd, of niet nu.",
+"On: in Chat and Code, a model may ask Blender for a 3D picture, and asks you first each time unless you say always. Off: it may not.": "Aan: in Chat en Code mag een model Blender om een 3D-beeld vragen, en het vraagt je eerst, elke keer, tenzij je altijd zegt. Uit: het mag niet.",
+"Opes, further: Blender's add-ons join the shelf (A.N.T. Landscape, Sapling Tree Gen, Archimesh, Extra Mesh Objects, Sun Position and LoopTools), each from Blender's own platform, checked against its makers' fingerprint and added to the Blender kept by Opes. Blender's card now shows the room it takes, clears what can be made again, and looks for newer versions only when you press.": "Opes, verder: de add-ons van Blender komen op de plank (A.N.T. Landscape, Sapling Tree Gen, Archimesh, Extra Mesh Objects, Sun Position en LoopTools), elk van het eigen platform van Blender, gecontroleerd met de vingerafdruk van de makers en toegevoegd aan de Blender die Opes bewaart. De kaart van Blender toont nu de ruimte die het inneemt, maakt leeg wat opnieuw kan worden gemaakt en zoekt alleen naar nieuwere versies als je drukt.",
+"Made in Opes: a picture for a page head, a view all round or a picture for a phone, drawn by Blender on your Mac or PC by Day and by Night, and kept with its record (what made it, and its licence). Renders wait their turn in a queue you can pause, carry on and stop, with a heat guard for the processor and the graphics chip, and quiet hours: at night, or on mains power.": "Gemaakt in Opes: een beeld voor een paginakop, een uitzicht rondom of een beeld voor een telefoon, getekend door Blender op je Mac of pc, overdag en 's nachts, en bewaard met het verslag (wat het maakte, en de licentie). Renders wachten op hun beurt in een wachtrij die je kunt pauzeren, voortzetten en stoppen, met een hittewacht voor de processor en de grafische chip, en stille uren: 's nachts, of op netstroom.",
+"In Chat, a model may now ask Blender for a 3D picture: it sends only a recipe of shapes, materials and light, never code; you are asked first, and the picture shows under its answer with keys to open it in Blender, make it larger or save a copy. A Tools key in the top bar shows what Opes can make for the page you are on. Each connector now has the pages where it works, a choice to only read, a choice to ask before every change, and a list of its uses.": "In Chat kan een model Blender nu om een 3D-beeld vragen: het stuurt alleen een recept van vormen, materialen en licht, nooit code; jou wordt eerst gevraagd, en het beeld verschijnt onder het antwoord met knoppen om het in Blender te openen, groter te maken of een kopie te bewaren. Een knop Gereedschap in de bovenbalk toont wat Opes kan maken voor de pagina waarop je bent. Elke connector heeft nu de pagina's waar hij werkt, een keuze om alleen te lezen, een keuze om vóór elke wijziging te vragen, en een lijst van het gebruik.",
+"From KDE's own server, download.kde.org, which sends each download on to one of KDE's mirrors: its size and fingerprint, written into Opes from KDE's own list, decide. On a Mac, KDE's signature is checked too.": "Van de eigen server van KDE, download.kde.org, die elke download doorgeeft aan een van de spiegels van KDE: de grootte en de vingerafdruk, in Opes geschreven uit de eigen lijst van KDE, beslissen. Op een Mac wordt ook de handtekening van KDE gecontroleerd.",
+"From Inkscape's own server, media.inkscape.org, checked against the fingerprint Inkscape lists beside each file. On a Mac, Inkscape's signature is checked too; on Windows, Windows's own installer unpacks Inkscape's signed package into Opes's folder, and nothing is installed.": "Van de eigen server van Inkscape, media.inkscape.org, gecontroleerd met de vingerafdruk die Inkscape naast elk bestand vermeldt. Op een Mac wordt ook de handtekening van Inkscape gecontroleerd; op Windows pakt het eigen installatieprogramma van Windows het ondertekende pakket van Inkscape uit in de map van Opes, en wordt er niets geïnstalleerd.",
+"FFmpeg's makers publish its source only. On a Mac, Opes gets the build signed by Martin Riedl, for Apple silicon and Intel; on Windows, the build by gyan.dev, which FFmpeg's own page names. Each is checked against its builder's fingerprint.": "De makers van FFmpeg publiceren alleen de broncode. Op een Mac haalt Opes de door Martin Riedl ondertekende versie, voor Apple silicon en Intel; op Windows die van gyan.dev, die de eigen pagina van FFmpeg noemt. Elk wordt gecontroleerd met de vingerafdruk van wie hem bouwde.",
+"From npm's own registry, run by Node.js from nodejs.org, which Opes keeps for it alone, in its folder. Node.js is checked against its makers' fingerprint list, and npm checks each package against the registry's.": "Uit het eigen register van npm, uitgevoerd door Node.js van nodejs.org, dat Opes alleen daarvoor bewaart, in de eigen map. Node.js wordt gecontroleerd met de lijst met vingerafdrukken van de makers, en npm controleert elk pakket met die van het register.",
+"Models made lighter for live pages: their meshes packed, their textures made WebP.": "Modellen lichter gemaakt voor levende pagina’s: hun meshes ingepakt, hun texturen als WebP.",
+"GIMP comes in a later build. Krita already paints and retouches photos in Opes.": "GIMP komt in een latere versie. Krita schildert en retoucheert al foto’s in Opes.",
+"Open Krita": "Krita openen",
+"Open Inkscape": "Inkscape openen",
+"Make a drawing a picture": "Een tekening een afbeelding maken",
+"Make a film in Made in Opes": "Een film maken in Gemaakt in Opes",
+"Make a model lighter": "Een model lichter maken",
+"The picture is beside the drawing.": "De afbeelding staat naast de tekening.",
+"It could not be made.": "Het kon niet worden gemaakt.",
+"Open a work that has both its pictures, then press A film from Day to Night.": "Open een werk met beide afbeeldingen en druk dan op Een film van Dag naar Nacht.",
+"It was not made lighter.": "Het is niet lichter gemaakt.",
+"Where it comes from": "Waar het vandaan komt",
+"See the film": "De film bekijken",
+"Make the film again": "De film opnieuw maken",
+"A film from Day to Night": "Een film van Dag naar Nacht",
+"FFmpeg is making the film…": "FFmpeg maakt de film…",
+"The film is made: it is beside the work's pictures.": "De film is gemaakt: hij staat naast de afbeeldingen van het werk.",
+"It was not made.": "Het is niet gemaakt.",
+"A film needs both its pictures, by Day and by Night.": "Een film heeft beide afbeeldingen nodig, overdag en ’s nachts.",
+"Open in Krita": "Openen in Krita",
+"Krita opens the picture.": "Krita opent de afbeelding.",
+"It could not be shown.": "Het kon niet worden getoond.",
+"Opes gets four more programs, each checked, as Blender is, against the fingerprint published by those who make or build it: Krita for painting and photos, Inkscape for drawings, FFmpeg for films (a film from Day to Night of any work in Made in Opes) and glTF Transform, which makes a model lighter for live pages.": "Opes krijgt vier programma’s erbij, elk gecontroleerd, zoals Blender, met de vingerafdruk die wie het maakt of bouwt publiceert: Krita om te schilderen en foto’s te retoucheren, Inkscape voor tekeningen, FFmpeg voor films (een film van Dag naar Nacht van elk werk in Gemaakt in Opes) en glTF Transform, dat een model lichter maakt voor levende pagina’s."
 },
 "g": {
 "Status: {1}. The app needs its engine once before models can run.": "Status: {1}. De app heeft zijn engine één keer nodig voordat modellen kunnen draaien.",
@@ -7364,7 +7582,10 @@
 "Used {n} fact Ingenium knows: {1}": "{n} feit gebruikt dat Ingenium kent: {1}",
 "A model you made in Ollama keeps its instructions in its Modelfile. In a terminal, {1} followed by the model's name prints it. Paste it here: its instructions become a way of working, which any conversation can switch on with the + key, and a folder can carry.": "Een model dat je in Ollama maakte, bewaart zijn instructies in zijn Modelfile. In een terminal toont {1} gevolgd door de naam van het model het. Plak het hier: de instructies worden een werkwijze, die elk gesprek met de +-knop kan aanzetten en die een map kan meedragen.",
 "GitHub calls it {1}": "GitHub noemt het {1}",
-"Point at the tree to still it; {1} to see what it changed, in the panels below.": "Wijs de boom aan om hem stil te zetten; {1} om te zien wat ze veranderde, in de panelen hieronder."
+"Point at the tree to still it; {1} to see what it changed, in the panels below.": "Wijs de boom aan om hem stil te zetten; {1} om te zien wat ze veranderde, in de panelen hieronder.",
+"{1} Made in Opes: {2}": "{1} Gemaakt in Opes: {2}",
+"It works only in {1}.": "Het werkt alleen in {1}.",
+"It works only in {1} and {2}.": "Het werkt alleen in {1} en {2}."
 },
 "p": [
 [
@@ -11834,6 +12055,310 @@
 [
 "break, {#} min",
 "pauze, {#} min"
+],
+[
+"On in Blender {#}",
+"Aan in Blender {#}"
+],
+[
+"Needs Blender {#}",
+"Blender {#} nodig"
+],
+[
+"{#} · GPL licence · a Blender add-on",
+"{#} · GPL-licentie · een add-on voor Blender"
+],
+[
+"{#} KB",
+"{#} kB"
+],
+[
+"Made by {w}",
+"Gemaakt door {w}"
+],
+[
+"On in Blender {#} kept by Opes, in its own settings. A Blender you installed yourself is never touched.",
+"Aan in de Blender {#} die Opes bewaart, in zijn eigen instellingen. Een Blender die je zelf hebt geïnstalleerd, wordt nooit aangeraakt."
+],
+[
+"It needs Blender {#1} or newer; the Blender kept here is {#2}.",
+"Het heeft Blender {#1} of nieuwer nodig; de Blender die hier bewaard wordt is {#2}."
+],
+[
+"Blender opens, with {w} on.",
+"Blender opent, met {w} aan."
+],
+[
+"{w} was removed.",
+"{w} is verwijderd."
+],
+[
+"It was not removed: {s}",
+"Het is niet verwijderd: {s}"
+],
+[
+"Getting {w} from extensions.blender.org…",
+"{w} wordt opgehaald van extensions.blender.org…"
+],
+[
+"It could not be got: {s}",
+"Het kon niet worden opgehaald: {s}"
+],
+[
+"{w} is on in Blender, checked against its makers' fingerprint.",
+"{w} staat aan in Blender, gecontroleerd met de vingerafdruk van de makers."
+],
+[
+"It was not added: {s}",
+"Het is niet toegevoegd: {s}"
+],
+[
+"{#} of your add-ons are not in this Blender. Press to get them back.",
+"{#} van je add-ons staan niet in deze Blender. Druk om ze terug te krijgen."
+],
+[
+"They could not be got: {s}",
+"Ze konden niet worden opgehaald: {s}"
+],
+[
+"By Day, a quick look: {s}",
+"Overdag, een snelle blik: {s}"
+],
+[
+"By Day, the full picture: {s}",
+"Overdag, het volledige beeld: {s}"
+],
+[
+"By Night, a quick look: {s}",
+"'s Nachts, een snelle blik: {s}"
+],
+[
+"By Night, the full picture: {s}",
+"'s Nachts, het volledige beeld: {s}"
+],
+[
+"Tracing the light: sample {#1} of {#2}",
+"Het licht wordt getraceerd: sample {#1} van {#2}"
+],
+[
+"Waiting for the night ({#})",
+"Wacht op de nacht ({#})"
+],
+[
+"{#} renders ahead of it",
+"{#} renders ervoor"
+],
+[
+"not drawn ({s})",
+"niet getekend ({s})"
+],
+[
+"Made by Day: {w}. It is in Made in Opes.",
+"Overdag gemaakt: {w}. Het staat in Gemaakt in Opes."
+],
+[
+"Made by Night: {w}. It is in Made in Opes.",
+"'s Nachts gemaakt: {w}. Het staat in Gemaakt in Opes."
+],
+[
+"Blender could not draw {w}: {s}",
+"Blender kon {w} niet tekenen: {s}"
+],
+[
+"It could not be done: {s}",
+"Het kon niet worden gedaan: {s}"
+],
+[
+"{#1} of {#2}",
+"{#1} van {#2}"
+],
+[
+"All {#}",
+"Alle {#}"
+],
+[
+"A new render waits for the night, from {#1} to {#2}.",
+"Een nieuwe render wacht op de nacht, van {#1} tot {#2}."
+],
+[
+"{d} · from Opes",
+"{d} · uit Opes"
+],
+[
+"{d} · from Chat",
+"{d} · uit Chat"
+],
+[
+"{d} · from a page",
+"{d} · uit een pagina"
+],
+[
+"{d} · from Opes · being drawn",
+"{d} · uit Opes · wordt getekend"
+],
+[
+"{d} · from Chat · being drawn",
+"{d} · uit Chat · wordt getekend"
+],
+[
+"Made {d} in Opes · a quick look",
+"Gemaakt op {d} in Opes · een snelle blik"
+],
+[
+"Made {d} in Opes · the full picture",
+"Gemaakt op {d} in Opes · het volledige beeld"
+],
+[
+"Made {d} from Chat · a quick look",
+"Gemaakt op {d} vanuit Chat · een snelle blik"
+],
+[
+"Made {d} from Chat · the full picture",
+"Gemaakt op {d} vanuit Chat · het volledige beeld"
+],
+[
+"Made {d} in Opes · being drawn",
+"Gemaakt op {d} in Opes · wordt getekend"
+],
+[
+"Made {d} from Chat · being drawn",
+"Gemaakt op {d} vanuit Chat · wordt getekend"
+],
+[
+"It could not begin: {s}",
+"Het kon niet beginnen: {s}"
+],
+[
+"Saved: {w}",
+"Bewaard: {w}"
+],
+[
+"It was not saved: {s}",
+"Het is niet bewaard: {s}"
+],
+[
+"{#1} × {#2} points, {#3} samples, drawn by the graphics chip in {#4} seconds",
+"{#1} × {#2} punten, {#3} samples, getekend door de grafische chip in {#4} seconden"
+],
+[
+"{#1} × {#2} points, {#3} samples, drawn by the processor in {#4} seconds",
+"{#1} × {#2} punten, {#3} samples, getekend door de processor in {#4} seconden"
+],
+[
+"{#1} shapes, {#2} lights of its own. Kept beside its pictures: {w}",
+"{#1} vormen, {#2} eigen lichten. Bewaard naast de beelden: {w}"
+],
+[
+"{#1} shapes, {#2} light of its own. Kept beside its pictures: {w}",
+"{#1} vormen, {#2} eigen licht. Bewaard naast de beelden: {w}"
+],
+[
+"{#1} shape, {#2} lights of its own. Kept beside its pictures: {w}",
+"{#1} vorm, {#2} eigen lichten. Bewaard naast de beelden: {w}"
+],
+[
+"{#1} shape, {#2} light of its own. Kept beside its pictures: {w}",
+"{#1} vorm, {#2} eigen licht. Bewaard naast de beelden: {w}"
+],
+[
+"{#1} GB in all; {#2} GB free on this computer.",
+"{#1} GB in totaal; {#2} GB vrij op deze computer."
+],
+[
+"{#1} MB in all; {#2} GB free on this computer.",
+"{#1} MB in totaal; {#2} GB vrij op deze computer."
+],
+[
+"Clear what can be made again ({#} MB)",
+"Leegmaken wat opnieuw kan worden gemaakt ({#} MB)"
+],
+[
+"Clear what can be made again ({#} GB)",
+"Leegmaken wat opnieuw kan worden gemaakt ({#} GB)"
+],
+[
+"{#} MB freed.",
+"{#} MB vrijgemaakt."
+],
+[
+"{#} GB freed.",
+"{#} GB vrijgemaakt."
+],
+[
+"It was not cleared: {s}",
+"Het is niet leeggemaakt: {s}"
+],
+[
+"{#} newer versions are listed.",
+"Er staan {#} nieuwere versies in de lijst."
+],
+[
+"(you have {#}). {s}",
+"(je hebt {#}). {s}"
+],
+[
+"“{w}”: {#1} shapes, {#2} lights. Blender draws a quick look by Day and by Night on this computer, about a minute of its work. The model sends only this recipe, never code.",
+"‘{w}’: {#1} vormen, {#2} lichten. Blender tekent een snelle blik overdag en 's nachts op deze computer, ongeveer een minuut werk. Het model stuurt alleen dit recept, nooit code."
+],
+[
+"What Opes can make for {w}: Blender draws on this computer, by Day and by Night, and nothing runs without your yes.",
+"Wat Opes kan maken voor {w}: Blender tekent op deze computer, overdag en 's nachts, en niets draait zonder jouw ja."
+],
+[
+"What Opes can make for {w}. Blender draws on your Mac or PC, in the Ingenium app.",
+"Wat Opes kan maken voor {w}. Blender tekent op je Mac of pc, in de Ingenium-app."
+],
+[
+"What Opes can make for {w}. Blender draws on your Mac or PC, in the Phaistos app.",
+"Wat Opes kan maken voor {w}. Blender tekent op je Mac of pc, in de Phaistos-app."
+],
+[
+"{w} is on in conversations.",
+"{w} staat aan in gesprekken."
+],
+[
+"{w} are on in conversations.",
+"{w} staan aan in gesprekken."
+],
+[
+"Remove {w} from this computer? Its folder goes with it.",
+"{w} van deze computer verwijderen? De map gaat mee."
+],
+[
+"{w} opens in its own window.",
+"{w} opent in een eigen venster."
+],
+[
+"{w} is not kept on this computer yet: press Get it.",
+"{w} staat nog niet op deze computer: druk op Ophalen."
+],
+[
+"{w} comes to this computer app in a coming build.",
+"{w} komt naar de computer-app in een volgende versie."
+],
+[
+"The lighter model is beside the first one: {#}% of its size.",
+"Het lichtere model staat naast het eerste: {#}% van de grootte."
+],
+[
+"Made by FFmpeg on {d}.",
+"Gemaakt door FFmpeg op {d}."
+],
+[
+"It could not be made: {s}",
+"Het kon niet worden gemaakt: {s}"
+],
+[
+"It was not made lighter: {s}",
+"Het is niet lichter gemaakt: {s}"
+],
+[
+"It was not made: {s}",
+"Het is niet gemaakt: {s}"
+],
+[
+"It could not be shown: {s}",
+"Het kon niet worden getoond: {s}"
 ]
 ]
 }

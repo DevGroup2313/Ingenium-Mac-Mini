@@ -45,6 +45,19 @@ body[data-theme="night"] .cn-sheet .cn-tag{color:#8fd0a9}body[data-theme="night"
 .cn-sw[aria-checked="true"]{background:var(--accent,#6a3fb5)}.cn-sw[aria-checked="true"]::after{transform:translateX(14px)}
 .cn-sw:focus-visible{outline:2px solid var(--accent,#6a3fb5);outline-offset:2px}
 body[data-motion="minimal"] .cn-sw::after{transition:none}
+/* 9.03: where a connector works, whether it may change things, whether it asks first, and its uses (the app's own colours, Day and Night) */
+.cn-sheet .cn-903 h4{margin:14px 0 6px;font-size:13px;color:var(--ink-1)}
+.cn-sheet .cn-pages{display:flex;flex-wrap:wrap;gap:6px}
+.cn-sheet .cn-chip{font:600 12.5px/1 var(--sans);padding:7px 12px;border-radius:999px;border:1px solid var(--hairline,rgba(34,26,46,.14));background:transparent;color:var(--ink-2);cursor:pointer}
+.cn-sheet .cn-chip[aria-pressed="true"]{background:var(--accent,#6a3fb5);border-color:transparent;color:#fff}
+body[data-theme="night"] .cn-sheet .cn-chip[aria-pressed="true"]{color:#1b1426}
+.cn-sheet .cn-opt{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:.5px solid var(--hairline,rgba(34,26,46,.12))}
+.cn-sheet .cn-opt .cn-t{flex:1 1 auto;min-width:0}
+.cn-sheet .cn-opt .cn-t b{display:block;color:var(--ink-1);font-weight:650;font-size:13.5px}
+.cn-sheet .cn-opt .cn-t span{display:block;font-size:12.5px;line-height:1.45;color:var(--ink-3)}
+.cn-sheet .cn-log{list-style:none;margin:6px 0 8px;padding:0;display:flex;flex-direction:column;gap:4px;max-height:200px;overflow:auto;font-size:12.5px;color:var(--ink-2)}
+.cn-sheet .cn-log li b{color:var(--ink-1);font-weight:600}
+.cn-sheet .cn-log li.bad{color:#9a5a12}body[data-theme="night"] .cn-sheet .cn-log li.bad{color:#f0b070}
 </style>
 <script>try{(window.__ingParts=window.__ingParts||{})["p220"]="started";}catch(_){}
 /* R220 · connectors: see the note at the top of its styles.
@@ -120,6 +133,12 @@ function add(o){var c={id:"cn"+Date.now().toString(36)+Math.random().toString(36
 function remove(id){state.connectors=L().filter(function(c){return c.id!==id;});delete SESS[id];(state.chats||[]).forEach(function(ch){if(ch.connectors)delete ch.connectors[id];});save();paintAll();}
 
 /* ================= 4. which conversations have which ================= */
+/* 9.03: where a model works with tools: Chat, Code (a conversation on a project) or Build; a connector works where she said (all, until she
+   chooses), and offers only its tools that read when she said Only read */
+function whereNow903(){try{var b=D.getElementById("page-build");if(b&&b.classList.contains("active"))return "build";var c=cur();if(typeof W.ccIsCode==="function"&&W.ccIsCode(c))return "code";}catch(e){}return "chat";}
+function pageOk903(c){return !Array.isArray(c.pages)||c.pages.indexOf(whereNow903())>=0;}
+function logUse903(c,t,ok){try{if(!Array.isArray(state.connLog))state.connLog=[];state.connLog.unshift({at:Date.now(),cid:c.id,c:String(c.name||"").slice(0,60),t:String(t.title||t.name||"").slice(0,80),pg:whereNow903(),ok:!!ok});
+    if(state.connLog.length>200)state.connLog.length=200;save();}catch(e){}}
 function enabledFor(chat,c){if(!c||!c.ok)return false;var m=chat&&chat.connectors;if(m&&m[c.id]!==undefined)return !!m[c.id];return c.on!==false;}
 function activeFor(chat){return L().some(function(c){return enabledFor(chat,c)&&(c.tools||[]).some(function(t){return !t.off;});});}
 function namesFor(chat){return L().filter(function(c){return enabledFor(chat,c);}).map(function(c){return c.name;});}
@@ -129,7 +148,7 @@ function setFor(chat,id,on){if(!chat)return;chat.connectors=chat.connectors||{};
 var REG={};
 function tname(c,t){var base="mcp_"+slug(c.name).slice(0,18)+"_"+String(t.name).replace(/[^A-Za-z0-9_-]/g,"_"),n=base.slice(0,64),k=2;
   while(REG[n]&&!(REG[n].cid===c.id&&REG[n].tool===t.name)){n=(base.slice(0,60)+"_"+k++).slice(0,64);}return n;}
-function permit(c,t,args){if(t.ro||(c.allow&&c.allow[t.name]))return Promise.resolve(true);
+function permit(c,t,args){if(t.ro||c.askOff||(c.allow&&c.allow[t.name]))return Promise.resolve(true);
   var shown="";try{shown=JSON.stringify(args||{});}catch(e){shown="";}if(shown.length>500)shown=shown.slice(0,500)+"…";
   var o={title:"Let the model use “"+(t.title||t.name)+"” ("+c.name+")?",text:(t.description?t.description.split(/\n/)[0].slice(0,220)+" ":"")+"It can change something"+(t.destructive?", and may delete or overwrite":"")+". With: "+(shown||"nothing"),
     choices:[{label:"Always allow it",value:"always"},{label:"Allow once",value:"once",primary:true}],cancel:"Not now"};
@@ -139,12 +158,12 @@ function handler(cid,tool){return function(ws,a){var c=byId(cid),t=c&&(c.tools||
     if(!c||!t)return {text:"That connector or tool is no longer here.",err:true,step:{i:"!",t:"A connector's tool that is no longer here",bad:true}};
     var label=(t.title||t.name)+" ("+c.name+")";
     return permit(c,t,a).then(function(ok){if(!ok)return {text:"She did not allow "+label+" now. Answer without it, or ask her.",step:{i:"⚡",t:"She kept "+label+" for later",you:true}};
-      return call(c,t.name,a).then(function(r){return {text:r.text,err:r.isError,step:{i:"⚡",t:"Used "+label+(r.isError?" · it reported a problem":""),bad:r.isError}};},
-        function(e){return {text:"The connector could not answer: "+(e&&e.message||e),err:true,step:{i:"!",t:"Could not use "+label+": "+String(e&&e.message||e).slice(0,100),bad:true}};});});};}
+      return call(c,t.name,a).then(function(r){logUse903(c,t,!r.isError);return {text:r.text,err:r.isError,step:{i:"⚡",t:"Used "+label+(r.isError?" · it reported a problem":""),bad:r.isError}};},
+        function(e){logUse903(c,t,false);return {text:"The connector could not answer: "+(e&&e.message||e),err:true,step:{i:"!",t:"Could not use "+label+": "+String(e&&e.message||e).slice(0,100),bad:true}};});});};}
 function register(){var A=W.IngAgent;if(!A||typeof A.addTool!=="function")return false;
   L().forEach(function(c){(c.tools||[]).forEach(function(t){var n=tname(c,t);REG[n]={cid:c.id,tool:t.name};var sc=t.inputSchema&&typeof t.inputSchema==="object"?t.inputSchema:{type:"object",properties:{}};if(sc.type!=="object")sc={type:"object",properties:{}};
       A.addTool({name:n,description:((c.name+": "+(t.title?t.title+". ":"")+(t.description||t.name))+(t.ro?"":" (It changes something: the person is asked first.)")).slice(0,1024),input_schema:sc},handler(c.id,t.name),
-        {ro:t.ro,when:function(){var cc=byId(c.id),tt=cc&&(cc.tools||[]).filter(function(x){return x.name===t.name;})[0];return !!(cc&&tt&&!tt.off&&enabledFor(cur(),cc));}});});});
+        {ro:t.ro,when:function(){var cc=byId(c.id),tt=cc&&(cc.tools||[]).filter(function(x){return x.name===t.name;})[0];return !!(cc&&tt&&!tt.off&&enabledFor(cur(),cc)&&pageOk903(cc)&&(!cc.ro||tt.ro));}});});});
   return true;}
 
 /* ================= 6. the sheets: add a connector, and one connector's tools ================= */
@@ -172,15 +191,31 @@ function addSheet(){var s=sheet('<h3>Add a connector</h3><p class="small muted" 
       function(e){go.disabled=false;say.className="cn-say bad";say.textContent=String(e&&e.message||e);});};
   setTimeout(function(){nm.focus();},40);}
 function detailSheet(c){var s=sheet('<h3>'+escH(c.name)+'</h3><p class="small muted" style="margin-top:0">'+escH(c.url)+(c.server&&c.server.name?' · '+escH(c.server.name+(c.server.version?" "+c.server.version:"")):"")+'. The tools switched on are offered to the model where this connector is on.</p>'
-    +'<ul class="cn-tools" id="cnTools"></ul><div class="cn-say" id="cnSay" role="status"></div>'
+    +'<ul class="cn-tools" id="cnTools"></ul><div class="cn-say" id="cnSay" role="status"></div><div class="cn-903" id="cn903"></div>'
     +'<div class="cn-keys"><button class="btn ghost" type="button" id="cnDel">Remove the connector</button>'+(c.allow&&Object.keys(c.allow).length?'<button class="btn ghost" type="button" id="cnAsk">Ask again before every change</button>':'')+'<button class="btn ghost" type="button" id="cnTest">Test again</button><button class="btn primary" type="button" id="cnOk">Done</button></div>');
-  var tl=s.querySelector("#cnTools"),say=s.querySelector("#cnSay");toolsList(c,tl,true);
+  var tl=s.querySelector("#cnTools"),say=s.querySelector("#cnSay");toolsList(c,tl,true);more903(c,s.querySelector("#cn903"));
   s.querySelector("#cnOk").onclick=function(){closeModal();register();paintAll();};
   s.querySelector("#cnTest").onclick=function(){say.className="cn-say";say.textContent="Asking "+host(c.url)+"…";test(c).then(function(){say.textContent="It answers: "+c.tools.length+" tools.";toolsList(c,tl,true);},function(e){say.className="cn-say bad";say.textContent=String(e&&e.message||e);});};
   var ak=s.querySelector("#cnAsk");if(ak)ak.onclick=function(){c.allow={};save();toolsList(c,tl,true);ak.remove();say.textContent="Every tool that changes something asks again.";};
   s.querySelector("#cnDel").onclick=function(){closeModal();Promise.resolve(typeof W.ingAsk==="function"?W.ingAsk({title:"Remove "+c.name+"?",text:"Its tools are no longer offered, and its token is forgotten on this device. Nothing changes on the server.",yes:"Remove it",danger:true}):W.confirm("Remove "+c.name+"?")).then(function(ok){if(ok){remove(c.id);toast(c.name+" is removed.");}});};}
 
 /* ================= 7. where it shows: Settings, the + menu, the Code session's column ================= */
+/* 9.03: in its sheet, where it works, whether it may change things, whether it asks first, and its uses */
+function more903(c,box){if(!box)return;box.innerHTML="";var P=[["chat","Chat"],["code","Code"],["build","Build"]];
+  box.appendChild(mk("h4",null,"Where it works"));var row=mk("div","cn-pages");
+  P.forEach(function(x){var on=!Array.isArray(c.pages)||c.pages.indexOf(x[0])>=0,b=mk("button","cn-chip",x[1]);b.type="button";b.setAttribute("aria-pressed",String(on));
+    b.onclick=function(){var cur0=Array.isArray(c.pages)?c.pages.slice():P.map(function(y){return y[0];}),k=cur0.indexOf(x[0]);if(k>=0)cur0.splice(k,1);else cur0.push(x[0]);
+      c.pages=cur0.length===P.length?null:cur0;save();register();more903(c,box);paintAll();};row.appendChild(b);});box.appendChild(row);
+  function line(label,note,on,fn){var r=mk("div","cn-opt"),t=mk("div","cn-t");t.appendChild(mk("b",null,label));t.appendChild(mk("span",null,note));r.appendChild(t);r.appendChild(sw(on,label,function(b){fn();save();register();more903(c,box);paintAll();}));box.appendChild(r);}
+  line("Only read","On: only its tools that read are offered, none that change anything.",!!c.ro,function(){c.ro=!c.ro;});
+  line("Ask before every change","On: each tool that changes something asks you first, every time. Off: it does not ask, on this connector only.",!c.askOff,function(){c.askOff=!c.askOff;});
+  var L=(Array.isArray(state.connLog)?state.connLog:[]).filter(function(x){return x.cid===c.id;}).slice(0,20);
+  box.appendChild(mk("h4",null,"Its uses"));
+  if(!L.length)box.appendChild(mk("p","cn-none","Not used yet. Each use is noted here, on this device only."));
+  else{var ul=mk("ul","cn-log");L.forEach(function(x){var li=mk("li",x.ok?"":"bad");var d=new Date(x.at);li.appendChild(mk("b",null,x.t));
+      [({chat:"Chat",code:"Code",build:"Build"}[x.pg]||x.pg),d.getDate()+" "+["January","February","March","April","May","June","July","August","September","October","November","December"][d.getMonth()],("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)].concat(x.ok?[]:["it reported a problem"]).forEach(function(w){
+        li.appendChild(D.createTextNode(" · "));li.appendChild(mk("span",null,w));});ul.appendChild(li);});box.appendChild(ul);
+    var cl=mk("button","btn ghost small","Clear its uses");cl.type="button";cl.onclick=function(){state.connLog=(state.connLog||[]).filter(function(x){return x.cid!==c.id;});save();more903(c,box);};box.appendChild(cl);}}
 function sw(on,label,fn){var b=mk("button","cn-sw");b.type="button";b.setAttribute("role","switch");b.setAttribute("aria-checked",String(!!on));b.setAttribute("aria-label",label);b.onclick=function(e){e.stopPropagation();fn(b);};return b;}
 function paintCard(){var page=$("page-settings");if(!page)return;var card=$("cnCard");
   if(!card){card=mk("div","card");card.id="cnCard";card.innerHTML='<h2 class="sec">Connectors</h2><p class="small muted" style="margin-top:0">Tools from outside services that the model can use in Chat and in Code: servers that speak MCP, the open standard for tools. Ingenium sends a connector only what the model asks of it, and asks you first before any tool that changes something.</p><div id="cnList"></div><div class="cn-k"><button class="btn primary" type="button" id="cnAddKey">Add a connector</button></div>';
@@ -190,7 +225,11 @@ function paintCard(){var page=$("page-settings");if(!page)return;var card=$("cnC
   if(!L().length){list.appendChild(mk("p","cn-none","No connector yet."));return;}
   L().forEach(function(c){var row=mk("div","cn-row"),t=mk("div","cn-t");t.appendChild(mk("b",null,c.name));t.appendChild(D.createTextNode(" "));
     var n=(c.tools||[]).length,ro=(c.tools||[]).filter(function(x){return x.ro;}).length;
-    t.appendChild(mk("span",c.ok?"":"bad",c.ok?(host(c.url)+" · "+n+" tool"+(n===1?"":"s")+" ("+ro+" only read)"):(host(c.url)+" · not connected: "+(c.err||"not tested"))));row.appendChild(t);
+    t.appendChild(mk("span",c.ok?"":"bad",c.ok?(host(c.url)+" · "+n+" tool"+(n===1?"":"s")+" ("+ro+" only read)"):(host(c.url)+" · not connected: "+(c.err||"not tested"))));
+    if(c.ok&&c.ro)t.appendChild(mk("span",null,"It only reads."));
+    if(c.ok&&Array.isArray(c.pages)){var pg=mk("span","cn-pg");if(!c.pages.length)pg.textContent="It works on no page now.";else{pg.appendChild(D.createTextNode("It works only in "));
+      c.pages.forEach(function(x,i){if(i)pg.appendChild(D.createTextNode(i===c.pages.length-1?" and ":", "));pg.appendChild(mk("b",null,{chat:"Chat",code:"Code",build:"Build"}[x]||x));});pg.appendChild(D.createTextNode("."));}t.appendChild(pg);}
+    row.appendChild(t);
     var k=mk("div","cn-k");var s1=sw(c.on!==false,"On in new conversations",function(b){c.on=!(c.on!==false);b.setAttribute("aria-checked",String(c.on!==false));save();paintAll();});k.appendChild(s1);k.appendChild(mk("span","small muted","on in conversations"));
     var tk=mk("button","btn small ghost","Tools…");tk.type="button";tk.onclick=function(){detailSheet(c);};k.appendChild(tk);row.appendChild(k);list.appendChild(row);});}
 (function wrapPlus(){var o=W.paintPlus;if(typeof o!=="function")return;W.paintPlus=paintPlus=function(view){var m=$("chatPlusMenu");
