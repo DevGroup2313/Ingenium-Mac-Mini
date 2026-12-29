@@ -1,0 +1,74 @@
+# The Quiet Screen's ancient cities by Day (29 December 2026), rendered on GitHub's machines, each a job of its own.
+# Her list (29 December 2026): "Ingenium: own 3D landscape for every page head except Opes, Vesta, Home, Adamas"; each head stands before
+# one of the Quiet Screen's places, and seven of them (the ancient cities) had been rendered by Night only. Their own scene
+# (day/land_ancient.py, with LAND_DAY=1: the sun from the moon's bearing, the sky's light, no lamp) renders each by Day; land_export.py
+# (day=1) lays it on the very rows of its Night picture (lands/<city>.json). The scenes read ring/'s shared parts (land_lib, land_kit,
+# land_real, land_tone) and its photo-scan fetchers; day/ is a folder of its own so that a change here never restarts the ring's renders.
+# The pictures are kept as each job's artifact; nothing is built or released here, and nothing is photographed but the scene.
+name: The Quiet Screen's ancient cities by Day (renders)
+
+on:
+  push:
+    branches: ['claude/tender-fermat-3f415n']
+    paths:
+      - 'source/build/thoughts/quiet_v3/day/**'
+      - '.github/workflows/quiet-day-render.yml'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quiet-day-render-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    name: ${{ matrix.city }} by Day
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      matrix:
+        city: [alexandria, thebes, babylon, tenochtitlan, angkor, minoan, isle]
+    env:
+      RING: source/build/thoughts/quiet_v3/ring
+      DAY: source/build/thoughts/quiet_v3/day
+      LANDS: source/build/thoughts/quiet_v3/lands
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            source/build/thoughts/quiet_v3/ring
+            source/build/thoughts/quiet_v3/day
+            source/build/thoughts/quiet_v3/lands
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Blender 5.3 as a Python module, and what the scenes read
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxrender1 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libgl1 libsm6 > /dev/null
+          python -m pip install --disable-pip-version-check -q bpy==5.3.1 numpy scipy pillow
+          python -c "import bpy; print('Blender', bpy.app.version_string)"
+      - name: The photo scans (Poly Haven, CC0), each checked against Poly Haven's list
+        run: |
+          bash "$RING/tools/fetch_assets.sh" "$RUNNER_TEMP/assets"
+      - name: Render the city by Day
+        run: |
+          mkdir -p "$RUNNER_TEMP/w"
+          cp "$RING"/*.py "$DAY"/*.py "$RUNNER_TEMP/w/"
+          cd "$RUNNER_TEMP/w"
+          LAND_DAY=1 LAND_RES=1 LAND_ASSETS="$RUNNER_TEMP/assets" python land_ancient.py ${{ matrix.city }} "$RUNNER_TEMP/out" final 2>&1 | grep -v "CUEW" | tail -40
+      - name: The screen's Day picture, on the rows of its Night picture
+        run: |
+          mkdir -p "$RUNNER_TEMP/exp"
+          cp "$LANDS/${{ matrix.city }}.json" "$RUNNER_TEMP/exp/${{ matrix.city }}.json"
+          cd "$RUNNER_TEMP/w"
+          python land_export.py "$RUNNER_TEMP/out/channels.npz" "$RUNNER_TEMP/exp/${{ matrix.city }}" day=1
+          rm "$RUNNER_TEMP/exp/${{ matrix.city }}.json"
+          ls -la "$RUNNER_TEMP/exp"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quiet-day-${{ matrix.city }}
+          path: ${{ runner.temp }}/exp/
+          if-no-files-found: error
