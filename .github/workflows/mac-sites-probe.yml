@@ -1,10 +1,11 @@
-# The sites probe (29 December 2026): how long each site takes to open in the browser's tabs on a Mac, and why some do not open.
+# The sites probe (29 December 2026): how long each site takes to open in the browser's tabs, and why some do not open.
 # Her list (29 December 2026): "Browsers in Ingenium and Phaistos: find why they are slow and sometimes fail to open sites, and fix it".
-# This opens some 25 public front pages in pywebview 6.2.1 (as the Mac apps open their page) through the real tab host
-# (source/build/desktop/ing_tabs.py, the same file in Ingenium and Phaistos): in a plain WKWebView for comparison, in the tab host by Day,
-# by Night with light pages darkened, by Night with each site as it offers itself, and in the app's own page opened as she opens it.
-# It writes words only (source/rig/mac_sites/sites.py): nothing is photographed or published, and nothing is built or released.
-name: The browser's sites on a Mac (the sites probe)
+# The first round (sites.py, run 52474634709 on GitHub's Intel Mac) opened 25 front pages one at a time through the real tab host
+# (source/build/desktop/ing_tabs.py, the same file in Ingenium and Phaistos): every one opened, by Day and by Night, as fast as a plain
+# WKWebView. This second round (sites2.py) looks where the trouble may be: Windows's tabs (WebView2), twelve sites asked for at once as
+# "Reopen them" does, and awkward addresses (no https, broken certificates, a PDF, sign-in pages and web apps that test their browser).
+# It writes words only: nothing is photographed or published, and nothing is built or released.
+name: The browser's sites on a Mac and on Windows (the sites probe)
 
 on:
   push:
@@ -21,47 +22,65 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  probe:
-    name: Open the sites, time them, and note every failure
-    # GitHub's Apple silicon Macs were too few to take the first run (29 December 2026: "not acquired ... even after multiple
-    # attempts"), so the probe runs on its Intel Mac, as The Forge's Mac build does; WebKit and the tab host are the same there.
+  mac:
+    name: On a Mac (the second round)
+    # GitHub's Apple silicon Macs were too few to take the first run (29 December 2026), so the probe runs on its Intel Mac, as The Forge's
+    # Mac build does; WebKit and the tab host are the same there.
     runs-on: macos-15-intel
-    timeout-minutes: 120
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v5
-
+        with:
+          sparse-checkout: |
+            source/build/desktop
+            source/rig/mac_sites
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-
       - name: pywebview, as the apps are built with it
-        run: |
-          python -m pip install --disable-pip-version-check pywebview==6.2.1
-          sw_vers
-          sysctl -n machdep.cpu.brand_string hw.ncpu hw.memsize
-
-      - name: A plain WKWebView (the comparison)
-        timeout-minutes: 25
-        run: python source/rig/mac_sites/sites.py bare "$RUNNER_TEMP/sp" || true
-
-      - name: The browser's tab host, by Day
-        timeout-minutes: 25
-        run: python source/rig/mac_sites/sites.py host "$RUNNER_TEMP/sp" || true
-
-      - name: The browser's tab host, by Night, light pages darkened
-        timeout-minutes: 25
-        run: python source/rig/mac_sites/sites.py night "$RUNNER_TEMP/sp" || true
-
-      - name: The browser's tab host, by Night, each site as it offers itself
-        timeout-minutes: 25
-        run: python source/rig/mac_sites/sites.py nightsite "$RUNNER_TEMP/sp" || true
-
-      - name: The app's own page, each site opened as she opens one
-        timeout-minutes: 40
-        run: python source/rig/mac_sites/sites.py real "$RUNNER_TEMP/sp" "$GITHUB_WORKSPACE/ingenium.html" || true
-
+        run: python -m pip install --disable-pip-version-check pywebview==6.2.1
+      - name: Twelve sites at once, then each shown
+        timeout-minutes: 15
+        run: python source/rig/mac_sites/sites2.py many "$RUNNER_TEMP/sp" || true
+      - name: Awkward addresses
+        timeout-minutes: 30
+        run: python source/rig/mac_sites/sites2.py edge "$RUNNER_TEMP/sp" || true
       - name: What the probe found
         if: always()
         run: |
-          for f in "$RUNNER_TEMP"/sp/sites_*.txt; do echo "===== $f"; cat "$f"; done
-          { echo '```'; for f in "$RUNNER_TEMP"/sp/sites_*.txt; do echo "===== $(basename "$f")"; cat "$f"; done; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          for f in "$RUNNER_TEMP"/sp/sites2_*.txt; do echo "===== $f"; cat "$f"; done
+          { echo '```'; for f in "$RUNNER_TEMP"/sp/sites2_*.txt; do echo "===== $(basename "$f")"; cat "$f"; done; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+  windows:
+    name: On Windows (WebView2's tabs)
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            source/build/desktop
+            source/rig/mac_sites
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: pywebview, as the apps are built with it
+        run: python -m pip install --disable-pip-version-check pywebview==6.2.1
+      - name: The 25 front pages, one at a time
+        timeout-minutes: 25
+        run: python source/rig/mac_sites/sites2.py host "$env:RUNNER_TEMP\sp"
+        continue-on-error: true
+      - name: Twelve sites at once, then each shown
+        timeout-minutes: 15
+        run: python source/rig/mac_sites/sites2.py many "$env:RUNNER_TEMP\sp"
+        continue-on-error: true
+      - name: Awkward addresses
+        timeout-minutes: 30
+        run: python source/rig/mac_sites/sites2.py edge "$env:RUNNER_TEMP\sp"
+        continue-on-error: true
+      - name: What the probe found
+        if: always()
+        shell: bash
+        run: |
+          for f in "$RUNNER_TEMP"/sp/sites2_*.txt; do echo "===== $f"; cat "$f"; done
+          { echo '```'; for f in "$RUNNER_TEMP"/sp/sites2_*.txt; do echo "===== $(basename "$f")"; cat "$f"; done; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
