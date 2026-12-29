@@ -1761,7 +1761,7 @@ var CLD={m:null,src:"",img:null,ok:false,bad:false,tried:false};
 /* 5.2: the real sky (block "qsc-sky-data"): the photograph round the whole horizon, and its measures; on: whether the scene has it as
    a picture (false if that failed, so that the old clouds show instead) */
 var SKY={m:null,src:"",img:null,ok:false,bad:false,tried:false,on:false,fail:false},SKU=[0,0,1,1];
-function skyMeta(){if(SKY.m||SKY.bad)return SKY.m;try{var el=document.getElementById("qsc-sky-data"),D=el?JSON.parse(el.textContent):null;
+function skyMeta(){if(SKY.m||SKY.bad)return SKY.m;var el=document.getElementById("qsc-sky-data");if(!el)return null;try{var D=JSON.parse(el.textContent);
     if(D&&D.img&&D.m&&D.m.el>0&&D.m.size)SKY.m=D.m,SKY.src=D.img;else SKY.bad=true;}catch(e){SKY.bad=true;}return SKY.m;}
 function skyLoad(cb){if(SKY.ok||SKY.tried||SKY.bad||!skyMeta())return;SKY.tried=true;var im=new Image();
   im.onload=function(){SKY.img=im;SKY.ok=true;if(cb)cb();};im.onerror=function(){SKY.bad=true;};im.src=SKY.src;}
@@ -3824,7 +3824,7 @@ function create(H){H=H||{};
     /* the sky */
     var s4=sec(box,WORDS.sky);s4.appendChild(segRow(WORDS.clouds,[["calm",WORDS.calm],["breezy",WORDS.breezy],["windy",WORDS.windy]],"cl"));
     s4.appendChild(segRow(WORDS.weatherL||"Weather",[["fair",WORDS.fair||"Fair"],["showers",WORDS.showers||"Showers"],["rain",WORDS.rain||"Rain"]],"wx"));
-    if(skyMeta())s4.appendChild(segRow(WORDS.skyDayL||"Day sky",[["app",WORDS.skyApp||"App colours"],["true",WORDS.skyTrue||"True colours"]],"ds"));
+    s4.appendChild(segRow(WORDS.skyDayL||"Day sky",[["app",WORDS.skyApp||"App colours"],["true",WORDS.skyTrue||"True colours"]],"ds"));
     s4.appendChild(swRow(dy?WORDS.birds:WORDS.stars,dy?"bd":"fs"));
     /* the screen */
     var s5=sec(box,WORDS.screenL);s5.appendChild(swRow(WORDS.wordsL,"wd"));
@@ -3906,6 +3906,8 @@ function create(H){H=H||{};
     var w=(ln?ln+" ":"")+(s?WORDS.stay:bw?bw+(WORDS.stay?" "+WORDS.stay:""):(CF.obp||"place")!=="lantern"&&!((CF.obp||"place")==="place"&&root&&root.getAttribute("data-qsc-gl")==="0")&&WORDS.breatheNone?WORDS.breatheNone:WORDS.breathe);if(small.textContent!==w)small.textContent=w;}
   /* the app's colours, by day or by night, its night (starlit or elven), and its motion */
   var lastSet={},dressKey="";
+  /* QS53LAND: a land arriving late is a reason to choose the light again (opened before it was unpacked, the screen took the moon's) */
+  try{window.addEventListener("qsc-land",function(){if(!root||!open)return;var was=dayNow;try{dress();}catch(e){}if(dayNow!==was&&scene){try{scene.reland();}catch(e){}}});}catch(e){}
   /* whether the last light of the Dusk scene is gold: where the app's own night is not violet */
   var duskGold=false;
   function goldLook(o){var c=rgba(o&&o.skyLo||DEF.night.skyLo);if(!c)return false;var a=Math.max(c[0],c[1],c[2]),b=Math.min(c[0],c[1],c[2]),d=a-b;if(d<12)return true;
