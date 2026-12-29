@@ -11,13 +11,13 @@
   "name": "carpe_diem_public_sample.html",
   "from": "carpe-diem-demo, index.html (Carpe Diem 1093, its Public sample)",
   "base": {
-   "size": 86033510,
-   "sha256": "4beeb923ee06e80c42cda76498da3e000af575690f5504e09973e676e532b28b",
-   "version": "1119"
+   "size": 86371415,
+   "sha256": "7de917288b77b1add03f5227028e5b54f713a9524689646a513ed156cb9f1d74",
+   "version": "1120"
   },
   "recipe": {
-   "size": 8688230,
-   "sha256": "3f7cce1b2e24dd07b28f5e7fc4cd576addecf4752c7cbf58f029a36c50e52cac"
+   "size": 8688951,
+   "sha256": "b2be474b9aaf4b01cee9feb6b77ff5488555fdb2a2f4dc67a5b472a722623e33"
   }
  },
  "forge": {
