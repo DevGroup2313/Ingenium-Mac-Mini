@@ -281,6 +281,8 @@ function help(){var P=W.IngHelp&&IngHelp.pages;if(!P||typeof P!=="object")return
 
 /* ================= 5. the Guide: what is new, Folders, the Career Studio, the models ================= */
 var NEW=[
+  ["9.03", "Pressing the time in the top bar now opens the sky and the day instead of Vesta, and Vesta is one key inside it. Each sky has its own colours by Day and by Night, and every key rises and leans under the pointer. A sky you wear can set Day or Night and the motion. You can add skies of your own, and choose the season, the place and the shape of today. The lines that greet you there are Ingenium's own."],
+  ["9.03", "Your app library carries Carpe Diem 1120, whose introduction door is refined: its top bar sits on the door's frame, the shapes of the day are light blue again, and its books lift whole.", "master"],
   ["9.02", "In the browser, a site typed by its name alone now opens even when it has no secure address. The secure address is tried first. If it cannot be reached, the plain address is opened once, and the address bar marks it as not secure."],
   ["9.02", "Tabs from last time now come back asleep, each with its name and logo. A tab's page opens only when you show it, so reopening many tabs no longer slows the browser down."],
   ["9.01", "Fabrica's tree of versions now asks your device for its power-saving graphics chip when it draws its diamonds and glass beads, as every other 3D drawing in Ingenium already does. They look just as before. On a computer with two graphics chips, this can let the larger chip rest, for less heat, quieter fans and a longer battery.", "fabrica"],
