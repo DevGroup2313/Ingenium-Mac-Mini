@@ -281,6 +281,7 @@ function help(){var P=W.IngHelp&&IngHelp.pages;if(!P||typeof P!=="object")return
 
 /* ================= 5. the Guide: what is new, Folders, the Career Studio, the models ================= */
 var NEW=[
+  ["9.07", "The places behind the page heads are taken away again: they did not look right, by Day above all. They will come back only once their new design has been approved."],
   ["9.06", "While Clepsydra runs, the sky's small sign beside the time and the time's title are now written only when they change, not every second. Ingenium wakes less often at rest, for less heat and a longer battery."],
   ["9.06", "Your app library carries Phaistos 4.02. In Phaistos, pressing the time in the top bar now opens the sky and the day, and Clepsydra is one key inside it. Its Opes gains Blender's add-ons, Made in Opes and four more programs: Krita, Inkscape, FFmpeg and glTF Transform. The lake of its Quiet Screen now turns the whole way round, and its ancient cities stand in the sun by Day. Phaistos also wakes less often at rest while Clepsydra runs.", "master"],
   ["9.05", "The Quiet Screen all round: the lake of the four quiet scenes now turns the whole way round, by Day and by Night, its far shore and its woods going on behind you. From where you sit, small lights on the water lead to two other spots, by the island and by the wooded point; press one, and the boat goes there."],
