@@ -273,9 +273,13 @@ function vcEnamel(nx,ny,nz,base,nt,o){var l=Math.sqrt(nx*nx+ny*ny+nz*nz);nx/=l;n
       if(!hit)continue;var p=(j*S*d+i)*4;px[p]=Math.round(o[0]*255);px[p+1]=Math.round(o[1]*255);px[p+2]=Math.round(o[2]*255);px[p+3]=255;}
     x.putImageData(im,0,0);return FT[key]=c;}
   /* ---------- diamonds: Build's own round brilliant, rendered small by the graphics chip in eight steps of its turn, once ---------- */
+  /* 9.01 (29 December 2026): this drawing and the glass beads' below ask for the power-saving graphics chip (powerPreference
+     "low-power"), as every other 3D drawing in Ingenium already does. It is a request to the browser only: what they draw stays the
+     same. On a computer with two graphics chips it can let the larger one rest. Her words (28 December 2026): "Performance on every
+     device: no heat, no fans, no battery drain, no lag (all apps)". */
   var GEM={},GS=48;
   function gemFrames(nt){var key=nt?"n":"d";if(GEM[key]!==undefined)return GEM[key];GEM[key]=null;var d=dpr(),N=Math.round(GS*d),c=D.createElement("canvas");c.width=c.height=N;var gl=null;
-    try{gl=c.getContext("webgl",{premultipliedAlpha:true,alpha:true,antialias:false,preserveDrawingBuffer:true});}catch(e){}if(!gl)return null;
+    try{gl=c.getContext("webgl",{premultipliedAlpha:true,alpha:true,antialias:false,preserveDrawingBuffer:true,powerPreference:"low-power"});}catch(e){}if(!gl)return null;
     var D2R=Math.PI/180,R0=1,G0=0.012,HT=0.31,AT=0.53;function grp(az,sl,dn,px,py,pz){var a=az*D2R,s2=sl*D2R,n=[Math.sin(s2)*Math.cos(a),(dn?-1:1)*Math.cos(s2),Math.sin(s2)*Math.sin(a)];return [n[0],n[1],n[2],n[0]*px+n[1]*py+n[2]*pz];}
     function onR(az,sl,dn,r,y){var a=az*D2R;return grp(az,sl,dn,r*Math.cos(a),y,r*Math.sin(a));}
     var GR=[onR(0,34.5,false,R0,G0),onR(22.5,21.5,false,AT,HT),onR(11.25,41,false,R0,G0),onR(33.75,41,false,R0,G0),[1,0,0,R0],[Math.cos(22.5*D2R),0,Math.sin(22.5*D2R),R0],onR(0,40.75,true,R0,-G0),onR(11.25,42,true,R0,-G0),onR(33.75,42,true,R0,-G0)];
@@ -327,7 +331,7 @@ function vcEnamel(nx,ny,nz,base,nt,o){var l=Math.sqrt(nx*nx+ny*ny+nz*nz);nx/=l;n
     g.strokeStyle=gr;g.lineWidth=Math.max(0.8,R*0.075);g.beginPath();g.arc(x,y,R*1.04,0,TAU);g.stroke();g.fillStyle=gr;for(var i=0;i<4;i++){var a=i*Math.PI/2+Math.PI/4;g.beginPath();g.arc(x+Math.cos(a)*R*1.02,y+Math.sin(a)*R*1.02,Math.max(0.8,R*0.09),0,TAU);g.fill();}}
   /* ---------- beads of real glass: drawn by the graphics chip once for each kind, then only placed ---------- */
   var GLS={};function glassSprite(kind,nt,head){var key=kind+(head?"h":"")+(nt?"n":"d");if(GLS[key]!==undefined)return GLS[key];GLS[key]=null;
-    var d=dpr(),N=Math.round(72*d),c=D.createElement("canvas");c.width=c.height=N;var gl=null;try{gl=c.getContext("webgl",{premultipliedAlpha:true,alpha:true,preserveDrawingBuffer:true});}catch(e){}if(!gl)return null;
+    var d=dpr(),N=Math.round(72*d),c=D.createElement("canvas");c.width=c.height=N;var gl=null;try{gl=c.getContext("webgl",{premultipliedAlpha:true,alpha:true,preserveDrawingBuffer:true,powerPreference:"low-power"});}catch(e){}if(!gl)return null;
     var ti=kind==="arch"?[0.93,0.90,0.99]:(kind==="branch"?[0.78,0.66,0.99]:(kind==="wait"?[0.84,0.78,0.98]:[0.62,0.44,0.96])),mk2=kind==="arch"?0.5:(kind==="wait"?0.25:0.05);
     var VS="attribute vec2 p;varying vec2 v;void main(){v=p*0.5+0.5;gl_Position=vec4(p,0.0,1.0);}";
     var FS=["precision highp float;varying vec2 v;uniform float uN,uM;uniform vec3 uTi;",

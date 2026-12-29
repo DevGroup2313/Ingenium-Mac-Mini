@@ -6574,7 +6574,657 @@
 "The language list now offers English (UK) and English (US). In English (US), Ingenium's own words take American spelling (“color”, “center”, “organize”), a date puts the month first (“December 28, 2026”), and a few words change, such as “period” for “full stop”. On a device set to English, Ingenium still opens in English (UK) until you choose another language. What you write, a model's reply and your files keep their own spelling.": "La lista de idiomas ofrece ahora English (UK) y English (US). En English (US), las palabras de Ingenium siguen la ortografía estadounidense («color», «center», «organize»), una fecha empieza por el mes («December 28, 2026») y cambian algunas palabras, como «period» en lugar de «full stop». En un dispositivo en inglés, Ingenium sigue abriéndose en English (UK) hasta que elijas otro idioma. Lo que escribes, la respuesta de un modelo y tus archivos conservan su propia ortografía.",
 "Your plan in Vocatio now keeps its details on your own device, and Ingenium's code carries none of them. Open your plan file once on each device to bring it in; your lean and your ticks in Goals and plan stay as they were.": "Tu plan en Vocatio guarda ahora sus detalles en tu propio dispositivo, y el código de Ingenium no lleva ninguno. Abre tu archivo de plan una vez en cada dispositivo para traerlo; tu inclinación y tus marcas en Metas y plan quedan como estaban.",
 "Vocatio, Your counsellor, Where you could go: your plan, with the days left to its deadline, its two ways side by side, its weeks as steps that are also a goal in Goals and plan, and where each fact came from.": "Vocatio, Tu consejero, Adónde podrías llegar: tu plan, con los días que quedan hasta su plazo, sus dos vías lado a lado, sus semanas como pasos que son también una meta en Metas y plan, y de dónde viene cada dato.",
-"Your app library carries Clavis 215, whose bookcase keeps its books as they were, without the candle light that followed the pointer by night, and Phaistos 3.94, whose language list offers English (UK) and English (US).": "Tu biblioteca de apps incluye Clavis 215, cuya estantería conserva sus libros como estaban, sin la luz de vela que seguía al puntero de noche, y Phaistos 3.94, cuya lista de idiomas ofrece English (UK) y English (US)."
+"Your app library carries Clavis 215, whose bookcase keeps its books as they were, without the candle light that followed the pointer by night, and Phaistos 3.94, whose language list offers English (UK) and English (US).": "Tu biblioteca de apps incluye Clavis 215, cuya estantería conserva sus libros como estaban, sin la luz de vela que seguía al puntero de noche, y Phaistos 3.94, cuya lista de idiomas ofrece English (UK) y English (US).",
+"Português (Portuguese)": "Português (portugués)",
+"Italiano (Italian)": "Italiano",
+"Nederlands (Dutch)": "Nederlands (neerlandés)",
+"Deutsch (German)": "Deutsch (alemán)",
+"Bring in a GitHub repository": "Traer un repositorio de GitHub",
+"Its README joins the folder's files and goes with every conversation in it; its text files and its issues, with their comments, are kept in the folder for you to show or use. This uses the internet, on your press only.": "Su README se une a los archivos de la carpeta y acompaña a cada conversación que hay en ella; sus archivos de texto y sus incidencias, con sus comentarios, se guardan en la carpeta para que los muestres o los uses. Esto usa internet, solo cuando pulsas.",
+"The repository's link": "El enlace del repositorio",
+"Into the folder": "En la carpeta",
+"A new folder, named after the repository": "Una carpeta nueva, con el nombre del repositorio",
+"A public repository needs nothing more. A private one needs a token: the one Add from GitHub keeps on this device (there is one).": "Un repositorio público no necesita nada más. Uno privado necesita un token: el que guarda Añadir desde GitHub en este dispositivo (hay uno).",
+"A public repository needs nothing more. A private one needs a token: the one Add from GitHub keeps on this device (none yet).": "Un repositorio público no necesita nada más. Uno privado necesita un token: el que guarda Añadir desde GitHub en este dispositivo (todavía ninguno).",
+"That is not a repository's link. It looks like https://github.com/owner/repository.": "Ese no es el enlace de un repositorio. Se parece a https://github.com/owner/repository.",
+"That is not a repository's link.": "Ese no es el enlace de un repositorio.",
+"A repository is already being read.": "Ya se está leyendo un repositorio.",
+"The folder could not be made.": "No se pudo crear la carpeta.",
+"GitHub did not accept the token kept on this device. Replace it in Chat, the + key, Add from GitHub.": "GitHub no aceptó el token guardado en este dispositivo. Cámbialo en Chat, el botón +, Añadir desde GitHub.",
+"GitHub's limit of requests without a token is reached for this hour. A token (Chat, the + key, Add from GitHub) raises the limit.": "Se alcanzó el límite de solicitudes de GitHub sin token para esta hora. Un token (Chat, el botón +, Añadir desde GitHub) sube el límite.",
+"GitHub could not be reached. Check the connection and try again.": "No se pudo llegar a GitHub. Revisa la conexión y vuelve a intentarlo.",
+"Stopped. Nothing was changed in the folder.": "Detenido. No se cambió nada en la carpeta.",
+"GitHub answered with an error.": "GitHub respondió con un error.",
+"Reading its list of files…": "Leyendo su lista de archivos…",
+"Reading its README…": "Leyendo su README…",
+"Reading its issues…": "Leyendo sus incidencias…",
+"Reading the comments…": "Leyendo los comentarios…",
+"Take it out": "Quitarlo",
+"Bring one into this folder: its README goes with every conversation here, and its files and issues are kept here for you to show or use.": "Trae uno a esta carpeta: su README acompaña a cada conversación de aquí, y sus archivos e incidencias se guardan aquí para que los muestres o los uses.",
+"Open on GitHub": "Abrir en GitHub",
+"Remove from this folder": "Quitar de esta carpeta",
+"Reads the README, the files and the issues again": "Vuelve a leer el README, los archivos y las incidencias",
+"The repository's parts": "Las partes del repositorio",
+"This repository has no README.": "Este repositorio no tiene README.",
+"Find a file": "Buscar un archivo",
+"(this file is no longer on this device: bring the repository up to date)": "(este archivo ya no está en este dispositivo: pon al día el repositorio)",
+"This file is no longer on this device: bring the repository up to date.": "Este archivo ya no está en este dispositivo: pon al día el repositorio.",
+"Use in a conversation": "Usar en una conversación",
+"Starts a conversation in this folder with this file": "Empieza una conversación en esta carpeta con este archivo",
+"No file has these letters in its name.": "Ningún archivo tiene estas letras en su nombre.",
+"No text file was kept.": "No se guardó ningún archivo de texto.",
+"Which issues": "Qué incidencias",
+"Every issue": "Todas las incidencias",
+"(this issue is no longer on this device)": "(esta incidencia ya no está en este dispositivo)",
+"This issue is no longer on this device: bring the repository up to date.": "Esta incidencia ya no está en este dispositivo: pon al día el repositorio.",
+"Starts a conversation in this folder with this issue and its comments": "Empieza una conversación en esta carpeta con esta incidencia y sus comentarios",
+"None of these.": "Ninguna incidencia de este tipo.",
+"This repository has no issues.": "Este repositorio no tiene incidencias.",
+"Teach me as I go": "Enséñame sobre la marcha",
+"Go to anything": "Ir a cualquier parte",
+"Go to anything (/ or Ctrl K)": "Ir a cualquier parte (/ o Ctrl K)",
+"Map": "Mapa",
+"The whole of Fabrica, as a map (M)": "Todo Fabrica, como un mapa (M)",
+"Keys": "Atajos",
+"Keys (?)": "Atajos (?)",
+"Your app": "Tu app",
+"Parts of Fabrica learned": "Partes de Fabrica aprendidas",
+"Next: Keep a version of your change": "Siguiente: guarda una versión de tu cambio",
+"Next: Test this version": "Siguiente: prueba esta versión",
+"Next: Look at what the test found": "Siguiente: mira lo que encontró la prueba",
+"Next: Ship it to your devices": "Siguiente: entrégala a tus dispositivos",
+"Next: All caught up": "Siguiente: todo al día",
+"Fabrica's five checks read the page, its files, its errors, its self-test and its build number, before it ships.": "Las cinco comprobaciones de Fabrica leen la página, sus archivos, sus errores, su autoprueba y su número de compilación, antes de que la app se entregue.",
+"One of the five checks did not pass: each says what it found and how to fix it.": "Una de las cinco comprobaciones no pasó: cada una dice qué encontró y cómo arreglarlo.",
+"Make the app for each of your devices from this tested version.": "Crea la app para cada uno de tus dispositivos a partir de esta versión probada.",
+"Every change is kept, tested and shipped. Plans holds your issues and ideas when you want something next.": "Cada cambio está guardado, probado y entregado. Planes guarda tus incidencias e ideas para cuando quieras algo más.",
+"Test it": "Probarla",
+"Open Test": "Abrir Probar",
+"Open Ship": "Abrir Entregar",
+"Open Plans": "Abrir Planes",
+"the last test found something to look at": "la última prueba encontró algo que mirar",
+"On GitHub: the Code tab and your uncommitted changes": "En GitHub: la pestaña Code y tus cambios sin confirmar",
+"On GitHub: Commits, Compare and Releases": "En GitHub: Commits, Compare y Releases",
+"On GitHub: Branches, Issues, Pull requests, Projects and the Wiki": "En GitHub: Branches, Issues, Pull requests, Projects y la Wiki",
+"On GitHub: Actions": "En GitHub: Actions",
+"On GitHub: Checks, Insights and Settings": "En GitHub: Checks, Insights y Settings",
+"✓ learned": "✓ aprendido",
+"new to you": "nuevo para ti",
+"What it is": "Qué es",
+"Show me where": "Muéstrame dónde",
+"A room, a part, an issue, an app, or something to do": "Una sala, una parte, una incidencia, una app o algo que hacer",
+"Places": "Lugares",
+"Do": "Hacer",
+"In this app": "En esta app",
+"Keep a version": "Guardar una versión",
+"Make a point you can come back to": "Crear un punto al que volver",
+"Fabrica's five checks": "Las cinco comprobaciones de Fabrica",
+"A new issue": "Una nueva incidencia",
+"Something to fix or add": "Algo que arreglar o añadir",
+"Compare two versions": "Comparar dos versiones",
+"Any two side by side": "Dos cualesquiera, lado a lado",
+"Run a workflow": "Ejecutar un flujo de trabajo",
+"On this computer or one of yours": "En este ordenador o en uno de los tuyos",
+"Add a machine": "Añadir una máquina",
+"Pair another of your computers": "Vincular otro de tus ordenadores",
+"Every app kept here": "Cada app guardada aquí",
+"An issue": "Una incidencia",
+"A pull request": "Una solicitud de cambios",
+"Open this app": "Abrir esta app",
+"Nothing by that name": "Nada con ese nombre",
+"Now › Changes": "Ahora › Cambios",
+"Now › Files": "Ahora › Archivos",
+"Now › Code": "Ahora › Código",
+"Story › History": "Historia › Historial",
+"Story › Compare": "Historia › Comparar",
+"Story › Releases": "Historia › Versiones",
+"Plans › Ideas": "Planes › Ideas",
+"Plans › Issues": "Planes › Incidencias",
+"Plans › Pull requests": "Planes › Solicitudes de cambios",
+"Plans › Projects": "Planes › Proyectos",
+"Plans › Wiki": "Planes › Wiki",
+"Runs › Runs": "Ejecuciones › Ejecuciones",
+"Runs › Workflows": "Ejecuciones › Flujos de trabajo",
+"Runs › Machines": "Ejecuciones › Máquinas",
+"Care › Checks": "Cuidado › Comprobaciones",
+"Care › Overview": "Cuidado › Resumen",
+"Care › Settings": "Cuidado › Ajustes",
+"Test and ship › Test": "Probar y entregar › Probar",
+"Test and ship › Ship": "Probar y entregar › Entregar",
+"Test and ship › Copies": "Probar y entregar › Copias",
+"Test and ship › Ingenium": "Probar y entregar › Ingenium",
+"Plans › Issues · open": "Planes › Incidencias · abierta",
+"Plans › Issues · closed": "Planes › Incidencias · cerrada",
+"Plans › Pull requests · open": "Planes › Solicitudes de cambios · abierta",
+"Plans › Pull requests · merged": "Planes › Solicitudes de cambios · fusionada",
+"Plans › Pull requests · closed": "Planes › Solicitudes de cambios · cerrada",
+"The map of Fabrica": "El mapa de Fabrica",
+"The panel on the right": "El panel de la derecha",
+"Keys in Fabrica": "Atajos en Fabrica",
+"The map": "El mapa",
+"These keys": "Estos atajos",
+"G then N": "G y luego N",
+"G then S": "G y luego S",
+"G then P": "G y luego P",
+"G then R": "G y luego R",
+"G then C": "G y luego C",
+"The newest version": "La versión más reciente",
+"no version kept yet": "aún no se ha guardado ninguna versión",
+"no version kept yet.": "aún no se ha guardado ninguna versión.",
+"an older version": "una versión anterior",
+"the newest on main": "la más reciente en main",
+"the newest on master": "la más reciente en master",
+"press a version": "pulsa una versión",
+"1 kept here": "1 guardada aquí",
+"Kept, not tested": "Guardada, sin probar",
+"you are here": "estás aquí",
+"Save the whole history (git bundle)": "Guardar todo el historial (git bundle)",
+"The app's logo. Press it for fun.": "El logo de la app. Púlsalo por diversión.",
+"Press me": "Púlsame",
+"GitHub: Your uncommitted changes (in your working copy)": "GitHub: Tus cambios sin confirmar, uncommitted changes (en tu copia de trabajo)",
+"GitHub: Your uncommitted changes (in your working copy) · What you changed since the version you kept last, file by file, before you keep it.": "GitHub: Tus cambios sin confirmar, uncommitted changes (en tu copia de trabajo) · Lo que cambiaste desde la última versión que guardaste, archivo por archivo, antes de guardarla.",
+"Every file of the app, folder by folder, at the version shown.": "Cada archivo de la app, carpeta por carpeta, en la versión mostrada.",
+"An app is a set of files; here you see them all, as they were at any version.": "Una app es un conjunto de archivos; aquí los ves todos, tal como eran en cualquier versión.",
+"The Code tab: the repository's files": "La pestaña Code: los archivos del repositorio",
+"GitHub: The Code tab: the repository's files": "GitHub: La pestaña Code: los archivos del repositorio",
+"GitHub: The Code tab: the repository's files · Every file of the app, folder by folder, at the version shown.": "GitHub: La pestaña Code: los archivos del repositorio · Cada archivo de la app, carpeta por carpeta, en la versión mostrada.",
+"A file's text with its line numbers, who last changed each line and when, and a search.": "El texto de un archivo con sus números de línea, quién cambió cada línea por última vez y cuándo, y una búsqueda.",
+"When a line misbehaves, you see the version that wrote it, and why.": "Cuando una línea falla, ves la versión que la escribió, y por qué.",
+"Code, and Blame": "Code, y Blame",
+"GitHub: Code, and Blame": "GitHub: Code, y Blame",
+"GitHub: Code, and Blame · A file's text with its line numbers, who last changed each line and when, and a search.": "GitHub: Code, y Blame · El texto de un archivo con sus números de línea, quién cambió cada línea por última vez y cuándo, y una búsqueda.",
+"Every version you kept, newest first, each with what it changed and why.": "Cada versión que guardaste, la más reciente primero, cada una con lo que cambió y por qué.",
+"Nothing kept is ever lost: any version can be read, compared or opened as the app was then.": "Nada de lo guardado se pierde: cualquier versión puede leerse, compararse o abrirse tal como era la app entonces.",
+"GitHub: Commits": "GitHub: Commits",
+"GitHub: Commits · Every version you kept, newest first, each with what it changed and why.": "GitHub: Commits · Cada versión que guardaste, la más reciente primero, cada una con lo que cambió y por qué.",
+"Any two versions side by side: what was added and what was taken out.": "Dos versiones cualesquiera, lado a lado: lo que se añadió y lo que se quitó.",
+"Before a release, you see exactly what changed since the last one.": "Antes de una versión publicada, ves exactamente lo que cambió desde la anterior.",
+"GitHub: Compare": "GitHub: Compare",
+"GitHub: Compare · Any two versions side by side: what was added and what was taken out.": "GitHub: Compare · Dos versiones cualesquiera, lado a lado: lo que se añadió y lo que se quitó.",
+"A version named for others, with everything made from it: an app for each device, and the kits to build them.": "Una versión con nombre para los demás, con todo lo que se hace a partir de ella: una app para cada dispositivo y los kits para construirlas.",
+"A release is what you hand over: one version, ready for every device.": "Una versión publicada es lo que entregas: una versión, lista para cada dispositivo.",
+"Releases, and their assets": "Releases, y sus assets (archivos adjuntos)",
+"GitHub: Releases, and their assets": "GitHub: Releases, y sus assets (archivos adjuntos)",
+"GitHub: Releases, and their assets · A version named for others, with everything made from it: an app for each device, and the kits to build them.": "GitHub: Releases, y sus assets (archivos adjuntos) · Una versión con nombre para los demás, con todo lo que se hace a partir de ella: una app para cada dispositivo y los kits para construirlas.",
+"Work tried on the side, apart from the main line, so the main line stays sound.": "Trabajo probado aparte, lejos de la línea principal, para que la línea principal siga sana.",
+"You can try anything without risk; an idea joins the main line only when it is ready.": "Puedes probar cualquier cosa sin riesgo; una idea se une a la línea principal solo cuando está lista.",
+"GitHub: Branches": "GitHub: Branches",
+"GitHub: Branches · Work tried on the side, apart from the main line, so the main line stays sound.": "GitHub: Branches · Trabajo probado aparte, lejos de la línea principal, para que la línea principal siga sana.",
+"Things to fix or to add, each with its conversation, people, labels, milestone and date.": "Cosas que arreglar o añadir, cada una con su conversación, personas, etiquetas, hito y fecha.",
+"Every task is written down where the work is, and closed by the version that does it.": "Cada tarea se anota donde está el trabajo, y la cierra la versión que la hace.",
+"GitHub: Issues": "GitHub: Issues",
+"GitHub: Issues · Things to fix or to add, each with its conversation, people, labels, milestone and date.": "GitHub: Issues · Cosas que arreglar o añadir, cada una con su conversación, personas, etiquetas, hito y fecha.",
+"An idea asking to join the main line: its versions, its changes and its review.": "Una idea que pide unirse a la línea principal: sus versiones, sus cambios y su revisión.",
+"A second look before anything reaches the main line: by you, or by your own model.": "Una segunda mirada antes de que algo llegue a la línea principal: la tuya, o la de tu propio modelo.",
+"GitHub: Pull requests": "GitHub: Pull requests",
+"GitHub: Pull requests · An idea asking to join the main line: its versions, its changes and its review.": "GitHub: Pull requests · Una idea que pide unirse a la línea principal: sus versiones, sus cambios y su revisión.",
+"A board of the work: to do, in progress, done.": "Un tablero del trabajo: por hacer, en curso, hecho.",
+"You see the whole of the work at once, and what comes next.": "Ves todo el trabajo de una vez, y lo que viene después.",
+"GitHub: Projects": "GitHub: Projects",
+"GitHub: Projects · A board of the work: to do, in progress, done.": "GitHub: Projects · Un tablero del trabajo: por hacer, en curso, hecho.",
+"The app's notes and guides, each page with its own history.": "Las notas y guías de la app, cada página con su propio historial.",
+"What you learn while building stays with the app.": "Lo que aprendes mientras construyes se queda con la app.",
+"GitHub: Wiki": "GitHub: Wiki",
+"GitHub: Wiki · The app's notes and guides, each page with its own history.": "GitHub: Wiki · Las notas y guías de la app, cada página con su propio historial.",
+"Fabrica's checks on every version, and Safety: no secret left in the code, the parts used and their licences.": "Las comprobaciones de Fabrica en cada versión, y la Seguridad: ningún secreto en el código, las piezas usadas y sus licencias.",
+"A fault is found when it is made, not when the app is in someone's hands.": "Un fallo se encuentra cuando se comete, no cuando la app ya está en manos de alguien.",
+"Checks, code scanning and secret scanning": "Checks, code scanning y secret scanning",
+"GitHub: Checks, code scanning and secret scanning": "GitHub: Checks, code scanning y secret scanning",
+"GitHub: Checks, code scanning and secret scanning · Fabrica's checks on every version, and Safety: no secret left in the code, the parts used and their licences.": "GitHub: Checks, code scanning y secret scanning · Las comprobaciones de Fabrica en cada versión, y la Seguridad: ningún secreto en el código, las piezas usadas y sus licencias.",
+"The app's activity: versions kept, ideas, issues and releases over time.": "La actividad de la app: versiones guardadas, ideas, incidencias y versiones publicadas a lo largo del tiempo.",
+"You see how the work is going, across weeks.": "Ves cómo va el trabajo, semana a semana.",
+"GitHub: Insights": "GitHub: Insights",
+"GitHub: Insights · The app's activity: versions kept, ideas, issues and releases over time.": "GitHub: Insights · La actividad de la app: versiones guardadas, ideas, incidencias y versiones publicadas a lo largo del tiempo.",
+"The app's description, its labels, and the rules before the main line.": "La descripción de la app, sus etiquetas y las reglas antes de la línea principal.",
+"Rules keep the main line sound: a review, or every check passed, before anything joins it.": "Las reglas mantienen sana la línea principal: una revisión, o todas las comprobaciones superadas, antes de que algo se una a ella.",
+"Settings, and branch protection rules": "Settings, y las branch protection rules (reglas de protección de rama)",
+"GitHub: Settings, and branch protection rules": "GitHub: Settings, y las branch protection rules (reglas de protección de rama)",
+"GitHub: Settings, and branch protection rules · The app's description, its labels, and the rules before the main line.": "GitHub: Settings, y las branch protection rules (reglas de protección de rama) · La descripción de la app, sus etiquetas y las reglas antes de la línea principal.",
+"Each time a workflow ran: on which machine, every job and step, its whole log, and the files it made.": "Cada vez que se ejecutó un flujo de trabajo: en qué máquina, cada trabajo y paso, su registro completo y los archivos que generó.",
+"Building and testing happen the same way each time, by themselves, and nothing of it is forgotten.": "Construir y probar se hacen igual cada vez, solos, y nada de ello se olvida.",
+"Actions: workflow runs": "Actions: los workflow runs (ejecuciones)",
+"GitHub: Actions: workflow runs": "GitHub: Actions: los workflow runs (ejecuciones)",
+"GitHub: Actions: workflow runs · Each time a workflow ran: on which machine, every job and step, its whole log, and the files it made.": "GitHub: Actions: los workflow runs (ejecuciones) · Cada vez que se ejecutó un flujo de trabajo: en qué máquina, cada trabajo y paso, su registro completo y los archivos que generó.",
+"Recipes of steps a machine follows when something happens: a new version, a release tag, a time of day, or your press.": "Recetas de pasos que una máquina sigue cuando pasa algo: una versión nueva, una etiqueta de versión publicada, una hora del día o tu pulsación.",
+"The same file runs here, on this computer, and on GitHub's machines, as written.": "El mismo archivo se ejecuta aquí, en este ordenador, y en las máquinas de GitHub, tal como está escrito.",
+"Actions: workflows": "Actions: los workflows (flujos de trabajo)",
+"GitHub: Actions: workflows": "GitHub: Actions: los workflows (flujos de trabajo)",
+"GitHub: Actions: workflows · Recipes of steps a machine follows when something happens: a new version, a release tag, a time of day, or your press.": "GitHub: Actions: los workflows (flujos de trabajo) · Recetas de pasos que una máquina sigue cuando pasa algo: una versión nueva, una etiqueta de versión publicada, una hora del día o tu pulsación.",
+"The computers that run your workflows, and the tools each one has.": "Los ordenadores que ejecutan tus flujos de trabajo, y las herramientas de cada uno.",
+"Your own computers build and test for you, with every log kept, and no minutes counted.": "Tus propios ordenadores construyen y prueban por ti, con cada registro guardado y sin minutos contados.",
+"Runners: self-hosted, and GitHub-hosted": "Runners: self-hosted (los tuyos) y GitHub-hosted (los de GitHub)",
+"GitHub: Runners: self-hosted, and GitHub-hosted": "GitHub: Runners: self-hosted (los tuyos) y GitHub-hosted (los de GitHub)",
+"GitHub: Runners: self-hosted, and GitHub-hosted · The computers that run your workflows, and the tools each one has.": "GitHub: Runners: self-hosted (los tuyos) y GitHub-hosted (los de GitHub) · Los ordenadores que ejecutan tus flujos de trabajo, y las herramientas de cada uno.",
+"Learning mode": "Modo aprendizaje",
+"Learning mode: on": "Modo aprendizaje: activado",
+"Learning mode: point at any key in Fabrica to see its names on GitHub and in git.": "Modo aprendizaje: señala cualquier tecla de Fabrica para ver sus nombres en GitHub y en git.",
+"This room's work is in the list below it.": "El trabajo de esta sala está en la lista de abajo.",
+"Fabrica's words, GitHub's and git's": "Las palabras de Fabrica, las de GitHub y las de git",
+"Fabrica's words are plain on purpose; this is what each is called on GitHub and in git, so you can read either.": "Las palabras de Fabrica son sencillas a propósito; así se llama cada una en GitHub y en git, para que puedas leer cualquiera de los dos.",
+"git, and what it means": "git, y lo que significa",
+"A version": "Una versión",
+"An idea": "Una idea",
+"The main idea": "La idea principal",
+"A release": "Una versión publicada",
+"A package": "Un paquete",
+"A run": "Una ejecución",
+"A workflow": "Un flujo de trabajo",
+"A machine": "Una máquina",
+"What a run made": "Lo que generó una ejecución",
+"Put back": "Devolver",
+"A copy to work apart": "Una copia para trabajar aparte",
+"The rules before main": "Las reglas antes de main",
+"Safety": "Seguridad",
+"GitHub: the Code tab and your uncommitted changes": "GitHub: la pestaña Code y tus cambios sin confirmar",
+"GitHub: Commits, Compare and Releases": "GitHub: Commits, Compare y Releases",
+"GitHub: Branches, Issues, Pull requests, Projects and the Wiki": "GitHub: Branches, Issues, Pull requests, Projects y la Wiki",
+"GitHub: Actions": "GitHub: Actions",
+"GitHub: Checks, Insights and Settings": "GitHub: Checks, Insights y Settings",
+"GitHub: status checks · Fabrica's own, on this device": "GitHub: status checks · los de Fabrica, en este dispositivo",
+"GitHub: a release's assets · an app for each device": "GitHub: los assets de una release · una app para cada dispositivo",
+"git: clone, bundle · GitHub: download, fork": "git: clone, bundle · GitHub: download, fork",
+"GitHub: Copilot · here your own model, offline": "GitHub: Copilot · aquí, tu propio modelo, sin conexión",
+"GitHub: Run workflow (workflow_dispatch)": "GitHub: Run workflow (workflow_dispatch)",
+"GitHub: Re-run failed jobs": "GitHub: Re-run failed jobs",
+"GitHub: Re-run all jobs": "GitHub: Re-run all jobs",
+"your own model reads the log": "tu propio modelo lee el registro",
+"copies the app into Applications": "copia la app en Aplicaciones",
+"opens its installer: for everyone on this PC or just for you": "abre su instalador: para todos en este PC o solo para ti",
+"a release's assets, made here": "los assets de una release, hechos aquí",
+"GitHub: New workflow": "GitHub: New workflow",
+"GitHub: Cancel workflow": "GitHub: Cancel workflow",
+"GitHub: Delete workflow run": "GitHub: Delete workflow run",
+"GitHub: View workflow file": "GitHub: View workflow file",
+"GitHub: upload a release asset": "GitHub: upload a release asset (subir un asset)",
+"Open or closed": "Abiertas o cerradas",
+"Search the issues": "Buscar en las incidencias",
+"Search: words, label:bug, #3": "Buscar: palabras, label:bug, #3",
+"New issue": "Nueva incidencia",
+"Show one label only": "Mostrar una sola etiqueta",
+"Nothing open": "Nada abierto",
+"Every issue is closed.": "Todas las incidencias están cerradas.",
+"No closed issue yet.": "Aún no hay incidencias cerradas.",
+"No open issue matches.": "Ninguna incidencia abierta coincide.",
+"No closed issue matches.": "Ninguna incidencia cerrada coincide.",
+"No labels yet: make some in Settings.": "Aún no hay etiquetas: crea algunas en Ajustes.",
+"Something does not work": "Algo no funciona",
+"Something new, or something better": "Algo nuevo, o algo mejor",
+"The guide, the notes, the README": "La guía, las notas, el README",
+"Something to find out": "Algo que averiguar",
+"A thought to try one day": "Un pensamiento para probar algún día",
+"Its title": "Su título",
+"What is it, in a few words?": "¿Qué es, en pocas palabras?",
+"What happened, or what you would like": "Qué pasó, o qué te gustaría",
+"Its labels": "Sus etiquetas",
+"Open the issue": "Abrir la incidencia",
+"A title first: what is it, in a few words?": "Primero un título: ¿qué es, en pocas palabras?",
+"A few words first.": "Primero unas palabras.",
+"All issues": "Todas las incidencias",
+"‹ All issues": "‹ Todas las incidencias",
+"Edit the title": "Editar el título",
+"Labels": "Etiquetas",
+"People": "Personas",
+"People:": "Personas:",
+"No one": "Nadie",
+"Milestone": "Hito",
+"Milestone:": "Hito:",
+"No milestone": "Sin hito",
+"opened it": "la abrió",
+"wrote": "escribió",
+"approved these changes": "aprobó estos cambios",
+"asked for changes": "pidió cambios",
+"No words given.": "Sin texto.",
+"Write or preview": "Escribir o previsualizar",
+"A comment": "Un comentario",
+"Write here. Markdown works: **bold**, _italic_, `code`, lists, links, tables, and #3 to point at an issue.": "Escribe aquí. Markdown funciona: **negrita**, _cursiva_, `código`, listas, enlaces, tablas, y #3 para señalar una incidencia.",
+"Nothing to preview yet.": "Aún no hay nada que previsualizar.",
+"Reopen": "Reabrir",
+"Reopened": "Reabierta",
+"Comment": "Comentar",
+"Close the issue": "Cerrar la incidencia",
+"Close with comment": "Cerrar con el comentario",
+"Delete this issue": "Eliminar esta incidencia",
+"Delete it": "Eliminar",
+"Its words, comments and labels go. Its number is not given again.": "Se van su texto, sus comentarios y sus etiquetas. Su número no se vuelve a usar.",
+"Press a label to give it, or to take it away.": "Pulsa una etiqueta para ponerla o quitarla.",
+"Mentioned in": "Mencionada en",
+"0 comments": "0 comentarios",
+"1 comment": "1 comentario",
+"Give it to": "Asignarla a",
+"Someone else…": "Otra persona…",
+"Their name, as you would call them. It is kept with this repository, on this computer.": "Su nombre, tal como lo dirías. Se guarda con este repositorio, en este ordenador.",
+"Their name": "Su nombre",
+"Give it to them": "Asignar",
+"A name, and the day it is due if it has one. Its issues and pull requests are counted as they close.": "Un nombre, y el día en que vence si lo tiene. Sus incidencias y solicitudes de cambios se cuentan a medida que se cierran.",
+"Due (if it has a day)": "Vence (si tiene día)",
+"The milestone's name": "El nombre del hito",
+"The day it is due": "El día en que vence",
+"Opened again": "Abierta de nuevo",
+"Viewed": "Visto",
+"Viewed: fold this file away until it changes again": "Visto: plegar este archivo hasta que vuelva a cambiar",
+"Marked as viewed: it folds away until it changes again.": "Marcado como visto: se pliega hasta que vuelva a cambiar.",
+"Not viewed yet.": "Aún no visto.",
+"A reply": "Una respuesta",
+"Resolved: the thread folds away, kept with the pull request.": "Resuelto: el hilo se pliega y se guarda con la solicitud de cambios.",
+"Open again.": "Abierto de nuevo.",
+"(as it was)": "(como era)",
+"The template": "La plantilla",
+"Start from a template": "Empezar desde una plantilla",
+"Its words take the place of what you wrote.": "Su texto sustituye lo que escribiste.",
+"Use the template": "Usar la plantilla",
+"Keep what I wrote": "Conservar lo que escribí",
+"Search the pull requests": "Buscar en las solicitudes de cambios",
+"New pull request": "Nueva solicitud de cambios",
+"No pull requests yet": "Aún no hay solicitudes de cambios",
+"A pull request asks to bring one idea into another: its versions, its files changed line by line, and what you think of them, in one place. When it is right, merge it.": "Una solicitud de cambios pide llevar una idea a otra: sus versiones, sus archivos cambiados línea por línea y lo que opinas de ellos, en un solo lugar. Cuando esté bien, fusiónala.",
+"No pull request matches.": "Ninguna solicitud de cambios coincide.",
+"Every pull request is merged or closed.": "Todas las solicitudes de cambios están fusionadas o cerradas.",
+"None is merged or closed yet.": "Aún no hay ninguna fusionada ni cerrada.",
+"Changes asked for": "Cambios pedidos",
+"Changes asked for.": "Cambios pedidos.",
+"All pull requests": "Todas las solicitudes de cambios",
+"‹ All pull requests": "‹ Todas las solicitudes de cambios",
+"A pull request needs two ideas": "Una solicitud de cambios necesita dos ideas",
+"Go to Ideas": "Ir a Ideas",
+"Looking for an idea with something to bring in…": "Buscando una idea con algo que llevar…",
+"The idea to bring in": "La idea que llevar",
+"The idea it goes into": "La idea a la que va",
+"Choose two different ideas.": "Elige dos ideas distintas.",
+"Looking at both ideas…": "Mirando las dos ideas…",
+"These two ideas share no version, so one cannot be brought into the other.": "Estas dos ideas no comparten ninguna versión, así que una no puede llevarse a la otra.",
+"What it does, and why": "Qué hace, y por qué",
+"What it changes, and why. “Fixes #3” here closes issue 3 when it is merged.": "Qué cambia, y por qué. «Fixes #3» aquí cierra la incidencia 3 cuando se fusiona.",
+"Open the pull request": "Abrir la solicitud de cambios",
+"Parts of the pull request": "Partes de la solicitud de cambios",
+"Files changed": "Archivos cambiados",
+"Reading its versions…": "Leyendo sus versiones…",
+"No version to bring in.": "No hay ninguna versión que llevar.",
+"The ideas this pull request named are no longer both here, so its files cannot be shown.": "Las ideas que nombraba esta solicitud de cambios ya no están las dos aquí, así que sus archivos no se pueden mostrar.",
+"A comment or a review": "Un comentario o una revisión",
+"Comment kept.": "Comentario guardado.",
+"Ask for changes": "Pedir cambios",
+"Say what to change first.": "Di primero qué cambiar.",
+"Close the pull request": "Cerrar la solicitud de cambios",
+"Merged": "Fusionada",
+"Closed": "Cerrado",
+"Open Changes": "Abrir Cambios",
+"Stop the merge": "Detener la fusión",
+"Another merge is under way": "Hay otra fusión en curso",
+"Finish it under Changes, or stop it, before merging this one.": "Termínala en Cambios, o detenla, antes de fusionar esta.",
+"Nothing left to bring in": "No queda nada que llevar",
+"Bring the idea back": "Recuperar la idea",
+"The merge was stopped": "La fusión se detuvo",
+"To do": "Por hacer",
+"In progress": "En curso",
+"Nothing to do yet.": "Aún no hay nada por hacer.",
+"Nothing in progress.": "Nada en curso.",
+"Nothing done yet.": "Aún no hay nada hecho.",
+"＋ Note": "＋ Nota",
+"A note for the board": "Una nota para el tablero",
+"Anything: a reminder, a step, a thought.": "Lo que sea: un recordatorio, un paso, un pensamiento.",
+"a few words first": "primero unas palabras",
+"Add issues and pull requests": "Añadir incidencias y solicitudes de cambios",
+"Add to the board": "Añadir al tablero",
+"Choose what to add. Each one goes to To do, or to Done when it is closed.": "Elige qué añadir. Cada uno va a Por hacer, o a Hecho si está cerrado.",
+"Every issue and pull request is on the board already.": "Todas las incidencias y solicitudes de cambios ya están en el tablero.",
+"Add 0": "Añadir 0",
+"Take it off the board": "Quitarlo del tablero",
+"Taken off the board.": "Quitado del tablero.",
+"The note": "La nota",
+"a few words first, or take the note off the board": "primero unas palabras, o quita la nota del tablero",
+"Drag a card to move it, or choose it and press ← or →; Alt with ↑ or ↓ moves it up or down. A closed issue, and a pull request merged or closed, moves to Done by itself.": "Arrastra una tarjeta para moverla, o elígela y pulsa ← o →; Alt con ↑ o ↓ la sube o la baja. Una incidencia cerrada, y una solicitud de cambios fusionada o cerrada, pasan solas a Hecho.",
+"No wiki yet": "Aún no hay wiki",
+"A wiki holds the longer words about an app: how it works, what is planned, notes for later. Its pages link to each other with [[Page name]]. It starts with its Home page.": "Un wiki guarda los textos más largos sobre una app: cómo funciona, qué está previsto, notas para más adelante. Sus páginas se enlazan entre sí con [[Nombre de la página]]. Empieza con su página Home.",
+"Write the Home page": "Escribir la página Home",
+"The wiki's pages": "Las páginas del wiki",
+"＋ New page": "＋ Nueva página",
+"This page is empty.": "Esta página está vacía.",
+"Delete this page": "Eliminar esta página",
+"The page and all its revisions go. Links to it then offer to write it again.": "Se van la página y todas sus revisiones. Los enlaces a ella ofrecerán entonces escribirla de nuevo.",
+"A new page": "Una página nueva",
+"How it works, Plans, Notes…": "Cómo funciona, Planes, Notas…",
+"Write the page. Markdown works, and [[Another page]] links to another page of the wiki.": "Escribe la página. Markdown funciona, y [[Otra página]] enlaza con otra página del wiki.",
+"What changed, in a few words (kept in the page's history)": "Qué cambió, en pocas palabras (se guarda en el historial de la página)",
+"What changed?": "¿Qué cambió?",
+"First version": "Primera versión",
+"A name for the page first.": "Primero un nombre para la página.",
+"What this revision changed": "Lo que cambió esta revisión",
+"The first revision": "La primera revisión",
+"Back to the page": "Volver a la página",
+"Bring this revision back": "Restaurar esta revisión",
+"That revision is the page again; the history keeps every one.": "Esa revisión vuelve a ser la página; el historial las guarda todas.",
+"Not written yet: press to write it": "Aún no escrita: pulsa para escribirla",
+"The lines that changed": "Las líneas que cambiaron",
+"Search the code": "Buscar en el código",
+"Search the code at this version": "Buscar en el código de esta versión",
+"Match capitals exactly": "Distinguir mayúsculas",
+"Which idea, release or version": "Qué idea, versión publicada o versión",
+"Where you are in the app": "Dónde estás en la app",
+"Folders and files": "Carpetas y archivos",
+"up a folder": "carpeta superior",
+"Reading the files…": "Leyendo los archivos…",
+"Reading the file…": "Leyendo el archivo…",
+"Reading it…": "Leyéndolo…",
+"It could not be read.": "No se pudo leer.",
+"Latest": "Última",
+"Download this version (zip)": "Descargar esta versión (zip)",
+"Edit a file": "Editar un archivo",
+"How to look at this file": "Cómo ver este archivo",
+"Back to the search": "Volver a la búsqueda",
+"Its History": "Su historial",
+"Back to the folder": "Volver a la carpeta",
+"It may have come later, or been taken away. Its History shows every version that held it.": "Puede que llegara después o que se quitara. Su historial muestra cada versión que lo tenía.",
+"Edit (on the idea you work on)": "Editar (en la idea en la que trabajas)",
+"You can edit the files of the idea you work on only": "Solo puedes editar los archivos de la idea en la que trabajas",
+"That did not work": "No ha funcionado",
+"Find and replace…": "Buscar y reemplazar…",
+"Replace words in every file of the app, after seeing each change": "Reemplazar palabras en cada archivo de la app, tras ver cada cambio",
+"Show what would change": "Mostrar lo que cambiaría",
+"Looking in every file…": "Buscando en cada archivo…",
+"Replace in the chosen files": "Reemplazar en los archivos elegidos",
+"Undo the replacement": "Deshacer el reemplazo",
+"The replacement is undone.": "El reemplazo se ha deshecho.",
+"Put back this part if you do not want it; it returns to the version kept.": "Devuelve esta parte si no la quieres; vuelve a la versión guardada.",
+"Put this part back": "Devolver esta parte",
+"this copy of Fabrica cannot read changes part by part": "esta copia de Fabrica no puede leer los cambios parte por parte",
+"Nothing yet (the start)": "Nada todavía (el principio)",
+"Before": "Antes",
+"⇄ Swap": "⇄ Intercambiar",
+"Swap the two sides": "Intercambiar los dos lados",
+"“The start” can only be the first side.": "«El principio» solo puede ser el primer lado.",
+"The same on both sides": "La misma en los dos lados",
+"Choose two different versions.": "Elige dos versiones distintas.",
+"These are the same version": "Son la misma versión",
+"Nothing differs.": "No hay ninguna diferencia.",
+"No file differs": "Ningún archivo es distinto",
+"The versions between them changed nothing that is still different.": "Las versiones intermedias no cambiaron nada que siga siendo distinto.",
+"1 file changed": "1 archivo cambiado",
+"The versions between them": "Las versiones intermedias",
+"Every file changed": "Cada archivo cambiado",
+"Compare this version with the one before it": "Comparar esta versión con la anterior",
+"added": "añadido",
+"taken away": "quitado",
+"working here": "trabajas aquí",
+"An idea of yours. main is not touched until you bring it in.": "Una idea tuya. main no se toca hasta que la traigas.",
+"Work on this": "Trabajar en esta",
+"Bring it into main": "Llevarla a main",
+"Brought into main: no two changes crossed. Next: test it.": "Llevada a main: no se cruzó ningún cambio. Después: pruébala.",
+"Both versions are in some file(s): open them in Code, keep one of each, then keep this version.": "Las dos versiones están en algunos archivos: ábrelos en Código, conserva una de cada, y luego guarda esta versión.",
+"Take it away": "Quitarla",
+"Ideas come after the first version": "Las ideas llegan después de la primera versión",
+"Keep a first version; then any idea can branch from it, and main stays as it is until you bring the idea in.": "Guarda una primera versión; luego cualquier idea puede partir de ella, y main se queda como está hasta que traigas la idea.",
+"＋ New idea from here": "＋ Nueva idea desde aquí",
+"Open it in Code": "Abrirlo en Código",
+"No releases yet": "Aún no hay versiones publicadas",
+"Keep a first version, test it, and make its packages: they are kept here with the version they came from, one row for each device.": "Guarda una primera versión, pruébala y crea sus paquetes: se guardan aquí con la versión de la que salieron, una fila por dispositivo.",
+"Reading the releases…": "Leyendo las versiones publicadas…",
+"Make the missing ones": "Crear los que faltan",
+"Mark the version kept now as a release": "Marcar la versión guardada ahora como versión publicada",
+"Mark a release": "Marcar una versión publicada",
+"A name for this version, as a release: v1, 6.0, autumn.": "Un nombre para esta versión, como versión publicada: v1, 6.0, otoño.",
+"Runs happen in Ingenium's Mac and Windows apps: this copy of Ingenium cannot start programs on this device.": "Las ejecuciones ocurren en las apps de Ingenium para Mac y Windows: esta copia de Ingenium no puede iniciar programas en este dispositivo.",
+"Runs happen in Ingenium's Mac and Windows apps: this copy of Ingenium cannot start programs on this device. Pair one of your computers under Machines, Add a machine, and this device sends its runs there. Your workflows are under Workflows, to read here.": "Las ejecuciones ocurren en las apps de Ingenium para Mac y Windows: esta copia de Ingenium no puede iniciar programas en este dispositivo. Empareja uno de tus ordenadores en Máquinas, Añadir una máquina, y este dispositivo enviará allí sus ejecuciones. Tus flujos de trabajo están en Flujos de trabajo, para leerlos aquí.",
+"Runs happen in Ingenium's Mac and Windows apps: this copy of Ingenium cannot start programs on this device. It sends its runs to your computers below.": "Las ejecuciones ocurren en las apps de Ingenium para Mac y Windows: esta copia de Ingenium no puede iniciar programas en este dispositivo. Envía sus ejecuciones a tus ordenadores de abajo.",
+"Runs happen in Ingenium's Mac and Windows apps: this copy of Ingenium cannot start programs on this device. Pair one of your computers (Add a machine, below), and this device sends its runs there.": "Las ejecuciones ocurren en las apps de Ingenium para Mac y Windows: esta copia de Ingenium no puede iniciar programas en este dispositivo. Empareja uno de tus ordenadores (Añadir una máquina, abajo), y este dispositivo enviará allí sus ejecuciones.",
+"Runs happen on a computer": "Las ejecuciones ocurren en un ordenador",
+"No workflows yet": "Aún no hay flujos de trabajo",
+"Keep a first version of the app; then a workflow can run on it.": "Guarda una primera versión de la app; luego un flujo de trabajo podrá ejecutarse en ella.",
+"This device runs no workflows itself": "Este dispositivo no ejecuta flujos de trabajo por sí mismo",
+"Not paired yet": "Aún no emparejado",
+"GitHub's machines": "Las máquinas de GitHub",
+"Only on GitHub's machines": "Solo en las máquinas de GitHub",
+"In a coming release: GitHub's macOS, Windows and Linux machines, with your sign-in": "En una próxima versión: las máquinas macOS, Windows y Linux de GitHub, con tu inicio de sesión",
+"Coming next": "Próximamente",
+"The version to check": "La versión que comprobar",
+"Run the checks": "Ejecutar las comprobaciones",
+"Run them on every version kept": "Ejecutarlas en cada versión guardada",
+"No runs yet": "Aún no hay ejecuciones",
+"Rules before main": "Reglas antes de main",
+"Only through a pull request": "Solo mediante una solicitud de cambios",
+"no version goes straight into main": "ninguna versión entra directamente en main",
+"Your review first": "Primero tu revisión",
+"main waits for an approval": "main espera una aprobación",
+"The checks pass first": "Primero pasan las comprobaciones",
+"Fabrica's checks, on the pull request's newest version": "Las comprobaciones de Fabrica, en la versión más reciente de la solicitud de cambios",
+"Kept versions stay as they are": "Las versiones guardadas se quedan como están",
+"no rewriting of main's history": "sin reescribir el historial de main",
+"Reading the newest versions…": "Leyendo las versiones más recientes…",
+"its files, the parts it uses, its large files": "sus archivos, las partes que usa, sus archivos grandes",
+"Read it again": "Leerlo de nuevo",
+"No secrets left in the code": "Ningún secreto en el código",
+"A secret stays in the history even when taken out of the newest version: make a new key where the old one was made, and stop the old one there.": "Un secreto sigue en el historial aunque se quite de la versión más reciente: crea una clave nueva donde se creó la antigua, y anula la antigua allí.",
+"an AWS access key": "una clave de acceso de AWS",
+"a GitHub token": "un token de GitHub",
+"a Slack token": "un token de Slack",
+"a Google API key": "una clave de API de Google",
+"a Stripe live key": "una clave de producción de Stripe",
+"an Anthropic key": "una clave de Anthropic",
+"an OpenAI key": "una clave de OpenAI",
+"a Hugging Face token": "un token de Hugging Face",
+"a private key": "una clave privada",
+"a password or key in an environment file": "una contraseña o clave en un archivo de entorno",
+"no part made by others kept in it": "no guarda ninguna parte hecha por otros",
+"no licence of its own": "sin licencia propia",
+"no part made by others kept in it; no licence of its own": "no guarda ninguna parte hecha por otros; sin licencia propia",
+"The parts it uses, and their licences": "Las partes que usa, y sus licencias",
+"Large files kept whole": "Archivos grandes guardados enteros",
+"no file over 48 MB in this version": "ningún archivo de más de 48 MB en esta versión",
+"It could not be read": "No se pudo leer",
+"the drive is not connected": "la unidad no está conectada",
+"While you were away": "Mientras no estabas",
+"Nothing new since you looked": "Nada nuevo desde que miraste",
+"Reading its pages, scripts and styles…": "Leyendo sus páginas, scripts y estilos…",
+"Offline and in-house": "Sin conexión y hecho en casa",
+"It would not work fully with no connection. Keep these files inside the app instead.": "No funcionaría del todo sin conexión. Guarda mejor estos archivos dentro de la app.",
+"What this version would load or call from outside itself, read on this computer.": "Lo que esta versión cargaría o llamaría desde fuera de sí misma, leído en este ordenador.",
+"Keep the notes": "Guardar las notas",
+"Draft with my model": "Redactar con mi modelo",
+"Draft them in Ask your model, Release notes, then paste them here.": "Redáctalas en Pregunta a tu modelo, Notas de la versión, y luego pégalas aquí.",
+"No insights yet": "Aún no hay análisis",
+"Keep a first version, and what the app holds and how it grows shows here.": "Guarda una primera versión, y lo que contiene la app y cómo crece aparecerán aquí.",
+"Counting…": "Contando…",
+"versions kept": "versiones guardadas",
+"idea": "idea",
+"ideas": "ideas",
+"release": "versión publicada",
+"releases": "versiones publicadas",
+"files now": "archivos ahora",
+"1 closed issues": "1 incidencia cerrada",
+"run of the checks": "ejecución de las comprobaciones",
+"runs of the checks": "ejecuciones de las comprobaciones",
+"Versions kept each week": "Versiones guardadas cada semana",
+"the last 16 weeks": "las últimas 16 semanas",
+"Show as bars": "Mostrar como barras",
+"Show as a table": "Mostrar como tabla",
+"The week of": "La semana del",
+"Contributors": "Colaboradores",
+"Languages": "Lenguajes",
+"No text files to count.": "No hay archivos de texto que contar.",
+"Lines added and taken away": "Líneas añadidas y quitadas",
+"Counted when you ask: each of the last 20 versions is read against the one before it.": "Se cuenta cuando lo pides: cada una de las últimas 20 versiones se lee frente a la anterior.",
+"Count the lines": "Contar las líneas",
+"Reading the last 20 versions, line by line…": "Leyendo las últimas 20 versiones, línea por línea…",
+"Its description": "Su descripción",
+"What it is, in one line": "Qué es, en una línea",
+"Its website": "Su sitio web",
+"Where it lives on the web, if anywhere.": "Dónde está en la web, si lo está.",
+"Its topics": "Sus temas",
+"Words to find it by, separated by commas.": "Palabras para encontrarla, separadas por comas.",
+"A website begins with https://": "Un sitio web empieza por https://",
+"A star": "Una estrella",
+"A starred app stands first in Your apps.": "Una app con estrella aparece primero en Tus apps.",
+"☆ Star": "☆ Estrella",
+"★ Starred": "★ Con estrella",
+"The star is taken away.": "Se ha quitado la estrella.",
+"Where pull requests go by default, and where a version that says “fixes #3” closes issue 3.": "Adonde van por defecto las solicitudes de cambios, y donde una versión que dice «fixes #3» cierra la incidencia 3.",
+"The label's name": "El nombre de la etiqueta",
+"What it means": "Qué significa",
+"The colour of bug": "El color de bug",
+"What bug means": "Qué significa bug",
+"The colour of enhancement": "El color de enhancement",
+"What enhancement means": "Qué significa enhancement",
+"The colour of documentation": "El color de documentation",
+"What documentation means": "Qué significa documentation",
+"The colour of question": "El color de question",
+"What question means": "Qué significa question",
+"The colour of idea": "El color de idea",
+"What idea means": "Qué significa idea",
+"It is taken off every issue that has it.": "Se quita de cada incidencia que la tenga.",
+"＋ New label": "＋ Nueva etiqueta",
+"A new label": "Una etiqueta nueva",
+"Its name: urgent, design, later…": "Su nombre: urgente, diseño, después…",
+"Put back the first five": "Volver a poner las cinco primeras",
+"A new app with this one's whole history: every version, idea and release, to take in another direction. This app is not touched. Changes not kept yet stay here.": "Una app nueva con todo el historial de esta: cada versión, idea y versión publicada, para llevarla en otra dirección. Esta app no se toca. Los cambios aún sin guardar se quedan aquí.",
+"Keep a first version first.": "Primero guarda una primera versión.",
+"The new app's name.": "El nombre de la app nueva.",
+"Use as a template": "Usar como plantilla",
+"A new app that starts from this one's files as they are in the version kept now, with a fresh history of its own.": "Una app nueva que parte de los archivos de esta tal como están en la versión guardada ahora, con un historial nuevo propio.",
+"Issues and pages, in one file": "Incidencias y páginas, en un solo archivo",
+"The issues, pull requests, wiki, board, runs and labels of every app in Fabrica, in one file to keep, or to bring to another device. The apps themselves are saved apart, as A folder for git under Test and ship; on another device each app's notes find it by its name.": "Las incidencias, solicitudes de cambios, wiki, tablero, ejecuciones y etiquetas de cada app de Fabrica, en un solo archivo para guardar o llevar a otro dispositivo. Las apps se guardan aparte, como Una carpeta para git en Probar y entregar; en otro dispositivo, las notas de cada app la encuentran por su nombre.",
+"Save a copy": "Guardar una copia",
+"Bring a copy back": "Recuperar una copia",
+"A copy of Fabrica's issues and pages to bring back": "Una copia de las incidencias y páginas de Fabrica que recuperar",
+"that is not a backup of Fabrica's issues and pages": "eso no es una copia de seguridad de las incidencias y páginas de Fabrica",
+"It holds the notes of 1 app. For each of them, what the copy holds takes the place of what is here now. Apps the copy does not name are not touched.": "Contiene las notas de 1 app. Para cada una, lo que contiene la copia sustituye lo que hay aquí ahora. Las apps que la copia no nombra no se tocan.",
+"Bring them back": "Recuperarlas",
+"To rename this app, or to remove it from Fabrica, use ⋯ beside its name above.": "Para cambiar el nombre de esta app, o quitarla de Fabrica, usa ⋯ junto a su nombre, arriba.",
+"After a first version": "Después de una primera versión",
+"After its test": "Después de su prueba",
+"Made": "Creado",
+"Signed": "Firmado",
+"Scrambled": "Ofuscado",
+"Chosen: made with the others you chose. Press to leave it out.": "Elegido: se crea con los demás que elegiste. Pulsa para dejarlo fuera.",
+"Make and save": "Crear y guardar",
+"Make and save again": "Crear y guardar de nuevo",
+"Choose a way": "Elegir una forma",
+"signed with this device's key": "firmado con la clave de este dispositivo",
+"signed with this device's key and with your owner key": "firmado con la clave de este dispositivo y con tu clave de propietario",
+"signed with a key you brought in": "firmado con una clave que trajiste",
+"signed with a key you brought in and with your owner key": "firmado con una clave que trajiste y con tu clave de propietario",
+"its code scrambled": "su código ofuscado",
+"Package details": "Detalles del paquete",
+"Check a package": "Comprobar un paquete",
+"📦 Download as an app…": "📦 Descargar como app…",
+"A folder for git": "Una carpeta para git",
+"Its files with their whole history (.git inside), zipped: any git opens it": "Sus archivos con todo su historial (.git dentro), comprimidos: cualquier git lo abre",
+"The whole history in one file": "Todo el historial en un solo archivo",
+"A git bundle: one file to keep, or to clone anywhere": "Un git bundle: un solo archivo que guardar, o clonar en cualquier parte",
+"A zip of its files": "Un zip de sus archivos",
+"Its files as they are, in one zip": "Sus archivos tal como están, en un solo zip",
+"GitHub, only when you choose": "GitHub, solo cuando tú lo eliges",
+"A copy there, when you want one. Nothing leaves this device until you send it yourself.": "Una copia allí, cuando la quieras. Nada sale de este dispositivo hasta que lo envíes tú.",
+"Off. Everything works without it.": "Desactivado. Todo funciona sin él.",
+"Testing…": "Probando…",
+"Passed": "Superada",
+"Faults found": "Fallos encontrados",
+"No page found": "No se encontró ninguna página",
+"Nothing to test yet": "Aún no hay nada que probar",
+"Keep first, then test": "Guarda primero, luego prueba",
+"Test it again": "Probarla de nuevo",
+"Fabrica's tree of versions now asks your device for its power-saving graphics chip when it draws its diamonds and glass beads, as every other 3D drawing in Ingenium already does. They look just as before. On a computer with two graphics chips, this can let the larger chip rest, for less heat, quieter fans and a longer battery.": "El árbol de versiones de Fabrica ahora pide a tu dispositivo su chip gráfico de bajo consumo cuando dibuja sus diamantes y sus cuentas de cristal, como ya hacen todos los demás dibujos 3D de Ingenium. Se ven igual que antes. En un ordenador con dos chips gráficos, esto puede dejar descansar al chip más grande, para menos calor, ventiladores más silenciosos y una batería que dura más.",
+"Most of Fabrica now reads in your language. This covers its map and lessons, its glossary and the captions of its learning mode. It also covers the Plans room, with its issues, pull requests, board and wiki, and the other rooms, from Code and Compare to Releases, Runs, Checks and Settings. Where a lesson names a part of GitHub, that part keeps the name GitHub gives it.": "La mayor parte de Fabrica se lee ahora en tu idioma. Esto incluye su mapa y sus lecciones, su glosario y los textos de su modo aprendizaje. También incluye la sala Planes, con sus incidencias, solicitudes de cambios, tablero y wiki, y las demás salas, de Código y Comparar a Versiones, Ejecuciones, Comprobaciones y Ajustes. Cuando una lección nombra una parte de GitHub, esa parte conserva el nombre que GitHub le da.",
+"A folder's GitHub card and Scriba's list of languages in Settings now read in your language.": "La tarjeta de GitHub de una carpeta y la lista de idiomas de Scriba en Ajustes se leen ahora en tu idioma.",
+"Your app library carries Phaistos 3.95, whose Settings has a new card, Your pages, ready for the day Vesta, Memoria, Ingenia and Adamas are sold (nothing is sold yet), and Clavis 217, whose language list offers English (UK) and English (US), and whose volume cards on Home wear the aubergine of its Night panels by Night.": "Tu biblioteca de apps incluye Phaistos 3.95, cuyos Ajustes tienen una nueva tarjeta, Tus páginas, lista para el día en que se vendan Vesta, Memoria, Ingenia y Adamas (todavía no se vende nada), y Clavis 217, cuya lista de idiomas ofrece English (UK) y English (US), y cuyas tarjetas de los volúmenes en Inicio visten de noche la berenjena de sus paneles de noche."
 },
 "g": {
 "Status: {1}. The app needs its engine once before models can run.": "Estado: {1}. La app necesita su motor una vez antes de que los modelos puedan funcionar.",
@@ -6628,7 +7278,9 @@
 "{1} your password and your ten words. One more, kept somewhere else, makes being locked out very unlikely.": "{1} tu contraseña y tus diez palabras. Una más, guardada en otro sitio, hace muy improbable que te quedes fuera.",
 "Used {n} facts Ingenium knows: {1}": "Usó {n} datos que Ingenium conoce: {1}",
 "Used {n} fact Ingenium knows: {1}": "Usó {n} dato que Ingenium conoce: {1}",
-"A model you made in Ollama keeps its instructions in its Modelfile. In a terminal, {1} followed by the model's name prints it. Paste it here: its instructions become a way of working, which any conversation can switch on with the + key, and a folder can carry.": "Un modelo que hiciste en Ollama guarda sus instrucciones en su Modelfile. En una terminal, {1} seguido del nombre del modelo lo muestra. Pégalo aquí: sus instrucciones se convierten en una forma de trabajar, que cualquier conversación puede activar con la tecla + y que una carpeta puede llevar."
+"A model you made in Ollama keeps its instructions in its Modelfile. In a terminal, {1} followed by the model's name prints it. Paste it here: its instructions become a way of working, which any conversation can switch on with the + key, and a folder can carry.": "Un modelo que hiciste en Ollama guarda sus instrucciones en su Modelfile. En una terminal, {1} seguido del nombre del modelo lo muestra. Pégalo aquí: sus instrucciones se convierten en una forma de trabajar, que cualquier conversación puede activar con la tecla + y que una carpeta puede llevar.",
+"GitHub calls it {1}": "GitHub lo llama {1}",
+"Point at the tree to still it; {1} to see what it changed, in the panels below.": "Señala el árbol para detenerlo; {1} para ver lo que cambió, en los paneles de abajo."
 },
 "p": [
 [
@@ -10210,6 +10862,886 @@
 [
 "{n} new",
 "{n} nuevas"
+],
+[
+"GitHub's limit of requests without a token is reached for this hour; it opens again at {t}. A token (Chat, the + key, Add from GitHub) raises the limit.",
+"Se alcanzó el límite de solicitudes de GitHub sin token para esta hora; se reinicia a las {t}. Un token (Chat, el botón +, Añadir desde GitHub) sube el límite."
+],
+[
+"GitHub refused to show {w} to this device.",
+"GitHub se negó a mostrar {w} a este dispositivo."
+],
+[
+"{w} was not found on GitHub. Check the link; if it is private, add a token (Chat, the + key, Add from GitHub) and try again.",
+"{w} no se encontró en GitHub. Revisa el enlace; si es privado, añade un token (Chat, el botón +, Añadir desde GitHub) y vuelve a intentarlo."
+],
+[
+"GitHub answered with an error ({#}).",
+"GitHub respondió con un error ({#})."
+],
+[
+"Asking GitHub for {w}…",
+"Pidiendo {w} a GitHub…"
+],
+[
+"Reading its files: {#1} of {#2}…",
+"Leyendo sus archivos: {#1} de {#2}…"
+],
+[
+"Reading its issues: {#} so far…",
+"Leyendo sus incidencias: {#} hasta ahora…"
+],
+[
+"Reading the comments: {#} so far…",
+"Leyendo los comentarios: {#} hasta ahora…"
+],
+[
+"{w1} is in the folder {w2}: its README, {#1} files and {#2} issues ({#3} open).",
+"{w1} está en la carpeta {w2}: su README, {#1} archivos y {#2} incidencias (abiertas: {#3})."
+],
+[
+"{w} is up to date: {#1} files and {#2} issues ({#3} open).",
+"{w} está al día: {#1} archivos y {#2} incidencias (abiertas: {#3})."
+],
+[
+"{w1} is in the folder {w2}: its README, {#1} files and {#2} issue ({#3} open).",
+"{w1} está en la carpeta {w2}: su README, {#1} archivos y {#2} incidencia (abierta: {#3})."
+],
+[
+"{w} is up to date: {#1} files and {#2} issue ({#3} open).",
+"{w} está al día: {#1} archivos y {#2} incidencia (abierta: {#3})."
+],
+[
+"{w1} is in the folder {w2}: its README, {#1} file and {#2} issues ({#3} open).",
+"{w1} está en la carpeta {w2}: su README, {#1} archivo y {#2} incidencias (abiertas: {#3})."
+],
+[
+"{w} is up to date: {#1} file and {#2} issues ({#3} open).",
+"{w} está al día: {#1} archivo y {#2} incidencias (abiertas: {#3})."
+],
+[
+"{w1} is in the folder {w2}: its README, {#1} file and {#2} issue ({#3} open).",
+"{w1} está en la carpeta {w2}: su README, {#1} archivo y {#2} incidencia (abierta: {#3})."
+],
+[
+"{w} is up to date: {#1} file and {#2} issue ({#3} open).",
+"{w} está al día: {#1} archivo y {#2} incidencia (abierta: {#3})."
+],
+[
+"{w1} goes with your next message, in a new conversation in {w2}.",
+"{w1} acompaña tu próximo mensaje, en una conversación nueva en {w2}."
+],
+[
+"It could not be added: {w}",
+"No se pudo añadir: {w}"
+],
+[
+"{w1} was taken out of {w2}.",
+"{w1} se quitó de {w2}."
+],
+[
+"Take {w1} out of {w2}? Its README, files and issues kept here go; the repository on GitHub is not touched.",
+"¿Quitar {w1} de {w2}? Su README, sus archivos y sus incidencias guardados aquí se van; el repositorio en GitHub no se toca."
+],
+[
+"GitHub repository: {w}",
+"Repositorio de GitHub: {w}"
+],
+[
+"{w1} Branch {w2}, brought in {d}, private. Its README goes with every conversation in this folder; a file or an issue goes with a conversation when you use it.",
+"{w1} Rama {w2}, repositorio privado traído el {d}. Su README acompaña a cada conversación de esta carpeta; los archivos y las incidencias acompañan a una conversación cuando los usas."
+],
+[
+"{w1} Branch {w2}, brought in {d}. Its README goes with every conversation in this folder; a file or an issue goes with a conversation when you use it.",
+"{w1} Rama {w2}, repositorio traído el {d}. Su README acompaña a cada conversación de esta carpeta; los archivos y las incidencias acompañan a una conversación cuando los usas."
+],
+[
+"Branch {w}, brought in {d}, private. Its README goes with every conversation in this folder; a file or an issue goes with a conversation when you use it.",
+"Rama {w}, repositorio privado traído el {d}. Su README acompaña a cada conversación de esta carpeta; los archivos y las incidencias acompañan a una conversación cuando los usas."
+],
+[
+"Branch {w}, brought in {d}. Its README goes with every conversation in this folder; a file or an issue goes with a conversation when you use it.",
+"Rama {w}, repositorio traído el {d}. Su README acompaña a cada conversación de esta carpeta; los archivos y las incidencias acompañan a una conversación cuando los usas."
+],
+[
+"Files ({#})",
+"Archivos ({#})"
+],
+[
+"Issues ({#})",
+"Incidencias ({#})"
+],
+[
+"Left out: {r}. GitHub gave only part of a very large file list. Only the first 5,000 issues or 10,000 comments were read.",
+"Dejado fuera: {r}. GitHub dio solo una parte de una lista de archivos muy larga. Solo se leyeron las primeras 5000 incidencias o los primeros 10.000 comentarios."
+],
+[
+"Left out: {r}. GitHub gave only part of a very large file list.",
+"Dejado fuera: {r}. GitHub dio solo una parte de una lista de archivos muy larga."
+],
+[
+"Left out: {r}. Only the first 5,000 issues or 10,000 comments were read.",
+"Dejado fuera: {r}. Solo se leyeron las primeras 5000 incidencias o los primeros 10.000 comentarios."
+],
+[
+"Left out: {r}.",
+"Dejado fuera: {r}."
+],
+[
+"{#} not text (pictures, archives and the like)",
+"{#} que no son texto (imágenes, archivos comprimidos y similares)"
+],
+[
+"{#} over 1 MB",
+"{#} de más de 1 MB"
+],
+[
+"{#} beyond 3,000 files or 25 MB of text",
+"{#} más allá de 3000 archivos o 25 MB de texto"
+],
+[
+"{#} GitHub did not give",
+"{#} que GitHub no dio"
+],
+[
+"Find a file in {w}",
+"Buscar un archivo en {w}"
+],
+[
+"{#} more: type a few letters of a name to find them.",
+"{#} más: escribe unas letras de un nombre para encontrarlos."
+],
+[
+"{#} comment",
+"{#} comentario"
+],
+[
+"{#} comments",
+"{#} comentarios"
+],
+[
+"None of these. ({#} pull request was left out.)",
+"Ninguna incidencia de este tipo. ({#} solicitud de cambios quedó fuera.)"
+],
+[
+"None of these. ({#} pull requests were left out.)",
+"Ninguna incidencia de este tipo. ({#} solicitudes de cambios quedaron fuera.)"
+],
+[
+"This repository has no issues. ({#} pull request was left out.)",
+"Este repositorio no tiene incidencias. ({#} solicitud de cambios quedó fuera.)"
+],
+[
+"This repository has no issues. ({#} pull requests were left out.)",
+"Este repositorio no tiene incidencias. ({#} solicitudes de cambios quedaron fuera.)"
+],
+[
+"You agreed to these terms (Version {#}, {d1}) on {d2} at {t}. Kept on this device only.",
+"Aceptaste estas condiciones (Versión {#}, {d1}) el {d2} a las {t}. Guardado solo en este dispositivo."
+],
+[
+"{n} file changed since the last version. Keeping it makes a point you can always come back to.",
+"{n} archivo cambiado desde la última versión. Guardar el cambio crea un punto al que siempre puedes volver."
+],
+[
+"{n} files changed since the last version. Keeping it makes a point you can always come back to.",
+"{n} archivos cambiados desde la última versión. Guardar el cambio crea un punto al que siempre puedes volver."
+],
+[
+"{n} change not kept yet",
+"{n} cambio aún sin guardar"
+],
+[
+"{n} changes not kept yet",
+"{n} cambios aún sin guardar"
+],
+[
+"{n} change not kept yet.",
+"{n} cambio aún sin guardar."
+],
+[
+"{n} changes not kept yet.",
+"{n} cambios aún sin guardar."
+],
+[
+"{n} run failed",
+"{n} ejecución falló"
+],
+[
+"{n} runs failed",
+"{n} ejecuciones fallaron"
+],
+[
+"{n} run failed.",
+"{n} ejecución falló."
+],
+[
+"{n} runs failed.",
+"{n} ejecuciones fallaron."
+],
+[
+"{n1} open issue and {n2} open pull request",
+"{n1} incidencia abierta y {n2} solicitud de cambios abierta"
+],
+[
+"{n1} open issue and {n2} open pull requests",
+"{n1} incidencia abierta y {n2} solicitudes de cambios abiertas"
+],
+[
+"{n1} open issues and {n2} open pull request",
+"{n1} incidencias abiertas y {n2} solicitud de cambios abierta"
+],
+[
+"{n1} open issues and {n2} open pull requests",
+"{n1} incidencias abiertas y {n2} solicitudes de cambios abiertas"
+],
+[
+"A lesson: {s}",
+"Una lección: {s}"
+],
+[
+"GitHub: {w} · {s}",
+"GitHub: {w} · {s}"
+],
+[
+"The tree of {w}'s versions",
+"El árbol de versiones de {w}"
+],
+[
+"{n} version",
+"{n} versión"
+],
+[
+"{n} versions",
+"{n} versiones"
+],
+[
+"{n} version.",
+"{n} versión."
+],
+[
+"{n} versions.",
+"{n} versiones."
+],
+[
+"{n} idea",
+"{n} idea"
+],
+[
+"{n} ideas",
+"{n} ideas"
+],
+[
+"{n} idea.",
+"{n} idea."
+],
+[
+"{n} ideas.",
+"{n} ideas."
+],
+[
+"{n} release",
+"{n} versión publicada"
+],
+[
+"{n} releases",
+"{n} versiones publicadas"
+],
+[
+"{n} release.",
+"{n} versión publicada."
+],
+[
+"{n} releases.",
+"{n} versiones publicadas."
+],
+[
+"{#} and more versions",
+"{#} versiones o más"
+],
+[
+"{#} and more versions.",
+"{#} versiones o más."
+],
+[
+"{n} kept here",
+"{n} guardadas aquí"
+],
+[
+"{w}'s logo. Press it for fun.",
+"El logo de {w}. Púlsalo por diversión."
+],
+[
+"{w}: press me",
+"{w}: púlsame"
+],
+[
+"This is the room's main key: {w}.",
+"Esta es la tecla principal de la sala: {w}."
+],
+[
+"{s} ✓",
+"{s} ✓"
+],
+[
+"#{#} opened Today, {t}",
+"#{#} abierta hoy, {t}"
+],
+[
+"#{#} closed Today, {t}",
+"#{#} cerrada hoy, {t}"
+],
+[
+"#{#} closed Today, {t} by version {w}",
+"#{#} cerrada hoy, {t} por la versión {w}"
+],
+[
+"#{#1} closed Today, {t} by pull request #{#2}",
+"#{#1} cerrada hoy, {t} por la solicitud de cambios #{#2}"
+],
+[
+"You opened it Today, {t}",
+"La abriste hoy, {t}"
+],
+[
+"{w} opened it Today, {t}",
+"{w} la abrió hoy, {t}"
+],
+[
+"opened Today, {t}",
+"abierta hoy, {t}"
+],
+[
+"merged Today, {t}",
+"fusionada hoy, {t}"
+],
+[
+"closed Today, {t}",
+"cerrada hoy, {t}"
+],
+[
+"#{#} · {w1} into {w2} · opened Today, {t}",
+"#{#} · {w1} en {w2} · abierta hoy, {t}"
+],
+[
+"#{#} · {w1} into {w2} · merged Today, {t}",
+"#{#} · {w1} en {w2} · fusionada hoy, {t}"
+],
+[
+"#{#} · {w1} into {w2} · closed Today, {t}",
+"#{#} · {w1} en {w2} · cerrada hoy, {t}"
+],
+[
+"Closed Today, {t} without being merged. Reopen it to merge it.",
+"Cerrada hoy, {t} sin fusionarse. Reábrela para fusionarla."
+],
+[
+"#{#} opened Yesterday, {t}",
+"#{#} abierta ayer, {t}"
+],
+[
+"#{#} closed Yesterday, {t}",
+"#{#} cerrada ayer, {t}"
+],
+[
+"#{#} closed Yesterday, {t} by version {w}",
+"#{#} cerrada ayer, {t} por la versión {w}"
+],
+[
+"#{#1} closed Yesterday, {t} by pull request #{#2}",
+"#{#1} cerrada ayer, {t} por la solicitud de cambios #{#2}"
+],
+[
+"You opened it Yesterday, {t}",
+"La abriste ayer, {t}"
+],
+[
+"{w} opened it Yesterday, {t}",
+"{w} la abrió ayer, {t}"
+],
+[
+"opened Yesterday, {t}",
+"abierta ayer, {t}"
+],
+[
+"merged Yesterday, {t}",
+"fusionada ayer, {t}"
+],
+[
+"closed Yesterday, {t}",
+"cerrada ayer, {t}"
+],
+[
+"#{#} · {w1} into {w2} · opened Yesterday, {t}",
+"#{#} · {w1} en {w2} · abierta ayer, {t}"
+],
+[
+"#{#} · {w1} into {w2} · merged Yesterday, {t}",
+"#{#} · {w1} en {w2} · fusionada ayer, {t}"
+],
+[
+"#{#} · {w1} into {w2} · closed Yesterday, {t}",
+"#{#} · {w1} en {w2} · cerrada ayer, {t}"
+],
+[
+"Closed Yesterday, {t} without being merged. Reopen it to merge it.",
+"Cerrada ayer, {t} sin fusionarse. Reábrela para fusionarla."
+],
+[
+"#{#} opened {d}, {t}",
+"#{#} abierta el {d}, {t}"
+],
+[
+"#{#} closed {d}, {t}",
+"#{#} cerrada el {d}, {t}"
+],
+[
+"#{#} closed {d}, {t} by version {w}",
+"#{#} cerrada el {d}, {t} por la versión {w}"
+],
+[
+"#{#1} closed {d}, {t} by pull request #{#2}",
+"#{#1} cerrada el {d}, {t} por la solicitud de cambios #{#2}"
+],
+[
+"You opened it {d}, {t}",
+"La abriste el {d}, {t}"
+],
+[
+"{w} opened it {d}, {t}",
+"{w} la abrió el {d}, {t}"
+],
+[
+"opened {d}, {t}",
+"abierta el {d}, {t}"
+],
+[
+"merged {d}, {t}",
+"fusionada el {d}, {t}"
+],
+[
+"closed {d}, {t}",
+"cerrada el {d}, {t}"
+],
+[
+"#{#} · {w1} into {w2} · opened {d}, {t}",
+"#{#} · {w1} en {w2} · abierta el {d}, {t}"
+],
+[
+"#{#} · {w1} into {w2} · merged {d}, {t}",
+"#{#} · {w1} en {w2} · fusionada el {d}, {t}"
+],
+[
+"#{#} · {w1} into {w2} · closed {d}, {t}",
+"#{#} · {w1} en {w2} · cerrada el {d}, {t}"
+],
+[
+"Closed {d}, {t} without being merged. Reopen it to merge it.",
+"Cerrada el {d}, {t} sin fusionarse. Reábrela para fusionarla."
+],
+[
+"Today, {t}",
+"Hoy, {t}"
+],
+[
+"Yesterday, {t}",
+"Ayer, {t}"
+],
+[
+"Issue {#}, open: {w}",
+"Incidencia {#}, abierta: {w}"
+],
+[
+"Issue {#}, closed: {w}",
+"Incidencia {#}, cerrada: {w}"
+],
+[
+"Pull request {#}, open: {w}",
+"Solicitud de cambios {#}, abierta: {w}"
+],
+[
+"Pull request {#}, merged: {w}",
+"Solicitud de cambios {#}, fusionada: {w}"
+],
+[
+"Pull request {#}, closed: {w}",
+"Solicitud de cambios {#}, cerrada: {w}"
+],
+[
+"Issue #{#} is open.",
+"La incidencia #{#} está abierta."
+],
+[
+"Delete issue #{#}?",
+"¿Eliminar la incidencia #{#}?"
+],
+[
+"Issue #{#} is closed.",
+"La incidencia #{#} está cerrada."
+],
+[
+"Issue #{#} is closed, with your comment.",
+"La incidencia #{#} está cerrada, con tu comentario."
+],
+[
+"Issue #{#} is open again.",
+"La incidencia #{#} está abierta de nuevo."
+],
+[
+"Issue #{#} is deleted.",
+"La incidencia #{#} se ha eliminado."
+],
+[
+"The title of #{#}",
+"El título de la #{#}"
+],
+[
+"The labels of #{#}",
+"Las etiquetas de la #{#}"
+],
+[
+"Labels given: {w}",
+"Etiquetas puestas: {w}"
+],
+[
+"Labels given: {w1}; taken away: {w2}",
+"Etiquetas puestas: {w1}; quitadas: {w2}"
+],
+[
+"taken away: {w}",
+"quitadas: {w}"
+],
+[
+"The title was “{w}”",
+"El título era «{w}»"
+],
+[
+"{n} comments",
+"{n} comentarios"
+],
+[
+"There is already a milestone called “{w}”.",
+"Ya hay un hito llamado «{w}»."
+],
+[
+"Added to the milestone “{w}”",
+"Añadida al hito «{w}»"
+],
+[
+"Taken out of the milestone “{w}”",
+"Quitada del hito «{w}»"
+],
+[
+"Moved from the milestone “{w1}” to “{w2}”",
+"Movida del hito «{w1}» a «{w2}»"
+],
+[
+"Start a new idea in Ideas, keep a version on it, and come back: it can then ask to be brought into {w}.",
+"Empieza una idea nueva en Ideas, guarda una versión en ella y vuelve: entonces podrá pedir que la lleven a {w}."
+],
+[
+"Nothing to bring in: {w1} already has every version of {w2}.",
+"Nada que llevar: {w1} ya tiene todas las versiones de {w2}."
+],
+[
+"Pull request #{#} already asks for this.",
+"La solicitud de cambios #{#} ya lo pide."
+],
+[
+"Pull request #{#} is open.",
+"La solicitud de cambios #{#} está abierta."
+],
+[
+"Its versions are in {w}.",
+"Sus versiones están en {w}."
+],
+[
+"What {w1} changed since it parted from {w2} (at version {w3}). Press a file to see it line by line.",
+"Lo que {w1} cambió desde que se separó de {w2} (en la versión {w3}). Pulsa un archivo para verlo línea por línea."
+],
+[
+"Pull request #{#} is closed. Its idea stays in Ideas.",
+"La solicitud de cambios #{#} está cerrada. Su idea sigue en Ideas."
+],
+[
+"The idea “{w}” is no longer here.",
+"La idea «{w}» ya no está aquí."
+],
+[
+"Nothing in {w} crossed these changes: they come in cleanly.",
+"Nada en {w} se cruzó con estos cambios: entran limpiamente."
+],
+[
+"{w1} has every version of {w2}.",
+"{w1} tiene todas las versiones de {w2}."
+],
+[
+"Delete the idea “{w}”",
+"Eliminar la idea «{w}»"
+],
+[
+"You are working on “{w1}”: switch to {w2} in Ideas first.",
+"Estás trabajando en «{w1}»: cambia primero a {w2} en Ideas."
+],
+[
+"The idea “{w1}” is deleted. Its versions stay in {w2}.",
+"La idea «{w1}» se ha eliminado. Sus versiones siguen en {w2}."
+],
+[
+"“{w}” is back in Ideas.",
+"«{w}» vuelve a estar en Ideas."
+],
+[
+"The idea “{w}” was deleted",
+"La idea «{w}» se eliminó"
+],
+[
+"Moved to {s}.",
+"Movido a {s}."
+],
+[
+"Add {n}",
+"Añadir {n}"
+],
+[
+"Delete the page “{w}”?",
+"¿Eliminar la página «{w}»?"
+],
+[
+"Editing “{w}”",
+"Editando «{w}»"
+],
+[
+"Writing “{w}”",
+"Escribiendo «{w}»"
+],
+[
+"There is a page called “{w}” already.",
+"Ya hay una página llamada «{w}»."
+],
+[
+"“{w}” is saved.",
+"La página «{w}» se ha guardado."
+],
+[
+"The history of “{w}”",
+"El historial de «{w}»"
+],
+[
+"{w} (working here)",
+"{w} (trabajas aquí)"
+],
+[
+"“{w}” is not in this version",
+"«{w}» no está en esta versión"
+],
+[
+"Editing is for the idea you are working on, {w}: choose it above, or switch to this one in Ideas.",
+"Se edita en la idea en la que trabajas, {w}: elígela arriba, o cambia a esta en Ideas."
+],
+[
+"You can edit the files of {w} only",
+"Solo puedes editar los archivos de {w}"
+],
+[
+"In every file of {w} as it is now. Nothing changes until you press Replace; then each change waits under Changes, where any part can be put back.",
+"En cada archivo de {w} tal como está ahora. Nada cambia hasta que pulses Reemplazar; entonces cada cambio espera en Cambios, donde cualquier parte se puede devolver."
+],
+[
+"Part {n} is put back as it was in the version kept. The other changes stay.",
+"La parte {n} vuelve a estar como en la versión guardada. Los demás cambios se quedan."
+],
+[
+"Setting the start and {w} side by side…",
+"Poniendo el principio y {w} uno al lado del otro…"
+],
+[
+"Setting {w1} and {w2} side by side…",
+"Poniendo {w1} y {w2} uno al lado del otro…"
+],
+[
+"1 version from the start to {w}",
+"1 versión desde el principio hasta {w}"
+],
+[
+"{n} versions from the start to {w}",
+"{n} versiones desde el principio hasta {w}"
+],
+[
+"1 version from {w1} to {w2}",
+"1 versión de {w1} a {w2}"
+],
+[
+"{n} versions from {w1} to {w2}",
+"{n} versiones de {w1} a {w2}"
+],
+[
+"{n} files changed",
+"{n} archivos cambiados"
+],
+[
+"Where {w} ships from. Every package is made from here.",
+"Desde donde se entrega {w}. Cada paquete se crea desde aquí."
+],
+[
+"Now working on “{w}”. Your files follow it.",
+"Ahora trabajas en «{w}». Tus archivos la siguen."
+],
+[
+"main already has everything from “{w}”.",
+"main ya tiene todo lo de «{w}»."
+],
+[
+"Both versions are in {n} file(s): open them in Code, keep one of each, then keep this version.",
+"Las dos versiones están en {n} archivo(s): ábrelos en Código, conserva una de cada, y luego guarda esta versión."
+],
+[
+"Saved: {w1}, {w2}. Any git clones it.",
+"Guardado: {w1}, {w2}. Cualquier git puede clonarlo."
+],
+[
+"Saved: {w1}, {w2}.",
+"Guardado: {w1}, {w2}."
+],
+[
+"Release {w} marked.",
+"Versión publicada {w} marcada."
+],
+[
+"What must be true before anything joins {w}. Fabrica holds to them on this computer; a program other than Fabrica that writes to the repository is not held by them.",
+"Lo que debe cumplirse antes de que algo se una a {w}. Fabrica las respeta en este ordenador; un programa distinto de Fabrica que escriba en el repositorio no está obligado por ellas."
+],
+[
+"Rules before main: everything {w} waits for is here.",
+"Reglas antes de main: todo lo que espera {w} está aquí."
+],
+[
+"{n} left in the code",
+"{n} en el código"
+],
+[
+"Fabrica could not name the licence of: {w}",
+"Fabrica no pudo nombrar la licencia de: {w}"
+],
+[
+"{n} new while you were away",
+"{n} novedades mientras no estabas"
+],
+[
+"nothing loaded or called from outside the app, in {n} files read",
+"nada cargado ni llamado desde fuera de la app, en {n} archivos leídos"
+],
+[
+"Release notes for {w}",
+"Notas de la versión de {w}"
+],
+[
+"over {n}",
+"más de {n}"
+],
+[
+"files now · {w}",
+"archivos ahora · {w}"
+],
+[
+"{n} open",
+"{n} abiertas"
+],
+[
+"{n} closed issues",
+"{n} incidencias cerradas"
+],
+[
+"{n1} merged · {n2} closed pull requests",
+"{n1} fusionadas · {n2} solicitudes de cambios cerradas"
+],
+[
+"the last 16 weeks · {n}",
+"las últimas 16 semanas · {n}"
+],
+[
+"The week of {d}",
+"La semana del {d}"
+],
+[
+"1 version · since {d}",
+"1 versión · desde el {d}"
+],
+[
+"{n} versions · since {d}",
+"{n} versiones · desde el {d}"
+],
+[
+"Other ({w})",
+"Otro ({w})"
+],
+[
+"{w} is starred: it stands first in Your apps.",
+"{w} tiene estrella: aparece primero en Tus apps."
+],
+[
+"Forked from {w}",
+"Fork de {w}"
+],
+[
+"Made from the template {w}",
+"Creada a partir de la plantilla {w}"
+],
+[
+"{w} is the main idea.",
+"{w} es la idea principal."
+],
+[
+"There is a label called “{w}” already.",
+"Ya hay una etiqueta llamada «{w}»."
+],
+[
+"The label “{w}” is kept.",
+"La etiqueta «{w}» se ha guardado."
+],
+[
+"Remove the label “{w}”?",
+"¿Quitar la etiqueta «{w}»?"
+],
+[
+"{w1} is here, with the whole history of {w2}.",
+"{w1} ya está aquí, con todo el historial de {w2}."
+],
+[
+"A new app from {w}",
+"Una app nueva a partir de {w}"
+],
+[
+"{w1} is here, made from {w2}.",
+"{w1} ya está aquí, creada a partir de {w2}."
+],
+[
+"Bring back the issues and pages in “{w}”?",
+"¿Recuperar las incidencias y páginas de «{w}»?"
+],
+[
+"It holds the notes of {n} apps. For each of them, what the copy holds takes the place of what is here now. Apps the copy does not name are not touched.",
+"Contiene las notas de {n} apps. Para cada una, lo que contiene la copia sustituye lo que hay aquí ahora. Las apps que la copia no nombra no se tocan."
+],
+[
+"Made · {w}",
+"Creado · {w}"
+],
+[
+"Make and save: {s}",
+"Crear y guardar: {s}"
+],
+[
+"Make and save again: {s}",
+"Crear y guardar de nuevo: {s}"
+],
+[
+"Choose a way: {s}",
+"Elegir una forma: {s}"
+],
+[
+"Make the chosen ({n})",
+"Crear la selección ({n})"
 ]
 ]
 }
