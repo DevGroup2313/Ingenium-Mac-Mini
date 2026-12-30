@@ -60,7 +60,7 @@ const CONCORDIA = tails('r465.js', '#page-blend#page-blend \\.bx-head\\.ihx-has-
       const i3 = getComputedStyle(g('.ihx-i3-models'));
       return { bg: cs.backgroundImage, over, halo: [c('h1.page-title', 'textShadow'), c('.lede', 'textShadow'), c('.tr-eyebrow span', 'textShadow')],
         how: c('.tr-how', 'color'), howHalo: c('.tr-how', 'textShadow'), brow: c('.tr-eyebrow span', 'color'), say: c('.ihx-i3-say', 'color'),
-        tr: i3.translate, sc: i3.scale, turretSize: window.ING_INST_IMG && window.ING_INST_IMG.turret ? window.ING_INST_IMG.turret[document.body.getAttribute('data-theme') === 'night' ? 'night' : 'day'].size : 0 };
+        tr: i3.translate, sc: i3.scale, turretSize: window.ING_INST_IMG && window.ING_INST_IMG.turret ? window.ING_INST_IMG.turret[document.body.getAttribute('data-theme') === 'night' ? 'night' : 'day'].size : -1 };
     });
     const W = WANT[th]; seen[th] = r.bg.slice(-90);
     ok(/data:image\/webp/.test(r.bg) && MENTES[th] && r.bg.includes(MENTES[th]), th + ': Mentes shows Alexandria\'s own picture for this look', r.bg.slice(0, 60));
@@ -71,6 +71,8 @@ const CONCORDIA = tails('r465.js', '#page-blend#page-blend \\.bx-head\\.ihx-has-
     ok(r.brow === W.brow, th + ': the eyebrow in its colour', r.brow);
     if (W.say) ok(r.say === W.say, th + ': the turret\'s caption in the page\'s Night colour', r.say);
     ok(r.tr === '80px' && r.sc === '0.84', th + ': the turret a little smaller and further right', r.tr + ' ' + r.sc);
+    // the built page keeps the instruments' pictures in a file beside it (carried-ing-scene-instruments.txt), fetched once: read it there
+    if (r.turretSize === -1) { try { const j = await (await fetch(new URL('carried-ing-scene-instruments.txt', URL0))).json(); r.turretSize = j.turret[th].size; } catch (e) { r.turretSize = 'unread: ' + e.message; } }
     ok(r.turretSize === 1100, th + ': the turret\'s pictures are the gold ones', r.turretSize);
     const box = await p.evaluate(() => { const e = document.querySelector('#page-models .ihx-i3-models'); const q = e.getBoundingClientRect(); return { x: q.x, y: q.y, w: q.width, h: q.height }; });
     const shot = await p.screenshot({ clip: { x: Math.round(box.x), y: Math.round(box.y), width: Math.round(Math.min(box.w, 1440 - box.x)), height: Math.round(box.h) } });
