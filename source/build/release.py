@@ -164,7 +164,8 @@ DESKTOP = [("app_lite_62", "_window_page", ("mini", "intel", "win")), ("app_refr
            ("app_engine4_867", "_ENGINE_PROVEN_FAILED", ("mini", "intel", "win")),  # 8.68: the newer engine opens a model the proven one refuses
            ("app_usage_868", "_usage_limits_868", ("mini", "intel", "win")),  # 8.68: each answer's limits travel back to the Usage panel (r451)
            ("app_opes_903", "_opes_903", ("mini", "intel", "win")),  # 9.04: Opes, further: add-ons, scenes from recipes, the queue, Made in Opes (r433, r463)
-           ("app_opes_904", "_opes_904", ("mini", "intel", "win"))]  # 9.04: Opes, the programs beside Blender: Krita, Inkscape, FFmpeg, glTF Transform (r433)
+           ("app_opes_904", "_opes_904", ("mini", "intel", "win")),  # 9.04: Opes, the programs beside Blender: Krita, Inkscape, FFmpeg, glTF Transform (r433)
+           ("app_blenders_908", "_BL_OWN_908", ("mini", "intel", "win"))]  # 9.08: Blender 5.0, 5.1 and 5.2 beside the newest, each its own copy, on the Mac mini (Apple silicon) only (r433)
 
 
 def desktop():

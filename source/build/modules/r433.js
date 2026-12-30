@@ -379,6 +379,14 @@ var TOOLS=[
   {id:"blender45",kind:"prog",name:"Blender 4.5 LTS",g:"cube",lic:"GPL",src:"download.blender.org",app:true,side:true,made:true,
     what:"Blender's long-term release, kept beside the newest Blender: La Citadelle on the Quiet Screen was made and rendered with it, by Cycles. It keeps its own folder and its own settings, so the two Blenders never mix.",
     whatP:"Blender's long-term release, kept beside the newest Blender: La Citadelle on the Quiet Screen was made and drawn with it, by Cycles. It keeps its own folder and its own settings, so the two Blenders never mix."},
+  /* 9.08 (Phaistos 4.05): Blender 5.0, 5.1 and 5.2, each its own copy (desktop/app_blenders_908.py), her words (29 December 2026): "I want
+     all of them added". The computer app offers them on a Mac with Apple silicon only, so the page lists them only where it does. */
+  {id:"blender50",kind:"prog",name:"Blender 5.0",g:"cube",lic:"GPL",src:"download.blender.org",app:true,side:true,own908:true,
+    what:"Blender 5.0, kept as its own copy beside the newest Blender, so a scene made in 5.0 opens in the Blender that made it. It keeps its own folder, its own settings and its own add-ons, so no two Blenders mix."},
+  {id:"blender51",kind:"prog",name:"Blender 5.1",g:"cube",lic:"GPL",src:"download.blender.org",app:true,side:true,own908:true,
+    what:"Blender 5.1, kept as its own copy beside the newest Blender, so a scene made in 5.1 opens in the Blender that made it. It keeps its own folder, its own settings and its own add-ons, so no two Blenders mix."},
+  {id:"blender52",kind:"prog",name:"Blender 5.2",g:"cube",lic:"GPL",src:"download.blender.org",app:true,side:true,own908:true,
+    what:"Blender 5.2, kept as its own copy beside the newest Blender, so a scene made in 5.2 opens in the Blender that made it. It keeps its own folder, its own settings and its own add-ons, so no two Blenders mix."},
   {id:"inkscape",kind:"prog",name:"Inkscape",g:"pen",what:"Vector drawing: seals, logos and diagrams that stay sharp at any size.",lic:"GPL",src:"inkscape.org",listAt:"media.inkscape.org",app:true,p9:true,from:"From Inkscape's own server, media.inkscape.org, checked against the fingerprint Inkscape lists beside each file. On a Mac, Inkscape's signature is checked too; on Windows, Windows's own installer unpacks Inkscape's signed package into Opes's folder, and nothing is installed."},
   {id:"gimp",kind:"prog",name:"GIMP",g:"pic",what:"Photographs and pictures: retouching, layers and colour.",lic:"GPL",src:"gimp.org",later:"GIMP comes in a later build. Krita already paints and retouches photos in Opes."},
   {id:"krita",kind:"prog",name:"Krita",g:"brush",what:"Painting and drawing, with brushes made for it.",lic:"GPL",src:"krita.org",listAt:"download.kde.org",app:true,p9:true,from:"From KDE's own server, download.kde.org, which sends each download on to one of KDE's mirrors: its size and fingerprint, written into Opes from KDE's own list, decide. On a Mac, KDE's signature is checked too."},
@@ -461,6 +469,8 @@ function byId(id){for(var i=0;i<TOOLS.length;i++)if(TOOLS[i].id===id)return TOOL
 /* 8.66: the row that is the same copy as another here (Blender 4.5 LTS on an Intel Mac, where the Blender above is 4.5 LTS); and kept, either way */
 function sameAs(t){var x=info(t).same;return x?byId(x):null;}
 function has(t){var o=sameAs(t);return kept(t)||!!(o&&kept(o));}
+/* 9.08: a row kept for one kind of computer (Blender 5.0, 5.1 and 5.2: a Mac with Apple silicon) is shown only where the computer app lists it */
+function shown908(t){return !t.own908||!!(APP.state&&APP.state.tools&&APP.state.tools[t.id]);}
 function connOn(t){var c=ST.conn[t.id];return c?!!c.on:false;}
 function connPages(t){var c=ST.conn[t.id];return c&&c.pages?c.pages:t.pages.slice();}
 /* what the computer app says it keeps (desktop/app_tools_847.py): {platform, computer, tools:{blender:{kept, version, offered, size, sha, path, needs, getting}}, jobs:[...]} */
@@ -498,7 +508,7 @@ function section(){if(sec&&sec.isConnected)return sec;sec=$("page-instrumenta");
 function build(){if(built&&sec&&sec.isConnected&&HD&&HD.el.isConnected)return true;var s=section(),K=KIT();if(!s||!K)return false;s.innerHTML="";s.classList.add("sk-on");
   var wd=words();
   HD=K.hero({title:"Opes",eyebrow:"The Observatory · your tools",lede:wd.lede,
-    keys:[{pri:true,ico:I.get,txt:"Get a tool",id:"insGet",fn:function(){S.tab="prog";var f=PROGS.filter(function(t){return !kept(t);})[0];S.sel=f?f.id:"blender";shelf();detail();pulse($("insTool"));}},
+    keys:[{pri:true,ico:I.get,txt:"Get a tool",id:"insGet",fn:function(){S.tab="prog";var f=PROGS.filter(function(t){return !kept(t)&&shown908(t);})[0];S.sel=f?f.id:"blender";shelf();detail();pulse($("insTool"));}},
           {ico:I.render,txt:phx()?"Make a picture":"Render a scene",id:"insRender",fn:function(){S.tab="prog";S.sel="blender";shelf();detail();setTimeout(function(){pulse($("insRenderCard"));},80);}}],
     says:" ",hint:wd.hint});
   s.appendChild(HD.el);
@@ -523,8 +533,8 @@ function build(){if(built&&sec&&sec.isConnected&&HD&&HD.el.isConnected)return tr
   [].forEach.call(pn.querySelectorAll(".ins-pnh"),function(h){h.addEventListener("click",function(){h.parentNode.classList.toggle("folded");});});
   built=true;paintAll();refresh();return true;}
 function paintAll(){if(!built)return;says();shelf();detail();feed();promises();gallery();}
-function says(){if(!HD)return;var s=HD.words.querySelector(".skh-says");if(!s)return;var k=PROGS.filter(has).length,on=TOOLS.filter(function(t){return t.kind==="conn"&&connOn(t);}).length;
-  s.innerHTML="";var a=mk("button","ins-chip",k+" kept · "+(PROGS.length-k)+" to choose"),b=mk("button","ins-chip",on+" "+words().conn+" on");a.type=b.type="button";a.style.marginRight="6px";
+function says(){if(!HD)return;var s=HD.words.querySelector(".skh-says");if(!s)return;var k=PROGS.filter(function(t){return has(t)&&shown908(t);}).length,on=TOOLS.filter(function(t){return t.kind==="conn"&&connOn(t);}).length;
+  s.innerHTML="";var a=mk("button","ins-chip",k+" kept · "+(PROGS.filter(shown908).length-k)+" to choose"),b=mk("button","ins-chip",on+" "+words().conn+" on");a.type=b.type="button";a.style.marginRight="6px";
   a.onclick=function(){S.tab="prog";shelf();pulse($("insShelf"));};b.onclick=function(){S.tab="conn";S.sel="c-folders";shelf();detail();pulse($("insShelf"));};s.appendChild(a);s.appendChild(b);
   var c=mk("button","ins-chip",LIBS.length+" free libraries");c.type="button";c.style.marginLeft="6px";c.onclick=function(){S.tab="lib";S.sel=LIBS[0].id;shelf();detail();pulse($("insShelf"));};s.appendChild(c);
   if(!hasApp()){var inApp=!!api(),n=mk("span","",inApp?"  Getting, checking and running programs comes to this computer app in a coming build; this page shows them now.":phx()?"  Programs are kept and run on your Mac or PC, in the Phaistos app.":"  Programs are kept and run on your Mac or PC, in the Ingenium app.");n.style.cssText="display:block;margin-top:8px";s.appendChild(n);}}
@@ -532,7 +542,7 @@ function says(){if(!HD)return;var s=HD.words.querySelector(".skh-says");if(!s)re
 function shelf(){var wd=words(),sg=$("insSeg"),L=$("insList");if(!sg||!L)return;sg.innerHTML="";
   [["prog",wd.seg[0]],["addon",wd.seg[4]],["web",wd.seg[1]],["conn",wd.seg[2]],["lib",wd.seg[3]]].forEach(function(x){var b=mk("button","",x[1]);b.type="button";b.setAttribute("aria-pressed",S.tab===x[0]?"true":"false");
     b.onclick=function(){S.tab=x[0];var f=TOOLS.filter(function(t){return t.kind===x[0];})[0];S.sel=f.id;shelf();detail();};sg.appendChild(b);});
-  L.innerHTML="";TOOLS.filter(function(t){return t.kind===S.tab;}).forEach(function(t,i){var on=t.kind==="addon"?addOn9(t):t.kind==="conn"?connOn(t):t.kind==="lib"?true:has(t),same=sameAs(t),
+  L.innerHTML="";TOOLS.filter(function(t){return t.kind===S.tab&&shown908(t);}).forEach(function(t,i){var on=t.kind==="addon"?addOn9(t):t.kind==="conn"?connOn(t):t.kind==="lib"?true:has(t),same=sameAs(t),
       sub=t.kind==="addon"?addonSub9(t):t.kind==="lib"?"Free · "+t.lic+" · "+t.src:t.kind==="conn"?(on?"On · "+connPages(t).join(", "):"Off"):same?(on?"The same copy as "+same.name+", on this Mac":"Comes with "+same.name+" on this Mac"):on?"Kept on "+(APP.state&&APP.state.computer||"this computer"):APP.busy[t.id]?"Coming…":t.rides&&!kept(byId(t.rides))?"Needs "+byId(t.rides).name+" first":"Not here yet";
     var r=mk("button","ins-row",'<span class="ins-medal">'+I[t.g]+'</span><span><b>'+t.name+'</b><small>'+sub+'</small></span><span class="ins-jewel'+(on?"":" off")+'"></span>');
     r.type="button";r.style.animationDelay=(i*0.04)+"s";r.setAttribute("aria-pressed",S.sel===t.id?"true":"false");r.onclick=function(){S.sel=t.id;shelf();detail();(A3||AS).focus(t.id);};L.appendChild(r);});}
@@ -549,7 +559,7 @@ function detail(){var t=byId(S.sel),d=$("insDet");if(!t||!d)return;$("insToolNam
   var pc=mk("div","ins-card",'<h4>Your computers</h4><div class="ins-chips" style="margin:6px 0 0"></div>');pc.id="insPcs";var pw=pc.querySelector(".ins-chips"),same=sameAs(t),k=has(t),here=APP.state&&APP.state.computer||"this computer";
   var b0=mk("button","ins-chip",'<span class="dot'+(k?"":" no")+'"></span>'+here+(same?(k?" · the same copy as "+same.name:" · comes with "+same.name):k?" · kept":APP.busy[t.id]?" · "+(APP.busy[t.id].pct||0)+"%":" · get it"));b0.type="button";
   b0.onclick=function(e){e.stopPropagation();if(same)toast(sameWhy(same));else if(k)toast(t.name+" is kept on "+here+".");else getIt(t);};pw.appendChild(b0);
-  var b1=mk("button","ins-chip",'<span class="dot no"></span>Your other computers');b1.type="button";b1.onclick=function(e){e.stopPropagation();toast("Each of your computers keeps its own copy: open the app there and press Get it.");};pw.appendChild(b1);
+  var b1=mk("button","ins-chip",'<span class="dot no"></span>Your other computers');b1.type="button";b1.onclick=function(e){e.stopPropagation();toast(t.own908?"Opes keeps this Blender on a Mac with Apple silicon only. On your other computers, Opes offers Blender and Blender 4.5 LTS.":"Each of your computers keeps its own copy: open the app there and press Get it.");};pw.appendChild(b1);
   pc.onclick=function(){pulse(pc);};box.appendChild(pc);
   if(t.app){var sha=inf.sha||"";var sh=mk("div","ins-card",'<h4>'+(sha?'<span class="ins-tick on">'+I.check+'</span> ':'')+(sha?"Checked against its makers' fingerprint":"Checked before it is kept")+'</h4><div class="line">'+
       (sha?"The SHA-256 of the download matched the list on "+listAt904(t)+". Press to see it.":"The download's SHA-256 must match the list its makers publish on "+listAt904(t)+", or nothing is kept.")+'</div><div class="mono" style="display:none;margin-top:8px">'+(sha||"")+'</div>');
@@ -557,7 +567,7 @@ function detail(){var t=byId(S.sel),d=$("insDet");if(!t||!d)return;$("insToolNam
   var kp=mk("div","ins-card",'<h4>Kept</h4><div class="line">'+(same?sameWhy(same):k?"In the app's own folder"+(inf.path?" ("+inf.path+")":"")+", apart from everything else on the computer.":"Not kept on this computer yet.")+'</div>');
   kp.id="insKeep";kp.onclick=function(){toast(same?sameWhy(same):k?"Removing it leaves nothing behind: its folder goes with it.":"Press Get it to keep it here.");};box.appendChild(kp);
   if(t.id==="blender")box.appendChild(libsFor());
-  if((t.id==="blender"||t.id==="blender45")&&has9()&&has(t)){box.appendChild(roomCard9(t));box.appendChild(newerCard9());}
+  if((t.id==="blender"||t.id==="blender45"||t.own908)&&has9()&&has(t)){box.appendChild(roomCard9(t));box.appendChild(newerCard9());}
   if(t.id==="blender45")box.appendChild(madeOf());
   var acts=mk("div","ins-acts");acts.id="insActs";
   function key(txt,pri,fn,dis){var b=mk("button","ins-k"+(pri?" pri":""),txt);b.type="button";b.onclick=fn;if(dis)b.disabled=true;acts.appendChild(b);return b;}
@@ -742,7 +752,7 @@ function watchGet(t){var b=APP.busy[t.id]=APP.busy[t.id]||{pct:0};if(b.iv)return
         :p.why==="stopped"?t.name+" was stopped; Get it carries on from where it stopped.":"It was not kept: "+(p.why||"the fingerprint did not match"));});}});},700);}
 /* the render: a .blend file of hers, on this computer, in the background */
 var RUN={job:null,n:0,N:0,line:"",out:""};
-function renderCard(box,t){var c=mk("div","ins-card","");c.id="insRenderCard";c.style.cursor="default";var tool=t&&t.id==="blender45"?"blender45":"blender";
+function renderCard(box,t){var c=mk("div","ins-card","");c.id="insRenderCard";c.style.cursor="default";var tool=t&&(t.id==="blender45"||t.own908)?t.id:"blender";
   c.innerHTML='<h4>'+(phx()?"A picture of a scene":"Render a scene")+'</h4><div class="line" style="margin-bottom:8px">A scene of yours (a .blend file), drawn by Cycles in the background; the picture is kept beside it.</div>'+
     '<div class="ins-seg" id="insQ"></div><div class="ins-ringwrap"><svg class="ins-ring" viewBox="0 0 54 54"><circle class="bg" cx="27" cy="27" r="22"/><circle class="fg" cx="27" cy="27" r="22" stroke-dasharray="138.2" stroke-dashoffset="138.2"/></svg>'+
     '<div style="flex:1"><button class="ins-k pri" id="insGo" type="button"></button> <button class="ins-k sm" id="insShow" type="button" style="display:none">Show the picture</button><div class="line" id="insLine" style="margin-top:6px">'+(RUN.line||"Nothing rendering.")+'</div></div></div>';
