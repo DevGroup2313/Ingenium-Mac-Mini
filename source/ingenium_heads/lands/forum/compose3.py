@@ -56,17 +56,13 @@ if MOONDISK:
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import moon_disk
     dd = np.sqrt((xs - mx_) ** 2 + (ys - my) ** 2)
-    blown = (L0 > 0.97) & (dd < MOONDISK * 3)
+    blown = (L0 > 0.97) & (dd < MOONDISK * 4)
     r_blown = math.sqrt(max(1.0, float(blown.sum())) / math.pi)
-    r_hole = max(r_blown * float(os.environ.get("MOONHOLE", "1.7")), MOONDISK * 0.62)
-    hole = dd < r_hole
-    night = moon_disk.fill_hole(night, hole)
-    # the glow the long exposure gathered round its moon, calmed toward the sky's own light, so the new moon is not lost in a blur
-    calm = float(os.environ.get("MOONCALM", "0.55")) * np.exp(-np.maximum(dd - r_hole, 0.0) / (r_hole * 1.6))
-    L1 = night.mean(axis=2, keepdims=True)
-    far = np.asarray(Image.fromarray((np.clip(night, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(r_hole * 2.5))).astype(np.float32) / 255.0
-    night = night * (1 - calm[..., None]) + np.minimum(night, far * 0.9 + L1 * 0.1) * calm[..., None]
-    print("moon: the blur's radius %.1f px, the hole %.1f px, the disk %.0f px" % (r_blown, r_hole, MOONDISK))
+    # 30 December, her words: "There is still this weird circle effect around the moon". The first try cut a hole in the glare and
+    # filled it with dim sky, so the brightest place became a dark disc and the clouds outside kept their glare as an arc. Now the
+    # glare is taken away evenly, ring by ring outward (moon_disk.flatten_glare): no hole, no disc, no edge.
+    night, GSHAPE, _gbase = moon_disk.flatten_glare(night, float(mx_), float(my), max(r_blown * 1.1, MOONDISK * 0.6))
+    print("moon: the blown core's radius %.1f px, the disk %.0f px" % (r_blown, MOONDISK))
 ddx, ddy = xs - mx_, ys - my; d = np.sqrt(ddx * ddx + ddy * ddy); inn = d < R
 s = np.where(inn, max(R, 1e-6) * np.power(np.clip(d / max(R, 1e-6), 1e-6, 1.0), PINCH), d)
 f = np.where(d > 1e-6, s / np.maximum(d, 1e-6), 0.0)
@@ -95,8 +91,13 @@ if MOONDISK:
     Dm = moon_disk.moon(int(round(MOONDISK)), float(os.environ.get("MOONTURN", "-18")), float(os.environ.get("MOONWARM", "0.03")))
     n_ = Dm.shape[0]; y0_ = int(round(my - n_ / 2)); x0_ = int(round(mx_ - n_ / 2))
     rr_ = MOONDISK / 2.0
-    au = float(os.environ.get("MOONGLOW", "0.10")) * np.exp(-np.maximum(dd - rr_, 0.0) / (rr_ * 2.2)) + 0.05 * np.exp(-np.maximum(dd - rr_, 0.0) / (rr_ * 7.0))
-    sky = np.clip(sky + np.array([0.80, 0.84, 0.97]) * au[..., None], 0, 1)
+    # the light round the moon: a narrow soft bloom and a faint wide aureole, both fading smoothly to nothing, and the clouds near the
+    # moon a little brighter, as moonlit clouds are (each a smooth curve of the distance: no ring, no edge)
+    t_ = np.maximum(dd - rr_, 0.0)
+    au = float(os.environ.get("MOONGLOW", "0.10")) * np.exp(-t_ / (rr_ * 0.7)) + float(os.environ.get("MOONAUR", "0.035")) * np.exp(-t_ / (rr_ * 3.5)) \
+        + float(os.environ.get("MOONWIDE", "0.09")) * GSHAPE        # the photograph's own glare, laid back faint and smooth
+    lift = 1.0 + float(os.environ.get("MOONLIFT", "0.30")) * np.exp(-t_ / (rr_ * 5.0))
+    sky = np.clip(sky * lift[..., None] + np.array([0.80, 0.84, 0.97]) * au[..., None], 0, 1)
     ya, yb = max(0, y0_), min(H, y0_ + n_); xa, xb = max(0, x0_), min(W, x0_ + n_)
     sub = Dm[ya - y0_:yb - y0_, xa - x0_:xb - x0_]
     al_ = sub[..., 3:4]

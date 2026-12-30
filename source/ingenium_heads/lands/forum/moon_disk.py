@@ -66,3 +66,50 @@ def fill_hole(img, mask, levels=7):
         here = a / np.maximum(w, 1e-6); wt = np.clip(w, 0, 1)
         est = here * wt + up * (1 - wt)
     return I * (1 - m) + est * m
+
+
+
+def flatten_glare(img, cx, cy, r_clip, ring=3.0, r_far_k=12.0, t0_k=1.6, t1_k=3.2, verbose=True):
+    """the long exposure's glare round its moon taken away evenly, ring by ring outward, before the night's grade. Her words
+    (30 December 2026), after the first try: "There is still this weird circle effect around the moon". That try cut a hole in the
+    glare and filled it with dim sky: a dark disc where the light is brightest, and the clouds outside kept their glare as an arc.
+    Here the glare is measured in rings round the moon (each ring's middle value, per colour), smoothed and kept falling outward (a
+    brighter cloud further out is no glare), and taken away whole, so the sky round the moon has the sky's own level and the clouds keep
+    their own grain. Near the moon the photograph was blown out to white and holds no grain: there the grain fades out smoothly
+    (t0_k to t1_k times r_clip), and the moon's light is laid back after the grade as a smooth glow of the photograph's own shape.
+    Returns (the sky without its glare, the glare's shape 0..1 by distance, the sky's level per colour)."""
+    I = img.astype(np.float32); Hh, Ww = I.shape[:2]
+    ys, xs = np.mgrid[0:Hh, 0:Ww].astype(np.float32)
+    dd = np.sqrt((xs - cx) ** 2 + (ys - cy) ** 2)
+    nb = int(dd.max() / ring) + 1; b = np.minimum((dd / ring).astype(np.int64), nb - 1).ravel()
+    cnt = np.bincount(b, minlength=nb)
+    full = np.maximum(2 * math.pi * (np.arange(nb) + 0.5) * ring * ring, 1.0)
+    trust = cnt / full                                         # how much of each ring lies in the picture
+    r_far = min(r_clip * r_far_k, float(dd.max()))
+    idx = np.arange(nb); rr = (idx + 0.5) * ring; kf = min(int(r_far / ring), nb - 1)
+    order = np.argsort(b, kind="stable"); bs = b[order]; edges = np.searchsorted(bs, np.arange(nb + 1))
+    t = np.clip((dd - r_clip * t0_k) / (r_clip * (t1_k - t0_k)), 0, 1); t = t * t * (3 - 2 * t)
+    ease = np.clip((r_far - rr) / (0.35 * r_far), 0, 1); ease = ease * ease * (3 - 2 * ease)
+    out = I.copy(); shapes = []; bases = []
+    kern = np.exp(-0.5 * (np.arange(-12, 13) / 4.0) ** 2); kern /= kern.sum()
+    for ch in range(3):
+        v = I[..., ch].ravel()[order]
+        med = np.full(nb, np.nan, np.float32)
+        for k in range(nb):
+            if edges[k + 1] - edges[k] >= 12 and trust[k] > 0.12:
+                med[k] = np.median(v[edges[k]:edges[k + 1]])
+        ok = ~np.isnan(med)
+        med = np.interp(idx, idx[ok], med[ok])
+        sm = np.convolve(np.pad(med, 12, mode="edge"), kern, mode="valid")
+        mono = np.minimum.accumulate(sm)                       # kept falling outward
+        base = float(mono[kf])
+        glare = np.clip(mono - base, 0, None) * ease; glare[kf:] = 0.0
+        P = base + np.interp(dd.ravel(), rr, glare).reshape(Hh, Ww)
+        out[..., ch] = base + (I[..., ch] - P) * t             # the sky's level, its own grain where the photograph holds grain
+        shapes.append(glare / max(float(glare[0]), 1e-6)); bases.append(base)
+    shape = np.interp(dd.ravel(), rr, np.clip(np.mean(shapes, axis=0), 0, 1)).reshape(Hh, Ww).astype(np.float32)
+    if verbose:
+        print("glare: r_clip %.0f px, grain from %.0f to %.0f px, r_far %.0f px; sky level %s; glare shape at 2, 4, 8 x r_clip: %s" % (
+            r_clip, r_clip * t0_k, r_clip * t1_k, r_far, " ".join("%.3f" % x for x in bases),
+            " ".join("%.2f" % float(np.interp(k * r_clip, rr, np.mean(shapes, axis=0))) for k in (2, 4, 8))))
+    return np.clip(out, 0, 1), shape, np.array(bases, np.float32)

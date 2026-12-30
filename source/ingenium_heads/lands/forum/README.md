@@ -41,10 +41,17 @@ night sky: "there are no clouds, the stars still look super fake and there is no
 
 ## The moon set right (30 December 2026, Ingenium 9.10)
 
-Her words: "The moon is still wrong and looks smudged". The night photograph's own moon was blown out by its long exposure into a blur;
-narrowing it only smudged it. `compose3.py` with `MOONDISK=<diameter px>` takes the blur away (the hole filled from the sky round it,
-the gathered glow calmed) and sets the Moon itself there: `moon_disk.py` draws the full moon's near side from NASA's photographic colour
-map of the Moon (`lroc_color_2k.jpg`, NASA's Scientific Visualization Studio, CGI Moon Kit, https://svs.gsfc.nasa.gov/4720, from the
-Lunar Reconnaissance Orbiter's camera; public domain, credited in THIRD_PARTY_NOTICES.txt), north up and turned a little, its seas and
-craters crisp, with a soft glow. Concordia's Night: `MOONDISK=54 MIRROR=1 CLARITY=2.2 NEXP=0.5 python3 compose3.py h_night.png
-h_night_mist0001.png <solitude_night.jpg> out 291.5 54 20 13.95`.
+Her words: "The moon is still wrong and looks smudged"; and of the first answer: "There is still this weird circle effect around the
+moon, please fix it". The night photograph's own moon was blown out by its long exposure into a glare some seventeen degrees across,
+clipped to white for about a hundred pixels round it. The first answer cut a hole in the glare and filled it with dim sky: the
+brightest place became a dark disc, and the clouds outside kept their glare as an arc. Now `compose3.py` with `MOONDISK=<diameter px>`
+calls `moon_disk.flatten_glare`: the glare is measured ring by ring round the moon (each ring's middle value, per colour), smoothed,
+kept falling outward, and taken away whole before the night's grade, so the clouds keep their own grain; where the photograph holds
+no grain (clipped to white) the grain fades out smoothly. After the grade the moon's light is laid back as a smooth glow of the
+photograph's own shape (MOONWIDE), a narrow soft bloom (MOONGLOW, MOONAUR), and the clouds near the moon a little brighter (MOONLIFT):
+each a smooth curve of the distance, so nothing shows a ring. Measured on the result: going outward from the moon the light never
+rises again. Then `moon_disk.moon` sets the Moon itself there, drawn from NASA's photographic colour map of the Moon
+(`lroc_color_2k.jpg`, NASA's Scientific Visualization Studio, CGI Moon Kit, https://svs.gsfc.nasa.gov/4720, from the Lunar
+Reconnaissance Orbiter's camera; public domain, credited in THIRD_PARTY_NOTICES.txt), north up and turned a little, its seas and
+craters crisp. Concordia's Night: `MOONDISK=54 MIRROR=1 CLARITY=2.2 NEXP=0.5 python3 compose3.py h_night.png h_night_mist0001.png
+<solitude_night.jpg> out 291.5 54 20 13.95`.
