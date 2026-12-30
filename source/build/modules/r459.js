@@ -120,6 +120,13 @@ html body .ihx-i3.ihx-i3-build.down:not(#ihx-z){transform:scale(.99)}
 html body[data-motion="minimal"] .ihx-i3.ihx-i3-build:not(#ihx-z){transition:none}
 /* the holder's round key beside the diamond's own colours key (modules/r314.js), not over it */
 html body #page-build section.skh > .ihx-ic-corner:not(#ihx-z){right:62px;top:13px}
+/* Lector (9.11): the instrument in the place of the fan of documents, at the head's right as in the preview she approved (each design
+   fitted to about 300 pixels, clear of the Library); the fan and its seal hidden beneath it; on a phone, as the fan was, none */
+html body #page-lector section.skh.ihx-has-i3 > .skh-obj:not(#ihx-z),html body #page-lector section.skh.ihx-has-i3 > .skh-obj:not(#ihx-z) *{visibility:hidden !important;pointer-events:none !important}
+html body #page-lector section.skh.ihx-has-i3 > .skh-obj:not(#ihx-z){transform:none !important;width:300px !important;height:300px !important;right:30px !important;top:calc(50% - 150px) !important}
+@media (max-width:1180px){html body #page-lector section.skh.ihx-has-i3 > .skh-obj:not(#ihx-z){width:260px !important;height:260px !important;right:24px !important;top:calc(50% - 130px) !important}}
+@media (max-width:980px){html body #page-lector section.skh.ihx-has-i3 > .skh-obj:not(#ihx-z){width:220px !important;height:220px !important;right:18px !important;top:calc(50% - 110px) !important}}
+@media (max-width:760px){html body #page-lector section.skh > .ihx-i3:not(#ihx-z),html body #page-lector section.skh > .ihx-ic-corner:not(#ihx-z){display:none !important}}
 
 </style>
 <script>
@@ -228,7 +235,15 @@ html body #page-build section.skh > .ihx-ic-corner:not(#ihx-z){right:62px;top:13
           hcradle: ["The armillary bowl", "A horizon ring in silver and violet enamel on four half meridians, over a round base with Ingenium's star engraved at its heart. The diamond floats above it."],
           hcrown: ["The low coronet", "A band of eight faceted points and cut stones on a turned stem, Ingenium's star engraved in its floor. The diamond floats above it."],
           hhalo: ["The halo plinth", "A plinth cut in eight facets as a stone is, its top a halo of violet stones round Ingenium's star. Press the halo to turn it."],
+          lens: ["The reading glass", "A crystal lens in a gilt rim on a jointed arm, over an open manuscript on a gilt stand. Press it to see where the reading stands."],
+          lectern: ["The lectern", "A turned gilt stand on three scrolled feet, an open book on its desk under a crest with Ingenium's star, an oil lamp at its side. Press it to see where the reading stands."],
+          quill: ["The inkwell and the quill", "A cut-crystal well of violet ink in a beaded gilt stand, a white quill in it, a gilt pen and a sealed letter beside it. Press it to see where the reading stands."],
+          cipher: ["The cipher disc", "A fixed ring of engraved capitals, an enamel ring of letters within it and a gilt index with its stone, as on Alberti's wheel of 1467. Press it to see where the reading stands."],
+          binding: ["The treasure binding", "A codex in a jewelled gold cover: enamel plaques, cabochons, Ingenium's star in a medallion and two clasps. Press it to see where the reading stands."],
+          rdial: ["The reading dial", "Five leaves of vellum fanned round Ingenium's star like the petals of a rose, each in a gilt frame with a jewel at its tip. Press it to see where the reading stands."],
+          rscroll: ["The scroll movement", "A scroll wound between two gilt rollers, its seal pressed with Ingenium's star, over enamel wheels and the great wheel. Press it to see where the reading stands."],
           holdTitle: "The holder", holdKey: "Choose the diamond's holder",
+          step: "Step", of: "of", lectorHint: "Press the instrument to see where the reading stands. The key in the corner offers other instruments.",
           starchart: ["Star chart", "A star wheel turning in its silver ring, the Guide's rooms named round the rim. Press a room's name; drag to turn the sky."],
           globe: ["Celestial globe", "A star globe in its meridian and horizon rings, the rooms named on the horizon. Press a room's name; drag to spin it."],
           watch: ["Watch movement", "A movement seen through its crystal back, the rooms engraved round the rim. Press a room's name, a wheel, or the balance."],
@@ -252,7 +267,15 @@ html body #page-build section.skh > .ihx-ic-corner:not(#ihx-z){right:62px;top:13
           hcradle: ["La coupe armillaire", "Un anneau d’horizon en argent et émail violet sur quatre demi-méridiens, au-dessus d’un socle rond où l’étoile d’Ingenium est gravée. Le diamant flotte au-dessus."],
           hcrown: ["La couronne basse", "Un bandeau de huit pointes à facettes et de pierres taillées sur une tige tournée, l’étoile d’Ingenium gravée en son fond. Le diamant flotte au-dessus."],
           hhalo: ["Le socle au halo", "Un socle taillé en huit facettes comme une pierre, son sommet un halo de pierres violettes autour de l’étoile d’Ingenium. Appuyez sur le halo pour le faire tourner."],
+          lens: ["La loupe de lecture", "Une lentille de cristal dans un cercle doré sur un bras articulé, au-dessus d’un manuscrit ouvert sur un support doré. Appuyez dessus pour savoir où en est la lecture."],
+          lectern: ["Le lutrin", "Un fût doré tourné sur trois pieds en volute, un livre ouvert sur son pupitre sous un cimier à l’étoile d’Ingenium, une lampe à huile à son côté. Appuyez dessus pour savoir où en est la lecture."],
+          quill: ["L’encrier et la plume", "Un encrier de cristal taillé plein d’encre violette dans un support doré perlé, une plume blanche dedans, un stylo doré et une lettre scellée à côté. Appuyez dessus pour savoir où en est la lecture."],
+          cipher: ["Le disque à chiffrer", "Un anneau fixe de capitales gravées, un anneau d’émail à lettres à l’intérieur et un index doré avec sa pierre, comme sur la roue d’Alberti de 1467. Appuyez dessus pour savoir où en est la lecture."],
+          binding: ["La reliure d’orfèvrerie", "Un codex dans une couverture d’or ornée de pierres : plaques d’émail, cabochons, l’étoile d’Ingenium dans un médaillon et deux fermoirs. Appuyez dessus pour savoir où en est la lecture."],
+          rdial: ["Le cadran de lecture", "Cinq feuilles de vélin en éventail autour de l’étoile d’Ingenium comme les pétales d’une rose, chacune dans un cadre doré avec une pierre à sa pointe. Appuyez dessus pour savoir où en est la lecture."],
+          rscroll: ["Le mouvement au rouleau", "Un parchemin enroulé entre deux cylindres dorés, son sceau frappé de l’étoile d’Ingenium, au-dessus de roues d’émail et de la grande roue. Appuyez dessus pour savoir où en est la lecture."],
           holdTitle: "Le support", holdKey: "Choisir le support du diamant",
+          step: "Étape", of: "sur", lectorHint: "Appuyez sur l’instrument pour savoir où en est la lecture. La touche du coin propose d’autres instruments.",
           starchart: ["Carte du ciel", "Une roue d\\u2019\\u00e9toiles tournant dans son anneau d\\u2019argent, les salles du Guide nomm\\u00e9es tout autour. Appuyez sur le nom d\\u2019une salle\\u00a0; faites tourner le ciel."],
           globe: ["Globe c\\u00e9leste", "Un globe d\\u2019\\u00e9toiles dans ses anneaux, les salles nomm\\u00e9es sur l\\u2019horizon. Appuyez sur le nom d\\u2019une salle\\u00a0; faites-le tourner."],
           watch: ["Mouvement de montre", "Un mouvement vu par son fond de cristal, les salles grav\\u00e9es tout autour. Appuyez sur le nom d\\u2019une salle, une roue ou le balancier."],
@@ -276,7 +299,15 @@ html body #page-build section.skh > .ihx-ic-corner:not(#ihx-z){right:62px;top:13
           hcradle: ["Bòl amilè a", "Yon bag orizon an ajan ak emay vyolèt sou kat demi meridyen, anlè yon baz won ak zetwal Ingenium grave nan kè l. Dyaman an flote anlè l."],
           hcrown: ["Ti kouwòn ba a", "Yon bann uit pwent ak fasèt ak wòch taye sou yon tij tounen, zetwal Ingenium grave nan fon l. Dyaman an flote anlè l."],
           hhalo: ["Pyedestal limyè a", "Yon pyedestal taye an uit fasèt tankou yon wòch, tèt li yon wonn wòch vyolèt alantou zetwal Ingenium. Peze wonn nan pou vire l."],
+          lens: ["Loup lekti a", "Yon lantiy kristal nan yon sèk dore sou yon bra ki pliye, anlè yon maniskri louvri sou yon sipò dore. Peze l pou w konnen kote lekti a rive."],
+          lectern: ["Pipit la", "Yon pye dore tounen sou twa pye an volit, yon liv louvri sou pipit li anba yon krès ak zetwal Ingenium, yon lanp lwil bò kote l. Peze l pou w konnen kote lekti a rive."],
+          quill: ["Lankriye a ak plim nan", "Yon lankriye kristal taye plen lank vyolèt nan yon sipò dore ak ti pèl, yon plim blan ladan l, yon plim dore ak yon lèt sele bò kote l. Peze l pou w konnen kote lekti a rive."],
+          cipher: ["Disk chif la", "Yon bag fiks ak gwo lèt grave, yon bag emay ak lèt anndan l ak yon endis dore ak wòch li, tankou sou wou Alberti a nan 1467. Peze l pou w konnen kote lekti a rive."],
+          binding: ["Kouvèti trezò a", "Yon liv nan yon kouvèti lò ak bijou: plak emay, kabochon, zetwal Ingenium nan yon medayon ak de agraf. Peze l pou w konnen kote lekti a rive."],
+          rdial: ["Kadran lekti a", "Senk fèy velen louvri an evantay alantou zetwal Ingenium tankou petal yon wòz, chak nan yon ankadreman dore ak yon bijou nan pwent li. Peze l pou w konnen kote lekti a rive."],
+          rscroll: ["Mouvman woulo a", "Yon woulo papye ant de silenn dore, sele l make ak zetwal Ingenium, anlè wou emay ak gwo wou a. Peze l pou w konnen kote lekti a rive."],
           holdTitle: "Sip\u00f2 a", holdKey: "Chwazi sip\u00f2 dyaman an",
+          step: "Etap", of: "sou", lectorHint: "Peze enstriman an pou w konnen kote lekti a rive. Bouton nan kwen an ofri lòt enstriman.",
           starchart: ["Kat zetwal", "Yon wou zetwal k ap vire nan bag ajan li, sal Gid la ekri tout otou. Peze non yon sal; rale pou f\\u00e8 syel la vire."],
           globe: ["Gl\\u00f2b syel", "Yon gl\\u00f2b zetwal nan bag li yo, sal yo ekri sou orizon an. Peze non yon sal; rale pou f\\u00e8 l vire."],
           watch: ["Mekanis m\\u00f2nt", "Yon mekanis ou w\\u00e8 atrav\\u00e8 do kristal li, sal yo grave tout otou. Peze non yon sal, yon wou oswa balansye a."],
@@ -300,7 +331,15 @@ html body #page-build section.skh > .ihx-ic-corner:not(#ihx-z){right:62px;top:13
           hcradle: ["El cuenco armilar", "Un anillo de horizonte en plata y esmalte violeta sobre cuatro medios meridianos, sobre una base redonda con la estrella de Ingenium grabada en su centro. El diamante flota encima."],
           hcrown: ["La corona baja", "Una banda de ocho puntas facetadas y piedras talladas sobre un tallo torneado, la estrella de Ingenium grabada en su fondo. El diamante flota encima."],
           hhalo: ["El pedestal del halo", "Un pedestal tallado en ocho facetas como una piedra, su cima un halo de piedras violetas alrededor de la estrella de Ingenium. Pulsa el halo para girarlo."],
+          lens: ["La lupa de lectura", "Una lente de cristal en un aro dorado sobre un brazo articulado, encima de un manuscrito abierto en un soporte dorado. Púlsala para saber en qué punto está la lectura."],
+          lectern: ["El atril", "Un pie dorado torneado sobre tres patas en voluta, un libro abierto en su pupitre bajo una cresta con la estrella de Ingenium y una lámpara de aceite a su lado. Púlsalo para saber en qué punto está la lectura."],
+          quill: ["El tintero y la pluma", "Un tintero de cristal tallado con tinta violeta en un soporte dorado con perlas, una pluma blanca dentro, una pluma dorada y una carta sellada al lado. Púlsalo para saber en qué punto está la lectura."],
+          cipher: ["El disco de cifrado", "Un anillo fijo de mayúsculas grabadas, un anillo de esmalte con letras dentro y un índice dorado con su piedra, como en la rueda de Alberti de 1467. Púlsalo para saber en qué punto está la lectura."],
+          binding: ["La encuadernación de orfebrería", "Un códice en una cubierta de oro con joyas: placas de esmalte, cabujones, la estrella de Ingenium en un medallón y dos broches. Púlsala para saber en qué punto está la lectura."],
+          rdial: ["El dial de lectura", "Cinco hojas de vitela en abanico alrededor de la estrella de Ingenium como los pétalos de una rosa, cada una en un marco dorado con una joya en la punta. Púlsalo para saber en qué punto está la lectura."],
+          rscroll: ["El mecanismo del rollo", "Un rollo enrollado entre dos rodillos dorados, su sello con la estrella de Ingenium, sobre ruedas de esmalte y la gran rueda. Púlsalo para saber en qué punto está la lectura."],
           holdTitle: "El soporte", holdKey: "Elegir el soporte del diamante",
+          step: "Paso", of: "de", lectorHint: "Pulsa el instrumento para saber en qué punto está la lectura. La tecla de la esquina ofrece otros instrumentos.",
           starchart: ["Carta celeste", "Una rueda de estrellas que gira en su anillo de plata, con las salas de la Gu\\u00eda nombradas alrededor. Pulsa el nombre de una sala; arrastra para girar el cielo."],
           globe: ["Globo celeste", "Un globo de estrellas en sus anillos, con las salas nombradas en el horizonte. Pulsa el nombre de una sala; arr\\u00e1stralo para girarlo."],
           watch: ["Mecanismo de reloj", "Un mecanismo visto por su fondo de cristal, con las salas grabadas alrededor. Pulsa el nombre de una sala, una rueda o el volante."],
@@ -324,7 +363,15 @@ html body #page-build section.skh > .ihx-ic-corner:not(#ihx-z){right:62px;top:13
           hcradle: ["A taça armilar", "Um anel de horizonte em prata e esmalte violeta sobre quatro meios meridianos, sobre uma base redonda com a estrela do Ingenium gravada no centro. O diamante flutua acima."],
           hcrown: ["A coroa baixa", "Uma faixa de oito pontas facetadas e pedras lapidadas sobre uma haste torneada, a estrela do Ingenium gravada no fundo. O diamante flutua acima."],
           hhalo: ["O pedestal do halo", "Um pedestal lapidado em oito facetas como uma pedra, o topo um halo de pedras violeta em volta da estrela do Ingenium. Toque no halo para girá-lo."],
+          lens: ["A lupa de leitura", "Uma lente de cristal num aro dourado sobre um braço articulado, por cima de um manuscrito aberto num suporte dourado. Toque nela para saber em que ponto está a leitura."],
+          lectern: ["A estante de leitura", "Um pé dourado torneado sobre três pés em voluta, um livro aberto na estante sob um brasão com a estrela do Ingenium e uma lamparina de azeite ao lado. Toque nela para saber em que ponto está a leitura."],
+          quill: ["O tinteiro e a pena", "Um tinteiro de cristal lapidado com tinta violeta num suporte dourado com pérolas, uma pena branca dentro, uma caneta dourada e uma carta selada ao lado. Toque nele para saber em que ponto está a leitura."],
+          cipher: ["O disco cifrador", "Um anel fixo de maiúsculas gravadas, um anel de esmalte com letras por dentro e um índice dourado com a sua pedra, como na roda de Alberti de 1467. Toque nele para saber em que ponto está a leitura."],
+          binding: ["A encadernação de ourivesaria", "Um códice numa capa de ouro com joias: placas de esmalte, cabuchões, a estrela do Ingenium num medalhão e dois fechos. Toque nela para saber em que ponto está a leitura."],
+          rdial: ["O mostrador de leitura", "Cinco folhas de velino em leque à volta da estrela do Ingenium como as pétalas de uma rosa, cada uma numa moldura dourada com uma joia na ponta. Toque nele para saber em que ponto está a leitura."],
+          rscroll: ["O mecanismo do rolo", "Um rolo enrolado entre dois cilindros dourados, o seu selo com a estrela do Ingenium, sobre rodas de esmalte e a grande roda. Toque nele para saber em que ponto está a leitura."],
           holdTitle: "O suporte", holdKey: "Escolher o suporte do diamante",
+          step: "Passo", of: "de", lectorHint: "Toque no instrumento para saber em que ponto está a leitura. A tecla do canto oferece outros instrumentos.",
           starchart: ["Carta celeste", "Uma roda de estrelas girando em seu anel de prata, com as salas do Guia nomeadas ao redor. Toque no nome de uma sala; arraste para girar o c\\u00e9u."],
           globe: ["Globo celeste", "Um globo de estrelas em seus an\\u00e9is, com as salas nomeadas no horizonte. Toque no nome de uma sala; arraste para gir\\u00e1-lo."],
           watch: ["Mecanismo de rel\\u00f3gio", "Um mecanismo visto pelo fundo de cristal, com as salas gravadas ao redor. Toque no nome de uma sala, numa roda ou no balan\\u00e7o."],
@@ -348,7 +395,15 @@ html body #page-build section.skh > .ihx-ic-corner:not(#ihx-z){right:62px;top:13
           hcradle: ["La coppa armillare", "Un anello d’orizzonte in argento e smalto viola su quattro mezzi meridiani, sopra una base rotonda con la stella di Ingenium incisa al centro. Il diamante fluttua sopra."],
           hcrown: ["La corona bassa", "Una fascia di otto punte sfaccettate e pietre tagliate su uno stelo tornito, la stella di Ingenium incisa sul fondo. Il diamante fluttua sopra."],
           hhalo: ["Il piedistallo con l’alone", "Un piedistallo tagliato in otto facce come una pietra, la cima un alone di pietre viola attorno alla stella di Ingenium. Premi l’alone per farlo girare."],
+          lens: ["La lente da lettura", "Una lente di cristallo in una cornice dorata su un braccio snodato, sopra un manoscritto aperto su un supporto dorato. Premila per sapere a che punto è la lettura."],
+          lectern: ["Il leggio", "Un fusto dorato tornito su tre piedi a voluta, un libro aperto sul leggio sotto un cimiero con la stella di Ingenium e una lucerna a olio accanto. Premilo per sapere a che punto è la lettura."],
+          quill: ["Il calamaio e la penna d’oca", "Un calamaio di cristallo molato con inchiostro viola in un supporto dorato perlinato, una penna d’oca bianca dentro, una penna dorata e una lettera sigillata accanto. Premilo per sapere a che punto è la lettura."],
+          cipher: ["Il disco cifrante", "Un anello fisso di maiuscole incise, un anello di smalto con lettere al suo interno e un indice dorato con la sua pietra, come nella ruota di Alberti del 1467. Premilo per sapere a che punto è la lettura."],
+          binding: ["La legatura di oreficeria", "Un codice in una coperta d’oro con gemme: placche di smalto, cabochon, la stella di Ingenium in un medaglione e due fermagli. Premila per sapere a che punto è la lettura."],
+          rdial: ["Il quadrante di lettura", "Cinque fogli di pergamena a ventaglio attorno alla stella di Ingenium come i petali di una rosa, ciascuno in una cornice dorata con una gemma in punta. Premilo per sapere a che punto è la lettura."],
+          rscroll: ["Il meccanismo del rotolo", "Un rotolo avvolto tra due rulli dorati, il suo sigillo con la stella di Ingenium, sopra ruote di smalto e la ruota grande. Premilo per sapere a che punto è la lettura."],
           holdTitle: "Il sostegno", holdKey: "Scegli il sostegno del diamante",
+          step: "Passo", of: "di", lectorHint: "Premi lo strumento per sapere a che punto è la lettura. Il tasto nell’angolo offre altri strumenti.",
           starchart: ["Carta celeste", "Una ruota di stelle che gira nel suo anello d\\u2019argento, con le sale della Guida nominate attorno. Premi il nome di una sala; trascina per girare il cielo."],
           globe: ["Globo celeste", "Un globo di stelle nei suoi anelli, con le sale nominate sull\\u2019orizzonte. Premi il nome di una sala; trascinalo per farlo girare."],
           watch: ["Movimento d\\u2019orologio", "Un movimento visto dal fondello di cristallo, con le sale incise attorno. Premi il nome di una sala, una ruota o il bilanciere."],
@@ -372,7 +427,15 @@ html body #page-build section.skh > .ihx-ic-corner:not(#ihx-z){right:62px;top:13
           hcradle: ["De armillaire schaal", "Een horizonring in zilver en violet email op vier halve meridianen, boven een ronde voet met de ster van Ingenium in het hart gegraveerd. De diamant zweeft erboven."],
           hcrown: ["De lage kroon", "Een band van acht gefacetteerde punten en geslepen stenen op een gedraaide steel, de ster van Ingenium in de bodem gegraveerd. De diamant zweeft erboven."],
           hhalo: ["De sokkel met de halo", "Een sokkel in acht facetten geslepen zoals een steen, de top een halo van violette stenen rond de ster van Ingenium. Druk op de halo om hem te draaien."],
+          lens: ["Het leesglas", "Een kristallen lens in een vergulde rand aan een scharnierende arm, boven een open handschrift op een vergulde standaard. Druk erop om te zien hoe ver het lezen is."],
+          lectern: ["De lessenaar", "Een gedraaide vergulde standaard op drie krulpoten, een open boek op het pult onder een kam met de ster van Ingenium, een olielampje ernaast. Druk erop om te zien hoe ver het lezen is."],
+          quill: ["De inktpot en de veer", "Een inktpot van geslepen kristal met violette inkt in een vergulde standaard met parelrand, een witte veer erin, een vergulde pen en een verzegelde brief ernaast. Druk erop om te zien hoe ver het lezen is."],
+          cipher: ["De cijferschijf", "Een vaste ring van gegraveerde hoofdletters, een emaillen ring met letters erbinnen en een vergulde wijzer met zijn steen, zoals op het wiel van Alberti uit 1467. Druk erop om te zien hoe ver het lezen is."],
+          binding: ["De schatband", "Een codex in een gouden band met edelstenen: emaillen platen, cabochons, de ster van Ingenium in een medaillon en twee sloten. Druk erop om te zien hoe ver het lezen is."],
+          rdial: ["De leesschijf", "Vijf bladen perkament als een waaier rond de ster van Ingenium, zoals de bloembladen van een roos, elk in een vergulde lijst met een steen aan de punt. Druk erop om te zien hoe ver het lezen is."],
+          rscroll: ["Het rolmechanisme", "Een rol gewonden tussen twee vergulde rollen, het zegel met de ster van Ingenium, boven emaillen raderen en het grote rad. Druk erop om te zien hoe ver het lezen is."],
           holdTitle: "De houder", holdKey: "Kies de houder van de diamant",
+          step: "Stap", of: "van", lectorHint: "Druk op het instrument om te zien hoe ver het lezen is. De toets in de hoek biedt andere instrumenten.",
           starchart: ["Sterrenkaart", "Een sterrenschijf die draait in zijn zilveren ring, met de zalen van de Gids rondom genoemd. Druk op de naam van een zaal; sleep om de hemel te draaien."],
           globe: ["Hemelglobe", "Een sterrenglobe in zijn ringen, met de zalen op de horizon genoemd. Druk op de naam van een zaal; sleep om hem te draaien."],
           watch: ["Uurwerk", "Een uurwerk gezien door zijn kristallen achterkant, met de zalen rondom gegraveerd. Druk op de naam van een zaal, een rad of de onrust."],
@@ -396,7 +459,15 @@ html body #page-build section.skh > .ihx-ic-corner:not(#ihx-z){right:62px;top:13
           hcradle: ["Die Armillarschale", "Ein Horizontring in Silber und violettem Email auf vier halben Meridianen, über einem runden Sockel mit dem Stern von Ingenium in der Mitte graviert. Der Diamant schwebt darüber."],
           hcrown: ["Die niedrige Krone", "Ein Reif aus acht facettierten Spitzen und geschliffenen Steinen auf einem gedrechselten Stiel, der Stern von Ingenium in seinen Boden graviert. Der Diamant schwebt darüber."],
           hhalo: ["Der Sockel mit dem Halo", "Ein Sockel, in acht Facetten geschliffen wie ein Stein, oben ein Halo aus violetten Steinen um den Stern von Ingenium. Drück den Halo, um ihn zu drehen."],
+          lens: ["Das Leseglas", "Eine Kristalllinse in einer vergoldeten Fassung an einem Gelenkarm, über einer offenen Handschrift auf einem vergoldeten Ständer. Drück darauf, um zu sehen, wie weit das Lesen ist."],
+          lectern: ["Das Lesepult", "Ein gedrechselter vergoldeter Ständer auf drei Volutenfüßen, ein offenes Buch auf seinem Pult unter einem Aufsatz mit dem Stern von Ingenium, eine Öllampe daneben. Drück darauf, um zu sehen, wie weit das Lesen ist."],
+          quill: ["Das Tintenfass und die Feder", "Ein Tintenfass aus geschliffenem Kristall mit violetter Tinte in einem vergoldeten Ständer mit Perlrand, eine weiße Feder darin, daneben ein vergoldeter Stift und ein versiegelter Brief. Drück darauf, um zu sehen, wie weit das Lesen ist."],
+          cipher: ["Die Chiffrierscheibe", "Ein fester Ring aus gravierten Großbuchstaben, darin ein Emailring mit Buchstaben und ein vergoldeter Zeiger mit seinem Stein, wie auf Albertis Scheibe von 1467. Drück darauf, um zu sehen, wie weit das Lesen ist."],
+          binding: ["Der Prachteinband", "Ein Kodex in einem goldenen Einband mit Edelsteinen: Emailplatten, Cabochons, der Stern von Ingenium in einem Medaillon und zwei Schließen. Drück darauf, um zu sehen, wie weit das Lesen ist."],
+          rdial: ["Das Lesezifferblatt", "Fünf Blätter Pergament fächerförmig um den Stern von Ingenium wie die Blütenblätter einer Rose, jedes in einem vergoldeten Rahmen mit einem Stein an der Spitze. Drück darauf, um zu sehen, wie weit das Lesen ist."],
+          rscroll: ["Das Rollenwerk", "Eine Rolle zwischen zwei vergoldeten Walzen gewickelt, ihr Siegel mit dem Stern von Ingenium, über Emailrädern und dem großen Rad. Drück darauf, um zu sehen, wie weit das Lesen ist."],
           holdTitle: "Der Halter", holdKey: "Den Halter des Diamanten w\u00e4hlen",
+          step: "Schritt", of: "von", lectorHint: "Drück das Instrument, um zu sehen, wie weit das Lesen ist. Die Taste in der Ecke bietet andere Instrumente.",
           starchart: ["Sternkarte", "Eine Sternscheibe, die sich in ihrem Silberring dreht, die R\\u00e4ume der Anleitung ringsum genannt. Dr\\u00fcck den Namen eines Raums; zieh, um den Himmel zu drehen."],
           globe: ["Himmelsglobus", "Ein Sternglobus in seinen Ringen, die R\\u00e4ume am Horizont genannt. Dr\\u00fcck den Namen eines Raums; zieh, um ihn zu drehen."],
           watch: ["Uhrwerk", "Ein Uhrwerk, durch seinen Kristallboden gesehen, die R\\u00e4ume ringsum graviert. Dr\\u00fcck den Namen eines Raums, ein Rad oder die Unruh."],
@@ -421,7 +492,8 @@ html body #page-build section.skh > .ihx-ic-corner:not(#ihx-z){right:62px;top:13
     blend: { head: ".bx-head", spot: ".bx-move", list: ["movement", "alembic", "harmonograph", "forks"], kind: "blend", grow: 1.0 },
     guide: { head: ".ihx-plaque.ihx-guide", spot: ".skh-obj", list: ["starchart", "orrery", "book", "globe"], kind: "rooms", grow: 1.0 },
     settings: { head: ".ihx-plaque.ihx-settings", spot: ".skh-obj", list: ["watch", "dial", "gyro", "panel"], kind: "rooms", grow: 1.0 },
-    build: { head: "section.skh", spot: ".skh-obj", list: ["drum", "hcradle", "hcrown", "hhalo"], kind: "holder", grow: 1.0 }
+    build: { head: "section.skh", spot: ".skh-obj", list: ["drum", "hcradle", "hcrown", "hhalo"], kind: "holder", grow: 1.0 },
+    lector: { head: "section.skh", spot: ".skh-obj", list: ["lens", "lectern", "quill", "cipher", "binding", "rdial", "rscroll"], kind: "lector", grow: 1.0 }
   };
   var KEEP = "ing-instruments";
   function chosen(pg) { var c = {}; try { c = JSON.parse(localStorage.getItem(KEEP) || "{}") || {}; } catch (e) {} try { if (W.state && W.state.ingInst) c = Object.assign({}, c, W.state.ingInst); } catch (e) {}
@@ -641,6 +713,11 @@ html body #page-build section.skh > .ihx-ic-corner:not(#ihx-z){right:62px;top:13
   function nearest(cur, want, period) { return want + Math.round((cur - want) / period) * period; }
   var DEG = Math.PI / 180, BEH = {};
   BEH._ = function () { return { tick: function () { return false; }, glows: /^$/ }; };
+  /* Lector (9.11): each design a picture in one layer; a press sounds, sways it and says the step the reading is at */
+  function lectorBeh(H, ctx) { return { glows: /^(lens|book|arm|lamp|crest|quill|well|letter|outer|inner|heart|medallion|clasps|title|leaves|studs|scroll|seal|wheels)$/,
+      tick: function () { return false; },
+      press: function (o) { snd(); H.wob.v += 4; var s = lectorNow(); if (s) ctx.say(s); } }; }
+  ["lens", "lectern", "quill", "cipher", "binding", "rdial", "rscroll"].forEach(function (k) { BEH[k] = lectorBeh; });
   BEH.turret = function (H, ctx) {
     var dr = H.lay.drum, r = rot0(), st = 72 * DEG;
     return { glows: /^(cup\d|heart)$/,
@@ -911,14 +988,25 @@ html body #page-build section.skh > .ihx-ic-corner:not(#ihx-z){right:62px;top:13
   }
 
   /* ---------- making a head's instrument, when its page is first shown ---------- */
+  /* Lector (9.11): the step the reading is at, as its own row of steps names it; the hint names the instrument */
+  function lectorNow() { var li = [].slice.call(D.querySelectorAll("#lx7 .l-steps li[data-s]")), i = -1; if (!li.length) return "";
+    li.forEach(function (x, k) { if (i < 0 && x.classList.contains("now")) i = k; }); if (i < 0) i = 0;
+    var nm = ((li[i].querySelector("span") || li[i]).textContent || "").trim(); return t("step") + " " + (i + 1) + " " + t("of") + " " + li.length + (nm ? " \u00b7 " + nm : ""); }
+  function lectorHint(H) { var hn = H.head.querySelector(".skh-hint"); if (hn && hn.textContent !== t("lectorHint")) hn.textContent = t("lectorHint"); }
+  function lectorHead(H) {
+    lectorHint(H); if (H.lxMo) return; var lx = D.getElementById("lx7"), pend = 0; if (!lx) return;
+    H.lxMo = new MutationObserver(function () { if (pend) return; pend = setTimeout(function () { pend = 0; if (!H.box.classList.contains("is-saying")) { var s = H.base(); if (H.say.textContent !== s) { H.say.textContent = s; wake(H); } } }, 400); });
+    H.lxMo.observe(lx, { attributes: true, attributeFilter: ["class"], subtree: true, childList: true });
+    W.addEventListener("ing-lang", function () { setTimeout(function () { lectorHint(H); if (!H.box.classList.contains("is-saying")) H.say.textContent = H.base(); }, 60); }); }
   function make(pg) {
     var page = D.getElementById("page-" + pg); if (!page) return null; var head = page.querySelector(PAGES[pg].head); if (!head) return null;
     if (HEADS[pg] && HEADS[pg].head === head) return HEADS[pg];
     var box = mk("div", "ihx-i3 ihx-i3-" + pg), stage = mk("div", "ihx-i3-stage"), say = mk("div", "ihx-i3-say"); stage.tabIndex = 0; stage.setAttribute("role", "img");
     box.appendChild(stage); box.appendChild(say); say.setAttribute("aria-live", "polite"); head.appendChild(box); head.classList.add("ihx-has-i3");
     var H = { pg: pg, head: head, box: box, stage: stage, say: say, dirty: 2, seen: false };
-    H.base = function () { if (PAGES[pg].kind === "holder") return ""; if (PAGES[pg].kind === "rooms") { var i = roomOpen(pg), n = roomNames(pg); return n[i] ? t("room") + " " + (i + 1) + " \u00b7 " + n[i] : ""; } if (pg === "models") { var ms = models(); return ms.length ? t("model") + ": " + ms[0] : t("none"); } var ps = blendParts(); return ps.length ? ps.join(" \u00b7 ") : t("none"); };
+    H.base = function () { if (PAGES[pg].kind === "holder") return ""; if (PAGES[pg].kind === "lector") return lectorNow(); if (PAGES[pg].kind === "rooms") { var i = roomOpen(pg), n = roomNames(pg); return n[i] ? t("room") + " " + (i + 1) + " \u00b7 " + n[i] : ""; } if (pg === "models") { var ms = models(); return ms.length ? t("model") + ": " + ms[0] : t("none"); } var ps = blendParts(); return ps.length ? ps.join(" \u00b7 ") : t("none"); };
     HEADS[pg] = H; build(H); wire(H); if (PAGES[pg].list.length > 1) picker(H); seat(H);
+    if (PAGES[pg].kind === "lector") lectorHead(H);
     if (PAGES[pg].kind === "rooms") { var bar = D.getElementById("rmBar-" + pg); if (bar) new MutationObserver(function () { H.say.textContent = H.base(); wake(H); }).observe(bar, { attributes: true, subtree: true, attributeFilter: ["class", "aria-selected", "aria-pressed"] }); }
     return H;
   }

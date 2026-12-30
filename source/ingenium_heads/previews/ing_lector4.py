@@ -432,6 +432,13 @@ def shaft_mat(look):
 
 B = {"lens": build_lens, "lectern": build_lectern, "quill": build_quill}
 CAM = {"lens": dict(el=24.0, az=-16.0, lens=80), "lectern": dict(el=14.0, az=-18.0, lens=80), "quill": dict(el=22.0, az=-20.0, lens=80)}
+
+
+def build_for(name):
+    """(Ingenium 9.11) for ing_layers.py"""
+    return B[name]
+
+
 if __name__ == "__main__":
     name = sys.argv[sys.argv.index("--") + 1]; sys.argv.pop(sys.argv.index("--") + 1)
     I.main(B[name], "lec4_" + name, CAM[name], face=False)

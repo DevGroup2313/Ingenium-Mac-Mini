@@ -221,6 +221,14 @@ def build_binding(s, look):
 
 B = {"dial": build_dial, "scroll": build_scroll, "cipher": build_cipher, "binding": build_binding}
 CAM = {"dial": dict(el=14.0, az=-14.0), "scroll": dict(el=14.0, az=-14.0), "cipher": dict(el=14.0, az=-14.0), "binding": dict(el=10.0, az=-22.0)}
+
+
+def build_for(name):
+    """(Ingenium 9.11) for ing_layers.py: Lector's reading dial and scroll movement carry ids of their own in the app (rdial, rscroll), as
+    the Settings page's combination dial is already named dial"""
+    return B[{"rdial": "dial", "rscroll": "scroll"}.get(name, name)]
+
+
 if __name__ == "__main__":
     name = sys.argv[sys.argv.index("--") + 1]; sys.argv.pop(sys.argv.index("--") + 1)
     I.main(B[name], "lec3_" + name, CAM[name], face=True)

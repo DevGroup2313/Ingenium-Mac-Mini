@@ -64,13 +64,22 @@ def _grain(nt, b, period=0.010, strength=0.05, distortion=2.0, kind="rings", tan
         try: nt.links.new(tg.outputs["Tangent"], b.inputs["Tangent"])
         except Exception: pass
     return w
-GOLD = os.environ.get("ING_METAL", "") == "gold"   # (29 December 2026) Concordia's movement in warm gold, at her word: "the silver of the engine
+GOLD = os.environ.get("ING_METAL", "") == "gold"
+GOLD2 = GOLD and os.environ.get("ING_GOLD2", "1") == "1"   # (30 December 2026) the richer gold, by default; ING_GOLD2=0 for the gold of 9.10   # (29 December 2026) Concordia's movement in warm gold, at her word: "the silver of the engine
 #                                                      clashes with the Roman forum's colour palette"; every other instrument keeps its silver
 def silver(look, polish=False):
     if GOLD:
         # gold by Day, a deep antique gold by Night (as the silver became gunmetal), the same satin grain and the same roughness
         if look == "night": rgb, r = ((0.60, 0.45, 0.24) if polish else (0.44, 0.32, 0.17)), (0.18 if polish else 0.30)
         else: rgb, r = ((1.0, 0.79, 0.44) if polish else (0.93, 0.71, 0.39)), (0.16 if polish else 0.28)
+        if GOLD2:
+            # (30 December 2026) a richer gold, at her word of Lector's: "the gold does look a bit pale and faded": warmer and fuller by Day,
+            # and by Night a warm deep gold in place of the greyish antique one, so it never reads as champagne
+            if os.environ.get("ING_GOLD2V", "3") == "3":
+                if look == "night": rgb = (0.84, 0.52, 0.17) if polish else (0.64, 0.38, 0.11)
+                else: rgb = (1.0, 0.62, 0.21) if polish else (0.90, 0.53, 0.16)
+            elif look == "night": rgb = (0.80, 0.54, 0.21) if polish else (0.62, 0.41, 0.15)
+            else: rgb = (1.0, 0.70, 0.29) if polish else (0.92, 0.61, 0.24)
     elif look == "night": rgb, r = ((0.42, 0.41, 0.47) if polish else (0.30, 0.29, 0.34)), (0.18 if polish else 0.30)
     else: rgb, r = ((0.95, 0.95, 0.97) if polish else (0.86, 0.86, 0.90)), (0.16 if polish else 0.28)
     if V2: r = (0.27 if polish else 0.40) + (0.02 if look == "night" else 0.0)

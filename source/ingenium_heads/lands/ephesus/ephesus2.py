@@ -390,10 +390,19 @@ def octagon(F):
     lathe("marble", cx, cy, [(3.0, 9.45), (2.4, 10.4), (1.7, 11.4), (1.0, 12.4), (0.3, 13.3), (0.0, 13.5)], segs=8, smooth=False)
 octagon((-15.5, 96.0, 0.0, 0.3))
 
+# (Ingenium 9.11) Lector's words stand on the left of the picture: there the hillside keeps no tree nearer than 360 m, so the words stand
+# on the sky and the far hill (her words: "The text is ineligible on the Lector page, especially on Day mode")
+def behind_words(x, y):
+    dx, dy = x - envf("CAMX", "1.5"), y - envf("CAMY", "22")
+    if dy <= 1.0: return False
+    return dy < 360.0 and 0.5 + (dx / dy) / (2.0 * math.tan(math.radians(envf("FOV", "46")) / 2.0)) < 0.48
 # cypresses and pines behind the colonnades, on both sides, and over the square's left
 for i in range(70):
     side = -1 if R.random() < 0.55 else 1
     x = side * R.uniform(17.0, 46.0); y = R.uniform(CAMY0 + 12.0, SQ1 + 18.0)
+    # none near the eye on the left, where the words stand: that side keeps the sky and the far hillside, calm to read over
+    if (side < 0 and y < 84.0) or behind_words(x, y):
+        continue
     plant("c" if R.random() < 0.65 else "p", x, y, hill_z(x, y) - 0.3, R.uniform(9.0, 15.0))
 
 # the statues on their bases along the street's edges, and at the square
@@ -453,7 +462,7 @@ tick("houses")
 # cypresses and pines on the hillside and over the lower city
 for i in range(220):
     x = R.uniform(-320.0, -16.0); y = R.uniform(-10.0, 560.0)
-    if (y > SQ0 - 6.0 and x > -40.0) or y < 140.0:
+    if (y > SQ0 - 6.0 and x > -40.0) or y < 140.0 or behind_words(x, y):
         continue
     plant("c" if R.random() < 0.6 else "p", x, y, hill_z(x, y) - 0.3, R.uniform(11.0, 17.0))
 for i in range(40):
@@ -464,7 +473,7 @@ for i in range(30):
     plant("c" if R.random() < 0.5 else "p", x, y, hill_z(x, y) - 0.3, R.uniform(10.0, 16.0))
 for i in range(420):
     x = R.uniform(-320.0, -16.0); y = R.uniform(SQ0 - 10.0, 700.0)
-    if x > -40.0 and y < SQ1 + 14.0:
+    if (x > -40.0 and y < SQ1 + 14.0) or behind_words(x, y):
         continue
     plant("p" if R.random() < 0.6 else "c", x, y, hill_z(x, y) - 0.3, R.uniform(9.0, 16.0))
 for i in range(60):
