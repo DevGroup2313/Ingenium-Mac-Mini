@@ -47,9 +47,24 @@ night = sample(nightp, AZN, UP, DE)
 # moon and glow, only narrowed): its bright core about the size the eye sees, its glow tighter; nothing painted
 L0 = night.mean(axis=2)
 my, mx_ = np.unravel_index(np.argmax(np.asarray(Image.fromarray((L0 * 255).astype(np.uint8)).filter(ImageFilter.BoxBlur(8)))), L0.shape)
-R, PINCH = float(os.environ.get("MOONR", "300")), float(os.environ.get("PINCH", "0.55"))
+MOONDISK = float(os.environ.get("MOONDISK", "0"))       # the diameter (px) of a real photographed moon set in place of the blur
+R, PINCH = (0.0 if MOONDISK else float(os.environ.get("MOONR", "300"))), float(os.environ.get("PINCH", "0.55"))
+if MOONDISK:
+    # Her words (30 December 2026): "The moon is still wrong and looks smudged". The long exposure blew its moon out to a blur, and
+    # narrowing it only smudged it; so the blur is taken away (the hole filled from the sky round it) and the moon itself is set there,
+    # made from NASA's photographic map of the Moon (moon_disk.py), its seas and craters crisp, with a soft glow round it.
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import moon_disk
+    dd = np.sqrt((xs - mx_) ** 2 + (ys - my) ** 2)
+    blown = (L0 > 0.97) & (dd < MOONDISK * 4)
+    r_blown = math.sqrt(max(1.0, float(blown.sum())) / math.pi)
+    # 30 December, her words: "There is still this weird circle effect around the moon". The first try cut a hole in the glare and
+    # filled it with dim sky, so the brightest place became a dark disc and the clouds outside kept their glare as an arc. Now the
+    # glare is taken away evenly, ring by ring outward (moon_disk.flatten_glare): no hole, no disc, no edge.
+    night, GSHAPE, _gbase = moon_disk.flatten_glare(night, float(mx_), float(my), max(r_blown * 1.1, MOONDISK * 0.6))
+    print("moon: the blown core's radius %.1f px, the disk %.0f px" % (r_blown, MOONDISK))
 ddx, ddy = xs - mx_, ys - my; d = np.sqrt(ddx * ddx + ddy * ddy); inn = d < R
-s = np.where(inn, R * np.power(np.clip(d / R, 1e-6, 1.0), PINCH), d)
+s = np.where(inn, max(R, 1e-6) * np.power(np.clip(d / max(R, 1e-6), 1e-6, 1.0), PINCH), d)
 f = np.where(d > 1e-6, s / np.maximum(d, 1e-6), 0.0)
 sx = np.clip(mx_ + ddx * f, 0, W - 1.001); sy = np.clip(my + ddy * f, 0, H - 1.001)
 x0 = np.floor(sx).astype(int); y0 = np.floor(sy).astype(int); fx = (sx - x0)[..., None]; fy = (sy - y0)[..., None]
@@ -71,6 +86,23 @@ g = g * 0.85 + np.array([0.05, 0.06, 0.16]) * lum * 0.5 + np.array([0.01, 0.012,
 hi = np.clip((lum - 0.8) / 0.2, 0, 1)
 sky = np.clip(g * (1 - hi) + night * hi * 0.95, 0, 1)
 iy, ix = np.unravel_index(np.argmax(np.asarray(Image.fromarray((lum[..., 0] * 255).astype(np.uint8)).filter(ImageFilter.BoxBlur(8)))), lum.shape[:2])
+if MOONDISK:
+    # the moon set in its place: the disk over the sky (it hides what lies behind it), a soft aureole round it in the night's haze
+    Dm = moon_disk.moon(int(round(MOONDISK)), float(os.environ.get("MOONTURN", "-18")), float(os.environ.get("MOONWARM", "0.03")))
+    n_ = Dm.shape[0]; y0_ = int(round(my - n_ / 2)); x0_ = int(round(mx_ - n_ / 2))
+    rr_ = MOONDISK / 2.0
+    # the light round the moon: a narrow soft bloom and a faint wide aureole, both fading smoothly to nothing, and the clouds near the
+    # moon a little brighter, as moonlit clouds are (each a smooth curve of the distance: no ring, no edge)
+    t_ = np.maximum(dd - rr_, 0.0)
+    au = float(os.environ.get("MOONGLOW", "0.10")) * np.exp(-t_ / (rr_ * 0.7)) + float(os.environ.get("MOONAUR", "0.035")) * np.exp(-t_ / (rr_ * 3.5)) \
+        + float(os.environ.get("MOONWIDE", "0.09")) * GSHAPE        # the photograph's own glare, laid back faint and smooth
+    lift = 1.0 + float(os.environ.get("MOONLIFT", "0.30")) * np.exp(-t_ / (rr_ * 5.0))
+    sky = np.clip(sky * lift[..., None] + np.array([0.80, 0.84, 0.97]) * au[..., None], 0, 1)
+    ya, yb = max(0, y0_), min(H, y0_ + n_); xa, xb = max(0, x0_), min(W, x0_ + n_)
+    sub = Dm[ya - y0_:yb - y0_, xa - x0_:xb - x0_]
+    al_ = sub[..., 3:4]
+    sky[ya:yb, xa:xb] = sky[ya:yb, xa:xb] * (1 - al_) + sub[..., :3] * al_
+    ix, iy = mx_, my
 # the stone over its sky, the far stone in the haze of the night
 haze = sky[np.clip(int(H * 0.8), 0, H - 1)][None, :, :] * 0.9
 mist = np.asarray(Image.open(mistp)).astype(np.float32); mist = mist / (65535.0 if mist.max() > 255 else 255.0)
