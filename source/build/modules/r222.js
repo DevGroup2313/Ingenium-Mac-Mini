@@ -281,6 +281,8 @@ function help(){var P=W.IngHelp&&IngHelp.pages;if(!P||typeof P!=="object")return
 
 /* ================= 5. the Guide: what is new, Folders, the Career Studio, the models ================= */
 var NEW=[
+  ["9.11", "Lector's head now stands before Ephesus, made in 3D: the Library of Celsus at the foot of Curetes Street, by Day under a real photographed sky and by Night under the moon. Its words read clearly by Day and by Night."],
+  ["9.11", "Lector's instrument: seven designs in gold to choose from in the head's corner (the reading glass, the lectern, the inkwell and the quill, the cipher disc, the treasure binding, the reading dial and the scroll movement). Pressed, it says the step the reading is at."],
   ["9.10", "Mentes's head now stands before Alexandria, made in 3D: the Library on its quay and the Pharos across the harbour, by Day under a real photographed sky and by Night under the moon. Its turret is now in gold."],
   ["9.10", "Concordia by Night: its moon is now a crisp full moon, made from NASA's photographic map of the Moon, in place of the blurred one."],
   ["9.09", "Web search in Chat and Code is now dependable. A follow-up question is searched together with its subject, so “When was it rebuilt?” finds the temple you asked about before. The pages found are read, so the answer itself reaches the model, not just a line about the page. If DuckDuckGo refuses or its connection drops, it is asked again on both of its pages after a short pause. Wikipedia is searched by your key words, and a note appears only when the search itself failed."],
