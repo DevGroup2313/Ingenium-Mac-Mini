@@ -1,10 +1,11 @@
 """The preview of Mentes before Alexandria: one file under 1 MB, opening by Day, the page itself with its own Day and Night look.
-    python3 build_preview_mentes.py <card day> <card night> <gold card day> <gold card night> <land day> <land night> <out.html> [quality]"""
+    python3 build_preview_mentes.py <card day> <card night> <gold card day> <gold card night> <land day> <land night> <out.html> [quality] [concordia night]"""
 import base64, io, sys
 from PIL import Image
 
 cd, cn, gd, gn, ld, ln, out = sys.argv[1:8]
 Q = int(sys.argv[8]) if len(sys.argv) > 8 else 72
+CON = sys.argv[9] if len(sys.argv) > 9 else None
 def webp(path, width):
     im = Image.open(path).convert("RGB")
     if im.width > width:
@@ -12,6 +13,8 @@ def webp(path, width):
     b = io.BytesIO(); im.save(b, "WEBP", quality=Q, method=6)
     return "data:image/webp;base64," + base64.b64encode(b.getvalue()).decode(), im.width, im.height
 IM = {"CD": webp(cd, 1180), "CN": webp(cn, 1180), "GD": webp(gd, 1180), "GN": webp(gn, 1180), "LD": webp(ld, 1180), "LN": webp(ln, 1180)}
+if CON:
+    IM["KN"] = webp(CON, 1180)
 page = """<!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mentes before Alexandria (preview)</title>
@@ -49,13 +52,14 @@ b{color:var(--ink)}
 <h2>Alexandria, seen whole</h2>
 <figure><img id="land" alt="The Great Harbour of Alexandria: the city and the Serapeum on the left, the Library on its quay, the Pharos on its island, ships on the water" src="{{LD_SRC}}" width="{{LD_W}}" height="{{LD_H}}">
 <figcaption>The whole picture behind the card. On the card, the words, the engine's panel and the turret cover its left and right; the Library and the Pharos stand in the open part between them.</figcaption></figure>
-<h2>What it shows</h2>
+{{CONCORDIA}}<h2>What it shows</h2>
 <ul>
 <li><b>The Pharos.</b> Its three stages: square and strongly battered, eight-sided, round with its lantern and fire, a gilt god on top. The stone is laid in great blocks, broken by moulded bands, with few windows. Bronze Tritons stand at its corners, on a walled court with towers at the island's tip.</li>
 <li><b>The Library.</b> The Museion's Ionic temple front on its quay, between two-storey colonnades, with statues on their bases and two red granite obelisks. Palms and people stand on the quay.</li>
 <li><b>The harbour.</b> Merchant ships at anchor and at the quays, one coming in under sail, a galley with its oars out, rowing boats. Each hull is shaped, with its painted band, mast, yard and stays. The water mirrors the real sky.</li>
 <li><b>The city.</b> Whitewashed houses with flat roofs and tiled ones, the Serapeum on its height, cypresses and palms, the island's shore of tumbled stone.</li>
-<li><b>The skies.</b> By Day a real photographed sky of fair-weather clouds, softened to Ingenium's pastel. By Night a real photographed moonlit sky, with its clouds and the moon. The lighthouse's fire, the Library's porch, the windows and the quays' torches are laid on the water. Nothing in the skies is drawn.</li>
+<li><b>The skies.</b> By Day a real photographed sky of fair-weather clouds, softened to Ingenium's pastel. By Night a real photographed moonlit sky with its clouds. The lighthouse's fire, the Library's porch, the windows and the quays' torches are laid on the water.</li>
+<li><b>The moon.</b> The night photograph's own moon was blown out by its long exposure into a white blur, which made it look smudged. It is taken away, and the Moon itself stands in its place: a full moon made from NASA's photographic map of the Moon (the Lunar Reconnaissance Orbiter's camera), its dark seas and bright craters crisp, with a soft glow round it.</li>
 <li><b>The card.</b> No veil and no shading of any kind. The turret stands a little smaller and further right, so the Pharos is seen clear. The engine's panel stays as it is.</li>
 <li><b>Honest note.</b> This is a reconstruction. The places are drawn closer together than they stood, and the shapes follow common reconstructions; little of this city survives.</li>
 </ul>
@@ -71,6 +75,11 @@ document.getElementById("bDay").onclick=function(){show("day")};document.getElem
 </script>
 </body></html>
 """
+CONH = ""
+if CON:
+    CONH = ('<h2>Concordia by Night, its moon set right the same way</h2><figure><img alt="Concordia\'s head by Night with a crisp full moon over the Roman Forum" src="{{KN_SRC}}" width="{{KN_W}}" height="{{KN_H}}">'
+            '<figcaption>Concordia\'s Night as it is in the app had the same smudged moon. This is its correction, ready for the next release of Ingenium.</figcaption></figure>')
+page = page.replace("{{CONCORDIA}}", CONH)
 for key, (src, w, h) in IM.items():
     page = page.replace("{{%s_W}}" % key, str(w)).replace("{{%s_H}}" % key, str(h)).replace("{{%s_SRC}}" % key, src)
 open(out, "w", encoding="utf-8").write(page)

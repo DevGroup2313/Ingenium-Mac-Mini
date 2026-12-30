@@ -47,9 +47,28 @@ night = sample(nightp, AZN, UP, DE)
 # moon and glow, only narrowed): its bright core about the size the eye sees, its glow tighter; nothing painted
 L0 = night.mean(axis=2)
 my, mx_ = np.unravel_index(np.argmax(np.asarray(Image.fromarray((L0 * 255).astype(np.uint8)).filter(ImageFilter.BoxBlur(8)))), L0.shape)
-R, PINCH = float(os.environ.get("MOONR", "300")), float(os.environ.get("PINCH", "0.55"))
+MOONDISK = float(os.environ.get("MOONDISK", "0"))       # the diameter (px) of a real photographed moon set in place of the blur
+R, PINCH = (0.0 if MOONDISK else float(os.environ.get("MOONR", "300"))), float(os.environ.get("PINCH", "0.55"))
+if MOONDISK:
+    # Her words (30 December 2026): "The moon is still wrong and looks smudged". The long exposure blew its moon out to a blur, and
+    # narrowing it only smudged it; so the blur is taken away (the hole filled from the sky round it) and the moon itself is set there,
+    # made from NASA's photographic map of the Moon (moon_disk.py), its seas and craters crisp, with a soft glow round it.
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import moon_disk
+    dd = np.sqrt((xs - mx_) ** 2 + (ys - my) ** 2)
+    blown = (L0 > 0.97) & (dd < MOONDISK * 3)
+    r_blown = math.sqrt(max(1.0, float(blown.sum())) / math.pi)
+    r_hole = max(r_blown * float(os.environ.get("MOONHOLE", "1.7")), MOONDISK * 0.62)
+    hole = dd < r_hole
+    night = moon_disk.fill_hole(night, hole)
+    # the glow the long exposure gathered round its moon, calmed toward the sky's own light, so the new moon is not lost in a blur
+    calm = float(os.environ.get("MOONCALM", "0.55")) * np.exp(-np.maximum(dd - r_hole, 0.0) / (r_hole * 1.6))
+    L1 = night.mean(axis=2, keepdims=True)
+    far = np.asarray(Image.fromarray((np.clip(night, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(r_hole * 2.5))).astype(np.float32) / 255.0
+    night = night * (1 - calm[..., None]) + np.minimum(night, far * 0.9 + L1 * 0.1) * calm[..., None]
+    print("moon: the blur's radius %.1f px, the hole %.1f px, the disk %.0f px" % (r_blown, r_hole, MOONDISK))
 ddx, ddy = xs - mx_, ys - my; d = np.sqrt(ddx * ddx + ddy * ddy); inn = d < R
-s = np.where(inn, R * np.power(np.clip(d / R, 1e-6, 1.0), PINCH), d)
+s = np.where(inn, max(R, 1e-6) * np.power(np.clip(d / max(R, 1e-6), 1e-6, 1.0), PINCH), d)
 f = np.where(d > 1e-6, s / np.maximum(d, 1e-6), 0.0)
 sx = np.clip(mx_ + ddx * f, 0, W - 1.001); sy = np.clip(my + ddy * f, 0, H - 1.001)
 x0 = np.floor(sx).astype(int); y0 = np.floor(sy).astype(int); fx = (sx - x0)[..., None]; fy = (sy - y0)[..., None]
@@ -71,6 +90,18 @@ g = g * 0.85 + np.array([0.05, 0.06, 0.16]) * lum * 0.5 + np.array([0.01, 0.012,
 hi = np.clip((lum - 0.8) / 0.2, 0, 1)
 sky = np.clip(g * (1 - hi) + night * hi * 0.95, 0, 1)
 iy, ix = np.unravel_index(np.argmax(np.asarray(Image.fromarray((lum[..., 0] * 255).astype(np.uint8)).filter(ImageFilter.BoxBlur(8)))), lum.shape[:2])
+if MOONDISK:
+    # the moon set in its place: the disk over the sky (it hides what lies behind it), a soft aureole round it in the night's haze
+    Dm = moon_disk.moon(int(round(MOONDISK)), float(os.environ.get("MOONTURN", "-18")), float(os.environ.get("MOONWARM", "0.03")))
+    n_ = Dm.shape[0]; y0_ = int(round(my - n_ / 2)); x0_ = int(round(mx_ - n_ / 2))
+    rr_ = MOONDISK / 2.0
+    au = float(os.environ.get("MOONGLOW", "0.10")) * np.exp(-np.maximum(dd - rr_, 0.0) / (rr_ * 2.2)) + 0.05 * np.exp(-np.maximum(dd - rr_, 0.0) / (rr_ * 7.0))
+    sky = np.clip(sky + np.array([0.80, 0.84, 0.97]) * au[..., None], 0, 1)
+    ya, yb = max(0, y0_), min(H, y0_ + n_); xa, xb = max(0, x0_), min(W, x0_ + n_)
+    sub = Dm[ya - y0_:yb - y0_, xa - x0_:xb - x0_]
+    al_ = sub[..., 3:4]
+    sky[ya:yb, xa:xb] = sky[ya:yb, xa:xb] * (1 - al_) + sub[..., :3] * al_
+    ix, iy = mx_, my
 # the stone over its sky, the far stone in the haze of the night
 haze = sky[np.clip(int(H * 0.8), 0, H - 1)][None, :, :] * 0.9
 mist = np.asarray(Image.open(mistp)).astype(np.float32); mist = mist / (65535.0 if mist.max() > 255 else 255.0)

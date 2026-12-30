@@ -281,6 +281,7 @@ function help(){var P=W.IngHelp&&IngHelp.pages;if(!P||typeof P!=="object")return
 
 /* ================= 5. the Guide: what is new, Folders, the Career Studio, the models ================= */
 var NEW=[
+  ["9.10", "Concordia by Night: its moon is now a crisp full moon, made from NASA's photographic map of the Moon, in place of the blurred one."],
   ["9.09", "Web search in Chat and Code is now dependable. A follow-up question is searched together with its subject, so “When was it rebuilt?” finds the temple you asked about before. The pages found are read, so the answer itself reaches the model, not just a line about the page. If DuckDuckGo refuses or its connection drops, it is asked again on both of its pages after a short pause. Wikipedia is searched by your key words, and a note appears only when the search itself failed."],
   ["9.09", "The Opes key in the top bar, Tools for this page, is taken away. Everything it offered is on the Opes page."],
   ["9.08", "On a Mac with Apple silicon, Opes now keeps Blender 5.0, 5.1 and 5.2 beside the newest Blender, each as its own copy, got from Blender's own site and checked against its makers' fingerprint. A scene made in one of them opens in the Blender that made it, and each keeps its own folder, settings and add-ons. On your other computers, Opes offers Blender and Blender 4.5 LTS, as before."],

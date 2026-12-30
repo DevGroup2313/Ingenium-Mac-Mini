@@ -38,3 +38,13 @@ night sky: "there are no clouds, the stars still look super fake and there is no
   (A first Night sky, a drawn moon over the Day's clouds, had a drawn edge to its clouds and was not used.)
 - The pictures, as WebP, are carried by `source/build/modules/r465.js` (the card: no veil, halos round the letters, the movement in gold
   a little smaller and further right).
+
+## The moon set right (30 December 2026, Ingenium 9.10)
+
+Her words: "The moon is still wrong and looks smudged". The night photograph's own moon was blown out by its long exposure into a blur;
+narrowing it only smudged it. `compose3.py` with `MOONDISK=<diameter px>` takes the blur away (the hole filled from the sky round it,
+the gathered glow calmed) and sets the Moon itself there: `moon_disk.py` draws the full moon's near side from NASA's photographic colour
+map of the Moon (`lroc_color_2k.jpg`, NASA's Scientific Visualization Studio, CGI Moon Kit, https://svs.gsfc.nasa.gov/4720, from the
+Lunar Reconnaissance Orbiter's camera; public domain, credited in THIRD_PARTY_NOTICES.txt), north up and turned a little, its seas and
+craters crisp, with a soft glow. Concordia's Night: `MOONDISK=54 MIRROR=1 CLARITY=2.2 NEXP=0.5 python3 compose3.py h_night.png
+h_night_mist0001.png <solitude_night.jpg> out 291.5 54 20 13.95`.
