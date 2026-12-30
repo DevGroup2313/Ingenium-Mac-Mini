@@ -108,8 +108,8 @@ const READ = (sel) => {
   const toasts = () => p.evaluate(() => window.__opes.toasts.slice());
   const theme = async (night) => { await p.evaluate((n) => { try { if (typeof setTheme === 'function') setTheme(n ? 'night' : 'day'); else document.body.setAttribute('data-theme', n ? 'night' : 'day'); } catch (e) { document.body.setAttribute('data-theme', n ? 'night' : 'day'); } }, night); await p.waitForTimeout(500); };
   const shot = async (sel, name) => { const el = await p.$(sel); if (el) await el.screenshot({ path: path.join(OUT, name + '.png') }); };
-  // ---- the Tools key and the chat tool exist from the start
-  ok(await p.evaluate(() => !!document.getElementById('ingToolsKey') && document.getElementById('ingToolsKey').parentNode.id === 'topTools'), 'the Tools key is in the top bar');
+  // ---- no Tools key in the top bar (taken away at her word, 30 December 2026: "I want it removed please"); the chat tool exists from the start
+  ok(await p.evaluate(() => !document.getElementById('ingToolsKey') && ![...document.querySelectorAll('#topTools *')].some((e) => /Tools for this page/.test(e.title || e.getAttribute('aria-label') || ''))), 'no Tools key in the top bar');
   ok(await p.evaluate(() => window.IngOpesChat && window.IngOpesChat.registered()), 'Chat\'s Opes tool is lent to the working loop');
   // ---- Opes
   await p.evaluate(() => { window.IngInstrumenta.open(); });
@@ -237,14 +237,6 @@ const READ = (sel) => {
   await p.evaluate(() => { const b = document.getElementById('op9Test'); b.style.cssText = 'position:fixed;left:20px;top:80px;width:620px;z-index:99999;background:var(--bg,#fff);padding:8px'; });
   await shot('#op9Test', 'chatcard_day'); await theme(true); await shot('#op9Test', 'chatcard_night'); await theme(false);
   await p.evaluate(() => document.getElementById('op9Test').remove());
-  // ---- the Tools key and its sheet
-  await p.evaluate(() => document.getElementById('ingToolsKey').click()); await p.waitForTimeout(500);
-  const sh = await p.evaluate(() => { const s = document.querySelector('.op9-sheet'); return s && { h: s.querySelector('h3').textContent, items: [...s.querySelectorAll('.op9-item b')].map(b => b.textContent), sec: s.querySelector('.op9-sec').textContent }; });
-  ok(sh && sh.h === 'Tools for this page' && JSON.stringify(sh.items) === JSON.stringify(['A picture for this page\'s head', 'Ask Chat for a 3D picture', 'A light, a surface or a model', 'Blender\'s add-ons', 'Made in Opes'])
-    && sh.sec === 'Connectors on this page', 'the Tools key opens what Opes can do for this page', JSON.stringify(sh));
-  await shot('#modalBox', 'tools_sheet_day'); await theme(true); await shot('#modalBox', 'tools_sheet_night'); await theme(false);
-  await p.evaluate(() => [...document.querySelectorAll('.op9-sheet .op9-item')].find(b => b.querySelector('b').textContent === 'A light, a surface or a model').click()); await p.waitForTimeout(900);
-  ok(await p.evaluate(() => window.IngInstrumenta.state().sel) === 'polyhaven', 'its library key opens Opes\'s Libraries');
   // ---- connectors: where each works, Only read, Ask before every change, its uses
   await p.evaluate(() => { state.connectors = state.connectors || []; state.connectors.push({ id: 'cnT', name: 'Test service', url: 'https://example.org/mcp', ok: true, on: true,
     tools: [{ name: 'read_it', ro: true, description: 'Reads' }, { name: 'write_it', ro: false, description: 'Writes' }] }); state.connLog = [{ at: Date.now(), cid: 'cnT', c: 'Test service', t: 'read_it', pg: 'chat', ok: true }]; go('settings'); });

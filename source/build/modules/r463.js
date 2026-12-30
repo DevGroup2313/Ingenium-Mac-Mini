@@ -8,10 +8,11 @@
      (desktop/app_opes_903.py). The model never runs code of its own inside Blender. The picture shows under the answer, with four keys:
      Open in Blender, Make it larger (the full picture), Save a copy, and See it in Opes, where it is kept in Made in Opes with its record.
      The tool is offered only in the Mac and PC apps, and only while Opes's Blender connector is on for Chat (or Code).
-   - A Tools key on every page, in the top bar: what Opes can do for the page you are on (a picture for its head by Day and by Night, a
-     3D picture asked of Chat, a light, a surface or a model from the libraries, Blender's add-ons, Made in Opes), and the connectors on
-     for this page, with a key to Settings, Connectors.
-   Both wear the app's own colours (--ink-*, --hairline, the cards), so each has its Day look and its Night look. */
+   - (Taken away on 30 December 2026, Ingenium 9.09 and Phaistos 4.07: a Tools key in the top bar, "Tools for this page (Opes)". Her words:
+     "There is a weird Opes button interrupting the display of the top bar that I never requested to be placed there that I want removed
+     because it looks ugly and does not have benefits for being placed there in the first place. I want it removed please." The key, its
+     sheet and their styles are gone; what the sheet offered is all on the Opes page itself.)
+   Opes in Chat wears the app's own colours (--ink-*, --hairline, the cards), so it has its Day look and its Night look. */
 .op9-card{margin:10px 0 4px;padding:10px;border-radius:16px;border:1px solid var(--hairline,rgba(34,26,46,.12));background:var(--card,rgba(255,255,255,.7));max-width:640px}
 .op9-card .op9-h{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2);margin:0 2px 8px}
 .op9-card .op9-h b{color:var(--ink-1);font-weight:650;overflow-wrap:anywhere}
@@ -27,19 +28,6 @@
 .op9-card .op9-keys button{font:600 12.5px/1 var(--sans,-apple-system,sans-serif);padding:8px 12px;border-radius:10px;border:1px solid var(--hairline,rgba(34,26,46,.14));background:var(--card,#fff);color:var(--ink-1);cursor:pointer}
 .op9-card .op9-keys button:hover{border-color:var(--accent,#6a3fb5)}
 .op9-card .op9-keys button:disabled{opacity:.5;cursor:default}
-#ingToolsKey svg{width:15px;height:15px}
-.op9-sheet h3{margin:0 0 4px}
-.op9-sheet .op9-list{display:flex;flex-direction:column;gap:6px;margin:10px 0}
-.op9-sheet .op9-item{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--hairline,rgba(34,26,46,.12));
-  background:var(--card,transparent);color:var(--ink-1);font:inherit;cursor:pointer;transition:border-color .15s ease,transform .15s ease}
-.op9-sheet .op9-item:hover{border-color:var(--accent,#6a3fb5);transform:translateY(-1px)}
-.op9-sheet .op9-item svg{width:20px;height:20px;flex:0 0 auto;color:var(--accent,#6a3fb5);margin-top:1px}
-.op9-sheet .op9-item b{display:block;font-weight:650;font-size:14px}
-.op9-sheet .op9-item small{display:block;font-size:12.5px;line-height:1.4;color:var(--ink-3);margin-top:2px}
-.op9-sheet .op9-sec{font:600 11px/1.2 var(--sans,-apple-system,sans-serif);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin:14px 2px 4px}
-.op9-sheet .op9-conn{font-size:13px;color:var(--ink-2);margin:4px 2px}
-.op9-sheet .op9-keys{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
-@media (prefers-reduced-motion:reduce){.op9-sheet .op9-item{transition:none}}
 </style>
 <script>
 (function r463(){"use strict";var W=window,D=document;
@@ -51,7 +39,6 @@ function call(name){var a=api(),args=[].slice.call(arguments,1);if(!a||typeof a[
 function toast(t){try{if(typeof W.ingToast==="function"){W.ingToast(t);return;}if(typeof W.toast==="function")W.toast(t);}catch(e){}}
 function phx(){return !!D.getElementById("phaistos-run")||!!W.__phaistos||W.ING_APP==="phaistos";}
 var GLYPH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>';
-var TOOLS_ICO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L4 16.8 7.2 20l5.3-5.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>';
 
 /* ================= 1. Opes's tool, lent to the working loop (modules/r190.js) ================= */
 var SHAPES=["cube","sphere","cylinder","cone","pyramid","torus","plane","disc","ico","monkey","text","column","arch","tree","rock"];
@@ -133,44 +120,10 @@ function hookFill(){if(typeof W.fillMsg!=="function"||W.fillMsg.__r463)return ty
       if(mm.opes&&mm.opes.length)d.appendChild(cardsFor(mm));}catch(e){}return r;};W.fillMsg.__r463=1;try{fillMsg=W.fillMsg;}catch(e){}return true;}
 function paintAll(){try{if(typeof W.renderChatLive==="function"&&W.liveBot)W.renderChatLive(W.liveBot);else if(typeof W.renderChat==="function")W.renderChat();}catch(e){}}
 
-/* ================= 3. the Tools key on every page ================= */
-function pageNow(){var s=D.querySelector("main .section.active, .main .section.active, .section.active");var id=s&&s.id?s.id.replace(/^page-/,""):"home";
-  var b=D.querySelector('.nav-btn[data-page="'+id+'"]');var name=b?String(b.getAttribute("data-r431")||b.textContent||"").replace(/\s+/g," ").trim():"";return {id:id,name:name||id};}
-function openOpes(then){try{if(W.IngInstrumenta){W.IngInstrumenta.open();setTimeout(function(){try{then&&then(W.IngInstrumenta);}catch(e){}},260);return;}}catch(e){}try{W.go("instrumenta");}catch(e){}}
-function T(s){try{return W.IngLang&&typeof W.IngLang.t==="function"?W.IngLang.t(s):s;}catch(e){return s;}}
-function chatAsk(text){try{W.go("chat");}catch(e){}setTimeout(function(){var ta=$("chatInput");if(!ta)return;ta.value=text;try{ta.dispatchEvent(new Event("input",{bubbles:true}));}catch(e){}ta.focus();try{ta.setSelectionRange(ta.value.length,ta.value.length);}catch(e){}},140);}
-var ICO={head:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 15 5-4 4 3 3-2 6 4"/><circle cx="16.5" cy="9" r="1.5"/></svg>',
-  chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-4 3v-3H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg>',
-  lib:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
-  addon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M10 3h4v4h4v4h-2a2 2 0 1 0 0 4h2v4h-4v-2a2 2 0 1 0-4 0v2H6v-4H4a2 2 0 1 1 0-4h2V7h4z"/></svg>',
-  made:GLYPH,conn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 7V3M15 7V3M7 7h10v4a5 5 0 0 1-10 0zM12 16v5"/></svg>'};
-function item(list,ico,title,sub,fn){var b=mk("button","op9-item");b.type="button";b.innerHTML=ICO[ico]||GLYPH;var t=mk("span");t.appendChild(mk("b","",title));t.appendChild(mk("small","",sub));b.appendChild(t);
-  b.onclick=function(){try{if(typeof W.closeModal==="function")W.closeModal();}catch(e){}fn();};list.appendChild(b);}
-function sheet(){var pg=pageNow(),p=phx();if(typeof W.modalOpen!=="function"){openOpes();return;}
-  var box=W.modalOpen('<div class="op9-sheet"><h3></h3><p class="small muted" style="margin-top:0"></p><div class="op9-list"></div><div class="op9-sec"></div><div class="op9-conns"></div><div class="op9-keys"><button class="btn ghost" type="button" id="op9Close">Close</button></div></div>'),s=box.querySelector(".op9-sheet");
-  s.querySelector("h3").textContent="Tools for this page";
-  s.querySelector("p").textContent=canDraw()?"What Opes can make for "+pg.name+": Blender draws on this computer, by Day and by Night, and nothing runs without your yes.":"What Opes can make for "+pg.name+". Blender draws on your Mac or PC, in the "+(p?"Phaistos":"Ingenium")+" app.";
-  var L=s.querySelector(".op9-list");
-  item(L,"head","A picture for this page's head","By Day and by Night: choose a scene in Made in Opes, and Blender draws it.",function(){openOpes(function(O){O.made("head");});});
-  item(L,"chat","Ask Chat for a 3D picture","Say what you see in your own words; the model writes its recipe, and Blender draws it.",function(){chatAsk(T("Make a 3D picture with Opes and Blender, by Day and by Night, for this page:")+" "+pg.name+". ");});
-  if(pg.id==="lector")item(L,"chat","A cover for a document","Ask Chat for a 3D cover, drawn by Blender, for the document you are reading.",function(){chatAsk(T("Make a 3D cover picture with Opes and Blender for my document, by Day and by Night:")+" ");});
-  item(L,"lib","A light, a surface or a model","From Poly Haven, ambientCG and Sketchfab, in Opes's Libraries.",function(){openOpes(function(O){O.select("polyhaven");});});
-  item(L,"addon","Blender's add-ons","Landscapes, trees, buildings and the true sun, added to the Blender kept by Opes.",function(){openOpes(function(O){O.select("antlandscape");});});
-  item(L,"made","Made in Opes","Every work, with its Day and Night pictures and its record.",function(){openOpes(function(O){O.made();});});
-  s.querySelector(".op9-sec").textContent="Connectors on this page";
-  var cw=s.querySelector(".op9-conns"),st=W.state||{},CL=Array.isArray(st.connectors)?st.connectors:[],on=CL.filter(function(c){return c&&c.ok&&c.on!==false&&(!c.pages||c.pages.indexOf(pg.id==="build"?"build":"chat")>=0);});
-  cw.appendChild(mk("div","op9-conn",on.length?on.map(function(c){return c.name;}).join(", ")+(on.length===1?" is on in conversations.":" are on in conversations."):"No connector is on here. A connector lends the model tools from an outside service."));
-  var go=mk("button","btn ghost","Settings, Connectors");go.type="button";go.onclick=function(){try{W.closeModal();}catch(e){}try{W.go("settings");setTimeout(function(){var c=$("cnCard");if(c)c.scrollIntoView({block:"start",behavior:"smooth"});},200);}catch(e){}};
-  s.querySelector(".op9-keys").insertBefore(go,s.querySelector("#op9Close"));
-  s.querySelector("#op9Close").onclick=function(){try{W.closeModal();}catch(e){}};}
-function keyMake(){if($("ingToolsKey"))return true;var host=$("topTools");if(!host)return false;
-  var b=D.createElement("button");b.className="cl-key";b.id="ingToolsKey";b.type="button";b.title="Tools for this page (Opes)";b.setAttribute("aria-label","Tools for this page");b.innerHTML=TOOLS_ICO.replace("<svg ",'<svg class="kico" ');
-  b.onclick=function(e){e.stopPropagation();sheet();};var before=$("displayBtn");if(before&&before.parentNode===host)host.insertBefore(b,before);else host.appendChild(b);return true;}
-
 /* ================= 4. start ================= */
-function start(){var a=reg(),b=hookFill(),c=keyMake();if(!(a&&b&&c)){if((start.n=(start.n||0)+1)<60)setTimeout(start,500);}}
+function start(){var a=reg(),b=hookFill();if(!(a&&b)){if((start.n=(start.n||0)+1)<60)setTimeout(start,500);}}
 if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",start);else start();
-W.IngOpesChat={def:DEF,handler:handler,cards:cardsFor,sheet:sheet,registered:function(){var A=W.IngAgent;return !!(A&&A.tools&&A.tools.some(function(t){return t.name===DEF.name;}));},
+W.IngOpesChat={def:DEF,handler:handler,cards:cardsFor,registered:function(){var A=W.IngAgent;return !!(A&&A.tools&&A.tools.some(function(t){return t.name===DEF.name;}));},
   allowAgain:function(){try{localStorage.removeItem(ALLOW);}catch(e){}}};
 })();
 </script>
