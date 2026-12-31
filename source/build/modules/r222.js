@@ -281,6 +281,8 @@ function help(){var P=W.IngHelp&&IngHelp.pages;if(!P||typeof P!=="object")return
 
 /* ================= 5. the Guide: what is new, Folders, the Career Studio, the models ================= */
 var NEW=[
+  ["9.12", "Your pages, in Settings under Ownership, are now grouped in three tiers named after the places of learning: Scriptorium, your study (Vesta, Memoria and Schedae); Bibliotheca, your reading (Lector, Ingenia and Concordia); and Museion, everything to make and keep (Adamas, Fabrica, Opes, Vocatio and Custodia). Nothing is sold: every page stays open.", "fabrica"],
+  ["9.12", "Selling these pages, in Settings under Ownership, now shows in your own copy with no owner key while nothing is sold. There you name each tier, write its line, choose where each page opens (Free or a tier) and set the prices.", "master"],
   ["9.12", "Tabula, Abacus and Imago: the pale band that flashed at the foot of Tabula's page while you typed is gone, and their bars, panels and words now follow Night as the rest of Ingenium does, every word easy to read by Day and by Night.","fabrica"],
   ["9.12", "Your apps in the library are brought up to their newest builds: Carpe Diem 1122 and its Public sample, The Forge 676 and its demonstration, Clavis 222 and Phaistos 4.12.","master"],
   ["9.12", "Ingenium Full, Gift and Demo are now made for every device: for Macs with Apple silicon and with Intel, for iPhone and iPad, and for Fire tablets, as they are for Windows.","master"],
