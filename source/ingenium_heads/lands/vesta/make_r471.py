@@ -1,4 +1,4 @@
-"""make_r471.py DAY.png NIGHT.png LAND.png OUT.js : Vesta's head, a round temple in a photographed lake (Ingenium 9.15; first in 9.14).
+"""make_r471.py DAY.png NIGHT.png LAND.png OUT.js : Vesta's head, a round temple across its lake (Ingenium 9.14; its words in 9.15).
 
 Her words (31 December 2026): "The Vesta page is far too plain and must also be included"; then "Give Vesta one"; of the kinds offered,
 both ("a dream place on Vesta's pool's far shore" and "a scene of its own, for example the round Temple of Vesta by its water"); and of
@@ -6,13 +6,12 @@ the first preview, a far shore laid on the pool with its left end fading into th
 just plain ugly and crappy. I HAVE TOLD YOU THAT I HATE THE HALF FADED 3D CARD LOOK! I HATE IT!", and "I truly hate the half shading of
 the 3D header cards, I want you to stop applying them to the 3D header cards when you are redesigning them."
 
-So Vesta's head is one whole scene, clear across the card, as Concordia's, Mentes's, Lector's and Vocatio's are. 9.15, her words of the
-drawn land and trees (31 December 2026): "more texture, more definition and depth ... more realistic and lifelike", then "The landscape
-looks crappy!": the land, the lake and the sky are now a real photograph, a lake among green hills with far mountains (Poly Haven's
-Bell Park Pier panorama, CC0), and by Night the same place under a real photographed starry sky (Poly Haven's Lakeside Night panorama,
-CC0; vesta_night_pano.py), the land in moonlight; a round temple in the manner of the Temple of Vesta at Tivoli stands on its island of
-stone in the lake, drawn in that photograph's own light (vesta.py, PHOTO; vesta_photo_compose.py), the hearth's fire glowing in its door
-by Night. The lake is the pool's own live water (modules/r291.js, patch_r291.py): it mirrors the temple, the trees and the sky,
+So Vesta's head is one whole scene, clear across the card, as Concordia's, Mentes's, Lector's and Vocatio's are: a round temple in the
+manner of the Temple of Vesta at Tivoli on its quay across a still lake, its steps going down into the water, stone pines and cypresses
+round it, wooded hills and far mountains in the haze; by Day under a real photographed sky of fair-weather clouds (Poly Haven, CC0), by
+Night under a real photographed moonlit sky (Poly Haven, CC0), the moon behind the eye, the hearth's fire glowing in the temple's door and
+torches on the quay. (9.15: a photographed lake round the temple was tried, vesta.py PHOTO, and set aside at her word: "Vesta's
+landscape and stones are getting progressively worse!"; this scene is kept as she had it.) The lake is the pool's own live water (modules/r291.js, patch_r291.py): it mirrors the temple, the trees and the sky,
 rippling as before, and the day's steps are its stones, as before. No veil, no fade and no shading anywhere: the words are read through a
 halo round their letters, as on Lector's card (the darkest ink with a white halo by Day, a light ink with a dark halo by Night).
 
