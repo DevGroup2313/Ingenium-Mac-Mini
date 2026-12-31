@@ -9,6 +9,7 @@ the way that point faces (modules/r290.js, vcSilver): its gold is theirs.
     blender -b -P ing_matcap.py -- OUT [SIZE]     (writes OUT/matcap_gold_day.png and OUT/matcap_gold_night.png)"""
 import math, os, sys
 os.environ.setdefault("ING_METAL", "gold")
+os.environ.setdefault("ING_GRAIN", "0")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy
 import ing_common as I
@@ -20,7 +21,13 @@ for look in ("day", "night"):
     C.reset(); s = bpy.context.scene
     bpy.ops.mesh.primitive_uv_sphere_add(segments=192, ring_count=96, radius=1.0, location=(0, 0, 0))
     ob = bpy.context.active_object; bpy.ops.object.shade_smooth(); ob.data.materials.append(I.silver(look, True))
+    # the same gold, its brushed grain and its stretched highlight left out (ING_GRAIN=0, Anisotropic 0): on the compass they would
+    # print as rings, since every point facing one way reads one place of the sphere; the compass keeps its own fine grain
+    for n in ob.data.materials[0].node_tree.nodes:
+        if n.type == "BSDF_PRINCIPLED" and "Anisotropic" in n.inputs:
+            n.inputs["Anisotropic"].default_value = float(os.environ.get("MATCAP_ANISO", "0"))
     I.lights(s, look)
-    cam = C.camera(s, dist=7.0, el=14.0, az=-14.0, lens=80); C.fit(s, cam, 1.0)
+    # seen straight on and flat (orthographic), the sphere filling the frame: each pixel is one way of facing
+    cam = C.camera(s, dist=7.0, el=14.0, az=-14.0, lens=80, ortho=2.0)
     I.render(s, os.path.join(out, "matcap_gold_%s.png" % look), look, size, int(os.environ.get("ING_SAMPLES", "96")))
     print("MATCAP", look)
