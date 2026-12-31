@@ -28,6 +28,7 @@ if [ "$WHAT" = master ]; then
   run t_893_page "$U/ingenium.html" "$OUT/page893"   # 8.93: The page, the Author Studio's room for the page itself, by Day, by Night and in French
   run t_894_web "$U/ingenium.html" master   # 8.94: The web, its group of the side bar: the Browser and Clavis's key, just under Studio
   run t_895_opes_pace "$U/ingenium.html"   # 8.95: Opes's astrolabe draws in fewer frames while only seen, in its full share under the pointer
+  run t_914_balls "$U/ingenium.html"   # 9.14: Mentes's turret holds a ball in each port with a model, in its colour; the heads' instruments come back whole
 else
   E="$ROOT/editions"; EU="$U/editions"
   pair run t_627_editions "$OUT/ed" master="$U/ingenium.html" full="$EU/ingenium_full.html" gift="$EU/ingenium_gift.html" demo="$EU/ingenium_demo.html"
