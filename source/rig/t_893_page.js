@@ -30,7 +30,7 @@ try { fs.mkdirSync(OUT, { recursive: true }); } catch (e) {}
     await p.waitForFunction(() => document.querySelector('section.section[id^="page-"]') && window.IngLang, null, { timeout: 240000 });
     await p.waitForTimeout(4000); await terms();
     const r = await p.evaluate(() => ({ page: typeof window.IngPage, studio: typeof window.IngAuthor, css: !!document.getElementById('r458-css'), bar: !!document.getElementById('ipgBar'), parts: document.querySelectorAll('[class*="ipg-"]').length,
-      source: document.documentElement.outerHTML.indexOf('IngPage') }));
+      source: document.documentElement.outerHTML.search(/IngPage(?!s)/) }));   // (9.14: IngPages, the paid pages of 9.12, is not The page)
     ok(r.page === 'undefined', 'no IngPage in this edition', r.page);
     ok(r.studio === 'undefined', 'no Author Studio in this edition', r.studio);
     ok(!r.css && !r.bar && r.parts === 0, 'no style, bar or part of The page', JSON.stringify(r));

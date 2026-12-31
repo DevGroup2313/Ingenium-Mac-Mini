@@ -923,8 +923,24 @@ function vcEnv(x,y,z,nt,o){var up=-y,r,g,b,a,f;
   o[0]=r<0?0:r;o[1]=g<0?0:g;o[2]=b<0?0:b;}
 function vcTone(v){return v<.8?(v<0?0:v):.8+.2*(1-Math.exp(-(v-.8)*5));}
 /* polished silver: the room reflected about the surface's normal (the eye looks straight in) */
+/* 9.14, the compass in gold. Her words (31 December 2026): "The gold for Vocatio's compass and overall colour shading and palette looks
+   really odd and poorly ... Please fix it and make it look cohesive and complementary to the rest of the app." A gold made by tinting
+   the silver goes olive in its shadows and flat in its light. So every polished part (the case, its rope rim, the bezel, the chapter
+   ring and its well, the bow and its ring, the needle's metal points, the medallions' rims) reflects its room as satin gold does: the
+   room's light, its contrast eased a quarter, is read through gold's own ramp, from a soft warm brown in the shadows through a pale
+   champagne gold to near white where the window shines, as Lector's lectern; by Night the same gold, lit as a lamp lights it, never
+   dulled to bronze. Of a first, fuller gold she said (31 December 2026): "The gold still looks too intense and harsh and very orange";
+   so this gold is paler, its yellow quieter and never orange. The violet enamel, the stages' names and the medallions' faces are
+   kept. (vcSilver keeps its name: it is called from every polished part.)
+   Of that satin gold, then: "The gold and the little circles that contain the roman letters inside of the Compass looks a bit too
+   cool and not really in sync with the warm tone ... I want a better shade of gold that better matches the app." So the ramp now
+   meets the app's own honey gold (#d8b46a, its golds' middle; #b88a3a below it, as the app's darker gold) where the room's light
+   is even, and the medallions' pearl is a warm ivory, their violet a warmer plum, the dial's pearl warm to match. */
+var VCG_R=[[0,.24,.16,.06],[.2,.36,.25,.09],[.4,.54,.40,.17],[.6,.72,.56,.28],[.8,.847,.706,.416],[.95,.89,.77,.49],[1.15,.94,.85,.60],[1.5,.98,.93,.76],[2.2,1,.98,.90]];
+function vcGold(e,o){var R=VCG_R,i=1;if(e<=0){o[0]=R[0][1];o[1]=R[0][2];o[2]=R[0][3];return;}while(i<R.length-1&&e>R[i][0])i++;
+  var a=R[i-1],b=R[i],t=(e-a[0])/(b[0]-a[0]);t=t<0?0:t>1?1:t;o[0]=a[1]+(b[1]-a[1])*t;o[1]=a[2]+(b[2]-a[2])*t;o[2]=a[3]+(b[3]-a[3])*t;}
 function vcSilver(nx,ny,nz,nt,o){var l=Math.sqrt(nx*nx+ny*ny+nz*nz);nx/=l;ny/=l;nz/=l;var d=2*nz;vcEnv(d*nx,d*ny,d*nz-1,nt,o);
-  o[0]=vcTone(o[0]*.965);o[1]=vcTone(o[1]*.96);o[2]=vcTone(o[2]*.975);}
+  var e=(o[0]*.3+o[1]*.59+o[2]*.11)*(nt?1.75:1.0);vcGold(.55+(e-.55)*.75,o);}
 /* glossy enamel: its colour lit softly, with the room's light caught in its glaze */
 function vcEnamel(nx,ny,nz,base,nt,o){var l=Math.sqrt(nx*nx+ny*ny+nz*nz);nx/=l;ny/=l;nz/=l;var dl=nx*VCL[0]+ny*VCL[1]+nz*VCL[2],df=.62+.5*(dl<0?0:dl),d=2*nz;
   vcEnv(d*nx,d*ny,d*nz-1,nt,o);var fr=.035+.5*Math.pow(1-nz,5),k=vcWin(d*nx,d*ny,d*nz-1);
@@ -965,7 +981,7 @@ function vcBaseUrl(nt,part){var k="base"+nt+part;if(VC.urls[k])return VC.urls[k]
     if(r>=110){t=(131.5-r)/21.5;u=1-2*t;a=.42*u*u*u;vcN(a,0,ph,n);vcEnamel(n[0],n[1],n[2],EN,nt,o);var sd=1-.25*vcS(112.5,110,r)-.18*vcS(129,131.5,r);o[0]*=sd;o[1]*=sd;o[2]*=sd;return 1;}
     t=(110-r)/2.5;a=1.15*(1-2*t);vcN(a,0,ph,n);vcSilver(n[0],n[1],n[2],nt,o);return 1;},3);return VC.urls[k];}
 /* the dial's enamel, its fine sunray guilloche catching the light along the light's line: a layer of its own, for it turns */
-function vcDialUrl(nt){var k="dial"+nt;if(VC.urls[k])return VC.urls[k];var PE=nt?[.14,.095,.26]:[.955,.94,.98],kx=Math.atan2(VCL[1],VCL[0]);
+function vcDialUrl(nt){var k="dial"+nt;if(VC.urls[k])return VC.urls[k];var PE=nt?[.14,.095,.26]:[.975,.955,.915],kx=Math.atan2(VCL[1],VCL[0]);
   VC.urls[k]=vcPaint(216,0,107.8,function(x,y,r,ph,o){var lit=(.35+.65*Math.abs(Math.cos(ph-kx))),ray=Math.cos(ph*180)*lit*vcS(28,34,r)*(1-vcS(54,60,r)),
       wav=Math.cos(r*2.15+1.7*Math.sin(ph*12))*(.4+.6*Math.abs(Math.cos(ph-kx+.6)))*vcS(60,64,r)*(1-vcS(86,90,r)),
       gl=1+(nt?.06:.022)*ray+(nt?.05:.02)*wav+.01*(vcGrain(r*1.7+ph*31)-.5),lift=1+(nt?.06:.025)*(-(x+y)/150),edge=1-(nt?.18:.07)*vcS(101,107.8,r);
@@ -1003,7 +1019,7 @@ function vcRose(nt){var c=108,id="skv"+(++VC.n),f=function(v){return v.toFixed(2
         var gid=id+pts.k+"g"+(gi++),gr=svg("linearGradient",{id:gid,gradientUnits:"userSpaceOnUse",x1:f(c),y1:f(c),x2:f(P[0]),y2:f(P[1])}),s0=svg("stop",{offset:"0"}),s1=svg("stop",{offset:"1"});gr.appendChild(s0);gr.appendChild(s1);df.appendChild(gr);
         var d="M"+f(c)+" "+f(c)+"L"+f(B[0])+" "+f(B[1])+"L"+f(P[0])+" "+f(P[1])+"z";
         top.appendChild(svg("path",{d:d,fill:"url(#"+gid+")",stroke:nt?"rgba(8,3,20,.55)":"rgba(30,14,64,.38)","stroke-width":".45","stroke-linejoin":"round"}));
-        edge.appendChild(svg("path",{d:d,fill:mat==="s"?(nt?"#3a3450":"#8c84a6"):(nt?"#241645":"#3e2580")}));sg.appendChild(svg("path",{d:d,fill:"#120626"}));
+        edge.appendChild(svg("path",{d:d,fill:mat==="s"?(nt?"#4d3816":"#9c7a3c"):(nt?"#241645":"#3e2580")}));sg.appendChild(svg("path",{d:d,fill:"#120626"}));
         FC.push({s0:s0,s1:s1,nx:nx,ny:ny,nz:nz,u:u,mat:mat});});});
     top.__fc=FC;return {top:top,edge:edge,shd:shd};}
   var L1=[],L2=[],L3=[],i;for(i=0;i<16;i++)if(i%2)L1.push([(i*22.5-90)*Math.PI/180,60,3.6,"s"]);
@@ -1138,15 +1154,15 @@ function vcMedal(num,kind,nt){var s=svg("svg",{viewBox:"0 0 30 30","class":"md",
   function sil(a,ph){vcN(a,0,ph,n);vcSilver(n[0],n[1],n[2],nt,o);return vcHex(o);}
   var ul=-2.36,dr=.785;/* up-left and down-right */
   lg(id+"o",[["0",sil(.9,ul)],[".5",sil(.9,-.8)],["1",sil(.9,dr)]]);lg(id+"i",[["0",sil(-.9,ul)],[".5",sil(-.9,-.8)],["1",sil(-.9,dr)]]);
-  var done=kind!=="ahead",E=done?(nt?[.42,.28,.74]:[.44,.29,.77]):(nt?[.86,.83,.93]:[.97,.955,.99]),e0=[0,0,0],e1=[0,0,0];/* violet for a stage done (and the one in hand), pearl for one ahead */
+  var done=kind!=="ahead",E=done?(nt?[.47,.27,.68]:[.52,.30,.72]):(nt?[.84,.79,.70]:[.98,.95,.87]),e0=[0,0,0],e1=[0,0,0];/* violet for a stage done (and the one in hand), pearl for one ahead */
   vcEnamel(-.12,-.15,1,E,nt,e0);vcEnamel(.12,.15,1,E,nt,e1);lg(id+"e",[["0",vcHex(e0)],["1",vcHex(e1)]]);
   s.appendChild(svg("circle",{cx:"15",cy:"15",r:"12.1",fill:nt?"rgba(4,1,12,.6)":"rgba(26,12,56,.32)"}));
   s.appendChild(svg("circle",{cx:"15",cy:"15",r:"11.5",fill:"url(#"+id+"o)"}));
   s.appendChild(svg("circle",{cx:"15",cy:"15",r:"10.35",fill:"url(#"+id+"i)"}));
   s.appendChild(svg("circle",{cx:"15",cy:"15",r:"9.4",fill:"url(#"+id+"e)"}));
   s.appendChild(svg("path",{d:"M8.2 12.4A7.6 7.6 0 0 1 12.6 7.9",fill:"none",stroke:"#fff","stroke-opacity":done?".45":".9","stroke-width":".8","stroke-linecap":"round"}));
-  if(kind==="cur")s.appendChild(svg("circle",{cx:"15",cy:"15",r:"8.3",fill:"none",stroke:nt?"#e6dcfa":"#f1ebfc","stroke-opacity":".75","stroke-width":".55"}));
-  var tc=done?(nt?"#f6f1ff":"#fbf8ff"):(nt?"#3a2470":"#4a2c90"),sc=done?"rgba(14,4,36,.55)":"rgba(255,255,255,.9)";
+  if(kind==="cur")s.appendChild(svg("circle",{cx:"15",cy:"15",r:"8.3",fill:"none",stroke:nt?"#eadbb8":"#f6ead0","stroke-opacity":".75","stroke-width":".55"}));
+  var tc=done?(nt?"#fbf1dc":"#fff8ea"):(nt?"#3e2266":"#4e2a86"),sc=done?"rgba(14,4,36,.55)":"rgba(255,255,255,.9)";
   var t0=svg("text",{x:"15",y:"18.6","text-anchor":"middle","class":"nmr",fill:sc,transform:"translate(.35 .45)"});t0.textContent=num;s.appendChild(t0);
   var t1=svg("text",{x:"15",y:"18.6","text-anchor":"middle","class":"nmr",fill:tc});t1.textContent=num;s.appendChild(t1);return s;}
 /* 6.97: a stage's medallion made as the case is made. Her words (12 November 2026): "I want the balls inside of the compass on the Career
@@ -1165,7 +1181,7 @@ function vcMask(num){var k="m"+num;if(VCM[k])return VCM[k];var ready=vcFontIn();
 function vcMaskAt(M,x,y){var u=x*M.Z+M.N/2-.5,v=y*M.Z+M.N/2-.5,i=Math.floor(u),j=Math.floor(v);if(i<0||j<0||i>=M.N-1||j>=M.N-1)return 0;var fu=u-i,fv=v-j,N=M.N,h=M.h;
   return h[j*N+i]*(1-fu)*(1-fv)+h[j*N+i+1]*fu*(1-fv)+h[(j+1)*N+i]*(1-fu)*fv+h[(j+1)*N+i+1]*fu*fv;}
 function vcMedalUrl(num,kind,nt){var key="md2|"+num+"|"+kind+"|"+(nt?1:0);if(VC.urls[key])return VC.urls[key];var ready=vcFontIn();
-  var M=vcMask(num),n=[0,0,0],fc=[0,0,0],nc=[0,0,0],done=kind!=="ahead",E=done?(nt?[.42,.28,.74]:[.44,.29,.77]):(nt?[.86,.83,.93]:[.97,.955,.99]),V=nt?[.5,.36,.86]:[.4,.25,.74];
+  var M=vcMask(num),n=[0,0,0],fc=[0,0,0],nc=[0,0,0],done=kind!=="ahead",E=done?(nt?[.47,.27,.68]:[.52,.30,.72]):(nt?[.84,.79,.70]:[.98,.95,.87]),V=nt?[.54,.34,.78]:[.46,.24,.66];
   var R=15.6,EDGE=14.4,BEZ=12.8,GRV=12.2,WIRE0=10.9,WIRE1=11.6;
   /* 6.98: painted at the medallions' original size, at her word: "I want the size of the little balls inside of Vocatio's compass to be
      remain smaller in their original sizes, they look really odd bigger." 6.96's medallion was 11.5 of its 30 units across its silver rim,

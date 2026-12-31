@@ -563,6 +563,9 @@ html body #page-lector section.skh.ihx-has-i3 > .skh-obj:not(#ihx-z){transform:n
     var g = c.getContext("2d"); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "high"; g.drawImage(im, 0, 0, c.width, c.height); c.style.width = (im.naturalWidth * k) + "px"; c.style.height = (im.naturalHeight * k) + "px"; return c; }
   var PERSP = 1400;
   function fit(H) { var A = H.A, bw = H.box.clientWidth || 300, bh = H.box.clientHeight || 300;
+    /* 9.14: a fit made while the page is hidden (the look turned by Auto, or Day and Night changed, as the page was left) has only the
+       300 points it falls back on; the instrument is then built again as soon as its box can be measured (size, below) */
+    H.fitHidden = !(H.box.clientWidth > 0 && H.box.clientHeight > 0);
     if (A.exact) { var k0 = bh / A.size; H.k = k0; H.F = mul3(T3(bw / 2 - k0 * A.size / 2, 0), S3(k0)); H.Fi = inv3(H.F); H.cst = [bw / 2, bh / 2]; H.fitW = bw; H.fitH = bh; return; }   /* (Adamas's holders: the scene's own frame) */
     var b = A.box, w = b[2] - b[0], h = b[3] - b[1], k = Math.min(bw * 0.985 / w, bh * 0.985 / h);
     H.k = k; H.F = mul3(T3((bw - k * w) / 2 - k * b[0], (bh - k * h) / 2 - k * b[1]), S3(k)); H.Fi = inv3(H.F); H.cst = [bw / 2, bh / 2]; H.fitW = bw; H.fitH = bh; }
@@ -613,13 +616,14 @@ html body #page-lector section.skh.ihx-has-i3 > .skh-obj:not(#ihx-z){transform:n
         if (sp && sp.src) { Ly.fx.style.webkitMaskImage = Ly.fx.style.maskImage = "url(" + sp.src + ")"; Ly.fx.style.webkitMaskSize = Ly.fx.style.maskSize = "100% 100%"; } }
     });
     if (H.lampIm) { H.lampEl = prep(H.lampIm, k); H.lampEl.className = "iil-l iil-lamp"; tilt.appendChild(H.lampEl); }
-    if (A.fx || A.card || H.id === "forks") { H.fxEl = mk("canvas", "iil-fx iil-paint"); tilt.appendChild(H.fxEl); }
+    if (A.fx || A.card || H.id === "forks" || H.id === "turret") { H.fxEl = mk("canvas", "iil-fx iil-paint"); tilt.appendChild(H.fxEl); }
     H.glowEl = sprite("iil-hover"); tilt.appendChild(H.glowEl); H.markEl = sprite("iil-mark"); tilt.appendChild(H.markEl);
     var sh = mk("div", "iil-sheen"); sh.style.webkitMaskImage = sh.style.maskImage = "url(" + A.full + ")"; sh.style.webkitMaskRepeat = sh.style.maskRepeat = "no-repeat";
     sh.style.webkitMaskSize = sh.style.maskSize = (A.size * k) + "px " + (A.size * k) + "px"; sh.style.webkitMaskPosition = sh.style.maskPosition = H.F[0][2] + "px " + H.F[1][2] + "px"; tilt.appendChild(sh); H.sheenEl = sh;
     H.fullEl.style.opacity = "0";
   }
   function size(H) { var r = H.box.getBoundingClientRect(), w = Math.max(1, Math.round(r.width)), h = Math.max(1, Math.round(r.height));
+    if (H.fitHidden && H.A && w > 2 && h > 2 && H.box.clientWidth > 0) { H.fitHidden = false; H.w = w; H.h = h; H.dirty = 2; H.inst = null; build(H); return; }
     if (H.w !== w || H.h !== h) { H.w = w; H.h = h; H.dirty = 2; if (H.A && H.fitW && (Math.abs(H.fitW - w) > 2 || Math.abs(H.fitH - h) > 2)) { fit(H); if (H.ready) mount(H); } } }
   /* the open room's light on the band: a soft lilac glow where its name is engraved */
   function bandH(H) { var b = H.A.band; if (!b) return null; if (!H.bH) { H.bH = planeH(H.A.P, b.centre, b.e1, b.e2); H.bHi = inv3(H.bH); } return H.bH; }
@@ -707,6 +711,46 @@ html body #page-lector section.skh.ihx-has-i3 > .skh-obj:not(#ihx-z){transform:n
   function px2st(H, p) { return ap3(H.F, p[0], p[1]); }
   function pop(H, h) { var Ly = h && H.lay[h.layer]; if (Ly) { Ly.popAt = [h.x, h.y]; Ly.pop.v += 9; } H.sink.v += 6; }
 
+
+  /* ---------- the cartridge balls of the old turret (her words, 27 December 2026: "I want to see the little cartridge balls added to it from
+     the old turret"): in each cup that holds a model, a ball of glass in the model's colour, painted as modules/r304.js painted them (the
+     turret she approved on 15 November): the colour lit from within where the light leaves it, a caustic beside, the rim shaded and a
+     point of light on the glass. The ball turns with the drum. Under the pointer it drifts a little in its cup; pressed, it rocks and
+     settles ("I don't want the swirly motion, I just want the balls to move around a bit"). A cup without a model keeps its lens. ---------- */
+  var TAU2 = Math.PI * 2;
+  function hexc(c) { c = String(c || "#6a3fb5").replace("#", ""); if (c.length === 3) c = c.split("").map(function (x) { return x + x; }).join(""); var n = parseInt(c, 16); if (!isFinite(n)) n = 0x6a3fb5; return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+  function mixc(a, b, k) { return [Math.round(a[0] + (b[0] - a[0]) * k), Math.round(a[1] + (b[1] - a[1]) * k), Math.round(a[2] + (b[2] - a[2]) * k)]; }
+  function rgbc(c, a) { return "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + a + ")"; }
+  function chosenFull() { var a = null; try { a = W.IngModelsTurret && typeof W.IngModelsTurret.chosen === "function" ? W.IngModelsTurret.chosen() : null; } catch (e) {} return a || []; }
+  function ballPaint(g, cx, cy, Rg, col, nt, ro) {
+    var C = hexc(col), L = mixc(C, [255, 255, 255], 0.45), Dk = mixc(C, [0, 0, 0], 0.62), R = Rg / 0.64, ox = cx + ro.x * Rg * 0.26, oy = cy + ro.y * Rg * 0.26;
+    /* its shadow in the cup */
+    var sh = g.createRadialGradient(cx + Rg * 0.1, cy + Rg * 0.16, Rg * 0.55, cx + Rg * 0.1, cy + Rg * 0.16, Rg * 1.16);
+    sh.addColorStop(0, "rgba(22,10,44," + (nt ? 0.55 : 0.34) + ")"); sh.addColorStop(1, "rgba(22,10,44,0)"); g.fillStyle = sh; g.beginPath(); g.arc(cx + Rg * 0.1, cy + Rg * 0.16, Rg * 1.16, 0, TAU2); g.fill();
+    /* the body, which rolls inside its round window */
+    g.save(); g.beginPath(); g.arc(cx, cy, Rg, 0, TAU2); g.clip();
+    var gl = g.createRadialGradient(ox + R * 0.1, oy + R * 0.12, R * 0.04, ox, oy, Rg * 1.32); gl.addColorStop(0, rgbc(L, 1)); gl.addColorStop(0.45 / 1.32, rgbc(C, 1)); gl.addColorStop(1 / 1.32, rgbc(Dk, 1)); gl.addColorStop(1, rgbc(Dk, 1));
+    g.fillStyle = gl; g.fillRect(cx - Rg * 1.4, cy - Rg * 1.4, Rg * 2.8, Rg * 2.8);
+    var cau = g.createRadialGradient(ox + R * 0.26, oy + R * 0.3, 0, ox + R * 0.26, oy + R * 0.3, R * 0.34); cau.addColorStop(0, rgbc(mixc(C, [255, 255, 255], 0.7), 0.55)); cau.addColorStop(1, rgbc(C, 0));
+    g.fillStyle = cau; g.fillRect(cx - Rg * 1.4, cy - Rg * 1.4, Rg * 2.8, Rg * 2.8);
+    /* its edge, shaded where the light leaves the glass */
+    var vg = g.createRadialGradient(cx, cy, Rg * 0.66, cx, cy, Rg); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0," + (nt ? 0.5 : 0.38) + ")"); g.fillStyle = vg; g.fillRect(cx - Rg, cy - Rg, 2 * Rg, 2 * Rg);
+    g.restore();
+    g.strokeStyle = rgbc(Dk, 0.9); g.lineWidth = Math.max(1, R * 0.02); g.beginPath(); g.arc(cx, cy, Rg, 0, TAU2); g.stroke();
+    /* the point of light, which stays where the light puts it */
+    var hx = cx - Rg * 0.4, hy = cy - Rg * 0.42, hr = Rg * 0.5, hl = g.createRadialGradient(hx, hy, 0, hx, hy, hr);
+    hl.addColorStop(0, "rgba(255,255,255," + (nt ? 0.7 : 0.86) + ")"); hl.addColorStop(0.3, "rgba(255,255,255," + (nt ? 0.3 : 0.4) + ")"); hl.addColorStop(0.62, "rgba(255,255,255,0.07)"); hl.addColorStop(1, "rgba(255,255,255,0)");
+    g.save(); g.translate(hx, hy); g.rotate(-0.7); g.scale(1, 0.55); g.translate(-hx, -hy); g.fillStyle = hl; g.beginPath(); g.arc(hx, hy, hr, 0, TAU2); g.fill(); g.restore();
+    g.fillStyle = "rgba(255,255,255," + (nt ? 0.85 : 0.96) + ")"; g.beginPath(); g.arc(cx - Rg * 0.47, cy - Rg * 0.44, Math.max(1.2, Rg * 0.075), 0, TAU2); g.fill();
+  }
+  function ballsAt(H, d) {   /* each cup's centre on the stage now, and the ball's radius there, for the depth d the balls stand at */
+    var out = [], sc = (PERSP - d) / PERSP; for (var i = 0; i < 5; i++) { var info = partInfo(H, "cup" + i); if (!info) { out.push(null); continue; }
+      var q = info.q, Ly = info.Ly, P0 = Ly.M ? ap3(Ly.M, q.cx, q.cy) : [q.cx, q.cy], s = ap3(H.F, P0[0], P0[1]);
+      /* the cup's part is found at its lens, deep in the bowl; seen a little from above, the bowl's rim stands lower and a little to the right of it,
+         so the ball is set where its rim's centre is (on the screen: it holds as the drum turns) */
+      var rb = q.r * H.k * sc * BALL_K; out.push({ x: H.cst[0] + (s[0] - H.cst[0]) * sc + rb * 0.06, y: H.cst[1] + (s[1] - H.cst[1]) * sc + rb * 0.15, r: rb }); }
+    return out; }
+  var BALL_K = 0.47;   /* her choice of two sizes (B, 27 December 2026): the ball fills its cup's bowl, the rim whole round it, as the old holders held theirs */
   /* ---------- what each instrument does ---------- */
   function rot0() { return { x: 0, v: 0, goal: 0, free: false }; }
   function turnSpring(r, dt, k, c) { if (r.free) { r.v *= Math.exp(-dt * 1.3); r.x += r.v * dt; if (Math.abs(r.v) < 0.08) { r.free = false; r.goal = r.x; } return true; } spring(r, r.goal, dt, k || 16, c || 6); return Math.abs(r.v) > 0.002 || Math.abs(r.goal - r.x) > 0.0008; }
@@ -720,10 +764,19 @@ html body #page-lector section.skh.ihx-has-i3 > .skh-obj:not(#ihx-z){transform:n
   ["lens", "lectern", "quill", "cipher", "binding", "rdial", "rscroll"].forEach(function (k) { BEH[k] = lectorBeh; });
   BEH.turret = function (H, ctx) {
     var dr = H.lay.drum, r = rot0(), st = 72 * DEG;
+    var roll = [0, 1, 2, 3, 4].map(function () { return { x: 0, y: 0, vx: 0, vy: 0, on: 0, ph: Math.random() * 6.28 }; });
     return { glows: /^(cup\d|heart)$/,
-      tick: function (t, dt, calm) { var m = turnSpring(r, dt, 18, 6.5); dr.ang = r.x + (calm ? 0 : 0.012 * Math.sin(t * 0.6)); return m; },
+      tick: function (t, dt, calm) { var m = turnSpring(r, dt, 18, 6.5); dr.ang = r.x + (calm ? 0 : 0.012 * Math.sin(t * 0.6));
+        var hm = /^cup(\d)$/.exec(H.hov || ""), hovI = hm ? +hm[1] : -1, mv = false; roll.forEach(function (b, i) { b.on += ((i === hovI ? 1 : 0) - b.on) * Math.min(1, dt * 3); b.ph += dt * 1.6;
+          var gx = b.on * 0.55 * Math.cos(b.ph), gy = b.on * 0.55 * Math.sin(b.ph * 0.83); b.vx += (30 * (gx - b.x) - 5 * b.vx) * dt; b.vy += (30 * (gy - b.y) - 5 * b.vy) * dt; b.x += b.vx * dt; b.y += b.vy * dt;
+          if (b.on > 0.01 || Math.abs(b.vx) + Math.abs(b.vy) > 0.01 || Math.abs(b.x) + Math.abs(b.y) > 0.01) mv = true; });
+        return m || mv; },
+      paint: function (H, g) { var ms = chosenFull(), dd = (dr && dr.depth || 0) * H.k + 0.6, at = ballsAt(H, dd);
+        /* the balls stand just before the drum (the layers stand apart in depth, nearer before farther), so its cups do not hide them */
+        var tz = "translateZ(" + dd.toFixed(2) + "px)"; if (H.fxEl.style.transform !== tz) H.fxEl.style.transform = tz;
+        for (var i = 0; i < 5; i++) { if (ms[i] && at[i]) ballPaint(g, at[i].x, at[i].y, at[i].r, ms[i].color, H.nt, roll[i]); } return false; },
       hover: function (o) { if (/^cup/.test(o)) r.v += 0.25; },
-      press: function (o) { snd(); if (/^cup/.test(o)) { var i = +o.slice(3); r.free = false; r.goal = nearest(r.x, -i * st, 2 * Math.PI); var ms = models(); ctx.say(ms[i] ? t("model") + ": " + ms[i] : t("none")); return; }
+      press: function (o) { snd(); if (/^cup/.test(o)) { var i = +o.slice(3); var b = roll[i]; if (b) { b.vx += (Math.random() < 0.5 ? -1 : 1) * 5; b.vy += 3.5; } r.free = false; r.goal = nearest(r.x, -i * st, 2 * Math.PI); var ms = models(); ctx.say(ms[i] ? t("model") + ": " + ms[i] : t("none")); return; }
         if (o === "heart") { r.free = true; r.v += (Math.random() < 0.5 ? -1 : 1) * 9; return; } r.free = false; r.goal = nearest(r.x, r.x - st, st); },
       drag: function (dx) { r.free = true; r.v -= dx * 26; } };
   };

@@ -1,0 +1,29 @@
+# Vesta's head: a round temple across its lake (made 31 December 2026)
+
+Her words (31 December 2026): "The Vesta page is far too plain and must also be included"; then "Give Vesta one", and of the two kinds
+offered, both. Of the first preview (a far shore laid on the pool, its left end fading into the water): "I hate everything about the
+Vesta preview, it is just plain ugly and crappy. I HAVE TOLD YOU THAT I HATE THE HALF FADED 3D CARD LOOK! I HATE IT!", and "I truly hate
+the half shading of the 3D header cards, I want you to stop applying them to the 3D header cards when you are redesigning them."
+
+So Vesta's head is one whole scene, clear across the card, with no fade, veil or shading anywhere:
+
+- `vesta.py`: the scene (Blender, Cycles; it reads the Forum's kit, `../forum`, as Delphi and Ephesus do). A round temple in the manner
+  of the Temple of Vesta at Tivoli (eighteen Corinthian columns round a round cella, on a podium, under a low conical roof with a bronze
+  finial) on a quay of dressed stone, its steps going down into the water; stone pines and cypresses round it, an open lawn on the left
+  (behind the words, where no tree stands), wooded hills and far mountains. By Day the afternoon sun under Poly Haven's
+  `kloofendal_48d_partly_cloudy_puresky` (CC0); by Night the moon behind the eye under `solitude_night` (CC0), read higher by
+  `vesta_sky.py` so only its sky stands above the horizon, the hearth's fire glowing in the temple's door and torches on the quay. The
+  lake is a still mirror. The eye is the pool's own (modules/r291.js), its frame wider than any card (from -1.25 to 0.60 across and -0.32
+  to 0.29 up, in the pool camera's tangents at the card's base framing), so the card reads the picture by direction however it is framed.
+  Beside the picture it writes `<out>_mist.png` (each point's distance) and `<out>_lake.png` (the lake shining pure green).
+  `blender -b -P vesta.py -- out.png 3134 1033 48 day` (64 samples by Night; `LAKEONLY=1` writes the lake's outline alone).
+- `vesta_compose.py`: the far land in its haze, the sky drawn a little toward Ingenium's pastel by Day (as `../forum/compose2.py`), the
+  lake's reflection of each the same; and the land's outline beside the lake (white where the picture is drawn as it is).
+- `patch_r291.py`: the pool draws the picture when one is given: the picture by direction, the pool's own water where the picture shows
+  its lake (it ripples the picture's own reflection, more gently than before), the stones as before; no fog, no darkening under the
+  words, the drifting mist lighter. With no picture the pool draws exactly as before.
+- `make_r471.py`: writes `source/build/modules/r471.js` (the two pictures as WebP, the land's outline as PNG, the frame, and the words'
+  rules: the darkest ink with a white halo by Day, a light ink with a dark halo by Night, as on Lector's card).
+
+The temple is a reconstruction in spirit only: no measured temple is copied and the sizes are approximate. The skies, the rock, the
+stone and the trees' pictures are from Poly Haven (CC0).

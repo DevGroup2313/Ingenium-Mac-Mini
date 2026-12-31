@@ -31,7 +31,7 @@ exec(compile(_rest[_rest.index("def card(bm, uvl, shl"):_rest.index("OLIVE = col
 OLIVE = coll_of("olive", L.load_model("island_tree_01", ["island_tree_01_LOD1"], HIDE) + L.load_model("island_tree_02", ["island_tree_02_LOD1"], HIDE))
 BUSH = coll_of("bush", L.load_model("searsia_burchellii", ["searsia_burchellii_medium_LOD1", "searsia_burchellii_small_LOD1", "searsia_burchellii_large_LOD2"], HIDE))
 SKIES = "/home/user/tools/assets/skies"
-DAYSKY = os.environ.get("DAYSKY", "/tmp/claude-0/-home-user/849da2ad-4522-5e13-8c2d-2920338262e7/scratchpad/sky_src/kloofendal_48d_partly_cloudy_puresky.jpg")
+DAYSKY = os.environ.get("DAYSKY", os.path.join("/home/user/tools/assets/skies", "kloofendal_48d_partly_cloudy_puresky.jpg"))
 R = random.Random(53)
 LIGHTS = []
 tick("kit")
@@ -438,6 +438,27 @@ tick("theatre")
 
 # ------------------------------------------------------------------ the trees: pines and cypresses on the slopes, olives in the valley, maquis
 PTS = {"olive": [], "bush": []}
+# Her words of Vocatio's card (31 December 2026): "the 3D header card's text and colour scheme also looks bad". The words were read
+# over dark pines and bushes on the slope, so their halos smeared. So, as at Ephesus for Lector, no near tree, bush or olive stands
+# where the words are read (the block of words on the left and the line along the foot); the far groves in the valley stay.
+_CAM = Vector((envf("CAMX", "190"), envf("CAMY", "-180"), envf("CAMZ", "20"))); _TG = Vector((envf("TX", "-52"), envf("TY", "44"), envf("TZ", "66")))
+_F = (_TG - _CAM).normalized(); _RT = _F.cross(Vector((0.0, 0.0, 1.0))).normalized(); _UP = _RT.cross(_F)
+_TH = math.tan(math.radians(envf("FOV", "64")) / 2.0)
+def on_screen(x, y, z):
+    d = Vector((x, y, z)) - _CAM; zc = d.dot(_F)
+    if zc <= 0.0:
+        return (-1.0, -1.0)
+    return (0.5 + d.dot(_RT) / zc / (2.0 * _TH), 0.5 + d.dot(_UP) / zc / (2.0 * _TH) * RW / RH)
+def under_words(x, y, z, h):
+    if (Vector((x, y, z)) - _CAM).length > envf("WORDSFAR", "700"):
+        return False
+    WU, WV, LU, LV = envf("WORDSU", "0.48"), envf("WORDSV", "0.56"), envf("SAYSU", "0.64"), envf("SAYSV", "0.15")
+    for f in (0.0, 0.5, 1.0):
+        u, v = on_screen(x, y, z + h * f)
+        if (0.0 <= u < WU and v < WV) or (0.0 <= u < LU and v < LV):
+            return True
+    return False
+NWORDS = 0
 def clear(x, y):
     if TX0 - 6 < x < TX1 + 6 and TY0 - 8 < y < TY1 + 4:
         return False
@@ -456,6 +477,9 @@ for _ in range(9000):
     if not clear(x, y):
         continue
     z = land_z(x, y)
+    if under_words(x, y, z, 15.0):
+        NWORDS += 1
+        continue
     if y > 30.0 or (x > 60.0 and y > -40.0):          # the slopes above and beside the sanctuary: pines and cypresses
         k = R.random()
         if k < 0.25:
@@ -473,7 +497,9 @@ for _ in range(9000):
     if n >= int(envf("TREES", "1700")):
         break
 for x, y, kind in ((54.0, -16.0, "c"), (58.0, -8.0, "c"), (-58.0, -30.0, "c"), (-62.0, -18.0, "p"), (26.0, 34.0, "c"), (12.0, 36.0, "c")):
-    plant(kind, x, y, land_z(x, y) - 0.3, 15.0)
+    if not under_words(x, y, land_z(x, y), 15.0):
+        plant(kind, x, y, land_z(x, y) - 0.3, 15.0)
+print("WORDS: %d trees kept away from the words" % NWORDS, flush=True)
 for name, src in (("olive", OLIVE), ("bush", BUSH)):
     if PTS[name]:
         L.instancer("inst_" + name, PTS[name], src, COLL, coll_mode=True)
@@ -568,11 +594,31 @@ SC.view_settings.exposure = envf("EXPO", "-0.2" if not NIGHT else "0.4")
 SC.render.image_settings.file_format = "PNG"; SC.render.image_settings.color_mode = "RGBA"; SC.render.image_settings.color_depth = "16"
 SC.render.filepath = OUT
 vl = SC.view_layers[0]; vl.use_pass_mist = True
-SC.use_nodes = True; ct = SC.node_tree; ct.nodes.clear()
-rl = ct.nodes.new("CompositorNodeRLayers"); comp = ct.nodes.new("CompositorNodeComposite"); ct.links.new(rl.outputs["Image"], comp.inputs[0])
-fo = ct.nodes.new("CompositorNodeOutputFile"); fo.base_path = os.path.dirname(os.path.abspath(OUT))
-fo.format.file_format = "PNG"; fo.format.color_mode = "BW"; fo.format.color_depth = "16"
-fo.file_slots[0].path = os.path.splitext(os.path.basename(OUT))[0] + "_mist"
-ct.links.new(rl.outputs["Mist"], fo.inputs[0])
+OLD_COMPOSITOR = hasattr(SC, "node_tree") and hasattr(SC, "use_nodes")
+if OLD_COMPOSITOR:                # Blender 4.5: the mist pass written by the compositor beside the picture
+    SC.use_nodes = True; ct = SC.node_tree; ct.nodes.clear()
+    rl = ct.nodes.new("CompositorNodeRLayers"); comp = ct.nodes.new("CompositorNodeComposite"); ct.links.new(rl.outputs["Image"], comp.inputs[0])
+    fo = ct.nodes.new("CompositorNodeOutputFile"); fo.base_path = os.path.dirname(os.path.abspath(OUT))
+    fo.format.file_format = "PNG"; fo.format.color_mode = "BW"; fo.format.color_depth = "16"
+    fo.file_slots[0].path = os.path.splitext(os.path.basename(OUT))[0] + "_mist"
+    ct.links.new(rl.outputs["Mist"], fo.inputs[0])
+if os.environ.get("CHECK") == "1":
+    print("CHECK: built, not rendered"); sys.exit(0)
 tick("render start"); bpy.ops.render.render(write_still=True); tick("rendered")
 print("RENDERED", OUT)
+if not OLD_COMPOSITOR:            # Blender 5: the same mist (linear from MISTSTART over MISTDEPTH) drawn by a second, quick render, every
+    #                               surface given its distance as grey light, written as <out>_mist.png
+    mm = bpy.data.materials.new("mistgrey"); mm.use_nodes = True; nt = mm.node_tree; nt.nodes.clear()
+    mo = nt.nodes.new("ShaderNodeOutputMaterial"); em = nt.nodes.new("ShaderNodeEmission"); cd = nt.nodes.new("ShaderNodeCameraData")
+    mr = nt.nodes.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = world.mist_settings.start
+    mr.inputs["From Max"].default_value = world.mist_settings.start + world.mist_settings.depth
+    nt.links.new(cd.outputs["View Distance"], mr.inputs["Value"]); nt.links.new(mr.outputs["Result"], em.inputs["Color"]); nt.links.new(em.outputs[0], mo.inputs["Surface"])
+    SC.view_layers[0].material_override = mm
+    for o in [o for o in SC.objects if o.type == "LIGHT"]:
+        o.hide_render = True
+    SC.world = None; SC.render.film_transparent = True
+    cy_.samples = 4; cy_.use_denoising = False; SC.view_settings.view_transform = "Standard"; SC.view_settings.look = "None"; SC.view_settings.exposure = 0.0
+    SC.render.image_settings.color_mode = "BW"
+    SC.render.filepath = os.path.splitext(OUT)[0] + "_mist.png"
+    bpy.ops.render.render(write_still=True); tick("mist")
+    print("MIST", SC.render.filepath)

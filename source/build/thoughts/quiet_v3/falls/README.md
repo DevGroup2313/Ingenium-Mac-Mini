@@ -24,6 +24,12 @@ CC0 asks for no credit; it is given here all the same. The copy used is the one 
 3. `clean_lands.py` was run once on the valley's pictures of 4.3 (in this repository's history before 4.4): it takes the
    still halo of light round each fall out of `vale_lights.jpg` (the town's lamps are kept) and the still mist beside and
    below each fall's foot out of `vale_land.jpg`.
+4. `upright_vale.py` was run once (31 December 2026) on the valley's pictures in `../lands`: the elven valley's middle fall
+   (filmed at Yosemite's Upper Falls, laid in by `blender/land_falls.py`) ran down on a slant of about 18 degrees, beside the
+   cliff's wet streak; it now falls straight down that streak, its flow straight down, hidden behind the bridge, the gorge's
+   rocks and the plants at its foot where they stand in front of it. The owner's words (27 December 2026): "The middle
+   waterfall reads really akwardly, please fix it. The direction of the waterfall and basically how it looks overall is
+   really off putting a little bit."
 
 The screen draws each fall over the rock beside it, brought across from either side, and lays the film over it: its
 colour is the picture's own falling water (silver by night, white by day), never darker than white water would be in
