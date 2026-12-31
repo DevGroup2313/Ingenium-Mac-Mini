@@ -281,6 +281,7 @@ function help(){var P=W.IngHelp&&IngHelp.pages;if(!P||typeof P!=="object")return
 
 /* ================= 5. the Guide: what is new, Folders, the Career Studio, the models ================= */
 var NEW=[
+  ["9.13", "Your apps in the library are brought up to their newest builds: Inkwell 7.57, whose Tabula no longer flashes a pale band at the foot of the page while you type, and Phaistos 4.13, its Master edition, with the Author Studio on the top bar.","master"],
   ["9.12", "Your pages, in Settings under Ownership, are now grouped in three tiers named after the places of learning: Scriptorium, your study (Vesta, Memoria and Schedae); Bibliotheca, your reading (Lector, Ingenia and Concordia); and Museion, everything to make and keep (Adamas, Fabrica, Opes, Vocatio and Custodia). Nothing is sold: every page stays open.", "fabrica"],
   ["9.12", "Selling these pages, in Settings under Ownership, now shows in your own copy with no owner key while nothing is sold. There you name each tier, write its line, choose where each page opens (Free or a tier) and set the prices.", "master"],
   ["9.12", "Tabula, Abacus and Imago: the pale band that flashed at the foot of Tabula's page while you typed is gone, and their bars, panels and words now follow Night as the rest of Ingenium does, every word easy to read by Day and by Night.","fabrica"],
