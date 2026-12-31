@@ -55,7 +55,7 @@ jobs:
             models: mac-arm
             zip: Mac-Apple-Silicon
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 90
+    timeout-minutes: 120
     env:
       INGENIUM_CHIP: ${{ matrix.chip }}
     steps:
@@ -256,7 +256,7 @@ jobs:
         run: |
           # the build number: the version, the day and this repository's run number;
           # the app shows it in About (stamped into the page) and macOS in Get Info
-          V="9.11.$(date -u +%Y%m%d).${{ github.run_number }}"
+          V="9.12.$(date -u +%Y%m%d).${{ github.run_number }}"
           echo "INGENIUM_VERSION=$V" >> "$GITHUB_ENV"
           python3 tools/stamp_build.py ingenium.html "$V"
           # 8.34: the page in the repository keeps the apps it carries beside it (carried-*.txt); the app holds it whole (ingenium.spec)
@@ -450,6 +450,83 @@ jobs:
           ditto -c -k --sequesterRsrc --keepParent "$RUNNER_TEMP/lite/${APP_FILE}.app" "$RUNNER_TEMP/${APP_FILE}-${{ matrix.zip }}.zip"
           ls -la "$RUNNER_TEMP"/*.zip
 
+      # 9.12: the Full, Gift and Demo editions as Mac apps of their own, as Windows has had them since 7.45 and 8.11. Her words
+      # (30 December 2026): "I want Ingenium's Full, Gift adn Demo editions to be made for all of my devices and not just the Windows
+      # laptop." Each is this same app around that edition's page (the Mac mini repository's editions/, checked against the
+      # fingerprints its README lists, by tools/get_editions.py), as on Windows:
+      #   Ingenium Full is Ingenium itself (the same name, id and data folder), so it replaces the master edition in place and asks
+      #   once to bring in her work; Ingenium Gift and Ingenium Demo keep an id and a data folder of their own (IngeniumGift,
+      #   IngeniumDemo), so neither ever opens another edition's work on the same Mac.
+      # Each carries the engine and not the built-in models (it downloads them the first time it opens, as the app alone does), and
+      # its own engine must start before it is published. A missing or unproven edition is said, and never holds Ingenium's own
+      # app back.
+      - name: The Full, Gift and Demo editions' pages (from the Mac mini repository, checked)
+        id: editions
+        if: env.APP_FILE == 'Ingenium'
+        continue-on-error: true
+        run: python3 tools/get_editions.py "$RUNNER_TEMP/editions" "${{ github.ref_name }}"
+
+      - name: When the editions are not ready, say so
+        if: env.APP_FILE == 'Ingenium' && steps.editions.outcome != 'success'
+        run: |
+          echo "::warning::The Full, Gift and Demo editions of this version are not in the Mac mini repository yet: Ingenium's own app is published, and the editions' apps on the release stay as they were"
+          echo "### The Full, Gift and Demo editions were not built this time ($INGENIUM_CHIP)" >> "$GITHUB_STEP_SUMMARY"
+          echo "The Mac mini repository has no checked editions of this version yet, so only Ingenium's own app is published. The editions' apps already on the release are older until the next build." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Build Ingenium Full, Ingenium Gift and Ingenium Demo for this Mac
+        id: edapps
+        if: env.APP_FILE == 'Ingenium' && steps.editions.outcome == 'success'
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          echo "### The Full, Gift and Demo editions, each a Mac app of its own ($INGENIUM_CHIP)" >> "$GITHUB_STEP_SUMMARY"
+          BASE_ID="$(python3 -c "import json;print(json.load(open('app.json')).get('app_id') or 'com.yannieforest.ingenium')")"
+          NEXT=""; if [ -f "engine-next/${{ matrix.plat }}/llama-server" ]; then NEXT="$PWD/engine-next/${{ matrix.plat }}"; fi
+          for row in "full Ingenium $BASE_ID Ingenium-Full" "gift IngeniumGift $BASE_ID.gift Ingenium-Gift" "demo IngeniumDemo $BASE_ID.demo Ingenium-Demo"; do
+            read -r K FILE EID PUB <<< "$row"
+            W="$RUNNER_TEMP/ed-$K"; rm -rf "$W"; mkdir -p "$W"
+            # the repository as it was built above (its spec, tools, speech and rag/ with their vendor files), without its builds,
+            # its engines (put in below) and the editions' pages
+            for x in * .[!.]*; do
+              case "$x" in dist|build|.git|editions|engine|engine-next) ;; *) if [ -e "$x" ]; then cp -R "$x" "$W/"; fi ;; esac
+            done
+            cp "$RUNNER_TEMP/editions/ingenium_$K.html" "$W/ingenium.html"
+            python3 - "$W/app.json" "$APP_NAME" "$EID" "$FILE" <<'PY'
+          import json, sys
+          p, name, eid, file = sys.argv[1:]
+          c = json.load(open(p, encoding="utf-8"))
+          c.update({"name": name, "app_id": eid, "file_name": file})
+          json.dump(c, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+          PY
+            if ! ( cd "$W" && python3 tools/stamp_build.py ingenium.html "$INGENIUM_VERSION" && INGENIUM_VERSION="$INGENIUM_VERSION" python3 -m PyInstaller --noconfirm --clean ingenium.spec ) > "$RUNNER_TEMP/ed-$K.log" 2>&1; then
+              tail -40 "$RUNNER_TEMP/ed-$K.log"; echo "::error::$PUB could not be built"; exit 1
+            fi
+            A="$W/dist/$FILE.app"
+            [ -d "$A" ] || { tail -40 "$RUNNER_TEMP/ed-$K.log"; echo "::error::$PUB was not made"; exit 1; }
+            ENGINE_NEXT="$NEXT" bash tools/finish_mac_app.sh "$A" "$PWD/engine/${{ matrix.plat }}"
+            # its own engine must start, as the app alone's must
+            "$A/Contents/MacOS/$FILE" --selftest-model none --selftest-out "$RUNNER_TEMP/ed-$K.json"
+            python3 -c "import json,sys;r=json.load(open(sys.argv[1]));sys.exit(0 if r.get('ok') else 1)" "$RUNNER_TEMP/ed-$K.json" \
+              || { cat "$RUNNER_TEMP/ed-$K.json"; echo "::error::$PUB did not start its engine"; exit 1; }
+            for f in "$A/Contents/MacOS/ingenium_crash.log" "$A/Contents/MacOS/ingenium_diag.txt"; do
+              if [ -f "$f" ]; then echo "::warning::the self-test left $(basename "$f") inside $PUB; it reads:"; cat "$f"; rm -f "$f"; fi
+            done
+            GOT_ID="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$A/Contents/Info.plist")"
+            [ "$GOT_ID" = "$EID" ] || { echo "::error::$PUB has the id $GOT_ID, not $EID"; exit 1; }
+            codesign --force --sign - --timestamp=none "$A"
+            Z="$RUNNER_TEMP/$PUB-${{ matrix.zip }}.zip"
+            ditto -c -k --sequesterRsrc --keepParent "$A" "$Z"
+            SHA="$(shasum -a 256 "$W/ingenium.html" | cut -d' ' -f1)"
+            echo "* $(basename "$Z"): $(( ($(stat -f%z "$Z") + 524288) / 1048576 )) MB; it starts its own engine; its page's fingerprint (SHA-256) $SHA; the app $FILE.app, id $EID, its data under $FILE" | tee -a "$GITHUB_STEP_SUMMARY"
+            rm -rf "$W"
+          done
+
+      - name: When an edition could not be built, say so
+        if: steps.edapps.outcome == 'failure'
+        run: |
+          echo "::warning::Not every edition's app could be built for $INGENIUM_CHIP Macs: Ingenium's own app is published, and the editions made before the failure with it"
+          echo "* **Not every edition's app could be built this time** (see the step above); Ingenium's own app is published." >> "$GITHUB_STEP_SUMMARY"
+
       # 29 December 2026, the owner's standing rule: every app downloads the same way, so each build's page keeps the app under Artifacts
       - name: Keep the app with this build (under Artifacts on this page, as the owner's other apps keep theirs)
         continue-on-error: true
@@ -458,6 +535,36 @@ jobs:
           name: ingenium-${{ matrix.zip }}
           path: ${{ runner.temp }}/${{ env.APP_FILE }}-${{ matrix.zip }}.zip
           if-no-files-found: warn
+          compression-level: 0
+
+      - name: Keep Ingenium Full with this build (under Artifacts)
+        if: steps.edapps.outcome != 'skipped'
+        continue-on-error: true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2, runs on Node.js 24
+        with:
+          name: ingenium-full-${{ matrix.zip }}
+          path: ${{ runner.temp }}/Ingenium-Full-${{ matrix.zip }}.zip
+          if-no-files-found: ignore
+          compression-level: 0
+
+      - name: Keep Ingenium Gift with this build (under Artifacts)
+        if: steps.edapps.outcome != 'skipped'
+        continue-on-error: true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2, runs on Node.js 24
+        with:
+          name: ingenium-gift-${{ matrix.zip }}
+          path: ${{ runner.temp }}/Ingenium-Gift-${{ matrix.zip }}.zip
+          if-no-files-found: ignore
+          compression-level: 0
+
+      - name: Keep Ingenium Demo with this build (under Artifacts)
+        if: steps.edapps.outcome != 'skipped'
+        continue-on-error: true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2, runs on Node.js 24
+        with:
+          name: ingenium-demo-${{ matrix.zip }}
+          path: ${{ runner.temp }}/Ingenium-Demo-${{ matrix.zip }}.zip
+          if-no-files-found: ignore
           compression-level: 0
 
       - name: Publish to Releases
@@ -478,6 +585,11 @@ jobs:
           fi
           # 8.38: each built-in model set apart from the copy with the models, and its licence, published beside it
           for f in "$RUNNER_TEMP/apart"/*; do if [ -f "$f" ]; then set -- "$@" "$f" "$(basename "$f")"; fi; done
+          # 9.12: the Full, Gift and Demo editions, each a Mac app of its own, beside Ingenium's own (made above, in Ingenium's own build only)
+          for e in Full Gift Demo; do
+            Z="$RUNNER_TEMP/Ingenium-$e-${{ matrix.zip }}.zip"
+            if [ -f "$Z" ]; then set -- "$@" "$Z" "Ingenium-$e-${{ matrix.zip }}.zip"; fi
+          done
           OBSOLETE="$GONE" bash tools/publish_release.sh Mac "$@"
 
       - name: Say where to download it

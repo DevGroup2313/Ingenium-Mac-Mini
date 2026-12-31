@@ -45,6 +45,14 @@ function find(u8,word,from,to){var n=word.length,end=Math.min(u8.length,to==null
 /* the page's text from where a run of plain letters first stands, a few hundred characters of it (a page is never read as text whole) */
 function around(u8,word,len){var i=find(u8,word,0);return i<0?"":text(u8.subarray(i,Math.min(u8.length,i+(len||300))));}
 function has(u8,word){return find(u8,word,0)>=0;}
+/* 9.12 (31 December 2026): Carpe Diem's block cd-owner-sign once drew her signature in (a picture); since Carpe Diem 1121 it is a style
+   block alone, with no picture, no address and no name. Such a block carries nothing of hers, and the page may ride; any other form of
+   it (another element, a picture, an address or a long run of encoded data) still refuses the page, as before. */
+function ownerSign(u8){for(var i=find(u8,'id="cd-owner-sign"',0);i>=0;i=find(u8,'id="cd-owner-sign"',i+1)){
+  var w=text(u8.subarray(Math.max(0,i-300),Math.min(u8.length,i+400000))),m=/<(\w+)[^>]*\bid="cd-owner-sign"[^>]*>/.exec(w);
+  if(!m)return true;var tag=m[1].toLowerCase(),a=m.index+m[0].length,b=w.indexOf("</"+tag,a);if(b<0)return true;var body=w.slice(a,b);
+  if(tag!=="style"||body.indexOf("data:")>=0||body.indexOf("url(")>=0||/[A-Za-z0-9+\/]{200,}/.test(body))return true;}
+  return false;}
 function findLast(u8,word){var n=word.length;outer:for(var i=u8.length-n;i>=0;i--){for(var j=0;j<n;j++)if(u8[i+j]!==word.charCodeAt(j))continue outer;return i;}return -1;}
 
 /* ---------- a block this page carries, here or at its end or with the app (tail.py, ingFill) ---------- */
@@ -150,8 +158,8 @@ function forge(set,say){set=String(set||"4");say=say||function(){};
 /* ---------- 4. is this page a demonstration? ---------- */
 /* a full app, or a copy that carries anything of hers, is refused: The Offline Project is made from pages that pass, and no other */
 function check(k,u8){if(typeof u8==="string")u8=enc.encode(u8);
-  if(k==="cd"){if(!/^window\.CD_BUILD=\{[^}]*edition:"(Public sample|Committee demo)"/.test(around(u8,"window.CD_BUILD={",300))||has(u8,'id="section-forge"')||has(u8,'id="cd-owner-sign"'))return "Carpe Diem: this page is not one of its demonstrations (the Public sample or the Committee demo).";return "";}
-  if(k==="forge"){if(!/^window\.CD_BUILD=\{[^}]*edition:"Demo"/.test(around(u8,"window.CD_BUILD={",300))||!has(u8,"window.FORGE_DEMO = true")||has(u8,'id="cd-owner-sign"')||has(u8,'id: "sg-owner-hand"'))return "The Forge: this page is not its demonstration.";return "";}
+  if(k==="cd"){if(!/^window\.CD_BUILD=\{[^}]*edition:"(Public sample|Committee demo)"/.test(around(u8,"window.CD_BUILD={",300))||has(u8,'id="section-forge"')||ownerSign(u8))return "Carpe Diem: this page is not one of its demonstrations (the Public sample or the Committee demo).";return "";}
+  if(k==="forge"){if(!/^window\.CD_BUILD=\{[^}]*edition:"Demo"/.test(around(u8,"window.CD_BUILD={",300))||!has(u8,"window.FORGE_DEMO = true")||ownerSign(u8)||has(u8,'id: "sg-owner-hand"'))return "The Forge: this page is not its demonstration.";return "";}
   if(k==="ingenium"){if(!has(u8,'var ING_EDITION="demo"')||has(u8,'id="ing-builtin-')||has(u8,'id="ing-tail:ing-builtin-')||has(u8,"sg-owner-hand"))return "Ingenium: this page is not its demo edition.";return "";}
   if(k==="inkwell"){var h=text(u8.subarray(0,4000));if(!/<!-- BUILD='[\d.]+'/.test(h.slice(0,2000))||h.indexOf("Inkwell")<0)return "Inkwell: this page is not Inkwell's.";return "";}
   return "This copy does not know that app.";}

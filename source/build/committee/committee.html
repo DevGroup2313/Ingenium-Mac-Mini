@@ -1,0 +1,124 @@
+<style id="ing-committee-css">
+/* INGENIUM'S COMMITTEE DEMO (31 December 2026): the committee's terms after Ingenium's own terms, and a mark at the foot. Its look is
+   the terms door's own (measured from it by Day and by Night): the same card, heading, chip and keys. */
+#ingCmVeil{position:fixed;inset:0;z-index:2147483300;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(34,26,46,.38);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+#ingCmCard{width:min(640px,94vw);max-height:90vh;overflow:auto;box-sizing:border-box;background:#fff;color:#4a4358;border:1px solid rgba(34,26,46,.1);border-radius:20px;
+  padding:20px 22px;box-shadow:0 2px 0 rgba(40,22,68,.08),0 18px 48px rgba(20,10,40,.3);font:400 14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+#ingCmCard .ing-cm-chip{display:inline-block;background:rgba(106,63,181,.12);color:#6a3fb5;border-radius:999px;padding:5px 9px;font-size:14px;line-height:1.55}
+#ingCmCard h2{margin:12px 0 2px;font:600 26px/1.15 "Home Cormorant","Cormorant Garamond",Cormorant,"Iowan Old Style",Palatino,Georgia,serif;color:#221a2e}
+#ingCmCard .ing-cm-sub{margin:0 0 12px;color:#6a3fb5;font-weight:600;font-size:13px;letter-spacing:.01em}
+#ingCmCard p{margin:0 0 10px}
+#ingCmCard ul{margin:6px 0 10px;padding-left:20px}
+#ingCmCard li{margin:3px 0}
+#ingCmCard .ing-cm-small{font-size:12.4px;line-height:1.55;color:#6c6579;margin:10px 0 0}
+#ingCmCard .ing-cm-keys{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
+#ingCmCard button{height:38px;padding:0 16px;border-radius:11px;cursor:pointer;font:400 14px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color:#fff;border:1px solid #4b2a86;background:linear-gradient(#7348be,#5d37a1);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 1px 0 #3a2070,0 3px 6px rgba(52,24,100,.26)}
+#ingCmCard button:hover{transform:translateY(-1px)}
+#ingCmCard button:active{transform:translateY(1px)}
+#ingCmCard button:focus-visible,#ingCmMark:focus-visible{outline:2px solid #6a3fb5;outline-offset:2px}
+/* the mark sits in the top bar, between the INGENIUM wordmark and the status chips, where it covers nothing on any page; on a narrow
+   window, where the status chips would meet it, it is not shown floating, and the About panel names the copy (it does on every window) */
+#ingCmMark{position:fixed;left:160px;top:9px;z-index:2147482000;max-width:min(72vw,520px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;cursor:pointer;
+  font:600 11px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.01em;color:#6a3fb5;background:rgba(255,255,255,.94);
+  border:1px solid rgba(106,63,181,.3);border-radius:999px;padding:5px 11px;box-shadow:0 1px 0 rgba(40,22,68,.08)}
+body[data-theme="night"] #ingCmVeil{background:rgba(8,6,12,.62)}
+body[data-theme="night"] #ingCmCard{background:#201a2b;color:#d3c9e3;border-color:rgba(205,184,240,.11)}
+body[data-theme="night"] #ingCmCard .ing-cm-chip{background:rgba(183,156,230,.15);color:#b79ce6}
+body[data-theme="night"] #ingCmCard h2{color:#f6f1fd}
+body[data-theme="night"] #ingCmCard .ing-cm-sub{color:#b79ce6}
+body[data-theme="night"] #ingCmCard .ing-cm-small{color:#a99cc1}
+body[data-theme="night"] #ingCmCard button{border-color:#2c1956;background:linear-gradient(#7a56c8,#5b3aa1)}
+body[data-theme="night"] #ingCmMark{background:rgba(32,26,43,.94);color:#b79ce6;border-color:rgba(183,156,230,.3);box-shadow:0 1px 0 rgba(0,0,0,.5)}
+/* where the top bar has no room for it (a narrower window, longer words), the mark is not shown floating: the About panel names the copy */
+#ingCmMark[data-fit="0"]{display:none}
+#ingCmAbout{cursor:pointer}
+#ingCmAbout:focus-visible{outline:2px solid #6a3fb5;outline-offset:2px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){#ingCmCard button:hover,#ingCmCard button:active{transform:none}}
+</style>
+<script id="ing-committee-js">
+(function () {
+  'use strict';
+  var E = /*ING_COMMITTEE*/{};
+  window.ING_COMMITTEE = { copy: E.copy, kind: 'committee' };
+  var OK = 'ing_committee_terms_' + (E.copy || 'copy');
+  function fr() {
+    var l = '';
+    try { l = document.documentElement.getAttribute('lang') || ''; } catch (e) {}
+    if (!l) { try { l = navigator.language || ''; } catch (e) {} }
+    return /^fr\b/i.test(l);
+  }
+  function T(en, f) { return fr() ? f : en; }
+  function esc(t) { return String(t || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function accepted() { try { return !!localStorage.getItem(OK); } catch (e) { return false; } }
+  function doorOpen() {
+    var v = document.querySelector('.tg-veil');
+    if (!v) return false;
+    var r = v.getBoundingClientRect(), cs = getComputedStyle(v);
+    return cs.display !== 'none' && cs.visibility !== 'hidden' && r.width > 0 && r.height > 0;
+  }
+  function card(first) {
+    var old = document.getElementById('ingCmVeil'); if (old) old.remove();
+    var w = document.createElement('div'); w.id = 'ingCmVeil';
+    var who = E.owner ? esc(E.owner) : '';
+    w.innerHTML = '<div id="ingCmCard" role="dialog" aria-modal="true" aria-labelledby="ingCmH">'
+      + '<span class="ing-cm-chip">' + T('Before you begin', 'Avant de commencer') + '</span>'
+      + '<h2 id="ingCmH">' + T('An evaluation copy of Ingenium', 'Une copie d’évaluation d’Ingenium') + '</h2>'
+      + '<p class="ing-cm-sub">' + T('Lent to a committee for evaluation', 'Prêtée à un comité pour évaluation') + (E.copy ? ' · ' + esc(E.copy) : '') + '</p>'
+      + (who ? '<p>' + T('Ingenium is the sole original work of ', 'Ingenium est l’œuvre originale de ') + who + T(', who holds every right to it. © 2026 ', ', seul titulaire de tous les droits. © 2026 ') + who + T('. All rights reserved.', '. Tous droits réservés.') + '</p>' : '')
+      + '<p>' + T('This copy may be opened and tried by the panel it is lent to, for one purpose: to assess Ingenium. No other licence is granted.',
+                 'Cette copie peut être ouverte et essayée par le comité auquel elle est prêtée, dans un seul but : évaluer Ingenium. Aucune autre licence n’est accordée.') + '</p>'
+      + '<ul><li>' + T('Do not copy, share, publish or pass on this copy, or any part of it.', 'Ne copiez, ne partagez, ne publiez ni ne transmettez cette copie, ni aucune de ses parties.') + '</li>'
+      + '<li>' + T('Do not change it, take it apart, study its code to reuse it, or use it to make any other work.', 'Ne la modifiez pas, ne la démontez pas, n’étudiez pas son code pour le réutiliser, et ne vous en servez pas pour créer une autre œuvre.') + '</li>'
+      + '<li>' + T('The permission ends whenever the author says so.', 'L’autorisation prend fin dès que l’auteur le dit.') + '</li></ul>'
+      + '<p class="ing-cm-small">' + T('Whatever you write here stays on this device; nothing is sent anywhere. To keep your visit, export a backup in Memoria, under Back up and move. Copies are marked, so each can be traced to the one it was lent to.',
+                 'Ce que vous écrivez ici reste sur cet appareil ; rien n’est envoyé nulle part. Pour garder votre visite, exportez une sauvegarde dans Memoria, sous Sauvegarder et déplacer. Les copies sont marquées, si bien que chacune peut être rattachée à qui elle a été prêtée.') + '</p>'
+      + '<div class="ing-cm-keys"><button type="button">' + (first ? T('I understand', 'Je comprends') : T('Close', 'Fermer')) + '</button></div></div>';
+    (document.body || document.documentElement).appendChild(w);
+    var b = w.querySelector('button');
+    b.onclick = function () { if (first) { try { localStorage.setItem(OK, String(Date.now())); } catch (e) {} } w.remove(); mark(); };
+    w.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !first) w.remove(); });
+    try { b.focus(); } catch (e) {}
+  }
+  function mark() {
+    if (document.getElementById('ingCmMark') || !document.body) return;
+    var m = document.createElement('div'); m.id = 'ingCmMark'; m.setAttribute('role', 'button'); m.setAttribute('tabindex', '0');
+    m.textContent = T('Evaluation copy', 'Copie d’évaluation') + (E.copy ? ' · ' + E.copy : '');
+    m.title = T('The terms of this copy', 'Les conditions de cette copie');
+    m.onclick = function () { card(false); };
+    m.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card(false); } };
+    document.body.appendChild(m);
+    fit();
+  }
+  /* the mark floats only where it covers nothing: it must end before the first of the top bar's status chips */
+  function fit() {
+    var m = document.getElementById('ingCmMark'); if (!m) return;
+    m.setAttribute('data-fit', '1');
+    var ok = innerWidth >= 1000, r = m.getBoundingClientRect();
+    ['topChevron', 'statusPill'].forEach(function (id) { var c = document.getElementById(id); if (!c) return; var q = c.getBoundingClientRect(); if (q.width && q.left < r.right + 8 && q.right > r.left && q.top < r.bottom && q.bottom > r.top) ok = false; });
+    m.setAttribute('data-fit', ok ? '1' : '0');
+  }
+  /* the About panel names the copy on every window, in its own credit style; a press opens the terms again */
+  function about() {
+    var box = document.getElementById('modalBox'); if (!box) return;
+    var credit = box.querySelector('.ab-credit'); if (!credit || box.querySelector('#ingCmAbout')) return;
+    var l = document.createElement('div'); l.id = 'ingCmAbout'; l.className = 'ab-credit'; l.setAttribute('role', 'button'); l.setAttribute('tabindex', '0');
+    l.textContent = T('Evaluation copy', 'Copie d’évaluation') + (E.copy ? ' · ' + E.copy : '') + T(' · lent to a committee for evaluation', ' · prêtée à un comité pour évaluation');
+    l.onclick = function () { card(false); };
+    l.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card(false); } };
+    credit.parentNode.insertBefore(l, credit.nextSibling);
+  }
+  try { new MutationObserver(function () { about(); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
+  window.addEventListener('resize', fit);
+  setInterval(fit, 1500);
+  function step() {
+    if (!document.body) return setTimeout(step, 300);
+    if (accepted()) { mark(); return; }
+    if (doorOpen()) return setTimeout(step, 400);
+    card(true);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(step, 600); });
+  else setTimeout(step, 600);
+})();
+</script>

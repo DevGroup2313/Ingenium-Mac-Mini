@@ -281,6 +281,11 @@ function help(){var P=W.IngHelp&&IngHelp.pages;if(!P||typeof P!=="object")return
 
 /* ================= 5. the Guide: what is new, Folders, the Career Studio, the models ================= */
 var NEW=[
+  ["9.12", "Your pages, in Settings under Ownership, are now grouped in three tiers named after the places of learning: Scriptorium, your study (Vesta, Memoria and Schedae); Bibliotheca, your reading (Lector, Ingenia and Concordia); and Museion, everything to make and keep (Adamas, Fabrica, Opes, Vocatio and Custodia). Nothing is sold: every page stays open.", "fabrica"],
+  ["9.12", "Selling these pages, in Settings under Ownership, now shows in your own copy with no owner key while nothing is sold. There you name each tier, write its line, choose where each page opens (Free or a tier) and set the prices.", "master"],
+  ["9.12", "Tabula, Abacus and Imago: the pale band that flashed at the foot of Tabula's page while you typed is gone, and their bars, panels and words now follow Night as the rest of Ingenium does, every word easy to read by Day and by Night.","fabrica"],
+  ["9.12", "Your apps in the library are brought up to their newest builds: Carpe Diem 1122 and its Public sample, The Forge 676 and its demonstration, Clavis 222 and Phaistos 4.12.","master"],
+  ["9.12", "Ingenium Full, Gift and Demo are now made for every device: for Macs with Apple silicon and with Intel, for iPhone and iPad, and for Fire tablets, as they are for Windows.","master"],
   ["9.11", "Lector's head now stands before Ephesus, made in 3D: the Library of Celsus at the foot of Curetes Street, by Day under a real photographed sky and by Night under the moon. Its words read clearly by Day and by Night."],
   ["9.11", "Lector's instrument: seven designs in gold to choose from in the head's corner (the reading glass, the lectern, the inkwell and the quill, the cipher disc, the treasure binding, the reading dial and the scroll movement). Pressed, it says the step the reading is at."],
   ["9.10", "Mentes's head now stands before Alexandria, made in 3D: the Library on its quay and the Pharos across the harbour, by Day under a real photographed sky and by Night under the moon. Its turret is now in gold."],
@@ -1106,6 +1111,7 @@ var NEW=[
   ["6.9.7","The Career Studio's People, and Today: one step at a time.","career"],
   ["6.9.2","An optional sign-in, with your data sealed on this device."],
   ["6.9.1","A longer memory: more of each conversation kept in view."]];
+/* 9.12: the five apps ride where Fabrica does (the master and full editions), so a line about them is tagged "fabrica" */
 /* x[2]: "career" where the Career Studio is, "nocareer" where it is not (the same news in the words of an edition without it), "fabrica" where
    Fabrica is (6.33), "nofabrica" where it is not (7.50, as "nocareer"), "master" in the master edition alone */
 /* 7.46: in another person's profile (the full edition, R331) no line names her apps, as the full edition's page carries none

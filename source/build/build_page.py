@@ -2240,6 +2240,21 @@ for _name in (("tabula", "abacus", "slides", "scriba", "fontes") if editions.car
     _sip = _ilu.spec_from_file_location("safe_import_patch", os.path.join(HERE, "apps", "safe_import_patch.py"))
     _sipm = _ilu.module_from_spec(_sip); _sip.loader.exec_module(_sipm)
     _html = _sipm.patch(_name, _html)
+    # 9.12 (31 December 2026): the rooms brought up to standard (apps/rooms_std.py and apps/tabfix.py, Ingenium's own copies of Carpe Diem
+    # 1122's fixes). Her words (30 December 2026): "There is white chunk or light grey almost white section area that flashes at the bottom
+    # of Tabula's page when I am typing on the paper inside of the page ... I want the same done for Abacus, Imago, Scriba and Fontes."
+    # Tabula's real pages height is held at once (no pale band at the foot of the page while typing); by Night Tabula's status bar,
+    # Imago's ribbon, tabs, boxes and dividers, Abacus's formula examples and sheet tab; faint Day labels; a room in its own window keeps
+    # Night. Ingenium's Scriba and Fontes passed every check and are not changed.
+    if _name in ("tabula", "abacus", "slides"):
+        import importlib.util as _ilu
+        if os.path.join(HERE, "apps") not in sys.path:
+            sys.path.insert(0, os.path.join(HERE, "apps"))
+        _rs = _ilu.spec_from_file_location("rooms_std", os.path.join(HERE, "apps", "rooms_std.py"))
+        _rsm = _ilu.module_from_spec(_rs); _rs.loader.exec_module(_rsm)
+        _html, _rnotes = _rsm.PATCH["imago" if _name == "slides" else _name](_html)
+        if len(_rnotes) != {"tabula": 4, "abacus": 2, "slides": 2}[_name]:
+            sys.exit(_name + ": the rooms' standard was not applied whole: " + "; ".join(_rnotes))
     _apps += '<script type="text/plain" id="ing-app-' + _name + '">' + _b64.b64encode(_html.encode("utf-8")).decode("ascii") + '</script>\n'
 # ---- R120 (17 October 2026): The Forge and Inkwell, carried inside the page (apps/builtin, from apps/update_builtin.py);
 #      each is checked here against its own size and fingerprint before it rides along ----
