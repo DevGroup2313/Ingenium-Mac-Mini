@@ -45,6 +45,10 @@ def mat_slope():
     mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = "RGBA"; nt.links.new(f, mx.inputs[0]); nt.links.new(g1.outputs[0], mx.inputs[6]); nt.links.new(g2.outputs[0], mx.inputs[7])
     hs = nt.nodes.new("ShaderNodeHueSaturation"); hs.inputs["Saturation"].default_value = 0.85; hs.inputs["Value"].default_value = 0.95; nt.links.new(mx.outputs[2], hs.inputs["Color"])
     tone = L.mix_rgb(nt, hs.outputs[0], (envf('GRR', '0.62'), envf('GRG', '0.86'), envf('GRB', '0.46'), 1.0))
+    pz = nt.nodes.new("ShaderNodeTexNoise"); pz.inputs["Scale"].default_value = 0.045; pz.inputs["Detail"].default_value = 3.0
+    nt.links.new(L.wpos(nt, 1.0), pz.inputs["Vector"]); pk = L.maprange(nt, pz.outputs["Fac"], 0.35, 0.68, 0.80, 1.12)
+    pc = nt.nodes.new("ShaderNodeCombineColor"); nt.links.new(pk, pc.inputs[0]); nt.links.new(pk, pc.inputs[1]); nt.links.new(pk, pc.inputs[2])
+    tone = L.mix_rgb(nt, tone, pc.outputs[0])
     nt.links.new(tone, b.inputs["Base Color"]); b.inputs["Roughness"].default_value = 0.95
     n = L.boxtex(nt, f"{PH}/aerial_grass_rock_nor.jpg", v, nc=True); nm = nt.nodes.new("ShaderNodeNormalMap"); nm.inputs["Strength"].default_value = 0.8
     nt.links.new(n.outputs[0], nm.inputs["Color"]); nt.links.new(nm.outputs[0], b.inputs["Normal"]); M["slope"] = m
@@ -124,7 +128,7 @@ def far_range():
         ring = []
         for i in range(181):
             x = -4200.0 + 8400.0 * i / 180.0
-            z = hmax * (0.35 + 0.65 * fbm(x / 900.0 + j * 7.1, 3.3 + j, 4)) * (0.6 + 0.4 * math.cos(x / 4200.0))
+            z = hmax * (0.35 + 0.65 * fbm(x / 900.0 + j * 7.1, 3.3 + j, 4) + 0.12 * (1.0 - abs(2.0 * fbm(x / 210.0 + j, 9.1, 3) - 1.0))) * (0.6 + 0.4 * math.cos(x / 4200.0))
             z *= 0.2 + 0.8 * smoothstep(-1300.0, 250.0, x)        # low on the left: open sky stands behind the words
             ring.append((bm.verts.new((x, y + 60.0, z)), bm.verts.new((x, y, -40.0))))
         for i in range(180):
@@ -204,7 +208,23 @@ for _ in range(30000):
         n += 1
     if n >= int(envf("TREES", "1700")):
         break
-tick("trees %d" % n)
+BUSH = coll_of("bush", L.load_model("searsia_burchellii", ["searsia_burchellii_medium_LOD1", "searsia_burchellii_small_LOD1", "searsia_burchellii_large_LOD2"], HIDE))
+_bush = []
+for _ in range(900):
+    x = R.uniform(-330.0, 330.0); d = R.uniform(0.6, 9.0); y = front(x) + d
+    if abs(x - XT) < QW + 1.0 and y < YT + 6.0:
+        continue
+    if behind_words(x, y, land_z(x, y), 0.5) and R.random() < 0.75:
+        continue                                            # the lawn behind the words stays mostly open
+    _bush.append(((x, y, land_z(x, y) - 0.1), (0, 0, R.uniform(0, 6.28)), (R.uniform(1.0, 2.1),) * 3, R.randrange(3)))
+L.instancer("inst_bush", _bush, BUSH, COLL, coll_mode=True)
+for k in range(70):                                         # stones at the water's edge
+    x = R.uniform(-320.0, 320.0)
+    if abs(x - XT) < QW + 2.0:
+        continue
+    y = front(x) + R.uniform(-1.5, 1.2); s_ = R.uniform(0.35, 1.3)
+    blob("cliff", (x, y, -0.15 + s_ * 0.25), (s_ * R.uniform(1.0, 1.6), s_ * R.uniform(0.8, 1.2), s_ * R.uniform(0.45, 0.8)), sub=1, jitter=0.3, smooth=True)
+tick("trees %d, bushes %d" % (n, len(_bush)))
 
 # ------------------------------------------------------------------ by Night: the hearth's fire inside, torches at the foot of the steps
 if NIGHT:
@@ -246,7 +266,7 @@ else:             # and by Night the Solitude moonlit sky (Poly Haven, CC0), tur
     #               behind the eye, lighting the temple, so no blurred moon is ever seen
     world = world_photo(os.path.join(SKIES, "solitude_night_sky.jpg"), envf("NIGHTAZ", "297"), envf("NIGHTDE", "0"), envf("NIGHTSKY", "0.22"))
 sun = bpy.data.lights.new("sun", "SUN"); so = bpy.data.objects.new("sun", sun); COLL.objects.link(so)
-TH_, EL = math.radians(envf("SUNTURN", "212" if not NIGHT else "252")), math.radians(envf("SUNEL", "29" if not NIGHT else "27"))
+TH_, EL = math.radians(envf("SUNTURN", "212" if not NIGHT else "252")), math.radians(envf("SUNEL", "23" if not NIGHT else "27"))
 sv = Vector((math.sin(TH_) * math.cos(EL), math.cos(TH_) * math.cos(EL), math.sin(EL)))
 if not NIGHT:
     sun.energy = envf("SUNSTR", "4.2"); sun.angle = math.radians(0.6); sun.color = (1.0, 0.90, 0.78)
@@ -284,7 +304,7 @@ cy_.transparent_max_bounces = 16; cy_.light_sampling_threshold = 0.01
 SC.render.film_transparent = False
 SC.view_settings.view_transform = "AgX"
 try:
-    SC.view_settings.look = os.environ.get("LOOK", "AgX - Base Contrast")
+    SC.view_settings.look = os.environ.get("LOOK", "AgX - Medium High Contrast")
 except TypeError as e:
     print("LOOK NOT FOUND", e)
 SC.view_settings.exposure = envf("EXPO", "0.0" if not NIGHT else "0.5")

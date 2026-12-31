@@ -44,6 +44,10 @@ km = (np.clip(mist_m, 0, 1) ** 1.2 * HK * land_m)[..., None]
 water = im * (1 - km) + haze * km
 wm = (1.0 - land_m)[..., None]
 water = water * (1 - wm) + soften(water) * wm
+# crisp: the land (not the sky) sharpened a little, as the other heads' pictures are, so its grain reads at the card's size
+sharp = np.asarray(Image.fromarray((np.clip(direct, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.UnsharpMask(radius=1.3, percent=70, threshold=2))).astype(np.float32) / 255.0
+lm = np.asarray(Image.fromarray((land * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.0))).astype(np.float32)[..., None] / 255.0
+direct = direct * (1 - lm) + sharp * lm
 L = lake[..., None]
 out = direct * (1 - L) + water * L
 Image.fromarray((np.clip(out, 0, 1) * 255 + 0.5).astype(np.uint8)).save(base + ".png")
