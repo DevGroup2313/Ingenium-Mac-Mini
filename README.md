@@ -26,6 +26,17 @@ Open Anyway). MACOS_IF_BLOCKED.txt has the details.
 [Every file of the newest build](https://github.com/DevGroup2313/Ingenium-Mac-Mini/releases/tag/latest) is on its page, with a copy
 for a Mac without internet (about 1 GB, with about 3 GB free to unpack it).
 
+### The Full, Gift and Demo editions
+
+Each edition is a Mac app of its own, on the same Releases page, made from the same build. Each
+downloads its models the first time it opens. Install it as above.
+
+| Edition | Macs with Apple silicon | Intel Macs |
+| --- | --- | --- |
+| **Ingenium Full**, the full edition: Ingenium itself, so it replaces the master edition in place and keeps its work | [Apple silicon](https://github.com/DevGroup2313/Ingenium-Mac-Mini/releases/download/latest/Ingenium-Full-Mac-Apple-Silicon.zip) | [Intel](https://github.com/DevGroup2313/Ingenium-Mac-Mini/releases/download/latest/Ingenium-Full-Mac-Intel.zip) |
+| **Ingenium Gift**, the edition for friends and family: an app of its own (IngeniumGift), with its own data | [Apple silicon](https://github.com/DevGroup2313/Ingenium-Mac-Mini/releases/download/latest/Ingenium-Gift-Mac-Apple-Silicon.zip) | [Intel](https://github.com/DevGroup2313/Ingenium-Mac-Mini/releases/download/latest/Ingenium-Gift-Mac-Intel.zip) |
+| **Ingenium Demo**, the demonstration edition: an app of its own (IngeniumDemo), with its own data | [Apple silicon](https://github.com/DevGroup2313/Ingenium-Mac-Mini/releases/download/latest/Ingenium-Demo-Mac-Apple-Silicon.zip) | [Intel](https://github.com/DevGroup2313/Ingenium-Mac-Mini/releases/download/latest/Ingenium-Demo-Mac-Intel.zip) |
+
 **If the download or the unzipping fails:** Archive Utility's "Error 640" is
 macOS's code for "There isn't enough space", and a download that stops
 partway in every browser can have the same cause. See what is free in System
