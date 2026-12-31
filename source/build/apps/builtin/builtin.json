@@ -22,12 +22,12 @@
  "inkwell": {
   "key": "inkwell",
   "title": "Inkwell",
-  "version": "7.56",
+  "version": "7.57",
   "build": "",
-  "date": "2026-12-27",
-  "size": 4378963,
-  "sha256": "c7a9b683177115ee150b2484172100cfcbde7cb6501a4e1811c7f6ef471fbce1",
-  "name": "Inkwell.html"
+  "date": "2026-12-31",
+  "size": 4380458,
+  "sha256": "1c5b6829e5db499446dab03d663f25da1153004d93e74610d1f187b11db84c2b",
+  "name": "Inkwell_757.html"
  },
  "lakay": {
   "key": "lakay",
@@ -54,12 +54,12 @@
  "phaistos": {
   "key": "phaistos",
   "title": "Phaistos",
-  "version": "4.12",
+  "version": "4.13",
   "build": "",
   "date": "2026-12-31",
   "color": "#a8843e",
-  "size": 189505820,
-  "sha256": "e3ffb929305e3a9e83c7ba4dc503f169348b1f92db41f2bf63ba8b51e3ab1286",
+  "size": 189527175,
+  "sha256": "064f9c712e95f5ae45609357ee09311e0e79e2477f12d455f946090ab6da3361",
   "name": "phaistos.html"
  },
  "nexus": {

@@ -108,7 +108,7 @@ haze = sky[np.clip(int(H * 0.8), 0, H - 1)][None, :, :] * 0.9
 mist = np.asarray(Image.open(mistp)).astype(np.float32); mist = mist / (65535.0 if mist.max() > 255 else 255.0)
 if mist.ndim == 3:
     mist = mist[..., 0]
-k = np.clip(mist, 0, 1)[..., None] ** 1.2 * 0.42
+k = np.clip(mist, 0, 1)[..., None] ** 1.2 * float(os.environ.get("HAZEK", "0.42"))     # the haze's strength (HAZEK; 0.42 as before)
 rgb = im[..., :3] * (1 - k) + haze * k
 a = im[..., 3:4]
 res = rgb * a + sky * (1 - a)
