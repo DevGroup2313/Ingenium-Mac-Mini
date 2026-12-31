@@ -122,14 +122,44 @@ print("valley_falls.py: the middle film's old holes filled along its slant (%d p
 mean = ((FMf / 255.0) ** 2).mean(0)
 centre = ndi.uniform_filter1d((mean * cols[None, :]).sum(1) / np.maximum(mean.sum(1), 1e-6), 15)
 q = (rowsF + 0.5) / thM
-yf = np.clip(q ** P * thM - 0.5, 0, thM - 1)
+# her words (31 December 2026), of the pair's tops: "they look really fake like they are just coming out of nowhere". The film's first rows
+# are its narrowest and thinnest; the fall here begins Q0 of the way down its film, where the water is already broad and streaked, and the
+# cliff's edge cuts it there: the water arrives over the brink whole
+Q0 = float(os.environ.get("Q0", "0.24"))
+yf = np.clip((Q0 + (1.0 - Q0) * q ** P) * thM - 0.5, 0, thM - 1)
 s_w = 1.0 + WIDEN * np.clip(1.0 - q / WIDEN_TO, 0.0, 1.0) ** 2
+# her words (31 December 2026), of the fall before: "the small, narrow and really slim start of the waterfall and then its just thick and
+# wider and luscious ... a weird transition"; and of this pair's tops: "they look really fake like they are just coming out of nowhere".
+# So the fall's width is measured row by row in its film, and its first part is drawn wider, from LIPW of its body's width at the lip to
+# its own width LIPQ of the way down: the water arrives over the brink as a broad ribbon, then falls and spreads as filmed
+LIPW, LIPQ = float(os.environ.get("LIPW", "0")), float(os.environ.get("LIPQ", "0.38"))
+if LIPW > 0:
+    wsum = np.maximum(mean.sum(1), 1e-6)
+    wid = 2.0 * np.sqrt(np.maximum((mean * (cols[None, :] - centre[:, None]) ** 2).sum(1) / wsum, 1.0))
+    wid = ndi.gaussian_filter1d(wid, 6.0, mode="nearest")
+    w_at = np.interp(yf, rowsF, wid)                                              # the film's width at each new row
+    body = float(np.median(w_at[(q > LIPQ) & (q < 0.7)]))
+    t_ = np.clip(q / LIPQ, 0.0, 1.0); t_ = t_ * t_ * (3.0 - 2.0 * t_)
+    tgt = (LIPW * body) * (1.0 - t_) + w_at[np.argmin(np.abs(q - LIPQ))] * t_
+    s_w = np.maximum(s_w, np.clip(tgt / np.maximum(w_at, 1.0), 1.0, 5.0) * (q < LIPQ) + 1.0 * (q >= LIPQ))
+    print("valley_falls.py: the fall's lip as wide as %.0f%% of its body (it was %.0f%%), back to its own width %.0f%% of the way down"
+          % (LIPW * 100, 100.0 * w_at[1] / max(body, 1.0), LIPQ * 100))
 cy = np.interp(yf, rowsF, centre)
 XX = cy[:, None] + (cols[None, :] - cy[:, None]) / s_w[:, None]
 YY = np.repeat(yf[:, None], twM, axis=1)
 topin = np.clip(q / TOPIN, 0.0, 1.0) ** 0.7 if TOPIN > 0 else np.ones_like(q)
 FMr = np.stack([ndi.map_coordinates(FMf[k], [YY, XX], order=1, mode="constant", cval=0.0) * topin[:, None] for k in range(nM)])
-dq0 = P * (0.02 ** (P - 1.0))
+# the brink. Her words (31 December 2026), of the pair pouring from the cliff's edge: "they look really fake like they are just coming out of
+# nowhere ... I like the way the water looks and move but the top looks bad". Water at a lip is a dense ribbon before it breaks into spray:
+# over the fall's first part (LIP_T of its height) its core is made denser, toward whole at the lip; its soft edges are left as they are
+LIP, LIP_T = float(os.environ.get("LIP", "0.3")), float(os.environ.get("LIP_T", "0.12"))
+if LIP > 0:
+    wl = LIP * np.clip(1.0 - q / LIP_T, 0.0, 1.0) ** 1.5
+    a_ = FMr / 255.0
+    core = np.clip((a_ - 0.12) / 0.38, 0.0, 1.0)
+    FMr = np.clip((a_ + wl[None, :, None] * core * (1.0 - a_)) * 255.0, 0.0, 255.0)
+    print("valley_falls.py: the brink made dense, %.0f%% toward whole at the lip, over its first %.0f%%" % (LIP * 100, LIP_T * 100))
+dq0 = (1.0 - Q0) * P * (0.02 ** (P - 1.0))
 v_m = [round(cm["v"][0] * (1.0 + WIDEN), 3), round(cm["v"][1] / min(dq0, 4.0), 3), round(cm["v"][2], 3), round(cm["v"][3] / P, 3)]
 LIP_X = float(cy[2] / twM)                                                       # where the water leaves its lip, across the frame
 print("valley_falls.py: the middle fall's frames drawn again (rows ** %.2f, its lip %.0f%% wider), its flow %s (it was %s); its lip at %.2f across" % (P, WIDEN * 100, v_m, cm["v"], LIP_X))
@@ -252,6 +282,13 @@ for c in cuts[:2]:
     band &= np.repeat(np.convolve(rows_br, np.ones(17), "same")[:, None] > 0, band.shape[1], axis=1)
     rail_gaps[y0:y1, x0:x1] |= band
     blue[y0:y1, x0:x1] = np.maximum(blue[y0:y1, x0:x1], (front | band).astype(np.float32))
+    # what stands up from the cliff's edge over a fall's top (a tree, a rock): drawn in front of the water, so the water starts at the edge
+    # itself and is never laid over a tree on the skyline
+    lc = land_cov[y0:y1, x0:x1]
+    sky_row = np.where(lc.any(0), lc.argmax(0), lc.shape[0]).astype(np.float32)
+    ridge = ndi.minimum_filter1d(ndi.maximum_filter1d(sky_row, 17), 17)
+    tops = lc & (np.arange(lc.shape[0])[:, None] < ridge[None, :] - 1)
+    blue[y0:y1, x0:x1] = np.maximum(blue[y0:y1, x0:x1], tops.astype(np.float32))
 blue = np.asarray(Image.fromarray((blue * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.7))).astype(np.float32) / 255.0
 mask[..., 2] = np.clip(blue * 255 + 0.5, 0, 255).astype(np.uint8)
 print("valley_falls.py: the mask's blue marks %d points in front of the middle pair (%d of them the railing's band)" % (int((blue > 0.5).sum()), int(rail_gaps.sum())))
