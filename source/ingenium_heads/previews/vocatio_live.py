@@ -24,6 +24,8 @@ css290 = re.sub(r"@media \(max-width:(1180|980|760)px\)\{[^\n]*\n", "", css290)
 js290 = r290[r290.index("<script>") + 8:r290.rindex("</script>")]
 land = open(LAND, encoding="utf-8").read()
 css_land = land[land.index(">") + 1:land.index("</style>")] if "<style" in land else ""
+# the module's rule for wide windows (the compass at the card's right) holds at every size here: the card is drawn at the desk's size
+css_land = re.sub(r"@media \(min-width:1181px\)\{(.*?\})\}", r"\1", css_land, flags=re.S)
 
 # the page's own Cormorant (its subsets, as the page carries them)
 pg = open(PAGE, encoding="utf-8", errors="replace").read()
@@ -45,7 +47,7 @@ SEAL_D, SEAL_N = b64(os.path.join(SEALS, "seal_day.png")), b64(os.path.join(SEAL
 
 html = r"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vocatio's compass: the instruments' gold, live (a preview)</title>
+<title>Vocatio's head card: the road ahead and the compass in the instruments' gold, live (a preview)</title>
 <script>(function(){var h=location.hash,f=(h.match(/finish=(\w+)/)||[])[1],t=(h.match(/theme=(\w+)/)||[])[1];window.ING_VC_FINISH=f||"ivory";window.__pvTheme=t==="night"?"night":"day";})();</script>
 <style>
 """ + ff + r"""
@@ -86,10 +88,12 @@ body[data-theme="night"] .keys button[aria-pressed="true"]{background:linear-gra
 <body data-theme="day">
 <script>document.body.setAttribute("data-theme",window.__pvTheme);</script>
 <div class="wrap">
-  <div class="top"><h1>Vocatio's head card, live: the compass in the instruments' own gold</h1>
-  <p>This is the app's own compass, running as it does in Ingenium: it sways, leans toward your pointer, and turns when you press a stage's
-  medallion. Its gold is the gold of the other instruments, the shade you chose. The switches below show where the gold can go, so that it is
-  lighter and alternates with the compass's other colours. The profile shows an invented person.</p></div>
+  <div class="top"><h1>Vocatio's head card, live: the road ahead, and the compass in the instruments' own gold</h1>
+  <p>A new landscape for Vocatio, the compass of your path: you stand on a gravel road at a crossroads, a wooden signpost pointing three ways,
+  and the road runs on between cypresses, through fields and olive groves, past farmhouses, to a town of learning on its hill, its domed hall
+  and bell tower inside its walls. By Day under a real photographed sky; by Night under the moon, the town's windows and the road's lanterns
+  lit. The compass is the app's own, running as in Ingenium (it sways, leans toward your pointer, and turns when you press a stage), in the
+  gold you chose; the switches show where that gold can go. The profile shows an invented person.</p></div>
   <div class="stagebox" id="stagebox"><div class="stage" id="stage">
     <main id="main">
       <div id="page-career" class="section active"><div id="cs"><div class="c-head"><p>Your profile, the posts, programmes and grants you are weighing, and what you send. Everything stays on this device.</p></div>
