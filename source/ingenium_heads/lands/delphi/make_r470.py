@@ -24,7 +24,9 @@ WORDS = [".skh-eyebrow", ".skh-eyebrow *", ".skh-title", ".skh-title *", ".skh-l
          ".skh-hint", ".skh-hint *", ".skh-label", ".skh-label *"]
 INK = [".skh-title", ".skh-title *", ".skh-lede", ".skh-lede *", ".skh-says", ".skh-says *", ".skh-hint", ".skh-hint *", ".skh-label", ".skh-label *"]
 EYE = [".skh-eyebrow", ".skh-eyebrow *"]
-HALO_D = "0 0 1px #fff,0 0 2px #fff,0 0 3px #fff,0 0 5px #fff,0 0 9px rgba(255,255,255,.95),0 0 16px rgba(255,255,255,.8),0 0 24px rgba(255,255,255,.5)"
+# her words (31 December 2026): "The text on the 3D header card looks hard to read on Day mode and the text looks really intense and harsh
+# in an unpleasant way": so by Day the halo is soft and light (it was seven white layers), and the words keep their usual weight
+HALO_D = "0 0 1px rgba(255,255,255,.85),0 0 3px rgba(255,255,255,.6),0 0 8px rgba(255,255,255,.42),0 0 16px rgba(255,255,255,.26)"
 HALO_N = "0 0 1px rgb(10,6,22),0 0 2px rgb(10,6,22),0 0 4px rgb(10,6,22),0 0 8px rgba(10,6,22,.95),0 0 14px rgba(10,6,22,.85),0 0 22px rgba(10,6,22,.55)"
 
 head = """/* ============ R470 · VOCATIO BEFORE DELPHI, ITS COMPASS IN GOLD (Ingenium 9.14, 31 December 2026) ============
@@ -51,9 +53,8 @@ css = (head
        + D + "::before," + D + "::after{background:none !important;box-shadow:none !important}\n"
        + "@media (min-width:1181px){" + D + " .skh-obj{right:0 !important}}\n"
        + sel(D, WORDS) + "{text-shadow:" + HALO_D + " !important}\n"
-       + sel(D, INK) + "{color:rgb(28,20,40) !important}\n"
+       + sel(D, INK) + "{color:rgb(30,22,44) !important}\n"
        + sel(D, EYE) + "{color:rgb(48,38,64) !important}\n"
-       + sel(D, [".skh-lede", ".skh-says"]) + "{font-weight:500 !important}\n"
        + sel(N, WORDS) + "{text-shadow:" + HALO_N + " !important}\n"
        + sel(N, [".skh-title", ".skh-title *"]) + "{color:rgb(244,238,252) !important}\n"
        + sel(N, [".skh-lede", ".skh-lede *", ".skh-says", ".skh-says *", ".skh-hint", ".skh-hint *", ".skh-label", ".skh-label *"]) + "{color:rgb(228,220,242) !important}\n"

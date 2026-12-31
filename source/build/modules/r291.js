@@ -55,11 +55,16 @@ var Stones=(function(){
   function sub(a,b){return [a[0]-b[0],a[1]-b[1],a[2]-b[2]];}function dot(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];}
   function nrm(a){var l=Math.sqrt(dot(a,a))||1;return [a[0]/l,a[1]/l,a[2]/l];}function crs(a,b){return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];}
   var CF=nrm(sub(TG,CP)),CR=nrm(crs(CF,[0,1,0])),CU=crs(CR,CF),TAN=Math.tan(FOV/2);
+  /* 9.14: the picture behind the stones (modules/r471.js) is read by direction against the eye as it stands before the card moves it */
+  var CF0=CF.slice(),CR0=CR.slice(),CU0=CU.slice(),PIC=null;
   /* the path: x, z, the stone's half length, half width, half height, its turn; each rests with its centre a half height above the water */
   var S=[[-0.50,1.62,0.35,0.265,0.118,0.35],[0.02,0.36,0.33,0.25,0.112,-0.25],[0.52,-0.96,0.32,0.24,0.108,0.55],[0.94,-2.34,0.31,0.235,0.105,-0.1],[1.24,-3.75,0.30,0.23,0.102,0.4]],REST=0.5;
   var VS="attribute vec2 p;varying vec2 v;void main(){v=p*0.5+0.5;gl_Position=vec4(p,0.0,1.0);}";
   var FS=["precision highp float;varying vec2 v;",
   "uniform float uT,uN,uAsp,uTan,uOx;uniform vec3 uCP;uniform mat3 uCM;uniform vec4 uS[5];uniform vec4 uS2[5];uniform vec4 uRp[6];uniform vec4 uSw;uniform vec4 uGl;uniform float uCur,uOver;",
+  "uniform sampler2D tP,tM;uniform float uPic;uniform vec3 uPA,uPB,uPC,uSkyC;uniform vec4 uPR;",
+  "vec2 pUV(vec3 d){float z=max(dot(d,uPC),1e-4);return clamp(vec2((dot(d,uPA)/z-uPR.x)*uPR.z,(dot(d,uPB)/z-uPR.y)*uPR.w),vec2(0.0005),vec2(0.9995));}",
+  "vec3 untm(vec3 c){c=clamp(c,0.0,0.994);return -log(1.0-c)/mix(1.75,1.38,uN);}",
   "float h1(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}",
   "float vn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);",
   "  return mix(mix(mix(h1(i),h1(i+vec3(1,0,0)),f.x),mix(h1(i+vec3(0,1,0)),h1(i+vec3(1,1,0)),f.x),f.y),mix(mix(h1(i+vec3(0,0,1)),h1(i+vec3(1,0,1)),f.x),mix(h1(i+vec3(0,1,1)),h1(i+vec3(1,1,1)),f.x),f.y),f.z);}",
@@ -103,6 +108,7 @@ var Stones=(function(){
   "  vec3 nl=pu/R;nW=normalize(rW(nl,b.z));return t;}",
   "float hitStones(vec3 ro,vec3 rd,out vec3 n,out vec3 pl,out float id){float tb=1e9;id=-1.0;n=vec3(0.0,1.0,0.0);pl=vec3(0.0);",
   "  for(int i=0;i<5;i++){vec3 nn,pp;float t=hitS(ro,rd,uS[i],uS2[i],nn,pp);if(t<tb){vec3 pw=ro+rd*t;if(pw.y>-0.02){tb=t;n=nn;pl=pp;id=float(i);}}}return tb;}",
+  "vec3 envR(vec3 r){if(uPic<0.5)return sky(r);vec3 q=normalize(vec3(r.x,max(r.y,0.02),r.z));return mix(uSkyC,untm(texture2D(tP,pUV(q)).rgb),smoothstep(0.12,0.45,dot(q,uPC)));}",
   "vec3 shadeStone(vec3 p,vec3 n,vec3 pl,float id,vec3 rd,float refl){",
   "  float g=vn(pl*9.0+id*7.0)*0.6+vn(pl*23.0+id*3.0)*0.4;n=normalize(n+(vec3(vn(pl*6.0+1.0),vn(pl*6.0+2.0),vn(pl*6.0+3.0))-0.5)*0.22);",
   "  float k=id<uCur-0.5?0.0:(abs(id-uCur)<0.5?1.0:2.0);",
@@ -114,7 +120,7 @@ var Stones=(function(){
   "  vec3 L=normalize(vec3(-0.5,0.62,0.35));float di=max(dot(n,L),0.0);vec3 amb=mix(vec3(0.42,0.40,0.52),vec3(0.16,0.12,0.30),uN);float ao=0.50+0.50*smoothstep(-0.65,0.45,n.y);",
   "  vec3 c=al*(amb+di*mix(vec3(1.0,0.98,0.96)*1.02,vec3(0.86,0.70,1.0)*0.95,uN))*ao;float rim=pow(1.0-max(dot(-rd,n),0.0),3.0);c+=mix(vec3(0.95,0.92,1.0)*0.22,vec3(0.70,0.42,1.0)*0.55,uN)*rim*smoothstep(-0.2,0.6,n.y);",
   "  vec3 r=reflect(rd,n);float fz=0.04+0.96*pow(1.0-max(dot(-rd,n),0.0),5.0);float gl=mix(0.45,0.95,wet);",
-  "  c+=sky(r)*fz*gl*1.3+pow(max(dot(r,L),0.0),mix(40.0,110.0,wet))*mix(0.45,0.85,wet)*mix(vec3(1.0),vec3(0.88,0.80,1.0),uN);",
+  "  c+=envR(r)*fz*gl*1.3+pow(max(dot(r,L),0.0),mix(40.0,110.0,wet))*mix(0.45,0.85,wet)*mix(vec3(1.0),vec3(0.88,0.80,1.0),uN);",
   "  if(k>0.5&&k<1.5){c+=mix(vec3(0.10,0.09,0.14),vec3(0.20,0.15,0.34),uN)*pow(1.0-max(dot(-rd,n),0.0),2.0)*1.4;}",
   "  return c*refl;}",
   /* the water's surface: a slow swell, the lapping round each stone, and the rings */
@@ -129,25 +135,26 @@ var Stones=(function(){
   "vec3 tm(vec3 c){return 1.0-exp(-c*mix(1.75,1.38,uN));}",
   "void main(){vec2 sp=(v*2.0-1.0)*vec2(uAsp,1.0)*uTan+vec2(uOx,0.0);vec3 rd=normalize(uCM*vec3(sp,-1.0)),ro=uCP;",
   "  vec3 n,pl;float id;float ts=hitStones(ro,rd,n,pl,id);float tw=rd.y<0.0?-ro.y/rd.y:1e9;vec3 col;float a=1.0;",
-  "  if(ts<tw){vec3 p=ro+rd*ts;col=shadeStone(p,n,pl,id,rd,1.0);float dist=ts;col=mix(col,mistC(),mist(p)*mix(0.03,0.16,smoothstep(1.0,5.0,dist)));col=mix(col,fogC(),1.0-exp(-max(0.0,dist-5.0)*0.10));}",
-  "  else if(tw<1e8){vec3 p=ro+rd*tw;float e=0.012;float hx=wh(p.xz+vec2(e,0.0))-wh(p.xz-vec2(e,0.0)),hz=wh(p.xz+vec2(0.0,e))-wh(p.xz-vec2(0.0,e));",
+  "  vec2 pq=pUV(rd);vec3 PC=uPic>0.5?untm(texture2D(tP,pq).rgb):vec3(0.0);float PL=uPic>0.5?texture2D(tM,pq).r:0.0;",
+  "  if(ts<tw){vec3 p=ro+rd*ts;col=shadeStone(p,n,pl,id,rd,1.0);float dist=ts;col=mix(col,mistC(),mist(p)*mix(0.03,0.16,smoothstep(1.0,5.0,dist)));col=mix(col,fogC(),(1.0-uPic)*(1.0-exp(-max(0.0,dist-5.0)*0.10)));}",
+  "  else if(tw<1e8&&PL<0.995){vec3 p=ro+rd*tw;float e=0.012;float hx=wh(p.xz+vec2(e,0.0))-wh(p.xz-vec2(e,0.0)),hz=wh(p.xz+vec2(0.0,e))-wh(p.xz-vec2(0.0,e));",
   "    vec3 wn=normalize(vec3(-hx/(2.0*e),1.0,-hz/(2.0*e)));vec3 r=reflect(rd,wn);",
-  "    vec3 n2,pl2;float id2;float t2=hitStones(p+wn*0.002,r,n2,pl2,id2);vec3 rc=t2<1e8?shadeStone(p+r*t2,n2,pl2,id2,r,0.9):sky(r);float uw=uN*(1.0-smoothstep(0.30,0.50,v.x))*(1.0-smoothstep(0.50,0.72,v.y));rc*=1.0-0.5*uw;",
+  "    vec3 n2,pl2;float id2;float t2=hitStones(p+wn*0.002,r,n2,pl2,id2);vec3 rc=t2<1e8?shadeStone(p+r*t2,n2,pl2,id2,r,0.9):(uPic>0.5?untm(texture2D(tP,pUV(reflect(reflect(rd,normalize(mix(vec3(0.0,1.0,0.0),wn,0.32))),vec3(0.0,1.0,0.0)))).rgb):sky(r));float uw=(1.0-uPic)*uN*(1.0-smoothstep(0.30,0.50,v.x))*(1.0-smoothstep(0.50,0.72,v.y));rc*=1.0-0.5*uw;",
   "    float F=0.02+0.98*pow(1.0-max(dot(-rd,wn),0.0),5.0);vec3 deep=mix(vec3(0.50,0.48,0.76),vec3(0.03,0.025,0.08),uN);",
   "    float ao=1.0;for(int i=0;i<5;i++){if(uS2[i].x<-1.0)continue;float yk=uS2[i].x/uS2[i].y;float wl=sqrt(max(0.05,1.0-yk*yk));float rr=length((p.xz-uS[i].xy)/vec2(uS[i].z,uS[i].w));ao*=mix(0.5,1.0,smoothstep(wl,wl+0.5,rr));}",
-  "    col=mix(deep*ao,rc,clamp(F*2.4+mix(0.42,0.12,uN),0.0,1.0))*mix(1.0,ao,0.5);",
+  "    col=mix(deep*ao,rc,clamp(F*2.4+mix(mix(0.42,0.12,uN),mix(0.70,0.58,uN),uPic),0.0,1.0))*mix(1.0,ao,0.5);",
   "    vec3 L=normalize(vec3(-0.5,0.35,-0.8));col+=pow(max(dot(r,L),0.0),140.0)*mix(vec3(1.0),vec3(0.85,0.78,1.0),uN)*1.4*(1.0-0.8*uw);",
   "    {float age=uT-uGl.z;if(age>0.0&&age<3.0){vec2 d=p.xz-uGl.xy;float rr=length(d);float g=exp(-pow((rr-0.3-age*0.85)/0.05,2.0))*exp(-age*0.9)*(0.55+0.45*sin(atan(d.y,d.x)*18.0+age*3.0));col+=mix(vec3(1.0,0.98,0.95),vec3(0.86,0.78,1.0),uN)*g*0.55;}}",
-  "    float dist=tw;col=mix(col,mistC(),mist(p)*mix(0.03,0.16,smoothstep(1.0,5.0,dist)));float fog=1.0-exp(-max(0.0,dist-3.0)*0.085);col=mix(col,fogC(),fog);",
+  "    float dist=tw;col=mix(col,mistC(),mist(p)*mix(0.03,0.16,smoothstep(1.0,5.0,dist))*(1.0-0.6*uPic));float fog=(1.0-uPic)*(1.0-exp(-max(0.0,dist-3.0)*0.085));col=mix(col,fogC(),fog);col=mix(col,PC,PL);",
   "    a=1.0;}",
-  "  else{col=sky(rd);a=1.0;}",
+  "  else{col=uPic>0.5?PC:sky(rd);a=1.0;}",
   "  col=tm(col);gl_FragColor=vec4(col,1.0);}"].join("\n");
   function sh(type,src){var s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s;}
   function init(){try{gl=cv.getContext("webgl",{premultipliedAlpha:true,alpha:true,antialias:false,powerPreference:"low-power"})||cv.getContext("experimental-webgl");}catch(e){gl=null;}if(!gl)return false;
     try{pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(pr));}catch(e){W.__stonesErr=String(e);return false;}
     gl.useProgram(pr);var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
     var loc=gl.getAttribLocation(pr,"p");gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
-    ["uT","uN","uAsp","uTan","uOx","uCP","uCM","uCur","uOver","uSw","uGl"].forEach(function(n){U[n]=gl.getUniformLocation(pr,n);});U.uS=gl.getUniformLocation(pr,"uS[0]");U.uS2=gl.getUniformLocation(pr,"uS2[0]");U.uRp=gl.getUniformLocation(pr,"uRp[0]");
+    ["uT","uN","uAsp","uTan","uOx","uCP","uCM","uCur","uOver","uSw","uGl","uPic","uPA","uPB","uPC","uSkyC","uPR","tP","tM"].forEach(function(n){U[n]=gl.getUniformLocation(pr,n);});gl.uniform1f(U.uPic,0);gl.uniform1i(U.tP,0);gl.uniform1i(U.tM,1);gl.uniform3fv(U.uPA,new Float32Array(CR0));gl.uniform3fv(U.uPB,new Float32Array(CU0));gl.uniform3fv(U.uPC,new Float32Array(CF0));U.uS=gl.getUniformLocation(pr,"uS[0]");U.uS2=gl.getUniformLocation(pr,"uS2[0]");U.uRp=gl.getUniformLocation(pr,"uRp[0]");
     gl.uniform3fv(U.uCP,new Float32Array(CP));gl.uniformMatrix3fv(U.uCM,false,new Float32Array([CR[0],CR[1],CR[2],CU[0],CU[1],CU[2],-CF[0],-CF[1],-CF[2]]));gl.uniform1f(U.uTan,TAN);gl.uniform1f(U.uAsp,W0/H0);gl.uniform1f(U.uOx,OX);return true;}
   /* 7.19: a head stacked as on a phone because it is narrow (r307, .skh-narrow) is framed as on a phone too */
   /* 7.86, her words (25 November 2026): "I want the landscape and the stones from vesta to actually be bigger and match the landscape,
@@ -174,6 +181,15 @@ var Stones=(function(){
     else if(name==="bloom"){dip[i]=0.032;ring(i,0.012,t);setTimeout(function(){ring(i,0.006,now());},180);}
     else{for(var k=0;k<cnt;k++)(function(k){setTimeout(function(){dip[k]=0.018;ring(k,0.010,now());},Math.abs(k-i)*320);})(k);}
     try{if(W.IngNature)W.IngNature.touch(name,i);}catch(x){}host.setAttribute("data-flourish",name);kick();}
+  /* 9.14: the picture (modules/r471.js): its two looks and its land (white) beside its lake, each made a texture once it has loaded; the sky's own
+     colour (its top rows) for what the stones reflect from behind the eye */
+  function picTex(im,flipY){var t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(function(q){gl.texParameteri(gl.TEXTURE_2D,q[0],q[1]);});return t;}
+  function loadPic(){var P=W.__ingVestaPic;if(!P||!gl||PIC)return;PIC={};var R=P.rect;gl.uniform4f(U.uPR,R[0],R[2],1/(R[1]-R[0]),1/(R[3]-R[2]));
+    [["day","d",1.75],["night","n",1.38],["land","m",0]].forEach(function(k){var im=new Image();im.onload=function(){try{PIC[k[1]]=picTex(im);if(k[2]){var c=D.createElement("canvas");c.width=48;c.height=16;var g=c.getContext("2d");g.drawImage(im,0,0,48,16);
+      var d=g.getImageData(0,0,48,3).data,s=[0,0,0];for(var i=0;i<d.length;i+=4){s[0]+=d[i];s[1]+=d[i+1];s[2]+=d[i+2];}var nn=d.length/4;PIC["s"+k[1]]=s.map(function(x){x=Math.min(.994,x/nn/255);return -Math.log(1-x)/k[2];});}}catch(e){W.__stonesPicErr=String(e);}kick();};im.src=P[k[0]];});}
+  function bindPic(nt){if(!PIC){loadPic();if(!PIC){gl.uniform1f(U.uPic,0);return;}}var t=nt?PIC.n:PIC.d;if(!t||!PIC.m){gl.uniform1f(U.uPic,0);return;}
+    gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,PIC.m);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,t);gl.uniform1f(U.uPic,1);gl.uniform3fv(U.uSkyC,new Float32Array(nt?PIC.sn||[0.1,0.1,0.2]:PIC.sd||[0.8,0.8,0.9]));}
   function frame(ts){raf=0;if(!vis||!shown||!ok)return;if(W.IngStill&&IngStill.on()){IngStill.wake(kick);return;}  /* 7.40: at rest, still (modules/r324.js) */
   var t=(ts-t0)/1000,st=still(),gap=(overI>=0||t-Math.max(SW[2],GL[2],Math.max.apply(null,hop))<3)?16:(W.IngPace&&(IngPace.idle()||IngPace.typing())?100:50);if(!DUE&&ts-lastDraw<gap*0.85){later(gap);return;}DUE=false;
     /* 7.27 (modules/r310.js): at rest 20 frames a second (30 before), as Adamas since 7.22; 10 while Ingenium is not the window in use, after
@@ -184,7 +200,7 @@ var Stones=(function(){
     var a=[],b=[],r=[];for(var i=0;i<N;i++){lift[i]+=((i===overI?0.016:0)-lift[i])*0.18;dip[i]*=0.88;var hp=t-hop[i],hl=hp>0&&hp<0.45?0.05*Math.sin(Math.PI*hp/0.45):0;var bob=st?0:Math.sin(t*2*Math.PI/7+i*0.9)*0.004;
       a.push(S[i][0],S[i][1],S[i][2],S[i][3]);b.push(i<cnt?S[i][4]*REST+lift[i]-dip[i]+bob+hl:-9,S[i][4],S[i][5],0);}
     for(var j=0;j<6;j++){var R=rips[j];if(R)r.push(R[0],R[1],R[2],R[3]);else r.push(0,0,-99,0);}
-    gl.viewport(0,0,cv.width,cv.height);gl.uniform1f(U.uT,st?2.0:t);gl.uniform1f(U.uN,night()?1:0);gl.uniform1f(U.uCur,cur);gl.uniform1f(U.uOver,overI);
+    gl.viewport(0,0,cv.width,cv.height);gl.uniform1f(U.uT,st?2.0:t);gl.uniform1f(U.uN,night()?1:0);bindPic(night());gl.uniform1f(U.uCur,cur);gl.uniform1f(U.uOver,overI);
     gl.uniform4fv(U.uS,new Float32Array(a));gl.uniform4fv(U.uS2,new Float32Array(b));gl.uniform4fv(U.uRp,new Float32Array(r));gl.uniform4fv(U.uSw,new Float32Array(SW));gl.uniform4fv(U.uGl,new Float32Array(GL));gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
     if(!st||overI>=0||dip.some(function(x){return x>0.002;}))later(gap);}
   function later(gap){var wl=gap*0.85-(performance.now()-lastDraw);if(gap>=40&&wl>4){raf=-1;TMO=setTimeout(function(){TMO=0;raf=0;DUE=true;kick();},wl);}else raf=requestAnimationFrame(frame);}  /* the frame its own timer asks for is drawn: the browser may stamp it a little before the time is up */
