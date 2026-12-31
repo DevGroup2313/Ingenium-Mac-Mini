@@ -563,6 +563,9 @@ html body #page-lector section.skh.ihx-has-i3 > .skh-obj:not(#ihx-z){transform:n
     var g = c.getContext("2d"); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "high"; g.drawImage(im, 0, 0, c.width, c.height); c.style.width = (im.naturalWidth * k) + "px"; c.style.height = (im.naturalHeight * k) + "px"; return c; }
   var PERSP = 1400;
   function fit(H) { var A = H.A, bw = H.box.clientWidth || 300, bh = H.box.clientHeight || 300;
+    /* 9.14: a fit made while the page is hidden (the look turned by Auto, or Day and Night changed, as the page was left) has only the
+       300 points it falls back on; the instrument is then built again as soon as its box can be measured (size, below) */
+    H.fitHidden = !(H.box.clientWidth > 0 && H.box.clientHeight > 0);
     if (A.exact) { var k0 = bh / A.size; H.k = k0; H.F = mul3(T3(bw / 2 - k0 * A.size / 2, 0), S3(k0)); H.Fi = inv3(H.F); H.cst = [bw / 2, bh / 2]; H.fitW = bw; H.fitH = bh; return; }   /* (Adamas's holders: the scene's own frame) */
     var b = A.box, w = b[2] - b[0], h = b[3] - b[1], k = Math.min(bw * 0.985 / w, bh * 0.985 / h);
     H.k = k; H.F = mul3(T3((bw - k * w) / 2 - k * b[0], (bh - k * h) / 2 - k * b[1]), S3(k)); H.Fi = inv3(H.F); H.cst = [bw / 2, bh / 2]; H.fitW = bw; H.fitH = bh; }
@@ -620,6 +623,7 @@ html body #page-lector section.skh.ihx-has-i3 > .skh-obj:not(#ihx-z){transform:n
     H.fullEl.style.opacity = "0";
   }
   function size(H) { var r = H.box.getBoundingClientRect(), w = Math.max(1, Math.round(r.width)), h = Math.max(1, Math.round(r.height));
+    if (H.fitHidden && H.A && w > 2 && h > 2 && H.box.clientWidth > 0) { H.fitHidden = false; H.w = w; H.h = h; H.dirty = 2; H.inst = null; build(H); return; }
     if (H.w !== w || H.h !== h) { H.w = w; H.h = h; H.dirty = 2; if (H.A && H.fitW && (Math.abs(H.fitW - w) > 2 || Math.abs(H.fitH - h) > 2)) { fit(H); if (H.ready) mount(H); } } }
   /* the open room's light on the band: a soft lilac glow where its name is engraved */
   function bandH(H) { var b = H.A.band; if (!b) return null; if (!H.bH) { H.bH = planeH(H.A.P, b.centre, b.e1, b.e2); H.bHi = inv3(H.bH); } return H.bH; }
