@@ -923,8 +923,20 @@ function vcEnv(x,y,z,nt,o){var up=-y,r,g,b,a,f;
   o[0]=r<0?0:r;o[1]=g<0?0:g;o[2]=b<0?0:b;}
 function vcTone(v){return v<.8?(v<0?0:v):.8+.2*(1-Math.exp(-(v-.8)*5));}
 /* polished silver: the room reflected about the surface's normal (the eye looks straight in) */
+/* 9.14, the compass in gold. Her words (31 December 2026): "The gold for Vocatio's compass and overall colour shading and palette looks
+   really odd and poorly ... Please fix it and make it look cohesive and complementary to the rest of the app." A gold made by tinting
+   the silver goes olive in its shadows and flat in its light. So every polished part (the case, its rope rim, the bezel, the chapter
+   ring and its well, the bow and its ring, the needle's metal points, the medallions' rims) reflects its room as satin gold does: the
+   room's light, its contrast eased a quarter, is read through gold's own ramp, from a soft warm brown in the shadows through a pale
+   champagne gold to near white where the window shines, as Lector's lectern; by Night the same gold, lit as a lamp lights it, never
+   dulled to bronze. Of a first, fuller gold she said (31 December 2026): "The gold still looks too intense and harsh and very orange";
+   so this gold is paler, its yellow quieter and never orange. The violet enamel, the stages' names and the medallions' faces are
+   kept. (vcSilver keeps its name: it is called from every polished part.) */
+var VCG_R=[[0,.26,.20,.12],[.2,.38,.30,.19],[.4,.53,.44,.29],[.6,.68,.58,.40],[.8,.80,.70,.50],[.95,.87,.78,.58],[1.15,.93,.86,.68],[1.5,.97,.93,.80],[2.2,.99,.97,.91]];
+function vcGold(e,o){var R=VCG_R,i=1;if(e<=0){o[0]=R[0][1];o[1]=R[0][2];o[2]=R[0][3];return;}while(i<R.length-1&&e>R[i][0])i++;
+  var a=R[i-1],b=R[i],t=(e-a[0])/(b[0]-a[0]);t=t<0?0:t>1?1:t;o[0]=a[1]+(b[1]-a[1])*t;o[1]=a[2]+(b[2]-a[2])*t;o[2]=a[3]+(b[3]-a[3])*t;}
 function vcSilver(nx,ny,nz,nt,o){var l=Math.sqrt(nx*nx+ny*ny+nz*nz);nx/=l;ny/=l;nz/=l;var d=2*nz;vcEnv(d*nx,d*ny,d*nz-1,nt,o);
-  o[0]=vcTone(o[0]*.965);o[1]=vcTone(o[1]*.96);o[2]=vcTone(o[2]*.975);}
+  var e=(o[0]*.3+o[1]*.59+o[2]*.11)*(nt?1.75:1.0);vcGold(.55+(e-.55)*.75,o);}
 /* glossy enamel: its colour lit softly, with the room's light caught in its glaze */
 function vcEnamel(nx,ny,nz,base,nt,o){var l=Math.sqrt(nx*nx+ny*ny+nz*nz);nx/=l;ny/=l;nz/=l;var dl=nx*VCL[0]+ny*VCL[1]+nz*VCL[2],df=.62+.5*(dl<0?0:dl),d=2*nz;
   vcEnv(d*nx,d*ny,d*nz-1,nt,o);var fr=.035+.5*Math.pow(1-nz,5),k=vcWin(d*nx,d*ny,d*nz-1);
@@ -965,7 +977,7 @@ function vcBaseUrl(nt,part){var k="base"+nt+part;if(VC.urls[k])return VC.urls[k]
     if(r>=110){t=(131.5-r)/21.5;u=1-2*t;a=.42*u*u*u;vcN(a,0,ph,n);vcEnamel(n[0],n[1],n[2],EN,nt,o);var sd=1-.25*vcS(112.5,110,r)-.18*vcS(129,131.5,r);o[0]*=sd;o[1]*=sd;o[2]*=sd;return 1;}
     t=(110-r)/2.5;a=1.15*(1-2*t);vcN(a,0,ph,n);vcSilver(n[0],n[1],n[2],nt,o);return 1;},3);return VC.urls[k];}
 /* the dial's enamel, its fine sunray guilloche catching the light along the light's line: a layer of its own, for it turns */
-function vcDialUrl(nt){var k="dial"+nt;if(VC.urls[k])return VC.urls[k];var PE=nt?[.14,.095,.26]:[.955,.94,.98],kx=Math.atan2(VCL[1],VCL[0]);
+function vcDialUrl(nt){var k="dial"+nt;if(VC.urls[k])return VC.urls[k];var PE=nt?[.14,.095,.26]:[.962,.948,.958],kx=Math.atan2(VCL[1],VCL[0]);
   VC.urls[k]=vcPaint(216,0,107.8,function(x,y,r,ph,o){var lit=(.35+.65*Math.abs(Math.cos(ph-kx))),ray=Math.cos(ph*180)*lit*vcS(28,34,r)*(1-vcS(54,60,r)),
       wav=Math.cos(r*2.15+1.7*Math.sin(ph*12))*(.4+.6*Math.abs(Math.cos(ph-kx+.6)))*vcS(60,64,r)*(1-vcS(86,90,r)),
       gl=1+(nt?.06:.022)*ray+(nt?.05:.02)*wav+.01*(vcGrain(r*1.7+ph*31)-.5),lift=1+(nt?.06:.025)*(-(x+y)/150),edge=1-(nt?.18:.07)*vcS(101,107.8,r);
@@ -1003,7 +1015,7 @@ function vcRose(nt){var c=108,id="skv"+(++VC.n),f=function(v){return v.toFixed(2
         var gid=id+pts.k+"g"+(gi++),gr=svg("linearGradient",{id:gid,gradientUnits:"userSpaceOnUse",x1:f(c),y1:f(c),x2:f(P[0]),y2:f(P[1])}),s0=svg("stop",{offset:"0"}),s1=svg("stop",{offset:"1"});gr.appendChild(s0);gr.appendChild(s1);df.appendChild(gr);
         var d="M"+f(c)+" "+f(c)+"L"+f(B[0])+" "+f(B[1])+"L"+f(P[0])+" "+f(P[1])+"z";
         top.appendChild(svg("path",{d:d,fill:"url(#"+gid+")",stroke:nt?"rgba(8,3,20,.55)":"rgba(30,14,64,.38)","stroke-width":".45","stroke-linejoin":"round"}));
-        edge.appendChild(svg("path",{d:d,fill:mat==="s"?(nt?"#3a3450":"#8c84a6"):(nt?"#241645":"#3e2580")}));sg.appendChild(svg("path",{d:d,fill:"#120626"}));
+        edge.appendChild(svg("path",{d:d,fill:mat==="s"?(nt?"#4a3d2a":"#9a8558"):(nt?"#241645":"#3e2580")}));sg.appendChild(svg("path",{d:d,fill:"#120626"}));
         FC.push({s0:s0,s1:s1,nx:nx,ny:ny,nz:nz,u:u,mat:mat});});});
     top.__fc=FC;return {top:top,edge:edge,shd:shd};}
   var L1=[],L2=[],L3=[],i;for(i=0;i<16;i++)if(i%2)L1.push([(i*22.5-90)*Math.PI/180,60,3.6,"s"]);

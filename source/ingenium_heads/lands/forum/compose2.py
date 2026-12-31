@@ -46,7 +46,7 @@ if look == "ing_night":
 else:
     sky = np.clip(sky * 0.96 + 0.035, 0, 1)
     sky = sky * 0.74 + np.array([0.86, 0.85, 0.96]) * 0.26      # Ingenium's pastel by Day: the photograph's sky softened toward lilac white
-    k0, hz_k = 0.4, 1.0
+    k0, hz_k = float(__import__("os").environ.get("DAYHAZEK", "0.4")), 1.0
 # the haze: the sky's own colour at the horizon, column by column
 hz_row = np.clip(((0.5 - 0.8 / 180.0) * SH - row0), 0, band.shape[0] - 1)
 haze = sky[np.clip(int(H * 0.72), 0, H - 1)][None, :, :] * hz_k
