@@ -138,6 +138,7 @@ var Stones=(function(){
   "  vec2 pq=pUV(rd);vec3 PC=uPic>0.5?untm(texture2D(tP,pq).rgb):vec3(0.0);float PL=uPic>0.5?texture2D(tM,pq).r:0.0;",
   "  if(ts<tw){vec3 p=ro+rd*ts;col=shadeStone(p,n,pl,id,rd,1.0);float dist=ts;col=mix(col,mistC(),mist(p)*mix(0.03,0.16,smoothstep(1.0,5.0,dist)));col=mix(col,fogC(),(1.0-uPic)*(1.0-exp(-max(0.0,dist-5.0)*0.10)));}",
   "  else if(tw<1e8&&PL<0.995){vec3 p=ro+rd*tw;float e=0.012;float hx=wh(p.xz+vec2(e,0.0))-wh(p.xz-vec2(e,0.0)),hz=wh(p.xz+vec2(0.0,e))-wh(p.xz-vec2(0.0,e));",
+  "    float cz=mix(0.25,1.0,smoothstep(-0.46,-0.27,dot(rd,uCM[0])/max(dot(rd,-uCM[2]),1e-3)));hx*=cz;hz*=cz;   /* 9.15: calm behind the words */",
   "    vec3 wn=normalize(vec3(-hx/(2.0*e),1.0,-hz/(2.0*e)));vec3 r=reflect(rd,wn);",
   "    vec3 n2,pl2;float id2;float t2=hitStones(p+wn*0.002,r,n2,pl2,id2);vec3 rc=t2<1e8?shadeStone(p+r*t2,n2,pl2,id2,r,0.9):(uPic>0.5?untm(texture2D(tP,pUV(reflect(reflect(rd,normalize(mix(vec3(0.0,1.0,0.0),wn,0.32))),vec3(0.0,1.0,0.0)))).rgb):sky(r));float uw=(1.0-uPic)*uN*(1.0-smoothstep(0.30,0.50,v.x))*(1.0-smoothstep(0.50,0.72,v.y));rc*=1.0-0.5*uw;",
   "    float F=0.02+0.98*pow(1.0-max(dot(-rd,wn),0.0),5.0);vec3 deep=mix(vec3(0.50,0.48,0.76),vec3(0.03,0.025,0.08),uN);",
@@ -245,7 +246,7 @@ function routines(){try{if(W.IngFocusParts)W.IngFocusParts.show("today",true);}c
 function build(){var K=KIT();page=$("page-focus");if(!K||!page)return false;if(HD&&HD.el.isConnected)return true;
   var ld=page.querySelector(":scope > .lede"),at=page.querySelector(":scope > .fxp-bar")||page.querySelector(":scope > .fx-grid");
   var lede=(ld&&ld.textContent.trim())||"Support that fits how you work: one step at a time, time you can see, a calm screen when you need it, and clear words. Change any of it, or switch it off, here or in Settings, under Support.";
-  HD=K.hero({title:"Focus",eyebrow:"Focus \u00b7 one step at a time",lede:lede,
+  HD=K.hero({title:"Vesta",eyebrow:"Vesta \u00b7 one step at a time",lede:lede,   /* 9.15: called Vesta, as the side bar and the page call it */
     keys:[{pri:true,ico:SUN,txt:"Open Today",id:"fcToday",fn:today},{ico:K.ICO.rout,txt:"Your routines",id:"fcRoutines",fn:routines}],
     says:"Time you can see, the day's steps one at a time, and a calm sound when you need it.",
     hint:"Your step is the stone in the light; the ones behind it are done. Press a stone and the water answers."});

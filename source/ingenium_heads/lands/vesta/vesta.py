@@ -139,18 +139,27 @@ tick("land")
 M["lake"] = bpy.data.materials.new("lake"); M["lake"].use_nodes = True; _nt = M["lake"].node_tree; _nt.nodes.clear()
 _o = _nt.nodes.new("ShaderNodeOutputMaterial"); _g = _nt.nodes.new("ShaderNodeBsdfGlossy"); _g.inputs["Roughness"].default_value = 0.0
 _g.inputs["Color"].default_value = (1.0, 1.0, 1.0, 1.0); _nt.links.new(_g.outputs[0], _o.inputs["Surface"])
-_bm = bm_of("lake"); quad(_bm, _bm.verts.new((-900.0, -8.0, 0.0)), _bm.verts.new((900.0, -8.0, 0.0)), _bm.verts.new((900.0, YF + 4.0, 0.0)), _bm.verts.new((-900.0, YF + 4.0, 0.0)), True)
+PHOTO = os.environ.get("PHOTO", "")       # 9.15: a real photographed lake round the temple (see below)
+_LF = 30000.0 if PHOTO else YF + 4.0; _LW = 30000.0 if PHOTO else 900.0
+_bm = bm_of("lake"); quad(_bm, _bm.verts.new((-_LW, -8.0, 0.0)), _bm.verts.new((_LW, -8.0, 0.0)), _bm.verts.new((_LW, _LF, 0.0)), _bm.verts.new((-_LW, _LF, 0.0)), True)
 
 # ------------------------------------------------------------------ the temple: a ring of Corinthian columns round a round cella, on a podium
 YT = YQ + envf("SETBACK", "15.0")
 ZT = ZQ
-box("travertine", XT - QW, XT + QW, YQ - 0.9, YQ + 0.6, -1.2, ZQ)                                                     # the quay's wall
-box("marble_w", XT - QW - 0.25, XT + QW + 0.25, YQ - 1.15, YQ + 0.9, ZQ, ZQ + 0.22)                                     # its coping
-for k in range(8):                                                                                                    # its steps, into the water
-    box("marble_w", XT - 4.6, XT + 4.6, YQ - 1.15 - 0.62 * (k + 1), YQ - 1.15, -1.0, ZQ + 0.22 - k * (ZQ + 0.5) / 8.0)
-for s_ in (-1, 1):                                                                                                    # the steps' cheeks
-    box("travertine", XT + s_ * 4.6 - (0.0 if s_ > 0 else 0.7), XT + s_ * 4.6 + (0.7 if s_ > 0 else 0.0), YQ - 1.15 - 0.62 * 8, YQ - 1.15, -1.0, ZQ + 0.45)
-box("stone_paved" if "stone_paved" in M else "marble_w", XT - 2.4, XT + 2.4, YQ + 0.9, YT - 8.2 - 2.6, ZQ, ZQ + 0.06)  # the walk to the temple
+if PHOTO:       # in a photographed lake the temple stands on a round island of stone, its steps going down into the water all round
+    _R0, _T, _NS = 8.9, 0.85, 3; _rise = ZQ / _NS; _prof = [(_R0 + _NS * _T, -(ZQ + 0.6))]     # three deep steps of weathered travertine
+    for _k in range(_NS):
+        _prof += [(_R0 + (_NS - _k) * _T, (_k + 1) * _rise - ZQ - 0.02), (_R0 + (_NS - _k - 1) * _T, (_k + 1) * _rise - ZQ - 0.02)]
+    lathe("travertine", XT, YQ + envf("SETBACK", "15.0"), _prof, segs=128, z0=ZQ)
+QUAY = not PHOTO
+if QUAY: box("travertine", XT - QW, XT + QW, YQ - 0.9, YQ + 0.6, -1.2, ZQ)                                                     # the quay's wall
+if QUAY:
+    box("marble_w", XT - QW - 0.25, XT + QW + 0.25, YQ - 1.15, YQ + 0.9, ZQ, ZQ + 0.22)                                 # its coping
+    for k in range(8):                                                                                                # its steps, into the water
+        box("marble_w", XT - 4.6, XT + 4.6, YQ - 1.15 - 0.62 * (k + 1), YQ - 1.15, -1.0, ZQ + 0.22 - k * (ZQ + 0.5) / 8.0)
+    for s_ in (-1, 1):                                                                                                # the steps' cheeks
+        box("travertine", XT + s_ * 4.6 - (0.0 if s_ > 0 else 0.7), XT + s_ * 4.6 + (0.7 if s_ > 0 else 0.0), YQ - 1.15 - 0.62 * 8, YQ - 1.15, -1.0, ZQ + 0.45)
+    box("stone_paved" if "stone_paved" in M else "marble_w", XT - 2.4, XT + 2.4, YQ + 0.9, YT - 8.2 - 2.6, ZQ, ZQ + 0.06)  # the walk to the temple
 RC, NC, D, H, PODH = 6.7, 18, 0.66, 7.0, 2.3
 lathe("travertine", XT, YT, [(8.2, -3.0), (8.2, PODH - 0.35), (8.4, PODH - 0.2), (8.4, PODH)], segs=72, z0=ZT)        # the podium
 for k in range(9):                                                                                                    # its steps, toward the water
@@ -249,6 +258,20 @@ for mat, bm in BMS.items():
         ob.visible_shadow = False
 BMS.clear()
 tick("meshes")
+# 9.15, her words (31 December 2026), of the scene round the temple: "The landscape looks crappy!", after "more texture, more definition and
+# depth ... more realistic and lifelike". So the land, the trees and the sky may be a real photograph instead: PHOTO names a photographed
+# panorama (Poly Haven, CC0; its tonemapped picture), PHOTOHDR the same panorama's light (its HDR), PHOTOAZ the way it is turned. Then only
+# the temple, its quay and the water are drawn here, lit by that very light, and the photograph itself is drawn in the same frame by a second
+# quick pass (<out>_photo.png): vesta_photo_compose.py lays the temple on it
+if PHOTO:
+    KEEP = ("travertine", "marble_w", "marble_c", "stone_paved", "tile", "bronze", "glow", "dark", "flame", "winglow", "lake")
+    for _ob in list(SC.objects):
+        if _ob.type == "EMPTY" and _ob.instance_collection is not None and "col_" in _ob.instance_collection.name:
+            continue                                     # the temple's columns (placed as instances of their template)
+        if any("col_" in c.name for c in _ob.users_collection):
+            continue                                     # and the template's own parts
+        if _ob.type in ("MESH", "CURVE", "EMPTY") and _ob.name.split(".")[0] not in KEEP:
+            _ob.hide_render = True
 
 # ------------------------------------------------------------------ the light: the pool's own sky, as an even light; the sun or the moon
 SKIES = "/home/user/tools/assets/skies"
@@ -261,7 +284,9 @@ def world_photo(path, az, de, strength):
     tx = wn.nodes.new("ShaderNodeTexEnvironment"); tx.image = bpy.data.images.load(path); wn.links.new(mp.outputs[0], tx.inputs["Vector"])
     wn.links.new(tx.outputs["Color"], bg.inputs[0]); bg.inputs[1].default_value = strength
     return world
-if not NIGHT:     # the sky the picture is set under: Kloofendal's fair-weather clouds (Poly Haven, CC0)
+if PHOTO:
+    world = world_photo(os.environ.get("PHOTOHDR", PHOTO), envf("PHOTOAZ", "290"), 0.0, envf("PHOTOSTR", "1.0"))
+elif not NIGHT:     # the sky the picture is set under: Kloofendal's fair-weather clouds (Poly Haven, CC0)
     world = world_photo(os.path.join(SKIES, "kloofendal_48d_partly_cloudy_puresky.jpg"), envf("DAYAZ", "150"), 0.0, envf("SKYSTR", "0.9"))
 else:             # and by Night the Solitude moonlit sky (Poly Haven, CC0), turned round as the other heads turn it, and read higher (as the
     #               other heads read it: solitude_night_sky.jpg, made by vesta_sky.py) so that only its sky stands above the horizon; its moon is
@@ -270,7 +295,9 @@ else:             # and by Night the Solitude moonlit sky (Poly Haven, CC0), tur
 sun = bpy.data.lights.new("sun", "SUN"); so = bpy.data.objects.new("sun", sun); COLL.objects.link(so)
 TH_, EL = math.radians(envf("SUNTURN", "212" if not NIGHT else "252")), math.radians(envf("SUNEL", "23" if not NIGHT else "27"))
 sv = Vector((math.sin(TH_) * math.cos(EL), math.cos(TH_) * math.cos(EL), math.sin(EL)))
-if not NIGHT:
+if PHOTO:
+    sun.energy = 0.0                                     # the photograph's own sun lights the temple
+elif not NIGHT:
     sun.energy = envf("SUNSTR", "4.2"); sun.angle = math.radians(0.6); sun.color = (1.0, 0.90, 0.78)
 else:
     sun.energy = envf("MOONSTR", "0.30"); sun.angle = math.radians(0.6); sun.color = (0.70, 0.74, 1.0)
@@ -303,7 +330,7 @@ SC.render.engine = "CYCLES"; cy_ = SC.cycles; cy_.device = "CPU"; cy_.samples = 
 cy_.use_adaptive_sampling = True; cy_.adaptive_threshold = envf("ADAPT", "0.02")
 cy_.use_denoising = True; cy_.denoiser = "OPENIMAGEDENOISE"; cy_.max_bounces = 6; cy_.diffuse_bounces = 3; cy_.glossy_bounces = 3
 cy_.transparent_max_bounces = 16; cy_.light_sampling_threshold = 0.01
-SC.render.film_transparent = False
+SC.render.film_transparent = bool(PHOTO)
 SC.view_settings.view_transform = "AgX"
 try:
     SC.view_settings.look = os.environ.get("LOOK", "AgX - Medium High Contrast")
@@ -317,6 +344,22 @@ if os.environ.get("CHECK") == "1":
 if os.environ.get("LAKEONLY") != "1":
     tick("render start"); bpy.ops.render.render(write_still=True); tick("rendered")
     print("RENDERED", OUT)
+if PHOTO and os.environ.get("LAKEONLY") != "1":
+    _hid = [o for o in SC.objects if o.type in ("MESH", "CURVE", "EMPTY") and not o.hide_render]
+    for o in _hid:
+        o.hide_render = True
+    _w0, _s0, _vt0, _lk0, _ex0, _dn0 = SC.world, cy_.samples, SC.view_settings.view_transform, SC.view_settings.look, SC.view_settings.exposure, cy_.use_denoising
+    SC.world = world_photo(PHOTO, envf("PHOTOAZ", "290"), 0.0, 1.0); SC.render.film_transparent = False
+    cy_.samples = 4; cy_.use_denoising = False; SC.view_settings.view_transform = "Standard"; SC.view_settings.look = "None"; SC.view_settings.exposure = 0.0
+    SC.render.filepath = os.path.splitext(OUT)[0] + "_photo.png"; bpy.ops.render.render(write_still=True); tick("photo")
+    print("PHOTO", SC.render.filepath)
+    for o in _hid:
+        o.hide_render = False
+    SC.world = _w0; SC.render.film_transparent = True; cy_.samples = _s0; cy_.use_denoising = _dn0; SC.view_settings.view_transform = _vt0; SC.view_settings.exposure = _ex0
+    try:
+        SC.view_settings.look = _lk0
+    except TypeError:
+        pass
 # the lake's own outline: the lake made to shine pure green (no other surface can), seen through the leaves and round the quay as the
 # eye sees it, written as <out>_lake.png; the card's water is drawn where it shines
 _lk = bpy.data.materials.new("lakeglow"); _lk.use_nodes = True; _n = _lk.node_tree; _n.nodes.clear()
