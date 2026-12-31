@@ -100,6 +100,8 @@ while IFS= read -r b; do
 done <<< "$BUILDS"
 if [ -n "$_T" ] && [ "$PLATFORM" = "Mac" ] && [ "$WHO" != "$PLATFORM" ]; then TITLE="$APP$_V for $WHO Macs$_T (latest build, $_DAY)"; fi
 ALL="$( (gh release view "$TAG" --json assets --jq '.assets[].name' 2>/dev/null || true; printf '%s' "$THIS_RUN") | sed '/^$/d' | sort -u)"
+# 9.12: the Full, Gift and Demo editions' files come after Ingenium's own, so the files to start with stay at the top
+ALL="$(printf '%s\n' "$ALL" | grep -v -E -- '-(Full|Gift|Demo)-' || true; printf '%s\n' "$ALL" | grep -E -- '-(Full|Gift|Demo)-' || true)"
 # 29 December 2026: each Mac zip's size is read from the release itself (in GitHub's units, as its list of files shows them), with
 # the room a Mac needs to unpack it: the zip, plus the app it unpacks, rounded up to the next half GB. Measured on 29 December
 # 2026 from the zips' own lists of files: an app-only zip unpacks to 1.6 to 1.8 times its size (2.6 to 2.8 times in all with
@@ -130,6 +132,14 @@ size_note() {
   while IFS= read -r n; do
     [ -n "$n" ] || continue
     case "$n" in
+      # 9.12: the Full, Gift and Demo editions, each a Mac app of its own (her words, 30 December 2026: "I want Ingenium's Full, Gift
+      # adn Demo editions to be made for all of my devices and not just the Windows laptop")
+      *-Full-Mac-Intel.zip|*-Full-Mac-Apple-Silicon.zip) case "$n" in *Intel.zip) _M="Intel Macs" ;; *) _M="Macs with Apple silicon" ;; esac
+        echo "| $n | **Ingenium Full**, the full edition, for $_M$(size_note "$n"). It is Ingenium itself (the same app and the same data folder): put in place of the master edition, it replaces it, keeps its work and asks once to bring it in. It downloads its models the first time it opens. | Unzip it in Downloads (not in Applications) and drag the app to Applications. The first time, right-click it and choose Open (on macOS 15, open System Settings, Privacy and Security, and choose Open Anyway). |" ;;
+      *-Gift-Mac-Intel.zip|*-Gift-Mac-Apple-Silicon.zip) case "$n" in *Intel.zip) _M="Intel Macs" ;; *) _M="Macs with Apple silicon" ;; esac
+        echo "| $n | **Ingenium Gift**, the edition for friends and family, for $_M$(size_note "$n"): an app of its own (IngeniumGift) with its own data, so it never opens the work of another edition on the same Mac. It downloads its models the first time it opens. | Unzip it in Downloads (not in Applications) and drag the app to Applications. The first time, right-click it and choose Open (on macOS 15, open System Settings, Privacy and Security, and choose Open Anyway). |" ;;
+      *-Demo-Mac-Intel.zip|*-Demo-Mac-Apple-Silicon.zip) case "$n" in *Intel.zip) _M="Intel Macs" ;; *) _M="Macs with Apple silicon" ;; esac
+        echo "| $n | **Ingenium Demo**, the demonstration edition, for $_M$(size_note "$n"): an app of its own (IngeniumDemo) with its own data. It downloads its models the first time it opens. | Unzip it in Downloads (not in Applications) and drag the app to Applications. The first time, right-click it and choose Open (on macOS 15, open System Settings, Privacy and Security, and choose Open Anyway). |" ;;
       *-Mac-Intel.zip) echo "| **$n** | **Start here** for Intel Macs (macOS 13.3 or newer): the app alone$(size_note "$n"). The first time it opens, it downloads its two models (about 2 GB, once); a broken download carries on where it stopped. | Unzip it in Downloads (not in Applications) and drag the app to Applications. The first time, right-click it and choose Open (on macOS 15, open System Settings, Privacy and Security, and choose Open Anyway). MACOS_IF_BLOCKED.txt has the details. |" ;;
       *-Mac-Intel-with-models.zip) echo "| $n | The same Intel Mac app with Velox, its fast model, inside, for a Mac without internet$(size_note "$n"). Scriba's model is the .gguf file on this page. | As above. |" ;;
       *-Mac-Apple-Silicon.zip) echo "| **$n** | **Start here** for Macs with Apple silicon (M1 and later, such as a Mac mini; macOS 13.3 or newer): the app alone$(size_note "$n"); its engine uses the graphics chip. The first time it opens, it downloads its two models (about 2 GB, once). | As for the Intel Mac. |" ;;
