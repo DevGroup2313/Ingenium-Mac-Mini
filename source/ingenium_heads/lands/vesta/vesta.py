@@ -214,8 +214,8 @@ for _ in range(900):
     x = R.uniform(-330.0, 330.0); d = R.uniform(0.6, 9.0); y = front(x) + d
     if abs(x - XT) < QW + 1.0 and y < YT + 6.0:
         continue
-    if behind_words(x, y, land_z(x, y), 0.5) and R.random() < 0.75:
-        continue                                            # the lawn behind the words stays mostly open
+    if behind_words(x, y, land_z(x, y), 2.2):
+        continue                                            # the lawn behind the words stays open, so they read clearly
     _bush.append(((x, y, land_z(x, y) - 0.1), (0, 0, R.uniform(0, 6.28)), (R.uniform(1.0, 2.1),) * 3, R.randrange(3)))
 L.instancer("inst_bush", _bush, BUSH, COLL, coll_mode=True)
 for k in range(70):                                         # stones at the water's edge
@@ -223,6 +223,8 @@ for k in range(70):                                         # stones at the wate
     if abs(x - XT) < QW + 2.0:
         continue
     y = front(x) + R.uniform(-1.5, 1.2); s_ = R.uniform(0.35, 1.3)
+    if behind_words(x, y, 0.0, s_):
+        continue
     blob("cliff", (x, y, -0.15 + s_ * 0.25), (s_ * R.uniform(1.0, 1.6), s_ * R.uniform(0.8, 1.2), s_ * R.uniform(0.45, 0.8)), sub=1, jitter=0.3, smooth=True)
 tick("trees %d, bushes %d" % (n, len(_bush)))
 

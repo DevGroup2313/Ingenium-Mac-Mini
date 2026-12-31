@@ -21,7 +21,7 @@ from PIL import Image
 
 day, night, land, out = sys.argv[1:5]
 RECT = [-1.25, 0.60, -0.32, 0.29]          # the frame: across from X0 to X1, up from Y0 to Y1 (vesta.py PX0, PX1, PY0, PY1)
-def data(p, fmt, q=80):
+def data(p, fmt, q=int(__import__("os").environ.get("WEBPQ", "80"))):   # WEBPQ: the pictures' quality (80; a preview may ask less)
     im = Image.open(p)
     im = im.convert("L") if fmt == "PNG" else im.convert("RGB")
     if im.size != (3134, 1033): sys.exit("make_r471.py: %s is %dx%d, not 3134x1033" % (p, im.size[0], im.size[1]))
