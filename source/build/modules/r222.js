@@ -281,6 +281,9 @@ function help(){var P=W.IngHelp&&IngHelp.pages;if(!P||typeof P!=="object")return
 
 /* ================= 5. the Guide: what is new, Folders, the Career Studio, the models ================= */
 var NEW=[
+  ["9.19", "The Offline Project now stands among your apps on every page that shows them: in the app library, with its own folder in Ingenia, its star in Memoria, its tile in Lector and in Adamas, its shield by Day and its own by Night. It is made fresh each time from the newest demonstrations, so no old copy is ever kept.", "master"],
+  ["9.19", "The Offline Project opens in every language of the family, English (UK) and (US), French, Kreyòl, Spanish, Portuguese, Italian, Dutch and German, and Clavis has its own room in it beside Carpe Diem, The Forge, Ingenium and Inkwell.", "master"],
+  ["9.19", "The copy of The Offline Project you open from Ingenium carries its own Author Studio, with two editing rules: Strict, which changes the open version directly, and Flexible, which keeps every change in a copy with Undo, Redo, History, deleted versions kept and every version published on its own. The Author key always says Author, on every screen.", "master"],
   ["9.18", "Every instrument on the head cards now stands in one and the same gold, by Day and by Night, the instruments drawn live among them. In each head card's customising panel, one row turns every instrument to silver at once, and back to gold; the choice is kept, and every head follows it.", "models"],
   ["9.18", "In every language but English, the descriptions of the Guide's and Settings' instruments now read properly: an apostrophe no longer shows as a code.", "guide"],
   ["9.18", "Concordia's night sky is crisp now: its clouds come from a photograph of a real sky taken in a fraction of a second, brought to a moonlit night in the card's own violet grey, with the moon in open sky. The smeared haze is gone."],
