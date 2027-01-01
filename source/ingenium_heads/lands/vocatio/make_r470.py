@@ -34,7 +34,12 @@ HALO_N = "0 0 1px rgb(10,6,22),0 0 2px rgb(10,6,22),0 0 4px rgb(10,6,22),0 0 8px
 
 head = """/* ============ R470 · VOCATIO: THE ROAD AHEAD, A CROSSROADS AND A TOWN OF LEARNING (Ingenium 9.16, 1 January 2027) ============
    Her approval of its live preview (1 January 2027): "I do approve of the Vocatio landscape and instrument and want that built into
-   the app." Her words (31 December 2026), of Vocatio's head before Delphi: "the landscape background looks lackluster and very basic. It does
+   the app"; then: "the clouds look like crap, they are just a blurred mess and the city and road look basic and need further
+   definition, texture, depth and refinements." So the town has tower houses above its roofs, a thick wall with battlements and roofed
+   towers, weathered plaster and chimneys; the hill its terraces and olives; the road its wheel tracks, stones and low plants at its
+   edges; the far hills woods and fields; the sky is drawn wider than the land, its clouds never enlarged, so they stay crisp; by Night
+   a moonlit sky of broken clouds (Poly Haven's Kloppenheim 07 by Greg Zaal, its sky edited by Jarod Guest, CC0), its moon the
+   photograph's own, above the town. Her words (31 December 2026), of Vocatio's head before Delphi: "the landscape background looks lackluster and very basic. It does
    not really match the page or the theme of the Vocatio page and its meaning and function in the app. It all looks like a very poor
    match. Please redesign the 3D landscape for the Vocation page." Vocatio is the compass of your path, so its head shows a path, a
    choice and where it leads (Blender, Cycles; source/ingenium_heads/lands/vocatio/road.py): you stand on a gravel road at a

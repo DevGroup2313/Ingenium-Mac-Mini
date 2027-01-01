@@ -169,9 +169,9 @@ def mat_simple(name, tname, tint, scale, rough=0.92, nor=0.8, lift=None):
     nt.links.new(c, b.inputs["Base Color"]); b.inputs["Roughness"].default_value = rough
     n = L.boxtex(nt, ph(tname, "nor"), v, nc=True); nm = nt.nodes.new("ShaderNodeNormalMap"); nm.inputs["Strength"].default_value = nor
     nt.links.new(n.outputs[0], nm.inputs["Color"]); nt.links.new(nm.outputs[0], b.inputs["Normal"]); M[name] = m
-mat_simple("gravel", "gravel_road", (1.0, 1.0, 1.0), 3.0, rough=0.9, nor=1.6, lift=((0.80, 0.66, 0.46), 0.45))   # the road: pale, sunlit limestone gravel
+mat_simple("gravel", "gravel_road", (1.0, 1.0, 1.0), 4.2, rough=0.9, nor=1.25, lift=((0.80, 0.66, 0.46), 0.45))   # the road: pale, sunlit limestone gravel
 mat_simple("verge", "leafy_grass", (0.95, 1.08, 0.78), 2.5, rough=0.95, nor=0.9)       # its grass verges
-mat_simple("rut", "gravel_road", (0.86, 0.80, 0.70), 2.2, rough=0.8, nor=0.55, lift=((0.60, 0.50, 0.38), 0.4))   # 9.16: the wheel tracks, packed and darker
+mat_simple("rut", "gravel_road", (0.93, 0.88, 0.79), 4.2, rough=0.84, nor=0.7, lift=((0.70, 0.60, 0.47), 0.3))   # 9.16: the wheel tracks, packed and darker
 mat_simple("pebble", "dry_ground_rocks", (0.74, 0.68, 0.58), 0.6, rough=0.9, nor=1.0)   # 9.16: the stones at the road's edges, the ground's own
 
 
@@ -329,7 +329,18 @@ def ribbon(mat, P, w, lift, off=0.0):
 for P, w in ((RP, 5.0), (BP, 4.2)):
     ribbon("gravel", P, w, 0.05)
     ribbon("verge", P, 3.4, 0.035, off=w / 2 + 1.6); ribbon("verge", P, 3.4, 0.035, off=-(w / 2 + 1.6))
-    ribbon("rut", P, 0.62, 0.056, off=w * 0.2); ribbon("rut", P, 0.62, 0.056, off=-w * 0.2)      # 9.16: the wheel tracks
+    PR = [q for q in P if math.hypot(q[0] - XROAD[0], q[1] - XROAD[1]) > 11.0]                  # 9.16: the wheel tracks, worn into the
+    runs, cur = [], []                                                                           # gravel, fading out at the crossroads
+    for q in P:
+        if q in PR:
+            cur.append(q)
+        elif cur:
+            runs.append(cur); cur = []
+    if cur:
+        runs.append(cur)
+    for run in runs:
+        if len(run) > 2:
+            ribbon("rut", run, 0.5, 0.056, off=w * 0.2); ribbon("rut", run, 0.5, 0.056, off=-w * 0.2)
 for P, w, upto in ((RP, 5.0, 170.0), (BP, 4.2, 110.0)):           # 9.16: stones along the road's edges, the gravel's edge broken
     for i in range(1, len(P)):
         x, y = P[i]
