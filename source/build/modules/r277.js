@@ -40,6 +40,9 @@ function kept(){var s=W.state;if(!s||typeof s!=="object")return {};if(!s.appLogo
 function lakaySrc(){return flat(night()&&W.ING_SEALS&&ING_SEALS.lakayN?"lakayN":"lakay");}
 function clavisSrc(){return flat(night()&&W.ING_SEALS&&ING_SEALS.clavisN?"clavisN":"clavis");}
 var MORE={phaistos:1,nexus:1};function moreSrc(k){return flat(night()&&W.ING_SEALS&&ING_SEALS[k+"N"]?k+"N":k);}  /* 8.36: Phaistos and Nexus, by day and by night */
+/* 9.01: The Offline Project, one of her apps on every page (modules/r462.js), wears the master shield by Day and by Night (masterN, the
+   master edition's page carries it: build_page.py) */
+function masterSrc(){return flat(night()&&W.ING_SEALS&&ING_SEALS.masterN?"masterN":"master");}
 function own(name){var o=kept()[norm(name)];return o&&o.own&&o.src?o.src:"";}
 function src(name){var m=own(name);if(m)return m;var k=key(name);if(k==="lakay")return lakaySrc();if(k==="clavis")return clavisSrc();if(MORE[k]&&moreSrc(k))return moreSrc(k);var o=kept()[norm(name)];return o&&o.src||"";}
 function img(s,size,which){var im=new Image();im.src=s;im.alt="";im.className="ing-logo";im.draggable=false;im.decoding="async";if(size){im.style.width=im.style.height=Math.round(size)+"px";}
@@ -52,7 +55,7 @@ function el(name,size){var k=key(name),mine=own(name);
   if(k==="lakay"&&lakaySrc())return img(lakaySrc(),size,"lakay");
   if(k==="clavis"&&clavisSrc())return img(clavisSrc(),size,"clavis");
   if(MORE[k]&&moreSrc(k))return img(moreSrc(k),size,k);
-  if(k==="master"&&flat("master"))return img(flat("master"),size);
+  if(k==="master"&&flat("master"))return img(masterSrc(),size,"master");
   var s=src(name);if(s)return img(s,size);
   var d=wait(size,name);find(name).then(function(found){if(!found)return;[].forEach.call(D.querySelectorAll('[data-applogo-wait="'+norm(name).replace(/"/g,"")+'"]'),function(w){
     var sz=parseFloat(w.style.getPropertyValue("--s"))||size,im=img(found,sz);im.className=w.className.replace("ing-logo-wait","ing-logo");w.replaceWith(im);});});return d;}
@@ -90,6 +93,7 @@ if(D.body)boot();else D.addEventListener("DOMContentLoaded",boot);
 (function(){function go(){[].forEach.call(D.querySelectorAll('img[data-applogo="clavis"]'),function(im){var s=clavisSrc();if(s&&im.src!==s)im.src=s;});}function on(){try{new MutationObserver(go).observe(D.body,{attributes:true,attributeFilter:["data-theme"]});}catch(e){}}if(D.body)on();else D.addEventListener("DOMContentLoaded",on);})();
 /* 8.36: and Phaistos and Nexus wear their night pictures by night, and back by day */
 (function(){function go(){[].forEach.call(D.querySelectorAll('img[data-applogo="phaistos"],img[data-applogo="nexus"]'),function(im){var s=moreSrc(im.getAttribute("data-applogo"));if(s&&im.src!==s)im.src=s;});}function on(){try{new MutationObserver(go).observe(D.body,{attributes:true,attributeFilter:["data-theme"]});}catch(e){}}if(D.body)on();else D.addEventListener("DOMContentLoaded",on);})();
+(function(){function go(){[].forEach.call(D.querySelectorAll('img[data-applogo="master"]'),function(im){var s=masterSrc();if(s&&im.src!==s)im.src=s;});}function on(){try{new MutationObserver(go).observe(D.body,{attributes:true,attributeFilter:["data-theme"]});}catch(e){}}if(D.body)on();else D.addEventListener("DOMContentLoaded",on);})();  /* 9.01: the Offline Project's shield follows the light */
 function setOwn(name,s){var n=norm(name);if(!n||!/^data:image\//.test(String(s||"")))return false;kept()[n]={src:s,at:Date.now(),own:true};delete FIND[n];try{W.saveState&&saveState();}catch(e){}return true;}
 function clearOwn(name){var n=norm(name),o=kept()[n];if(!o||!o.own)return false;delete kept()[n];delete FIND[n];try{W.saveState&&saveState();}catch(e){}return true;}
 W.IngAppLogo={key:key,el:el,find:find,src:src,norm:norm,own:own,setOwn:setOwn,clearOwn:clearOwn,iconOf:iconOf};

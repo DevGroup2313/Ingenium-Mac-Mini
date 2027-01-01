@@ -21,6 +21,7 @@ var W = {
     failed: "Cette démonstration n’a pas pu s’ouvrir ici. Essayez « Ouvrir seule ».", parts: "Ouverture, {pct} %",
     door: "Ouvrir {app}", book: "Les instruments", thisDemo: "Présentée ici", sealGo: "{app} : ouvrir sa démonstration en direct", sealSee: "{app} : voir son instrument" }
 };
+/*@@LANG@@*/
 /*@@APPS@@*/
 /*@@APPS-WITHOUT@@*/
 /*@@HELPERS@@*/
@@ -36,6 +37,19 @@ var W = {
   clv.variants = (BUILD.apps && BUILD.apps.clavis) || [];
   APPS.push(clv); BYSLUG.clavis = clv; BYK.clavis = clv;
 })();
+/* 9.01: the language the hall opens in: the one chosen here before, else this device's own (English (US) on an American device), else
+   English (UK), the hall's own */
+(function () { var saved = store.get("lang", ""); if (saved && LANG_ORDER.indexOf(saved) >= 0) { lang = saved; return; }
+  var n = String(navigator.language || "").toLowerCase(), two = n.slice(0, 2); lang = n === "en-us" ? "en-US" : (two !== "en" && LANG_ORDER.indexOf(two) >= 0 ? two : "en"); })();
+/* 9.01: each app's words in every language (APP_TR, lang/*.json); English (US) from English, and a name kept as it is */
+(function () { var F = ["name", "line", "about", "tries", "runs"];
+  APPS.forEach(function (a) { var T = APP_TR[a.k] || {};
+    F.forEach(function (f) { var o = a[f]; if (!o || typeof o !== "object") return;
+      LANG_ORDER.forEach(function (l) { if (o[l] !== undefined) return;
+        if (T[f] && T[f][l] !== undefined) o[l] = T[f][l];
+        else o[l] = l === "en-US" ? (Array.isArray(o.en) ? o.en.map(usSpell) : usSpell(o.en)) : o.en; }); });
+    (a.variants || []).forEach(function (v) { if (!v || !v.label) return;
+      LANG_ORDER.forEach(function (l) { if (v.label[l] === undefined) v.label[l] = (LABEL_TR[v.label.en] || {})[l] || (l === "en-US" ? usSpell(v.label.en) : v.label.en); }); }); }); })();
 var NAMES = { cd: "Carpe Diem", forge: "The Forge", ingenium: "Ingenium", inkwell: "Inkwell", clavis: "Clavis", phaistos: "Phaistos" };
 function appName(k) { var a = BYK[k]; return a ? a.name[lang] : (NAMES[k] || k); }
 /* set by the author's steps for the version shown (LAYER.render): the apps it leaves out, the order of the seals around the crest,
@@ -92,14 +106,16 @@ function paintStage(rise) {
 function paintSeals() { var nt = night();
   [].forEach.call(hall.querySelectorAll(".sk"), function (h) { var k = h.getAttribute("data-k"); if ((TRIO && k === "inkwell") || HIDDEN_APPS[k]) { h.innerHTML = ""; return; }
     h.innerHTML = sealKey(k, nt, +h.getAttribute("data-size") || 72, h.getAttribute("data-go")); }); }
+/* 9.01: a device's caption in the language of the page (only the Fire tablet's two ways of standing need words) */
+function capOf(d) { return d[0] === "fire_hd10_upright" ? "Fire HD 10, " + t("fireUp") : d[0] === "fire_hd10_sideways" ? "Fire HD 10, " + t("fireSide") : d[1]; }
 function paintShelf() {
   var s = $("shelf"), box = $("devices"); if (!s) return; s.innerHTML = "";
   var D = BUILD.img && BUILD.img.devices; if (box) box.hidden = !D || TRIO;
   if (!D || TRIO) return; var nt = night();
   DEVICES.forEach(function (d) { var dk = d[0] + "_" + (nt ? "night" : "day"); if (!D[dk]) return;
     var f = document.createElement("figure"); f.className = /iphone|ipad|fire/.test(d[0]) ? "hand" : "desk";
-    var i = new Image(); i.loading = "lazy"; i.decoding = "async"; i.alt = lang === "fr" ? d[2] : d[1]; i.src = D[dk]; f.appendChild(i);
-    var c = document.createElement("figcaption"); c.textContent = lang === "fr" ? d[2] : d[1]; f.appendChild(c); s.appendChild(f); });
+    var i = new Image(); i.loading = "lazy"; i.decoding = "async"; i.alt = capOf(d); i.src = D[dk]; f.appendChild(i);
+    var c = document.createElement("figcaption"); c.textContent = capOf(d); f.appendChild(c); s.appendChild(f); });
 }
 /* a key that opens a room the build does not carry stays out of sight; a seal then goes to its instrument instead */
 function paintDoors() {
@@ -190,8 +206,8 @@ function paintRoom() {
   $("roomTitle").textContent = a.name[lang]; $("roomDate").textContent = a.date; $("roomAbout").textContent = a.about[lang];
   $("tryH").textContent = t("tryH"); $("roomTry").innerHTML = a.tries[lang].map(function (x) { return "<li>" + x + "</li>"; }).join("");
   $("roomRuns").textContent = t("runs") + colon() + a.runs[lang];
-  var V = BUILD.versions || {}, ed = BUILD.cdEdition === "Committee demo", B = { cd: "Carpe Diem " + V.cd + ", " + (lang === "fr" ? (ed ? "sa démo du comité" : "son échantillon public") : (ed ? "its Committee demo" : "its Public sample")),
-    forge: "The Forge " + V.forge + (lang === "fr" ? ", sa démonstration" : ", its demonstration"), ingenium: "Ingenium " + V.ingenium + (lang === "fr" ? ", son édition de démonstration" : ", its demo edition"),
+  var V = BUILD.versions || {}, ed = BUILD.cdEdition === "Committee demo", B = { cd: "Carpe Diem " + V.cd + ", " + t(ed ? "bCdCommittee" : "bCdSample"),
+    forge: "The Forge " + V.forge + ", " + t("bForge"), ingenium: "Ingenium " + V.ingenium + ", " + t("bIngenium"),
     inkwell: "Inkwell " + V.inkwell, clavis: "Clavis " + V.clavis }[a.k];
   var v = a.variants[curVar] || {};
   if (a.k === "cd" && v.label) B = "Carpe Diem " + V.cd + ", " + v.label[lang];
@@ -247,7 +263,7 @@ document.addEventListener("click", function (e) {
 
 /* ============================== words, day and night ============================== */
 function paintWords() {
-  document.documentElement.lang = lang === "fr" ? "fr" : "en-GB";
+  document.documentElement.lang = LANG_TAG[lang] || "en-GB";
   surfaceWords();
   $("refreshKey").title = t("refreshTip"); $("refreshKey").setAttribute("aria-label", t("refreshTip"));
   paintLangKey();
@@ -256,16 +272,16 @@ function paintWords() {
   $("builds").textContent = BUILD.line || "";
   paintSwitch(); if (cur) paintRoom();
 }
-function setLang(l) { lang = l; store.set("lang", l); paintWords(); paintHallArt(false); if (window.__opAfterWords) window.__opAfterWords(); }
+function setLang(l) { lang = langOk(l); store.set("lang", lang); LAYER.render(); if (window.__opAfterWords) window.__opAfterWords(); }  /* 9.01: the blocks too */
 /* the language key and its own list (the owner's words, 27 December 2026: "The language button needs its own drop down list panel
    because it will grow and right now its a little confusing how it works with the whole top bar"): the key names the language the
    page is in, with a small arrow; pressed, it opens its own list beneath it, one line for each language the page has words in (so
    the list grows as languages are added), each in its own name, the one in use ticked. Every line lifts under the pointer. */
-var NATIVE = { en: "English", fr: "Fran\u00e7ais", ht: "Krey\u00f2l ayisyen", es: "Espa\u00f1ol", it: "Italiano", pt: "Portugu\u00eas", de: "Deutsch", nl: "Nederlands" };
+var NATIVE = LANG_NATIVE;  /* 9.01: English (UK) and English (US), then the languages of her apps, each in its own words */
 var GLOBE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9s1.3-6.3 3.9-9z"/></svg>';
 var CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
 var TICK = '<svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-function langs() { return Object.keys(W).filter(function (k) { return W[k] && NATIVE[k]; }); }
+function langs() { return LANG_ORDER.filter(function (k) { return W[k] && NATIVE[k]; }); }
 function paintLangKey() {
   var k = $("langKey"), m = $("langMenu");
   k.innerHTML = GLOBE + '<span class="lw">' + (NATIVE[lang] || lang) + "</span>" + CHEV;
@@ -344,7 +360,7 @@ var LAYER = window.__opLayer = (function () {
     var el, ref, tp;
     try {
       switch (op.t) {
-        case "html": el = find(op.el); if (!el) return false; el.innerHTML = clean(op.html); return true;
+        case "html": el = find(op.el); if (!el) return false; if (!ownLang(op)) return true; el.innerHTML = clean(op.html); return true;
         case "attr": el = find(op.el); if (!el || !/^[a-z][a-z0-9:_-]*$/i.test(op.name || "") || /^on/i.test(op.name)) return false;
           if (op.value == null) el.removeAttribute(op.name); else el.setAttribute(op.name, (/^(href|src)$/i.test(op.name) && /^\s*(javascript|vbscript):/i.test(op.value)) ? "#" : op.value); return true;
         case "del": el = find(op.el); if (!el || !el.parentNode) return false; el.parentNode.removeChild(el); return true;
@@ -353,11 +369,13 @@ var LAYER = window.__opLayer = (function () {
         case "look": if (op.key === "*") LOOK = {}; else if (op.key === "set") { if (!op.value || typeof op.value !== "object") return false; Object.keys(op.value).forEach(function (k) { LOOK[k] = op.value[k]; }); } else LOOK[op.key] = op.value; return true;
         case "app": { var a = BYK[op.k]; if (!a || FIELDS.indexOf(op.field) < 0 && op.field !== "label" && op.field !== "screen") return false;
           if (op.field === "screen") { a.screen = String(op.value); return true; }
-          if (op.field === "label") { var v = a.variants[op.i | 0]; if (!v || !v.label) return false; v.label[op.lang === "fr" ? "fr" : "en"] = String(op.value); return true; }
+          if (op.field === "label") { var v = a.variants[op.i | 0]; if (!v || !v.label) return false; var LL = langOk(op.lang); v.label[LL] = String(op.value); if (LL === "en") v.label["en-US"] = usSpell(String(op.value)); return true; }
           if (op.field === "date") { a.date = String(op.value); return true; }
-          var L = op.lang === "fr" ? "fr" : "en"; if (!a[op.field]) return false;
-          a[op.field][L] = op.field === "tries" ? (Array.isArray(op.value) ? op.value.map(String) : String(op.value).split(/\n+/).filter(Boolean)) : String(op.value); return true; }
-        case "word": { var L2 = op.lang === "fr" ? "fr" : "en"; if (!W[L2] || !(op.key in W.en)) return false; W[L2][op.key] = op.value; return true; }
+          var L = langOk(op.lang); if (!a[op.field]) return false;
+          a[op.field][L] = op.field === "tries" ? (Array.isArray(op.value) ? op.value.map(String) : String(op.value).split(/\n+/).filter(Boolean)) : String(op.value);
+          if (L === "en") a[op.field]["en-US"] = Array.isArray(a[op.field].en) ? a[op.field].en.map(usSpell) : usSpell(a[op.field].en); return true; }
+        case "word": { var L2 = langOk(op.lang); if (!W[L2] || !(op.key in W.en)) return false; W[L2][op.key] = op.value;
+          if (L2 === "en" && W["en-US"]) W["en-US"][op.key] = Array.isArray(op.value) ? op.value.map(usSpell) : usSpell(op.value); return true; }
         /* a part this version leaves out: hidden from readers, shown faded while the author edits */
         case "hide": el = find(op.el); if (!el) return false; if (op.on === false) el.classList.remove("op-hid"); else el.classList.add("op-hid"); return true;
         case "seals": if (Array.isArray(op.order)) SEAL_ORDER = op.order.map(String);
@@ -396,11 +414,23 @@ var LAYER = window.__opLayer = (function () {
     return css;
   }
   function paintLook() { var st = document.getElementById("op-look"); if (!st) { st = document.createElement("style"); st.id = "op-look"; document.head.appendChild(st); } st.textContent = lookCss(); }
+  /* 9.01: the blocks of the page in its language (TR, lang/*.json), laid over the page as built, before the author's changes; English (US)
+     is the English with American spelling, its references and names kept */
+  function laySpeech() { var T = TR[lang], us = lang === "en-US"; if (!T && !us) return;
+    Object.keys(SURF).forEach(function (k) { var top = SURF[k]; if (!top) return;
+      $$("[data-t]", top).forEach(function (el) { var key = el.getAttribute("data-t");
+        if (us) { if (!KEEP_T[key]) { var h = el.innerHTML, u = usSpell(h); if (u !== h) el.innerHTML = u; } return; }
+        var v = T[key]; if (typeof v === "string") el.innerHTML = v; }); }); }
+  /* an edit of a block's words belongs to the language it was made in (an edit from before 9.01 is English); English (UK) and (US) share theirs;
+     an English edit still shows in another language where that language has no words of its own for the block */
+  function ownLang(op) { var L0 = langFam(op.lang || "en"), L1 = langFam(lang); if (L0 === L1) return true; if (L0 !== "en") return false;
+    var el = find(op.el), key = el && el.getAttribute("data-t"); return !(key && TR[lang] && TR[lang][key] !== undefined); }
   function render(fresh) {
     Object.keys(SURF).forEach(function (k) { if (SURF[k] && PRISTINE[k] != null) SURF[k].innerHTML = PRISTINE[k]; });
+    laySpeech();
     if (APPS0) APPS.forEach(function (a) { var o = APPS0[a.slug]; if (!o) return; FIELDS.forEach(function (f) { if (o[f] !== undefined) a[f] = copy(o[f]); });
       (o.labels || []).forEach(function (lb, i) { if (a.variants[i] && lb) a.variants[i].label = copy(lb); }); });
-    if (W0) { W.en = copy(W0.en); W.fr = copy(W0.fr); }
+    if (W0) Object.keys(W0).forEach(function (l) { W[l] = copy(W0[l]); });
     LOOK = {}; found = {}; HIDDEN_APPS = {}; SEAL_ORDER = null; EDITION_OF = {}; EDITION_ONLY = {}; META = {}; APPS.forEach(function (a) { delete a.screen; });
     steps().forEach(function (op) { found[op.id] = applyOne(op); });
     markApps(); paintMeta(); paintNotes();
@@ -431,7 +461,7 @@ var LAYER = window.__opLayer = (function () {
     capture: function () {
       APPS0 = {}; APPS.forEach(function (a) { var o = {}; FIELDS.forEach(function (f) { if (a[f] !== undefined) o[f] = copy(a[f]); });
         o.labels = a.variants.map(function (v) { return v && v.label ? copy(v.label) : null; }); APPS0[a.slug] = o; });
-      W0 = { en: copy(W.en), fr: copy(W.fr) };
+      W0 = {}; Object.keys(W).forEach(function (l) { W0[l] = copy(W[l]); });
       Object.keys(SURF).forEach(function (k) { if (SURF[k]) { nameAll(SURF[k], k); PRISTINE[k] = SURF[k].innerHTML; } });
       try { var b = document.getElementById("op-layer"); baked = b ? JSON.parse(b.textContent || "[]") : []; if (!Array.isArray(baked)) baked = []; } catch (e) { baked = []; }
       /* only the author's own copy lays her unpublished steps over the page; the public site shows what was published */

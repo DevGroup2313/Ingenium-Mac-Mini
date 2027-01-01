@@ -2162,6 +2162,10 @@ if not _m:
     sys.exit("seal data: not found")
 _seals = json.loads(_m.group(2))
 _seals["master"] = _ms["day"]
+# 9.01: and by Night, where the Offline Project is one of her apps (the master edition, not the lean copy The Forge carries): its logo
+# on every page that shows her apps follows the light (modules/r277.js, modules/r462.js)
+if editions.carries_apps(ED) and os.environ.get("ING_LEAN") != "1":
+    _seals["masterN"] = _ms["night"]
 # 6.55: Lakay's seal (its Spiral laid flat, apps/lakay_mark.py), where Lakay is carried: the master edition, not the lean copy The Forge carries
 _LAKAY_MARK = None
 if editions.carries_apps(ED) and os.environ.get("ING_LEAN") != "1" and os.path.exists(os.path.join(HERE, "apps", "builtin", "lakay_mark.json")):

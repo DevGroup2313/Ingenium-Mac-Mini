@@ -64,8 +64,8 @@ function warn(e){try{console.warn("Ingenium offline project:",e);}catch(_){}}
 var DATA=null;
 function data(){if(DATA)return DATA;var el=$("op-make-data");if(!el)return null;try{DATA=JSON.parse(el.textContent);}catch(e){DATA=null;}return DATA;}
 var KEYS4=["cd","forge","ingenium","inkwell"],KEYS3=["cd","forge","ingenium"];
-var SLUG={cd:"carpe-diem",forge:"the-forge",ingenium:"ingenium",inkwell:"inkwell"};
-var NAME={cd:"Carpe Diem",forge:"The Forge",ingenium:"Ingenium",inkwell:"Inkwell"};
+var SLUG={cd:"carpe-diem",forge:"the-forge",ingenium:"ingenium",inkwell:"inkwell",clavis:"clavis"};  /* 9.01: Clavis has its room in the new hall */
+var NAME={cd:"Carpe Diem",forge:"The Forge",ingenium:"Ingenium",inkwell:"Inkwell",clavis:"Clavis"};
 
 /* ---------- 1. bytes, compressed and written as text ---------- */
 function b64bytes(b64){var bin=atob(b64),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u;}
@@ -117,21 +117,53 @@ function make(opts){opts=opts||{};var four=opts.four!==false,X=data(),say=opts.s
           build.apps[slug]=[{file:"apps/"+slug+".html",mb:Math.round(len/1e5)/10,inside:"op-app-"+slug}];});});});});
   /* the demonstrations unpacked for this making are let go of, whether it ends well or not */
   p=p.then(function(){try{dx.release();}catch(e){}},function(e){try{dx.release();}catch(_){}throw e;});
+  /* 9.01: Clavis's room (the new hall, December 2026), from the copy of Clavis the app library keeps (carried since 7.65); a copy that
+     cannot be read leaves the hall as build_master_demo.py leaves it without --clavis: Clavis's seal leads to its card, with no room */
+  p=p.then(function(){return clavisPage();}).then(function(cl){if(!cl)return;say("Packing Clavis into the page…",0.93);
+    var u8=new TextEncoder().encode(cl.text);cl.text=null;
+    return dx.bytes.gzip(prepParts("clavis",u8)).then(function(z){inside.push('<script type="op/gz64" id="op-app-clavis">'+bytesb64(z)+"<\/script>");
+      build.apps.clavis=[{file:"apps/clavis.html",mb:Math.round(u8.length/1e5)/10,inside:"op-app-clavis"}];versions.clavis=cl.version;});});
   return p.then(function(){say("Putting the hall together…",0.97);
-    build.versions=versions;build.line="Carpe Diem "+versions.cd+" · The Forge "+versions.forge+" · Ingenium "+versions.ingenium+(four?" · Inkwell "+versions.inkwell:"");
-    build.img={seals:seals(),devices:X.devices};build.icons={day:X.icons.day,night:X.icons.night};
+    build.versions=versions;build.line=lineOf(versions,four);
+    build.img={seals:X.seals||seals(),devices:X.devices};build.icons={day:X.icons.day,night:X.icons.night};
     return (opts.hall?Promise.resolve(opts.hall):hall()).then(function(site){
-      if(site.indexOf("/*@@BUILD@@*/{}")<0||site.indexOf('/*@@LOADSEAL@@*/""')<0||site.indexOf("<title>The Offline Project</title>")<0||site.indexOf('<div id="app">')<0)
-        throw new Error("The hall's page has lost one of the places the build fills.");
-      site=site.replace("/*@@BUILD@@*/{}",function(){return JSON.stringify(build).replace(/<\//g,"<\\/");});
-      site=site.replace('/*@@LOADSEAL@@*/""',function(){return JSON.stringify(X.loadseal);});
-      site=site.replace("<title>The Offline Project</title>",function(){return "<title>The Offline Project</title>"+iconLinks(X);});
-      if(!four)site=site.replace('content="Carpe Diem, The Forge, Ingenium and Inkwell: four apps that live on your own device, each with its live demonstration."','content="Carpe Diem, The Forge and Ingenium: three apps that live on your own device, each with its live demonstration."');
-      var head='<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n<meta name="theme-color" content="#f5f3f7" media="(prefers-color-scheme: light)">\n<meta name="theme-color" content="#110d18" media="(prefers-color-scheme: dark)">\n<meta name="application-name" content="The Offline Project">\n';
-      site=head+site.replace('<div id="app">',function(){return '</head>\n<body>\n<div id="app">';});
-      var parts=[site,"\n"];inside.forEach(function(x){parts.push(x,"\n");});parts.push("</body>\n</html>\n");inside=null;
+      var parts=[fill(site,build,X,four,opts.author!==false),"\n"];inside.forEach(function(x){parts.push(x,"\n");});parts.push("</body>\n</html>\n");inside=null;
       var blob=new Blob(parts,{type:"text/html"});say("",1);
       return {blob:blob,name:four?"The Offline Project.html":"The Offline Project (without Inkwell).html",line:build.line,versions:versions,size:blob.size,four:four};});});}
+/* 9.01: the carried line of versions, as build_master_demo.py writes it */
+function lineOf(v,four){return "Carpe Diem "+v.cd+" · The Forge "+v.forge+" · Ingenium "+v.ingenium+(four&&v.inkwell?" · Inkwell "+v.inkwell:"")+(v.clavis?" · Clavis "+v.clavis:"");}
+/* 9.01: Clavis's page, as the app library keeps it */
+function clavisPage(){try{if(typeof libText!=="function"||!libState().apps.clavis)return Promise.resolve(null);}catch(e){return Promise.resolve(null);}
+  return Promise.resolve(libText("clavis")).then(function(t){if(!t)return null;var m=/<meta name="version" content="(\d+)"/.exec(t.slice(0,60000));
+    if(!m){warn("the library's Clavis is not a page of Clavis");return null;}return {text:t,version:m[1]};},function(e){warn(e);return null;});}
+/* 9.01: the hall filled (build_master_demo.py, section 4): its build, the loading page's shield by Day and by Night, its icons, its head;
+   the Author Studio stays in her own copy, opened for her (her answer H2: "Absent; only my own copies carry it"), and is taken out of a
+   copy saved or kept to be given (between its markers, as build_master_demo.py takes it out without --author) */
+function fill(site,build,X,four,author){
+  if(site.indexOf("/*@@BUILD@@*/{}")<0||site.indexOf('/*@@LOADSEAL@@*/""')<0||site.indexOf("<title>The Offline Project</title>")<0||site.indexOf('<div id="app">')<0)
+    throw new Error("The hall's page has lost one of the places the build fills.");
+  [["/*@@AUTHOR-START@@*/","/*@@AUTHOR-END@@*/"],["/*@@AUTHOR-CSS-START@@*/","/*@@AUTHOR-CSS-END@@*/"]].forEach(function(m){var i0=site.indexOf(m[0]);if(i0<0)return;
+    if(!author){var i1=site.indexOf(m[1],i0);if(i1>i0)site=site.slice(0,i0)+site.slice(i1+m[1].length);}});
+  build.author=!!author;
+  site=site.replace("/*@@BUILD@@*/{}",function(){return JSON.stringify(build).replace(/<\//g,"<\\/");});
+  site=site.replace('/*@@LOADSEAL@@*/""',function(){return JSON.stringify(X.loadseal);});
+  if(site.indexOf('/*@@LOADSEALN@@*/""')>=0)site=site.replace('/*@@LOADSEALN@@*/""',function(){return JSON.stringify(X.loadsealN||X.loadseal);});
+  site=site.replace("<title>The Offline Project</title>",function(){return "<title>The Offline Project</title>"+iconLinks(X);});
+  if(!four)site=site.replace('content="Carpe Diem, The Forge, Ingenium and Inkwell: four apps that live on your own device, each with its live demonstration."','content="Carpe Diem, The Forge and Ingenium: three apps that live on your own device, each with its live demonstration."');
+  var head='<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n<meta name="theme-color" content="#f5f3f7" media="(prefers-color-scheme: light)">\n<meta name="theme-color" content="#110d18" media="(prefers-color-scheme: dark)">\n<meta name="application-name" content="The Offline Project">\n';
+  return head+site.replace('<div id="app">',function(){return '</head>\n<body>\n<div id="app">';});}
+/* 9.01: the hall alone, made fresh from the hall Ingenium carries, with no app packed inside it (each app is in the library on its own):
+   what the app library, Lector, Code and the chat read as The Offline Project's own page (modules/r462.js). Quick: nothing is unpacked */
+function versNow(){var M=(DX()&&DX().meta)||{},A={};try{A=libState().apps||{};}catch(e){}var v={};
+  v.cd=(M.cd&&M.cd.version)||"";v.forge=(M.forge&&M.forge.version)||"";try{v.ingenium=String(ING_VERSION);}catch(e){v.ingenium="";}
+  v.inkwell=(A.inkwell&&A.inkwell.version)||"";v.clavis=(A.clavis&&A.clavis.version)||"";return v;}
+function makeHall(opts){opts=opts||{};var X=data();if(!X)return Promise.reject(new Error("This copy does not carry what the Offline Project is made from."));
+  var four=opts.four!==false,v=versNow(),build={preview:false,apps:{},app:true,hallOnly:true,cdEdition:"Public sample"};if(!four)build.without=["inkwell"];
+  (four?KEYS4:KEYS3).concat(["clavis"]).forEach(function(k){build.apps[SLUG[k]]=[{file:"apps/"+SLUG[k]+".html"}];});
+  build.versions=v;build.line=lineOf(v,four);build.icons={day:X.icons.day,night:X.icons.night};
+  /* lean: the hall's own code and words, without its pictures, for a reader (Lector, the chat) to whom they are only noise */
+  build.img=opts.lean?{seals:{},devices:{}}:{seals:X.seals||seals(),devices:X.devices};
+  return hall().then(function(site){return fill(site,build,X,four,opts.author===true)+"\n</body>\n</html>\n";});}
 
 /* ---------- 4. Fabrica: The Offline Project at the head of her apps ---------- */
 function opState(){if(!state.opMake||typeof state.opMake!=="object")state.opMake={four:true,use:{}};if(!state.opMake.use)state.opMake.use={};return state.opMake;}
@@ -183,15 +215,16 @@ function paintWork(){if(!ON)return;var w=$("fbWorkBody"),f=$("fbWorkFoot");if(!w
   else if(!BUSY&&LAST&&LAST.sig===sig())STATE={text:"Made: "+LAST.r.name+", "+(Math.round(LAST.r.size/1e5)/10)+" MB · "+LAST.r.line+". It lives only in this window until you save it.",cls:"ok",pc:1};
   else if(!BUSY)STATE={text:"",cls:"",pc:0};
   w.appendChild(box);setState(STATE.text,STATE.cls,STATE.pc);}
-function made(){var s=sig();if(LAST&&LAST.sig===s)return Promise.resolve(LAST.r);var o=opState();
-  return make({four:o.four!==false,say:function(t,pc){if(t)setState(t,"",pc);}}).then(function(r){LAST={sig:s,r:r};return r;});}
+/* 9.01: opened for her, her copy carries its Author Studio; saved to be given, it does not (her answer H2) */
+function made(author){var s=sig()+(author?"|studio":"");if(LAST&&LAST.sig===s)return Promise.resolve(LAST.r);var o=opState();
+  return make({four:o.four!==false,author:!!author,say:function(t,pc){if(t)setState(t,"",pc);}}).then(function(r){LAST={sig:s,r:r};return r;});}
 /* the window is opened at the press itself (a window opened after the making, which takes a while, is refused as a pop-up), says
    that it is being made, and is given the page when it is ready */
 function run(what){if(BUSY)return;var win=null;
   if(what==="open"){try{win=W.open("","_blank");}catch(e){win=null;}
     if(win)try{win.document.write('<!doctype html><meta charset="utf-8"><title>The Offline Project</title><body style="margin:0;display:grid;place-items:center;height:100vh;font:15px/1.5 -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;background:#f5f3f7;color:#221a2e">Making the Offline Project from your apps\u2019 demonstrations\u2026</body>');win.document.close();}catch(e){}}
   BUSY=true;paintWork();setState("Getting ready…","",0.02);
-  made().then(function(r){BUSY=false;paintWork();if(what==="open")openMade(r,win);else saveMade(r);return r;},
+  made(what==="open").then(function(r){BUSY=false;paintWork();if(what==="open")openMade(r,win);else saveMade(r);return r;},
     function(e){BUSY=false;paintWork();setState(String(e&&e.message||e),"bad",0);warn(e);try{if(win&&!win.closed)win.close();}catch(_){}});}
 function openMade(r,win){var u=URL.createObjectURL(r.blob);
   if(!win||win.closed){try{win=W.open(u,"_blank");}catch(e){win=null;}if(!win){toast("This window cannot open it here, so it is saved instead.");saveMade(r);return;}}
@@ -213,7 +246,7 @@ function editHall(){var pr=ownHallProject();try{go("code");}catch(e){}
 var FRESH=null;
 function fresh(four){if(FRESH)return FRESH;toast("Making the Offline Project"+(four?"":" without Inkwell")+" from your apps' demonstrations. It takes a little while.");
   var o=opState(),s=sig(four);
-  FRESH=(LAST&&LAST.sig===s?Promise.resolve(LAST.r):make({four:four}).then(function(r){LAST={sig:s,r:r};return r;}))
+  FRESH=(LAST&&LAST.sig===s?Promise.resolve(LAST.r):make({four:four,author:false}).then(function(r){LAST={sig:s,r:r};return r;}))
     .then(function(r){return r.blob.text().then(function(t){FRESH=null;return {r:r,text:t};});},function(e){FRESH=null;throw e;});return FRESH;}
 function listRows(){return [{four:true,name:"The Offline Project",sub:"All four apps' demonstrations, made fresh"},{four:false,name:"The Offline Project, without Inkwell",sub:"The demonstrations of Carpe Diem, The Forge and Ingenium, made fresh"}];}
 function wrapApps(){var A=W.IngApps;if(!A||A.__r246||typeof A.choose!=="function")return;var oc=A.choose;A.__r246=1;
@@ -271,6 +304,8 @@ function bringOpts(sh){if(!sh||sh.querySelector(".op-bring"))return;var end=sh.q
 function bringWatch(){var root=$("fb");if(!root||root.__opBring)return;root.__opBring=1;
   try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var a=ms[i].addedNodes;for(var j=0;j<a.length;j++){var n=a[j];if(n.nodeType!==1||!n.classList||!n.classList.contains("f-sheet-wrap"))continue;
       var sh=n.querySelector(".f-sheet"),h3=sh&&sh.querySelector("h3");if(h3&&/^Bring an app in$/.test(h3.textContent))bringOpts(sh);}}}).observe(root,{childList:true});}catch(e){warn(e);}}
+/* 9.01: the library's entry for the Offline Project (modules/r462.js) asks for the hall alone, or for the whole app opened for her */
+W.IngOP={hall:function(o){return makeHall(o);},open:function(){run("open");},make:function(o){return make(o);},versions:function(){return versNow();},line:function(){return lineOf(versNow(),true);}};
 function boot(){if(!data())return;try{wrapApps();wrapPlus();}catch(e){warn(e);}var n=0;(function again(){if($("fbRepos")){watch();return;}if(++n<240)(window.IngGate?IngGate.later:setTimeout)(again,500);})();}
 if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",boot);else boot();
 W.addEventListener("load",function(){setTimeout(boot,1200);});

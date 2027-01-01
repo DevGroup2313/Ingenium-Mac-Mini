@@ -80,6 +80,7 @@ def skip_modules(ed):
     out |= {"r459.js"}  # 8.94 (made as 8.92's r458): the Guide's and Settings's heads and the instruments she approved (their pictures, 11 MB, beside the page), the master's alone
     out |= {"r246.js"}  # 6.48: the Offline Project made from her apps in Fabrica, the master's alone (it gathers her four apps)
     out |= {"r268.js"}  # 6.77: the demonstrations the master edition carries for it (her apps' demos), the master's alone
+    out |= {"r462.js"}  # 9.01: the Offline Project among her apps on every page, made fresh, the master's alone (it gathers her apps)
     out |= {"r420.js"}  # 8.11: every edition of her apps made in Fabrica, from the recipes the master edition alone carries
     out |= {"r275.js"}  # 6.82: puts back the copy of itself an app carried inside the page leaves out; only the master carries the apps
     out |= {"r258.js"}  # 6.65: her build library on the Folders page, the master's alone (it names her apps; modules/r208.js calls it only where it is)
