@@ -998,7 +998,7 @@ function vcBaseUrl(nt,part){var k="base"+nt+part+(part==="chap"?VCFIN.chap:"");i
   VC.urls[k]=vcPaint(314,part==="chap"?131.5:part==="well"?131.5:107,part==="chap"?152.5:part==="well"?157:131.9,function(x,y,r,ph,o){var t,u,a;
     if(part==="chap"){
       if(r>=150){t=(152.5-r)/2.5;a=1.15*(1-2*t);vcN(a,0,ph,n);vcSilver(n[0],n[1],n[2],nt,o);return 1;}
-      if(r>=134){if(VCFIN.chap==="ivory"){var PE=nt?[.14,.095,.26]:[.975,.955,.915],gr=.955+.06*vcGrain(r*1.3),sh=(1-.09*vcS(147,150,r)-.09*vcS(136,134,r))*(1+(nt?.05:.02)*(-(x+y)/300));
+      if(r>=134){if(VCFIN.chap==="ivory"){var PE=nt?[.14,.095,.26]:[.99,.945,.86],gr=.955+.06*vcGrain(r*1.3),sh=(1-.09*vcS(147,150,r)-.09*vcS(136,134,r))*(1+(nt?.05:.02)*(-(x+y)/300));
           o[0]=PE[0]*gr*sh;o[1]=PE[1]*gr*sh;o[2]=PE[2]*gr*sh;return 1;}
         turned(ph,r,o,1-.1*vcS(147,150,r)-.1*vcS(136,134,r));return 1;}
       t=(134-r)/2.5;a=1.15*(1-2*t);vcN(a,0,ph,n);vcSilver(n[0],n[1],n[2],nt,o);return 1;}
@@ -1006,7 +1006,7 @@ function vcBaseUrl(nt,part){var k="base"+nt+part+(part==="chap"?VCFIN.chap:"");i
     if(r>=110){t=(131.5-r)/21.5;u=1-2*t;a=.42*u*u*u;vcN(a,0,ph,n);vcEnamel(n[0],n[1],n[2],EN,nt,o);var sd=1-.25*vcS(112.5,110,r)-.18*vcS(129,131.5,r);o[0]*=sd;o[1]*=sd;o[2]*=sd;return 1;}
     t=(110-r)/2.5;a=1.15*(1-2*t);vcN(a,0,ph,n);vcSilver(n[0],n[1],n[2],nt,o);return 1;},3);return VC.urls[k];}
 /* the dial's enamel, its fine sunray guilloche catching the light along the light's line: a layer of its own, for it turns */
-function vcDialUrl(nt){var k="dial"+nt;if(VC.urls[k])return VC.urls[k];var PE=nt?[.14,.095,.26]:[.975,.955,.915],kx=Math.atan2(VCL[1],VCL[0]);
+function vcDialUrl(nt){var k="dial"+nt;if(VC.urls[k])return VC.urls[k];var PE=nt?[.14,.095,.26]:[.99,.945,.86],kx=Math.atan2(VCL[1],VCL[0]);
   VC.urls[k]=vcPaint(216,0,107.8,function(x,y,r,ph,o){var lit=(.35+.65*Math.abs(Math.cos(ph-kx))),ray=Math.cos(ph*180)*lit*vcS(28,34,r)*(1-vcS(54,60,r)),
       wav=Math.cos(r*2.15+1.7*Math.sin(ph*12))*(.4+.6*Math.abs(Math.cos(ph-kx+.6)))*vcS(60,64,r)*(1-vcS(86,90,r)),
       gl=1+(nt?.06:.022)*ray+(nt?.05:.02)*wav+.01*(vcGrain(r*1.7+ph*31)-.5),lift=1+(nt?.06:.025)*(-(x+y)/150),edge=1-(nt?.18:.07)*vcS(101,107.8,r);
@@ -1033,7 +1033,7 @@ function vcHex(c){var h=function(v){v=Math.round(Math.max(0,Math.min(1,v))*255);
 /* the rose: four silver cardinal points (the north in violet enamel, pointing at the stage in hand), four violet points between them and
    sixteen fine silver ones, each a raised facet pair lit by the same light as the case */
 function vcRose(nt){var c=108,id="skv"+(++VC.n),f=function(v){return v.toFixed(2);},o=[0,0,0],VI=nt?[.40,.27,.70]:[.45,.30,.78],VN=nt?[.36,.22,.66]:[.40,.24,.72];
-  var ink=nt?"rgba(232,224,250,.32)":"rgba(52,30,100,.42)",rings=svg("svg",{viewBox:"0 0 216 216","aria-hidden":"true"});
+  var ink=nt?"rgba(236,206,150,.32)":"rgba(104,66,24,.42)",rings=svg("svg",{viewBox:"0 0 216 216","aria-hidden":"true"});
   rings.appendChild(svg("circle",{cx:c,cy:c,r:"104",fill:"none",stroke:ink,"stroke-width":".6"}));
   vcDialArt(rings,c,nt);
   function layer(pts){var top=svg("svg",{viewBox:"0 0 216 216","aria-hidden":"true"}),df=svg("defs",{}),edge=svg("svg",{viewBox:"0 0 216 216","aria-hidden":"true"}),shd=svg("svg",{viewBox:"0 0 216 216","aria-hidden":"true"}),df2=svg("defs",{});
@@ -1054,16 +1054,16 @@ function vcRose(nt){var c=108,id="skv"+(++VC.n),f=function(v){return v.toFixed(2
   out.layers.forEach(function(Ly){vcFacets(Ly.top,0,nt,VI,VN);});return out;}
 /* the dial's engraving: Ingenium's own ornament, after the old dials she chose */
 function vcDialArt(g0,c,nt){var f=function(v){return v.toFixed(2);},i,a,k,id="skv"+(++VC.n),P=function(r,t){return [c+r*Math.cos(t),c+r*Math.sin(t)];},D=Math.PI/180,
-    groove=nt?"rgba(208,192,248,.5)":"rgba(66,36,140,.6)",lipc=nt?"rgba(4,1,14,.55)":"rgba(255,255,255,.96)",
+    groove=nt?"rgba(232,190,112,.58)":"rgba(122,80,24,.68)",lipc=nt?"rgba(4,1,14,.55)":"rgba(255,249,236,.96)",
     df=svg("defs",{}),lp=svg("g",{}),eng=svg("g",{}),sh=svg("g",{}),hi=svg("g",{}),body=svg("g",{}),sp=svg("g",{});
   g0.appendChild(df);[lp,eng,sh,hi,body,sp].forEach(function(e){g0.appendChild(e);});
   var bl=svg("filter",{id:id+"b",x:"-5%",y:"-5%",width:"110%",height:"110%"});bl.appendChild(svg("feGaussianBlur",{stdDeviation:nt?".55":".45"}));df.appendChild(bl);
-  sh.setAttribute("filter","url(#"+id+"b)");sh.setAttribute("fill",nt?"rgba(0,0,0,.66)":"rgba(40,16,92,.34)");hi.setAttribute("fill",nt?"rgba(255,255,255,.26)":"#ffffff");
+  sh.setAttribute("filter","url(#"+id+"b)");sh.setAttribute("fill",nt?"rgba(0,0,0,.66)":"rgba(92,58,22,.3)");hi.setAttribute("fill",nt?"rgba(255,246,228,.26)":"#fffaf0");
   sp.setAttribute("fill","#ffffff");sp.setAttribute("opacity",nt?".75":".9");
   var grad=function(n,stops,x1,y1,x2,y2){var gr=svg("linearGradient",{id:id+n,x1:x1,y1:y1,x2:x2,y2:y2});stops.forEach(function(p){gr.appendChild(svg("stop",{offset:p[0],"stop-color":p[1]}));});df.appendChild(gr);return "url(#"+id+n+")";};
   var vio=grad("v",nt?[["0","#d6c8f8"],["1","#8f70dc"]]:[["0","#8562d8"],["1","#4b2a9f"]],"0","0","1","1"),
       vStar=grad("t",nt?[["0","#efe8ff"],["1","#a585ea"]]:[["0","#9d7be6"],["1","#4a2797"]],"0","0","1","1"),
-      pearl=nt?"#e9e1fb":"#fbf9ff",pline=nt?"rgba(60,36,120,.4)":"rgba(80,50,150,.35)";
+      pearl=nt?"#f1e6d2":"#fdf5e6",pline=nt?"rgba(60,36,120,.4)":"rgba(132,90,34,.42)";
   var og=svg("radialGradient",{id:id+"o",cx:".5",cy:".5",r:".55"});[["0",nt?"#e6dcfd":"#d9ccfa"],[".55",nt?"#9d7fe6":"#8a66dc"],["1",nt?"#4a2f96":"#45238f"]].forEach(function(p){og.appendChild(svg("stop",{offset:p[0],"stop-color":p[1]}));});df.appendChild(og);
   /* the tools: a cut, engraved with its lit lip; a piece of raised work with its shadow and lit edge; a pen stroke that swells and tapers */
   function cut(d,w,op){var o={d:d,fill:"none",stroke:lipc,"stroke-width":f(w*.9+.08)},b={d:d,fill:"none",stroke:groove,"stroke-width":f(w)};if(op!=null){o.opacity=op;b.opacity=op;}lp.appendChild(svg("path",o));eng.appendChild(svg("path",b));}
@@ -1100,7 +1100,7 @@ function vcDialArt(g0,c,nt){var f=function(v){return v.toFixed(2);},i,a,k,id="sk
     [59,77].forEach(function(r){var dd="";for(i=0;i<120;i++){var dq=P(r,i*3*D);dd+=ring(dq[0],dq[1],.3);}body.appendChild(svg("path",{d:dd,fill:groove,opacity:".75"}));});
     /* the six rooms, raised as Home's orbs, each with its wake along its orbit and its fine rim */
     [[50,200,3],[50,20,3],[68,112,3.6],[68,292,3.6],[86,66,4.2],[86,246,4.2]].forEach(function(o){var r=o[0],t=o[1],q=P(r,t*D),rr=o[2];
-      body.appendChild(svg("path",{d:outline(arc(c,c,r+.75,t-38,t-rr*1.2/r/D,26),.05,rr*.95,0,1),fill:nt?"rgba(190,170,245,.38)":"rgba(106,63,181,.28)"}));
+      body.appendChild(svg("path",{d:outline(arc(c,c,r+.75,t-38,t-rr*1.2/r/D,26),.05,rr*.95,0,1),fill:nt?"rgba(236,200,130,.4)":"rgba(106,63,181,.44)"}));
       cut(ring(q[0],q[1],rr+1.5),.22);raise(ring(q[0],q[1],rr),"url(#"+id+"o)");sp.appendChild(svg("path",{d:ring(q[0],q[1],rr*.3)}));});
     /* two constellations of the engine logo's stars, joined by hairlines, and stars between */
     var C1=[[61,150,1.7],[66,164,1.2],[74,171,1.5],[79,160,1.1]],C2=[[43,318,1.5],[55,332,1.2],[62,316,1.6]],
@@ -1179,9 +1179,9 @@ function vcMedal(num,kind,nt){var s=svg("svg",{viewBox:"0 0 30 30","class":"md",
   function sil(a,ph){vcN(a,0,ph,n);vcSilver(n[0],n[1],n[2],nt,o);return vcHex(o);}
   var ul=-2.36,dr=.785;/* up-left and down-right */
   lg(id+"o",[["0",sil(.9,ul)],[".5",sil(.9,-.8)],["1",sil(.9,dr)]]);lg(id+"i",[["0",sil(-.9,ul)],[".5",sil(-.9,-.8)],["1",sil(-.9,dr)]]);
-  var done=kind!=="ahead",E=done?(nt?[.47,.27,.68]:[.52,.30,.72]):(nt?[.84,.79,.70]:[.98,.95,.87]),e0=[0,0,0],e1=[0,0,0];/* violet for a stage done (and the one in hand), pearl for one ahead */
+  var done=kind!=="ahead",E=done?(nt?[.47,.27,.68]:[.52,.30,.72]):(nt?[.92,.77,.53]:[1.0,.91,.72]),e0=[0,0,0],e1=[0,0,0];/* violet for a stage done (and the one in hand), pearl for one ahead */
   vcEnamel(-.12,-.15,1,E,nt,e0);vcEnamel(.12,.15,1,E,nt,e1);lg(id+"e",[["0",vcHex(e0)],["1",vcHex(e1)]]);
-  s.appendChild(svg("circle",{cx:"15",cy:"15",r:"12.1",fill:nt?"rgba(4,1,12,.6)":"rgba(26,12,56,.32)"}));
+  s.appendChild(svg("circle",{cx:"15",cy:"15",r:"12.1",fill:nt?"rgba(4,1,12,.6)":"rgba(74,44,14,.3)"}));
   s.appendChild(svg("circle",{cx:"15",cy:"15",r:"11.5",fill:"url(#"+id+"o)"}));
   s.appendChild(svg("circle",{cx:"15",cy:"15",r:"10.35",fill:"url(#"+id+"i)"}));
   s.appendChild(svg("circle",{cx:"15",cy:"15",r:"9.4",fill:"url(#"+id+"e)"}));
@@ -1206,7 +1206,7 @@ function vcMask(num){var k="m"+num;if(VCM[k])return VCM[k];var ready=vcFontIn();
 function vcMaskAt(M,x,y){var u=x*M.Z+M.N/2-.5,v=y*M.Z+M.N/2-.5,i=Math.floor(u),j=Math.floor(v);if(i<0||j<0||i>=M.N-1||j>=M.N-1)return 0;var fu=u-i,fv=v-j,N=M.N,h=M.h;
   return h[j*N+i]*(1-fu)*(1-fv)+h[j*N+i+1]*fu*(1-fv)+h[(j+1)*N+i]*(1-fu)*fv+h[(j+1)*N+i+1]*fu*fv;}
 function vcMedalUrl(num,kind,nt){var key="md2|"+num+"|"+kind+"|"+(nt?1:0);if(VC.urls[key])return VC.urls[key];var ready=vcFontIn();
-  var M=vcMask(num),n=[0,0,0],fc=[0,0,0],nc=[0,0,0],done=kind!=="ahead",E=done?(nt?[.47,.27,.68]:[.52,.30,.72]):(nt?[.84,.79,.70]:[.98,.95,.87]),V=nt?[.54,.34,.78]:[.46,.24,.66];
+  var M=vcMask(num),n=[0,0,0],fc=[0,0,0],nc=[0,0,0],done=kind!=="ahead",E=done?(nt?[.47,.27,.68]:[.52,.30,.72]):(nt?[.92,.77,.53]:[1.0,.91,.72]),V=nt?[.54,.34,.78]:[.46,.24,.66];
   var R=15.6,EDGE=14.4,BEZ=12.8,GRV=12.2,WIRE0=10.9,WIRE1=11.6;
   /* 6.98: painted at the medallions' original size, at her word: "I want the size of the little balls inside of Vocatio's compass to be
      remain smaller in their original sizes, they look really odd bigger." 6.96's medallion was 11.5 of its 30 units across its silver rim,
