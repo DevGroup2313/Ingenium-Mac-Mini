@@ -80,7 +80,7 @@
       yesMain: "Make it the main version", mainWas: "The main version as it was, {d}", madeMain: "{v} is the main version now. The one before it is kept as {w}.",
       histOf: "The history of {v}", histHint: "Every change leaves a point here, and every change ever made is kept on this device. Restore any point: the state before it is kept as a point too, so a restore can be undone.",
       histNone: "No change in this version yet.", restore: "Restore", restoreCopy: "As a new copy", restored: "Restored to {d}.", restoredCopy: "Made a new copy from {d}: {v}.",
-      hOpened: "As it was when the studio opened", hBefore: "Before restoring", hFrom: "Made from {v}", hRestore: "Restored a point of {d}", hMain: "Became the main version", hKept: "Kept from the main version",
+      hOpened: "As it was when the studio opened", hBefore: "Before restoring", hFrom: "Made from {v}", hFromMain: "Made from the main version", hRestore: "Restored a point of {d}", hMain: "Became the main version", hKept: "Kept from the main version",
       hUndoLast: "Undid the last change", hRemove: "Undid a change", hImport: "Brought in changes", hBack: "Brought back from Deleted versions",
       versAll: "Every version", open: "Open", cmpWith: "Compare", cmpTitle: "Comparing {a} and {b}", cmpShow: "Show {v}", cmpStop: "Stop comparing",
       cmpOnly: "Only in {v}", cmpSame: "The two versions hold the same changes.", trash: "Deleted versions", trashNone: "No version has been deleted.",
@@ -140,7 +140,7 @@
       yesMain: "En faire la version principale", mainWas: "La version principale telle qu’elle était, {d}", madeMain: "{v} est maintenant la version principale. La précédente est gardée sous le nom {w}.",
       histOf: "L’historique de {v}", histHint: "Chaque modification laisse ici un point, et chaque modification faite est gardée sur cet appareil. Restaurez n’importe quel point : l’état d’avant est gardé lui aussi, si bien qu’une restauration peut être annulée.",
       histNone: "Aucune modification dans cette version pour l’instant.", restore: "Restaurer", restoreCopy: "En nouvelle copie", restored: "Restauré au {d}.", restoredCopy: "Nouvelle copie faite à partir du {d} : {v}.",
-      hOpened: "Tel qu’il était à l’ouverture de l’atelier", hBefore: "Avant la restauration", hFrom: "Faite à partir de {v}", hRestore: "Restauré un point du {d}", hMain: "Devenue la version principale", hKept: "Gardée de la version principale",
+      hOpened: "Tel qu’il était à l’ouverture de l’atelier", hBefore: "Avant la restauration", hFrom: "Faite à partir de {v}", hFromMain: "Faite à partir de la version principale", hRestore: "Restauré un point du {d}", hMain: "Devenue la version principale", hKept: "Gardée de la version principale",
       hUndoLast: "Annulé la dernière modification", hRemove: "Annulé une modification", hImport: "Apporté des modifications", hBack: "Reprise des versions supprimées",
       versAll: "Toutes les versions", open: "Ouvrir", cmpWith: "Comparer", cmpTitle: "Comparaison de {a} et {b}", cmpShow: "Montrer {v}", cmpStop: "Arrêter la comparaison",
       cmpOnly: "Seulement dans {v}", cmpSame: "Les deux versions contiennent les mêmes modifications.", trash: "Versions supprimées", trashNone: "Aucune version n’a été supprimée.",
@@ -245,7 +245,7 @@
   function firstPoint(v) { if (!stack(v).length) { var list = listNow(v); keepOps(list); record(v, t("hOpened"), list.map(function (o) { return o.id; }), true); } }
   function sayOp(op) { var s = said(op); return s[0] + (s[1] ? " \u00b7 " + s[1] : ""); }
   /* the main version kept: an edit made while it is open goes into a new copy of it */
-  function toCopy() { firstPoint(""); var id = makeVersion(t("workName", { d: stamp() }), "main"); point(t("hFrom", { v: t("main") }), id); S.note = t("toCopy", { v: vName(id) }); return id; }
+  function toCopy() { firstPoint(""); var id = makeVersion(t("workName", { d: stamp() }), "main"); point(t("hFromMain"), id); S.note = t("toCopy", { v: vName(id) }); return id; }
   function change(fn, what) { if (!L.version()) toCopy(); else firstPoint(L.version()); fn(); S.redo = []; point(what); after(); if (S.note) paintHead(); }
   function setTo(v, ids) { L.setList(v, opsOf(ids)); }
   function undo() { var v = L.version(), st = stack(v); if (st.length < 2) { S.note = t("nothingUndo"); paintHead(); return; }
