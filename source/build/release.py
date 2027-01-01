@@ -476,6 +476,7 @@ def editions():
     # 6.77: the demo edition is the very one page() built and the master page carries (its fingerprint is in the page's slot);
     # 8.11: so are the full and gift editions, each in its own slot. An edition the master page does not carry is built here.
     mp = open(os.path.join(R["mini"], "ingenium.html"), encoding="utf-8").read()
+    whole_rows, side = [], {}
     for e, n in zip(("full", "gift", "demo"), names):
         slot = re.search(r'<script id="(?:ing-tail:)?%s"[^>]*\bdata-sha256="([0-9a-f]{64})"' % demo_recipe.SLOTS[e], mp)
         if slot:
@@ -489,6 +490,30 @@ def editions():
         t = open(os.path.join(d, n), encoding="utf-8").read()
         m = re.search(r'var ING_VERSION="([0-9.]+)"', t)
         assert m and m.group(1) == vj["v"], n
+        # 9.17 (1 January 2027): each edition in the repositories' form, as the master page is (carried.py): its largest blocks (Clavis
+        # in the full edition's browser, the street of Babylon, the instruments' pictures, the Quiet Screen's visits) in files beside it.
+        # Every edition now carries what the master's heads carry (her word of full parity), and the full edition, whole, is more than
+        # GitHub keeps in one file (100 MiB). The apps put each file back in its place when they build (tools/get_editions.py); a page
+        # served with its files fetches each the first time it is wanted, checked against the length and fingerprint the page names.
+        whole_rows.append("  %s  whole:%s (%d bytes)" % (hashlib.sha256(t.encode("utf-8")).hexdigest(), n, len(t.encode("utf-8"))))
+        sp, files = carried.split(t, base=os.path.join(H, "apps", "builtin"), also=("wb-clavis-page",))
+        for nm, text in files:
+            if nm in side and side[nm] != text:
+                sys.exit("editions: %s would hold two different texts (two editions carry different blocks of that name)" % nm)
+            side[nm] = text
+        back = carried.whole(sp, dict(files))   # (as page() checks the master: the very page built, unless a block was made from a file)
+        if "data-carried-from=" not in t and back != t:
+            sys.exit("editions: %s does not come back whole from its files" % n)
+        back = None
+        if len(sp.encode("utf-8")) > 100 * 1024 * 1024:
+            sys.exit("editions: %s is %d bytes, more than GitHub keeps in one file (100 MiB)" % (n, len(sp.encode("utf-8"))))
+        for nm, text in files:
+            if len(text) > 100 * 1024 * 1024:
+                sys.exit("editions: %s is %d bytes, more than GitHub keeps in one file (100 MiB)" % (nm, len(text)))
+        open(os.path.join(d, n), "w", encoding="utf-8", newline="").write(sp)
+        print("%s: %d bytes in the repositories' form, %d beside it in %d files" % (n, len(sp.encode("utf-8")), sum(len(x) for _, x in files), len(files)))
+        t = sp = files = None
+    kept = carried.write(d, sorted(side.items()))   # (any carried file of an earlier release that no edition names is taken away)
     p = os.path.join(d, "README.txt")
     s = open(p, encoding="utf-8").read()
     title = "Ingenium %s (%s): the other editions" % (vj["v"], vj["date"])
@@ -500,6 +525,8 @@ def editions():
     k = s.find(head)
     assert k > 0, "editions/README.txt: its fingerprints"
     rows = ["  %s  %s (%d bytes)" % (fingerprint.sha(os.path.join(d, n)), n, os.path.getsize(os.path.join(d, n))) for n in names]
+    rows += ["  %s  %s (%d bytes)" % (fingerprint.sha(os.path.join(d, nm)), nm, os.path.getsize(os.path.join(d, nm))) for nm in kept]
+    rows += ["", "Each page whole, once the files beside it are back in their places (tools/get_editions.py does so):"] + whole_rows
     open(p, "w", encoding="utf-8", newline="").write(s[:k] + head + "\n" + "\n".join(rows) + "\n")
     print("\n".join(rows))
     print("next, once the editions are committed and pushed: release.py main (main follows every release)")

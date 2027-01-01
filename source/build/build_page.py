@@ -2311,8 +2311,10 @@ for _k in [k for k in _bi if k not in ("forge", "inkwell", "cd", "lakay", "clavi
 #      checks it then against the size and SHA-256 named here (apps/builtin/scene_babylon.json). Only where her apps ride (the master
 #      edition), so the other editions and Phaistos carry neither the street nor its key.
 #      8.60 (18 December 2026): the same block carries Babylon made anew as a whole city (Urbs, packed by tools/pack_urbs.py --mode app),
-#      about 24 MB unpacked and 17 MB compressed, with its two stills for where 3D cannot be drawn. ----
-if _bi:
+#      about 24 MB unpacked and 17 MB compressed, with its two stills for where 3D cannot be drawn.
+#      9.17 (1 January 2027): in every edition, at her word of full parity across the editions (until 9.16 the master edition alone); the
+#      lean copy The Forge carries still leaves it out. ----
+if os.environ.get("ING_LEAN") != "1":
     _sm = json.load(open(os.path.join(HERE, "apps", "builtin", "scene_babylon.json")))
     _sp = os.path.join(HERE, "apps", "builtin", "scene_babylon.html.gz")
     if not os.path.exists(_sp):
@@ -2534,9 +2536,9 @@ def _modtext(m):
         _ij = open(_ip, encoding="utf-8").read()
         if "</" in _ij:
             sys.exit("instruments/ing_inst_img.json: it holds a closing tag")
-        # the master edition carries them (beside the page in the repositories, carried.py); the other editions carry none, and there the
-        # heads keep their earlier instruments
-        t = t.replace("/*ING_INST_IMG*/", _ij if ED == "master" else "", 1)
+        # every edition carries them (9.17, her word of full parity across the editions; until 9.16 the master edition alone did, and the
+        # other editions' heads kept their earlier instruments): beside the page in the repositories, carried.py, as the master's are
+        t = t.replace("/*ING_INST_IMG*/", _ij, 1)
     if os.path.basename(m) == "r164.js":  # R164: the shared code editor (codeedit/, the Forge carries the same)
         t = open(os.path.join(HERE, "thoughts", "code_editor_core.html"), encoding="utf-8").read().rstrip("\n") + "\n" + t
     if os.path.basename(m) == "r163.js":  # R163: the shared opener of a window kept apart (the Forge carries the same)
