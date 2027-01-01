@@ -20,7 +20,9 @@ nx = ((xs + 0.5) / W * 2 - 1) * math.tan(FOV / 2)
 ny = (1 - (ys + 0.5) / H * 2) * math.tan(FOV / 2) * H / W
 cp, sp = math.cos(PITCH), math.sin(PITCH)
 dx = nx; dy = cp - ny * sp; dz = sp + ny * cp
-az = np.degrees(np.arctan2(dx, dy)); el = np.maximum(np.degrees(np.arctan2(dz, np.sqrt(dx * dx + dy * dy))), 0.4)
+# 9.16: SKYK draws the sky wider than the land, its clouds smaller and crisp (see compose2.py); 1 (the default) as before
+SKYK = float(__import__("os").environ.get("SKYK", "1.0"))
+az = np.degrees(np.arctan2(dx, dy)) * SKYK; el = np.maximum(np.degrees(np.arctan2(dz, np.sqrt(dx * dx + dy * dy))) * SKYK, 0.4)
 
 def sample(path, AZ, up, dE):
     """the photograph seen through the camera: only the band in view is read, enlarged with a sharp filter, then sampled"""
@@ -83,7 +85,8 @@ lum = night.mean(axis=2, keepdims=True)
 EXP = float(os.environ.get("NEXP", "0.42"))
 g = EXP * np.power(np.clip(night, 0, 1), 1.18)
 g = g * 0.85 + np.array([0.05, 0.06, 0.16]) * lum * 0.5 + np.array([0.01, 0.012, 0.03])
-hi = np.clip((lum - 0.8) / 0.2, 0, 1)
+NHI = float(os.environ.get("NHI", "0.8"))                      # 9.16: from how bright the sky keeps its own light (0.8 as before)
+hi = np.clip((lum - NHI) / (1.0 - NHI + 1e-6), 0, 1)
 sky = np.clip(g * (1 - hi) + night * hi * 0.95, 0, 1)
 iy, ix = np.unravel_index(np.argmax(np.asarray(Image.fromarray((lum[..., 0] * 255).astype(np.uint8)).filter(ImageFilter.BoxBlur(8)))), lum.shape[:2])
 if MOONDISK:

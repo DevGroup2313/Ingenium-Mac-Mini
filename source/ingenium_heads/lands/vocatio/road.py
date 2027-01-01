@@ -40,8 +40,33 @@ stone("lime", "white_sandstone_blocks_02", 2.6, (0.99, 0.93, 0.82), rough=0.72, 
 stone("lime_c", "marble_01", 1.6, (1.0, 0.96, 0.89), rough=0.52, nor=0.3, sat=0.4, val=1.02, course=None, foot=None, bevel=0.012, grime=0.8)
 stone("wall", "large_sandstone_blocks", 1.4, (0.95, 0.86, 0.72), rough=0.82, nor=0.7, sat=0.55, val=1.0, course=None, foot=2.0, bevel=0.04, grime=0.8)
 stone("drystone", "dry_ground_rocks", 0.9, (0.93, 0.87, 0.76), rough=0.9, nor=0.9, sat=0.5, val=0.95, course=None, foot=None, bevel=0.03, grime=0.6)
+R2 = random.Random(71)                                           # 9.16: the new details draw from their own dice, so the rest stands as it was
+
+
+def mat_plaster(name, col):
+    """9.16: limewashed plaster, weathered: its colour stained in broad patches and streaked down from the eaves, a fine grain that
+    catches the light. Her words (1 January 2027): "the city and road look basic and need further definition, texture, depth and
+    refinements" """
+    m, nt, out = L.new_mat(name); b = L.principled(nt, out)
+    v = L.wpos(nt, 1.0)
+    n1 = nt.nodes.new("ShaderNodeTexNoise"); n1.inputs["Scale"].default_value = 0.32; n1.inputs["Detail"].default_value = 7.0
+    n1.inputs["Roughness"].default_value = 0.62; nt.links.new(v, n1.inputs["Vector"])
+    f1 = L.maprange(nt, n1.outputs["Fac"], 0.38, 0.72, 0.0, 1.0)
+    sc = nt.nodes.new("ShaderNodeMapping"); sc.inputs["Scale"].default_value = (2.6, 2.6, 0.16); nt.links.new(v, sc.inputs["Vector"])
+    n2 = nt.nodes.new("ShaderNodeTexNoise"); n2.inputs["Scale"].default_value = 1.4; n2.inputs["Detail"].default_value = 3.0; nt.links.new(sc.outputs[0], n2.inputs["Vector"])
+    f2 = L.maprange(nt, n2.outputs["Fac"], 0.52, 0.78, 0.0, 0.55)
+    mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = "RGBA"; nt.links.new(f1, mx.inputs[0])
+    mx.inputs[6].default_value = (col[0], col[1], col[2], 1.0); mx.inputs[7].default_value = (col[0] * 0.8, col[1] * 0.74, col[2] * 0.68, 1.0)
+    my = nt.nodes.new("ShaderNodeMix"); my.data_type = "RGBA"; nt.links.new(f2, my.inputs[0]); nt.links.new(mx.outputs[2], my.inputs[6])
+    my.inputs[7].default_value = (col[0] * 0.62, col[1] * 0.58, col[2] * 0.54, 1.0)
+    nt.links.new(my.outputs[2], b.inputs["Base Color"]); b.inputs["Roughness"].default_value = 0.92
+    n3 = nt.nodes.new("ShaderNodeTexNoise"); n3.inputs["Scale"].default_value = 9.0; n3.inputs["Detail"].default_value = 8.0; nt.links.new(v, n3.inputs["Vector"])
+    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.22; nt.links.new(n3.outputs["Fac"], bp.inputs["Height"]); nt.links.new(bp.outputs[0], b.inputs["Normal"])
+    M[name] = m
+
+
 for k, col in enumerate(((0.90, 0.76, 0.56), (0.95, 0.88, 0.73), (0.86, 0.66, 0.50), (0.93, 0.82, 0.62), (0.98, 0.92, 0.80))):
-    M["plaster%d" % k] = L.mat_flat("plaster%d" % k, col, rough=0.9)
+    mat_plaster("plaster%d" % k, col)
 M["window"] = L.mat_window("window", NIGHT, frac=0.6, strength=3.2, colour=(1.0, 0.62, 0.26))
 M["lantern"] = L.mat_flat("lantern", (0.16, 0.14, 0.12), rough=0.5, metal=0.6)
 
@@ -144,8 +169,10 @@ def mat_simple(name, tname, tint, scale, rough=0.92, nor=0.8, lift=None):
     nt.links.new(c, b.inputs["Base Color"]); b.inputs["Roughness"].default_value = rough
     n = L.boxtex(nt, ph(tname, "nor"), v, nc=True); nm = nt.nodes.new("ShaderNodeNormalMap"); nm.inputs["Strength"].default_value = nor
     nt.links.new(n.outputs[0], nm.inputs["Color"]); nt.links.new(nm.outputs[0], b.inputs["Normal"]); M[name] = m
-mat_simple("gravel", "gravel_road", (1.0, 1.0, 1.0), 3.0, rough=0.9, nor=1.0, lift=((0.80, 0.66, 0.46), 0.5))   # the road: pale, sunlit limestone gravel
+mat_simple("gravel", "gravel_road", (1.0, 1.0, 1.0), 4.2, rough=0.9, nor=1.25, lift=((0.80, 0.66, 0.46), 0.45))   # the road: pale, sunlit limestone gravel
 mat_simple("verge", "leafy_grass", (0.95, 1.08, 0.78), 2.5, rough=0.95, nor=0.9)       # its grass verges
+mat_simple("rut", "gravel_road", (0.93, 0.88, 0.79), 4.2, rough=0.84, nor=0.7, lift=((0.70, 0.60, 0.47), 0.3))   # 9.16: the wheel tracks, packed and darker
+mat_simple("pebble", "dry_ground_rocks", (0.74, 0.68, 0.58), 0.6, rough=0.9, nor=1.0)   # 9.16: the stones at the road's edges, the ground's own
 
 
 def mat_slope():
@@ -165,7 +192,17 @@ def mat_far():
     nt.links.new(L.wpos(nt, 260.0), nz.inputs["Vector"]); f = L.maprange(nt, nz.outputs["Fac"], 0.38, 0.66, 0.0, 1.0)
     mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = "RGBA"; nt.links.new(f, mx.inputs[0])
     mx.inputs[6].default_value = (0.12, 0.15, 0.09, 1.0); mx.inputs[7].default_value = (0.34, 0.34, 0.28, 1.0)
-    nt.links.new(mx.outputs[2], b.inputs["Base Color"]); b.inputs["Roughness"].default_value = 1.0; M["far"] = m
+    # 9.16: woods in speckled patches and pale fields between, at a finer scale, and a grain that catches the light
+    n2 = nt.nodes.new("ShaderNodeTexNoise"); n2.inputs["Scale"].default_value = 1.0; n2.inputs["Detail"].default_value = 8.0; n2.inputs["Roughness"].default_value = 0.7
+    nt.links.new(L.wpos(nt, 38.0), n2.inputs["Vector"]); f2 = L.maprange(nt, n2.outputs["Fac"], 0.44, 0.62, 0.0, 0.7)
+    my = nt.nodes.new("ShaderNodeMix"); my.data_type = "RGBA"; nt.links.new(f2, my.inputs[0]); nt.links.new(mx.outputs[2], my.inputs[6])
+    my.inputs[7].default_value = (0.10, 0.13, 0.075, 1.0)
+    n3 = nt.nodes.new("ShaderNodeTexVoronoi"); n3.inputs["Scale"].default_value = 1.0; nt.links.new(L.wpos(nt, 90.0), n3.inputs["Vector"])
+    f3 = L.maprange(nt, n3.outputs["Distance"], 0.0, 0.32, 0.55, 1.0)
+    mz = nt.nodes.new("ShaderNodeMix"); mz.data_type = "RGBA"; nt.links.new(f3, mz.inputs[0]); mz.inputs[6].default_value = (0.36, 0.35, 0.24, 1.0); nt.links.new(my.outputs[2], mz.inputs[7])
+    nt.links.new(mz.outputs[2], b.inputs["Base Color"]); b.inputs["Roughness"].default_value = 1.0
+    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.35; nt.links.new(n2.outputs["Fac"], bp.inputs["Height"]); nt.links.new(bp.outputs[0], b.inputs["Normal"])
+    M["far"] = m
 mat_far()
 tick("materials")
 
@@ -292,6 +329,29 @@ def ribbon(mat, P, w, lift, off=0.0):
 for P, w in ((RP, 5.0), (BP, 4.2)):
     ribbon("gravel", P, w, 0.05)
     ribbon("verge", P, 3.4, 0.035, off=w / 2 + 1.6); ribbon("verge", P, 3.4, 0.035, off=-(w / 2 + 1.6))
+    PR = [q for q in P if math.hypot(q[0] - XROAD[0], q[1] - XROAD[1]) > 11.0]                  # 9.16: the wheel tracks, worn into the
+    runs, cur = [], []                                                                           # gravel, fading out at the crossroads
+    for q in P:
+        if q in PR:
+            cur.append(q)
+        elif cur:
+            runs.append(cur); cur = []
+    if cur:
+        runs.append(cur)
+    for run in runs:
+        if len(run) > 2:
+            ribbon("rut", run, 0.5, 0.056, off=w * 0.2); ribbon("rut", run, 0.5, 0.056, off=-w * 0.2)
+for P, w, upto in ((RP, 5.0, 170.0), (BP, 4.2, 110.0)):           # 9.16: stones along the road's edges, the gravel's edge broken
+    for i in range(1, len(P)):
+        x, y = P[i]
+        if math.hypot(x, y) > upto:
+            continue
+        a_ = P[i - 1]; tx, ty = x - a_[0], y - a_[1]; ln = math.hypot(tx, ty) or 1.0; nx_, ny_ = -ty / ln, tx / ln
+        for _ in range(2):
+            s_ = R2.choice((-1, 1)); o = w / 2 + R2.uniform(-0.3, 0.45); u = R2.uniform(-1.0, 1.0)
+            px, py = x + nx_ * s_ * o + tx / ln * u, y + ny_ * s_ * o + ty / ln * u
+            r0 = R2.uniform(0.04, 0.13)
+            blob("pebble", (px, py, land_z(px, py) + 0.02), (r0 * R2.uniform(1.0, 1.5), r0 * R2.uniform(0.8, 1.2), r0 * 0.45), sub=1)
 for P, w, upto in ((RP, 5.0, 190.0), (BP, 4.2, 120.0)):           # low dry stone walls beyond the verges, along the near road, broken here and there
     for i in range(1, len(P)):
         x, y = P[i]; a = P[i - 1]; tx, ty = x - a[0], y - a[1]; ln = math.hypot(tx, ty) or 1.0
@@ -351,6 +411,10 @@ def house(x, y, w, d, h, rot, mat, roof_h=None):
     box(mat, -w / 2, w / 2, -d / 2, d / 2, 0.0, h + 0.5, F)
     rh = roof_h if roof_h else 0.42 * d
     prism_x("tile", [(-d / 2 - 0.4, h + 0.5), (d / 2 + 0.4, h + 0.5), (0.0, h + 0.5 + rh)], -w / 2 - 0.3, w / 2 + 0.3, F)
+    if R2.random() < 0.55:                                          # 9.16: a chimney
+        cxh = R2.uniform(-w / 3, w / 3)
+        box(mat, cxh - 0.38, cxh + 0.38, -0.38, 0.38, h + 0.5 + rh * 0.4, h + 0.5 + rh + 1.3, F)
+        box("tile", cxh - 0.52, cxh + 0.52, -0.52, 0.52, h + 0.5 + rh + 1.3, h + 0.5 + rh + 1.5, F)
     n = max(1, int(w / 3.2))
     for fl in range(max(1, int(h / 3.4))):
         for k in range(n):
@@ -360,12 +424,16 @@ for k in range(56):                                              # the town wall
     a0, a1 = 2 * math.pi * k / 56, 2 * math.pi * (k + 1) / 56
     x0, y0 = TX + WR * math.cos(a0), TY + WR * math.sin(a0); x1, y1 = TX + WR * math.cos(a1), TY + WR * math.sin(a1)
     z0 = min(land_z(x0, y0), land_z(x1, y1)) - 1.0
-    bm = bm_of("wall"); ht = 8.0
-    vs = [bm.verts.new((x0, y0, z0)), bm.verts.new((x1, y1, z0)), bm.verts.new((x1, y1, z0 + ht + 1.0)), bm.verts.new((x0, y0, z0 + ht + 1.0))]
-    bm.faces.new(vs)
+    ht = 8.0; cxw, cyw = (x0 + x1) / 2, (y0 + y1) / 2; ang = math.atan2(y1 - y0, x1 - x0); lnw = math.hypot(x1 - x0, y1 - y0) / 2 + 0.05
+    box("wall", -lnw, lnw, -0.85, 0.85, 0.0, ht + 1.0, (cxw, cyw, z0, ang))                  # 9.16: a wall with its thickness
+    for j in range(int(lnw)):                                                                 # and its battlements
+        m0 = -lnw + 0.3 + j * 2.0
+        if m0 + 1.1 < lnw:
+            box("wall", m0, m0 + 1.1, -0.85, 0.85, ht + 1.0, ht + 2.2, (cxw, cyw, z0, ang))
     if k % 7 == 0:
         tz = land_z(x0, y0) - 1.0
         lathe("wall", x0, y0, [(3.6, 0.0), (3.6, ht + 5.0), (4.0, ht + 5.2), (4.0, ht + 6.0), (0.0, ht + 6.0)], segs=20, z0=tz)
+        lathe("tile", x0, y0, [(4.5, 0.0), (0.0, 6.2)], segs=20, z0=tz + ht + 6.0)             # 9.16: its tiled roof
 gz = land_z(*GATE) - 1.0                                          # the gate: two towers and an arch's dark mouth
 for s in (-1, 1):
     box("wall", GATE[0] + s * 5.5 - 2.6, GATE[0] + s * 5.5 + 2.6, GATE[1] - 2.6, GATE[1] + 2.6, gz, gz + 14.0)
@@ -401,6 +469,30 @@ for s in (-1, 1):
     box("window", BX + s * 1.0 - 0.6, BX + s * 1.0 + 0.6, BY - 3.5, BY - 3.3, BZ + 24.0, BZ + 28.5)
 prism_x("tile", [(BY - 4.0, BZ + 31.0), (BY + 4.0, BZ + 31.0), (BY, BZ + 37.0)], BX - 4.0, BX + 4.0)
 house(TX - 30.0, TY + 8.0, 26.0, 11.0, 12.0, 0.15, "plaster4")    # the college's long range
+for k in range(9):                                                # 9.16: tower houses above the roofs, as hill towns have them
+    rr = R2.uniform(26.0, 54.0); a_ = R2.uniform(0, 2 * math.pi); x, y = TX + rr * math.cos(a_), TY + rr * math.sin(a_)
+    if abs(x - BX) < 9 and abs(y - BY) < 9:
+        continue
+    tw, th = R2.uniform(3.8, 5.0), R2.uniform(19.0, 30.0); rot = R2.uniform(-0.3, 0.3); F = (x, y, land_z(x, y) - 0.5, rot); mat = "plaster%d" % R2.randrange(5)
+    box(mat, -tw / 2, tw / 2, -tw / 2, tw / 2, 0.0, th, F)
+    for fl in range(3, int(th / 4.2)):
+        box("window", -0.42, 0.42, -tw / 2 - 0.08, -tw / 2 + 0.02, fl * 4.2, fl * 4.2 + 1.6, F)
+    box("lime", -tw / 2 - 0.25, tw / 2 + 0.25, -tw / 2 - 0.25, tw / 2 + 0.25, th, th + 0.5, F)
+    if R2.random() < 0.5:
+        prism_x("tile", [(-tw / 2 - 0.35, th + 0.5), (tw / 2 + 0.35, th + 0.5), (0.0, th + 0.5 + tw * 0.38)], -tw / 2 - 0.35, tw / 2 + 0.35, F)
+    else:
+        for s_ in (-1, 1):
+            for q in (-1, 1):
+                box("lime", s_ * tw / 2 - 0.55 * (s_ > 0) - 0.05 * (s_ < 0), s_ * tw / 2 + 0.55 * (s_ < 0) + 0.05 * (s_ > 0), q * tw / 4 - 0.5, q * tw / 4 + 0.5, th + 0.5, th + 1.5, F)
+for ring_r in (WR + 16.0, WR + 34.0, WR + 54.0, WR + 74.0):      # 9.16: the hill's terraces, low dry stone walls round it
+    if ring_r > HILL_R - 6.0:
+        continue
+    nseg = int(2 * math.pi * ring_r / 4.0)
+    for k in range(nseg):
+        a_ = 2 * math.pi * (k + 0.5) / nseg; x, y = TX + ring_r * math.cos(a_), TY + ring_r * math.sin(a_)
+        if road_dist(x, y) < 6.0 or R2.random() < 0.08:
+            continue
+        box("drystone", -2.05, 2.05, -0.32, 0.32, -0.4, 0.95, (x, y, land_z(x, y), a_ + math.pi / 2))
 FARMS = [(95.0, 330.0, 0.3), (-150.0, 470.0, -0.2), (210.0, 560.0, 0.8), (-70.0, 640.0, 0.1), (330.0, 250.0, 1.2), (150.0, 700.0, -0.5)]
 tick("town")
 
@@ -479,6 +571,25 @@ for _ in range(14000):                                            # the countrys
     n += 1
     if n >= int(envf("TREES", "3200")):
         break
+for _ in range(900):                                              # 9.16: olives on the hill's terraces, on the side toward the road
+    rr = R2.uniform(WR + 10.0, HILL_R - 8.0); a_ = R2.uniform(math.pi * 1.08, math.pi * 1.92); x, y = TX + rr * math.cos(a_), TY + rr * math.sin(a_)
+    if road_dist(x, y) < 6.5:
+        continue
+    z = land_z(x, y)
+    if near_words(x, y, z, 4.5) or over_town(x, y, z, 4.5):
+        continue
+    PTS["olive"].append(((x, y, z - 0.25), (0, 0, R2.uniform(0, 6.28)), (R2.uniform(0.75, 1.05),) * 3, R2.randrange(2)))
+for P, w in ((RP, 5.0), (BP, 4.2)):                               # 9.16: low plants at the road's edges
+    for i in range(2, len(P)):
+        x, y = P[i]
+        if math.hypot(x, y) > 150.0 or R2.random() < 0.5:
+            continue
+        a_ = P[i - 1]; tx, ty = x - a_[0], y - a_[1]; ln = math.hypot(tx, ty) or 1.0; s_ = R2.choice((-1, 1))
+        px, py = x + (-ty / ln) * s_ * (w / 2 + R2.uniform(0.6, 1.6)), y + (tx / ln) * s_ * (w / 2 + R2.uniform(0.6, 1.6))
+        z = land_z(px, py)
+        if near_words(px, py, z, 0.8):
+            continue
+        PTS["bush"].append(((px, py, z - 0.05), (0, 0, R2.uniform(0, 6.28)), (R2.uniform(0.22, 0.42),) * 3, R2.randrange(3)))
 for P, w in ((RP, 5.0), (BP, 4.2)):                               # bushes along the walls' feet
     for i in range(3, len(P), 3):
         x, y = P[i]

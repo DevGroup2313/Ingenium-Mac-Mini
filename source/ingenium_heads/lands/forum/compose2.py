@@ -18,8 +18,11 @@ im = np.asarray(Image.open(src).convert("RGBA")).astype(np.float32) / 255.0
 H, W = im.shape[:2]
 sky_im = Image.open(skyp).convert("RGB")
 SW, SH = sky_im.size
+# 9.16: SKYK draws the sky wider than the land, its clouds smaller, so that the photograph is never enlarged and its clouds stay crisp.
+# Her words (1 January 2027), of Vocatio's road: "the clouds look like crap, they are just a blurred mess". 1 (the default) as before.
+SKYK = float(__import__("os").environ.get("SKYK", "1.0"))
 # only the band the camera can see, read at full size (the photograph is 8192 wide)
-top_e = math.degrees(PITCH) + math.degrees(math.atan(math.tan(FOV / 2) * H / W)) + 2.0
+top_e = (math.degrees(PITCH) + math.degrees(math.atan(math.tan(FOV / 2) * H / W))) * SKYK + 2.0
 row0 = max(0, int((0.5 - top_e / 180.0) * SH)); row1 = int(0.5 * SH) + 8
 band = np.asarray(sky_im.crop((0, row0, SW, row1))).astype(np.float32) / 255.0
 
@@ -30,6 +33,7 @@ cp, sp = math.cos(PITCH), math.sin(PITCH)
 dx = nx; dy = cp - ny * sp; dz = sp + ny * cp
 az = np.degrees(np.arctan2(dx, dy)) + AZ
 el = np.degrees(np.arctan2(dz, np.sqrt(dx * dx + dy * dy)))
+az = AZ + (az - AZ) * SKYK; el = el * SKYK
 el = np.maximum(el, 0.4)               # under the horizon (never seen past the stone) the horizon's own sky
 u = ((az / 360.0) % 1.0) * SW
 v = (0.5 - el / 180.0) * SH - row0
@@ -45,7 +49,8 @@ if look == "ing_night":
     k0, hz_k = 0.42, 0.9
 else:
     sky = np.clip(sky * 0.96 + 0.035, 0, 1)
-    sky = sky * 0.74 + np.array([0.86, 0.85, 0.96]) * 0.26      # Ingenium's pastel by Day: the photograph's sky softened toward lilac white
+    PAS = float(__import__("os").environ.get("DAYPASTEL", "0.26"))   # 9.16: how far toward lilac white (0.26 as before)
+    sky = sky * (1 - PAS) + np.array([0.86, 0.85, 0.96]) * PAS      # Ingenium's pastel by Day: the photograph's sky softened toward lilac white
     k0, hz_k = float(__import__("os").environ.get("DAYHAZEK", "0.4")), 1.0
 # the haze: the sky's own colour at the horizon, column by column
 hz_row = np.clip(((0.5 - 0.8 / 180.0) * SH - row0), 0, band.shape[0] - 1)
