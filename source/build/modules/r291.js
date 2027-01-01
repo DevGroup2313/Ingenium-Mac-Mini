@@ -250,7 +250,7 @@ function routines(){try{if(W.IngFocusParts)W.IngFocusParts.show("today",true);}c
 function build(){var K=KIT();page=$("page-focus");if(!K||!page)return false;if(HD&&HD.el.isConnected)return true;
   var ld=page.querySelector(":scope > .lede"),at=page.querySelector(":scope > .fxp-bar")||page.querySelector(":scope > .fx-grid");
   var lede=(ld&&ld.textContent.trim())||"Support that fits how you work: one step at a time, time you can see, a calm screen when you need it, and clear words. Change any of it, or switch it off, here or in Settings, under Support.";
-  HD=K.hero({title:"Vesta",eyebrow:"Vesta \u00b7 one step at a time",lede:lede,   /* 9.15: called Vesta, as the side bar and the page call it */
+  HD=K.hero({title:"Focus",eyebrow:"Focus \u00b7 one step at a time",lede:lede,
     keys:[{pri:true,ico:SUN,txt:"Open Today",id:"fcToday",fn:today},{ico:K.ICO.rout,txt:"Your routines",id:"fcRoutines",fn:routines}],
     says:"Time you can see, the day's steps one at a time, and a calm sound when you need it.",
     hint:"Your step is the stone in the light; the ones behind it are done. Press a stone and the water answers."});

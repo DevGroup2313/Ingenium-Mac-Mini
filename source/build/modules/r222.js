@@ -281,7 +281,7 @@ function help(){var P=W.IngHelp&&IngHelp.pages;if(!P||typeof P!=="object")return
 
 /* ================= 5. the Guide: what is new, Folders, the Career Studio, the models ================= */
 var NEW=[
-  ["9.15", "Vesta's head is now called Vesta, as its page is. Its lake now looks like real water: dark and deep where you look down into it and a mirror of the temple toward the far shore, with each stone of your day's steps sitting in it, ripples round it. Its words read clearly by Day, on calm water, a little heavier, each letter with a crisp light edge; on a sharp screen the pool is drawn at its full sharpness."],
+  ["9.15", "Vesta's lake now looks like real water: dark and deep where you look down into it and a mirror of the temple toward the far shore, with each stone of your day's steps sitting in it, ripples round it. Its words read clearly by Day, on calm water, a little heavier, each letter with a crisp light edge; on a sharp screen the pool is drawn at its full sharpness."],
   ["9.15", "Vocatio's compass is now gilt in the very gold of the other instruments, and its broad chapter ring is now in the dial's pearl (by Night, its deep violet), so the gold stays on the case and the fine parts, lighter.", "career"],
   ["9.14", "Mentes's turret now holds a ball of glass in each port that holds a model, in that model's own colour, as the old turret did: the balls turn with the turret, drift a little under your pointer and rock when you press them.", "master"],
   ["9.14", "In the Quiet Screen, the elven valley's middle waterfall, above the bridge and through its arch, now falls straight down its cliff, by Day and by Night; until now it ran down on a slant."],

@@ -25,6 +25,8 @@ def parts(path):
 css290, js290 = parts(os.path.join(MOD, "r290.js"))
 css290 = re.sub(r"@media \(max-width:(1180|980|760)px\)\{[^\n]*\n", "", css290)   # the card is drawn at the desk's size and scaled whole
 css291, js291 = parts(os.path.join(MOD, "r291.js"))
+# the app's build names the page Vesta (source/build/names.py renames the card's "Focus"): the preview does as the build does
+js291 = js291.replace('K.hero({title:"Focus",eyebrow:"Focus \\u00b7 one step at a time"', 'K.hero({title:"Vesta",eyebrow:"Vesta \\u00b7 one step at a time"')
 css291 = re.sub(r"@media \(max-width:(1180|980|760)px\)\{[^\n]*\n", "", css291)
 cssP, jsP = parts(PIC)
 pg = open(PAGE, encoding="utf-8", errors="replace").read()
