@@ -28,6 +28,9 @@ if [ "$WHAT" = master ]; then
   run t_893_page "$U/ingenium.html" "$OUT/page893"   # 8.93: The page, the Author Studio's room for the page itself, by Day, by Night and in French
   run t_894_web "$U/ingenium.html" master   # 8.94: The web, its group of the side bar: the Browser and Clavis's key, just under Studio
   run t_895_opes_pace "$U/ingenium.html"   # 8.95: Opes's astrolabe draws in fewer frames while only seen, in its full share under the pointer
+  run t_914_balls "$U/ingenium.html"   # 9.14: Mentes's turret holds a ball in each port with a model, in its colour; the heads' instruments come back whole
+  run t_918_metal "$U/ingenium.html" "$OUT/metal" master   # 9.18: every instrument in one gold, and the key on each head that turns them all to silver
+  TAG=_guest run t_918_metal "$U/ingenium.html" "$OUT/metal_guest" master guest   # 9.18: the same in another person's profile
 else
   E="$ROOT/editions"; EU="$U/editions"
   pair run t_627_editions "$OUT/ed" master="$U/ingenium.html" full="$EU/ingenium_full.html" gift="$EU/ingenium_gift.html" demo="$EU/ingenium_demo.html"
@@ -48,5 +51,9 @@ else
   TAG=_demo run t_893_page "$EU/ingenium_demo.html" "$OUT/page_demo" absent
   TAG=_full pair run t_894_web "$EU/ingenium_full.html" master; TAG=_gift run t_894_web "$EU/ingenium_gift.html" noclavis; wait   # 8.94: the full
   TAG=_demo run t_894_web "$EU/ingenium_demo.html" noclavis   # edition's browser carries Clavis (8.24); the gift and the demo hold the Browser alone
+  # 9.18: every instrument in one gold and the gold and silver key on each head, in every edition (her words: "FULL PARITY ACROSS THE
+  # BUILDS AND EDITIONS"); each draws the heads, so one at a time
+  TAG=_full run t_918_metal "$EU/ingenium_full.html" "$OUT/metal_full" full; TAG=_gift run t_918_metal "$EU/ingenium_gift.html" "$OUT/metal_gift" gift
+  TAG=_demo run t_918_metal "$EU/ingenium_demo.html" "$OUT/metal_demo" demo
 fi
 cat "$R"

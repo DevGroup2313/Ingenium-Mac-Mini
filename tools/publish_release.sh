@@ -87,7 +87,37 @@ BUILDS="$(printf '%s\n' "$PREV" | grep '^\* Build ' | grep -v -F "($WHO)" || tru
 if [ -n "${INGENIUM_VERSION:-}" ]; then
   BUILDS="$(printf '%s\n%s\n' "$BUILDS" "* Build **${INGENIUM_VERSION}** ($WHO), from \`${GITHUB_SHA:0:7}\`" | sed '/^$/d' | sort)"
 fi
+# 29 December 2026 (her rule: each device's newest build, named "<App> <version or build> for <device> (<date>)"): while the two kinds
+# of Mac hold builds of different versions, the name gives each with its own, this build's first: "Ingenium 9.06 for Intel Macs, and
+# 9.04 for Apple silicon Macs (latest build, ...)". Until now it took the version of whichever build came last, so it read 9.06 while
+# the Apple silicon file was still 9.04. When both are of one version, it stays "Ingenium 9.06 for Mac (latest build, ...)".
+_T=""
+while IFS= read -r b; do
+  bp="$(printf '%s' "$b" | sed -n 's/^\* Build \*\*[^*]*\*\* (\([^)]*\)).*/\1/p')"
+  bv="$(printf '%s' "$b" | sed -n 's/^\* Build \*\*\([^*]*\)\*\*.*/\1/p' | cut -d. -f1-2)"
+  [ -n "$bp" ] && [ -n "$bv" ] && [ "$bp" != "$WHO" ] || continue
+  [ " $bv" = "$_V" ] || _T="$_T, and $bv for $bp Macs"
+done <<< "$BUILDS"
+if [ -n "$_T" ] && [ "$PLATFORM" = "Mac" ] && [ "$WHO" != "$PLATFORM" ]; then TITLE="$APP$_V for $WHO Macs$_T (latest build, $_DAY)"; fi
 ALL="$( (gh release view "$TAG" --json assets --jq '.assets[].name' 2>/dev/null || true; printf '%s' "$THIS_RUN") | sed '/^$/d' | sort -u)"
+# 9.12: the Full, Gift and Demo editions' files come after Ingenium's own, so the files to start with stay at the top
+ALL="$(printf '%s\n' "$ALL" | grep -v -E -- '-(Full|Gift|Demo)-' || true; printf '%s\n' "$ALL" | grep -E -- '-(Full|Gift|Demo)-' || true)"
+# 29 December 2026: each Mac zip's size is read from the release itself (in GitHub's units, as its list of files shows them), with
+# the room a Mac needs to unpack it: the zip, plus the app it unpacks, rounded up to the next half GB. Measured on 29 December
+# 2026 from the zips' own lists of files: an app-only zip unpacks to 1.6 to 1.8 times its size (2.6 to 2.8 times in all with
+# the zip) and a copy with models to about 1.23 times (2.23 in all), so the room is 2.9 or 2.4 times the zip. The notes had said "about 30 MB" for the app alone when it was about 450 MB, and named no room
+# at all. A Mac without room fails the download in every browser, and Archive Utility then says "Error 640", which is macOS's code
+# for "There isn't enough space" (NSFileWriteOutOfSpaceError); the owner met both on 29 December 2026.
+SIZES="$(gh release view "$TAG" --json assets --jq '.assets[] | "\(.name)\t\(.size)"' 2>/dev/null || true)"
+size_note() {
+  local b; b="$(printf '%s\n' "$SIZES" | awk -F '\t' -v n="$1" '$1 == n { print $2; exit }')"
+  [ -n "$b" ] || return 0
+  awk -v b="$b" -v k="$1" 'BEGIN {
+    if (b < 1000 * 1048576) d = sprintf("%d MB", int(b / 1048576 + 0.5)); else { d = sprintf("%.1f", b / 1073741824); sub(/\.0$/, "", d); d = d " GB" }
+    f = (k ~ /-with-models\.zip$/) ? 2.4 : 2.9; r = b * f / 500000000; n = int(r); if (n < r) n++; if (n < 2) n = 2
+    g = sprintf("%.1f", n * 0.5); sub(/\.0$/, "", g)
+    printf ": about %s to download; unpacking it needs about %s GB of free space", d, g }'
+}
 {
   echo "$APP for $PLATFORM, built from \`${GITHUB_SHA:0:7}\` on branch \`${GITHUB_REF_NAME}\`."
   echo
@@ -102,10 +132,18 @@ ALL="$( (gh release view "$TAG" --json assets --jq '.assets[].name' 2>/dev/null 
   while IFS= read -r n; do
     [ -n "$n" ] || continue
     case "$n" in
-      *-Mac-Intel.zip) echo "| **$n** | **Start here** for Intel Macs (macOS 13.3 or newer): the app alone, about 30 MB. The first time it opens, it downloads its two models (about 2 GB, once); a broken download carries on where it stopped. | Unzip it and drag the app to Applications. The first time, right-click it and choose Open (on macOS 15, open System Settings, Privacy and Security, and choose Open Anyway). MACOS_IF_BLOCKED.txt has the details. |" ;;
-      *-Mac-Intel-with-models.zip) echo "| $n | The same Intel Mac app with Velox, its fast model, inside (about 0.9 GB), for a Mac without internet. Scriba's model is the .gguf file on this page. | As above. |" ;;
-      *-Mac-Apple-Silicon.zip) echo "| **$n** | **Start here** for Macs with Apple silicon (M1 and later, such as a Mac mini; macOS 13.3 or newer): the app alone, about 30 MB; its engine uses the graphics chip. The first time it opens, it downloads its two models (about 2 GB, once). | As for the Intel Mac. |" ;;
-      *-Mac-Apple-Silicon-with-models.zip) echo "| $n | The same Apple silicon app with Velox, its fast model, inside (about 0.9 GB), for a Mac without internet. Scriba's model is the .gguf file on this page. | As above. |" ;;
+      # 9.12: the Full, Gift and Demo editions, each a Mac app of its own (her words, 30 December 2026: "I want Ingenium's Full, Gift
+      # adn Demo editions to be made for all of my devices and not just the Windows laptop")
+      *-Full-Mac-Intel.zip|*-Full-Mac-Apple-Silicon.zip) case "$n" in *Intel.zip) _M="Intel Macs" ;; *) _M="Macs with Apple silicon" ;; esac
+        echo "| $n | **Ingenium Full**, the full edition, for $_M$(size_note "$n"). It is Ingenium itself (the same app and the same data folder): put in place of the master edition, it replaces it, keeps its work and asks once to bring it in. It downloads its models the first time it opens. | Unzip it in Downloads (not in Applications) and drag the app to Applications. The first time, right-click it and choose Open (on macOS 15, open System Settings, Privacy and Security, and choose Open Anyway). |" ;;
+      *-Gift-Mac-Intel.zip|*-Gift-Mac-Apple-Silicon.zip) case "$n" in *Intel.zip) _M="Intel Macs" ;; *) _M="Macs with Apple silicon" ;; esac
+        echo "| $n | **Ingenium Gift**, the edition for friends and family, for $_M$(size_note "$n"): an app of its own (IngeniumGift) with its own data, so it never opens the work of another edition on the same Mac. It downloads its models the first time it opens. | Unzip it in Downloads (not in Applications) and drag the app to Applications. The first time, right-click it and choose Open (on macOS 15, open System Settings, Privacy and Security, and choose Open Anyway). |" ;;
+      *-Demo-Mac-Intel.zip|*-Demo-Mac-Apple-Silicon.zip) case "$n" in *Intel.zip) _M="Intel Macs" ;; *) _M="Macs with Apple silicon" ;; esac
+        echo "| $n | **Ingenium Demo**, the demonstration edition, for $_M$(size_note "$n"): an app of its own (IngeniumDemo) with its own data. It downloads its models the first time it opens. | Unzip it in Downloads (not in Applications) and drag the app to Applications. The first time, right-click it and choose Open (on macOS 15, open System Settings, Privacy and Security, and choose Open Anyway). |" ;;
+      *-Mac-Intel.zip) echo "| **$n** | **Start here** for Intel Macs (macOS 13.3 or newer): the app alone$(size_note "$n"). The first time it opens, it downloads its two models (about 2 GB, once); a broken download carries on where it stopped. | Unzip it in Downloads (not in Applications) and drag the app to Applications. The first time, right-click it and choose Open (on macOS 15, open System Settings, Privacy and Security, and choose Open Anyway). MACOS_IF_BLOCKED.txt has the details. |" ;;
+      *-Mac-Intel-with-models.zip) echo "| $n | The same Intel Mac app with Velox, its fast model, inside, for a Mac without internet$(size_note "$n"). Scriba's model is the .gguf file on this page. | As above. |" ;;
+      *-Mac-Apple-Silicon.zip) echo "| **$n** | **Start here** for Macs with Apple silicon (M1 and later, such as a Mac mini; macOS 13.3 or newer): the app alone$(size_note "$n"); its engine uses the graphics chip. The first time it opens, it downloads its two models (about 2 GB, once). | As for the Intel Mac. |" ;;
+      *-Mac-Apple-Silicon-with-models.zip) echo "| $n | The same Apple silicon app with Velox, its fast model, inside, for a Mac without internet$(size_note "$n"). Scriba's model is the .gguf file on this page. | As above. |" ;;
       *.gguf) echo "| $n | A model of Ingenium's lineup as a file of its own (Scriba's, Qwen3.5 2B), for a computer without internet: the copy with the models carries Velox alone | Keep its name as it is. In Ingenium, open **Models**; under **Add a model**, click the box and choose this file. Ingenium uses the file where it is, so keep it there. With internet, Scriba can also be installed from Models without this file. |" ;;
       *.txt) echo "| $n | The licence of the .gguf model file on this page | Keep it with that file. |" ;;
       *-Setup.exe) echo "| **$n** | **Start here** for Windows 10 and 11: the installer${SETUP_MB:+, about $SETUP_MB MB}. It needs nothing on the PC (no Python, no administrator password). The first time the app opens, it downloads its two models (about 2 GB, once). | Double-click it. If SmartScreen warns, choose More info, then Run anyway. It installs at once and puts ${APP} on the Desktop and in the Start menu; Settings, Apps can remove it. Run a newer one to update. |" ;;
@@ -115,6 +153,10 @@ ALL="$( (gh release view "$TAG" --json assets --jq '.assets[].name' 2>/dev/null 
     esac
   done <<< "$ALL"
   echo
+  case "$PLATFORM" in
+    Mac*) echo "**If the download or the unzipping fails:** Archive Utility's \"Error 640\" is macOS's code for \"There isn't enough space\", and a download that stops partway in every browser can have the same cause. See what is free in System Settings, General, Storage. Delete the half-finished download, empty the Bin, free some space and try again. Unzip in Downloads, then put the zip in the Bin once the app is in Applications."; echo ;;
+    Windows*) echo "**If the download fails:** a download that stops partway in every browser can mean the PC is short of free space. See what is free in Settings, System, Storage. Delete the half-finished download, empty the Recycle Bin, free some space and try again."; echo ;;
+  esac
   echo "The app runs its models on this computer with no connection. Each build was tested before it was published: the app's own engine answered a question with a built-in model. Ingenium's stronger models (Magister, Faber) install from the app's Models page."
 } > "$NOTES_FILE"
 # 7.40: GitHub's network can drop for a moment (7.39's Intel job: "Could not resolve host: github.com", then an i/o timeout on this

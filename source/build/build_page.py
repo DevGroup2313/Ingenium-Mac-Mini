@@ -2162,8 +2162,8 @@ if not _m:
     sys.exit("seal data: not found")
 _seals = json.loads(_m.group(2))
 _seals["master"] = _ms["day"]
-# 9.01: and by Night, where the Offline Project is one of her apps (the master edition, not the lean copy The Forge carries): its logo
-# on every page that shows her apps follows the light (modules/r277.js, modules/r462.js)
+# 9.19: and by Night, where the Offline Project is one of her apps (the master edition, not the lean copy The Forge carries): its logo
+# on every page that shows her apps follows the light (modules/r277.js, modules/r480.js)
 if editions.carries_apps(ED) and os.environ.get("ING_LEAN") != "1":
     _seals["masterN"] = _ms["night"]
 # 6.55: Lakay's seal (its Spiral laid flat, apps/lakay_mark.py), where Lakay is carried: the master edition, not the lean copy The Forge carries
@@ -2244,6 +2244,21 @@ for _name in (("tabula", "abacus", "slides", "scriba", "fontes") if editions.car
     _sip = _ilu.spec_from_file_location("safe_import_patch", os.path.join(HERE, "apps", "safe_import_patch.py"))
     _sipm = _ilu.module_from_spec(_sip); _sip.loader.exec_module(_sipm)
     _html = _sipm.patch(_name, _html)
+    # 9.12 (31 December 2026): the rooms brought up to standard (apps/rooms_std.py and apps/tabfix.py, Ingenium's own copies of Carpe Diem
+    # 1122's fixes). Her words (30 December 2026): "There is white chunk or light grey almost white section area that flashes at the bottom
+    # of Tabula's page when I am typing on the paper inside of the page ... I want the same done for Abacus, Imago, Scriba and Fontes."
+    # Tabula's real pages height is held at once (no pale band at the foot of the page while typing); by Night Tabula's status bar,
+    # Imago's ribbon, tabs, boxes and dividers, Abacus's formula examples and sheet tab; faint Day labels; a room in its own window keeps
+    # Night. Ingenium's Scriba and Fontes passed every check and are not changed.
+    if _name in ("tabula", "abacus", "slides"):
+        import importlib.util as _ilu
+        if os.path.join(HERE, "apps") not in sys.path:
+            sys.path.insert(0, os.path.join(HERE, "apps"))
+        _rs = _ilu.spec_from_file_location("rooms_std", os.path.join(HERE, "apps", "rooms_std.py"))
+        _rsm = _ilu.module_from_spec(_rs); _rs.loader.exec_module(_rsm)
+        _html, _rnotes = _rsm.PATCH["imago" if _name == "slides" else _name](_html)
+        if len(_rnotes) != {"tabula": 4, "abacus": 2, "slides": 2}[_name]:
+            sys.exit(_name + ": the rooms' standard was not applied whole: " + "; ".join(_rnotes))
     _apps += '<script type="text/plain" id="ing-app-' + _name + '">' + _b64.b64encode(_html.encode("utf-8")).decode("ascii") + '</script>\n'
 # ---- R120 (17 October 2026): The Forge and Inkwell, carried inside the page (apps/builtin, from apps/update_builtin.py);
 #      each is checked here against its own size and fingerprint before it rides along ----
@@ -2300,8 +2315,10 @@ for _k in [k for k in _bi if k not in ("forge", "inkwell", "cd", "lakay", "clavi
 #      checks it then against the size and SHA-256 named here (apps/builtin/scene_babylon.json). Only where her apps ride (the master
 #      edition), so the other editions and Phaistos carry neither the street nor its key.
 #      8.60 (18 December 2026): the same block carries Babylon made anew as a whole city (Urbs, packed by tools/pack_urbs.py --mode app),
-#      about 24 MB unpacked and 17 MB compressed, with its two stills for where 3D cannot be drawn. ----
-if _bi:
+#      about 24 MB unpacked and 17 MB compressed, with its two stills for where 3D cannot be drawn.
+#      9.17 (1 January 2027): in every edition, at her word of full parity across the editions (until 9.16 the master edition alone); the
+#      lean copy The Forge carries still leaves it out. ----
+if os.environ.get("ING_LEAN") != "1":
     _sm = json.load(open(os.path.join(HERE, "apps", "builtin", "scene_babylon.json")))
     _sp = os.path.join(HERE, "apps", "builtin", "scene_babylon.html.gz")
     if not os.path.exists(_sp):
@@ -2523,9 +2540,20 @@ def _modtext(m):
         _ij = open(_ip, encoding="utf-8").read()
         if "</" in _ij:
             sys.exit("instruments/ing_inst_img.json: it holds a closing tag")
-        # the master edition carries them (beside the page in the repositories, carried.py); the other editions carry none, and there the
-        # heads keep their earlier instruments
-        t = t.replace("/*ING_INST_IMG*/", _ij if ED == "master" else "", 1)
+        # every edition carries them (9.17, her word of full parity across the editions; until 9.16 the master edition alone did, and the
+        # other editions' heads kept their earlier instruments): beside the page in the repositories, carried.py, as the master's are
+        t = t.replace("/*ING_INST_IMG*/", _ij, 1)
+        # 9.18 (1 January 2027): and beside them the same instruments in silver (instruments/ing_inst_img_silver.json), for the key on each
+        # head that turns every instrument from the one gold to silver and back (instruments/metal.py). Her words: "All of the instruments
+        # need to match and have the same gold colour and be changeable from gold to silver on the 3D header card."
+        _sp2 = os.path.join(HERE, "instruments", "ing_inst_img_silver.json")
+        if not os.path.exists(_sp2) or t.count("/*ING_INST_IMG_SILVER*/") != 1:
+            sys.exit(os.path.basename(m) + ": the instruments' pictures in silver (instruments/ing_inst_img_silver.json), or their one place, are not there")
+        _sj = open(_sp2, encoding="utf-8").read()
+        if "</" in _sj:
+            sys.exit("instruments/ing_inst_img_silver.json: it holds a closing tag")
+        t = t.replace("/*ING_INST_IMG_SILVER*/", _sj, 1)
+        _ij = _sj = None
     if os.path.basename(m) == "r164.js":  # R164: the shared code editor (codeedit/, the Forge carries the same)
         t = open(os.path.join(HERE, "thoughts", "code_editor_core.html"), encoding="utf-8").read().rstrip("\n") + "\n" + t
     if os.path.basename(m) == "r163.js":  # R163: the shared opener of a window kept apart (the Forge carries the same)

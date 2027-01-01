@@ -93,6 +93,24 @@ SPEC = {
       parts=[("points", r"^fl\d"), ("stones", r"^cs\d"), ("coronet", r"^(coronet|corrim|corband)$"), ("star", r"^star"), ("foot", r"^(foot|rope|band|word|stem|knop)")]),
   "hhalo": dict(module="ing_hold", shader_cam=True, face=False, layers=[L("base", None), L("halo", r"^(halo\d+|hring)$", "spin", pivot=(0, 0, 0.505), axis=(0, 0, 1))],
       parts=[("halo", r"^(halo\d+|hring)$"), ("pearls", r"^pearl\d+"), ("star", r"^star"), ("seat", r"^seat$"), ("plinth", r"^(plinth|band)$")]),
+  # Lector's seven designs (Ingenium 9.11, her words of 30 December 2026: "The gold however, looks much improved and I approve of them,
+  # please build them into the app"): each a whole picture in one layer; its parts answer a press
+  "lens": dict(module="ing_lector4", cam=dict(el=24.0, az=-16.0, lens=80), face=False, layers=[L("base", None)],
+      parts=[("lens", r"^(lens|rim|fork)"), ("book", r"^(page\d|edge\d|blk\d|cover|boss|ribbon)"), ("arm", r"^(col|knuckle\d|k1p|arm\d)"), ("stand", r"^(tray|panel|foot|moulding|rest|plate|name)")]),
+  "lectern": dict(module="ing_lector4", cam=dict(el=14.0, az=-18.0, lens=80), face=False, layers=[L("base", None)],
+      parts=[("book", r"^(page\d|edge\d|blk\d|cover|boss|ribbon)"), ("lamp", r"^(lampbody|nozzle|lamphandle|flame|bracket)"), ("crest", r"^(crest|creststar|crestrim)"),
+             ("stand", r"^(leg\d|scroll\d|toe\d|stem|deskplate|deskpanel|ledge|deskcollar)")]),
+  "quill": dict(module="ing_lector4", cam=dict(el=22.0, az=-20.0, lens=80), face=False, layers=[L("base", None)],
+      parts=[("quill", r"^(rachis|vane)"), ("well", r"^(well|ink|collar|lid|hinge)"), ("letter", r"^(letter|seal|tie)"), ("tray", r"^(tray|bead|ball|groove|pen|nib)")]),
+  "cipher": dict(module="ing_lector3", cam=dict(el=14.0, az=-14.0), face=True, layers=[L("base", None)],
+      parts=[("outer", r"^(outer|ol\d|ot\d|oi)"), ("inner", r"^(inner|il\d|ii)"), ("heart", r"^(core|nu\d|boss|heart|ij|cj\d)"), ("case", r"^(case|rope)")]),
+  "binding": dict(module="ing_lector3", cam=dict(el=10.0, az=-22.0), face=True, layers=[L("base", None)],
+      parts=[("medallion", r"^(med|mr\d|mrope|heart)"), ("clasps", r"^(cl\d|clb\d|cc\d)"), ("title", r"^(tplate|title)"),
+             ("cover", r"^(back|pages|pe\d|cover|spine|sb\d|bx|by|fr_|fl2_|fv2_|pl_|cs_|cb_)"), ("stand", r"^ledge")]),
+  "rdial": dict(module="ing_lector3", cam=dict(el=14.0, az=-14.0), face=True, layers=[L("base", None)],
+      parts=[("leaves", r"^(lfg\d|lf\d|ln\d|ini\d|inig\d|jw\d)"), ("studs", r"^stud\d"), ("heart", r"^(boss|heart)"), ("case", r"^(case|rope|band|bl_|w1|w2|floor|ns)")]),
+  "rscroll": dict(module="ing_lector3", cam=dict(el=14.0, az=-14.0), face=True, layers=[L("base", None)],
+      parts=[("scroll", r"^(roll\d|fin\d|rb\d|sheet|sl\d|rub)"), ("seal", r"^(seal|sealstar|sealrib)"), ("wheels", r"^(big|g\d|hj\d|heart)"), ("case", r"^(case|rope|band|floor|cj\d|w1|w2|bl_)")]),
   "forks": dict(cam=dict(el=12.0, az=-14.0), face=False, layers=[
       L("base", None)] + [L("%s_t%d" % (f, k), r"^%st%d$" % (f, k), "spin", pivot=(x, 0.05, 0.4 + 0.38 + 0.1), axis=(0, -1, 0)) for f, x in (("fa", -0.36), ("fb", 0.36)) for k in (0, 1)],
       parts=[("left", r"^fa(t\d|col|stem|crown|gem)$"), ("right", r"^fb(t\d|col|stem|crown|gem)$"), ("mallet", r"^(cr\d|handle|head|hend)$"), ("box", r"^(box|face|rope|hole|dark|holer|word)")]),
@@ -122,7 +140,11 @@ def crisp(path):
     from PIL import Image, ImageFilter
     import numpy as np
     im = Image.open(path).convert("RGBA"); a = np.asarray(im).astype(np.float32) / 255.0; al = a[..., 3:4]
-    pm = Image.fromarray((np.clip(a[..., :3] * al, 0, 1) * 255 + 0.5).astype(np.uint8)); sh = np.asarray(pm.filter(ImageFilter.UnsharpMask(radius=1.1, percent=55, threshold=1))).astype(np.float32) / 255.0
+    pm = Image.fromarray((np.clip(a[..., :3] * al, 0, 1) * 255 + 0.5).astype(np.uint8))
+    pc = int(os.environ.get("ING_CRISP", "55")); f = pm.filter(ImageFilter.UnsharpMask(radius=1.1, percent=pc, threshold=1))
+    if os.environ.get("ING_CRISP2"):      # a second, finer pass for the edges and engraved lines
+        f = f.filter(ImageFilter.UnsharpMask(radius=0.6, percent=int(os.environ["ING_CRISP2"]), threshold=0))
+    sh = np.asarray(f).astype(np.float32) / 255.0
     rgb = np.where(al > 0.004, np.clip(sh / np.maximum(al, 0.004), 0, 1), 0.0); out = np.concatenate([rgb, al], axis=-1)
     Image.fromarray((out * 255 + 0.5).astype(np.uint8), "RGBA").save(path)
 def bbox(path):

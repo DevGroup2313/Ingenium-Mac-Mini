@@ -17,12 +17,31 @@ was built. Each version is kept there too, under its own number.
 | Apple silicon (M1 and later, such as a Mac mini), macOS 13.3 or newer | [Ingenium-Mac-Apple-Silicon.zip](https://github.com/DevGroup2313/Ingenium-Mac-Mini/releases/download/latest/Ingenium-Mac-Apple-Silicon.zip) |
 | Intel, macOS 13.3 or newer | [Ingenium-Mac-Intel.zip](https://github.com/DevGroup2313/Ingenium-Mac-Mini/releases/download/latest/Ingenium-Mac-Intel.zip) |
 
-Unzip it and drag the app to Applications. The first time, right-click it and
-choose Open (on macOS 15 and later, open System Settings, Privacy and
-Security, and choose Open Anyway). MACOS_IF_BLOCKED.txt has the details. The
-first time it opens, it downloads its two models (about 2 GB, once).
+Each zip is about 455 MB. Keep about 3.5 GB free before you start: about
+1.5 GB to unpack it, and about 2 GB for the two models it downloads the first
+time it opens (once). Unzip it in Downloads (not in Applications) and drag
+the app to Applications. The first time, right-click it and choose Open (on
+macOS 15 and later, open System Settings, Privacy and Security, and choose
+Open Anyway). MACOS_IF_BLOCKED.txt has the details.
 [Every file of the newest build](https://github.com/DevGroup2313/Ingenium-Mac-Mini/releases/tag/latest) is on its page, with a copy
-for a Mac without internet.
+for a Mac without internet (about 1 GB, with about 3 GB free to unpack it).
+
+### The Full, Gift and Demo editions
+
+Each edition is a Mac app of its own, on the same Releases page, made from the same build. Each
+downloads its models the first time it opens. Install it as above.
+
+| Edition | Macs with Apple silicon | Intel Macs |
+| --- | --- | --- |
+| **Ingenium Full**, the full edition: Ingenium itself, so it replaces the master edition in place and keeps its work | [Apple silicon](https://github.com/DevGroup2313/Ingenium-Mac-Mini/releases/download/latest/Ingenium-Full-Mac-Apple-Silicon.zip) | [Intel](https://github.com/DevGroup2313/Ingenium-Mac-Mini/releases/download/latest/Ingenium-Full-Mac-Intel.zip) |
+| **Ingenium Gift**, the edition for friends and family: an app of its own (IngeniumGift), with its own data | [Apple silicon](https://github.com/DevGroup2313/Ingenium-Mac-Mini/releases/download/latest/Ingenium-Gift-Mac-Apple-Silicon.zip) | [Intel](https://github.com/DevGroup2313/Ingenium-Mac-Mini/releases/download/latest/Ingenium-Gift-Mac-Intel.zip) |
+| **Ingenium Demo**, the demonstration edition: an app of its own (IngeniumDemo), with its own data | [Apple silicon](https://github.com/DevGroup2313/Ingenium-Mac-Mini/releases/download/latest/Ingenium-Demo-Mac-Apple-Silicon.zip) | [Intel](https://github.com/DevGroup2313/Ingenium-Mac-Mini/releases/download/latest/Ingenium-Demo-Mac-Intel.zip) |
+
+**If the download or the unzipping fails:** Archive Utility's "Error 640" is
+macOS's code for "There isn't enough space", and a download that stops
+partway in every browser can have the same cause. See what is free in System
+Settings, General, Storage. Delete the half-finished download, empty the Bin,
+free some space and try again.
 
 Two ways in. The first needs nothing at all.
 
@@ -204,11 +223,11 @@ the first time; it is then kept in GitHub's build cache), adds the built-in
 models, assembles the app, and **tests it**: the app's own engine must answer
 "What is the capital of France?" before anything is published. The finished
 apps appear on the repository's **Releases** page as `Ingenium-Mac-Intel.zip`
-and `Ingenium-Mac-Apple-Silicon.zip`: the app alone, about 30 MB, which
+and `Ingenium-Mac-Apple-Silicon.zip`: the app alone, about 455 MB, which
 downloads its two models the first time it opens (about 2 GB, once, with a
 progress bar; a broken download carries on where it stopped). Each also has a
-`-with-models` copy that holds everything in one 2 GB file, for a Mac without
-internet. Before publishing, the build also checks the oldest macOS that each
+`-with-models` copy of about 1 GB with Velox, its fast model, inside, for a
+Mac without internet. Before publishing, the build also checks the oldest macOS that each
 program file inside the app needs, and it fails if any needs more than the
 13.3 the release promises.
 

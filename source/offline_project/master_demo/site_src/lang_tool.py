@@ -13,8 +13,8 @@ import html, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 PARTS = ["hall.html", "body_top.html", "body_bottom.html"]
 LANGS = ["en", "en-US", "fr", "ht", "es", "pt", "it", "nl", "de"]
-UNIT = re.compile(r"<(h1|h2|h3|h4|p|li|figcaption|th|td|summary|a|span|b|div)\b([^>]*)>", re.I)
-BLOCKY = {"h1", "h2", "h3", "h4", "p", "li", "figcaption", "th", "td", "summary"}
+UNIT = re.compile(r"<(h1|h2|h3|h4|p|li|figcaption|th|td|summary|q|blockquote|a|span|b|div)\b([^>]*)>", re.I)
+BLOCKY = {"h1", "h2", "h3", "h4", "p", "li", "figcaption", "th", "td", "summary", "q", "blockquote"}  # 9.19: and the quotations
 SMALL_CLASS = re.compile(r'class="[^"]*\b(caps|role|key|title-line|eyebrow|lede|sub|kicker|tag|chip|note|cap)\b')
 
 
@@ -123,7 +123,7 @@ def build():
     keep = sorted(k for k, v in en.items() if REF.search(re.sub(r"<[^>]+>", "", v)) or re.sub(r"<[^>]+>", "", v).strip() in KEEP_NAMES
                   or re.fullmatch(r"[A-Za-z]+\.(ink|com)(<span[^>]*>.*</span>)?", v))
     TR, WM, APP, LAB, bad = {}, {"en": {}, "fr": {}}, {}, {}, []
-    # the six words added in 9.01 for English and French (the other words of both live in the page's own table)
+    # the six words added in 9.19 for English and French (the other words of both live in the page's own table)
     WM["en"].update({"bCdCommittee": "its Committee demo", "bCdSample": "its Public sample", "bForge": "its demonstration",
                      "bIngenium": "its demo edition", "fireUp": "upright", "fireSide": "sideways"})
     WM["fr"].update({"bCdCommittee": "sa démo du comité", "bCdSample": "son échantillon public", "bForge": "sa démonstration",
@@ -156,7 +156,7 @@ def build():
     if bad:
         print("\n".join("  " + b for b in bad))
         raise SystemExit("lang_tool.py build: fix the lines above first")
-    out = ("/* ============ THE HALL IN EVERY LANGUAGE (9.01: lang_tool.py writes this part from lang/*.json; change those, then run\n"
+    out = ("/* ============ THE HALL IN EVERY LANGUAGE (9.19: lang_tool.py writes this part from lang/*.json; change those, then run\n"
            "   python3 lang_tool.py build, then python3 assemble.py) ============\n"
            "   Her words (29 December 2026): \"translate the Offline Project apps into all 8 languages that the apps are available in as well as\n"
            "   both American English and British English for full parity and consistency.\" The hall's own English is British; English (US) is\n"

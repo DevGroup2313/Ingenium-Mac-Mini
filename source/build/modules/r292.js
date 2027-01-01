@@ -91,7 +91,7 @@ var Diamond=(function(){
     function mul(A,B){var C=[[0,0,0],[0,0,0],[0,0,0]];for(var i=0;i<3;i++)for(var j=0;j<3;j++)for(var k=0;k<3;k++)C[i][j]+=A[i][k]*B[k][j];return C;}return mul(Rz,mul(Rx,Ry));}
   var VS="attribute vec2 p;varying vec2 v;void main(){v=p*0.5+0.5;gl_Position=vec4(p,0.0,1.0);}";
   var FS=["precision highp float;varying vec2 v;",
-  "uniform float uT,uN,uV,uAsp,uTan,uY,uDial;uniform vec4 uCu,uEn,uFh,uAh;uniform vec2 uFm;uniform float uAo,uCl,uCd;uniform vec2 uPx;uniform sampler2D uTx2;uniform vec3 uCP,uDC;uniform mat3 uCM,uR;uniform vec4 uG[9];uniform float uTab;uniform vec4 uL;uniform vec2 uHT;uniform sampler2D uTx;uniform vec4 uHA,uHB,uHC;uniform float uAA,uBG,uSc,uHold;uniform vec4 uHV;uniform sampler2D uTx3;uniform float uLogo;uniform vec4 uLG,uLH,uLR,uLQ;",
+  "uniform float uT,uN,uV,uMt,uAsp,uTan,uY,uDial;uniform vec4 uCu,uEn,uFh,uAh;uniform vec2 uFm;uniform float uAo,uCl,uCd;uniform vec2 uPx;uniform sampler2D uTx2;uniform vec3 uCP,uDC;uniform mat3 uCM,uR;uniform vec4 uG[9];uniform float uTab;uniform vec4 uL;uniform vec2 uHT;uniform sampler2D uTx;uniform vec4 uHA,uHB,uHC;uniform float uAA,uBG,uSc,uHold;uniform vec4 uHV;uniform sampler2D uTx3;uniform float uLogo;uniform vec4 uLG,uLH,uLR,uLQ;",
   "const float IOR=2.42;",
   "vec3 yiq(vec3 c){return vec3(dot(c,vec3(0.299,0.587,0.114)),dot(c,vec3(0.596,-0.274,-0.322)),dot(c,vec3(0.211,-0.523,0.312)));}",
   "vec3 rgbq(vec3 q){return vec3(q.x+0.956171*q.y+0.621433*q.z,q.x-0.272689*q.y-0.646813*q.z,q.x-1.103744*q.y+1.700623*q.z);}",
@@ -306,8 +306,14 @@ var Diamond=(function(){
   /* the case: polished silver in the compass's own light, a hair of satin, darker in its coves; the polished face engine turned in fine
      rings; the enamel band in a deep, quiet violet with a silver scale cut into it and twelve small brilliants set round it */
   /* 7.20: by day one sharp reflection of the compass's studio, where three tilted ones were blended (a deliberate blur) */
-  "vec3 silverC(vec3 rd,vec3 nn,float sh){if(uN>0.5)return vTone(hEnv(hW(reflect(rd,nn)))*vec3(0.965,0.96,0.985))*sh;",
+  /* 9.18 (1 January 2027): the metal chosen on any head (instruments/metal.py): the silver as it was; in gold, the gold the pictures have at the same
+     brightness, by Day and by Night (instruments/gold_ramp.py, nine of its steps) */
+  "vec3 gRd(float i){if(i<0.5)return vec3(0.0,0.0,0.0);if(i<1.5)return vec3(31.0,22.0,12.0);if(i<2.5)return vec3(62.0,44.0,23.0);if(i<3.5)return vec3(92.0,66.0,35.0);if(i<4.5)return vec3(117.0,84.0,43.0);if(i<5.5)return vec3(159.0,122.0,72.0);if(i<6.5)return vec3(185.0,150.0,102.0);if(i<7.5)return vec3(220.0,195.0,163.0);return vec3(254.0,250.0,241.0);}",
+  "vec3 gRn(float i){if(i<0.5)return vec3(0.0,0.0,0.0);if(i<1.5)return vec3(38.0,23.0,11.0);if(i<2.5)return vec3(75.0,51.0,27.0);if(i<3.5)return vec3(109.0,76.0,42.0);if(i<4.5)return vec3(153.0,116.0,77.0);if(i<5.5)return vec3(187.0,153.0,114.0);if(i<6.5)return vec3(195.0,162.0,121.0);if(i<7.5)return vec3(228.0,206.0,179.0);return vec3(255.0,255.0,252.0);}",
+  "vec3 gildC(vec3 c){float x=clamp(dot(c,vec3(0.2126,0.7152,0.0722)),0.0,1.0)*8.0;float i=min(floor(x),7.0);return (uN>0.5?mix(gRn(i),gRn(i+1.0),x-i):mix(gRd(i),gRd(i+1.0),x-i))/255.0;}",
+  "vec3 silverC0(vec3 rd,vec3 nn,float sh){if(uN>0.5)return vTone(hEnv(hW(reflect(rd,nn)))*vec3(0.965,0.96,0.985))*sh;",
   "  return vTone(vEnv(cmpR(nn))*vec3(0.965,0.96,0.975))*sh;}",
+  "vec3 silverC(vec3 rd,vec3 nn,float sh){vec3 c=silverC0(rd,nn,sh);return uMt>0.5?gildC(c):c;}",
   "vec3 holderCol(vec3 p,vec3 n,vec3 rd,float part,float glow){vec3 nn=n;vec3 col;float r=length(p.xz),an=atan(p.z,p.x);vec3 o=vec3(cos(an),0.0,sin(an)),tg=vec3(-sin(an),0.0,cos(an)),up=vec3(0.0,1.0,0.0);",
   "  float aa=0.002+0.0012*length(p-uCP);",
   /* (the crystal that once covered the Orrery is gone, and with it its sums) */
@@ -418,7 +424,7 @@ var Diamond=(function(){
   function init2(){if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){W.__diamondErr=String(gl.getProgramInfoLog(pr));return false;}
     gl.useProgram(pr);var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
     var loc=gl.getAttribLocation(pr,"p");gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
-    ["uT","uN","uV","uCu","uEn","uFh","uFm","uAh","uAo","uCl","uCd","uAsp","uTan","uY","uPx","uDial","uCP","uDC","uCM","uR","uTab","uL","uHT","uHA","uHB","uHC","uLogo","uLG","uLH","uLR","uLQ","uAA","uHV","uBG","uSc","uHold"].forEach(function(n){U[n]=gl.getUniformLocation(pr,n);});U.uG=gl.getUniformLocation(pr,"uG[0]");
+    ["uT","uN","uV","uMt","uCu","uEn","uFh","uFm","uAh","uAo","uCl","uCd","uAsp","uTan","uY","uPx","uDial","uCP","uDC","uCM","uR","uTab","uL","uHT","uHA","uHB","uHC","uLogo","uLG","uLH","uLR","uLQ","uAA","uHV","uBG","uSc","uHold"].forEach(function(n){U[n]=gl.getUniformLocation(pr,n);});U.uG=gl.getUniformLocation(pr,"uG[0]");
     var g=[];GROUPS.forEach(function(x){g.push(x[0],x[1],x[2],x[3]);});gl.uniform4fv(U.uG,new Float32Array(g));gl.uniform1f(U.uTab,HT);
     gl.uniform3fv(U.uCP,new Float32Array(CP));gl.uniformMatrix3fv(U.uCM,false,new Float32Array([CR[0],CR[1],CR[2],CU[0],CU[1],CU[2],-CF[0],-CF[1],-CF[2]]));
     gl.uniform1f(U.uTan,TAN);gl.uniform1f(U.uAsp,W0/H0);
@@ -715,6 +721,7 @@ var Diamond=(function(){
      IngInst3D, in modules/r458.js): this scene then draws no drum of its own and raises the stone (HL) as far as that holder needs
      to stand beneath it in full; a press beneath the stone is handed on to the holder; the stone keeps every press of its own. */
   var HOLDN="",HL=0,HLc=0;
+  function dGold(){try{if(W.IngMetal&&IngMetal.get)return IngMetal.get()==="gold";}catch(e){}var m=null;try{m=(W.state&&W.state.ingMetal)||localStorage.getItem("ing-metal");}catch(e){}return m!=="silver";}
   function frame(ts){raf=0;if(!vis||!shown||!ok)return;if(PENDING){return;}if(W.IngStill&&IngStill.on()){IngStill.wake(kick);return;}  /* 7.40: at rest, still (modules/r324.js) */
   var t=(ts-t0)/1000,st=still();if(AUTO){var bv=byHour();if(bv!==VAR){if(VAR>=0&&!st&&LIGHT)pulse(t);VAR=bv;}}if(!st&&LIGHT&&t>=NEXT){pulse(t);NEXT=t+16+Math.random()*12;}var busy=over||DDN!=null||t-DKB<1.2*PK()||t-DFL.t<3.5*PK()||t-press<3.5||Math.abs(YV)>0.05||t-PL.s<PER*0.35||holderBusy(t),idle=!(D.hasFocus?D.hasFocus():true)||performance.now()-LASTIN>120000||!!(W.IngPace&&IngPace.typing()),gap=(over||t-press<2.5)&&FAST?16:Math.round((idle?100:busy?33:66)*SLOW);
     if(!DUE&&ts-lastDraw<gap*0.85){later(gap);return;}DUE=false;  /* 7.27: the next frame is waited for asleep, not at every refresh of the screen */  /* a little slack, so a frame that falls a hair early is not put off a whole frame */var dt=Math.min(0.1,(ts-lastDraw)/1000||0.033);
@@ -729,7 +736,7 @@ var Diamond=(function(){
     gx+=((over?mX*0.22:0)-gx)*Math.min(1,dt*2.8);gz+=((over?-mY*0.16:0)-gz)*Math.min(1,dt*2.8);tx=gz;tz=-gx*0.6;
     var tt=st?1.0:(W.__tFix!=null?W.__tFix:t);if(W.__tFix!=null&&W.__pFix){PL.a=W.__pFix[0];PL.e=W.__pFix[1];PL.s=W.__pFix[2];PL.n=W.__pFix[3]||1;}
     DFX=dfx(t);DSC=DFX.sc;YF=DFX.yaw;var M=rotM(),bob=st?0:Math.sin(tt*2*Math.PI/7)*0.035,DC=[0,1.22+bob+DFX.lift+HLc,0],nt=night();
-    gl.viewport(0,0,cv.width,cv.height);gl.uniform1f(U.uT,tt);gl.uniform1f(U.uN,nt?1:0);gl.uniform1f(U.uV,CU4[3]>0?0:vNow(nt));gl.uniform4fv(U.uCu,new Float32Array(CU4));gl.uniform4fv(U.uEn,new Float32Array(EN4));var fm=famNow(nt),au=aurNow(nt);gl.uniform2fv(U.uFm,new Float32Array(fm?[1,fm.g]:[0,1]));gl.uniform4fv(U.uFh,new Float32Array(fm?fm.h:[0,0,1,1]));gl.uniform1f(U.uAo,au?(au==="spectrum"?2:1):0);gl.uniform4fv(U.uAh,new Float32Array(au&&au!=="spectrum"?au:[0,0,1,1]));gl.uniform1f(U.uCl,clNow(nt)?1:0);gl.uniform1f(U.uCd,cdNow(nt)?1:0);gl.uniform1f(U.uY,yaw);gl.uniform3fv(U.uDC,new Float32Array(DC));
+    gl.viewport(0,0,cv.width,cv.height);gl.uniform1f(U.uT,tt);gl.uniform1f(U.uN,nt?1:0);gl.uniform1f(U.uMt,dGold()?1:0);gl.uniform1f(U.uV,CU4[3]>0?0:vNow(nt));gl.uniform4fv(U.uCu,new Float32Array(CU4));gl.uniform4fv(U.uEn,new Float32Array(EN4));var fm=famNow(nt),au=aurNow(nt);gl.uniform2fv(U.uFm,new Float32Array(fm?[1,fm.g]:[0,1]));gl.uniform4fv(U.uFh,new Float32Array(fm?fm.h:[0,0,1,1]));gl.uniform1f(U.uAo,au?(au==="spectrum"?2:1):0);gl.uniform4fv(U.uAh,new Float32Array(au&&au!=="spectrum"?au:[0,0,1,1]));gl.uniform1f(U.uCl,clNow(nt)?1:0);gl.uniform1f(U.uCd,cdNow(nt)?1:0);gl.uniform1f(U.uY,yaw);gl.uniform3fv(U.uDC,new Float32Array(DC));
     gl.uniform4fv(U.uL,new Float32Array([PL.a,PL.e,st?-99:PL.s,PL.n%2?0:1]));
     /* the case moves as the compass does: a sway of its own, ten seconds round, and a lean toward the pointer on a spring that overshoots a
        hair and settles */
@@ -789,6 +796,7 @@ var Diamond=(function(){
     var img=w.firstChild;if(img.getAttribute("src")!==src)img.src=src;}
   function later(gap){var wl=gap*0.85-(performance.now()-lastDraw);if(gap>=40&&wl>4){raf=-1;TMO=setTimeout(function(){TMO=0;raf=0;DUE=true;kick();},wl);}else raf=requestAnimationFrame(frame);}  /* the frame its own timer asks for is drawn: the browser may stamp it a little before the time is up */
   function kick(){if(raf===-1){clearTimeout(TMO);TMO=0;raf=0;}if(!raf)raf=requestAnimationFrame(frame);}
+  try{W.addEventListener("ing-metal",function(){try{kick();}catch(e){}});}catch(e){}
   function mount(el){host=el;cv=D.createElement("canvas");cv.className="bd-cv";ov=D.createElement("canvas");ov.className="bd-cv ov";host.appendChild(cv);host.appendChild(ov);og=ov.getContext("2d");
     /* 7.20: a touch screen starts at full sharpness, as a computer does (it started at three quarters, the picture stretched to fit);
        a device that falls behind still lowers it, as before */size();ok=init();if(!ok){host.setAttribute("data-nogl","1");return;}

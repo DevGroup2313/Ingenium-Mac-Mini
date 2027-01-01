@@ -2,41 +2,41 @@
  "cd": {
   "key": "cd",
   "title": "Carpe Diem",
-  "version": "1093",
-  "build": "528171093",
-  "date": "2026-11-28",
+  "version": "1122",
+  "build": "528171122",
+  "date": "2026-12-30",
   "edition": "Public sample",
-  "size": 12221051,
-  "sha256": "c9bc82815b1c8a8d8f1640fb66333b630e6a3bb227136044f6c516eb3b073d86",
+  "size": 43166772,
+  "sha256": "51128fee7ba1ac30f309dbf26ca2bf41fc8e2adf915373d01f94f5f6ec53e3d6",
   "name": "carpe_diem_public_sample.html",
-  "from": "carpe-diem-demo, index.html (Carpe Diem 1093, its Public sample)",
+  "from": "DevGroup2313/Carpe-DIem-Demo, main, index.html (1122)",
   "base": {
-   "size": 86033510,
-   "sha256": "4beeb923ee06e80c42cda76498da3e000af575690f5504e09973e676e532b28b",
-   "version": "1119"
+   "size": 86833969,
+   "sha256": "160658a7edb581fe9dd9ca5f385e4f56c648be1926ef07a97c5da1d9ad7c27cb",
+   "version": "1122"
   },
   "recipe": {
-   "size": 8688230,
-   "sha256": "3f7cce1b2e24dd07b28f5e7fc4cd576addecf4752c7cbf58f029a36c50e52cac"
+   "size": 4838383,
+   "sha256": "dde51d06931929079b5ccb7d7306ae26640bb30f53410a612662c782a4e7fa6e"
   }
  },
  "forge": {
   "key": "forge",
   "title": "The Forge",
-  "version": "674",
-  "build": "9t06",
-  "date": "2026-12-28",
+  "version": "676",
+  "build": "9t08",
+  "date": "2026-12-30",
   "edition": "Demo",
   "base": {
-   "size": 32141051,
-   "sha256": "cc120576c156dfe62398db74e9bf28e2188a32482d643a9e572364721c55f1f0"
+   "size": 32374120,
+   "sha256": "7aaf2f2fc7b8fbde73aa0138da4043e704ff10155a0d5e5029f97afcfcb50f16"
   },
-  "size": 334770,
-  "sha256": "73567d3d0c07c1f07d052d48b1c4c9b6e5a76dc0e42403a258282ff8df802cec",
+  "size": 352373,
+  "sha256": "c40749e67629004831daaf927fc8f121668b93da22c98a6df0c323ff8a428fed",
   "pages": {
    "4": {
-    "size": 31922205,
-    "sha256": "851b7c97808e17cd6045a0af514b8cd9dd2101a626968713fc5a11dc30807775",
+    "size": 32155278,
+    "sha256": "e6a54f56efd278b300177b6c9f7bc96cb3ed919d264470fa45891c9d2b1a4e43",
     "carry": [
      "ingenium",
      "cd",
@@ -45,8 +45,8 @@
     ]
    },
    "3": {
-    "size": 31919266,
-    "sha256": "e568ff7aa40fc3cc6239b90801091829afc2ec9603c384d79584321f88bbe3c5",
+    "size": 32152339,
+    "sha256": "74af65a77a3500d8467316597e968ae02e553e937d44faff2bd6fda9e6ea5980",
     "carry": [
      "ingenium",
      "cd",
@@ -54,8 +54,8 @@
     ]
    },
    "2": {
-    "size": 31915973,
-    "sha256": "b844bb055789c1645b2a0239c3c1e3b141140f2b082f3948cf67f0c6b890d962",
+    "size": 32149046,
+    "sha256": "207b24529c0fb88c2183e4a67405a6a406a64071a37513aebe6015b01ca43e0b",
     "carry": [
      "cd",
      "forge"

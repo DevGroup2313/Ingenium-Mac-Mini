@@ -263,6 +263,55 @@ html[data-phx-pal="sky"] body[data-theme="night"] #page-instrumenta{--ins-veil:r
 #page-instrumenta .ins-credit{margin-top:8px;font-size:11.5px;color:var(--sk-ink3)}
 @media (prefers-reduced-motion:reduce){#page-instrumenta .ins-tile,#page-instrumenta .ins-lib-pick{animation:none}}
 body[data-motion="minimal"] #page-instrumenta .ins-tile,body[data-motion="minimal"] #page-instrumenta .ins-lib-pick{animation:none;transition:none}
+/* 9.03 (Phaistos 3.97): the queue, the heat guard and Made in Opes, in the kit's own colours (its Day and Night looks) */
+#page-instrumenta .ins9-made{grid-column:1/-1}
+#page-instrumenta .ins9-start{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+#page-instrumenta .ins9-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+#page-instrumenta .ins9-work{display:flex;flex-direction:column;gap:6px;text-align:left;padding:8px 8px 10px;border-radius:16px;border:1px solid var(--sk-hair2,transparent);background:var(--sk-lo,#faf8fc);
+  box-shadow:var(--sk-key);color:var(--sk-ink1);cursor:pointer;font:inherit;animation:insIn .45s cubic-bezier(.34,1.35,.64,1) backwards;transition:transform .26s cubic-bezier(.34,1.35,.64,1),box-shadow .2s ease;min-width:0}
+#page-instrumenta .ins9-work:hover{transform:translateY(-2px);box-shadow:var(--sk-keyhi)}
+#page-instrumenta .ins9-work b{font:600 15px/1.2 var(--sk-serif);overflow-wrap:anywhere}
+#page-instrumenta .ins9-work small{font-size:12px;color:var(--sk-ink3)}
+#page-instrumenta .ins9-pair{display:grid;grid-template-columns:1fr 1fr;gap:3px;border-radius:11px;overflow:hidden;background:var(--sk-hair2,rgba(0,0,0,.06));aspect-ratio:16/7}
+#page-instrumenta .ins9-pair.one{grid-template-columns:1fr}
+#page-instrumenta .ins9-pair img{width:100%;height:100%;object-fit:cover;display:block}
+#page-instrumenta .ins9-wait{display:grid;place-items:center;font-size:12.5px;color:var(--sk-ink3);padding:10px;text-align:center}
+#page-instrumenta .ins9-none{padding:6px 2px 4px;font-size:13px;color:var(--sk-ink3)}
+#page-instrumenta .ins9-one{cursor:default}
+#page-instrumenta .ins9-onehead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+#page-instrumenta .ins9-onehead h3{margin:0;font:600 22px/1.15 var(--sk-serif);color:var(--sk-ink1);overflow-wrap:anywhere}
+#page-instrumenta .ins9-view{border-radius:14px;overflow:hidden;background:var(--sk-hair2,rgba(0,0,0,.06));margin:8px 0;min-height:120px;display:grid}
+#page-instrumenta .ins9-view img{width:100%;height:auto;display:block}
+#page-instrumenta .ins9-meta{margin:2px 2px 10px}
+#page-instrumenta .ins9-rec{margin-top:10px}
+#page-instrumenta .ins9-recl{font-size:12.5px;line-height:1.5;color:var(--sk-ink2);margin:0 0 6px}
+#page-instrumenta .ins9-recl b{color:var(--sk-ink1);font-weight:650}
+#page-instrumenta .ins9-recl .ins-k{margin-left:8px;vertical-align:middle}
+#page-instrumenta .ins9-tpls{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin:10px 0}
+#page-instrumenta .ins9-tpl{display:flex;flex-direction:column;gap:3px;text-align:left;padding:10px 12px;border-radius:13px;border:1px solid var(--sk-hair,rgba(0,0,0,.1));background:var(--sk-hi,#fff);
+  color:var(--sk-ink1);font:inherit;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}
+#page-instrumenta .ins9-tpl b{font:600 14.5px/1.2 var(--sk-serif)}
+#page-instrumenta .ins9-tpl small{font-size:12px;line-height:1.4;color:var(--sk-ink3)}
+#page-instrumenta .ins9-tpl[aria-pressed="true"]{border-color:var(--sk-acc,#6a3fb5);box-shadow:0 0 0 2px var(--sk-ring,rgba(106,63,181,.18))}
+#page-instrumenta .ins9-tpl:hover{transform:translateY(-1px)}
+#page-instrumenta .ins9-q .ins9-job{padding:8px 0;border-top:1px solid var(--sk-hair2,rgba(0,0,0,.06))}
+#page-instrumenta .ins9-q .ins9-job:first-of-type{border-top:0}
+#page-instrumenta .ins9-job .t{display:flex;align-items:center;gap:7px;font-size:13.5px}
+#page-instrumenta .ins9-job .t b{font-weight:650;overflow-wrap:anywhere}
+#page-instrumenta .ins9-job .lk{color:var(--sk-acc,#6a3fb5);font-size:14px}
+#page-instrumenta .ins9-job .k{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+#page-instrumenta .ins9-job .k:empty{display:none}
+#page-instrumenta .ins9-bar{height:6px;border-radius:3px;background:var(--sk-hair,rgba(0,0,0,.08));overflow:hidden;margin:6px 0 4px}
+#page-instrumenta .ins9-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sk-pa,#7a50c6),var(--sk-pb,#5d37a1));transition:width .6s ease}
+#page-instrumenta .ins9-job.done .ins9-bar i{opacity:.55}
+#page-instrumenta .ins9-heat{cursor:default}
+#page-instrumenta .ins9-lab{display:flex;align-items:center;gap:10px;margin:10px 0 6px;font-size:13px;color:var(--sk-ink2)}
+#page-instrumenta .ins9-lab span{flex:1 1 auto}
+#page-instrumenta .ins9-lab input[type=range]{flex:1 1 120px;accent-color:var(--sk-acc,#6a3fb5)}
+#page-instrumenta .ins9-lab b{min-width:58px;text-align:right;font-size:12.5px;color:var(--sk-ink1)}
+#page-instrumenta .ins9-gpu,#page-instrumenta .ins9-nt{margin-top:4px}
+#page-instrumenta .ins9-room .more .ins-k,#page-instrumenta .ins9-newer .more .ins-k{margin-top:6px}
+@media (prefers-reduced-motion:reduce){#page-instrumenta .ins9-work{animation:none}#page-instrumenta .ins9-bar i{transition:none}}
 </style>
 <script>try{(window.__ingParts=window.__ingParts||{})["p433"]="started";}catch(_){}
 (function r433(){"use strict";
@@ -310,6 +359,11 @@ var I={
   scan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5.5A1.5 1.5 0 015.5 4H8M16 4h2.5A1.5 1.5 0 0120 5.5V8M20 16v2.5a1.5 1.5 0 01-1.5 1.5H16M8 20H5.5A1.5 1.5 0 014 18.5V16"/><path d="M12 7.5l4 2.2v4.6L12 16.5l-4-2.2V9.7z"/><path d="M8 9.7l4 2.2 4-2.2M12 11.9v4.6"/></svg>',
   tools:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3M6 6l2.1 2.1M15.9 15.9L18 18"/></svg>',
   /* 8.66: Python's mark, and the ground's */
+  /* 9.03: the add-ons' marks: a tree, a house with its arch, a cut stone, two loops */
+  tree:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-6"/><path d="M12 3c-3 0-5.5 2.4-5.5 5.4 0 .9.2 1.7.6 2.4A4 4 0 0 0 8.5 18h7a4 4 0 0 0 1.4-7.2c.4-.7.6-1.5.6-2.4C17.5 5.4 15 3 12 3z"/></svg>',
+  arch:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10l8-6 8 6v10"/><path d="M9.5 20v-5a2.5 2.5 0 0 1 5 0v5"/><path d="M3 20h18"/></svg>',
+  gem:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M7 4h10l4 5-9 11L3 9z"/><path d="M3 9h18M9.5 4 8 9l4 11 4-11-1.5-5"/></svg>',
+  loop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="12" cy="12" rx="8.5" ry="5"/><ellipse cx="12" cy="12" rx="4" ry="8.5"/></svg>',
   code:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 7.5L4 12l4.5 4.5M15.5 7.5L20 12l-4.5 4.5M13.4 5l-2.8 14"/></svg>',
   mount:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5l7-11.5 4.3 6.8 2.6-3.8 5.1 8.5z"/><path d="M7.4 11.5l2.1 1.4 1.6-1.3"/></svg>'
 };
@@ -325,10 +379,19 @@ var TOOLS=[
   {id:"blender45",kind:"prog",name:"Blender 4.5 LTS",g:"cube",lic:"GPL",src:"download.blender.org",app:true,side:true,made:true,
     what:"Blender's long-term release, kept beside the newest Blender: La Citadelle on the Quiet Screen was made and rendered with it, by Cycles. It keeps its own folder and its own settings, so the two Blenders never mix.",
     whatP:"Blender's long-term release, kept beside the newest Blender: La Citadelle on the Quiet Screen was made and drawn with it, by Cycles. It keeps its own folder and its own settings, so the two Blenders never mix."},
-  {id:"inkscape",kind:"prog",name:"Inkscape",g:"pen",what:"Vector drawing: seals, logos and diagrams that stay sharp at any size.",lic:"GPL",src:"inkscape.org"},
-  {id:"gimp",kind:"prog",name:"GIMP",g:"pic",what:"Photographs and pictures: retouching, layers and colour.",lic:"GPL",src:"gimp.org"},
-  {id:"krita",kind:"prog",name:"Krita",g:"brush",what:"Painting and drawing, with brushes made for it.",lic:"GPL",src:"krita.org"},
-  {id:"ffmpeg",kind:"prog",name:"FFmpeg",g:"film",what:"Video and sound converted, trimmed and joined in the background.",lic:"LGPL or GPL",src:"ffmpeg.org"},
+  /* 9.08 (Phaistos 4.05): Blender 5.0, 5.1 and 5.2, each its own copy (desktop/app_blenders_908.py), her words (29 December 2026): "I want
+     all of them added". The computer app offers them on a Mac with Apple silicon only, so the page lists them only where it does. */
+  {id:"blender50",kind:"prog",name:"Blender 5.0",g:"cube",lic:"GPL",src:"download.blender.org",app:true,side:true,own908:true,
+    what:"Blender 5.0, kept as its own copy beside the newest Blender, so a scene made in 5.0 opens in the Blender that made it. It keeps its own folder, its own settings and its own add-ons, so no two Blenders mix."},
+  {id:"blender51",kind:"prog",name:"Blender 5.1",g:"cube",lic:"GPL",src:"download.blender.org",app:true,side:true,own908:true,
+    what:"Blender 5.1, kept as its own copy beside the newest Blender, so a scene made in 5.1 opens in the Blender that made it. It keeps its own folder, its own settings and its own add-ons, so no two Blenders mix."},
+  {id:"blender52",kind:"prog",name:"Blender 5.2",g:"cube",lic:"GPL",src:"download.blender.org",app:true,side:true,own908:true,
+    what:"Blender 5.2, kept as its own copy beside the newest Blender, so a scene made in 5.2 opens in the Blender that made it. It keeps its own folder, its own settings and its own add-ons, so no two Blenders mix."},
+  {id:"inkscape",kind:"prog",name:"Inkscape",g:"pen",what:"Vector drawing: seals, logos and diagrams that stay sharp at any size.",lic:"GPL",src:"inkscape.org",listAt:"media.inkscape.org",app:true,p9:true,from:"From Inkscape's own server, media.inkscape.org, checked against the fingerprint Inkscape lists beside each file. On a Mac, Inkscape's signature is checked too; on Windows, Windows's own installer unpacks Inkscape's signed package into Opes's folder, and nothing is installed."},
+  {id:"gimp",kind:"prog",name:"GIMP",g:"pic",what:"Photographs and pictures: retouching, layers and colour.",lic:"GPL",src:"gimp.org",later:"GIMP comes in a later build. Krita already paints and retouches photos in Opes."},
+  {id:"krita",kind:"prog",name:"Krita",g:"brush",what:"Painting and drawing, with brushes made for it.",lic:"GPL",src:"krita.org",listAt:"download.kde.org",app:true,p9:true,from:"From KDE's own server, download.kde.org, which sends each download on to one of KDE's mirrors: its size and fingerprint, written into Opes from KDE's own list, decide. On a Mac, KDE's signature is checked too."},
+  {id:"ffmpeg",kind:"prog",name:"FFmpeg",g:"film",what:"Video and sound converted, trimmed and joined in the background.",lic:"LGPL or GPL",src:"ffmpeg.org",listAt:{mac:"ffmpeg.martin-riedl.de",win:"www.gyan.dev"},app:true,p9:true,from:"FFmpeg's makers publish its source only. On a Mac, Opes gets the build signed by Martin Riedl, for Apple silicon and Intel; on Windows, the build by gyan.dev, which FFmpeg's own page names. Each is checked against its builder's fingerprint."},
+{id:"gltf",kind:"prog",name:"glTF Transform",g:"gem",what:"Models made lighter for live pages: their meshes packed, their textures made WebP.",lic:"MIT",src:"gltf-transform.dev and npmjs.com",listAt:"nodejs.org",app:true,p9:true,from:"From npm's own registry, run by Node.js from nodejs.org, which Opes keeps for it alone, in its folder. Node.js is checked against its makers' fingerprint list, and npm checks each package against the registry's."},
   /* 8.66: what read the survey of La Citadelle's ground and made the screen's pictures from Blender's renders */
   {id:"python",kind:"prog",name:"Python",g:"code",lic:"PSF, BSD and MIT-CMU",src:"python.org and pypi.org",side:true,made:true,
     what:"Python, with NumPy for numbers and Pillow for pictures: the small programs that read the survey of La Citadelle's ground and turned Blender's renders into the Quiet Screen's pictures. Blender 4.5 LTS carries Python and NumPy inside it.",
@@ -338,6 +401,22 @@ var TOOLS=[
   {id:"mpfb",kind:"prog",name:"MPFB",g:"person",rides:"blender",lic:"GPL",src:"extensions.blender.org",app:true,
     what:"MakeHuman's people in Blender: make a person, shape the face and the body, then dress, pose and light them. It is added to the Blender kept here, in its side panel.",
     whatP:"MakeHuman's people in Blender: make a person, shape the face and the body, then dress and pose them. It is added to the Blender kept here, in its side panel."},
+  /* 9.03: Blender's own add-ons, from its own platform, each added to the Blender kept here (desktop/app_opes_903.py) */
+  {id:"antlandscape",kind:"addon",name:"A.N.T. Landscape",g:"mount",lic:"GPL",src:"extensions.blender.org",maker:"Blender's community",
+    what:"Mountains, valleys and rolling hills grown from noise, as ground you can shape: the land of a scene in a few presses.",where:"In Blender: Add, Mesh, Landscape."},
+  {id:"sapling_tree_gen",kind:"addon",name:"Sapling Tree Gen",g:"tree",lic:"GPL",src:"extensions.blender.org",maker:"Brad Chamberlain",
+    what:"Trees grown from a few numbers: their trunk, branches and leaves, and the wind in them. It needs Blender 5.2 or newer.",where:"In Blender: Add, Curve, Sapling Tree Gen."},
+  {id:"archimesh",kind:"addon",name:"Archimesh",g:"arch",lic:"GPL",src:"extensions.blender.org",maker:"Blender's community",
+    what:"Rooms, walls, doors, windows, stairs and roofs, made to measure: buildings for a scene.",where:"In Blender: Add, Mesh, Archimesh."},
+  {id:"extra_mesh_objects",kind:"addon",name:"Extra Mesh Objects",g:"gem",lic:"GPL",src:"extensions.blender.org",maker:"Blender's community",
+    what:"More shapes to begin from: gems, gears, pipes, stars, twisted forms and more.",where:"In Blender: Add, Mesh, Extra Objects."},
+  {id:"sun_position",kind:"addon",name:"Sun Position",g:"sun",lic:"GPL",src:"extensions.blender.org",maker:"pioverfour",
+    what:"The true sun of a place, a day and an hour, so a scene's Day light falls as it would there; it suits the Day and Night views.",where:"In Blender: the World's properties, Sun Position."},
+  {id:"looptools",kind:"addon",name:"LoopTools",g:"loop",lic:"GPL",src:"extensions.blender.org",maker:"Blender's community",
+    what:"Tools for shaping a model by hand: rings made round, curves made smooth, two edges bridged.",where:"In Blender: in Edit Mode, the right-click menu, LoopTools."},
+  {id:"blendergis",kind:"addon",name:"BlenderGIS",g:"globe",lic:"GPL",src:"its maker's own page",maker:"domlysz",
+    what:"Real ground and maps in Blender: heights of the land and streets from OpenStreetMap, credited as their licence asks.",where:"In Blender: the GIS menu.",
+    later:"BlenderGIS is not on Blender's platform: it comes from its maker's own page, which Opes could not check yet. It comes in a later build, checked as the others are."},
   {id:"svgedit",kind:"web",name:"A vector editor",g:"shape",what:"Draw and edit SVG pictures in a tab of the app (SVG-Edit).",lic:"MIT",src:"SVG-Edit's own releases"},
   {id:"minipaint",kind:"web",name:"An image editor",g:"pic",what:"Crop, resize and touch up pictures in a tab (miniPaint).",lic:"MIT",src:"miniPaint's own releases"},
   {id:"editor3d",kind:"web",name:"A 3D editor",g:"cube",what:"Arrange 3D scenes in a tab (three.js's editor).",lic:"MIT",src:"three.js's own releases"},
@@ -390,6 +469,8 @@ function byId(id){for(var i=0;i<TOOLS.length;i++)if(TOOLS[i].id===id)return TOOL
 /* 8.66: the row that is the same copy as another here (Blender 4.5 LTS on an Intel Mac, where the Blender above is 4.5 LTS); and kept, either way */
 function sameAs(t){var x=info(t).same;return x?byId(x):null;}
 function has(t){var o=sameAs(t);return kept(t)||!!(o&&kept(o));}
+/* 9.08: a row kept for one kind of computer (Blender 5.0, 5.1 and 5.2: a Mac with Apple silicon) is shown only where the computer app lists it */
+function shown908(t){return !t.own908||!!(APP.state&&APP.state.tools&&APP.state.tools[t.id]);}
 function connOn(t){var c=ST.conn[t.id];return c?!!c.on:false;}
 function connPages(t){var c=ST.conn[t.id];return c&&c.pages?c.pages:t.pages.slice();}
 /* what the computer app says it keeps (desktop/app_tools_847.py): {platform, computer, tools:{blender:{kept, version, offered, size, sha, path, needs, getting}}, jobs:[...]} */
@@ -397,7 +478,7 @@ var APP={state:null,busy:{},jobs:[]};
 function kept(t){var s=APP.state&&APP.state.tools&&APP.state.tools[t.id];return !!(s&&s.kept);}
 function info(t){return APP.state&&APP.state.tools&&APP.state.tools[t.id]||{};}
 function refresh(){if(!hasApp())return Promise.resolve(null);return call("tools_state").then(function(s){if(s&&s.ok){APP.state=s;APP.jobs=s.jobs||[];
-    TOOLS.forEach(function(t){var x=s.tools&&s.tools[t.id];if(x&&x.getting&&!APP.busy[t.id])watchGet(t);});}paintAll();return s;});}
+    TOOLS.forEach(function(t){var x=s.tools&&s.tools[t.id];if(x&&x.getting&&!APP.busy[t.id])watchGet(t);});}paintAll();refresh9();return s;});}
 var S={tab:"prog",sel:"blender"};
 function words(){var p=phx();return {
   lede:p?"Programs kept on your computers, pictures made for you while you wait, and connections that let the model reach your files and the web. Each one checked; each one with your yes."
@@ -405,7 +486,7 @@ function words(){var p=phx();return {
   hint:p?"Drag the disc to turn it; point at a sign to name its tool; press it to open it.":"Point at the astrolabe to still it; press a setting to open its tool, and the seal at its heart for Ingenium's own flourish.",
   /* 8.44 (Phaistos 3.37): the words under the astrolabe drawn in 3D (modules/r443.js) */
   hint3:p?"Point at a planet to name its tool, and press it to open it. Drag to turn the astrolabe. Press the Phi for a flourish.":"Point at a planet to name its tool, and press it to open it. Drag to turn the astrolabe. Press the seal for Ingenium's own flourish.",
-  seg:p?["Programs","In Phaistos","Connections","Libraries"]:["Programs","In the app","Connectors","Libraries"],model:p?"The model":"A model",conn:p?"connections":"connectors"};}
+  seg:p?["Programs","In Phaistos","Connections","Libraries","Add-ons"]:["Programs","In the app","Connectors","Libraries","Add-ons"],model:p?"The model":"A model",conn:p?"connections":"connectors"};}
 function toast(m){try{if(W.toast){W.toast(m);return;}}catch(e){}var t=$("insToast");if(!t){t=mk("div","");t.id="insToast";t.style.cssText="position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;padding:10px 16px;border-radius:14px;background:var(--sk-hi,#fff);box-shadow:var(--sk-keyhi);font-size:13px;color:var(--sk-ink1);transition:transform .35s cubic-bezier(.34,1.35,.64,1),opacity .3s;z-index:400;pointer-events:none";D.body.appendChild(t);}
   t.textContent=m;t.style.opacity="1";t.style.transform="translate(-50%,0)";clearTimeout(t.__k);t.__k=setTimeout(function(){t.style.opacity="0";t.style.transform="translate(-50%,30px)";},2800);}
 function pulse(e){if(!e)return;e.classList.remove("ins-pulse");void e.offsetWidth;e.classList.add("ins-pulse");try{e.scrollIntoView({block:"nearest",behavior:still()?"auto":"smooth"});}catch(x){}}
@@ -427,7 +508,7 @@ function section(){if(sec&&sec.isConnected)return sec;sec=$("page-instrumenta");
 function build(){if(built&&sec&&sec.isConnected&&HD&&HD.el.isConnected)return true;var s=section(),K=KIT();if(!s||!K)return false;s.innerHTML="";s.classList.add("sk-on");
   var wd=words();
   HD=K.hero({title:"Opes",eyebrow:"The Observatory · your tools",lede:wd.lede,
-    keys:[{pri:true,ico:I.get,txt:"Get a tool",id:"insGet",fn:function(){S.tab="prog";var f=PROGS.filter(function(t){return !kept(t);})[0];S.sel=f?f.id:"blender";shelf();detail();pulse($("insTool"));}},
+    keys:[{pri:true,ico:I.get,txt:"Get a tool",id:"insGet",fn:function(){S.tab="prog";var f=PROGS.filter(function(t){return !kept(t)&&shown908(t);})[0];S.sel=f?f.id:"blender";shelf();detail();pulse($("insTool"));}},
           {ico:I.render,txt:phx()?"Make a picture":"Render a scene",id:"insRender",fn:function(){S.tab="prog";S.sel="blender";shelf();detail();setTimeout(function(){pulse($("insRenderCard"));},80);}}],
     says:" ",hint:wd.hint});
   s.appendChild(HD.el);
@@ -446,61 +527,66 @@ function build(){if(built&&sec&&sec.isConnected&&HD&&HD.el.isConnected)return tr
   var pn=mk("div","ins-panels");
   pn.innerHTML='<section class="ins-pn" id="insShelf"><div class="ins-pnh"><div><small>The shelf</small><h3>Your tools</h3></div><span class="ins-chev">'+I.chev+'</span></div><div class="ins-pnb"><div class="ins-seg" id="insSeg"></div><div id="insList"></div></div></section>'+
     '<section class="ins-pn" id="insTool"><div class="ins-pnh"><div><small>The tool</small><h3 id="insToolName">Blender</h3></div><span class="ins-chev">'+I.chev+'</span></div><div class="ins-pnb" id="insDet"></div></section>'+
-    '<section class="ins-pn" id="insWork"><div class="ins-pnh"><div><small>At work</small><h3>Now and lately</h3></div><span class="ins-chev">'+I.chev+'</span></div><div class="ins-pnb" id="insFeed"></div></section>';
+    '<section class="ins-pn" id="insWork"><div class="ins-pnh"><div><small>At work</small><h3>Now and lately</h3></div><span class="ins-chev">'+I.chev+'</span></div><div class="ins-pnb" id="insFeed"></div></section>'+
+    '<section class="ins-pn ins9-made" id="ins9Made"><div class="ins-pnh"><div><small>Made in Opes</small><h3>Your works</h3></div><span class="ins-chev">'+I.chev+'</span></div><div class="ins-pnb"><div class="ins9-start" id="ins9Start"></div><div id="ins9Gal"></div></div></section>';
   s.appendChild(pn);var pr=mk("div","ins-promises");pr.id="insPromises";s.appendChild(pr);
   [].forEach.call(pn.querySelectorAll(".ins-pnh"),function(h){h.addEventListener("click",function(){h.parentNode.classList.toggle("folded");});});
   built=true;paintAll();refresh();return true;}
-function paintAll(){if(!built)return;says();shelf();detail();feed();promises();}
-function says(){if(!HD)return;var s=HD.words.querySelector(".skh-says");if(!s)return;var k=PROGS.filter(has).length,on=TOOLS.filter(function(t){return t.kind==="conn"&&connOn(t);}).length;
-  s.innerHTML="";var a=mk("button","ins-chip",k+" kept · "+(PROGS.length-k)+" to choose"),b=mk("button","ins-chip",on+" "+words().conn+" on");a.type=b.type="button";a.style.marginRight="6px";
+function paintAll(){if(!built)return;says();shelf();detail();feed();promises();gallery();}
+function says(){if(!HD)return;var s=HD.words.querySelector(".skh-says");if(!s)return;var k=PROGS.filter(function(t){return has(t)&&shown908(t);}).length,on=TOOLS.filter(function(t){return t.kind==="conn"&&connOn(t);}).length;
+  s.innerHTML="";var a=mk("button","ins-chip",k+" kept · "+(PROGS.filter(shown908).length-k)+" to choose"),b=mk("button","ins-chip",on+" "+words().conn+" on");a.type=b.type="button";a.style.marginRight="6px";
   a.onclick=function(){S.tab="prog";shelf();pulse($("insShelf"));};b.onclick=function(){S.tab="conn";S.sel="c-folders";shelf();detail();pulse($("insShelf"));};s.appendChild(a);s.appendChild(b);
   var c=mk("button","ins-chip",LIBS.length+" free libraries");c.type="button";c.style.marginLeft="6px";c.onclick=function(){S.tab="lib";S.sel=LIBS[0].id;shelf();detail();pulse($("insShelf"));};s.appendChild(c);
   if(!hasApp()){var inApp=!!api(),n=mk("span","",inApp?"  Getting, checking and running programs comes to this computer app in a coming build; this page shows them now.":phx()?"  Programs are kept and run on your Mac or PC, in the Phaistos app.":"  Programs are kept and run on your Mac or PC, in the Ingenium app.");n.style.cssText="display:block;margin-top:8px";s.appendChild(n);}}
 /* ---------------- the shelf ---------------- */
 function shelf(){var wd=words(),sg=$("insSeg"),L=$("insList");if(!sg||!L)return;sg.innerHTML="";
-  [["prog",wd.seg[0]],["web",wd.seg[1]],["conn",wd.seg[2]],["lib",wd.seg[3]]].forEach(function(x){var b=mk("button","",x[1]);b.type="button";b.setAttribute("aria-pressed",S.tab===x[0]?"true":"false");
+  [["prog",wd.seg[0]],["addon",wd.seg[4]],["web",wd.seg[1]],["conn",wd.seg[2]],["lib",wd.seg[3]]].forEach(function(x){var b=mk("button","",x[1]);b.type="button";b.setAttribute("aria-pressed",S.tab===x[0]?"true":"false");
     b.onclick=function(){S.tab=x[0];var f=TOOLS.filter(function(t){return t.kind===x[0];})[0];S.sel=f.id;shelf();detail();};sg.appendChild(b);});
-  L.innerHTML="";TOOLS.filter(function(t){return t.kind===S.tab;}).forEach(function(t,i){var on=t.kind==="conn"?connOn(t):t.kind==="lib"?true:has(t),same=sameAs(t),
-      sub=t.kind==="lib"?"Free · "+t.lic+" · "+t.src:t.kind==="conn"?(on?"On · "+connPages(t).join(", "):"Off"):same?(on?"The same copy as "+same.name+", on this Mac":"Comes with "+same.name+" on this Mac"):on?"Kept on "+(APP.state&&APP.state.computer||"this computer"):APP.busy[t.id]?"Coming…":t.rides&&!kept(byId(t.rides))?"Needs "+byId(t.rides).name+" first":"Not here yet";
+  L.innerHTML="";TOOLS.filter(function(t){return t.kind===S.tab&&shown908(t);}).forEach(function(t,i){var on=t.kind==="addon"?addOn9(t):t.kind==="conn"?connOn(t):t.kind==="lib"?true:has(t),same=sameAs(t),
+      sub=t.kind==="addon"?addonSub9(t):t.kind==="lib"?"Free · "+t.lic+" · "+t.src:t.kind==="conn"?(on?"On · "+connPages(t).join(", "):"Off"):same?(on?"The same copy as "+same.name+", on this Mac":"Comes with "+same.name+" on this Mac"):on?"Kept on "+(APP.state&&APP.state.computer||"this computer"):APP.busy[t.id]?"Coming…":t.rides&&!kept(byId(t.rides))?"Needs "+byId(t.rides).name+" first":"Not here yet";
     var r=mk("button","ins-row",'<span class="ins-medal">'+I[t.g]+'</span><span><b>'+t.name+'</b><small>'+sub+'</small></span><span class="ins-jewel'+(on?"":" off")+'"></span>');
     r.type="button";r.style.animationDelay=(i*0.04)+"s";r.setAttribute("aria-pressed",S.sel===t.id?"true":"false");r.onclick=function(){S.sel=t.id;shelf();detail();(A3||AS).focus(t.id);};L.appendChild(r);});}
 /* ---------------- the tool ---------------- */
 function detail(){var t=byId(S.sel),d=$("insDet");if(!t||!d)return;$("insToolName").textContent=t.name;d.innerHTML="";var box=mk("div","ins-det");d.appendChild(box);var inf=info(t);
-  box.appendChild(mk("div","ins-top",'<span class="ins-medal big">'+I[t.g]+'</span><div><h2>'+t.name+'</h2><div class="sub">'+(t.kind==="prog"?((inf.version||inf.offered)?(inf.version||inf.offered)+" · ":"")+t.lic+(/ and /.test(t.lic)?" licences":" licence"):t.kind==="lib"?(t.sub?t.sub:t.lic==="CC0"?"Free for any use · CC0 licence":"Free to download · "+t.lic+" or CC0, piece by piece"):t.kind==="web"?"Opens in a tab · "+t.lic+" licence":(connOn(t)?"On":"Off"))+'</div></div>'));
+  box.appendChild(mk("div","ins-top",'<span class="ins-medal big">'+I[t.g]+'</span><div><h2>'+t.name+'</h2><div class="sub">'+(t.kind==="prog"?((inf.version||inf.offered)?(inf.version||inf.offered)+" · ":"")+t.lic+(/ and /.test(t.lic)?" licences":" licence"):t.kind==="lib"?(t.sub?t.sub:t.lic==="CC0"?"Free for any use · CC0 licence":"Free to download · "+t.lic+" or CC0, piece by piece"):t.kind==="addon"?((ad9(t)?ad9(t).version+" · ":"")+t.lic+" licence · a Blender add-on"):t.kind==="web"?"Opens in a tab · "+t.lic+" licence":(connOn(t)?"On":"Off"))+'</div></div>'));
   box.appendChild(mk("p","ins-what",phx()&&t.whatP?t.whatP:t.what));
   if(t.kind==="conn")return connDetail(t,box);
   if(t.kind==="lib")return libDetail(t,box);
+  if(t.kind==="addon")return addonDetail9(t,box);
   var ch=mk("div","ins-chips");
   [[inf.size||"Its size is read when it is offered","The size its makers publish, read before anything is fetched."],(/ and /.test(t.lic)?[t.lic+" licences","Free and open: their licences are read and kept with it."]:[t.lic+" licence","Free and open: its licence is read and kept with it."]),["From "+t.src,"It comes only from "+t.src+"; any other address is refused."]].forEach(function(c){
     var b=mk("button","ins-chip",c[0]);b.type="button";b.onclick=function(){toast(c[1]);};ch.appendChild(b);});box.appendChild(ch);
   var pc=mk("div","ins-card",'<h4>Your computers</h4><div class="ins-chips" style="margin:6px 0 0"></div>');pc.id="insPcs";var pw=pc.querySelector(".ins-chips"),same=sameAs(t),k=has(t),here=APP.state&&APP.state.computer||"this computer";
   var b0=mk("button","ins-chip",'<span class="dot'+(k?"":" no")+'"></span>'+here+(same?(k?" · the same copy as "+same.name:" · comes with "+same.name):k?" · kept":APP.busy[t.id]?" · "+(APP.busy[t.id].pct||0)+"%":" · get it"));b0.type="button";
   b0.onclick=function(e){e.stopPropagation();if(same)toast(sameWhy(same));else if(k)toast(t.name+" is kept on "+here+".");else getIt(t);};pw.appendChild(b0);
-  var b1=mk("button","ins-chip",'<span class="dot no"></span>Your other computers');b1.type="button";b1.onclick=function(e){e.stopPropagation();toast("Each of your computers keeps its own copy: open the app there and press Get it.");};pw.appendChild(b1);
+  var b1=mk("button","ins-chip",'<span class="dot no"></span>Your other computers');b1.type="button";b1.onclick=function(e){e.stopPropagation();toast(t.own908?"Opes keeps this Blender on a Mac with Apple silicon only. On your other computers, Opes offers Blender and Blender 4.5 LTS.":"Each of your computers keeps its own copy: open the app there and press Get it.");};pw.appendChild(b1);
   pc.onclick=function(){pulse(pc);};box.appendChild(pc);
   if(t.app){var sha=inf.sha||"";var sh=mk("div","ins-card",'<h4>'+(sha?'<span class="ins-tick on">'+I.check+'</span> ':'')+(sha?"Checked against its makers' fingerprint":"Checked before it is kept")+'</h4><div class="line">'+
-      (sha?"The SHA-256 of the download matched the list on "+t.src+". Press to see it.":"The download's SHA-256 must match the list its makers publish on "+t.src+", or nothing is kept.")+'</div><div class="mono" style="display:none;margin-top:8px">'+(sha||"")+'</div>');
+      (sha?"The SHA-256 of the download matched the list on "+listAt904(t)+". Press to see it.":"The download's SHA-256 must match the list its makers publish on "+listAt904(t)+", or nothing is kept.")+'</div><div class="mono" style="display:none;margin-top:8px">'+(sha||"")+'</div>');
     sh.id="insSha";sh.onclick=function(){var m=sh.querySelector(".mono");if(sha)m.style.display=m.style.display==="none"?"block":"none";var kk=sh.querySelector(".ins-tick");if(kk){kk.classList.remove("on");setTimeout(function(){kk.classList.add("on");},200);}else toast("Nothing is kept until its fingerprint matches.");};box.appendChild(sh);}
   var kp=mk("div","ins-card",'<h4>Kept</h4><div class="line">'+(same?sameWhy(same):k?"In the app's own folder"+(inf.path?" ("+inf.path+")":"")+", apart from everything else on the computer.":"Not kept on this computer yet.")+'</div>');
   kp.id="insKeep";kp.onclick=function(){toast(same?sameWhy(same):k?"Removing it leaves nothing behind: its folder goes with it.":"Press Get it to keep it here.");};box.appendChild(kp);
   if(t.id==="blender")box.appendChild(libsFor());
+  if((t.id==="blender"||t.id==="blender45"||t.own908)&&has9()&&has(t)){box.appendChild(roomCard9(t));box.appendChild(newerCard9());}
   if(t.id==="blender45")box.appendChild(madeOf());
   var acts=mk("div","ins-acts");acts.id="insActs";
   function key(txt,pri,fn,dis){var b=mk("button","ins-k"+(pri?" pri":""),txt);b.type="button";b.onclick=fn;if(dis)b.disabled=true;acts.appendChild(b);return b;}
-  if(!t.app){key("Get it",true,function(){toast(t.later||t.name+" comes to Opes in a later build: Blender, Blender 4.5 LTS and MPFB are the first.");});}
+  if(!t.app||(t.p9&&hasApp()&&!has904())){key("Get it",true,function(){toast(t.later||(t.p9?t.name+" comes to this computer app in a coming build.":t.name+" comes to Opes in a later build: Blender, Blender 4.5 LTS and MPFB are the first."));});}
   else if(!hasApp()){key("Get it",true,function(){toast(api()?"Getting "+t.name+" comes to this computer app in a coming build.":phx()?"Open Phaistos on your Mac or PC to get "+t.name+".":"Open Ingenium on your Mac or PC to get "+t.name+".");});}
   else if(t.rides&&!k&&!kept(byId(t.rides))){key("Get "+byId(t.rides).name+" first",true,function(){S.sel=t.rides;shelf();detail();pulse($("insTool"));});}
   else if(same&&!k){key("Get "+same.name+" above",true,function(){S.sel=same.id;shelf();detail();pulse($("insTool"));});}
   else if(same){key("Open",true,function(){call("tools_open",t.id).then(function(r){toast(r&&r.ok?same.name+" opens in its own window: on this Mac it is "+t.name+".":"It could not be opened"+(r&&r.why?": "+r.why:"."));});});
     key(phx()?"Make a picture":"Render a scene",false,function(){pulse($("insRenderCard"));});
     key("Go to "+same.name,false,function(){S.sel=same.id;shelf();detail();pulse($("insTool"));});}
+  else if(k&&t.p9){keys904(t,key);}
   else if(k){key("Open",true,function(){call("tools_open",t.id).then(function(r){toast(r&&r.ok?(t.rides?byId(t.rides).name+" opens, with "+t.name+" in its side panel (press N).":t.name+" opens in its own window."):"It could not be opened"+(r&&r.why?": "+r.why:"."));});});
     if(!t.rides)key(phx()?"Make a picture":"Render a scene",false,function(){pulse($("insRenderCard"));});
     key("Remove",false,function(){if(!confirm("Remove "+t.name+" from this computer? Its folder goes with it."))return;call("tools_remove",t.id).then(function(){refresh();toast(t.name+" was removed.");});});}
   else{key(APP.busy[t.id]?"Getting it…":"Get it",true,function(){getIt(t);},!!APP.busy[t.id]);
     if(APP.busy[t.id])key("Stop",false,function(){call("tools_cancel",t.id);});}
+  if(t.p9&&t.from)box.appendChild(fromCard904(t));
   box.appendChild(acts);
-  if(t.app&&k&&!t.rides)renderCard(box,t);}
+  if(t.app&&k&&!t.rides&&!t.p9)renderCard(box,t);}
 /* 8.66: why one copy serves two rows on this Mac */
 function sameWhy(o){return "On this Mac, "+o.name+" is already 4.5 LTS: Blender makes no newer build for an Intel Mac, so one copy serves both rows.";}
 /* 8.66: what made La Citadelle, each part a key to its row */
@@ -666,7 +752,7 @@ function watchGet(t){var b=APP.busy[t.id]=APP.busy[t.id]||{pct:0};if(b.iv)return
         :p.why==="stopped"?t.name+" was stopped; Get it carries on from where it stopped.":"It was not kept: "+(p.why||"the fingerprint did not match"));});}});},700);}
 /* the render: a .blend file of hers, on this computer, in the background */
 var RUN={job:null,n:0,N:0,line:"",out:""};
-function renderCard(box,t){var c=mk("div","ins-card","");c.id="insRenderCard";c.style.cursor="default";var tool=t&&t.id==="blender45"?"blender45":"blender";
+function renderCard(box,t){var c=mk("div","ins-card","");c.id="insRenderCard";c.style.cursor="default";var tool=t&&(t.id==="blender45"||t.own908)?t.id:"blender";
   c.innerHTML='<h4>'+(phx()?"A picture of a scene":"Render a scene")+'</h4><div class="line" style="margin-bottom:8px">A scene of yours (a .blend file), drawn by Cycles in the background; the picture is kept beside it.</div>'+
     '<div class="ins-seg" id="insQ"></div><div class="ins-ringwrap"><svg class="ins-ring" viewBox="0 0 54 54"><circle class="bg" cx="27" cy="27" r="22"/><circle class="fg" cx="27" cy="27" r="22" stroke-dasharray="138.2" stroke-dashoffset="138.2"/></svg>'+
     '<div style="flex:1"><button class="ins-k pri" id="insGo" type="button"></button> <button class="ins-k sm" id="insShow" type="button" style="display:none">Show the picture</button><div class="line" id="insLine" style="margin-top:6px">'+(RUN.line||"Nothing rendering.")+'</div></div></div>';
@@ -681,7 +767,7 @@ function ring(){var p=RUN.N?RUN.n/RUN.N:0;[].forEach.call(D.querySelectorAll("#p
 function watchRender(){if(!RUN.job)return;(A3||AS).flourish();var iv=(window.IngGate?IngGate.every:setInterval)(function(){call("tools_job",RUN.job).then(function(j){if(!j)return;RUN.n=j.n||0;RUN.N=j.N||0;RUN.line=j.line||"";ring();
   [].forEach.call(D.querySelectorAll("#insLine,#insFeedLine"),function(l){l.textContent=RUN.line;});if(j.done){clearInterval(iv);RUN.job=null;RUN.out=j.ok?j.out||"":"";paintGo();toast(j.ok?"The render is done: "+(j.out||""):"The render stopped: "+(j.why||""));refresh();}});},900);}
 function connDetail(t,box){var on=connOn(t);var c=mk("div","ins-card",'<h4 style="justify-content:space-between">'+(on?"On":"Off")+'<button class="ins-sw" role="switch" aria-checked="'+(on?"true":"false")+'" aria-label="'+t.name+'"></button></h4>'+
-    '<div class="line">Your choice is kept now. A model reaches '+(phx()?"its connections":"its connectors")+' from a later build, and each thing it does will ask you first.</div>');
+    '<div class="line">'+(t.id==="c-blender"?"On: in Chat and Code, a model may ask Blender for a 3D picture, and asks you first each time unless you say always. Off: it may not.":'Your choice is kept now. A model reaches '+(phx()?"its connections":"its connectors")+' from a later build, and each thing it does will ask you first.')+'</div>');
   var sw=c.querySelector(".ins-sw");sw.onclick=function(e){e.stopPropagation();var x=ST.conn[t.id]=ST.conn[t.id]||{};x.on=!on;keep();shelf();detail();says();toast(t.name+(x.on?" is on.":" is off."));};
   c.onclick=function(){sw.click();};box.appendChild(c);
   var may=mk("div","ins-card",'<h4>What it may do</h4><div class="ins-chips" style="margin:6px 0 0"></div>');var mw=may.querySelector(".ins-chips");
@@ -692,10 +778,250 @@ function connDetail(t,box){var on=connOn(t);var c=mk("div","ins-card",'<h4 style
     b.onclick=function(e){e.stopPropagation();var x=ST.conn[t.id]=ST.conn[t.id]||{on:on};x.pages=connPages(t);var k=x.pages.indexOf(p);if(k>=0)x.pages.splice(k,1);else x.pages.push(p);keep();b.setAttribute("aria-pressed",k>=0?"false":"true");shelf();};pw.appendChild(b);});
   box.appendChild(pg);}
 /* ---------------- at work ---------------- */
+/* ================= 9.03 (Phaistos 3.97): OPES, FURTHER (the computer's side: desktop/app_opes_903.py) =================
+   Her approval (29 December 2026) of the recommendations for Opes: "I approve of all of your recommendations, please build them all into
+   both Ingenium and Phaistos and really push both apps and expand and enhance them both further". So:
+   - the Add-ons, a fifth group of the shelf: Blender's own add-ons from extensions.blender.org, each added to the Blender kept here (never
+     to a Blender she installed), with its maker, version, licence and size; the add-ons she has are noted, so a Blender got again gets
+     them back;
+   - the queue, in At work: one render at a time, the others waiting their turn, each with Pause (Hold before it begins), Carry on and
+     Stop; the heat guard (how many processor cores Blender may use, and the graphics chip) and the quiet hours (at once, at night, or on
+     mains power); a note in the app's own look when a render is done;
+   - Made in Opes, a panel the width of the page: every work with its Day and Night pictures side by side; its record (what made it, with
+     what, and under which licence); its scene opened in Blender, the full picture asked for, a copy saved where she chooses; and three
+     ways to begin one: a page head by Day and by Night, a view all round, a picture for a phone;
+   - on Blender's own card, the room each part takes (and one key that clears what can be made again), and the newer versions its makers
+     list, read only when she presses.
+   Every part wears the page's own cards, chips and keys (the kit's colours, --sk-*), so each has the page's Day look and its Night look. */
+var X9={a:null,q:null,w:null,open:null,look:"day",iv:0,last:{},pick:null,newer:null,disk:null,wbusy:{}};
+function has9(){var a=api();return !!(a&&typeof a.tools_scene==="function");}
+function esc9(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+var MON9=["January","February","March","April","May","June","July","August","September","October","November","December"];
+function day9(ms){var d=new Date(+ms||Date.now());return d.getDate()+" "+MON9[d.getMonth()]+" "+d.getFullYear();}
+function mac9(){var p=APP.state&&APP.state.platform||"";return p?p.indexOf("mac")===0:/Mac/.test(navigator.platform||"");}
+function refresh9(all){if(!has9())return Promise.resolve(null);
+  return Promise.all([call("tools_addons"),call("tools_queue"),call("tools_works")]).then(function(r){
+    if(r[0]&&r[0].ok)X9.a=r[0];if(r[1]&&r[1].ok){X9.q=r[1];X9.last=lastOf(r[1]);}if(r[2]&&r[2].ok)X9.w=r[2].works||[];
+    if(built){if(all!==false){var t=byId(S.sel);if(S.tab==="addon")shelf();if(t&&t.kind==="addon")detail();}paintQ();gallery();}
+    watchQ();return r;});}
+function lastOf(q){var o={};(q.jobs||[]).forEach(function(j){o[j.id]=j.state;});return o;}
+/* ---- the add-ons ---- */
+function ad9(t){return X9.a&&X9.a.addons&&X9.a.addons[t.id]||null;}
+function addOn9(t){var a=ad9(t);return !!(a&&a.kept);}
+function addonSub9(t){if(t.later)return "Comes later";if(!has9())return "With the computer app";var a=ad9(t),b=X9.a&&X9.a.blender||{};
+  if(APP.busy["addon:"+t.id])return "Coming…";if(a&&a.kept)return "On in Blender "+(b.version||"");if(!b.kept)return "Needs Blender first";if(a&&!a.fits)return "Needs Blender "+a.min;return "Not here yet";}
+function addonDetail9(t,box){var a=ad9(t),bl=X9.a&&X9.a.blender||{},p=phx();
+  var ch=mk("div","ins-chips");
+  [[a?a.size:"Its size is read when it is offered","The size its makers publish, read before anything is fetched."],[t.lic+" licence","Free and open: its licence is read and kept with it."],
+   ["From "+t.src,t.later?t.later:"It comes only from "+t.src+", Blender's own platform; any other address is refused."],["Made by "+(a?a.maker:t.maker),"Its makers, as Blender's platform names them."]].forEach(function(c){
+    var b=mk("button","ins-chip","");b.type="button";b.textContent=c[0];b.onclick=function(){toast(c[1]);};ch.appendChild(b);});box.appendChild(ch);
+  var st=mk("div","ins-card",'<h4><span class="ico">'+I.cube+'</span>In the Blender kept here</h4><div class="line"></div>');st.id="insPcs";
+  st.querySelector(".line").textContent=t.later?t.later:!has9()?(api()?"Add-ons come to this computer app in a coming build.":p?"Add-ons are added on your Mac or PC, in the Phaistos app.":"Add-ons are added on your Mac or PC, in the Ingenium app.")
+    :a&&a.kept?"On in Blender "+(bl.version||"")+" kept by Opes, in its own settings. A Blender you installed yourself is never touched."
+    :!bl.kept?"Blender is needed first: get it, then this.":a&&!a.fits?(a.why||"It needs a newer Blender."):"Not added yet. It is added to the Blender kept by Opes, in its own settings.";
+  st.onclick=function(){pulse(st);};box.appendChild(st);
+  if(t.where){var wh=mk("div","ins-card",'<h4><span class="ico">'+I.render+'</span>Where to find it</h4><div class="line"></div>');wh.querySelector(".line").textContent=t.where;wh.onclick=function(){pulse(wh);};box.appendChild(wh);}
+  var acts=mk("div","ins-acts");acts.id="insActs";
+  function key(txt,pri,fn,dis){var b=mk("button","ins-k"+(pri?" pri":""),"");b.textContent=txt;b.type="button";b.onclick=fn;if(dis)b.disabled=true;acts.appendChild(b);return b;}
+  var busy=APP.busy["addon:"+t.id];
+  if(t.later||!has9()){key("Get it",true,function(){toast(t.later||(api()?"Add-ons come to this computer app in a coming build.":p?"Open Phaistos on your Mac or PC to add it.":"Open Ingenium on your Mac or PC to add it."));});}
+  else if(!bl.kept){key("Get Blender first",true,function(){S.tab="prog";S.sel="blender";shelf();detail();pulse($("insTool"));});}
+  else if(a&&!a.fits){key("Needs Blender "+a.min,true,function(){},true);}
+  else if(a&&a.kept){key("Open Blender",true,function(){call("tools_open",bl.tid||"blender").then(function(r){toast(r&&r.ok?"Blender opens, with "+t.name+" on.":"It could not be opened"+(r&&r.why?": "+r.why:"."));});});
+    key("Remove",false,function(){if(!confirm("Remove "+t.name+" from the Blender kept here?"))return;call("tools_addon_remove",t.id,bl.tid).then(function(r){refresh9();toast(r&&r.ok?t.name+" was removed.":"It was not removed"+(r&&r.why?": "+r.why:"."));});});}
+  else{key(busy?"Getting it…":"Get it",true,function(){getAddon9(t);},!!busy);if(busy)key("Stop",false,function(){call("tools_cancel","addon:"+t.id);});}
+  box.appendChild(acts);
+  var back=X9.a&&X9.a.wanted?X9.a.wanted.filter(function(id){var x=X9.a.addons[id];return x&&!x.kept;}):[];
+  if(back.length&&bl.kept){var bk=mk("div","ins-card",'<h4><span class="ico">'+I.get+'</span>Your add-ons, again</h4><div class="line"></div>');bk.querySelector(".line").textContent=back.length+" of your add-ons are not in this Blender. Press to get them back.";
+    bk.onclick=function(){call("tools_addons_back",bl.tid).then(function(r){(r&&r.started||[]).forEach(function(id){var x=byId(id);if(x)watchAddon9(x);});toast(r&&r.ok?"Your add-ons are being got again.":"They could not be got"+(r&&r.why?": "+r.why:"."));});};box.appendChild(bk);}}
+function getAddon9(t,opts){var bl=X9.a&&X9.a.blender||{};if(APP.busy["addon:"+t.id])return;APP.busy["addon:"+t.id]={pct:0};detail();shelf();toast("Getting "+t.name+" from "+t.src+"…");
+  call("tools_addon_get",t.id,bl.tid,opts||null).then(function(r){if(!r||!r.ok){delete APP.busy["addon:"+t.id];detail();shelf();toast("It could not be got"+(r&&r.why?": "+r.why:"."));return;}watchAddon9(t);});}
+function watchAddon9(t){var k="addon:"+t.id,b=APP.busy[k]=APP.busy[k]||{pct:0};if(b.iv)return;
+  b.iv=(window.IngGate?IngGate.every:setInterval)(function(){call("tools_progress",k).then(function(p){if(!p)return;b.pct=p.pct||0;var c=S.sel===t.id&&D.querySelector("#insPcs .line");
+      if(c&&!p.done)c.textContent=(p.stage||"")+" · "+(p.pct||0)+"%";
+      if(p.done){clearInterval(b.iv);delete APP.busy[k];refresh9().then(function(){toast(p.ok?t.name+" is on in Blender, checked against its makers' fingerprint."
+        :p.why==="stopped"?t.name+" was stopped; Get it carries on from where it stopped.":"It was not added: "+(p.why||"the fingerprint did not match"));});}});},700);}
+/* ---- the queue, in At work ---- */
+function watchQ(){var q=X9.q;if(!q||!q.busy){if(X9.iv){clearInterval(X9.iv);X9.iv=0;}return;}if(X9.iv)return;
+  X9.iv=(window.IngGate?IngGate.every:setInterval)(function(){call("tools_queue").then(function(n){if(!n||!n.ok)return;var before=X9.last;X9.q=n;X9.last=lastOf(n);
+      (n.jobs||[]).forEach(function(j){if(before[j.id]&&before[j.id]!==j.state){if(j.state==="done")finished9(j);else if(j.state==="failed")toast("Blender could not draw "+j.title+": "+(j.why||"it stopped."));}});
+      paintQ();if(!n.busy){clearInterval(X9.iv);X9.iv=0;}});},1500);}
+function finished9(j){toast((j.look==="night"?"Made by Night: ":"Made by Day: ")+j.title+". It is in Made in Opes.");
+  call("tools_works").then(function(r){if(r&&r.ok){X9.w=r.works||[];gallery();if(X9.open&&X9.open.work&&X9.open.work.id===j.work)openWork9(j.work,true);}});}
+function jobLine9(j){var lk=j.look==="night"?"By Night":"By Day",q=j.quality==="final"?"the full picture":"a quick look";
+  if(j.state==="working")return lk+", "+q+": "+(j.line||"at work");
+  if(j.state==="waiting")return lk+", "+q+": "+(j.ahead?(j.ahead===1?"one render ahead of it":j.ahead+" renders ahead of it"):(j.line||"Waiting its turn"));
+  if(j.state==="held")return lk+", "+q+": held, it waits until you carry it on";
+  if(j.state==="paused")return lk+", "+q+": paused, the computer is resting from it";
+  if(j.state==="done")return lk+", "+q+": done";
+  if(j.state==="failed")return lk+", "+q+": not drawn ("+(j.why||"it stopped")+")";
+  return lk+", "+q+": stopped";}
+function act9(fn,id){call(fn,id).then(function(r){if(!r||!r.ok)toast("It could not be done"+(r&&r.why?": "+r.why:"."));call("tools_queue").then(function(n){if(n&&n.ok){X9.q=n;paintQ();watchQ();}});});}
+function queueCards9(f){if(!has9())return;var c=mk("div","ins-card ins9-q","");c.id="ins9Q";c.style.cursor="default";f.appendChild(c);paintQ();f.appendChild(heat9());}
+function paintQ(){var c=$("ins9Q");if(!c)return;var L=X9.q&&X9.q.jobs||[],act=L.filter(function(j){return /^(waiting|working|paused|held)$/.test(j.state);}),
+    fin=L.filter(function(j){return !/^(waiting|working|paused|held)$/.test(j.state);}).slice(-3).reverse();
+  c.innerHTML='<h4><span class="ico">'+I.render+'</span>The queue</h4>';
+  if(!act.length)c.appendChild(mk("div","line",fin.length?"Nothing waiting. The last renders are below.":"Nothing waiting. A scene from Chat or from Made in Opes waits here for its turn, one at a time."));
+  act.concat(fin).forEach(function(j){var row=mk("div","ins9-job"+(j.state==="working"?" on":j.state==="done"?" done":""),""),pc=j.N?Math.round(100*j.n/j.N):j.state==="done"?100:0;
+    row.innerHTML='<div class="t"><span class="lk" aria-hidden="true">'+(j.look==="night"?"☾":"☀")+'</span><b></b></div><div class="ins9-bar"><i></i></div><div class="line"></div><div class="k"></div>';
+    row.querySelector("b").textContent=j.title;row.querySelector(".ins9-bar i").style.width=pc+"%";row.querySelector(".line").textContent=jobLine9(j);
+    var k=row.querySelector(".k");function key(txt,fn){var b=mk("button","ins-k sm","");b.textContent=txt;b.type="button";b.onclick=function(e){e.stopPropagation();fn();};k.appendChild(b);}
+    if(j.state==="working")key("Pause",function(){act9("tools_queue_pause",j.id);});
+    if(j.state==="waiting")key("Hold",function(){act9("tools_queue_pause",j.id);});
+    if(j.state==="paused"||j.state==="held")key("Carry on",function(){act9("tools_queue_resume",j.id);});
+    if(/^(waiting|working|paused|held)$/.test(j.state))key("Stop",function(){act9("tools_queue_stop",j.id);});
+    if(j.state==="done")key("See it",function(){openWork9(j.work);pulse($("ins9Made"));});
+    c.appendChild(row);});}
+function set9(ch){call("tools_settings",ch).then(function(s){if(s&&s.ok&&X9.q){X9.q.settings=s;}var h=$("ins9Heat");if(h&&h.parentNode){var n=heat9();h.parentNode.replaceChild(n,h);}});}
+function heat9(){var st=X9.q&&X9.q.settings||{cores:0,coresMax:4,gpu:false,when:"now",night:[22,7]};
+  var c=mk("div","ins-card ins9-heat","");c.id="ins9Heat";c.style.cursor="default";
+  c.innerHTML='<h4><span class="ico">'+I.sun+'</span>The heat guard</h4><div class="line">How hard Blender may work, and when.</div>'+
+    '<div class="ins9-lab"><span>Processor cores</span><input type="range" min="0" step="1" aria-label="Processor cores"><b></b></div>'+
+    '<div class="ins9-lab"><span>The graphics chip</span><button class="ins-sw" role="switch" type="button" aria-label="The graphics chip"></button></div>'+
+    '<div class="line ins9-gpu"></div><div class="ins9-lab"><span>A new render begins</span></div><div class="ins-seg ins9-when"></div><div class="line ins9-nt"></div>';
+  var rg=c.querySelector("input"),bv=c.querySelector(".ins9-lab b");rg.max=String(st.coresMax);rg.value=String(st.cores||0);
+  function lab(){var v=+rg.value;bv.textContent=v?v+" of "+st.coresMax:"All "+st.coresMax;}
+  rg.oninput=lab;rg.onchange=function(){set9({cores:+rg.value});};lab();
+  var sw=c.querySelector(".ins-sw");sw.setAttribute("aria-checked",st.gpu?"true":"false");sw.onclick=function(){set9({gpu:!st.gpu});};
+  c.querySelector(".ins9-gpu").textContent=st.gpu?"Cycles draws with the graphics chip where it can (Metal on a Mac with Apple silicon); where it cannot, the processor draws.":"The processor draws. The graphics chip is often quicker, and warmer.";
+  var sg=c.querySelector(".ins9-when");[["now","At once"],["night","At night"],["plugged","On mains power"]].forEach(function(x){var b=mk("button","","");b.textContent=x[1];b.type="button";b.setAttribute("aria-pressed",st.when===x[0]?"true":"false");
+    b.onclick=function(){set9({when:x[0]});};sg.appendChild(b);});
+  var a=st.night||[22,7];c.querySelector(".ins9-nt").textContent=st.when==="night"?"A new render waits for the night, from "+a[0]+":00 to "+a[1]+":00.":st.when==="plugged"?"A new render waits until the computer is on mains power.":"A new render begins as soon as its turn comes.";
+  return c;}
+/* ---- Made in Opes ---- */
+var TPL9=[
+  {id:"temple",name:"A temple by the water",what:"Marble columns and a terracotta roof on a green rise, a golden sphere, trees and stones."},
+  {id:"observatory",name:"An observatory on a hill",what:"A white dome with its telescope on a hill, a path of stones, the stars over it by Night."},
+  {id:"garden",name:"A garden of columns",what:"Two rows of columns and an arch among trees, on stone, with lanterns that shine by Night."},
+  {id:"hills",name:"Hills under the sky",what:"Rolling hills, a few trees and rocks, the open sky: a calm ground for any page."}];
+function rec9(tpl,size){var R={title:"",size:size,ground:{kind:"hills"},sky:{kind:"sky",sun:{height:30,turn:130}},objects:[],lights:[],camera:{at:[0,-16,4.5],aim:[0,5,2.4],lens:32}};
+  var O=R.objects;function o(x){O.push(x);}
+  if(tpl==="temple"){R.title="A temple by the water";o({shape:"cube",at:[0,6,0.3],size:[9,5,0.6],material:"marble"});[-3.6,-1.2,1.2,3.6].forEach(function(x){o({shape:"column",at:[x,4.4,0.6],size:[1,1,4.2]});});
+    o({shape:"cube",at:[0,6,5.1],size:[9.4,5.4,0.6],material:"marble"});o({shape:"pyramid",at:[0,6,6.0],size:[9.4,5.4,1.2],material:"terracotta"});o({shape:"sphere",at:[0,1.5,1.2],size:1.4,material:"gold"});
+    o({shape:"tree",at:[7.5,9,0],size:[1,1,6]});o({shape:"tree",at:[10,12,0],size:[1,1,7.5]});o({shape:"tree",at:[-11,13,0],size:[1,1,6.5]});o({shape:"rock",at:[5,0,0.2],size:[1.6,1.2,0.9]});
+    o({shape:"cube",at:[2.2,4.4,1.0],size:[0.4,0.4,0.4],material:{preset:"light",glowColor:"#ffcf7a",glow:6}});R.lights.push({kind:"point",at:[2.2,3.2,1.6],power:180,color:"#ffc37a"});}
+  else if(tpl==="observatory"){R.title="An observatory on a hill";o({shape:"cylinder",at:[0,8,1.6],size:[6,6,3.2],material:"porcelain"});o({shape:"sphere",at:[0,8,3.2],size:[6,6,6],material:"silver"});
+    o({shape:"cylinder",at:[0.6,7.2,5.6],size:[0.5,0.5,3.4],turn:[38,0,20],material:"bronze"});o({shape:"cube",at:[0,4.9,1.1],size:[1.4,0.3,2.2],material:{preset:"light",glowColor:"#ffd59a",glow:4}});
+    [-3,-1.5,0,1.5,3].forEach(function(x,i){o({shape:"rock",at:[x*0.5,1-i*0.2,0.05],size:[0.9,0.7,0.25],material:"stone"});});o({shape:"tree",at:[-8,12,0],size:[1,1,6]});o({shape:"tree",at:[9,14,0],size:[1,1,7]});
+    R.camera={at:[3,-14,3.5],aim:[0,8,3.4],lens:30};}
+  else if(tpl==="garden"){R.title="A garden of columns";R.ground={kind:"stone"};[-6,-3,0,3,6].forEach(function(y){o({shape:"column",at:[-3.2,y+6,0],size:[1,1,3.6]});o({shape:"column",at:[3.2,y+6,0],size:[1,1,3.6]});});
+    o({shape:"arch",at:[0,15,0],size:[4,0.8,5.2],material:"marble"});o({shape:"tree",at:[-8,9,0],size:[1,1,6]});o({shape:"tree",at:[8,12,0],size:[1,1,6.5]});o({shape:"tree",at:[-7,18,0],size:[1,1,7]});
+    [-3.2,3.2].forEach(function(x){o({shape:"sphere",at:[x,1.2,0.35],size:0.5,material:{preset:"light",glowColor:"#ffcc80",glow:7}});});R.camera={at:[0,-10,2.6],aim:[0,12,2.2],lens:28};}
+  else{R.title="Hills under the sky";o({shape:"tree",at:[-6,10,0],size:[1,1,6]});o({shape:"tree",at:[-9,14,0],size:[1,1,7]});o({shape:"tree",at:[7,16,0],size:[1,1,6.5]});o({shape:"rock",at:[3,4,0.2],size:[1.8,1.3,1]});o({shape:"rock",at:[-2,6,0.1],size:[1,0.8,0.6]});
+    R.camera={at:[0,-12,3],aim:[0,12,2],lens:30};}
+  if(size==="ring"){R.camera={at:[0,0,1.7],aim:[0,10,1.7],lens:30};}
+  if(size==="phone"){R.camera.lens=26;}
+  return R;}
+var SIZE9={head:"A page head, by Day and by Night",ring:"A view all round, by Day and by Night",phone:"A picture for a phone, by Day and by Night"};
+function gallery(){var g=$("ins9Gal"),s=$("ins9Start");if(!g||!s)return;s.innerHTML="";g.innerHTML="";
+  if(!has9()){g.appendChild(mk("div","line ins9-none",api()?"Made in Opes comes to this computer app in a coming build.":phx()?"Made in Opes keeps what Blender makes for you on your Mac or PC, in the Phaistos app.":"Made in Opes keeps what Blender makes for you on your Mac or PC, in the Ingenium app."));return;}
+  ["head","ring","phone"].forEach(function(k){var b=mk("button","ins-k"+(k==="head"?" pri":""),"");b.type="button";b.textContent=SIZE9[k];b.onclick=function(){X9.pick={size:k,tpl:X9.pick&&X9.pick.tpl||"temple"};X9.open=null;gallery();pulse($("ins9Made"));};s.appendChild(b);});
+  var ask=mk("button","ins-k","");ask.type="button";ask.textContent="Ask Chat to make one";ask.onclick=function(){var t="Make a 3D picture with Opes and Blender, by Day and by Night:";try{if(W.IngLang&&W.IngLang.t)t=W.IngLang.t(t);}catch(e){}chatAsk9(t+" ");};s.appendChild(ask);
+  if(X9.pick)return pickCard9(g);
+  if(X9.open)return workCard9(g);
+  var L=X9.w;
+  if(L===null){g.appendChild(mk("div","line ins9-none","Reading your works…"));return;}
+  if(!L.length){g.appendChild(mk("div","line ins9-none","Nothing made yet. Choose one of the three above, or ask Chat: Blender draws it on this computer, by Day and by Night, and it is kept here."));return;}
+  var grid=mk("div","ins9-grid","");L.forEach(function(w,i){var t=mk("button","ins9-work","");t.type="button";t.style.animationDelay=(Math.min(i,12)*0.03)+"s";
+    var pair=mk("div","ins9-pair"+((w.thumbs&&w.thumbs.day&&w.thumbs.night)?"":" one"),"");
+    ["day","night"].forEach(function(lk){if(!w.thumbs||!w.thumbs[lk])return;var im=D.createElement("img");im.alt=lk==="day"?"By Day":"By Night";im.src=w.thumbs[lk];im.loading="lazy";pair.appendChild(im);});
+    if(!pair.children.length)pair.appendChild(mk("span","ins9-wait",w.busy?"Blender is drawing it…":"No picture yet"));
+    t.appendChild(pair);var nm=mk("b","","");nm.textContent=w.title||"A scene";t.appendChild(nm);var sm=mk("small","","");sm.textContent=day9(w.at)+(w.src==="chat"?" · from Chat":w.src&&w.src.indexOf("page")===0?" · from a page":" · from Opes")+(w.busy?" · being drawn":"");t.appendChild(sm);
+    t.onclick=function(){openWork9(w.id);};grid.appendChild(t);});g.appendChild(grid);}
+function pickCard9(g){var P=X9.pick,st=X9.q&&X9.q.settings||{when:"now"};var c=mk("div","ins-card ins9-pick","");c.style.cursor="default";
+  c.innerHTML='<h4><span class="ico">'+I.render+'</span></h4><div class="line"></div><div class="ins9-tpls"></div><div class="ins9-lab"><span>It begins</span></div><div class="ins-seg ins9-when"></div><div class="ins-acts"></div>';
+  c.querySelector("h4").appendChild(D.createTextNode(SIZE9[P.size]));
+  c.querySelector(".line").textContent=P.size==="ring"?"Blender draws the whole view around one place, as a picture all round (a panorama), first as a quick look, by Day and by Night.":P.size==="phone"?"Blender draws it upright, the shape of a phone's screen, first as a quick look, by Day and by Night.":"Blender draws it wide, the shape of a page's head, first as a quick look, by Day and by Night.";
+  var tp=c.querySelector(".ins9-tpls");TPL9.forEach(function(t){var b=mk("button","ins9-tpl","");b.type="button";b.setAttribute("aria-pressed",P.tpl===t.id?"true":"false");
+    var bb=mk("b","","");bb.textContent=t.name;var sm=mk("small","","");sm.textContent=t.what;b.appendChild(bb);b.appendChild(sm);b.onclick=function(){P.tpl=t.id;gallery();};tp.appendChild(b);});
+  var when=P.when||st.when||"now",sg=c.querySelector(".ins9-when");[["now","At once"],["night","At night"],["plugged","On mains power"]].forEach(function(x){var b=mk("button","","");b.textContent=x[1];b.type="button";b.setAttribute("aria-pressed",when===x[0]?"true":"false");b.onclick=function(){P.when=x[0];gallery();};sg.appendChild(b);});
+  var acts=c.querySelector(".ins-acts");var go=mk("button","ins-k pri","");go.type="button";go.innerHTML=I.render+" ";go.appendChild(D.createTextNode("Make it"));
+  go.onclick=function(){var r=rec9(P.tpl,P.size);go.disabled=true;call("tools_scene",r,{look:"both",quality:"look",when:when,src:"opes",title:r.title}).then(function(x){go.disabled=false;
+      if(!x||!x.ok){toast("It could not begin"+(x&&x.why?": "+x.why:"."));if(x&&x.need==="blender"){S.tab="prog";S.sel="blender";shelf();detail();pulse($("insTool"));}return;}
+      X9.pick=null;toast(when==="now"?"Blender draws it now, by Day and then by Night. It waits its turn in the queue.":"It waits in the queue for its hour.");refresh9(false);});};acts.appendChild(go);
+  var cx=mk("button","ins-k","");cx.type="button";cx.textContent="Not now";cx.onclick=function(){X9.pick=null;gallery();};acts.appendChild(cx);
+  g.appendChild(c);}
+function openWork9(id,quiet){call("tools_work",id).then(function(r){if(!r||!r.ok){if(!quiet)toast("That work is not here"+(r&&r.why?": "+r.why:"."));return;}X9.open=r;X9.pick=null;
+  if(!r.views[X9.look])X9.look=r.views.day?"day":"night";gallery();if(!quiet)pulse($("ins9Made"));});}
+function workCard9(g){var r=X9.open,w=r.work||{},v=r.views||{},lk=v[X9.look]?X9.look:(v.day?"day":"night"),c=mk("div","ins-card ins9-one","");c.style.cursor="default";
+  c.innerHTML='<div class="ins9-onehead"><button class="ins-k sm ins9-back" type="button"></button><h3></h3></div><div class="ins-seg ins9-looks"></div><div class="ins9-view"></div><div class="line ins9-meta"></div><div class="ins-acts"></div><div class="ins9-rec"></div>';
+  c.querySelector(".ins9-back").textContent="‹ All your works";c.querySelector(".ins9-back").onclick=function(){X9.open=null;gallery();};
+  c.querySelector("h3").textContent=w.title||"A scene";
+  var sg=c.querySelector(".ins9-looks");[["day","By Day"],["night","By Night"]].forEach(function(x){var b=mk("button","","");b.textContent=x[1];b.type="button";b.setAttribute("aria-pressed",lk===x[0]?"true":"false");if(!v[x[0]])b.disabled=true;b.onclick=function(){X9.look=x[0];gallery();};sg.appendChild(b);});
+  var vw=c.querySelector(".ins9-view");if(v[lk]){var im=D.createElement("img");im.alt=w.title||"";im.src=v[lk].src;vw.appendChild(im);}else vw.appendChild(mk("span","ins9-wait",r.busy?"Blender is drawing it…":"No picture yet"));
+  c.querySelector(".ins9-meta").textContent="Made "+day9(w.at)+(w.src==="chat"?" from Chat":w.src&&w.src.indexOf("page")===0?" from a page":" in Opes")+(v[lk]?(v[lk].q==="final"?" · the full picture":" · a quick look"):"")+(r.busy?" · being drawn":"");
+  var acts=c.querySelector(".ins-acts");function key(txt,pri,fn,dis){var b=mk("button","ins-k"+(pri?" pri":""),"");b.textContent=txt;b.type="button";b.onclick=fn;if(dis)b.disabled=true;acts.appendChild(b);return b;}
+  key("Open in Blender",true,function(){call("tools_work_open",w.id,lk).then(function(x){toast(x&&x.ok?"Blender opens its scene.":"It could not be opened"+(x&&x.why?": "+x.why:"."));});});
+  var finals=w.pictures&&(w.pictures.day_final||w.pictures.night_final);
+  if(!finals)key("The full picture",false,function(){call("tools_work_larger",w.id).then(function(x){toast(x&&x.ok?"The full picture waits its turn in the queue.":"It could not begin"+(x&&x.why?": "+x.why:"."));refresh9(false);});},r.busy);
+  key("Save a copy",false,function(){call("tools_work_save",w.id,lk+"_"+(v[lk]?v[lk].q:"look")).then(function(x){if(x&&x.ok)toast("Saved: "+x.where);else if(!(x&&x.why==="cancelled"))toast("It was not saved"+(x&&x.why?": "+x.why:"."));});},!v[lk]);
+  workKeys904(w,v,lk,key);
+  key(mac9()?"Show in the Finder":"Show in the Explorer",false,function(){call("tools_work_show",w.id);});
+  key("Remove",false,function(){if(!confirm("Remove “"+(w.title||"this work")+"” with its pictures and scenes?"))return;call("tools_work_remove",w.id).then(function(x){if(x&&x.ok){X9.open=null;toast("Removed.");refresh9(false);}else toast("It was not removed"+(x&&x.why?": "+x.why:"."));});},r.busy);
+  var rc=c.querySelector(".ins9-rec");var rr=mk("div","ins-card open","");rr.innerHTML='<h4><span class="ins-tick on">'+I.check+'</span>Its record</h4><div class="more"></div>';var mo=rr.querySelector(".more");
+  (w.made_with||[]).forEach(function(m){var p=mk("div","ins9-recl","");var b=mk("b","","");b.textContent=m.what+(m.version?" "+m.version:"");p.appendChild(b);p.appendChild(D.createTextNode(" "));var s=mk("span","","");s.textContent=m.what==="Blender"?"Free software (GPL): what you make with it is yours.":"It built the scene from its recipe: no code of the model ran.";p.appendChild(s);mo.appendChild(p);});madeLines904(w,mo);
+  var PN={day_look:"By Day, a quick look",day_final:"By Day, the full picture",night_look:"By Night, a quick look",night_final:"By Night, the full picture"};
+  Object.keys(PN).forEach(function(k){var pi=w.pictures&&w.pictures[k];if(!pi)return;var p=mk("div","ins9-recl","");var b=mk("b","","");b.textContent=PN[k];p.appendChild(b);p.appendChild(D.createTextNode(" "));
+    var s=mk("span","","");s.textContent=(pi.size?pi.size[0]+" × "+pi.size[1]+" points":"")+(pi.samples?", "+pi.samples+" samples":"")+(pi.device?(pi.device==="CPU"?", drawn by the processor":", drawn by the graphics chip"):"")+(pi.seconds?" in "+Math.round(pi.seconds)+" seconds":"");p.appendChild(s);mo.appendChild(p);});
+  var fr=mk("div","ins9-recl","");var fb=mk("b","","");fb.textContent=w.free===false?"Credits are needed":"Free for any use";fr.appendChild(fb);fr.appendChild(D.createTextNode(" "));var fs=mk("span","","");fs.textContent=w.free===false?"Some of its parts ask that their makers be named.":"It is made only of Opes's own shapes and materials, with nothing from a library.";fr.appendChild(fs);mo.appendChild(fr);
+  var recipe=r.recipe||{},n=(recipe.objects||[]).length,nl=(recipe.lights||[]).length;var rp=mk("div","ins9-recl","");var rb=mk("b","","");rb.textContent="Its recipe";rp.appendChild(rb);rp.appendChild(D.createTextNode(" "));
+  var rs=mk("span","","");rs.textContent=n+(n===1?" shape":" shapes")+", "+nl+(nl===1?" light of its own":" lights of its own")+". Kept beside its pictures: "+(r.where||"");rp.appendChild(rs);mo.appendChild(rp);
+  rc.appendChild(rr);g.appendChild(c);}
+function chatAsk9(text){try{W.go("chat");}catch(e){}setTimeout(function(){var ta=$("chatInput");if(!ta)return;ta.value=text;try{ta.dispatchEvent(new Event("input",{bubbles:true}));}catch(e){}ta.focus();try{ta.setSelectionRange(ta.value.length,ta.value.length);}catch(e){}},120);}
+/* ---- on Blender's card: the room it takes, and newer versions ---- */
+function roomCard9(t){var c=mk("div","ins-card ins9-room","");c.innerHTML='<h4><span class="ico">'+I.layers+'</span>Room on this computer</h4><div class="line">Press to measure what Blender, its add-ons and your works take here.</div><div class="more"></div>';
+  c.onclick=function(){if(c.__busy)return;c.__busy=true;c.querySelector(".line").textContent="Measuring…";call("tools_disk").then(function(r){c.__busy=false;if(!r||!r.ok){c.querySelector(".line").textContent="It could not be measured.";return;}
+      var mb=function(n){return n>=1e9?(n/1e9).toFixed(1)+" GB":Math.max(1,Math.round(n/1e6))+" MB";};c.querySelector(".line").textContent=mb(r.total)+" in all; "+mb(r.free)+" free on this computer.";
+      var mo=c.querySelector(".more");mo.innerHTML="";r.parts.forEach(function(p){var d=mk("div","ins9-recl","");var b=mk("b","","");b.textContent=p.what;d.appendChild(b);d.appendChild(D.createTextNode(" "+mb(p.bytes)));mo.appendChild(d);});
+      if(r.clearable>0){var k=mk("button","ins-k sm","");k.type="button";k.textContent="Clear what can be made again ("+mb(r.clearable)+")";k.onclick=function(e){e.stopPropagation();call("tools_clear").then(function(x){toast(x&&x.ok?mb(x.freed)+" freed.":"It was not cleared"+(x&&x.why?": "+x.why:"."));c.__busy=false;c.click();});};mo.appendChild(k);}
+      c.classList.add("open");});};return c;}
+function newerCard9(){var c=mk("div","ins-card ins9-newer","");c.innerHTML='<h4><span class="ico">'+I.get+'</span>Newer versions</h4><div class="line">Opes looks only when you press, in its makers\' own lists, and never gets anything on its own.</div><div class="more"></div>';
+  c.onclick=function(){if(c.__busy)return;c.__busy=true;c.querySelector(".line").textContent="Reading its makers' lists…";call("tools_newer").then(function(r){c.__busy=false;var mo=c.querySelector(".more");mo.innerHTML="";
+      if(!r||!r.ok){c.querySelector(".line").textContent="Its makers' lists could not be read now.";return;}
+      c.querySelector(".line").textContent=r.found.length?(r.found.length===1?"One newer version is listed.":r.found.length+" newer versions are listed."):"Everything kept here is the newest its makers list.";
+      r.found.forEach(function(f){var d=mk("div","ins9-recl","");var b=mk("b","","");b.textContent=f.name+" "+f.newer;d.appendChild(b);d.appendChild(D.createTextNode(" "));var s=mk("span","","");s.textContent="(you have "+f.have+"). "+f.how;d.appendChild(s);
+        if(f.addon){var k=mk("button","ins-k sm","");k.type="button";k.textContent="Get the newer one";k.onclick=function(e){e.stopPropagation();var t=byId(f.id);if(t)getAddon9(t,{newer:true});};d.appendChild(k);}mo.appendChild(d);});
+      (r.why||[]).forEach(function(w){mo.appendChild(mk("div","line",w));});c.classList.add("open");});};return c;}
+
+/* ================= 9.04 (Phaistos 3.98): OPES, THE PROGRAMS BESIDE BLENDER (the computer's side: desktop/app_opes_904.py) =================
+   Her approval (29 December 2026) of the recommendations for Opes, which named them: Krita (painting and photos), Inkscape (drawings and
+   logos), FFmpeg (films) and glTF Transform (models made lighter for the live pages) are got the way Blender is, from their makers' own
+   lists, each checked against its fingerprint, each in its own folder, and each does its work from Opes's own keys: Krita and Inkscape open
+   in their windows (a work's picture opens in Krita), Inkscape makes a drawing a picture, FFmpeg makes a film from Day to Night of a work,
+   glTF Transform makes a model lighter. Where each comes from is said on its card. Every part wears the page's own cards and keys (the
+   kit's colours, --sk-*), so each has the page's Day look and its Night look. */
+function listAt904(t){var l=t.listAt;return !l?t.src:typeof l==="string"?l:(mac9()?l.mac:l.win);}
+function has904(){var a=api();return !!(a&&typeof a.tools_film==="function");}
+function open904(t){call("tools_prog_open",t.id).then(function(x){toast(x&&x.ok?t.name+" opens in its own window.":"It could not be opened"+(x&&x.why?": "+x.why:"."));});}
+function need904(x){if(!(x&&x.need))return false;var t=byId(x.need);if(t){S.sel=t.id;S.tab="prog";shelf();detail();pulse($("insTool"));toast(t.name+" is not kept on this computer yet: press Get it.");}return true;}
+function keys904(t,key){
+  if(t.id==="krita")key("Open Krita",true,function(){open904(t);});
+  if(t.id==="inkscape"){key("Open Inkscape",true,function(){open904(t);});
+    key("Make a drawing a picture",false,function(){call("tools_svg_png").then(function(x){if(x&&x.ok)toast("The picture is beside the drawing.");else if(!(x&&x.cancelled)&&!need904(x))toast("It could not be made"+(x&&x.why?": "+x.why:"."));});});}
+  if(t.id==="ffmpeg")key("Make a film in Made in Opes",true,function(){X9.open=null;gallery();pulse($("ins9Made"));try{$("ins9Made").scrollIntoView({behavior:"smooth",block:"start"});}catch(e){}toast("Open a work that has both its pictures, then press A film from Day to Night.");});
+  if(t.id==="gltf")key("Make a model lighter",true,function(){call("tools_lighten").then(function(x){if(x&&x.ok)toast("The lighter model is beside the first one: "+Math.max(1,Math.round(100*x.after/Math.max(1,x.before)))+"% of its size.");else if(!(x&&x.cancelled)&&!need904(x))toast("It was not made lighter"+(x&&x.why?": "+x.why:"."));});});
+  key("Remove",false,function(){if(!confirm("Remove "+t.name+" from this computer? Its folder goes with it."))return;call("tools_remove",t.id).then(function(){refresh();toast(t.name+" was removed.");});});}
+/* where it comes from, on its card */
+function fromCard904(t){var c=mk("div","ins-card open","");c.id="ins904From";c.style.cursor="default";
+  c.innerHTML='<h4><span class="ins-tick on">'+I.check+'</span>Where it comes from</h4><div class="more"><p class="line"></p></div>';
+  c.querySelector(".line").textContent=t.from;return c;}
+/* a work's own keys: its film, and its picture in Krita */
+function workKeys904(w,v,lk,key){if(!has904())return;
+  var both=!!(v.day&&v.night);
+  if(w.film)key("See the film",false,function(){call("tools_film_show",w.id).then(function(x){if(!(x&&x.ok))toast("It could not be shown"+(x&&x.why?": "+x.why:"."));});});
+  var fb=key(w.film?"Make the film again":"A film from Day to Night",false,function(){fb.disabled=true;fb.textContent="FFmpeg is making the film…";
+    call("tools_film",w.id).then(function(x){fb.disabled=false;if(x&&x.ok){toast("The film is made: it is beside the work's pictures.");refresh9(false);openWork9(w.id);}
+      else{fb.textContent=w.film?"Make the film again":"A film from Day to Night";if(!need904(x))toast("It was not made"+(x&&x.why?": "+x.why:"."));}});},!both);
+  if(!both)fb.title="A film needs both its pictures, by Day and by Night.";
+  key("Open in Krita",false,function(){call("tools_work_in",w.id,"krita",lk).then(function(x){if(x&&x.ok)toast("Krita opens the picture.");else if(!need904(x))toast("It could not be opened"+(x&&x.why?": "+x.why:"."));});},!v[lk]);}
+function madeLines904(w,mo){(w.made||[]).forEach(function(m){if(m.what!=="A film from Day to Night")return;var p=mk("div","ins9-recl","");var b=mk("b","","");b.textContent="A film from Day to Night";p.appendChild(b);
+  p.appendChild(D.createTextNode(" "));var s=mk("span","","");s.textContent="Made by FFmpeg on "+day9(m.at)+".";p.appendChild(s);mo.appendChild(p);});}
+
 function feed(){var f=$("insFeed");if(!f)return;var wd=words();f.innerHTML="";
   var r=mk("div","ins-card",'<h4>Now</h4><div class="ins-ringwrap"><svg class="ins-ring" viewBox="0 0 54 54"><circle class="bg" cx="27" cy="27" r="22"/><circle class="fg" cx="27" cy="27" r="22" stroke-dasharray="138.2" stroke-dashoffset="138.2"/></svg><div class="line" id="insFeedLine">'+
     (RUN.job?RUN.line:"Nothing at work.")+'</div></div>');r.onclick=function(){S.tab="prog";S.sel="blender";shelf();detail();setTimeout(function(){pulse($("insRenderCard"));},80);};f.appendChild(r);ring();
-  var ask=mk("div","ins-card",'<h4>Asked of you</h4><div class="line">Nothing asked yet. When '+wd.model.toLowerCase()+' may use tools (a later build), each thing it would do waits here for your yes: once, for the chat, or not at all.</div>');
+  queueCards9(f);
+  var ask=mk("div","ins-card",'<h4>Asked of you</h4><div class="line">Nothing waits for you here. When '+wd.model.toLowerCase()+' would use a tool that changes something, such as asking Blender for a 3D picture, it asks you first in its conversation: once, always, or not now.</div>');
   ask.onclick=function(){ask.classList.toggle("open");};f.appendChild(ask);
   var jobs=APP.jobs||[];var h=mk("div","ins-pnh",'<div><small>Lately</small></div>');h.style.cursor="default";f.appendChild(h);
   if(!jobs.length){var e=mk("div","ins-card",'<h4>Nothing yet</h4><div class="more">What Opes gets, checks, keeps and renders is written here, on this computer only.</div>');e.onclick=function(){e.classList.toggle("open");};f.appendChild(e);}
@@ -858,6 +1184,8 @@ function start(){if(!(W.IngStudios&&IngStudios.kit)&&!phx()&&W.__ingParts&&("p29
 if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",function(){setTimeout(start,0);});else setTimeout(start,0);
 W.IngInstrumenta={open:function(){try{W.go("instrumenta");}catch(e){}},state:function(){return {built:built,tab:S.tab,sel:S.sel,app:hasApp(),kept:PROGS.filter(kept).map(function(t){return t.id;})};},
   select:function(id){var t=byId(id);if(!t)return;S.tab=t.kind;S.sel=id;shelf();detail();},refresh:refresh,
+  made:function(size){X9.open=null;X9.pick=size&&SIZE9[size]?{size:size,tpl:"temple"}:null;gallery();setTimeout(function(){pulse($("ins9Made"));},120);},
+  work:function(id){openWork9(id);},works:function(){return {n:(X9.w||[]).length,open:X9.open&&X9.open.work?X9.open.work.id:null,pick:X9.pick?X9.pick.size:null,queue:X9.q?(X9.q.jobs||[]).length:0};},
   library:function(){return {kind:LIB.kind,loaded:!!LIB.list,count:LIB.list?LIB.list.length:0,found:LIB.list?libFound().length:0,busy:LIB.busy,why:LIB.why,pick:LIB.pick?LIB.pick.id:null};}};
 })();
 ;try{window.__ingParts["p433"]="running";}catch(_){}

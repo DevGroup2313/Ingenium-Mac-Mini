@@ -1,0 +1,68 @@
+# The Quiet Screen all round (5.1, 29 December 2026): each spot of a place rendered all round on GitHub's machines, by Night and by Day.
+# Her answer (29 December 2026), of how the Quiet Screen's places become navigable: "Views first, then 3D". A ring takes an hour or more
+# on four processors; here each spot and look is a job of its own, run side by side. The screen's pictures (land_export360.py) are kept
+# as each job's artifact, for the release to carry; nothing is built or released here, and nothing is photographed but the scene.
+name: The Quiet Screen all round (renders)
+
+on:
+  push:
+    branches: ['claude/tender-fermat-3f415n']
+    paths:
+      - 'source/build/thoughts/quiet_v3/ring/**'
+      - '.github/workflows/quiet-ring-render.yml'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quiet-ring-render-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    name: The lake, spot ${{ matrix.spot }}, by ${{ matrix.look }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      matrix:
+        spot: [a, b, c]
+        look: [night, day]
+    env:
+      RING: source/build/thoughts/quiet_v3/ring
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: source/build/thoughts/quiet_v3/ring
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Blender 5.3 as a Python module, and what the scenes read
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxrender1 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libgl1 libsm6 > /dev/null
+          python -m pip install --disable-pip-version-check -q bpy==5.3.1 numpy scipy pillow
+          python -c "import bpy; print('Blender', bpy.app.version_string)"
+          nproc; free -g | head -2
+      - name: The photo scans (Poly Haven, CC0), each checked against Poly Haven's list
+        run: |
+          bash "$RING/tools/fetch_assets.sh" "$RUNNER_TEMP/assets"
+          python -I "$RING/tools/fetch_hidden.py" "$RUNNER_TEMP/assets"
+      - name: Render the ring
+        run: |
+          case "${{ matrix.spot }}" in a) EYE=0,0;; b) EYE=20,170;; c) EYE=-69,98;; esac
+          DAY=0; [ "${{ matrix.look }}" = day ] && DAY=1
+          cd "$RING"
+          LAND_DAY=$DAY LAND_AZ=180 LAND_RES=1 LAND_EYE=$EYE LAND_ASSETS="$RUNNER_TEMP/assets" python land_lake360.py "$RUNNER_TEMP/out" final 2>&1 | grep -v "CUEW" | tail -40
+      - name: The screen's pictures
+        run: |
+          mkdir -p "$RUNNER_TEMP/exp"
+          cd "$RING"
+          if [ "${{ matrix.look }}" = day ]; then X=day=1; else X=; fi
+          python land_export360.py "$RUNNER_TEMP/out/channels.npz" "$RUNNER_TEMP/exp/lake_${{ matrix.spot }}" land_top=13 $X
+          ls -la "$RUNNER_TEMP/exp"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quiet-ring-lake-${{ matrix.spot }}-${{ matrix.look }}
+          path: ${{ runner.temp }}/exp/
+          if-no-files-found: error

@@ -65,6 +65,19 @@
 ]
 },
 "x": {
+"On a Mac with Apple silicon, Opes now keeps Blender 5.0, 5.1 and 5.2 beside the newest Blender, each as its own copy, got from Blender's own site and checked against its makers' fingerprint. A scene made in one of them opens in the Blender that made it, and each keeps its own folder, settings and add-ons. On your other computers, Opes offers Blender and Blender 4.5 LTS, as before.": "Sou yon Mac ki gen chip Apple, Opes kenbe Blender 5.0, 5.1 ak 5.2 kounye a bò kote Blender ki pi nouvo a, chak kòm yon kopi apa, yo pran sou pwòp sit Blender epi yo verifye ak anprent moun ki fè l yo. Yon sèn yo fè ak youn nan yo louvri nan Blender ki te fè l la, epi chak gen pwòp dosye pa li, pwòp reglaj pa li ak pwòp ekstansyon pa li. Sou lòt òdinatè ou yo, Opes ofri Blender ak Blender 4.5 LTS, tankou anvan.",
+"A precaution for the Quiet Screen: if it opens before its place has loaded, it now takes the light of the hour as soon as the place is ready, and its panel always offers Day sky under Sky.": "Yon prekosyon pou Ekran Trankil la: si li louvri anvan kote li a fin chaje, kounye a li pran limyè lè a depi kote li a pare, epi panèl li a toujou ofri Syèl lajounen anba Syèl.",
+"Your app library carries Phaistos 4.06. In Phaistos, the Quiet Screen's sky is now a real photograph of fair-weather clouds, and the Quiet Screen takes the light of the hour as soon as its place is ready. Babylon across the water on Home is refined, and by Night it is a sapphire city. On a Mac with Apple silicon, its Opes keeps Blender 5.0, 5.1 and 5.2 beside the newest Blender, each as its own copy.": "Bibliyotèk aplikasyon ou gen Phaistos 4.06 ladan l. Nan Phaistos, syèl Ekran Trankil la se kounye a yon vrè foto nwaj bèl tan, epi Ekran Trankil la pran limyè lè a depi kote li a pare. Babilòn lòt bò dlo a sou Akèy vin pi fen, epi lannwit se yon vil safi. Sou yon Mac ki gen chip Apple, Opes li a kenbe Blender 5.0, 5.1 ak 5.2 bò kote Blender ki pi nouvo a, chak kòm yon kopi apa.",
+"Concordia's head now stands before the Roman Forum with the Temple of Concord, made in 3D: by Day under a real sky of fair-weather clouds, by Night under a real moonlit sky, the moon among its clouds. Its movement is now in gold, crisper, and the lines that crossed its face by Night are gone; the words stand on the sky with no shading behind them.": "Tèt Concordia a kanpe kounye a devan Fowòm women an ak tanp Konkòd la, fèt an 3D: lajounen anba yon vrè syèl ak nwaj bèl tan, lannwit anba yon vrè syèl lalin, lalin nan pami nwaj li yo. Mouvman li an lò kounye a, pi klè, e liy ki te travèse figi li lannwit yo pa la ankò; mo yo kanpe sou syèl la san okenn lonbraj dèyè yo.",
+"Web search in Chat and Code is now dependable. A follow-up question is searched together with its subject, so “When was it rebuilt?” finds the temple you asked about before. The pages found are read, so the answer itself reaches the model, not just a line about the page. If DuckDuckGo refuses or its connection drops, it is asked again on both of its pages after a short pause. Wikipedia is searched by your key words, and a note appears only when the search itself failed.": "Rechèch sou entènèt nan Chat ak Code fyab kounye a. Yon kesyon ki swiv yon lòt chèche ansanm ak sijè li, konsa “Kilè yo te rebati l?” jwenn tanp ou te mande sou li anvan an. Paj yo jwenn yo li, konsa repons lan menm rive bay modèl la, pa sèlman yon liy sou paj la. Si DuckDuckGo refize oswa koneksyon li tonbe, yo mande l ankò sou de paj li yo apre yon ti poz. Yo chèche Wikipedia ak mo kle ou yo, epi yon nòt parèt sèlman lè rechèch la menm echwe.",
+"The Opes key in the top bar, Tools for this page, is taken away. Everything it offered is on the Opes page.": "Bouton Opes ki te nan ba anwo a, Zouti pou paj sa a, retire. Tout sa li te ofri yo sou paj Opes la.",
+"Mentes's head now stands before Alexandria, made in 3D: the Library on its quay and the Pharos across the harbour, by Day under a real photographed sky and by Night under the moon. Its turret is now in gold.": "Tèt Mentes kanpe kounye a devan Aleksandri, fèt an 3D: Bibliyotèk la sou waf li ak Fa a lòt bò pò a, lajounen anba yon vrè syèl ki fotografye e lannwit anba lalin lan. Tourèl li an lò kounye a.",
+"Concordia by Night: its moon is now a crisp full moon, made from NASA's photographic map of the Moon, in place of the blurred one.": "Concordia lannwit: lalin li se kounye a yon lalin plen ki klè, fèt apati kat fotografik Lalin NASA a, nan plas sa ki te twoub la.",
+"Blender 5.0, kept as its own copy beside the newest Blender, so a scene made in 5.0 opens in the Blender that made it. It keeps its own folder, its own settings and its own add-ons, so no two Blenders mix.": "Blender 5.0, yo kenbe kòm yon kopi apa bò kote Blender ki pi nouvo a, konsa yon sèn yo fè ak 5.0 louvri nan Blender ki te fè l la. Li gen pwòp dosye pa li, pwòp reglaj pa li ak pwòp ekstansyon pa li, konsa de Blender pa janm melanje.",
+"Blender 5.1, kept as its own copy beside the newest Blender, so a scene made in 5.1 opens in the Blender that made it. It keeps its own folder, its own settings and its own add-ons, so no two Blenders mix.": "Blender 5.1, yo kenbe kòm yon kopi apa bò kote Blender ki pi nouvo a, konsa yon sèn yo fè ak 5.1 louvri nan Blender ki te fè l la. Li gen pwòp dosye pa li, pwòp reglaj pa li ak pwòp ekstansyon pa li, konsa de Blender pa janm melanje.",
+"Blender 5.2, kept as its own copy beside the newest Blender, so a scene made in 5.2 opens in the Blender that made it. It keeps its own folder, its own settings and its own add-ons, so no two Blenders mix.": "Blender 5.2, yo kenbe kòm yon kopi apa bò kote Blender ki pi nouvo a, konsa yon sèn yo fè ak 5.2 louvri nan Blender ki te fè l la. Li gen pwòp dosye pa li, pwòp reglaj pa li ak pwòp ekstansyon pa li, konsa de Blender pa janm melanje.",
+"Opes keeps this Blender on a Mac with Apple silicon only. On your other computers, Opes offers Blender and Blender 4.5 LTS.": "Opes kenbe Blender sa a sèlman sou yon Mac ki gen chip Apple. Sou lòt òdinatè ou yo, Opes ofri Blender ak Blender 4.5 LTS.",
+"Each of your computers keeps its own copy: open the app there and press Get it.": "Chak òdinatè ou yo kenbe pwòp kopi pa yo: louvri app la sou li epi peze Jwenn li.",
 "In this list, the line of 8.71 on the translations no longer ends by saying that a native speaker has not yet read them. The language list has not said so since 8.80.": "Nan lis sa a, liy 8.71 la pa fini ankò ak fraz ki di poko gen yon moun ki pale lang lan natifnatal ki li tradiksyon yo. Lis lang yo pa di sa ankò depi 8.80.",
 "More of this list now reads in your language: its lines from 7.94 back to 7.87, in French, Haitian Creole, Spanish, Portuguese, Italian, Dutch and German.": "Plis pati nan lis sa a li nan lang ou kounye a: liy li yo depi 7.94 rive nan 7.87, an franse, an kreyòl ayisyen, an panyòl, an pòtigè, an italyen, an neyèlandè ak an alman.",
 "Your app library carries Phaistos 3.79. More of its list of changes reads in your language, its line of 3.65 on the translations no longer says that a native speaker has not yet read them, in Spanish two of its lines now say \"y Phaistos\" where they said \"e Phaistos\", and in German its line of 3.41 on getting Blender no longer reads in English.": "Bibliyotèk aplikasyon ou gen Phaistos 3.79 ladan l. Plis pati nan lis chanjman li yo li nan lang ou, liy 3.65 li a pa di ankò poko gen yon moun ki pale lang lan natifnatal ki li tradiksyon yo, an panyòl de nan liy li yo di « y Phaistos » kounye a kote yo te di « e Phaistos », epi an alman liy 3.41 li a sou jan pou pran Blender pa li an angle ankò.",
@@ -6556,7 +6569,1169 @@
 "The language list now offers English (UK) and English (US). In English (US), Ingenium's own words take American spelling (“color”, “center”, “organize”), a date puts the month first (“December 28, 2026”), and a few words change, such as “period” for “full stop”. On a device set to English, Ingenium still opens in English (UK) until you choose another language. What you write, a model's reply and your files keep their own spelling.": "Lis lang yo gen English (UK) ak English (US) kounye a. Nan English (US), pwòp mo Ingenium yo pran òtograf ameriken an (« color », « center », « organize »), yon dat kòmanse ak mwa a (« December 28, 2026 »), epi kèk mo chanje, tankou « period » pou « full stop ». Sou yon aparèy ki an angle, Ingenium toujou louvri nan English (UK) jiskaske ou chwazi yon lòt lang. Sa ou ekri, repons yon modèl ak fichye ou yo kenbe pwòp òtograf yo.",
 "Your plan in Vocatio now keeps its details on your own device, and Ingenium's code carries none of them. Open your plan file once on each device to bring it in; your lean and your ticks in Goals and plan stay as they were.": "Plan ou nan Vocatio kounye a kenbe detay li yo sou pwòp aparèy ou, e kòd Ingenium pa genyen okenn nan yo. Louvri fichye plan ou a yon fwa sou chak aparèy pou mete l ladan; preferans ou ak tik ou yo nan Objektif ak plan rete jan yo te ye a.",
 "Vocatio, Your counsellor, Where you could go: your plan, with the days left to its deadline, its two ways side by side, its weeks as steps that are also a goal in Goals and plan, and where each fact came from.": "Vocatio, Konseye ou, Ki kote ou ta ka ale: plan ou, ak jou ki rete jiska dat limit li, de chemen li yo kòt a kòt, semèn li yo kòm etap ki se yon objektif tou nan Objektif ak plan, epi kote chak enfòmasyon soti.",
-"Your app library carries Clavis 215, whose bookcase keeps its books as they were, without the candle light that followed the pointer by night, and Phaistos 3.94, whose language list offers English (UK) and English (US).": "Bibliyotèk aplikasyon ou gen Clavis 215 ladan l, ak etajè li ki kenbe liv li yo jan yo te ye a, san limyè bouji ki te swiv kousè a lannwit, ansanm ak Phaistos 3.94, ak lis lang li ki ofri English (UK) ak English (US)."
+"Your app library carries Clavis 215, whose bookcase keeps its books as they were, without the candle light that followed the pointer by night, and Phaistos 3.94, whose language list offers English (UK) and English (US).": "Bibliyotèk aplikasyon ou gen Clavis 215 ladan l, ak etajè li ki kenbe liv li yo jan yo te ye a, san limyè bouji ki te swiv kousè a lannwit, ansanm ak Phaistos 3.94, ak lis lang li ki ofri English (UK) ak English (US).",
+"Português (Portuguese)": "Português (pòtigè)",
+"Italiano (Italian)": "Italiano (italyen)",
+"Nederlands (Dutch)": "Nederlands (neyèlandè)",
+"Deutsch (German)": "Deutsch (alman)",
+"Bring in a GitHub repository": "Pote yon depo GitHub",
+"Its README joins the folder's files and goes with every conversation in it; its text files and its issues, with their comments, are kept in the folder for you to show or use. This uses the internet, on your press only.": "README li antre nan fichye dosye a epi li ale ak chak konvèsasyon ladan l; fichye tèks li yo ak pwoblèm li yo, ak kòmantè yo, rete nan dosye a pou ou montre oswa sèvi ak yo. Sa sèvi ak entènèt, sèlman lè ou peze.",
+"The repository's link": "Lyen depo a",
+"Into the folder": "Nan dosye a",
+"A new folder, named after the repository": "Yon nouvo dosye, ki pote non depo a",
+"A public repository needs nothing more. A private one needs a token: the one Add from GitHub keeps on this device (there is one).": "Yon depo piblik pa bezwen anyen ankò. Yon depo prive bezwen yon jeton: sa Ajoute depi GitHub kenbe sou aparèy sa a (gen youn).",
+"A public repository needs nothing more. A private one needs a token: the one Add from GitHub keeps on this device (none yet).": "Yon depo piblik pa bezwen anyen ankò. Yon depo prive bezwen yon jeton: sa Ajoute depi GitHub kenbe sou aparèy sa a (poko genyen).",
+"That is not a repository's link. It looks like https://github.com/owner/repository.": "Sa a se pa lyen yon depo. Li sanble ak https://github.com/owner/repository.",
+"That is not a repository's link.": "Sa a se pa lyen yon depo.",
+"A repository is already being read.": "Y ap li yon depo deja.",
+"The folder could not be made.": "Yo pa t ka fè dosye a.",
+"GitHub did not accept the token kept on this device. Replace it in Chat, the + key, Add from GitHub.": "GitHub pa t aksepte jeton ki sou aparèy sa a. Ranplase l nan Chat, bouton + a, Ajoute depi GitHub.",
+"GitHub's limit of requests without a token is reached for this hour. A token (Chat, the + key, Add from GitHub) raises the limit.": "Limit demann GitHub san jeton an rive pou lè sa a. Yon jeton (Chat, bouton + a, Ajoute depi GitHub) monte limit lan.",
+"GitHub could not be reached. Check the connection and try again.": "Nou pa t ka rive jwenn GitHub. Tcheke koneksyon an epi eseye ankò.",
+"Stopped. Nothing was changed in the folder.": "Kanpe. Anyen pa t chanje nan dosye a.",
+"GitHub answered with an error.": "GitHub reponn ak yon erè.",
+"Reading its list of files…": "N ap li lis fichye li yo…",
+"Reading its README…": "N ap li README li…",
+"Reading its issues…": "N ap li pwoblèm li yo…",
+"Reading the comments…": "N ap li kòmantè yo…",
+"Take it out": "Retire l",
+"Bring one into this folder: its README goes with every conversation here, and its files and issues are kept here for you to show or use.": "Pote youn nan dosye sa a: README li ale ak chak konvèsasyon isit la, epi fichye li yo ak pwoblèm li yo rete isit la pou ou montre oswa sèvi ak yo.",
+"Open on GitHub": "Louvri sou GitHub",
+"Remove from this folder": "Retire nan dosye sa a",
+"Reads the README, the files and the issues again": "Li README a, fichye yo ak pwoblèm yo ankò",
+"The repository's parts": "Pati depo a",
+"This repository has no README.": "Depo sa a pa gen README.",
+"Find a file": "Jwenn yon fichye",
+"(this file is no longer on this device: bring the repository up to date)": "(fichye sa a pa sou aparèy sa a ankò: mete depo a ajou)",
+"This file is no longer on this device: bring the repository up to date.": "Fichye sa a pa sou aparèy sa a ankò: mete depo a ajou.",
+"Use in a conversation": "Sèvi ak li nan yon konvèsasyon",
+"Starts a conversation in this folder with this file": "Kòmanse yon konvèsasyon nan dosye sa a ak fichye sa a",
+"No file has these letters in its name.": "Pa gen fichye ki gen lèt sa yo nan non li.",
+"No text file was kept.": "Yo pa t kenbe okenn fichye tèks.",
+"Which issues": "Ki pwoblèm",
+"Every issue": "Tout pwoblèm yo",
+"(this issue is no longer on this device)": "(pwoblèm sa a pa sou aparèy sa a ankò)",
+"This issue is no longer on this device: bring the repository up to date.": "Pwoblèm sa a pa sou aparèy sa a ankò: mete depo a ajou.",
+"Starts a conversation in this folder with this issue and its comments": "Kòmanse yon konvèsasyon nan dosye sa a ak pwoblèm sa a ak kòmantè li yo",
+"None of these.": "Pa gen pwoblèm konsa.",
+"This repository has no issues.": "Depo sa a pa gen pwoblèm.",
+"Teach me as I go": "Esplike m pandan m ap avanse",
+"Go to anything": "Ale nenpòt kote",
+"Go to anything (/ or Ctrl K)": "Ale nenpòt kote (/ oswa Ctrl K)",
+"Map": "Kat",
+"The whole of Fabrica, as a map (M)": "Tout Fabrica, tankou yon kat (M)",
+"Keys": "Rakousi",
+"Keys (?)": "Rakousi (?)",
+"Your app": "Aplikasyon ou",
+"Parts of Fabrica learned": "Pati Fabrica ou aprann",
+"Next: Keep a version of your change": "Apre sa: kenbe yon vèsyon chanjman ou an",
+"Next: Test this version": "Apre sa: teste vèsyon sa a",
+"Next: Look at what the test found": "Apre sa: gade sa tès la jwenn",
+"Next: Ship it to your devices": "Apre sa: livre l nan aparèy ou yo",
+"Next: All caught up": "Apre sa: tout bagay ajou",
+"Fabrica's five checks read the page, its files, its errors, its self-test and its build number, before it ships.": "Senk verifikasyon Fabrica yo li paj la, fichye li yo, erè li yo, pwòp tès li ak nimewo build li, anvan aplikasyon an livre.",
+"One of the five checks did not pass: each says what it found and how to fix it.": "Youn nan senk verifikasyon yo pa pase: chak di sa li jwenn ak kijan pou ranje l.",
+"Make the app for each of your devices from this tested version.": "Fè aplikasyon an pou chak aparèy ou yo apati vèsyon ki teste sa a.",
+"Every change is kept, tested and shipped. Plans holds your issues and ideas when you want something next.": "Chak chanjman kenbe, teste epi livre. Plan gen pwoblèm ak lide ou yo lè w vle yon lòt bagay.",
+"Test it": "Teste l",
+"Open Test": "Louvri Teste",
+"Open Ship": "Louvri Livre",
+"Open Plans": "Louvri Plan",
+"the last test found something to look at": "dènye tès la jwenn yon bagay pou gade",
+"On GitHub: the Code tab and your uncommitted changes": "Sou GitHub: onglè Code a ak chanjman ou poko anrejistre yo",
+"On GitHub: Commits, Compare and Releases": "Sou GitHub: Commits, Compare ak Releases",
+"On GitHub: Branches, Issues, Pull requests, Projects and the Wiki": "Sou GitHub: Branches, Issues, Pull requests, Projects ak Wiki a",
+"On GitHub: Actions": "Sou GitHub: Actions",
+"On GitHub: Checks, Insights and Settings": "Sou GitHub: Checks, Insights ak Settings",
+"✓ learned": "✓ aprann",
+"new to you": "nouvo pou ou",
+"What it is": "Sa li ye",
+"Show me where": "Montre m kote",
+"A room, a part, an issue, an app, or something to do": "Yon chanm, yon pati, yon pwoblèm, yon aplikasyon, oswa yon bagay pou fè",
+"Places": "Kote",
+"Do": "Fè",
+"In this app": "Nan aplikasyon sa a",
+"Keep a version": "Kenbe yon vèsyon",
+"Make a point you can come back to": "Fè yon pwen ou ka retounen",
+"Fabrica's five checks": "Senk verifikasyon Fabrica yo",
+"A new issue": "Yon nouvo pwoblèm",
+"Something to fix or add": "Yon bagay pou ranje oswa ajoute",
+"Compare two versions": "Konpare de vèsyon",
+"Any two side by side": "Nenpòt de, kòt a kòt",
+"Run a workflow": "Lanse yon pwosesis travay",
+"On this computer or one of yours": "Sou òdinatè sa a oswa youn nan pa w yo",
+"Add a machine": "Ajoute yon òdinatè",
+"Pair another of your computers": "Konekte yon lòt nan òdinatè ou yo",
+"Every app kept here": "Chak aplikasyon ki kenbe isit la",
+"An issue": "Yon pwoblèm",
+"A pull request": "Yon demann fizyon",
+"Open this app": "Louvri aplikasyon sa a",
+"Nothing by that name": "Anyen ak non sa a",
+"Now › Changes": "Kounye a › Chanjman",
+"Now › Files": "Kounye a › Fichye",
+"Now › Code": "Kounye a › Kòd",
+"Story › History": "Istwa › Istwa",
+"Story › Compare": "Istwa › Konpare",
+"Story › Releases": "Istwa › Vèsyon yo",
+"Plans › Ideas": "Plan › Lide",
+"Plans › Issues": "Plan › Pwoblèm",
+"Plans › Pull requests": "Plan › Demann fizyon",
+"Plans › Projects": "Plan › Pwojè",
+"Plans › Wiki": "Plan › Wiki",
+"Runs › Runs": "Egzekisyon › Egzekisyon",
+"Runs › Workflows": "Egzekisyon › Pwosesis travay",
+"Runs › Machines": "Egzekisyon › Òdinatè",
+"Care › Checks": "Swen › Verifikasyon",
+"Care › Overview": "Swen › Apèsi",
+"Care › Settings": "Swen › Reglaj",
+"Test and ship › Test": "Teste epi livre › Teste",
+"Test and ship › Ship": "Teste epi livre › Livre",
+"Test and ship › Copies": "Teste epi livre › Kopi",
+"Test and ship › Ingenium": "Teste epi livre › Ingenium",
+"Plans › Issues · open": "Plan › Pwoblèm · louvri",
+"Plans › Issues · closed": "Plan › Pwoblèm · fèmen",
+"Plans › Pull requests · open": "Plan › Demann fizyon · louvri",
+"Plans › Pull requests · merged": "Plan › Demann fizyon · fizyone",
+"Plans › Pull requests · closed": "Plan › Demann fizyon · fèmen",
+"The map of Fabrica": "Kat Fabrica a",
+"The panel on the right": "Panèl ki adwat la",
+"Keys in Fabrica": "Rakousi nan Fabrica",
+"The map": "Kat la",
+"These keys": "Rakousi sa yo",
+"G then N": "G apre N",
+"G then S": "G apre S",
+"G then P": "G apre P",
+"G then R": "G apre R",
+"G then C": "G apre C",
+"The newest version": "Vèsyon ki pi resan an",
+"no version kept yet": "poko gen vèsyon ki kenbe",
+"no version kept yet.": "poko gen vèsyon ki kenbe.",
+"an older version": "yon vèsyon ki pi ansyen",
+"the newest on main": "pi resan sou main",
+"the newest on master": "pi resan sou master",
+"press a version": "peze yon vèsyon",
+"1 kept here": "1 kenbe isit la",
+"Kept, not tested": "Kenbe, poko teste",
+"you are here": "ou la a",
+"Save the whole history (git bundle)": "Anrejistre tout istwa a (git bundle)",
+"The app's logo. Press it for fun.": "Logo aplikasyon an. Peze l pou w pran plezi.",
+"Press me": "Peze m",
+"GitHub: Your uncommitted changes (in your working copy)": "GitHub: Chanjman ou poko anrejistre yo, uncommitted changes (nan kopi travay ou)",
+"GitHub: Your uncommitted changes (in your working copy) · What you changed since the version you kept last, file by file, before you keep it.": "GitHub: Chanjman ou poko anrejistre yo, uncommitted changes (nan kopi travay ou) · Sa ou chanje depi dènye vèsyon ou te kenbe a, fichye pa fichye, anvan ou kenbe l.",
+"Every file of the app, folder by folder, at the version shown.": "Chak fichye aplikasyon an, dosye pa dosye, nan vèsyon ki montre a.",
+"An app is a set of files; here you see them all, as they were at any version.": "Yon aplikasyon se yon pakèt fichye; isit la ou wè yo tout, jan yo te ye nan nenpòt vèsyon.",
+"The Code tab: the repository's files": "Onglè Code a: fichye depo a",
+"GitHub: The Code tab: the repository's files": "GitHub: Onglè Code a: fichye depo a",
+"GitHub: The Code tab: the repository's files · Every file of the app, folder by folder, at the version shown.": "GitHub: Onglè Code a: fichye depo a · Chak fichye aplikasyon an, dosye pa dosye, nan vèsyon ki montre a.",
+"A file's text with its line numbers, who last changed each line and when, and a search.": "Tèks yon fichye ak nimewo liy li yo, ki moun ki te chanje chak liy dènye fwa ak ki lè, epi yon rechèch.",
+"When a line misbehaves, you see the version that wrote it, and why.": "Lè yon liy pa mache byen, ou wè vèsyon ki te ekri l la, ak poukisa.",
+"Code, and Blame": "Code, ak Blame",
+"GitHub: Code, and Blame": "GitHub: Code, ak Blame",
+"GitHub: Code, and Blame · A file's text with its line numbers, who last changed each line and when, and a search.": "GitHub: Code, ak Blame · Tèks yon fichye ak nimewo liy li yo, ki moun ki te chanje chak liy dènye fwa ak ki lè, epi yon rechèch.",
+"Every version you kept, newest first, each with what it changed and why.": "Chak vèsyon ou te kenbe, sa ki pi resan an anvan, chak ak sa li chanje ak poukisa.",
+"Nothing kept is ever lost: any version can be read, compared or opened as the app was then.": "Anyen ou kenbe pa janm pèdi: nenpòt vèsyon ka li, konpare oswa louvri jan aplikasyon an te ye lè sa a.",
+"GitHub: Commits": "GitHub: Commits",
+"GitHub: Commits · Every version you kept, newest first, each with what it changed and why.": "GitHub: Commits · Chak vèsyon ou te kenbe, sa ki pi resan an anvan, chak ak sa li chanje ak poukisa.",
+"Any two versions side by side: what was added and what was taken out.": "Nenpòt de vèsyon kòt a kòt: sa ki te ajoute ak sa ki te retire.",
+"Before a release, you see exactly what changed since the last one.": "Anvan yon vèsyon pibliye, ou wè egzakteman sa ki chanje depi dènye a.",
+"GitHub: Compare": "GitHub: Compare",
+"GitHub: Compare · Any two versions side by side: what was added and what was taken out.": "GitHub: Compare · Nenpòt de vèsyon kòt a kòt: sa ki te ajoute ak sa ki te retire.",
+"A version named for others, with everything made from it: an app for each device, and the kits to build them.": "Yon vèsyon ki gen non pou lòt moun, ak tout sa ki fèt avè l: yon aplikasyon pou chak aparèy, ak twous pou bati yo.",
+"A release is what you hand over: one version, ready for every device.": "Yon vèsyon pibliye se sa ou remèt: yon sèl vèsyon, pare pou chak aparèy.",
+"Releases, and their assets": "Releases, ak assets yo (fichye ki mache avè l)",
+"GitHub: Releases, and their assets": "GitHub: Releases, ak assets yo (fichye ki mache avè l)",
+"GitHub: Releases, and their assets · A version named for others, with everything made from it: an app for each device, and the kits to build them.": "GitHub: Releases, ak assets yo (fichye ki mache avè l) · Yon vèsyon ki gen non pou lòt moun, ak tout sa ki fèt avè l: yon aplikasyon pou chak aparèy, ak twous pou bati yo.",
+"Work tried on the side, apart from the main line, so the main line stays sound.": "Travay ou eseye sou kote, apa de liy prensipal la, pou liy prensipal la rete solid.",
+"You can try anything without risk; an idea joins the main line only when it is ready.": "Ou ka eseye nenpòt bagay san risk; yon lide antre nan liy prensipal la sèlman lè li pare.",
+"GitHub: Branches": "GitHub: Branches",
+"GitHub: Branches · Work tried on the side, apart from the main line, so the main line stays sound.": "GitHub: Branches · Travay ou eseye sou kote, apa de liy prensipal la, pou liy prensipal la rete solid.",
+"Things to fix or to add, each with its conversation, people, labels, milestone and date.": "Bagay pou ranje oswa ajoute, chak ak konvèsasyon li, moun li yo, etikèt li yo, etap li ak dat li.",
+"Every task is written down where the work is, and closed by the version that does it.": "Chak travay ekri kote travay la ye, epi vèsyon ki fè l la fèmen l.",
+"GitHub: Issues": "GitHub: Issues",
+"GitHub: Issues · Things to fix or to add, each with its conversation, people, labels, milestone and date.": "GitHub: Issues · Bagay pou ranje oswa ajoute, chak ak konvèsasyon li, moun li yo, etikèt li yo, etap li ak dat li.",
+"An idea asking to join the main line: its versions, its changes and its review.": "Yon lide k ap mande pou antre nan liy prensipal la: vèsyon li yo, chanjman li yo ak revizyon li.",
+"A second look before anything reaches the main line: by you, or by your own model.": "Yon dezyèm gade anvan anyen rive nan liy prensipal la: pa ou, oswa pa pwòp modèl ou.",
+"GitHub: Pull requests": "GitHub: Pull requests",
+"GitHub: Pull requests · An idea asking to join the main line: its versions, its changes and its review.": "GitHub: Pull requests · Yon lide k ap mande pou antre nan liy prensipal la: vèsyon li yo, chanjman li yo ak revizyon li.",
+"A board of the work: to do, in progress, done.": "Yon tablo travay la: pou fè, k ap fèt, fini.",
+"You see the whole of the work at once, and what comes next.": "Ou wè tout travay la an menm tan, ak sa k ap vini apre.",
+"GitHub: Projects": "GitHub: Projects",
+"GitHub: Projects · A board of the work: to do, in progress, done.": "GitHub: Projects · Yon tablo travay la: pou fè, k ap fèt, fini.",
+"The app's notes and guides, each page with its own history.": "Nòt ak gid aplikasyon an, chak paj ak pwòp istwa li.",
+"What you learn while building stays with the app.": "Sa ou aprann pandan w ap bati rete ak aplikasyon an.",
+"GitHub: Wiki": "GitHub: Wiki",
+"GitHub: Wiki · The app's notes and guides, each page with its own history.": "GitHub: Wiki · Nòt ak gid aplikasyon an, chak paj ak pwòp istwa li.",
+"Fabrica's checks on every version, and Safety: no secret left in the code, the parts used and their licences.": "Verifikasyon Fabrica sou chak vèsyon, ak Sekirite: okenn sekrè ki rete nan kòd la, pati yo itilize ak lisans yo.",
+"A fault is found when it is made, not when the app is in someone's hands.": "Yon erè jwenn lè li fèt, pa lè aplikasyon an deja nan men yon moun.",
+"Checks, code scanning and secret scanning": "Checks, code scanning ak secret scanning",
+"GitHub: Checks, code scanning and secret scanning": "GitHub: Checks, code scanning ak secret scanning",
+"GitHub: Checks, code scanning and secret scanning · Fabrica's checks on every version, and Safety: no secret left in the code, the parts used and their licences.": "GitHub: Checks, code scanning ak secret scanning · Verifikasyon Fabrica sou chak vèsyon, ak Sekirite: okenn sekrè ki rete nan kòd la, pati yo itilize ak lisans yo.",
+"The app's activity: versions kept, ideas, issues and releases over time.": "Aktivite aplikasyon an: vèsyon ki kenbe, lide, pwoblèm ak vèsyon pibliye avèk tan.",
+"You see how the work is going, across weeks.": "Ou wè kijan travay la ap mache, semèn apre semèn.",
+"GitHub: Insights": "GitHub: Insights",
+"GitHub: Insights · The app's activity: versions kept, ideas, issues and releases over time.": "GitHub: Insights · Aktivite aplikasyon an: vèsyon ki kenbe, lide, pwoblèm ak vèsyon pibliye avèk tan.",
+"The app's description, its labels, and the rules before the main line.": "Deskripsyon aplikasyon an, etikèt li yo, ak règ yo anvan liy prensipal la.",
+"Rules keep the main line sound: a review, or every check passed, before anything joins it.": "Règ yo kenbe liy prensipal la solid: yon revizyon, oswa tout verifikasyon yo pase, anvan anyen antre ladan l.",
+"Settings, and branch protection rules": "Settings, ak branch protection rules (règ pou pwoteje branch)",
+"GitHub: Settings, and branch protection rules": "GitHub: Settings, ak branch protection rules (règ pou pwoteje branch)",
+"GitHub: Settings, and branch protection rules · The app's description, its labels, and the rules before the main line.": "GitHub: Settings, ak branch protection rules (règ pou pwoteje branch) · Deskripsyon aplikasyon an, etikèt li yo, ak règ yo anvan liy prensipal la.",
+"Each time a workflow ran: on which machine, every job and step, its whole log, and the files it made.": "Chak fwa yon pwosesis travay te egzekite: sou ki òdinatè, chak travay ak chak etap, tout jounal li, ak fichye li te fè yo.",
+"Building and testing happen the same way each time, by themselves, and nothing of it is forgotten.": "Bati ak teste fèt menm jan chak fwa, poukont yo, epi anyen pa bliye.",
+"Actions: workflow runs": "Actions: workflow runs (egzekisyon)",
+"GitHub: Actions: workflow runs": "GitHub: Actions: workflow runs (egzekisyon)",
+"GitHub: Actions: workflow runs · Each time a workflow ran: on which machine, every job and step, its whole log, and the files it made.": "GitHub: Actions: workflow runs (egzekisyon) · Chak fwa yon pwosesis travay te egzekite: sou ki òdinatè, chak travay ak chak etap, tout jounal li, ak fichye li te fè yo.",
+"Recipes of steps a machine follows when something happens: a new version, a release tag, a time of day, or your press.": "Resèt etap yon òdinatè swiv lè yon bagay rive: yon nouvo vèsyon, yon etikèt vèsyon pibliye, yon lè nan jounen an, oswa lè ou peze.",
+"The same file runs here, on this computer, and on GitHub's machines, as written.": "Menm fichye a egzekite isit la, sou òdinatè sa a, ak sou machin GitHub yo, jan li ekri a.",
+"Actions: workflows": "Actions: workflows (pwosesis travay)",
+"GitHub: Actions: workflows": "GitHub: Actions: workflows (pwosesis travay)",
+"GitHub: Actions: workflows · Recipes of steps a machine follows when something happens: a new version, a release tag, a time of day, or your press.": "GitHub: Actions: workflows (pwosesis travay) · Resèt etap yon òdinatè swiv lè yon bagay rive: yon nouvo vèsyon, yon etikèt vèsyon pibliye, yon lè nan jounen an, oswa lè ou peze.",
+"The computers that run your workflows, and the tools each one has.": "Òdinatè ki egzekite pwosesis travay ou yo, ak zouti chak genyen.",
+"Your own computers build and test for you, with every log kept, and no minutes counted.": "Pwòp òdinatè ou yo bati epi teste pou ou, chak jounal kenbe, e pa gen minit ki konte.",
+"Runners: self-hosted, and GitHub-hosted": "Runners: self-hosted (pa w yo) ak GitHub-hosted (pa GitHub yo)",
+"GitHub: Runners: self-hosted, and GitHub-hosted": "GitHub: Runners: self-hosted (pa w yo) ak GitHub-hosted (pa GitHub yo)",
+"GitHub: Runners: self-hosted, and GitHub-hosted · The computers that run your workflows, and the tools each one has.": "GitHub: Runners: self-hosted (pa w yo) ak GitHub-hosted (pa GitHub yo) · Òdinatè ki egzekite pwosesis travay ou yo, ak zouti chak genyen.",
+"Learning mode": "Mòd aprantisaj",
+"Learning mode: on": "Mòd aprantisaj: limen",
+"Learning mode: point at any key in Fabrica to see its names on GitHub and in git.": "Mòd aprantisaj: mete kousè a sou nenpòt bouton nan Fabrica pou w wè non li sou GitHub ak nan git.",
+"This room's work is in the list below it.": "Travay chanm sa a nan lis ki anba l la.",
+"Fabrica's words, GitHub's and git's": "Mo Fabrica, mo GitHub ak mo git",
+"Fabrica's words are plain on purpose; this is what each is called on GitHub and in git, so you can read either.": "Mo Fabrica yo senp espre; men jan chak rele sou GitHub ak nan git, pou ou ka li youn oswa lòt.",
+"git, and what it means": "git, ak sa sa vle di",
+"A version": "Yon vèsyon",
+"An idea": "Yon lide",
+"The main idea": "Lide prensipal la",
+"A release": "Yon vèsyon pibliye",
+"A package": "Yon pake",
+"A run": "Yon egzekisyon",
+"A workflow": "Yon pwosesis travay",
+"A machine": "Yon òdinatè",
+"What a run made": "Sa yon egzekisyon fè",
+"Put back": "Remete",
+"A copy to work apart": "Yon kopi pou travay apa",
+"The rules before main": "Règ yo anvan main",
+"Safety": "Sekirite",
+"GitHub: the Code tab and your uncommitted changes": "GitHub: onglè Code a ak chanjman ou poko anrejistre yo",
+"GitHub: Commits, Compare and Releases": "GitHub: Commits, Compare ak Releases",
+"GitHub: Branches, Issues, Pull requests, Projects and the Wiki": "GitHub: Branches, Issues, Pull requests, Projects ak Wiki a",
+"GitHub: Actions": "GitHub: Actions",
+"GitHub: Checks, Insights and Settings": "GitHub: Checks, Insights ak Settings",
+"GitHub: status checks · Fabrica's own, on this device": "GitHub: status checks · pa Fabrica yo, sou aparèy sa a",
+"GitHub: a release's assets · an app for each device": "GitHub: assets yon release · yon aplikasyon pou chak aparèy",
+"git: clone, bundle · GitHub: download, fork": "git: clone, bundle · GitHub: download, fork",
+"GitHub: Copilot · here your own model, offline": "GitHub: Copilot · isit la, pwòp modèl ou, san entènèt",
+"GitHub: Run workflow (workflow_dispatch)": "GitHub: Run workflow (workflow_dispatch)",
+"GitHub: Re-run failed jobs": "GitHub: Re-run failed jobs",
+"GitHub: Re-run all jobs": "GitHub: Re-run all jobs",
+"your own model reads the log": "pwòp modèl ou li jounal la",
+"copies the app into Applications": "kopye aplikasyon an nan Applications",
+"opens its installer: for everyone on this PC or just for you": "louvri pwogram enstalasyon li: pou tout moun sou PC sa a oswa pou ou sèlman",
+"a release's assets, made here": "assets yon release, fèt isit la",
+"GitHub: New workflow": "GitHub: New workflow",
+"GitHub: Cancel workflow": "GitHub: Cancel workflow",
+"GitHub: Delete workflow run": "GitHub: Delete workflow run",
+"GitHub: View workflow file": "GitHub: View workflow file",
+"GitHub: upload a release asset": "GitHub: upload a release asset (mete yon asset)",
+"Open or closed": "Louvri oswa fèmen",
+"Search the issues": "Chèche nan pwoblèm yo",
+"Search: words, label:bug, #3": "Chèche: mo, label:bug, #3",
+"New issue": "Nouvo pwoblèm",
+"Show one label only": "Montre yon sèl etikèt",
+"Nothing open": "Anyen pa louvri",
+"Every issue is closed.": "Tout pwoblèm yo fèmen.",
+"No closed issue yet.": "Poko gen pwoblèm ki fèmen.",
+"No open issue matches.": "Pa gen pwoblèm louvri ki koresponn.",
+"No closed issue matches.": "Pa gen pwoblèm fèmen ki koresponn.",
+"No labels yet: make some in Settings.": "Poko gen etikèt: kreye kèk nan Reglaj.",
+"Something does not work": "Yon bagay pa mache",
+"Something new, or something better": "Yon bagay nouvo, oswa yon bagay ki pi bon",
+"The guide, the notes, the README": "Gid la, nòt yo, README a",
+"Something to find out": "Yon bagay pou chèche konnen",
+"A thought to try one day": "Yon panse pou eseye yon jou",
+"Its title": "Tit li",
+"What is it, in a few words?": "Kisa li ye, an kèk mo?",
+"What happened, or what you would like": "Sa k te pase, oswa sa ou ta renmen",
+"Its labels": "Etikèt li yo",
+"Open the issue": "Louvri pwoblèm nan",
+"A title first: what is it, in a few words?": "Yon tit anvan: kisa li ye, an kèk mo?",
+"A few words first.": "Kèk mo anvan.",
+"All issues": "Tout pwoblèm yo",
+"‹ All issues": "‹ Tout pwoblèm yo",
+"Edit the title": "Modifye tit la",
+"Labels": "Etikèt",
+"People": "Moun",
+"People:": "Moun:",
+"No one": "Pèsonn",
+"Milestone": "Etap",
+"Milestone:": "Etap:",
+"No milestone": "Pa gen etap",
+"opened it": "louvri l",
+"wrote": "ekri",
+"approved these changes": "apwouve chanjman sa yo",
+"asked for changes": "mande chanjman",
+"No words given.": "Pa gen tèks.",
+"Write or preview": "Ekri oswa gade davans",
+"A comment": "Yon kòmantè",
+"Write here. Markdown works: **bold**, _italic_, `code`, lists, links, tables, and #3 to point at an issue.": "Ekri isit la. Markdown mache: **gra**, _italik_, `kòd`, lis, lyen, tablo, ak #3 pou montre yon pwoblèm.",
+"Nothing to preview yet.": "Poko gen anyen pou gade davans.",
+"Reopen": "Relouvri",
+"Reopened": "Relouvri",
+"Comment": "Kòmante",
+"Close the issue": "Fèmen pwoblèm nan",
+"Close with comment": "Fèmen ak kòmantè a",
+"Delete this issue": "Efase pwoblèm sa a",
+"Delete it": "Efase l",
+"Its words, comments and labels go. Its number is not given again.": "Tèks li, kòmantè li yo ak etikèt li yo ale. Nimewo li p ap bay ankò.",
+"Press a label to give it, or to take it away.": "Peze yon etikèt pou bay li, oswa pou retire l.",
+"Mentioned in": "Mansyone nan",
+"0 comments": "0 kòmantè",
+"1 comment": "1 kòmantè",
+"Give it to": "Bay li a",
+"Someone else…": "Yon lòt moun…",
+"Their name, as you would call them. It is kept with this repository, on this computer.": "Non moun nan, jan ou ta di l. Li kenbe ak depo sa a, sou òdinatè sa a.",
+"Their name": "Non li",
+"Give it to them": "Bay li",
+"A name, and the day it is due if it has one. Its issues and pull requests are counted as they close.": "Yon non, ak jou li dwe fini si li genyen youn. Pwoblèm li yo ak demann fizyon li yo konte pandan y ap fèmen.",
+"Due (if it has a day)": "Dat limit (si genyen)",
+"The milestone's name": "Non etap la",
+"The day it is due": "Jou li dwe fini",
+"Opened again": "Relouvri",
+"Viewed": "Wè",
+"Viewed: fold this file away until it changes again": "Wè: pliye fichye sa a jiskaske li chanje ankò",
+"Marked as viewed: it folds away until it changes again.": "Make kòm wè: li pliye jiskaske li chanje ankò.",
+"Not viewed yet.": "Poko wè.",
+"A reply": "Yon repons",
+"Resolved: the thread folds away, kept with the pull request.": "Rezoud: fil la pliye, li kenbe ak demann fizyon an.",
+"Open again.": "Relouvri.",
+"(as it was)": "(jan li te ye a)",
+"The template": "Modèl la",
+"Start from a template": "Kòmanse ak yon modèl",
+"Its words take the place of what you wrote.": "Mo li yo pran plas sa ou te ekri a.",
+"Use the template": "Itilize modèl la",
+"Keep what I wrote": "Kenbe sa m te ekri a",
+"Search the pull requests": "Chèche nan demann fizyon yo",
+"New pull request": "Nouvo demann fizyon",
+"No pull requests yet": "Poko gen demann fizyon",
+"A pull request asks to bring one idea into another: its versions, its files changed line by line, and what you think of them, in one place. When it is right, merge it.": "Yon demann fizyon mande pou mete yon lide nan yon lòt: vèsyon li yo, fichye li chanje liy pa liy, ak sa ou panse de yo, nan yon sèl kote. Lè li bon, fizyone l.",
+"No pull request matches.": "Pa gen demann fizyon ki koresponn.",
+"Every pull request is merged or closed.": "Tout demann fizyon yo fizyone oswa fèmen.",
+"None is merged or closed yet.": "Poko gen youn ki fizyone oswa fèmen.",
+"Changes asked for": "Chanjman mande",
+"Changes asked for.": "Chanjman mande.",
+"All pull requests": "Tout demann fizyon yo",
+"‹ All pull requests": "‹ Tout demann fizyon yo",
+"A pull request needs two ideas": "Yon demann fizyon bezwen de lide",
+"Go to Ideas": "Ale nan Lide",
+"Looking for an idea with something to bring in…": "N ap chèche yon lide ki gen yon bagay pou mete…",
+"The idea to bring in": "Lide pou mete a",
+"The idea it goes into": "Lide kote l prale a",
+"Choose two different ideas.": "Chwazi de lide diferan.",
+"Looking at both ideas…": "N ap gade de lide yo…",
+"These two ideas share no version, so one cannot be brought into the other.": "De lide sa yo pa gen okenn vèsyon an komen, kidonk yonn pa ka antre nan lòt la.",
+"What it does, and why": "Sa li fè, ak poukisa",
+"What it changes, and why. “Fixes #3” here closes issue 3 when it is merged.": "Sa li chanje, ak poukisa. « Fixes #3 » isit la fèmen pwoblèm 3 lè yo fizyone l.",
+"Open the pull request": "Louvri demann fizyon an",
+"Parts of the pull request": "Pati demann fizyon an",
+"Files changed": "Fichye ki chanje",
+"Reading its versions…": "N ap li vèsyon li yo…",
+"No version to bring in.": "Pa gen vèsyon pou mete.",
+"The ideas this pull request named are no longer both here, so its files cannot be shown.": "De lide demann fizyon sa a te nonmen yo pa la tou de ankò, kidonk yo pa ka montre fichye li yo.",
+"A comment or a review": "Yon kòmantè oswa yon revizyon",
+"Comment kept.": "Kòmantè a kenbe.",
+"Ask for changes": "Mande chanjman",
+"Say what to change first.": "Di sa pou chanje anvan.",
+"Close the pull request": "Fèmen demann fizyon an",
+"Merged": "Fizyone",
+"Closed": "Fèmen",
+"Open Changes": "Louvri Chanjman",
+"Stop the merge": "Kanpe fizyon an",
+"Another merge is under way": "Gen yon lòt fizyon k ap fèt",
+"Finish it under Changes, or stop it, before merging this one.": "Fini l nan Chanjman, oswa kanpe l, anvan ou fizyone sa a.",
+"Nothing left to bring in": "Pa gen anyen ki rete pou mete",
+"Bring the idea back": "Remete lide a",
+"The merge was stopped": "Fizyon an te kanpe",
+"To do": "Pou fè",
+"In progress": "An kou",
+"Nothing to do yet.": "Poko gen anyen pou fè.",
+"Nothing in progress.": "Anyen pa an kou.",
+"Nothing done yet.": "Poko gen anyen ki fini.",
+"＋ Note": "＋ Nòt",
+"A note for the board": "Yon nòt pou tablo a",
+"Anything: a reminder, a step, a thought.": "Nenpòt bagay: yon rapèl, yon etap, yon panse.",
+"a few words first": "kèk mo anvan",
+"Add issues and pull requests": "Ajoute pwoblèm ak demann fizyon",
+"Add to the board": "Ajoute nan tablo a",
+"Choose what to add. Each one goes to To do, or to Done when it is closed.": "Chwazi sa pou ajoute. Chak va nan Pou fè, oswa nan Fini lè li fèmen.",
+"Every issue and pull request is on the board already.": "Tout pwoblèm ak tout demann fizyon deja sou tablo a.",
+"Add 0": "Ajoute 0",
+"Take it off the board": "Retire l sou tablo a",
+"Taken off the board.": "Retire sou tablo a.",
+"The note": "Nòt la",
+"a few words first, or take the note off the board": "kèk mo anvan, oswa retire nòt la sou tablo a",
+"Drag a card to move it, or choose it and press ← or →; Alt with ↑ or ↓ moves it up or down. A closed issue, and a pull request merged or closed, moves to Done by itself.": "Trennen yon kat pou deplase l, oswa chwazi l epi peze ← oswa →; Alt ak ↑ oswa ↓ fè l monte oswa desann. Yon pwoblèm ki fèmen, ak yon demann fizyon ki fizyone oswa ki fèmen, ale nan Fini pou kont yo.",
+"No wiki yet": "Poko gen wiki",
+"A wiki holds the longer words about an app: how it works, what is planned, notes for later. Its pages link to each other with [[Page name]]. It starts with its Home page.": "Yon wiki kenbe tèks ki pi long yo sou yon aplikasyon: kijan li mache, sa ki planifye, nòt pou pita. Paj li yo konekte youn ak lòt ak [[Non paj la]]. Li kòmanse ak paj Home li.",
+"Write the Home page": "Ekri paj Home la",
+"The wiki's pages": "Paj wiki a",
+"＋ New page": "＋ Nouvo paj",
+"This page is empty.": "Paj sa a vid.",
+"Delete this page": "Efase paj sa a",
+"The page and all its revisions go. Links to it then offer to write it again.": "Paj la ak tout revizyon li yo ale. Lè sa a, lyen ki mennen sou li yo ap pwopoze ekri l ankò.",
+"A new page": "Yon nouvo paj",
+"How it works, Plans, Notes…": "Kijan li mache, Plan, Nòt…",
+"Write the page. Markdown works, and [[Another page]] links to another page of the wiki.": "Ekri paj la. Markdown mache, epi [[Yon lòt paj]] mennen sou yon lòt paj nan wiki a.",
+"What changed, in a few words (kept in the page's history)": "Sa k chanje, an kèk mo (kenbe nan istwa paj la)",
+"What changed?": "Kisa k chanje?",
+"First version": "Premye vèsyon",
+"A name for the page first.": "Yon non pou paj la anvan.",
+"What this revision changed": "Sa revizyon sa a chanje",
+"The first revision": "Premye revizyon an",
+"Back to the page": "Retounen nan paj la",
+"Bring this revision back": "Remete revizyon sa a",
+"That revision is the page again; the history keeps every one.": "Revizyon sa a se paj la ankò; istwa a kenbe yo tout.",
+"Not written yet: press to write it": "Poko ekri: peze pou ekri l",
+"The lines that changed": "Liy ki chanje yo",
+"Search the code": "Chèche nan kòd la",
+"Search the code at this version": "Chèche nan kòd vèsyon sa a",
+"Match capitals exactly": "Respekte lèt majiskil yo",
+"Which idea, release or version": "Ki lide, vèsyon pibliye oswa vèsyon",
+"Where you are in the app": "Kote ou ye nan aplikasyon an",
+"Folders and files": "Dosye ak fichye",
+"up a folder": "yon dosye pi wo",
+"Reading the files…": "N ap li fichye yo…",
+"Reading the file…": "N ap li fichye a…",
+"Reading it…": "N ap li l…",
+"It could not be read.": "Yo pa t ka li l.",
+"Latest": "Dènye",
+"Download this version (zip)": "Telechaje vèsyon sa a (zip)",
+"Edit a file": "Modifye yon fichye",
+"How to look at this file": "Kijan pou gade fichye sa a",
+"Back to the search": "Retounen nan rechèch la",
+"Its History": "Istwa li",
+"Back to the folder": "Retounen nan dosye a",
+"It may have come later, or been taken away. Its History shows every version that held it.": "Petèt li te vini pita, oswa yo te retire l. Istwa li montre chak vèsyon ki te genyen l.",
+"Edit (on the idea you work on)": "Modifye (sou lide w ap travay la)",
+"You can edit the files of the idea you work on only": "Ou ka modifye fichye lide w ap travay la sèlman",
+"That did not work": "Sa pa t mache",
+"Find and replace…": "Chèche epi ranplase…",
+"Replace words in every file of the app, after seeing each change": "Ranplase mo nan chak fichye aplikasyon an, apre ou fin wè chak chanjman",
+"Show what would change": "Montre sa ki ta chanje",
+"Looking in every file…": "N ap gade nan chak fichye…",
+"Replace in the chosen files": "Ranplase nan fichye yo chwazi yo",
+"Undo the replacement": "Anile ranplasman an",
+"The replacement is undone.": "Ranplasman an anile.",
+"Put back this part if you do not want it; it returns to the version kept.": "Remete pati sa a si ou pa vle l; li tounen jan li te ye nan vèsyon yo kenbe a.",
+"Put this part back": "Remete pati sa a",
+"this copy of Fabrica cannot read changes part by part": "kopi Fabrica sa a pa ka li chanjman pati pa pati",
+"Nothing yet (the start)": "Anyen ankò (kòmansman an)",
+"Before": "Anvan",
+"⇄ Swap": "⇄ Chanje kote",
+"Swap the two sides": "Chanje de bò yo",
+"“The start” can only be the first side.": "« Kòmansman an » ka sèlman premye bò a.",
+"The same on both sides": "Menm bagay la sou de bò yo",
+"Choose two different versions.": "Chwazi de vèsyon diferan.",
+"These are the same version": "Se menm vèsyon an",
+"Nothing differs.": "Pa gen anyen ki diferan.",
+"No file differs": "Pa gen fichye ki diferan",
+"The versions between them changed nothing that is still different.": "Vèsyon ki ant yo pa chanje anyen ki toujou diferan.",
+"1 file changed": "1 fichye chanje",
+"The versions between them": "Vèsyon ki ant yo",
+"Every file changed": "Chak fichye ki chanje",
+"Compare this version with the one before it": "Konpare vèsyon sa a ak sa ki te anvan l",
+"added": "ajoute",
+"taken away": "retire",
+"working here": "w ap travay la a",
+"An idea of yours. main is not touched until you bring it in.": "Yon lide pa w. Yo pa touche main jiskaske ou mete l ladan l.",
+"Work on this": "Travay sou sa a",
+"Bring it into main": "Mete l nan main",
+"Brought into main: no two changes crossed. Next: test it.": "Li antre nan main: okenn de chanjman pa kwaze. Apre sa: teste l.",
+"Both versions are in some file(s): open them in Code, keep one of each, then keep this version.": "De vèsyon yo nan kèk fichye: louvri yo nan Kòd, kenbe youn nan chak, epi kenbe vèsyon sa a.",
+"Take it away": "Retire l",
+"Ideas come after the first version": "Lide yo vini apre premye vèsyon an",
+"Keep a first version; then any idea can branch from it, and main stays as it is until you bring the idea in.": "Kenbe yon premye vèsyon; apre sa nenpòt lide ka soti ladan l, epi main rete jan li ye jiskaske ou mete lide a ladan l.",
+"＋ New idea from here": "＋ Nouvo lide apati isit la",
+"Open it in Code": "Louvri l nan Kòd",
+"No releases yet": "Poko gen vèsyon pibliye",
+"Keep a first version, test it, and make its packages: they are kept here with the version they came from, one row for each device.": "Kenbe yon premye vèsyon, teste l, epi kreye pakè li yo: yo kenbe isit la ak vèsyon yo soti a, yon liy pou chak aparèy.",
+"Reading the releases…": "N ap li vèsyon pibliye yo…",
+"Make the missing ones": "Kreye sa ki manke yo",
+"Mark the version kept now as a release": "Make vèsyon yo kenbe kounye a kòm vèsyon pibliye",
+"Mark a release": "Make yon vèsyon pibliye",
+"A name for this version, as a release: v1, 6.0, autumn.": "Yon non pou vèsyon sa a, kòm vèsyon pibliye: v1, 6.0, otòn.",
+"Runs happen in Ingenium's Mac and Windows apps: this copy of Ingenium cannot start programs on this device.": "Egzekisyon yo fèt nan aplikasyon Mac ak Windows Ingenium yo: kopi Ingenium sa a pa ka lanse pwogram sou aparèy sa a.",
+"Runs happen in Ingenium's Mac and Windows apps: this copy of Ingenium cannot start programs on this device. Pair one of your computers under Machines, Add a machine, and this device sends its runs there. Your workflows are under Workflows, to read here.": "Egzekisyon yo fèt nan aplikasyon Mac ak Windows Ingenium yo: kopi Ingenium sa a pa ka lanse pwogram sou aparèy sa a. Asosye youn nan òdinatè ou yo nan Òdinatè, Ajoute yon òdinatè, epi aparèy sa a ap voye egzekisyon li yo la. Pwosesis travay ou yo nan Pwosesis travay, pou li isit la.",
+"Runs happen in Ingenium's Mac and Windows apps: this copy of Ingenium cannot start programs on this device. It sends its runs to your computers below.": "Egzekisyon yo fèt nan aplikasyon Mac ak Windows Ingenium yo: kopi Ingenium sa a pa ka lanse pwogram sou aparèy sa a. Li voye egzekisyon li yo bay òdinatè ou yo ki anba a.",
+"Runs happen in Ingenium's Mac and Windows apps: this copy of Ingenium cannot start programs on this device. Pair one of your computers (Add a machine, below), and this device sends its runs there.": "Egzekisyon yo fèt nan aplikasyon Mac ak Windows Ingenium yo: kopi Ingenium sa a pa ka lanse pwogram sou aparèy sa a. Asosye youn nan òdinatè ou yo (Ajoute yon òdinatè, anba a), epi aparèy sa a ap voye egzekisyon li yo la.",
+"Runs happen on a computer": "Egzekisyon yo fèt sou yon òdinatè",
+"No workflows yet": "Poko gen pwosesis travay",
+"Keep a first version of the app; then a workflow can run on it.": "Kenbe yon premye vèsyon aplikasyon an; apre sa yon pwosesis travay ka egzekite sou li.",
+"This device runs no workflows itself": "Aparèy sa a pa egzekite okenn pwosesis travay li menm",
+"Not paired yet": "Poko asosye",
+"GitHub's machines": "Òdinatè GitHub yo",
+"Only on GitHub's machines": "Sèlman sou òdinatè GitHub yo",
+"In a coming release: GitHub's macOS, Windows and Linux machines, with your sign-in": "Nan yon pwochen vèsyon: òdinatè macOS, Windows ak Linux GitHub yo, ak koneksyon ou",
+"Coming next": "Ap vini talè",
+"The version to check": "Vèsyon pou verifye a",
+"Run the checks": "Lanse verifikasyon yo",
+"Run them on every version kept": "Lanse yo sou chak vèsyon yo kenbe",
+"No runs yet": "Poko gen egzekisyon",
+"Rules before main": "Règ anvan main",
+"Only through a pull request": "Sèlman pa yon demann fizyon",
+"no version goes straight into main": "pa gen vèsyon ki antre dirèkteman nan main",
+"Your review first": "Revizyon ou an premye",
+"main waits for an approval": "main ap tann yon apwobasyon",
+"The checks pass first": "Verifikasyon yo pase an premye",
+"Fabrica's checks, on the pull request's newest version": "Verifikasyon Fabrica yo, sou vèsyon ki pi nouvo nan demann fizyon an",
+"Kept versions stay as they are": "Vèsyon yo kenbe yo rete jan yo ye",
+"no rewriting of main's history": "pa gen reekri istwa main",
+"Reading the newest versions…": "N ap li vèsyon ki pi nouvo yo…",
+"its files, the parts it uses, its large files": "fichye li yo, pati li itilize yo, gwo fichye li yo",
+"Read it again": "Li l ankò",
+"No secrets left in the code": "Pa gen sekrè ki rete nan kòd la",
+"A secret stays in the history even when taken out of the newest version: make a new key where the old one was made, and stop the old one there.": "Yon sekrè rete nan istwa a menm lè yo retire l nan vèsyon ki pi nouvo a: kreye yon nouvo kle kote yo te kreye ansyen an, epi kanpe ansyen an la.",
+"an AWS access key": "yon kle aksè AWS",
+"a GitHub token": "yon jeton GitHub",
+"a Slack token": "yon jeton Slack",
+"a Google API key": "yon kle API Google",
+"a Stripe live key": "yon kle Stripe pou pwodiksyon",
+"an Anthropic key": "yon kle Anthropic",
+"an OpenAI key": "yon kle OpenAI",
+"a Hugging Face token": "yon jeton Hugging Face",
+"a private key": "yon kle prive",
+"a password or key in an environment file": "yon modpas oswa yon kle nan yon fichye anviwònman",
+"no part made by others kept in it": "pa gen pati lòt moun fè ki kenbe ladan l",
+"no licence of its own": "pa gen pwòp lisans li",
+"no part made by others kept in it; no licence of its own": "pa gen pati lòt moun fè ki kenbe ladan l; pa gen pwòp lisans li",
+"The parts it uses, and their licences": "Pati li itilize yo, ak lisans yo",
+"Large files kept whole": "Gwo fichye kenbe antye",
+"no file over 48 MB in this version": "pa gen fichye ki depase 48 MB nan vèsyon sa a",
+"It could not be read": "Yo pa t ka li l",
+"the drive is not connected": "disk la pa konekte",
+"While you were away": "Pandan ou pa t la",
+"Nothing new since you looked": "Pa gen anyen nouvo depi ou te gade",
+"Reading its pages, scripts and styles…": "N ap li paj li yo, script li yo ak stil li yo…",
+"Offline and in-house": "San entènèt epi fèt nan kay",
+"It would not work fully with no connection. Keep these files inside the app instead.": "Li pa t ap mache nèt san koneksyon. Kenbe fichye sa yo anndan aplikasyon an pito.",
+"What this version would load or call from outside itself, read on this computer.": "Sa vèsyon sa a ta chaje oswa rele andeyò li menm, li sou òdinatè sa a.",
+"Keep the notes": "Kenbe nòt yo",
+"Draft with my model": "Ekri bouyon an ak modèl mwen",
+"Draft them in Ask your model, Release notes, then paste them here.": "Ekri yo nan Mande modèl ou, Nòt vèsyon, epi kole yo isit la.",
+"No insights yet": "Poko gen analiz",
+"Keep a first version, and what the app holds and how it grows shows here.": "Kenbe yon premye vèsyon, epi sa aplikasyon an genyen ak kijan li grandi ap parèt isit la.",
+"Counting…": "N ap konte…",
+"versions kept": "vèsyon yo kenbe",
+"idea": "lide",
+"ideas": "lide",
+"release": "vèsyon pibliye",
+"releases": "vèsyon pibliye",
+"files now": "fichye kounye a",
+"1 closed issues": "1 pwoblèm fèmen",
+"run of the checks": "egzekisyon verifikasyon yo",
+"runs of the checks": "egzekisyon verifikasyon yo",
+"Versions kept each week": "Vèsyon yo kenbe chak semèn",
+"the last 16 weeks": "16 dènye semèn yo",
+"Show as bars": "Montre an ba",
+"Show as a table": "Montre an tablo",
+"The week of": "Semèn",
+"Contributors": "Kontribitè",
+"Languages": "Langaj",
+"No text files to count.": "Pa gen fichye tèks pou konte.",
+"Lines added and taken away": "Liy ajoute ak liy retire",
+"Counted when you ask: each of the last 20 versions is read against the one before it.": "Konte lè ou mande: yo li chak nan 20 dènye vèsyon yo konpare ak sa ki te anvan l.",
+"Count the lines": "Konte liy yo",
+"Reading the last 20 versions, line by line…": "N ap li 20 dènye vèsyon yo, liy pa liy…",
+"Its description": "Deskripsyon li",
+"What it is, in one line": "Kisa li ye, nan yon liy",
+"Its website": "Sit entènèt li",
+"Where it lives on the web, if anywhere.": "Kote li ye sou entènèt la, si li genyen.",
+"Its topics": "Sijè li yo",
+"Words to find it by, separated by commas.": "Mo pou jwenn li, separe ak vigil.",
+"A website begins with https://": "Yon sit entènèt kòmanse ak https://",
+"A star": "Yon zetwal",
+"A starred app stands first in Your apps.": "Yon aplikasyon ki gen zetwal vini an premye nan Aplikasyon ou yo.",
+"☆ Star": "☆ Zetwal",
+"★ Starred": "★ Ak zetwal",
+"The star is taken away.": "Zetwal la retire.",
+"Where pull requests go by default, and where a version that says “fixes #3” closes issue 3.": "Kote demann fizyon yo ale pa defo, epi kote yon vèsyon ki di « fixes #3 » fèmen pwoblèm 3.",
+"The label's name": "Non etikèt la",
+"What it means": "Sa sa vle di",
+"The colour of bug": "Koulè bug",
+"What bug means": "Sa bug vle di",
+"The colour of enhancement": "Koulè enhancement",
+"What enhancement means": "Sa enhancement vle di",
+"The colour of documentation": "Koulè documentation",
+"What documentation means": "Sa documentation vle di",
+"The colour of question": "Koulè question",
+"What question means": "Sa question vle di",
+"The colour of idea": "Koulè idea",
+"What idea means": "Sa idea vle di",
+"It is taken off every issue that has it.": "Yo retire l sou chak pwoblèm ki genyen l.",
+"＋ New label": "＋ Nouvo etikèt",
+"A new label": "Yon nouvo etikèt",
+"Its name: urgent, design, later…": "Non li: ijan, desen, pita…",
+"Put back the first five": "Remete senk premye yo",
+"A new app with this one's whole history: every version, idea and release, to take in another direction. This app is not touched. Changes not kept yet stay here.": "Yon nouvo aplikasyon ak tout istwa sa a: chak vèsyon, lide ak vèsyon pibliye, pou mennen l nan yon lòt direksyon. Yo pa touche aplikasyon sa a. Chanjman yo poko kenbe yo rete isit la.",
+"Keep a first version first.": "Kenbe yon premye vèsyon anvan.",
+"The new app's name.": "Non nouvo aplikasyon an.",
+"Use as a template": "Itilize kòm modèl",
+"A new app that starts from this one's files as they are in the version kept now, with a fresh history of its own.": "Yon nouvo aplikasyon ki kòmanse ak fichye sa a jan yo ye nan vèsyon yo kenbe kounye a, ak yon istwa tou nèf pa l.",
+"Issues and pages, in one file": "Pwoblèm ak paj, nan yon sèl fichye",
+"The issues, pull requests, wiki, board, runs and labels of every app in Fabrica, in one file to keep, or to bring to another device. The apps themselves are saved apart, as A folder for git under Test and ship; on another device each app's notes find it by its name.": "Pwoblèm, demann fizyon, wiki, tablo, egzekisyon ak etikèt chak aplikasyon nan Fabrica, nan yon sèl fichye pou kenbe, oswa pou pote sou yon lòt aparèy. Aplikasyon yo menm anrejistre apa, kòm Yon dosye pou git nan Teste epi livre; sou yon lòt aparèy nòt chak aplikasyon jwenn li pa non li.",
+"Save a copy": "Anrejistre yon kopi",
+"Bring a copy back": "Remete yon kopi",
+"A copy of Fabrica's issues and pages to bring back": "Yon kopi pwoblèm ak paj Fabrica pou remete",
+"that is not a backup of Fabrica's issues and pages": "sa a se pa yon sovgad pwoblèm ak paj Fabrica",
+"It holds the notes of 1 app. For each of them, what the copy holds takes the place of what is here now. Apps the copy does not name are not touched.": "Li genyen nòt 1 aplikasyon. Pou chak, sa kopi a genyen pran plas sa ki la kounye a. Yo pa touche aplikasyon kopi a pa nonmen yo.",
+"Bring them back": "Remete yo",
+"To rename this app, or to remove it from Fabrica, use ⋯ beside its name above.": "Pou chanje non aplikasyon sa a, oswa pou retire l nan Fabrica, itilize ⋯ bò kote non li anlè a.",
+"After a first version": "Apre yon premye vèsyon",
+"After its test": "Apre tès li",
+"Made": "Kreye",
+"Signed": "Siyen",
+"Scrambled": "Melanje",
+"Chosen: made with the others you chose. Press to leave it out.": "Chwazi: y ap kreye l ak lòt ou te chwazi yo. Peze pou kite l deyò.",
+"Make and save": "Kreye epi anrejistre",
+"Make and save again": "Kreye epi anrejistre ankò",
+"Choose a way": "Chwazi yon fason",
+"signed with this device's key": "siyen ak kle aparèy sa a",
+"signed with this device's key and with your owner key": "siyen ak kle aparèy sa a epi ak kle pwopriyetè ou",
+"signed with a key you brought in": "siyen ak yon kle ou te mete",
+"signed with a key you brought in and with your owner key": "siyen ak yon kle ou te mete epi ak kle pwopriyetè ou",
+"its code scrambled": "kòd li melanje",
+"Package details": "Detay pakè a",
+"Check a package": "Verifye yon pakè",
+"📦 Download as an app…": "📦 Telechaje kòm aplikasyon…",
+"A folder for git": "Yon dosye pou git",
+"Its files with their whole history (.git inside), zipped: any git opens it": "Fichye li yo ak tout istwa yo (.git anndan), konprese: nenpòt git louvri l",
+"The whole history in one file": "Tout istwa a nan yon sèl fichye",
+"A git bundle: one file to keep, or to clone anywhere": "Yon git bundle: yon sèl fichye pou kenbe, oswa pou klone nenpòt kote",
+"A zip of its files": "Yon zip fichye li yo",
+"Its files as they are, in one zip": "Fichye li yo jan yo ye, nan yon sèl zip",
+"GitHub, only when you choose": "GitHub, sèlman lè ou chwazi",
+"A copy there, when you want one. Nothing leaves this device until you send it yourself.": "Yon kopi la, lè ou vle youn. Anyen pa kite aparèy sa a jiskaske ou voye l ou menm.",
+"Off. Everything works without it.": "Dezaktive. Tout bagay mache san li.",
+"Testing…": "N ap teste…",
+"Passed": "Pase",
+"Faults found": "Yo jwenn pwoblèm",
+"No page found": "Pa jwenn okenn paj",
+"Nothing to test yet": "Poko gen anyen pou teste",
+"Keep first, then test": "Kenbe anvan, epi teste",
+"Test it again": "Teste l ankò",
+"Fabrica's tree of versions now asks your device for its power-saving graphics chip when it draws its diamonds and glass beads, as every other 3D drawing in Ingenium already does. They look just as before. On a computer with two graphics chips, this can let the larger chip rest, for less heat, quieter fans and a longer battery.": "Pyebwa vèsyon Fabrica a mande aparèy ou a chip grafik li ki ekonomize enèji kounye a lè l ap desinen dyaman li yo ak ti boul an vè li yo, jan tout lòt desen 3D nan Ingenium deja fè l. Yo parèt menm jan ak anvan. Sou yon òdinatè ki gen de chip grafik, sa ka kite pi gwo chip la repoze, pou mwens chalè, vantilatè ki fè mwens bri ak yon batri ki dire pi lontan.",
+"Most of Fabrica now reads in your language. This covers its map and lessons, its glossary and the captions of its learning mode. It also covers the Plans room, with its issues, pull requests, board and wiki, and the other rooms, from Code and Compare to Releases, Runs, Checks and Settings. Where a lesson names a part of GitHub, that part keeps the name GitHub gives it.": "Pi fò nan Fabrica li nan lang ou kounye a. Sa gen ladan kat li ak leson li yo, glosè li ak ti tèks mòd aprantisaj li yo. Sa gen ladan tou chanm Plan an, ak pwoblèm li yo, demann fizyon li yo, tablo li ak wiki li, ansanm ak lòt chanm yo, depi Kòd ak Konpare rive nan Vèsyon yo, Egzekisyon, Verifikasyon ak Reglaj. Lè yon leson nonmen yon pati nan GitHub, pati sa a kenbe non GitHub ba li a.",
+"A folder's GitHub card and Scriba's list of languages in Settings now read in your language.": "Kat GitHub yon dosye ak lis lang Scriba nan Reglaj li nan lang ou kounye a.",
+"Your app library carries Phaistos 3.95, whose Settings has a new card, Your pages, ready for the day Vesta, Memoria, Ingenia and Adamas are sold (nothing is sold yet), and Clavis 217, whose language list offers English (UK) and English (US), and whose volume cards on Home wear the aubergine of its Night panels by Night.": "Bibliyotèk aplikasyon ou gen Phaistos 3.95 ladan l, ak Reglaj li ki gen yon nouvo kat, Paj ou yo, ki pare pou jou yo va vann Vesta, Memoria, Ingenia ak Adamas (yo poko vann anyen), ansanm ak Clavis 217, ak lis lang li ki ofri English (UK) ak English (US), epi kat volim li yo sou Akèy ki mete koulè obèjin panno lannwit li yo lannwit.",
+"In the browser, a site typed by its name alone now opens even when it has no secure address. The secure address is tried first. If it cannot be reached, the plain address is opened once, and the address bar marks it as not secure.": "Nan navigatè a, yon sit ou tape ak non li sèlman louvri kounye a menm lè li pa gen adrès ki sekirize. Yo eseye adrès sekirize a anvan. Si li pa ka jwenn, yo louvri adrès senp lan yon sèl fwa, epi ba adrès la make li pa sekirize.",
+"Tabs from last time now come back asleep, each with its name and logo. A tab's page opens only when you show it, so reopening many tabs no longer slows the browser down.": "Onglè ki te louvri dènye fwa yo tounen kounye a ap dòmi, chak ak non li ak logo li. Paj yon onglè louvri sèlman lè ou montre li, konsa reouvri anpil onglè pa ralanti navigatè a ankò.",
+"The sky and the day": "Syèl la ak jounen an",
+"Sunny": "Solèy",
+"Windy": "Van",
+"Gloomy": "Tan gri",
+"Rainy": "Lapli",
+"Stormy": "Loraj",
+"Hot": "Chalè",
+"Bright": "Klere",
+"Cosy": "Dous",
+"Your own look": "Pwòp aparans ou",
+"Sets Day, with full motion": "Mete Jou, ak tout mouvman",
+"Sets Day, with calm motion": "Mete Jou, ak mouvman kalm",
+"Sets Night, with full motion": "Mete Lannwit, ak tout mouvman",
+"Sets Night, with calm motion": "Mete Lannwit, ak mouvman kalm",
+"Sets full motion": "Mete tout mouvman",
+"Sets calm motion": "Mete mouvman kalm",
+"Spring": "Prentan",
+"Summer": "Ete",
+"Autumn": "Otòn",
+"Research": "Rechèch",
+"Reading": "Lekti",
+"Recovery": "Repo",
+"Deadline": "Dat limit",
+"The time. Press it for the sky and the day.": "Lè a. Peze l pou syèl la ak jounen an.",
+"The time, and your focus timer. Press it for the sky and the day.": "Lè a, ak minitè konsantrasyon ou. Peze l pou syèl la ak jounen an.",
+"The time of day. Press it for the sky and the day.": "Lè li ye nan jounen an. Peze l pou syèl la ak jounen an.",
+"No sky": "Pa gen syèl",
+"No sky: Ingenium keeps the look you set in Settings": "Pa gen syèl: Ingenium kenbe aparans ou regle nan Reglaj",
+"Remove this sky": "Retire syèl sa a",
+"Delete this sky": "Efase syèl sa a",
+"The sky": "Syèl la",
+"Press a sky to wear it, and press it again to let it go. Its × or a right click removes it from the list.": "Peze yon syèl pou mete l, epi peze l ankò pou kite l. × li a oswa yon klik dwat retire l nan lis la.",
+"Restore removed skies": "Remete syèl ou te retire yo",
+"Your own sky": "Pwòp syèl pa w",
+"Your own sky (mist, snow…)": "Pwòp syèl pa w (bwouya, nèj…)",
+"Name your own sky": "Bay pwòp syèl ou yon non",
+"Its mood": "Atitid li",
+"Calm slows the motion. Bright is Day. Dark is Night and calm. Cosy is Night.": "Kalm ralanti mouvman an. Klere se Jou. Fènwa se Lannwit ak kalm. Dous se Lannwit.",
+"The season and the place": "Sezon an ak kote a",
+"The season": "Sezon an",
+"Chosen by you. Auto would follow the month and the hemisphere.": "Se ou ki chwazi l. Oto ta swiv mwa a ak emisfè a.",
+"Auto follows the month and the hemisphere.": "Oto swiv mwa a ak emisfè a.",
+"Now:": "Kounye a:",
+"The country": "Peyi a",
+"Choose…": "Chwazi…",
+"The hemisphere": "Emisfè a",
+"Northern": "Nò",
+"Southern": "Sid",
+"The country sets the hemisphere, and the hemisphere turns the Auto season.": "Peyi a fikse emisfè a, epi emisfè a regle sezon Oto a.",
+"Keep the time in this country": "Pran lè peyi sa a",
+"The time zone": "Fizo orè a",
+"Often chosen": "Sa moun chwazi souvan",
+"Every time zone": "Tout fizo orè yo",
+"The time in the top bar keeps this zone.": "Lè ki nan ba anlè a swiv fizo sa a.",
+"The shape of today": "Fòm jounen an",
+"The line that greets you today. It lasts until midnight.": "Liy ki salye w jodi a. Li dire jiska minwi.",
+"Your own line for each shape of day": "Pwòp liy pa w pou chak fòm jounen",
+"Leave a line blank to keep the original.": "Kite yon liy vid pou kenbe orijinal la.",
+"The sky sets Day or Night and the motion": "Syèl la regle Jou oswa Lannwit ak mouvman an",
+"Letting the sky go gives back the look you had. A sky never changes the motion while Motion is Minimal, and a look you choose yourself is kept.": "Lè ou kite syèl la, aparans ou te genyen an tounen. Yon syèl pa janm chanje mouvman an lè Mouvman an Minimal, epi aparans ou chwazi tèt ou rete.",
+"Your quiet room is ready": "Chanm trankil ou pare",
+"Questions lead the way today": "Jodi a, se kesyon yo ki montre chemen an",
+"Today is for close reading and good notes": "Jodi a se pou li ak atansyon epi pran nòt ki byen fèt",
+"Today asks for a gentle pace": "Jodi a mande pou ou ale dousman",
+"One piece of work comes first today": "Jodi a, yon sèl travay pase anvan tout bagay",
+"in clear light": "nan yon limyè klè",
+"while the wind blows": "pandan van an ap soufle",
+"under grey skies": "anba yon syèl gri",
+"while the rain falls": "pandan lapli ap tonbe",
+"while the storm passes": "pandan loraj la ap pase",
+"in the warmth of the day": "nan chalè jounen an",
+"under the stars": "anba zetwal yo",
+"Winter, and the days are short. Good hours for careful, unhurried work.": "Se ivè, jou yo kout. Bon lè pou yon travay ki fèt ak swen, san prese.",
+"Clear winter light today. Just right for thinking through the hardest part.": "Yon limyè ivè klè jodi a. Li jis sa ki fò pou reflechi sou pati ki pi difisil la.",
+"A cold wind is blowing. Stay warm, and take one question at a time.": "Yon van frèt ap soufle. Rete cho, epi pran kesyon yo youn apre lòt.",
+"Low winter cloud. Small, steady steps will add up.": "Nyaj ivè yo ba. Ti pa regilye yo ap fini pa fè anpil.",
+"Cold rain outside. A good day to finish what you started.": "Yon lapli frèt deyò a. Yon bon jou pou fini sa ou te kòmanse.",
+"Wild winter weather outside. In here, the work goes on quietly.": "Move tan ivè deyò a. Isit la, travay la kontinye san bri.",
+"Warm air in the middle of winter. Step out for a moment, then return to the work.": "Yon lè cho nan mitan ivè a. Soti yon ti moman, epi tounen nan travay la.",
+"Night falls early in winter. A quiet room, and time to think.": "Lannwit tonbe bonè an ivè. Yon chanm trankil, ak tan pou reflechi.",
+"Spring, and the days grow longer. A fine season for new projects.": "Prentan, jou yo ap vin pi long. Yon bèl sezon pou nouvo pwojè.",
+"Spring sunshine today. Begin with the question you have been putting off.": "Solèy prentan jodi a. Kòmanse ak kesyon ou t ap remete pou pita a.",
+"A fresh spring wind. Let the ideas come, and note them before they go.": "Yon van prentan fre. Kite lide yo vini, epi ekri yo anvan yo ale.",
+"Cloud over the new leaves. Even a grey day moves the work forward.": "Nyaj sou fèy nèf yo. Menm yon jou gri fè travay la avanse.",
+"Rain on a spring day. Patient, careful work suits it.": "Lapli yon jou prentan. Yon travay ki fèt ak pasyans ak swen mache byen avè l.",
+"Thunder in the spring air. Keep to one task while it passes.": "Tonnè nan lè prentan an. Rete sou yon sèl travay pandan l ap pase.",
+"Early warmth this spring. Open a window, and make a clear plan.": "Yon chalè bonè prentan sa a. Louvri yon fenèt, epi fè yon plan ki klè.",
+"A calm spring night. Everything is still, and the mind is clear.": "Yon nwit prentan kalm. Tout bagay trankil, epi lespri a klè.",
+"Summer, and the days are at their longest. Make room for the work that matters most.": "Ete, jou yo pi long pase nenpòt lè. Fè plas pou travay ki pi enpòtan an.",
+"Summer sun, high and bright. Start early, and keep the afternoon free.": "Solèy ete a wo e li klere. Kòmanse bonè, epi kite apremidi a lib.",
+"A warm breeze today. Clear the desk, and the mind will follow.": "Yon ti briz cho jodi a. Ranje biwo a, epi lespri a ap swiv.",
+"Grey skies in summer. Cool, even light for steady work.": "Syèl gri an ete. Yon limyè fre e egal pou yon travay ki fèt regilyèman.",
+"A summer shower. Reason enough to stay with the task a little longer.": "Yon ti lapli ete. Se yon rezon ase pou rete sou travay la yon ti tan ankò.",
+"Thunder on a summer day. It will pass. Keep to the task in hand.": "Tonnè yon jou ete. L ap pase. Rete sou travay ou gen nan men w lan.",
+"The full heat of summer. Slow down, and keep the work light until it cools.": "Gwo chalè ete a. Ralanti, epi kenbe travay la lejè jiskaske li fè fre.",
+"A warm summer night. The day’s heat is gone, and the mind can settle.": "Yon nwit ete cho. Chalè jounen an ale, epi lespri a ka poze.",
+"Autumn, and the working year begins again. Time to plan the months ahead.": "Otòn, ane travay la rekòmanse. Lè a rive pou planifye mwa k ap vini yo.",
+"Crisp autumn sunshine. Clear light for clear thinking.": "Yon solèy otòn ki fre. Yon limyè klè pou yon panse klè.",
+"Wind through the autumn trees. Let go of what you do not need, and keep what you do.": "Van nan pyebwa otòn yo. Kite sa ou pa bezwen ale, epi kenbe sa ou bezwen.",
+"Grey autumn skies. Tidy your notes, and plan the week ahead.": "Syèl gri otòn. Ranje nòt ou yo, epi planifye semèn k ap vini an.",
+"Rain through the autumn day. Read, take notes, and let the ideas settle.": "Lapli pandan tout jounen otòn lan. Li, pran nòt, epi kite lide yo poze.",
+"An autumn gale is blowing. Close the window and settle into the work.": "Yon gwo van otòn ap soufle. Fèmen fenèt la epi enstale w nan travay la.",
+"A warm day in autumn. Enjoy it while it lasts, then back to the work.": "Yon jou cho an otòn. Pwofite l pandan l la, epi tounen nan travay la.",
+"Dark comes early in autumn. Quiet hours for deep work.": "Fènwa rive bonè an otòn. Lè trankil pou yon travay ki fon.",
+"Pressing the time in the top bar now opens the sky and the day instead of Vesta, and Vesta is one key inside it. Each sky has its own colours by Day and by Night, and every key rises and leans under the pointer. A sky you wear can set Day or Night and the motion. You can add skies of your own, and choose the season, the place and the shape of today. The lines that greet you there are Ingenium's own.": "Kounye a, si ou peze lè a nan ba anlè a, li louvri syèl la ak jounen an olye Vesta, epi Vesta se yon bouton ladan l. Chak syèl gen pwòp koulè pa l, lajounen kou lannwit, epi chak bouton leve epi panche anba kousè a. Yon syèl ou mete ka regle Jou oswa Lannwit ak mouvman an. Ou ka ajoute pwòp syèl pa w, epi chwazi sezon an, kote a ak fòm jounen an. Liy ki akeyi w yo se pwòp liy Ingenium.",
+"Your app library carries Carpe Diem 1120, whose introduction door is refined: its top bar sits on the door's frame, the shapes of the day are light blue again, and its books lift whole.": "Bibliyotèk aplikasyon ou gen Carpe Diem 1120 ladan l, ak yon pòt antre ki pi fin: ba anlè li chita sou ankadreman pòt la, fòm jounen yo ble klè ankò, epi liv li yo leve tout ansanm.",
+"Add-ons": "Ekstansyon",
+"Comes later": "Ap vini pita",
+"With the computer app": "Avèk app òdinatè a",
+"Coming…": "Ap vini…",
+"Made by Blender's community": "Fèt pa kominote Blender a",
+"Made by Blender’s community": "Fèt pa kominote Blender a",
+"It comes only from extensions.blender.org, Blender's own platform; any other address is refused.": "Li sèlman soti nan extensions.blender.org, platfòm Blender li menm; nenpòt lòt adrès refize.",
+"Its makers, as Blender's platform names them.": "Moun ki fè l yo, jan platfòm Blender a nonmen yo.",
+"In the Blender kept here": "Nan Blender ki kenbe isit la",
+"Where to find it": "Ki kote pou jwenn li",
+"Blender is needed first: get it, then this.": "Fòk Blender la anvan: jwenn li, epi sa a.",
+"It needs a newer Blender.": "Li bezwen yon Blender ki pi nouvo.",
+"Not added yet. It is added to the Blender kept by Opes, in its own settings.": "Poko ajoute. Li ajoute nan Blender Opes kenbe a, nan pwòp reglaj li.",
+"Add-ons come to this computer app in a coming build.": "Ekstansyon yo ap vini nan app òdinatè sa a nan yon pwochen vèsyon.",
+"Add-ons are added on your Mac or PC, in the Ingenium app.": "Ekstansyon yo ajoute sou Mac oswa PC ou, nan app Ingenium nan.",
+"Add-ons are added on your Mac or PC, in the Phaistos app.": "Ekstansyon yo ajoute sou Mac oswa PC ou, nan app Phaistos la.",
+"Open Ingenium on your Mac or PC to add it.": "Louvri Ingenium sou Mac oswa PC ou pou ajoute l.",
+"Open Phaistos on your Mac or PC to add it.": "Louvri Phaistos sou Mac oswa PC ou pou ajoute l.",
+"Get Blender first": "Jwenn Blender anvan",
+"Open Blender": "Louvri Blender",
+"Getting it…": "Ap jwenn li…",
+"Your add-ons, again": "Ekstansyon ou yo, ankò",
+"Your add-ons are being got again.": "Y ap jwenn ekstansyon ou yo ankò.",
+"They could not be got.": "Yo pa t ka jwenn yo.",
+"It could not be got.": "Yo pa t ka jwenn li.",
+"the fingerprint did not match": "anprent lan pa t matche",
+"It could not be opened.": "Yo pa t ka louvri l.",
+"It was not removed.": "Yo pa t retire l.",
+"Mountains, valleys and rolling hills grown from noise, as ground you can shape: the land of a scene in a few presses.": "Mòn, vale ak ti kolin ki soti nan bri, tankou yon tè ou ka bay fòm: tè yon sèn nan kèk klik.",
+"In Blender: Add, Mesh, Landscape.": "Nan Blender: Add, Mesh, Landscape.",
+"Trees grown from a few numbers: their trunk, branches and leaves, and the wind in them. It needs Blender 5.2 or newer.": "Pye bwa ki soti nan kèk chif: twon yo, branch yo, fèy yo, ak van ki pase ladan yo. Li bezwen Blender 5.2 oswa pi nouvo.",
+"In Blender: Add, Curve, Sapling Tree Gen.": "Nan Blender: Add, Curve, Sapling Tree Gen.",
+"Rooms, walls, doors, windows, stairs and roofs, made to measure: buildings for a scene.": "Chanm, mi, pòt, fenèt, eskalye ak twati, fèt sou mezi: bilding pou yon sèn.",
+"In Blender: Add, Mesh, Archimesh.": "Nan Blender: Add, Mesh, Archimesh.",
+"More shapes to begin from: gems, gears, pipes, stars, twisted forms and more.": "Plis fòm pou kòmanse: bijou, angrenaj, tiyo, zetwal, fòm tòde ak plis ankò.",
+"In Blender: Add, Mesh, Extra Objects.": "Nan Blender: Add, Mesh, Extra Objects.",
+"The true sun of a place, a day and an hour, so a scene's Day light falls as it would there; it suits the Day and Night views.": "Vrè solèy yon kote, yon jou ak yon lè, pou limyè lajounen yon sèn tonbe jan l ta tonbe la; li bon pou vi Lajounen ak Lannwit yo.",
+"In Blender: the World's properties, Sun Position.": "Nan Blender: pwopriyete World la, Sun Position.",
+"Tools for shaping a model by hand: rings made round, curves made smooth, two edges bridged.": "Zouti pou bay yon modèl fòm ak men: wonn ki fèt byen won, koub ki fèt dous, de bò ki konekte.",
+"In Blender: in Edit Mode, the right-click menu, LoopTools.": "Nan Blender: nan Edit Mode, meni klik dwat la, LoopTools.",
+"Real ground and maps in Blender: heights of the land and streets from OpenStreetMap, credited as their licence asks.": "Vrè tè ak kat nan Blender: wotè tè a ak lari OpenStreetMap yo, avèk kredi jan lisans yo mande.",
+"In Blender: the GIS menu.": "Nan Blender: meni GIS la.",
+"BlenderGIS is not on Blender's platform: it comes from its maker's own page, which Opes could not check yet. It comes in a later build, checked as the others are.": "BlenderGIS pa sou platfòm Blender a: li soti nan pwòp paj moun ki fè l la, Opes poko ka verifye l. L ap vini nan yon vèsyon pita, verifye tankou lòt yo.",
+"The queue": "Liy datant lan",
+"Nothing waiting. The last renders are below.": "Anyen p ap tann. Dènye rann yo anba a.",
+"Nothing waiting. A scene from Chat or from Made in Opes waits here for its turn, one at a time.": "Anyen p ap tann. Yon sèn ki soti nan Chat oswa nan Fèt nan Opes ap tann tou pa l isit la, youn apre lòt.",
+"Hold": "Kenbe",
+"Carry on": "Kontinye",
+"See it": "Gade l",
+"Building the scene": "Sèn nan ap bati",
+"Lighting the scene": "Sèn nan ap limen",
+"Keeping the picture": "Imaj la ap kenbe",
+"Waiting its turn": "L ap tann tou pa l",
+"Waiting for mains power": "L ap tann kouran",
+"one render ahead of it": "yon rann devan l",
+"held, it waits until you carry it on": "kenbe, l ap tann ou kontinye l",
+"paused, the computer is resting from it": "an poz, òdinatè a ap repoze",
+"done": "fini",
+"stopped": "kanpe",
+"at work": "nan travay",
+"It could not be done.": "Sa pa t ka fèt.",
+"The heat guard": "Pwoteksyon kont chalè a",
+"How hard Blender may work, and when.": "Ki jan Blender ka travay di, ak ki lè.",
+"Processor cores": "Nwayo pwosesè a",
+"The graphics chip": "Chip grafik la",
+"Cycles draws with the graphics chip where it can (Metal on a Mac with Apple silicon); where it cannot, the processor draws.": "Cycles desine ak chip grafik la lè li kapab (Metal sou yon Mac ak chip Apple); lè li pa kapab, pwosesè a desine.",
+"The processor draws. The graphics chip is often quicker, and warmer.": "Pwosesè a desine. Chip grafik la souvan pi rapid, e pi cho.",
+"A new render begins": "Yon nouvo rann kòmanse",
+"At once": "Touswit",
+"On mains power": "Sou kouran",
+"A new render waits until the computer is on mains power.": "Yon nouvo rann ap tann òdinatè a sou kouran.",
+"A new render begins as soon as its turn comes.": "Yon nouvo rann kòmanse depi tou pa l rive.",
+"Made in Opes": "Fèt nan Opes",
+"Your works": "Travay ou yo",
+"A temple by the water": "Yon tanp bò dlo a",
+"Marble columns and a terracotta roof on a green rise, a golden sphere, trees and stones.": "Kolòn mab ak yon twati tè kwit sou yon ti mòn vèt, yon boul an lò, pye bwa ak wòch.",
+"An observatory on a hill": "Yon obsèvatwa sou yon ti mòn",
+"A white dome with its telescope on a hill, a path of stones, the stars over it by Night.": "Yon dòm blan ak teleskòp li sou yon ti mòn, yon chemen wòch, zetwal yo anwo l lannwit.",
+"A garden of columns": "Yon jaden kolòn",
+"Two rows of columns and an arch among trees, on stone, with lanterns that shine by Night.": "De ranje kolòn ak yon ak pami pye bwa, sou wòch, ak lantèn ki klere lannwit.",
+"Hills under the sky": "Ti mòn anba syèl la",
+"Rolling hills, a few trees and rocks, the open sky: a calm ground for any page.": "Ti mòn ki woule, kèk pye bwa ak wòch, syèl la louvri: yon fon kalm pou nenpòt paj.",
+"A page head, by Day and by Night": "Yon tèt paj, lajounen ak lannwit",
+"A view all round, by Day and by Night": "Yon vi tout otou, lajounen ak lannwit",
+"A picture for a phone, by Day and by Night": "Yon imaj pou yon telefòn, lajounen ak lannwit",
+"Ask Chat to make one": "Mande Chat fè youn",
+"Made in Opes comes to this computer app in a coming build.": "Fèt nan Opes ap vini nan app òdinatè sa a nan yon pwochen vèsyon.",
+"Made in Opes keeps what Blender makes for you on your Mac or PC, in the Ingenium app.": "Fèt nan Opes kenbe sa Blender fè pou ou sou Mac oswa PC ou, nan app Ingenium nan.",
+"Made in Opes keeps what Blender makes for you on your Mac or PC, in the Phaistos app.": "Fèt nan Opes kenbe sa Blender fè pou ou sou Mac oswa PC ou, nan app Phaistos la.",
+"Reading your works…": "Ap li travay ou yo…",
+"Nothing made yet. Choose one of the three above, or ask Chat: Blender draws it on this computer, by Day and by Night, and it is kept here.": "Anyen poko fèt. Chwazi youn nan twa ki anwo yo, oswa mande Chat: Blender desine l sou òdinatè sa a, lajounen ak lannwit, epi li kenbe isit la.",
+"Blender is drawing it…": "Blender ap desine l…",
+"No picture yet": "Poko gen imaj",
+"Blender draws the whole view around one place, as a picture all round (a panorama), first as a quick look, by Day and by Night.": "Blender desine tout vi a otou yon kote, tankou yon imaj tout otou (yon panorama), premye kòm yon ti apèsi rapid, lajounen ak lannwit.",
+"Blender draws it upright, the shape of a phone's screen, first as a quick look, by Day and by Night.": "Blender desine l kanpe, fòm ekran yon telefòn, premye kòm yon ti apèsi rapid, lajounen ak lannwit.",
+"Blender draws it wide, the shape of a page's head, first as a quick look, by Day and by Night.": "Blender desine l laj, fòm tèt yon paj, premye kòm yon ti apèsi rapid, lajounen ak lannwit.",
+"It begins": "Li kòmanse",
+"It could not begin.": "Li pa t ka kòmanse.",
+"Blender draws it now, by Day and then by Night. It waits its turn in the queue.": "Blender ap desine l kounye a, lajounen epi lannwit. L ap tann tou pa l nan liy lan.",
+"It waits in the queue for its hour.": "L ap tann lè pa l nan liy lan.",
+"‹ All your works": "‹ Tout travay ou yo",
+"By Day": "Lajounen",
+"By Night": "Lannwit",
+"Open in Blender": "Louvri nan Blender",
+"Blender opens its scene.": "Blender ap louvri sèn li.",
+"The full picture": "Imaj konplè a",
+"The full picture waits its turn in the queue.": "Imaj konplè a ap tann tou pa l nan liy lan.",
+"The full picture waits its turn in Opes's queue.": "Imaj konplè a ap tann tou pa l nan liy Opes la.",
+"Show in the Finder": "Montre nan Finder",
+"Show in the Explorer": "Montre nan Explorer",
+"It was not saved.": "Li pa t anrejistre.",
+"Removed.": "Retire.",
+"Its record": "Dosye li",
+"Free software (GPL): what you make with it is yours.": "Lojisyèl lib (GPL): sa ou fè avè l se pou ou.",
+"Opes's scene script": "Script sèn Opes la",
+"Opes’s scene script": "Script sèn Opes la",
+"It built the scene from its recipe: no code of the model ran.": "Li bati sèn nan apati resèt li: okenn kòd modèl la pa t kouri.",
+"By Day, a quick look": "Lajounen, yon ti apèsi rapid",
+"By Day, the full picture": "Lajounen, imaj konplè a",
+"By Night, a quick look": "Lannwit, yon ti apèsi rapid",
+"By Night, the full picture": "Lannwit, imaj konplè a",
+"Free for any use": "Lib pou tout itilizasyon",
+"It is made only of Opes's own shapes and materials, with nothing from a library.": "Li fèt sèlman ak fòm ak materyèl Opes yo, san anyen ki soti nan yon bibliyotèk.",
+"Credits are needed": "Fòk gen kredi",
+"Some of its parts ask that their makers be named.": "Kèk nan pati li yo mande pou yo nonmen moun ki fè yo.",
+"Its recipe": "Resèt li",
+"Room on this computer": "Plas sou òdinatè sa a",
+"Press to measure what Blender, its add-ons and your works take here.": "Peze pou mezire sa Blender, ekstansyon li yo ak travay ou yo pran isit la.",
+"It could not be measured.": "Yo pa t ka mezire l.",
+"Blender's settings and add-ons": "Reglaj ak ekstansyon Blender yo",
+"Blender 4.5 LTS's settings and add-ons": "Reglaj ak ekstansyon Blender 4.5 LTS yo",
+"Downloads stopped part way": "Telechajman ki kanpe nan mitan",
+"It was not cleared.": "Anyen pa t netwaye.",
+"Newer versions": "Vèsyon ki pi nouvo",
+"Opes looks only when you press, in its makers' own lists, and never gets anything on its own.": "Opes gade sèlman lè ou peze, nan pwòp lis moun ki fè yo, epi li pa janm jwenn anyen pou kont li.",
+"Opes looks only when you press, in its makers’ own lists, and never gets anything on its own.": "Opes gade sèlman lè ou peze, nan pwòp lis moun ki fè yo, epi li pa janm jwenn anyen pou kont li.",
+"Reading its makers' lists…": "Ap li lis moun ki fè yo…",
+"Its makers' lists could not be read now.": "Yo pa t ka li lis moun ki fè yo kounye a.",
+"One newer version is listed.": "Gen yon vèsyon ki pi nouvo nan lis la.",
+"Everything kept here is the newest its makers list.": "Tout sa ki kenbe isit la se sa ki pi nouvo nan lis moun ki fè yo.",
+"Get the newer one": "Jwenn sa ki pi nouvo a",
+"Its makers list it; Opes gets a newer Blender in a coming build of the app, checked as this one was.": "Moun ki fè l yo mete l nan lis; Opes ap jwenn yon Blender ki pi nouvo nan yon pwochen vèsyon app la, verifye tankou sa a.",
+"Press Get the newer one: it comes from its makers' list, checked against the fingerprint that list gives.": "Peze Jwenn sa ki pi nouvo a: li soti nan lis moun ki fè l yo, verifye ak anprent lis sa a bay.",
+"download.blender.org could not be read now": "yo pa t ka li download.blender.org kounye a",
+"extensions.blender.org could not be read now": "yo pa t ka li extensions.blender.org kounye a",
+"Made in Opes:": "Fèt nan Opes:",
+"This picture is kept on the computer that made it, in Made in Opes.": "Imaj sa a kenbe sou òdinatè ki fè l la, nan Fèt nan Opes.",
+"This picture is no longer kept here: it was removed, or it was made on another computer.": "Imaj sa a pa kenbe isit la ankò: yo te retire l, oswa li te fèt sou yon lòt òdinatè.",
+"Blender is still drawing: its pictures come here as they are done.": "Blender toujou ap desine: imaj li yo ap vini isit la lè yo fini.",
+"Make it larger": "Fè l pi gwo",
+"See it in Opes": "Gade l nan Opes",
+"Let the model make a 3D picture in Blender?": "Kite modèl la fè yon imaj 3D nan Blender?",
+"Always allow it": "Toujou otorize l",
+"Allow once": "Otorize yon fwa",
+"Tools for this page": "Zouti pou paj sa a",
+"Tools for this page (Opes)": "Zouti pou paj sa a (Opes)",
+"A picture for this page's head": "Yon imaj pou tèt paj sa a",
+"By Day and by Night: choose a scene in Made in Opes, and Blender draws it.": "Lajounen ak lannwit: chwazi yon sèn nan Fèt nan Opes, epi Blender desine l.",
+"Ask Chat for a 3D picture": "Mande Chat yon imaj 3D",
+"Say what you see in your own words; the model writes its recipe, and Blender draws it.": "Di sa ou wè ak pwòp mo ou; modèl la ekri resèt li, epi Blender desine l.",
+"A cover for a document": "Yon kouvèti pou yon dokiman",
+"Ask Chat for a 3D cover, drawn by Blender, for the document you are reading.": "Mande Chat yon kouvèti 3D, Blender desine, pou dokiman w ap li a.",
+"A light, a surface or a model": "Yon limyè, yon sifas oswa yon modèl",
+"From Poly Haven, ambientCG and Sketchfab, in Opes's Libraries.": "Soti nan Poly Haven, ambientCG ak Sketchfab, nan Bibliyotèk Opes yo.",
+"Blender's add-ons": "Ekstansyon Blender yo",
+"Landscapes, trees, buildings and the true sun, added to the Blender kept by Opes.": "Peyizaj, pye bwa, bilding ak vrè solèy la, ajoute nan Blender Opes kenbe a.",
+"Every work, with its Day and Night pictures and its record.": "Chak travay, ak imaj lajounen ak lannwit li yo ak dosye li.",
+"Connectors on this page": "Konektè sou paj sa a",
+"Connections on this page": "Koneksyon sou paj sa a",
+"No connector is on here. A connector lends the model tools from an outside service.": "Pa gen okenn konektè ki limen isit la. Yon konektè prete modèl la zouti yon sèvis deyò.",
+"Settings, Connectors": "Reglaj, Konektè",
+"Make a 3D picture with Opes and Blender, by Day and by Night, for this page:": "Fè yon imaj 3D ak Opes ak Blender, lajounen ak lannwit, pou paj sa a:",
+"Make a 3D cover picture with Opes and Blender for my document, by Day and by Night:": "Fè yon imaj kouvèti 3D ak Opes ak Blender pou dokiman mwen an, lajounen ak lannwit:",
+"Make a 3D picture with Opes and Blender, by Day and by Night:": "Fè yon imaj 3D ak Opes ak Blender, lajounen ak lannwit:",
+"Build": "Build",
+"Only read": "Li sèlman",
+"On: only its tools that read are offered, none that change anything.": "Limen: se sèlman zouti li yo ki li yo ofri, okenn ki chanje anyen.",
+"Ask before every change": "Mande anvan chak chanjman",
+"On: each tool that changes something asks you first, every time. Off: it does not ask, on this connector only.": "Limen: chak zouti ki chanje yon bagay mande ou anvan, chak fwa. Etenn: li pa mande, sou konektè sa a sèlman.",
+"Its uses": "Fwa li sèvi",
+"Not used yet. Each use is noted here, on this device only.": "Poko sèvi. Chak fwa li sèvi, sa note isit la, sou aparèy sa a sèlman.",
+"it reported a problem": "li siyale yon pwoblèm",
+"Clear its uses": "Efase fwa li sèvi yo",
+"It only reads.": "Li li sèlman.",
+"It works on no page now.": "Li pa travay sou okenn paj kounye a.",
+"Nothing waits for you here. When a model would use a tool that changes something, such as asking Blender for a 3D picture, it asks you first in its conversation: once, always, or not now.": "Anyen p ap tann ou isit la. Lè yon modèl ta vle sèvi ak yon zouti ki chanje yon bagay, tankou mande Blender yon imaj 3D, li mande ou anvan nan konvèsasyon li: yon fwa, toujou, oswa pa kounye a.",
+"Nothing waits for you here. When the model would use a tool that changes something, such as asking Blender for a 3D picture, it asks you first in its conversation: once, always, or not now.": "Anyen p ap tann ou isit la. Lè modèl la ta vle sèvi ak yon zouti ki chanje yon bagay, tankou mande Blender yon imaj 3D, li mande ou anvan nan konvèsasyon li: yon fwa, toujou, oswa pa kounye a.",
+"On: in Chat and Code, a model may ask Blender for a 3D picture, and asks you first each time unless you say always. Off: it may not.": "Limen: nan Chat ak Kòd, yon modèl ka mande Blender yon imaj 3D, epi li mande ou anvan chak fwa sof si ou di toujou. Etenn: li pa kapab.",
+"Opes, further: Blender's add-ons join the shelf (A.N.T. Landscape, Sapling Tree Gen, Archimesh, Extra Mesh Objects, Sun Position and LoopTools), each from Blender's own platform, checked against its makers' fingerprint and added to the Blender kept by Opes. Blender's card now shows the room it takes, clears what can be made again, and looks for newer versions only when you press.": "Opes, pi lwen: ekstansyon Blender yo antre sou etajè a (A.N.T. Landscape, Sapling Tree Gen, Archimesh, Extra Mesh Objects, Sun Position ak LoopTools), chak soti nan pwòp platfòm Blender, verifye ak anprent moun ki fè l yo, epi ajoute nan Blender Opes kenbe a. Kat Blender a montre kounye a plas li pran, li netwaye sa ki ka refèt, epi li chèche vèsyon ki pi nouvo sèlman lè ou peze.",
+"Made in Opes: a picture for a page head, a view all round or a picture for a phone, drawn by Blender on your Mac or PC by Day and by Night, and kept with its record (what made it, and its licence). Renders wait their turn in a queue you can pause, carry on and stop, with a heat guard for the processor and the graphics chip, and quiet hours: at night, or on mains power.": "Fèt nan Opes: yon imaj pou yon tèt paj, yon vi tout otou oswa yon imaj pou yon telefòn, Blender desine sou Mac oswa PC ou lajounen ak lannwit, epi li kenbe ak dosye li (sa ki fè l, ak lisans li). Rann yo tann tou pa yo nan yon liy ou ka mete an poz, kontinye ak kanpe, ak yon pwoteksyon kont chalè pou pwosesè a ak chip grafik la, ak lè trankil: lannwit, oswa sou kouran.",
+"In Chat, a model may now ask Blender for a 3D picture: it sends only a recipe of shapes, materials and light, never code; you are asked first, and the picture shows under its answer with keys to open it in Blender, make it larger or save a copy. A Tools key in the top bar shows what Opes can make for the page you are on. Each connector now has the pages where it works, a choice to only read, a choice to ask before every change, and a list of its uses.": "Nan Chat, yon modèl ka mande Blender yon imaj 3D kounye a: li voye sèlman yon resèt fòm, materyèl ak limyè, janm kòd; yo mande ou anvan, epi imaj la parèt anba repons li ak bouton pou louvri l nan Blender, fè l pi gwo oswa anrejistre yon kopi. Yon bouton Zouti nan ba anwo a montre sa Opes ka fè pou paj ou ye a. Chak konektè genyen kounye a paj kote li travay, yon chwa pou li sèlman, yon chwa pou mande anvan chak chanjman, ak yon lis fwa li sèvi.",
+"From KDE's own server, download.kde.org, which sends each download on to one of KDE's mirrors: its size and fingerprint, written into Opes from KDE's own list, decide. On a Mac, KDE's signature is checked too.": "Soti nan sèvè KDE a, download.kde.org, ki voye chak telechajman bay youn nan miwa KDE yo: gwosè li ak anprent li, ki ekri nan Opes dapre lis KDE a, se yo ki deside. Sou yon Mac, yo verifye siyati KDE a tou.",
+"From Inkscape's own server, media.inkscape.org, checked against the fingerprint Inkscape lists beside each file. On a Mac, Inkscape's signature is checked too; on Windows, Windows's own installer unpacks Inkscape's signed package into Opes's folder, and nothing is installed.": "Soti nan sèvè Inkscape a, media.inkscape.org, verifye ak anprent Inkscape pibliye bò chak fichye. Sou yon Mac, yo verifye siyati Inkscape a tou; sou Windows, enstalatè Windows la menm debale pakè siyen Inkscape a nan dosye Opes la, e anyen pa enstale.",
+"FFmpeg's makers publish its source only. On a Mac, Opes gets the build signed by Martin Riedl, for Apple silicon and Intel; on Windows, the build by gyan.dev, which FFmpeg's own page names. Each is checked against its builder's fingerprint.": "Moun ki fè FFmpeg yo pibliye sèlman kòd sous li. Sou yon Mac, Opes pran vèsyon Martin Riedl siyen an, pou Apple silicon ak Intel; sou Windows, vèsyon gyan.dev la, ke paj FFmpeg la menm nonmen. Yo verifye chak ak anprent moun ki konstwi l la.",
+"From npm's own registry, run by Node.js from nodejs.org, which Opes keeps for it alone, in its folder. Node.js is checked against its makers' fingerprint list, and npm checks each package against the registry's.": "Soti nan rejis npm la, li mache ak Node.js ki soti nan nodejs.org, ke Opes kenbe pou li sèlman, nan dosye li. Yo verifye Node.js ak lis anprent moun ki fè l yo, e npm verifye chak pakè ak anprent rejis la.",
+"Models made lighter for live pages: their meshes packed, their textures made WebP.": "Modèl ki vin pi lejè pou paj vivan yo: maya yo konprese, teksti yo an WebP.",
+"GIMP comes in a later build. Krita already paints and retouches photos in Opes.": "GIMP ap vini nan yon vèsyon pita. Krita deja pentire e retouche foto nan Opes.",
+"Open Krita": "Louvri Krita",
+"Open Inkscape": "Louvri Inkscape",
+"Make a drawing a picture": "Fè yon desen tounen yon imaj",
+"Make a film in Made in Opes": "Fè yon fim nan Fèt nan Opes",
+"Make a model lighter": "Fè yon modèl vin pi lejè",
+"The picture is beside the drawing.": "Imaj la bò desen an.",
+"It could not be made.": "Li pa t ka fèt.",
+"Open a work that has both its pictures, then press A film from Day to Night.": "Louvri yon travay ki gen de imaj li yo, epi peze Yon fim soti Jou rive Nwit.",
+"It was not made lighter.": "Li pa t vin pi lejè.",
+"Where it comes from": "Kote li soti",
+"See the film": "Gade fim nan",
+"Make the film again": "Refè fim nan",
+"A film from Day to Night": "Yon fim soti Jou rive Nwit",
+"FFmpeg is making the film…": "FFmpeg ap fè fim nan…",
+"The film is made: it is beside the work's pictures.": "Fim nan fèt: li bò imaj travay la.",
+"It was not made.": "Li pa t fèt.",
+"A film needs both its pictures, by Day and by Night.": "Yon fim bezwen de imaj li yo, Lajounen ak Lannwit.",
+"Open in Krita": "Louvri nan Krita",
+"Krita opens the picture.": "Krita ap louvri imaj la.",
+"It could not be shown.": "Li pa t ka montre.",
+"Opes gets four more programs, each checked, as Blender is, against the fingerprint published by those who make or build it: Krita for painting and photos, Inkscape for drawings, FFmpeg for films (a film from Day to Night of any work in Made in Opes) and glTF Transform, which makes a model lighter for live pages.": "Opes resevwa kat lòt pwogram, yo verifye chak, menm jan ak Blender, ak anprent moun ki fè l oswa ki konstwi l pibliye: Krita pou pentire ak retouche foto, Inkscape pou desen, FFmpeg pou fim (yon fim soti Jou rive Nwit pou nenpòt travay nan Fèt nan Opes) ak glTF Transform, ki fè yon modèl vin pi lejè pou paj vivan yo.",
+"The Quiet Screen all round: the lake of the four quiet scenes now turns the whole way round, by Day and by Night, its far shore and its woods going on behind you. From where you sit, small lights on the water lead to two other spots, by the island and by the wooded point; press one, and the boat goes there.": "Ekran Trankil la tout otou: lak kat sèn trankil yo vire kounye a tout otou, lajounen kou lannwit, rivaj lwen li ak bwa li yo kontinye dèyè w. Kote ou chita a, ti limyè sou dlo a mennen nan de lòt kote, bò zile a ak bò pwent ki gen bwa a; peze youn, epi kannòt la ale la.",
+"Each page's head now stands before a place of its own from the Quiet Screen, behind its instrument: Ingenia before Alexandria, Mentes before La Citadelle, Concordia before Tenochtitlan, Lector before Thebes, Vocatio before Angkor, Fabrica before the elven valley, Custodia before Babylon, the Guide before the lake and Settings before Velaris, with Memoria's stars over a Minoan town; by Day in the sun, by Night with their lights, each moving a little with the pointer.": "Tèt chak paj kanpe kounye a devan yon kote pa l nan Ekran Trankil la, dèyè enstriman li: Ingenia devan Aleksandri, Mentes devan Sitadèl la, Concordia devan Tenochtitlan, Lector devan Tèb, Vocatio devan Angkor, Fabrica devan vale elf yo, Custodia devan Babilòn, Gid la devan lak la ak Reglaj yo devan Velaris, ak zetwal Memoria yo anwo yon vil minoyen; lajounen nan solèy, lannwit ak limyè yo, chak deplase yon ti kras ak pwentè a.",
+"Each page's head now stands before a place of its own from the Quiet Screen, behind its instrument: Ingenia before Alexandria, Mentes before La Citadelle, Concordia before Tenochtitlan, Custodia before Babylon, the Guide before the lake and Settings before Velaris, with Memoria's stars over a Minoan town; by Day in the sun, by Night with their lights, each moving a little with the pointer.": "Tèt chak paj kanpe kounye a devan yon kote pa l nan Ekran Trankil la, dèyè enstriman li: Ingenia devan Aleksandri, Mentes devan Sitadèl la, Concordia devan Tenochtitlan, Custodia devan Babilòn, Gid la devan lak la ak Reglaj yo devan Velaris, ak zetwal Memoria yo anwo yon vil minoyen; lajounen nan solèy, lannwit ak limyè yo, chak deplase yon ti kras ak pwentè a.",
+"The Quiet Screen's ancient cities now stand in the sun by Day, each rendered again in Blender by daylight; until now they kept the night's shadow by Day.": "Ansyen vil Ekran Trankil la kanpe kounye a nan solèy lajounen, chak rann ankò nan Blender ak limyè lajounen; jiska prezan, yo te kenbe lonbraj lannwit lan lajounen.",
+"Alexandria": "Aleksandri",
+"A Minoan town": "Yon vil minoyen",
+"La Citadelle": "Sitadèl la",
+"Tenochtitlan": "Tenochtitlan",
+"Thebes": "Tèb",
+"Angkor": "Angkor",
+"The elven valley": "Vale elf yo",
+"Babylon": "Babilòn",
+"The lake": "Lak la",
+"Velaris": "Velaris",
+"While Clepsydra runs, the sky's small sign beside the time and the time's title are now written only when they change, not every second. Ingenium wakes less often at rest, for less heat and a longer battery.": "Pandan Clepsydra ap mache, ti siy syèl la bò kote lè a ak tit lè a ekri sèlman lè yo chanje, pa chak segonn ankò. Ingenium reveye mwens souvan lè l ap repoze, pou mwens chalè ak yon batri ki dire pi lontan.",
+"Your app library carries Phaistos 4.02. In Phaistos, pressing the time in the top bar now opens the sky and the day, and Clepsydra is one key inside it. Its Opes gains Blender's add-ons, Made in Opes and four more programs: Krita, Inkscape, FFmpeg and glTF Transform. The lake of its Quiet Screen now turns the whole way round, and its ancient cities stand in the sun by Day. Phaistos also wakes less often at rest while Clepsydra runs.": "Bibliyotèk aplikasyon ou gen Phaistos 4.02 ladan l. Kounye a, nan Phaistos, si ou peze lè a nan ba anlè a, li louvri syèl la ak jounen an, epi Clepsydra se yon bouton ladan l. Opes li a resevwa ekstansyon Blender yo, Fèt nan Opes ak kat lòt pwogram: Krita, Inkscape, FFmpeg ak glTF Transform. Lak ekran kalm li a vire kounye a tout otou, epi ansyen vil li yo kanpe nan solèy lajounen. Phaistos reveye mwens souvan tou lè l ap repoze pandan Clepsydra ap mache.",
+"The places behind the page heads are taken away again: they did not look right, by Day above all. They will come back only once their new design has been approved.": "Kote ki te dèyè tèt paj yo retire ankò: yo pa t bèl, sitou lajounen. Yo p ap tounen jiskaske yo apwouve nouvo desen yo.",
+"The Quiet Screen's sky is now a real photograph of fair-weather clouds, sharp and drifting slowly. By Night its clouds are lit by the moon, pass in front of it and hide the stars behind them. In the Quiet Screen's panel, under Sky, Day sky lets you choose the app's own sky colours or the photograph's true colours.": "Syèl Ekran Trankil la se kounye a yon vrè foto nwaj bèl tan, byen klè e k ap deplase dousman. Lannwit, lalin nan klere nwaj li yo, yo pase devan l e yo kache zetwal ki dèyè yo. Nan panèl Ekran Trankil la, anba Syèl, Syèl lajounen kite w chwazi koulè syèl app la oswa vrè koulè foto a.",
+"{tier}, with {pages}": "{tier}, ak {pages}",
+"{a} and {b}": "{a} ak {b}",
+"This device would not keep the change.": "Aparèy sa a pa t ka kenbe chanjman an.",
+"Its signature does not match: it was changed, or it is not from the owner of Ingenium.": "Siyati li pa koresponn: yo te chanje kle a, oswa li pa soti nan men mèt Ingenium la.",
+"It ended on {d}.": "Li te fini {d}.",
+"It begins on {d}.": "Li kòmanse {d}.",
+"This is not a key for Ingenium’s pages.": "Sa a se pa yon kle pou paj Ingenium yo.",
+"This file could not be read.": "Yo pa t ka li fichye sa a.",
+"{plan}: {pages}": "{plan}: {pages}",
+"Everything, for less": "Tout bagay, pi bon mache",
+"This page on its own": "Paj sa a sèlman",
+"each month, stop at any time": "chak mwa, ou ka sispann nenpòt lè",
+"once, yours to keep": "yon sèl fwa, li pou ou nèt",
+"and {n} more": "ak {n} lòt",
+"Part of {tiers}": "Fè pati {tiers}",
+"Open {page}": "Louvri {page}",
+"Choose how you would like to open it.": "Chwazi kijan ou ta renmen louvri l.",
+"Once, to keep": "Yon sèl fwa, pou toujou",
+"Each month": "Chak mwa",
+"Continue with {plan}": "Kontinye ak {plan}",
+"I have a key": "Mwen gen yon kle",
+"Restore a purchase": "Retabli yon acha",
+"Locked out of a key or a password?": "Ou bloke deyò yon kle oswa yon modpas?",
+"Custodia’s ways back stay open to everyone, with no purchase. Open them for this visit.": "Fason pou rekipere Custodia yo rete louvri pou tout moun, san achte anyen. Louvri yo pou vizit sa a.",
+"Everything else in Ingenium stays free and works as it does today. A key is checked on this device, with no internet needed.": "Tout rès Ingenium rete gratis epi li mache menm jan ak jodi a. Yo verifye yon kle sou aparèy sa a, san bezwen entènèt.",
+"Pay by card on the web": "Peye ak kat sou entènèt",
+"A checkout opens in your browser; the owner of Ingenium then sends you your key.": "Yon paj peman ouvri nan navigatè ou; apre sa, mèt Ingenium la voye kle ou ba ou.",
+"A key file, or its text, from the owner of Ingenium": "Yon fichye kle, oswa tèks li, ki soti nan men mèt Ingenium la",
+"How would you like to pay?": "Kijan ou ta renmen peye?",
+"{page} opens as soon as it is done, on this device.": "{page} ap louvri depi sa fèt, sou aparèy sa a.",
+"{pages} open as soon as it is done, on this device.": "{pages} ap louvri depi sa fèt, sou aparèy sa a.",
+"{what}, each month": "{what}, chak mwa",
+"{what}, yours to keep": "{what}, pou ou nèt",
+"This key opens {what}": "Kle sa a louvri {what}",
+"Until {until}. Signed by the owner of Ingenium on {d}, for {name}.": "Jiska {until}. Mèt Ingenium la siyen l {d}, pou {name}.",
+"Yours to keep. Signed by the owner of Ingenium on {d}, for {name}.": "Li pou ou nèt. Mèt Ingenium la siyen l {d}, pou {name}.",
+"Keys on this device": "Kle sou aparèy sa a",
+"This is the owner key of Ingenium. Write its password to keep it on this device.": "Sa a se kle mèt Ingenium la. Ekri modpas li pou kenbe l sou aparèy sa a.",
+"The password of your owner key": "Modpas kle mèt ou",
+"Keep the owner key here": "Kenbe kle mèt la isit la",
+"A key from the owner": "Yon kle ki soti nan men mèt la",
+"Open pages with a key": "Louvri paj ak yon kle",
+"To restore, bring the same key file again: a key opens its pages on any of your devices.": "Pou retabli, pote menm fichye kle a ankò: yon kle louvri paj li yo sou nenpòt nan aparèy ou yo.",
+"A key is a small file signed by the owner of Ingenium. It is checked here, on this device, without the internet.": "Yon kle se yon ti fichye mèt Ingenium la siyen. Yo verifye l isit la, sou aparèy sa a, san entènèt.",
+"Drop the key file here, or paste its text": "Lage fichye kle a isit la, oswa kole tèks li",
+"Any file can be chosen: what is inside it decides": "Ou ka chwazi nenpòt fichye: se sa ki anndan l ki deside",
+"Or paste the key’s text here": "Oswa kole tèks kle a isit la",
+"until {d}": "jiska {d}",
+"for good": "pou toujou",
+"For {name}": "Pou {name}",
+"No key on this device yet.": "Poko gen kle sou aparèy sa a.",
+"This owner key is not the one that signs Ingenium.": "Kle mèt sa a se pa sa ki siyen Ingenium la.",
+"Your owner key is kept on this device. Selling these pages is in Settings, under Ownership.": "Kle mèt ou kenbe sou aparèy sa a. Pou vann paj sa yo, ale nan Reglaj, anba Pwopriyete.",
+"That password does not open the key.": "Modpas sa a pa louvri kle a.",
+"Custodia is open for this visit, for its ways back.": "Custodia louvri pou vizit sa a, pou fason pou rekipere yo.",
+"Remove this key from this device?": "Retire kle sa a sou aparèy sa a?",
+"The pages it opens close again, unless another key opens them.": "Paj li louvri yo ap fèmen ankò, sòf si yon lòt kle louvri yo.",
+"Open until {d}": "Louvri jiska {d}",
+"state|Open": "Louvri",
+"With {tier}": "Ak {tier}",
+"Every page is open": "Tout paj yo louvri",
+"Nothing is sold yet: every page is open for everyone.": "Anyen poko vann: chak paj louvri pou tout moun.",
+"One page to open": "Yon paj pou louvri",
+"{n} pages to open": "{n} paj pou louvri",
+"{what}, until {d}": "{what}, jiska {d}",
+"Change plan": "Chanje plan",
+"Your pages": "Paj ou yo",
+"Each tier brings everything in the one before it. A page can also be opened on its own.": "Chak nivo pote tout sa ki nan sa ki anvan l lan. Yo ka louvri yon paj tou sèl tou.",
+"Each page": "Chak paj",
+"No key made yet.": "Poko gen kle ki fèt.",
+"Only in your own copy": "Sèlman nan pwòp kopi pa w",
+"Selling these pages": "Vann paj sa yo",
+"This version sells the pages. Your own devices stay open while your owner key is on them.": "Vèsyon sa a vann paj yo. Pwòp aparèy pa w yo rete louvri toutotan kle mèt ou sou yo.",
+"Nothing is sold yet: every page is open for everyone. Selling begins with a version of Ingenium that carries your prices and your ways to pay, when you say so.": "Anyen poko vann: tout paj yo louvri pou tout moun. Lavant ap kòmanse ak yon vèsyon Ingenium ki pote pri ou yo ak fason pou peye ou yo, lè ou di sa.",
+"See Ingenium as a buyer": "Wè Ingenium tankou yon moun k ap achte",
+"Closes the paid pages on this device as a buyer would find them, until you turn it off or Ingenium starts again.": "Fèmen paj ki pou vann yo sou aparèy sa a jan yon moun k ap achte ta jwenn yo, jiskaske ou etenn sa oswa Ingenium rekòmanse.",
+"Prices": "Pri",
+"Any one page, on its own": "Nenpòt ki paj, tou sèl",
+"Kept on this device, and used when you see Ingenium as a buyer. Buyers see the prices their version carries.": "Kenbe sou aparèy sa a, epi yo sèvi ak yo lè ou wè Ingenium tankou yon moun k ap achte. Moun k ap achte yo wè pri vèsyon pa yo pote.",
+"Ways to pay": "Fason pou peye",
+"Keys you sign": "Kle ou siyen",
+"Made here with your owner key; checked on the buyer’s device, offline. Always on.": "Fèt isit la ak kle mèt ou; yo verifye yo sou aparèy moun k ap achte a, san entènèt. Toujou limen.",
+"The App Store, Google Play and the Amazon Appstore": "App Store, Google Play ak Amazon Appstore",
+"Needs your developer account in each store, the pages set up there for sale, and Ingenium’s apps wired to each store. Not ready yet.": "Li bezwen kont devlopè ou nan chak magazen, paj yo mete an vant la, ak aplikasyon Ingenium yo konekte ak chak magazen. Li poko pare.",
+"Checkout on the web": "Peman sou entènèt",
+"Card payments through a payment service you choose; you then send the buyer a key you signed.": "Peman ak kat atravè yon sèvis peman ou chwazi; apre sa ou voye moun ki achte a yon kle ou siyen.",
+"Your checkout’s address": "Adrès paj peman ou",
+"Make a key": "Fè yon kle",
+"make|For": "Pou",
+"make|Opens": "Louvri",
+"make|Lasts": "Dire",
+"For good": "Pou toujou",
+"Until a date": "Jiska yon dat",
+"Sign the key": "Siyen kle a",
+"Keys you have made": "Kle ou fè yo",
+"Remove my owner key from this device": "Retire kle mèt mwen sou aparèy sa a",
+"Not on this device yet": "Poko sou aparèy sa a",
+"Keys for buyers are signed with your owner key. Make it here, or bring in the one you keep.": "Kle pou moun k ap achte yo siyen ak kle pwopriyetè ou. Fè l isit la, oswa pote sa ou kenbe a.",
+"Your owner key is a file that only you keep, locked with a password you choose. Ingenium never sends it anywhere. The version of Ingenium that begins selling carries its public part, so the keys you sign open the pages on your buyers’ devices.": "Kle pwopriyetè ou se yon fichye se ou sèl ki kenbe l, fèmen ak yon modpas ou chwazi. Ingenium pa janm voye l okenn kote. Vèsyon Ingenium ki pral kòmanse vann lan ap gen pati piblik li, pou kle ou siyen yo louvri paj yo sou aparèy moun ki achte yo.",
+"Make your owner key": "Fè kle pwopriyetè ou",
+"Choose a password of at least twelve characters. It locks your key file; no one can open the key without it, and no one can give it back to you.": "Chwazi yon modpas ki gen omwen douz karaktè. Li fèmen fichye kle ou; pèsonn pa ka louvri kle a san li, e pèsonn pa ka ba ou li ankò.",
+"A password for your owner key": "Yon modpas pou kle pwopriyetè ou",
+"Make the key": "Fè kle a",
+"The password needs at least twelve characters.": "Modpas la bezwen omwen douz karaktè.",
+"Your owner key is made and kept on this device. Its file is saved ({file}): keep it somewhere safe, with its password.": "Kle pwopriyetè ou fèt epi li kenbe sou aparèy sa a. Fichye li anrejistre ({file}): kenbe l yon kote ki an sekirite, ak modpas li.",
+"Your owner key is on this device": "Kle pwopriyetè ou sou aparèy sa a",
+"Its public part ({kid}) is not yet in this version. The version of Ingenium that begins selling must carry it, so the keys you sign open the pages on your buyers’ devices.": "Pati piblik li ({kid}) poko nan vèsyon sa a. Vèsyon Ingenium ki pral kòmanse vann lan dwe genyen l, pou kle ou siyen yo louvri paj yo sou aparèy moun ki achte yo.",
+"Save its public part": "Anrejistre pati piblik li",
+"A small file to give to whoever builds the version that sells": "Yon ti fichye pou bay moun k ap fè vèsyon ki vann lan",
+"The public part of your owner key is saved ({file}).": "Pati piblik kle pwopriyetè ou anrejistre ({file}).",
+"Your tiers": "Nivo ou yo",
+"The name of tier {n}": "Non nivo {n}",
+"What tier {n} brings": "Sa nivo {n} pote",
+"Where each page opens": "Ki kote chak paj louvri",
+"Where {page} opens": "Ki kote {page} louvri",
+"tier|Free": "Gratis",
+"Each tier brings everything in the one before it. Your tiers are kept on this device as your draft; the version that begins selling carries them.": "Chak nivo pote tout sa ki nan sa ki anvan l lan. Nivo ou yo rete sou aparèy sa a kòm bouyon ou; vèsyon ki kòmanse vann nan ap pote yo.",
+"Back to the suggested tiers": "Retounen nan nivo yo te pwopoze yo",
+"Remove your owner key from this device?": "Retire kle mèt ou sou aparèy sa a?",
+"Your key file stays wherever you keep it, and you can bring it back at any time.": "Fichye kle ou rete kote ou kenbe l la, epi ou ka pote l tounen nenpòt lè.",
+"Your owner key is no longer on this device.": "Kle mèt ou pa sou aparèy sa a ankò.",
+"Write the address of your checkout, beginning with https://.": "Ekri adrès paj peman ou, ki kòmanse ak https://.",
+"Ingenium signs with your owner key. Its password never leaves this device.": "Ingenium siyen ak kle mèt ou. Modpas li pa janm kite aparèy sa a.",
+"Sign": "Siyen",
+"Write the name of the person the key is for.": "Ekri non moun kle a ye pou li a.",
+"Choose what the key opens.": "Chwazi sa kle a louvri.",
+"Choose the day the key ends.": "Chwazi jou kle a fini.",
+"The key for {name} is signed and saved ({file}). Give that file to {name}.": "Kle pou {name} siyen epi anrejistre ({file}). Bay {name} fichye sa a.",
+"One step at a time, time you can see, a calm screen when you need it, and clear words.": "Yon etap alafwa, yon tan ou ka wè, yon ekran kalm lè ou bezwen l, ak mo klè.",
+"What Ingenium knows about you, and what it remembers from your chats, all kept on this device.": "Sa Ingenium konnen sou ou, ak sa li sonje nan konvèsasyon ou yo, tout kenbe sou aparèy sa a.",
+"The loose slips of the studio: notes that float on the page, gathered in one panel.": "Ti fèy lib atelye a: nòt ki flote sou paj la, rasanble nan yon sèl panèl.",
+"Give Lector one of your apps or a long document: your model reads all of it and writes a full analysis.": "Bay Lector youn nan app ou yo oswa yon dokiman ki long: modèl ou a li tout epi li ekri yon analiz konplè.",
+"A folder for each of your apps: how you like to work on it, where you left off, and its conversations.": "Yon dosye pou chak aplikasyon ou: kijan ou renmen travay sou li, kote ou te rive, ak konvèsasyon li yo.",
+"Ask two or more of your models the same question and bring their answers together.": "Poze de oswa plis nan modèl ou yo menm kesyon an, epi mete repons yo ansanm.",
+"Write a page and watch it run beside your code, fully offline.": "Ekri yon paj epi gade l mache bò kote kòd ou, nèt san entènèt.",
+"Your workshop: a page of yours made into an app for each of your devices.": "Atelye ou: youn nan paj ou yo tounen yon app pou chak aparèy ou.",
+"Your tools, such as Blender, downloaded and kept on this computer.": "Zouti ou yo, tankou Blender, telechaje epi kenbe sou òdinatè sa a.",
+"Your profile, the posts, programmes and grants you are weighing, and what you send.": "Pwofil ou, pòs, pwogram ak bous w ap konsidere yo, ak sa ou voye.",
+"Every key Ingenium keeps, and its ways back, gathered and kept safe on this device.": "Chak kle Ingenium kenbe, ak fason pou rekipere yo, rasanble epi kenbe an sekirite sou aparèy sa a.",
+"Your study": "Etid ou",
+"Your reading": "Lekti ou",
+"Everything, to make and keep": "Tout bagay, pou kreye ak kenbe",
+"Your pages, in Settings under Ownership, are now grouped in three tiers named after the places of learning: Scriptorium, your study (Vesta, Memoria and Schedae); Bibliotheca, your reading (Lector, Ingenia and Concordia); and Museion, everything to make and keep (Adamas, Fabrica, Opes, Vocatio and Custodia). Nothing is sold: every page stays open.": "Paj ou yo, nan Reglaj anba Pwopriyete, gwoupe kounye a an twa nivo ki pote non kote moun te konn aprann: Scriptorium, etid ou (Vesta, Memoria ak Schedae); Bibliotheca, lekti ou (Lector, Ingenia ak Concordia); ak Museion, tout bagay pou kreye ak kenbe (Adamas, Fabrica, Opes, Vocatio ak Custodia). Anyen pa vann: chak paj rete louvri.",
+"Selling these pages, in Settings under Ownership, now shows in your own copy with no owner key while nothing is sold. There you name each tier, write its line, choose where each page opens (Free or a tier) and set the prices.": "Vann paj sa yo, nan Reglaj anba Pwopriyete, parèt kounye a nan pwòp kopi pa w san kle pwopriyetè toutotan anyen pa vann. La a ou bay chak nivo non l, ou ekri liy li, ou chwazi ki kote chak paj louvri (Gratis oswa yon nivo) epi ou fikse pri yo.",
+"Tabula, Abacus and Imago: the pale band that flashed at the foot of Tabula's page while you typed is gone, and their bars, panels and words now follow Night as the rest of Ingenium does, every word easy to read by Day and by Night.": "Tabula, Abacus ak Imago: bann pal ki te parèt anba paj Tabula a pandan ou t ap tape a ale, epi ba yo, panèl yo ak mo yo swiv Lannwit kounye a tankou rès Ingenium, chak mo fasil pou li lajounen kou lannwit.",
+"Your apps in the library are brought up to their newest builds: Carpe Diem 1122 and its Public sample, The Forge 676 and its demonstration, Clavis 222 and Phaistos 4.12.": "App ou yo nan bibliyotèk la monte nan dènye vèsyon yo: Carpe Diem 1122 ak Public sample li, Fòj la vèsyon 676 ak demonstrasyon li, Clavis 222 ak Phaistos 4.12.",
+"Ingenium Full, Gift and Demo are now made for every device: for Macs with Apple silicon and with Intel, for iPhone and iPad, and for Fire tablets, as they are for Windows.": "Ingenium Full, Gift ak Demo fèt kounye a pou chak aparèy: pou Mac ki gen pis Apple ak sa ki gen Intel, pou iPhone ak iPad, ak pou tablèt Fire, menm jan yo fèt pou Windows.",
+"Lector's head now stands before Ephesus, made in 3D: the Library of Celsus at the foot of Curetes Street, by Day under a real photographed sky and by Night under the moon. Its words read clearly by Day and by Night.": "Tèt Lector kanpe kounye a devan Efèz, fèt an 3D: Bibliyotèk Celsus la nan pye lari Curetes, lajounen anba yon vrè syèl ki fotografye e lannwit anba lalin lan. Mo li yo li byen klè lajounen kou lannwit.",
+"Lector's instrument: seven designs in gold to choose from in the head's corner (the reading glass, the lectern, the inkwell and the quill, the cipher disc, the treasure binding, the reading dial and the scroll movement). Pressed, it says the step the reading is at.": "Enstriman Lector a: sèt desen an lò pou chwazi nan kwen tèt la (loup la, lutren an, ankriye a ak plim nan, disk chif la, kouvèti trezò a, kadran lekti a ak mouvman woulo a). Lè ou peze l, li di nan ki etap lekti a ye.",
+"Your apps in the library are brought up to their newest builds: Inkwell 7.57, whose Tabula no longer flashes a pale band at the foot of the page while you type, and Phaistos 4.13, its Master edition, with the Author Studio on the top bar.": "App ou yo nan bibliyotèk la monte nan dènye vèsyon yo: Inkwell 7.57, kote Tabula pa fè yon bann pal klere anba paj la ankò pandan w ap tape, ak Phaistos 4.13, edisyon Master li, ak Author Studio a sou ba anwo a.",
+"Mentes's turret now holds a ball of glass in each port that holds a model, in that model's own colour, as the old turret did: the balls turn with the turret, drift a little under your pointer and rock when you press them.": "Tourèl Mentes la kounye a kenbe yon boul an vit nan chak pò ki gen yon modèl, nan pwòp koulè modèl sa a, tankou ansyen tourèl la te fè: boul yo vire ak tourèl la, yo deplase yon ti kras anba kousè a epi yo balanse lè ou peze yo.",
+"In the Quiet Screen, the elven valley's middle waterfall, above the bridge and through its arch, now falls straight down its cliff, by Day and by Night; until now it ran down on a slant.": "Nan Ekran Trankil la, kaskad ki nan mitan Vale elf yo, anwo pon an ak atravè vout li, kounye a tonbe tou dwat sou falèz li, lajounen ak lannwit; jiskaprezan li te desann an dyagonal.",
+"When the look turns between Day and Night while you are on another page, as Auto does at dusk and at dawn, the instruments in the page heads now come back at their full size; until now Mentes's turret could come back small and off-centre.": "Lè aparans lan chanje ant lajounen ak lannwit pandan ou sou yon lòt paj, jan Auto fè l nan labrin ak nan douvanjou, enstriman ki nan tèt paj yo kounye a retounen nan tout gwosè yo; jiskaprezan tourèl Mentes la te ka retounen piti epi pa nan mitan.",
+"Vocatio's head now stands before Delphi, made in 3D: the Temple of Apollo on its terrace under the cliffs of Parnassus, by Day under a real photographed sky and by Night under the moon. Its compass is now gilt in a warm honey gold, its medallions in ivory and plum, and its words read on open sky.": "Tèt Vocatio kanpe kounye a devan Delf, fèt an 3D: tanp Apolon an sou teras li anba falèz Parnas yo, lajounen anba yon vrè syèl ki fotografye e lannwit anba lalin lan. Konpa li an lò kounye a, yon lò cho koulè siwo myèl, meday li yo koulè ivwa ak koulè prin, e mo li yo li sou yon syèl klè.",
+"Vesta's head is now one whole scene, made in 3D: a round temple on its quay across a still lake, among stone pines and cypresses, by Day under a real photographed sky and by Night with the hearth's fire glowing in its door. The stones of your day's steps lie on the lake, which mirrors the temple and ripples as before; nothing fades or veils any part of the card.": "Tèt Vesta se yon sèl sèn antye kounye a, fèt an 3D: yon tanp won sou waf li lòt bò yon lak trankil, nan mitan pen parasòl ak siprè, lajounen anba yon vrè syèl ki fotografye e lannwit ak dife fwaye a k ap klere nan pòt li. Wòch etap jounen ou yo poze sou lak la, ki reflete tanp lan epi fè vag tankou anvan; anyen pa efase ni kouvri okenn pati nan kat la.",
+"Vesta's lake now looks like real water: dark and deep where you look down into it and a mirror of the temple toward the far shore, with each stone of your day's steps sitting in it, ripples round it. Its words read clearly by Day, on calm water, a little heavier, each letter with a crisp light edge; on a sharp screen the pool is drawn at its full sharpness.": "Lak Vesta a sanble ak vrè dlo kounye a: fonse e fon kote ou gade anndan l, yon glas ki reflete tanp lan bò rivaj lwen an, chak wòch etap jounen ou yo chita ladan l, ak ti vag ozalantou yo. Mo li yo li klè lajounen, sou dlo kalm, yon ti jan pi gra, chak lèt ak yon ti bòdi klè; sou yon ekran ki file, basen an desine ak tout netete li.",
+"Vocatio's compass is now gilt in the very gold of the other instruments, and its broad chapter ring is now in the dial's pearl (by Night, its deep violet), so the gold stays on the case and the fine parts, lighter.": "Konpa Vocatio a an lò kounye a, menm lò ak lòt enstriman yo, e gwo bag gradyasyon li a kounye a koulè nak kadran an (lannwit, koulè vyolèt fonse li), konsa lò a rete sou bwat la ak ti detay fen yo, pi lejè.",
+"Vocatio's head now stands on the road ahead, made in 3D: a gravel road with its wheel tracks at a crossroads, a wooden signpost pointing three ways and a milestone at its foot, low stone walls along the verges; the road runs on between cypresses, through fields and olive groves, past farmhouses, to a town of learning on its terraced hill, its domed hall, its bell tower and its tower houses inside battlemented walls. By Day its clouds stand crisp in a real photographed sky; by Night the same clouds are silvered by the moon above the town, whose windows are lit, like the road's lanterns. Nothing fades or veils any part of the card.": "Tèt Vocatio kanpe kounye a sou wout devan ou, fèt an 3D: yon wout gravye ak tras wou yo nan yon kafou, yon poto siy an bwa ki montre twa direksyon ak yon bòn wòch nan pye l, ti mi wòch sou bò wout la; wout la kontinye ant pye sipre, atravè jaden ak pye oliv, devan kay fèm, rive nan yon vil konesans sou ti mòn li ki fèt an teras, ak gwo sal li ki gen yon dòm, klochè li ak kay tou li yo anndan miray ki gen kreno. Lajounen nwaj li yo parèt byen klè nan yon vrè syèl ki fotografye; lannwit menm nwaj sa yo vin koulè ajan anba lalin lan anlè vil la, ki gen fenèt li limen, tankou lantèn wout la. Anyen pa efase ni kouvri okenn pati nan kat la.",
+"Vocatio's compass has no grey left: the medallions of the stages still ahead are cream, its fine lines and ticks are bronze by Day and soft gold by Night, and its ivory is warmer; the gold and the violet are as before.": "Konpa Vocatio a pa gen anyen gri ankò: meday etap ki poko rive yo koulè krèm, ti liy fen li yo ak mak gradyasyon li yo koulè bwonz lajounen e yon lò dous lannwit, e ivwa li pi cho; lò a ak vyolèt la rete menm jan.",
+"In the Quiet Screen, the elven valley's middle waterfall is slanted again, as it was first made, in its own place, and now has its pair beside it, slanting the same way: each pours from the cliff's own edge and widens as it falls, behind the bridge, which stays steady; two more waterfalls stand further along the cliffs. The water is the same filmed water. The valley's houses are quieter too: by Night moonlit stone, their windows lit low and amber, as lamps and candles; by Day old ivory stone.": "Nan Ekran Trankil la, kaskad ki nan mitan Vale elf yo panche ankò, jan li te fèt okòmansman, nan pwòp plas li, e kounye a li gen marasa li bò kote l, ki panche menm jan: chak kaskad koule soti nan rebò falèz la menm epi vin pi laj pandan l ap tonbe, dèyè pon an, ki rete fèm; de lòt kaskad kanpe pi lwen sou falèz yo. Dlo a se menm dlo ki te filme a. Kay nan Vale a pi trankil tou: lannwit se wòch anba limyè lalin, fenèt yo limen ba e koulè jòn lò, tankou lanp ak bouji; lajounen se yon vye wòch koulè ivwa.",
+"Every edition of Ingenium now has the same heads and instruments as the master edition: the Guide and Settings open on heads of their own, each with its instrument; each head stands before its landscape; Mentes's turret is the gold turret, with a ball of glass in each port that holds a model; and Vesta opens on its temple across the lake.": "Chak edisyon Ingenium kounye a gen menm tèt ak menm enstriman ak edisyon prensipal la: Gid ak Reglaj louvri sou pwòp tèt yo, chak ak enstriman pa l; chak tèt kanpe devan peyizaj li; tourèl Mentes la se tourèl an lò a, ak yon boul an vit nan chak pò ki gen yon modèl; epi Vesta louvri sou tanp li lòt bò lak la.",
+"The street of Babylon, the city in 3D that you can walk through from the Quiet Screen, is now in every edition of Ingenium, as it is in the master edition.": "Lari Babilòn nan, vil an 3D ou ka mache ladan l depi ekran kalm lan, kounye a nan chak edisyon Ingenium, menm jan li ye nan edisyon prensipal la.",
+"In every language but English, the descriptions of the Guide's and Settings' instruments now read properly: an apostrophe no longer shows as a code.": "Nan chak lang ki pa angle, deskripsyon enstriman Gid la ak Reglaj yo kounye a li byen: yon apostwòf pa parèt kòm yon kòd ankò.",
+"Every instrument on the head cards now stands in one and the same gold, by Day and by Night, the instruments drawn live among them. In each head card's customising panel, one row turns every instrument to silver at once, and back to gold; the choice is kept, and every head follows it.": "Chak enstriman nan antèt yo kounye a an yon sèl ak menm lò a, lajounen kou lannwit, enstriman ki desinen an dirèk yo ladan yo tou. Nan panno pèsonalizasyon chak antèt, yon ranje fè tout enstriman yo pase an ajan yon sèl kou, epi tounen an lò; chwa a rete, e chak antèt swiv li.",
+"Concordia's night sky is crisp now: its clouds come from a photograph of a real sky taken in a fraction of a second, brought to a moonlit night in the card's own violet grey, with the moon in open sky. The smeared haze is gone.": "Syèl lannwit Concordia a klè kounye a: nwaj li yo soti nan yon foto yon vrè syèl yo pran nan yon fraksyon segonn, mennen nan yon nwit ak lalin nan gri vyolèt kat la, lalin nan nan syèl ki louvri a. Bwouya ki tache a ale.",
+"Vesta's sky is crisp now, in the sky and in the lake's mirror: by Day the same real sky read from a photograph with twice the detail, so its clouds are never enlarged; by Night the same clouds, moonlit, in place of the long exposure's smeared ones. The land, the temple and the trees are as they were.": "Syèl Vesta a klè kounye a, nan syèl la ak nan glas lak la: lajounen, menm vrè syèl la li nan yon foto ki gen de fwa plis detay, kidonk nwaj li yo pa janm grandi; lannwit, menm nwaj yo, anba lalin nan, nan plas nwaj ki tache nan foto long ekspozisyon an. Tè a, tanp lan ak pye bwa yo rete jan yo te ye.",
+"Vesta's card can now hold one of four instruments, chosen in its customising panel: the pool of stones, as before; Vesta's flame, an oil lamp whose real flame comes from photographs of a real candle flame, and which leaps when pressed; or the abacus, whose bead slides across when pressed. Each lifts under the pointer, in gold or in silver as every instrument is.": "Kat Vesta a ka kounye a gen youn nan kat enstriman, ou chwazi nan panno pèsonalizasyon li: basen wòch yo, tankou anvan; flanm Vesta, yon lanp lwil ki gen yon vrè flanm ki soti nan foto yon vrè flanm bouji, e ki sote lè ou peze l; oswa abak la, ki fè grenn li glise lè ou peze l. Chak leve anba kursè a, an lò oswa an ajan tankou tout enstriman.",
+"Vesta's fourth instrument is a real hourglass: its glass one blown double bulb, its sand rendered through the glass at every moment of its run, so it falls for about a minute, the falling stream drawn grain by grain; press it to turn it. Its sand is purple, or natural, chosen in a row of Vesta's customising panel; in gold or in silver, the silver polished and deep.": "Katriyèm enstriman Vesta a se yon vrè sabliye: vè li se yon sèl doub boul yo soufle, sab li rann atravè vè a nan chak moman pandan l ap koule, konsa li koule pandan apeprè yon minit, ti filè ki tonbe a desine grenn pa grenn; peze l pou vire l. Sab li vyolèt, oswa natirèl, ou chwazi nan yon ranje nan panno pèsonalizasyon Vesta a; an lò oswa an ajan, ajan an poli e fon."
 },
 "g": {
 "Status: {1}. The app needs its engine once before models can run.": "Estati: {1}. Aplikasyon an bezwen motè li yon fwa anvan modèl yo ka mache.",
@@ -6610,7 +7785,12 @@
 "{1} your password and your ten words. One more, kept somewhere else, makes being locked out very unlikely.": "{1} modpas ou ak dis mo ou yo. Yon lòt ankò, ou kenbe yon lòt kote, fè li prèske enposib pou w rete bloke deyò.",
 "Used {n} facts Ingenium knows: {1}": "Li sèvi ak {n} fè Ingenium konnen: {1}",
 "Used {n} fact Ingenium knows: {1}": "Li sèvi ak {n} fè Ingenium konnen: {1}",
-"A model you made in Ollama keeps its instructions in its Modelfile. In a terminal, {1} followed by the model's name prints it. Paste it here: its instructions become a way of working, which any conversation can switch on with the + key, and a folder can carry.": "Yon modèl ou fè nan Ollama kenbe enstriksyon li yo nan Modelfile li. Nan yon tèminal, {1} swivi pa non modèl la montre l. Kole l isit la: enstriksyon li yo tounen yon fason pou travay, ke nenpòt konvèsasyon ka limen ak bouton + la, e ke yon dosye ka pote."
+"A model you made in Ollama keeps its instructions in its Modelfile. In a terminal, {1} followed by the model's name prints it. Paste it here: its instructions become a way of working, which any conversation can switch on with the + key, and a folder can carry.": "Yon modèl ou fè nan Ollama kenbe enstriksyon li yo nan Modelfile li. Nan yon tèminal, {1} swivi pa non modèl la montre l. Kole l isit la: enstriksyon li yo tounen yon fason pou travay, ke nenpòt konvèsasyon ka limen ak bouton + la, e ke yon dosye ka pote.",
+"GitHub calls it {1}": "GitHub rele l {1}",
+"Point at the tree to still it; {1} to see what it changed, in the panels below.": "Mete kousè a sou pyebwa a pou l rete; {1} pou w wè sa li chanje, nan panèl ki anba yo.",
+"{1} Made in Opes: {2}": "{1} Fèt nan Opes: {2}",
+"It works only in {1}.": "Li travay sèlman nan {1}.",
+"It works only in {1} and {2}.": "Li travay sèlman nan {1} ak {2}."
 },
 "p": [
 [
@@ -10180,6 +11360,1198 @@
 [
 "{n} new",
 "{n} nouvo"
+],
+[
+"GitHub's limit of requests without a token is reached for this hour; it opens again at {t}. A token (Chat, the + key, Add from GitHub) raises the limit.",
+"Limit demann GitHub san jeton an rive pou lè sa a; l ap rekòmanse a {t}. Yon jeton (Chat, bouton + a, Ajoute depi GitHub) monte limit lan."
+],
+[
+"GitHub refused to show {w} to this device.",
+"GitHub refize montre aparèy sa a {w}."
+],
+[
+"{w} was not found on GitHub. Check the link; if it is private, add a token (Chat, the + key, Add from GitHub) and try again.",
+"Yo pa jwenn {w} sou GitHub. Tcheke lyen an; si li prive, ajoute yon jeton (Chat, bouton + a, Ajoute depi GitHub) epi eseye ankò."
+],
+[
+"GitHub answered with an error ({#}).",
+"GitHub reponn ak yon erè ({#})."
+],
+[
+"Asking GitHub for {w}…",
+"N ap mande GitHub {w}…"
+],
+[
+"Reading its files: {#1} of {#2}…",
+"N ap li fichye li yo: {#1} sou {#2}…"
+],
+[
+"Reading its issues: {#} so far…",
+"N ap li pwoblèm li yo: {#} jiskaprezan…"
+],
+[
+"Reading the comments: {#} so far…",
+"N ap li kòmantè yo: {#} jiskaprezan…"
+],
+[
+"{w1} is in the folder {w2}: its README, {#1} files and {#2} issues ({#3} open).",
+"{w1} nan dosye {w2} a: README li, {#1} fichye ak {#2} pwoblèm ({#3} louvri)."
+],
+[
+"{w} is up to date: {#1} files and {#2} issues ({#3} open).",
+"{w} ajou: {#1} fichye ak {#2} pwoblèm ({#3} louvri)."
+],
+[
+"{w1} is in the folder {w2}: its README, {#1} files and {#2} issue ({#3} open).",
+"{w1} nan dosye {w2} a: README li, {#1} fichye ak {#2} pwoblèm ({#3} louvri)."
+],
+[
+"{w} is up to date: {#1} files and {#2} issue ({#3} open).",
+"{w} ajou: {#1} fichye ak {#2} pwoblèm ({#3} louvri)."
+],
+[
+"{w1} is in the folder {w2}: its README, {#1} file and {#2} issues ({#3} open).",
+"{w1} nan dosye {w2} a: README li, {#1} fichye ak {#2} pwoblèm ({#3} louvri)."
+],
+[
+"{w} is up to date: {#1} file and {#2} issues ({#3} open).",
+"{w} ajou: {#1} fichye ak {#2} pwoblèm ({#3} louvri)."
+],
+[
+"{w1} is in the folder {w2}: its README, {#1} file and {#2} issue ({#3} open).",
+"{w1} nan dosye {w2} a: README li, {#1} fichye ak {#2} pwoblèm ({#3} louvri)."
+],
+[
+"{w} is up to date: {#1} file and {#2} issue ({#3} open).",
+"{w} ajou: {#1} fichye ak {#2} pwoblèm ({#3} louvri)."
+],
+[
+"{w1} goes with your next message, in a new conversation in {w2}.",
+"{w1} ap ale ak pwochen mesaj ou, nan yon nouvo konvèsasyon nan {w2}."
+],
+[
+"It could not be added: {w}",
+"Yo pa t ka ajoute l: {w}"
+],
+[
+"{w1} was taken out of {w2}.",
+"Yo retire {w1} nan {w2}."
+],
+[
+"Take {w1} out of {w2}? Its README, files and issues kept here go; the repository on GitHub is not touched.",
+"Retire {w1} nan {w2}? README li, fichye li yo ak pwoblèm li yo ki kenbe isit la ap ale; yo pa touche depo a sou GitHub."
+],
+[
+"GitHub repository: {w}",
+"Depo GitHub: {w}"
+],
+[
+"{w1} Branch {w2}, brought in {d}, private. Its README goes with every conversation in this folder; a file or an issue goes with a conversation when you use it.",
+"{w1} Branch {w2}, depo prive a antre {d}. README li ale ak chak konvèsasyon nan dosye sa a; fichye yo ak pwoblèm yo ale ak yon konvèsasyon lè ou sèvi ak yo."
+],
+[
+"{w1} Branch {w2}, brought in {d}. Its README goes with every conversation in this folder; a file or an issue goes with a conversation when you use it.",
+"{w1} Branch {w2}, depo a antre {d}. README li ale ak chak konvèsasyon nan dosye sa a; fichye yo ak pwoblèm yo ale ak yon konvèsasyon lè ou sèvi ak yo."
+],
+[
+"Branch {w}, brought in {d}, private. Its README goes with every conversation in this folder; a file or an issue goes with a conversation when you use it.",
+"Branch {w}, depo prive a antre {d}. README li ale ak chak konvèsasyon nan dosye sa a; fichye yo ak pwoblèm yo ale ak yon konvèsasyon lè ou sèvi ak yo."
+],
+[
+"Branch {w}, brought in {d}. Its README goes with every conversation in this folder; a file or an issue goes with a conversation when you use it.",
+"Branch {w}, depo a antre {d}. README li ale ak chak konvèsasyon nan dosye sa a; fichye yo ak pwoblèm yo ale ak yon konvèsasyon lè ou sèvi ak yo."
+],
+[
+"Files ({#})",
+"Fichye ({#})"
+],
+[
+"Issues ({#})",
+"Pwoblèm ({#})"
+],
+[
+"Left out: {r}. GitHub gave only part of a very large file list. Only the first 5,000 issues or 10,000 comments were read.",
+"Kite deyò: {r}. GitHub bay sèlman yon pati nan yon lis fichye ki trè long. Se sèlman 5 000 premye pwoblèm yo oswa 10 000 premye kòmantè yo ki te li."
+],
+[
+"Left out: {r}. GitHub gave only part of a very large file list.",
+"Kite deyò: {r}. GitHub bay sèlman yon pati nan yon lis fichye ki trè long."
+],
+[
+"Left out: {r}. Only the first 5,000 issues or 10,000 comments were read.",
+"Kite deyò: {r}. Se sèlman 5 000 premye pwoblèm yo oswa 10 000 premye kòmantè yo ki te li."
+],
+[
+"Left out: {r}.",
+"Kite deyò: {r}."
+],
+[
+"{#} not text (pictures, archives and the like)",
+"{#} ki pa tèks (foto, achiv ak lòt bagay konsa)"
+],
+[
+"{#} over 1 MB",
+"{#} ki depase 1 MB"
+],
+[
+"{#} beyond 3,000 files or 25 MB of text",
+"{#} ki depase 3 000 fichye oswa 25 MB tèks"
+],
+[
+"{#} GitHub did not give",
+"{#} GitHub pa t bay"
+],
+[
+"Find a file in {w}",
+"Jwenn yon fichye nan {w}"
+],
+[
+"{#} more: type a few letters of a name to find them.",
+"{#} ankò: tape kèk lèt nan yon non pou jwenn yo."
+],
+[
+"{#} comment",
+"{#} kòmantè"
+],
+[
+"{#} comments",
+"{#} kòmantè"
+],
+[
+"None of these. ({#} pull request was left out.)",
+"Pa gen pwoblèm konsa. ({#} demann fizyon te rete deyò.)"
+],
+[
+"None of these. ({#} pull requests were left out.)",
+"Pa gen pwoblèm konsa. ({#} demann fizyon te rete deyò.)"
+],
+[
+"This repository has no issues. ({#} pull request was left out.)",
+"Depo sa a pa gen pwoblèm. ({#} demann fizyon te rete deyò.)"
+],
+[
+"This repository has no issues. ({#} pull requests were left out.)",
+"Depo sa a pa gen pwoblèm. ({#} demann fizyon te rete deyò.)"
+],
+[
+"You agreed to these terms (Version {#}, {d1}) on {d2} at {t}. Kept on this device only.",
+"Ou te dakò ak kondisyon sa yo (Vèsyon {#}, {d1}) {d2} a {t}. Kenbe sou aparèy sa a sèlman."
+],
+[
+"{n} file changed since the last version. Keeping it makes a point you can always come back to.",
+"{n} fichye chanje depi dènye vèsyon an. Lè w kenbe chanjman an, sa fè yon pwen ou ka toujou retounen."
+],
+[
+"{n} files changed since the last version. Keeping it makes a point you can always come back to.",
+"{n} fichye chanje depi dènye vèsyon an. Lè w kenbe chanjman an, sa fè yon pwen ou ka toujou retounen."
+],
+[
+"{n} change not kept yet",
+"{n} chanjman poko kenbe"
+],
+[
+"{n} changes not kept yet",
+"{n} chanjman poko kenbe"
+],
+[
+"{n} change not kept yet.",
+"{n} chanjman poko kenbe."
+],
+[
+"{n} changes not kept yet.",
+"{n} chanjman poko kenbe."
+],
+[
+"{n} run failed",
+"{n} egzekisyon echwe"
+],
+[
+"{n} runs failed",
+"{n} egzekisyon echwe"
+],
+[
+"{n} run failed.",
+"{n} egzekisyon echwe."
+],
+[
+"{n} runs failed.",
+"{n} egzekisyon echwe."
+],
+[
+"{n1} open issue and {n2} open pull request",
+"{n1} pwoblèm louvri ak {n2} demann fizyon louvri"
+],
+[
+"{n1} open issue and {n2} open pull requests",
+"{n1} pwoblèm louvri ak {n2} demann fizyon louvri"
+],
+[
+"{n1} open issues and {n2} open pull request",
+"{n1} pwoblèm louvri ak {n2} demann fizyon louvri"
+],
+[
+"{n1} open issues and {n2} open pull requests",
+"{n1} pwoblèm louvri ak {n2} demann fizyon louvri"
+],
+[
+"A lesson: {s}",
+"Yon leson: {s}"
+],
+[
+"GitHub: {w} · {s}",
+"GitHub: {w} · {s}"
+],
+[
+"The tree of {w}'s versions",
+"Pyebwa vèsyon {w} yo"
+],
+[
+"{n} version",
+"{n} vèsyon"
+],
+[
+"{n} versions",
+"{n} vèsyon"
+],
+[
+"{n} version.",
+"{n} vèsyon."
+],
+[
+"{n} versions.",
+"{n} vèsyon."
+],
+[
+"{n} idea",
+"{n} lide"
+],
+[
+"{n} ideas",
+"{n} lide"
+],
+[
+"{n} idea.",
+"{n} lide."
+],
+[
+"{n} ideas.",
+"{n} lide."
+],
+[
+"{n} release",
+"{n} vèsyon pibliye"
+],
+[
+"{n} releases",
+"{n} vèsyon pibliye"
+],
+[
+"{n} release.",
+"{n} vèsyon pibliye."
+],
+[
+"{n} releases.",
+"{n} vèsyon pibliye."
+],
+[
+"{#} and more versions",
+"{#} vèsyon oswa plis"
+],
+[
+"{#} and more versions.",
+"{#} vèsyon oswa plis."
+],
+[
+"{n} kept here",
+"{n} kenbe isit la"
+],
+[
+"{w}'s logo. Press it for fun.",
+"Logo {w}. Peze l pou w pran plezi."
+],
+[
+"{w}: press me",
+"{w}: peze m"
+],
+[
+"This is the room's main key: {w}.",
+"Men bouton prensipal chanm nan: {w}."
+],
+[
+"{s} ✓",
+"{s} ✓"
+],
+[
+"#{#} opened Today, {t}",
+"#{#} louvri jodi a, {t}"
+],
+[
+"#{#} closed Today, {t}",
+"#{#} fèmen jodi a, {t}"
+],
+[
+"#{#} closed Today, {t} by version {w}",
+"#{#} fèmen jodi a, {t} pa vèsyon {w}"
+],
+[
+"#{#1} closed Today, {t} by pull request #{#2}",
+"#{#1} fèmen jodi a, {t} pa demann fizyon #{#2}"
+],
+[
+"You opened it Today, {t}",
+"Ou louvri l jodi a, {t}"
+],
+[
+"{w} opened it Today, {t}",
+"{w} louvri l jodi a, {t}"
+],
+[
+"opened Today, {t}",
+"louvri jodi a, {t}"
+],
+[
+"merged Today, {t}",
+"fizyone jodi a, {t}"
+],
+[
+"closed Today, {t}",
+"fèmen jodi a, {t}"
+],
+[
+"#{#} · {w1} into {w2} · opened Today, {t}",
+"#{#} · {w1} nan {w2} · louvri jodi a, {t}"
+],
+[
+"#{#} · {w1} into {w2} · merged Today, {t}",
+"#{#} · {w1} nan {w2} · fizyone jodi a, {t}"
+],
+[
+"#{#} · {w1} into {w2} · closed Today, {t}",
+"#{#} · {w1} nan {w2} · fèmen jodi a, {t}"
+],
+[
+"Closed Today, {t} without being merged. Reopen it to merge it.",
+"Fèmen jodi a, {t} san yo pa t fizyone l. Relouvri l pou fizyone l."
+],
+[
+"#{#} opened Yesterday, {t}",
+"#{#} louvri yè, {t}"
+],
+[
+"#{#} closed Yesterday, {t}",
+"#{#} fèmen yè, {t}"
+],
+[
+"#{#} closed Yesterday, {t} by version {w}",
+"#{#} fèmen yè, {t} pa vèsyon {w}"
+],
+[
+"#{#1} closed Yesterday, {t} by pull request #{#2}",
+"#{#1} fèmen yè, {t} pa demann fizyon #{#2}"
+],
+[
+"You opened it Yesterday, {t}",
+"Ou louvri l yè, {t}"
+],
+[
+"{w} opened it Yesterday, {t}",
+"{w} louvri l yè, {t}"
+],
+[
+"opened Yesterday, {t}",
+"louvri yè, {t}"
+],
+[
+"merged Yesterday, {t}",
+"fizyone yè, {t}"
+],
+[
+"closed Yesterday, {t}",
+"fèmen yè, {t}"
+],
+[
+"#{#} · {w1} into {w2} · opened Yesterday, {t}",
+"#{#} · {w1} nan {w2} · louvri yè, {t}"
+],
+[
+"#{#} · {w1} into {w2} · merged Yesterday, {t}",
+"#{#} · {w1} nan {w2} · fizyone yè, {t}"
+],
+[
+"#{#} · {w1} into {w2} · closed Yesterday, {t}",
+"#{#} · {w1} nan {w2} · fèmen yè, {t}"
+],
+[
+"Closed Yesterday, {t} without being merged. Reopen it to merge it.",
+"Fèmen yè, {t} san yo pa t fizyone l. Relouvri l pou fizyone l."
+],
+[
+"#{#} opened {d}, {t}",
+"#{#} louvri {d}, {t}"
+],
+[
+"#{#} closed {d}, {t}",
+"#{#} fèmen {d}, {t}"
+],
+[
+"#{#} closed {d}, {t} by version {w}",
+"#{#} fèmen {d}, {t} pa vèsyon {w}"
+],
+[
+"#{#1} closed {d}, {t} by pull request #{#2}",
+"#{#1} fèmen {d}, {t} pa demann fizyon #{#2}"
+],
+[
+"You opened it {d}, {t}",
+"Ou louvri l {d}, {t}"
+],
+[
+"{w} opened it {d}, {t}",
+"{w} louvri l {d}, {t}"
+],
+[
+"opened {d}, {t}",
+"louvri {d}, {t}"
+],
+[
+"merged {d}, {t}",
+"fizyone {d}, {t}"
+],
+[
+"closed {d}, {t}",
+"fèmen {d}, {t}"
+],
+[
+"#{#} · {w1} into {w2} · opened {d}, {t}",
+"#{#} · {w1} nan {w2} · louvri {d}, {t}"
+],
+[
+"#{#} · {w1} into {w2} · merged {d}, {t}",
+"#{#} · {w1} nan {w2} · fizyone {d}, {t}"
+],
+[
+"#{#} · {w1} into {w2} · closed {d}, {t}",
+"#{#} · {w1} nan {w2} · fèmen {d}, {t}"
+],
+[
+"Closed {d}, {t} without being merged. Reopen it to merge it.",
+"Fèmen {d}, {t} san yo pa t fizyone l. Relouvri l pou fizyone l."
+],
+[
+"Today, {t}",
+"Jodi a, {t}"
+],
+[
+"Yesterday, {t}",
+"Yè, {t}"
+],
+[
+"Issue {#}, open: {w}",
+"Pwoblèm {#}, louvri: {w}"
+],
+[
+"Issue {#}, closed: {w}",
+"Pwoblèm {#}, fèmen: {w}"
+],
+[
+"Pull request {#}, open: {w}",
+"Demann fizyon {#}, louvri: {w}"
+],
+[
+"Pull request {#}, merged: {w}",
+"Demann fizyon {#}, fizyone: {w}"
+],
+[
+"Pull request {#}, closed: {w}",
+"Demann fizyon {#}, fèmen: {w}"
+],
+[
+"Issue #{#} is open.",
+"Pwoblèm #{#} louvri."
+],
+[
+"Delete issue #{#}?",
+"Efase pwoblèm #{#}?"
+],
+[
+"Issue #{#} is closed.",
+"Pwoblèm #{#} fèmen."
+],
+[
+"Issue #{#} is closed, with your comment.",
+"Pwoblèm #{#} fèmen, ak kòmantè ou a."
+],
+[
+"Issue #{#} is open again.",
+"Pwoblèm #{#} relouvri."
+],
+[
+"Issue #{#} is deleted.",
+"Pwoblèm #{#} efase."
+],
+[
+"The title of #{#}",
+"Tit #{#}"
+],
+[
+"The labels of #{#}",
+"Etikèt #{#} yo"
+],
+[
+"Labels given: {w}",
+"Etikèt yo bay: {w}"
+],
+[
+"Labels given: {w1}; taken away: {w2}",
+"Etikèt yo bay: {w1}; yo retire: {w2}"
+],
+[
+"taken away: {w}",
+"yo retire: {w}"
+],
+[
+"The title was “{w}”",
+"Tit la te « {w} »"
+],
+[
+"{n} comments",
+"{n} kòmantè"
+],
+[
+"There is already a milestone called “{w}”.",
+"Gen yon etap ki rele « {w} » deja."
+],
+[
+"Added to the milestone “{w}”",
+"Ajoute nan etap « {w} »"
+],
+[
+"Taken out of the milestone “{w}”",
+"Retire nan etap « {w} »"
+],
+[
+"Moved from the milestone “{w1}” to “{w2}”",
+"Deplase soti nan etap « {w1} » pou ale nan « {w2} »"
+],
+[
+"Start a new idea in Ideas, keep a version on it, and come back: it can then ask to be brought into {w}.",
+"Kòmanse yon nouvo lide nan Lide, kenbe yon vèsyon sou li, epi tounen: lè sa a li ka mande pou yo mete l nan {w}."
+],
+[
+"Nothing to bring in: {w1} already has every version of {w2}.",
+"Anyen pou mete: {w1} deja gen tout vèsyon {w2}."
+],
+[
+"Pull request #{#} already asks for this.",
+"Demann fizyon #{#} deja mande sa."
+],
+[
+"Pull request #{#} is open.",
+"Demann fizyon #{#} louvri."
+],
+[
+"Its versions are in {w}.",
+"Vèsyon li yo nan {w}."
+],
+[
+"What {w1} changed since it parted from {w2} (at version {w3}). Press a file to see it line by line.",
+"Sa {w1} chanje depi li te separe ak {w2} (nan vèsyon {w3}). Peze yon fichye pou w wè l liy pa liy."
+],
+[
+"Pull request #{#} is closed. Its idea stays in Ideas.",
+"Demann fizyon #{#} fèmen. Lide li rete nan Lide."
+],
+[
+"The idea “{w}” is no longer here.",
+"Lide « {w} » la pa la ankò."
+],
+[
+"Nothing in {w} crossed these changes: they come in cleanly.",
+"Anyen nan {w} pa kwaze chanjman sa yo: yo antre pwòp."
+],
+[
+"{w1} has every version of {w2}.",
+"{w1} gen tout vèsyon {w2}."
+],
+[
+"Delete the idea “{w}”",
+"Efase lide « {w} » la"
+],
+[
+"You are working on “{w1}”: switch to {w2} in Ideas first.",
+"W ap travay sou « {w1} »: pase sou {w2} nan Lide anvan."
+],
+[
+"The idea “{w1}” is deleted. Its versions stay in {w2}.",
+"Lide « {w1} » la efase. Vèsyon li yo rete nan {w2}."
+],
+[
+"“{w}” is back in Ideas.",
+"« {w} » tounen nan Lide."
+],
+[
+"The idea “{w}” was deleted",
+"Lide « {w} » la te efase"
+],
+[
+"Moved to {s}.",
+"Deplase nan {s}."
+],
+[
+"Add {n}",
+"Ajoute {n}"
+],
+[
+"Delete the page “{w}”?",
+"Efase paj « {w} » la?"
+],
+[
+"Editing “{w}”",
+"N ap modifye « {w} »"
+],
+[
+"Writing “{w}”",
+"N ap ekri « {w} »"
+],
+[
+"There is a page called “{w}” already.",
+"Gen yon paj ki rele « {w} » deja."
+],
+[
+"“{w}” is saved.",
+"Paj « {w} » la anrejistre."
+],
+[
+"The history of “{w}”",
+"Istwa « {w} »"
+],
+[
+"{w} (working here)",
+"{w} (w ap travay la a)"
+],
+[
+"“{w}” is not in this version",
+"« {w} » pa nan vèsyon sa a"
+],
+[
+"Editing is for the idea you are working on, {w}: choose it above, or switch to this one in Ideas.",
+"Modifikasyon fèt sou lide w ap travay la, {w}: chwazi l anlè a, oswa pase sou sa a nan Lide."
+],
+[
+"You can edit the files of {w} only",
+"Ou ka modifye fichye {w} sèlman"
+],
+[
+"In every file of {w} as it is now. Nothing changes until you press Replace; then each change waits under Changes, where any part can be put back.",
+"Nan chak fichye {w} jan li ye kounye a. Anyen pa chanje jiskaske ou peze Ranplase; lè sa a chak chanjman ap tann nan Chanjman, kote nenpòt pati ka remete."
+],
+[
+"Part {n} is put back as it was in the version kept. The other changes stay.",
+"Pati {n} remete jan li te ye nan vèsyon yo kenbe a. Lòt chanjman yo rete."
+],
+[
+"Setting the start and {w} side by side…",
+"N ap mete kòmansman an ak {w} kòt a kòt…"
+],
+[
+"Setting {w1} and {w2} side by side…",
+"N ap mete {w1} ak {w2} kòt a kòt…"
+],
+[
+"1 version from the start to {w}",
+"1 vèsyon depi kòmansman an rive nan {w}"
+],
+[
+"{n} versions from the start to {w}",
+"{n} vèsyon depi kòmansman an rive nan {w}"
+],
+[
+"1 version from {w1} to {w2}",
+"1 vèsyon depi {w1} rive nan {w2}"
+],
+[
+"{n} versions from {w1} to {w2}",
+"{n} vèsyon depi {w1} rive nan {w2}"
+],
+[
+"{n} files changed",
+"{n} fichye chanje"
+],
+[
+"Where {w} ships from. Every package is made from here.",
+"Kote yo livre {w} soti. Chak pakè kreye apati isit la."
+],
+[
+"Now working on “{w}”. Your files follow it.",
+"Kounye a w ap travay sou « {w} ». Fichye ou yo swiv li."
+],
+[
+"main already has everything from “{w}”.",
+"main deja gen tout sa ki nan « {w} »."
+],
+[
+"Both versions are in {n} file(s): open them in Code, keep one of each, then keep this version.",
+"De vèsyon yo nan {n} fichye: louvri yo nan Kòd, kenbe youn nan chak, epi kenbe vèsyon sa a."
+],
+[
+"Saved: {w1}, {w2}. Any git clones it.",
+"Anrejistre: {w1}, {w2}. Nenpòt git ka klone l."
+],
+[
+"Saved: {w1}, {w2}.",
+"Anrejistre: {w1}, {w2}."
+],
+[
+"Release {w} marked.",
+"Vèsyon pibliye {w} make."
+],
+[
+"What must be true before anything joins {w}. Fabrica holds to them on this computer; a program other than Fabrica that writes to the repository is not held by them.",
+"Sa ki dwe vre anvan anyen antre nan {w}. Fabrica respekte yo sou òdinatè sa a; yon lòt pwogram ki pa Fabrica ki ekri nan depo a pa oblije respekte yo."
+],
+[
+"Rules before main: everything {w} waits for is here.",
+"Règ anvan main: tout sa {w} ap tann yo la a."
+],
+[
+"{n} left in the code",
+"{n} ki rete nan kòd la"
+],
+[
+"Fabrica could not name the licence of: {w}",
+"Fabrica pa t ka nonmen lisans: {w}"
+],
+[
+"{n} new while you were away",
+"{n} bagay nouvo pandan ou pa t la"
+],
+[
+"nothing loaded or called from outside the app, in {n} files read",
+"anyen pa chaje ni rele andeyò aplikasyon an, nan {n} fichye yo li"
+],
+[
+"Release notes for {w}",
+"Nòt vèsyon pou {w}"
+],
+[
+"over {n}",
+"plis pase {n}"
+],
+[
+"files now · {w}",
+"fichye kounye a · {w}"
+],
+[
+"{n} open",
+"{n} louvri"
+],
+[
+"{n} closed issues",
+"{n} pwoblèm fèmen"
+],
+[
+"{n1} merged · {n2} closed pull requests",
+"{n1} fizyone · {n2} demann fizyon fèmen"
+],
+[
+"the last 16 weeks · {n}",
+"16 dènye semèn yo · {n}"
+],
+[
+"The week of {d}",
+"Semèn {d}"
+],
+[
+"1 version · since {d}",
+"1 vèsyon · depi {d}"
+],
+[
+"{n} versions · since {d}",
+"{n} vèsyon · depi {d}"
+],
+[
+"Other ({w})",
+"Lòt ({w})"
+],
+[
+"{w} is starred: it stands first in Your apps.",
+"{w} gen yon zetwal: li vini an premye nan Aplikasyon ou yo."
+],
+[
+"Forked from {w}",
+"Fork {w}"
+],
+[
+"Made from the template {w}",
+"Kreye apati modèl {w}"
+],
+[
+"{w} is the main idea.",
+"{w} se lide prensipal la."
+],
+[
+"There is a label called “{w}” already.",
+"Gen yon etikèt ki rele « {w} » deja."
+],
+[
+"The label “{w}” is kept.",
+"Etikèt « {w} » la kenbe."
+],
+[
+"Remove the label “{w}”?",
+"Retire etikèt « {w} » la?"
+],
+[
+"{w1} is here, with the whole history of {w2}.",
+"{w1} la a, ak tout istwa {w2}."
+],
+[
+"A new app from {w}",
+"Yon nouvo aplikasyon apati {w}"
+],
+[
+"{w1} is here, made from {w2}.",
+"{w1} la a, kreye apati {w2}."
+],
+[
+"Bring back the issues and pages in “{w}”?",
+"Remete pwoblèm ak paj ki nan « {w} »?"
+],
+[
+"It holds the notes of {n} apps. For each of them, what the copy holds takes the place of what is here now. Apps the copy does not name are not touched.",
+"Li genyen nòt {n} aplikasyon. Pou chak, sa kopi a genyen pran plas sa ki la kounye a. Yo pa touche aplikasyon kopi a pa nonmen yo."
+],
+[
+"Made · {w}",
+"Kreye · {w}"
+],
+[
+"Make and save: {s}",
+"Kreye epi anrejistre: {s}"
+],
+[
+"Make and save again: {s}",
+"Kreye epi anrejistre ankò: {s}"
+],
+[
+"Choose a way: {s}",
+"Chwazi yon fason: {s}"
+],
+[
+"Make the chosen ({n})",
+"Kreye seleksyon an ({n})"
+],
+[
+"{#} min left",
+"{#} min ki rete"
+],
+[
+"break, {#} min",
+"poz, {#} min"
+],
+[
+"On in Blender {#}",
+"Limen nan Blender {#}"
+],
+[
+"Needs Blender {#}",
+"Bezwen Blender {#}"
+],
+[
+"{#} · GPL licence · a Blender add-on",
+"{#} · lisans GPL · yon ekstansyon Blender"
+],
+[
+"{#} KB",
+"{#} KB"
+],
+[
+"Made by {w}",
+"Fèt pa {w}"
+],
+[
+"On in Blender {#} kept by Opes, in its own settings. A Blender you installed yourself is never touched.",
+"Limen nan Blender {#} Opes kenbe a, nan pwòp reglaj li. Yo pa janm manyen yon Blender ou te enstale tèt ou."
+],
+[
+"It needs Blender {#1} or newer; the Blender kept here is {#2}.",
+"Li bezwen Blender {#1} oswa pi nouvo; Blender ki kenbe isit la se {#2}."
+],
+[
+"Blender opens, with {w} on.",
+"Blender ap louvri, ak {w} limen."
+],
+[
+"{w} was removed.",
+"Yo retire {w}."
+],
+[
+"It was not removed: {s}",
+"Yo pa t retire l: {s}"
+],
+[
+"Getting {w} from extensions.blender.org…",
+"Ap jwenn {w} nan extensions.blender.org…"
+],
+[
+"It could not be got: {s}",
+"Yo pa t ka jwenn li: {s}"
+],
+[
+"{w} is on in Blender, checked against its makers' fingerprint.",
+"{w} limen nan Blender, verifye ak anprent moun ki fè l yo."
+],
+[
+"It was not added: {s}",
+"Yo pa t ajoute l: {s}"
+],
+[
+"{#} of your add-ons are not in this Blender. Press to get them back.",
+"{#} nan ekstansyon ou yo pa nan Blender sa a. Peze pou jwenn yo ankò."
+],
+[
+"They could not be got: {s}",
+"Yo pa t ka jwenn yo: {s}"
+],
+[
+"By Day, a quick look: {s}",
+"Lajounen, yon ti apèsi rapid: {s}"
+],
+[
+"By Day, the full picture: {s}",
+"Lajounen, imaj konplè a: {s}"
+],
+[
+"By Night, a quick look: {s}",
+"Lannwit, yon ti apèsi rapid: {s}"
+],
+[
+"By Night, the full picture: {s}",
+"Lannwit, imaj konplè a: {s}"
+],
+[
+"Tracing the light: sample {#1} of {#2}",
+"Limyè a ap trase: echantiyon {#1} sou {#2}"
+],
+[
+"Waiting for the night ({#})",
+"L ap tann lannwit ({#})"
+],
+[
+"{#} renders ahead of it",
+"{#} rann devan l"
+],
+[
+"not drawn ({s})",
+"pa desine ({s})"
+],
+[
+"Made by Day: {w}. It is in Made in Opes.",
+"Fèt lajounen: {w}. Li nan Fèt nan Opes."
+],
+[
+"Made by Night: {w}. It is in Made in Opes.",
+"Fèt lannwit: {w}. Li nan Fèt nan Opes."
+],
+[
+"Blender could not draw {w}: {s}",
+"Blender pa t ka desine {w}: {s}"
+],
+[
+"It could not be done: {s}",
+"Sa pa t ka fèt: {s}"
+],
+[
+"{#1} of {#2}",
+"{#1} sou {#2}"
+],
+[
+"All {#}",
+"Tout {#}"
+],
+[
+"A new render waits for the night, from {#1} to {#2}.",
+"Yon nouvo rann ap tann lannwit, depi {#1} rive {#2}."
+],
+[
+"{d} · from Opes",
+"{d} · soti nan Opes"
+],
+[
+"{d} · from Chat",
+"{d} · soti nan Chat"
+],
+[
+"{d} · from a page",
+"{d} · soti nan yon paj"
+],
+[
+"{d} · from Opes · being drawn",
+"{d} · soti nan Opes · y ap desine l"
+],
+[
+"{d} · from Chat · being drawn",
+"{d} · soti nan Chat · y ap desine l"
+],
+[
+"Made {d} in Opes · a quick look",
+"Fèt {d} nan Opes · yon ti apèsi rapid"
+],
+[
+"Made {d} in Opes · the full picture",
+"Fèt {d} nan Opes · imaj konplè a"
+],
+[
+"Made {d} from Chat · a quick look",
+"Fèt {d} soti nan Chat · yon ti apèsi rapid"
+],
+[
+"Made {d} from Chat · the full picture",
+"Fèt {d} soti nan Chat · imaj konplè a"
+],
+[
+"Made {d} in Opes · being drawn",
+"Fèt {d} nan Opes · y ap desine l"
+],
+[
+"Made {d} from Chat · being drawn",
+"Fèt {d} soti nan Chat · y ap desine l"
+],
+[
+"It could not begin: {s}",
+"Li pa t ka kòmanse: {s}"
+],
+[
+"Saved: {w}",
+"Anrejistre: {w}"
+],
+[
+"It was not saved: {s}",
+"Li pa t anrejistre: {s}"
+],
+[
+"{#1} × {#2} points, {#3} samples, drawn by the graphics chip in {#4} seconds",
+"{#1} × {#2} pwen, {#3} echantiyon, chip grafik la desine l nan {#4} segonn"
+],
+[
+"{#1} × {#2} points, {#3} samples, drawn by the processor in {#4} seconds",
+"{#1} × {#2} pwen, {#3} echantiyon, pwosesè a desine l nan {#4} segonn"
+],
+[
+"{#1} shapes, {#2} lights of its own. Kept beside its pictures: {w}",
+"{#1} fòm, {#2} limyè pa l. Kenbe bò kote imaj li yo: {w}"
+],
+[
+"{#1} shapes, {#2} light of its own. Kept beside its pictures: {w}",
+"{#1} fòm, {#2} limyè pa l. Kenbe bò kote imaj li yo: {w}"
+],
+[
+"{#1} shape, {#2} lights of its own. Kept beside its pictures: {w}",
+"{#1} fòm, {#2} limyè pa l. Kenbe bò kote imaj li yo: {w}"
+],
+[
+"{#1} shape, {#2} light of its own. Kept beside its pictures: {w}",
+"{#1} fòm, {#2} limyè pa l. Kenbe bò kote imaj li yo: {w}"
+],
+[
+"{#1} GB in all; {#2} GB free on this computer.",
+"{#1} GB antou; {#2} GB lib sou òdinatè sa a."
+],
+[
+"{#1} MB in all; {#2} GB free on this computer.",
+"{#1} MB antou; {#2} GB lib sou òdinatè sa a."
+],
+[
+"Clear what can be made again ({#} MB)",
+"Netwaye sa ki ka refèt ({#} MB)"
+],
+[
+"Clear what can be made again ({#} GB)",
+"Netwaye sa ki ka refèt ({#} GB)"
+],
+[
+"{#} MB freed.",
+"{#} MB libere."
+],
+[
+"{#} GB freed.",
+"{#} GB libere."
+],
+[
+"It was not cleared: {s}",
+"Anyen pa t netwaye: {s}"
+],
+[
+"{#} newer versions are listed.",
+"Gen {#} vèsyon ki pi nouvo nan lis la."
+],
+[
+"(you have {#}). {s}",
+"(ou genyen {#}). {s}"
+],
+[
+"“{w}”: {#1} shapes, {#2} lights. Blender draws a quick look by Day and by Night on this computer, about a minute of its work. The model sends only this recipe, never code.",
+"« {w} »: {#1} fòm, {#2} limyè. Blender desine yon ti apèsi rapid lajounen ak lannwit sou òdinatè sa a, apeprè yon minit travay. Modèl la voye resèt sa a sèlman, janm kòd."
+],
+[
+"What Opes can make for {w}: Blender draws on this computer, by Day and by Night, and nothing runs without your yes.",
+"Sa Opes ka fè pou {w}: Blender desine sou òdinatè sa a, lajounen ak lannwit, e anyen pa kouri san ou di wi."
+],
+[
+"What Opes can make for {w}. Blender draws on your Mac or PC, in the Ingenium app.",
+"Sa Opes ka fè pou {w}. Blender desine sou Mac oswa PC ou, nan app Ingenium nan."
+],
+[
+"What Opes can make for {w}. Blender draws on your Mac or PC, in the Phaistos app.",
+"Sa Opes ka fè pou {w}. Blender desine sou Mac oswa PC ou, nan app Phaistos la."
+],
+[
+"{w} is on in conversations.",
+"{w} limen nan konvèsasyon yo."
+],
+[
+"{w} are on in conversations.",
+"{w} limen nan konvèsasyon yo."
+],
+[
+"Remove {w} from this computer? Its folder goes with it.",
+"Retire {w} sou òdinatè sa a? Dosye li ale avè l."
+],
+[
+"{w} opens in its own window.",
+"{w} ap louvri nan pwòp fenèt li."
+],
+[
+"{w} is not kept on this computer yet: press Get it.",
+"{w} poko sou òdinatè sa a: peze Jwenn li."
+],
+[
+"{w} comes to this computer app in a coming build.",
+"{w} ap vini nan app òdinatè a nan yon pwochen vèsyon."
+],
+[
+"The lighter model is beside the first one: {#}% of its size.",
+"Modèl ki pi lejè a bò premye a: {#}% gwosè li."
+],
+[
+"Made by FFmpeg on {d}.",
+"FFmpeg fè l {d}."
+],
+[
+"It could not be made: {s}",
+"Li pa t ka fèt: {s}"
+],
+[
+"It was not made lighter: {s}",
+"Li pa t vin pi lejè: {s}"
+],
+[
+"It was not made: {s}",
+"Li pa t fèt: {s}"
+],
+[
+"It could not be shown: {s}",
+"Li pa t ka montre: {s}"
 ]
 ],
 "dnum": "{D}/{M}/{Y}",

@@ -67,6 +67,19 @@
 "dnum": "{D}-{M}-{Y}",
 "and": "en",
 "x": {
+"On a Mac with Apple silicon, Opes now keeps Blender 5.0, 5.1 and 5.2 beside the newest Blender, each as its own copy, got from Blender's own site and checked against its makers' fingerprint. A scene made in one of them opens in the Blender that made it, and each keeps its own folder, settings and add-ons. On your other computers, Opes offers Blender and Blender 4.5 LTS, as before.": "Op een Mac met Apple-chip bewaart Opes nu Blender 5.0, 5.1 en 5.2 naast de nieuwste Blender, elk als eigen kopie, opgehaald van de eigen site van Blender en gecontroleerd met de vingerafdruk van de makers. Een scène die in een ervan is gemaakt, opent in de Blender die hem maakte, en elk heeft een eigen map, eigen instellingen en eigen add-ons. Op je andere computers biedt Opes Blender en Blender 4.5 LTS aan, zoals voorheen.",
+"A precaution for the Quiet Screen: if it opens before its place has loaded, it now takes the light of the hour as soon as the place is ready, and its panel always offers Day sky under Sky.": "Een voorzorg voor het Rustige scherm: als het opent voordat zijn plek geladen is, neemt het nu het licht van het uur over zodra zijn plek klaar is, en zijn paneel biedt onder Lucht altijd Lucht overdag aan.",
+"Your app library carries Phaistos 4.06. In Phaistos, the Quiet Screen's sky is now a real photograph of fair-weather clouds, and the Quiet Screen takes the light of the hour as soon as its place is ready. Babylon across the water on Home is refined, and by Night it is a sapphire city. On a Mac with Apple silicon, its Opes keeps Blender 5.0, 5.1 and 5.2 beside the newest Blender, each as its own copy.": "Je app-bibliotheek bevat Phaistos 4.06. In Phaistos is de lucht van het Rustige scherm nu een echte foto van wolken bij mooi weer, en neemt het Rustige scherm het licht van het uur over zodra zijn plek klaar is. Babylon aan de overkant van het water op Home is verfijnd, en 's nachts is het een saffieren stad. Op een Mac met Apple-chip bewaart zijn Opes Blender 5.0, 5.1 en 5.2 naast de nieuwste Blender, elk als eigen kopie.",
+"Concordia's head now stands before the Roman Forum with the Temple of Concord, made in 3D: by Day under a real sky of fair-weather clouds, by Night under a real moonlit sky, the moon among its clouds. Its movement is now in gold, crisper, and the lines that crossed its face by Night are gone; the words stand on the sky with no shading behind them.": "De kop van Concordia staat nu voor het Forum Romanum met de tempel van Concordia, gemaakt in 3D: overdag onder een echte lucht met wolken bij mooi weer, 's nachts onder een echte maanlucht, de maan tussen haar wolken. Het uurwerk is nu van goud, scherper, en de lijnen die 's nachts over de wijzerplaat liepen zijn verdwenen; de woorden staan op de lucht, zonder enige schaduw erachter.",
+"Web search in Chat and Code is now dependable. A follow-up question is searched together with its subject, so “When was it rebuilt?” finds the temple you asked about before. The pages found are read, so the answer itself reaches the model, not just a line about the page. If DuckDuckGo refuses or its connection drops, it is asked again on both of its pages after a short pause. Wikipedia is searched by your key words, and a note appears only when the search itself failed.": "Zoeken op het web in Chat en Code is nu betrouwbaar. Een vervolgvraag wordt samen met het onderwerp gezocht, zodat ‘Wanneer werd hij herbouwd?’ de tempel vindt waar je net naar vroeg. De gevonden pagina's worden gelezen, zodat het antwoord zelf het model bereikt en niet alleen een regel over de pagina. Als DuckDuckGo weigert of de verbinding wegvalt, wordt het na een korte pauze opnieuw gevraagd op beide pagina's. Wikipedia wordt doorzocht met je trefwoorden, en een melding verschijnt alleen als het zoeken zelf mislukte.",
+"The Opes key in the top bar, Tools for this page, is taken away. Everything it offered is on the Opes page.": "De Opes-knop in de bovenbalk, Hulpmiddelen voor deze pagina, is weggehaald. Alles wat hij bood, staat op de Opes-pagina.",
+"Mentes's head now stands before Alexandria, made in 3D: the Library on its quay and the Pharos across the harbour, by Day under a real photographed sky and by Night under the moon. Its turret is now in gold.": "De kop van Mentes staat nu voor Alexandrië, gemaakt in 3D: de Bibliotheek aan haar kade en de Pharos aan de overkant van de haven, overdag onder een echte gefotografeerde lucht en ’s nachts onder de maan. De revolver is nu van goud.",
+"Concordia by Night: its moon is now a crisp full moon, made from NASA's photographic map of the Moon, in place of the blurred one.": "Concordia bij nacht: de maan is nu een scherpe volle maan, gemaakt naar de fotografische kaart van de maan van NASA, in plaats van de wazige.",
+"Blender 5.0, kept as its own copy beside the newest Blender, so a scene made in 5.0 opens in the Blender that made it. It keeps its own folder, its own settings and its own add-ons, so no two Blenders mix.": "Blender 5.0, bewaard als eigen kopie naast de nieuwste Blender, zodat een scène die in 5.0 is gemaakt, opent in de Blender die hem maakte. Hij heeft een eigen map, eigen instellingen en eigen add-ons, zodat twee Blenders nooit door elkaar raken.",
+"Blender 5.1, kept as its own copy beside the newest Blender, so a scene made in 5.1 opens in the Blender that made it. It keeps its own folder, its own settings and its own add-ons, so no two Blenders mix.": "Blender 5.1, bewaard als eigen kopie naast de nieuwste Blender, zodat een scène die in 5.1 is gemaakt, opent in de Blender die hem maakte. Hij heeft een eigen map, eigen instellingen en eigen add-ons, zodat twee Blenders nooit door elkaar raken.",
+"Blender 5.2, kept as its own copy beside the newest Blender, so a scene made in 5.2 opens in the Blender that made it. It keeps its own folder, its own settings and its own add-ons, so no two Blenders mix.": "Blender 5.2, bewaard als eigen kopie naast de nieuwste Blender, zodat een scène die in 5.2 is gemaakt, opent in de Blender die hem maakte. Hij heeft een eigen map, eigen instellingen en eigen add-ons, zodat twee Blenders nooit door elkaar raken.",
+"Opes keeps this Blender on a Mac with Apple silicon only. On your other computers, Opes offers Blender and Blender 4.5 LTS.": "Opes bewaart deze Blender alleen op een Mac met Apple-chip. Op je andere computers biedt Opes Blender en Blender 4.5 LTS aan.",
+"Each of your computers keeps its own copy: open the app there and press Get it.": "Elk van je computers bewaart een eigen kopie: open de app daar en druk op Ophalen.",
 "In this list, the line of 8.71 on the translations no longer ends by saying that a native speaker has not yet read them. The language list has not said so since 8.80.": "In deze lijst eindigt de regel van 8.71 over de vertalingen niet meer met de zin dat een moedertaalspreker ze nog niet heeft gelezen. De talenlijst zegt dat sinds 8.80 niet meer.",
 "More of this list now reads in your language: its lines from 7.94 back to 7.87, in French, Haitian Creole, Spanish, Portuguese, Italian, Dutch and German.": "Meer van deze lijst is nu in je taal te lezen: de regels van 7.94 tot en met 7.87, in het Frans, Haïtiaans Creools, Spaans, Portugees, Italiaans, Nederlands en Duits.",
 "Your app library carries Phaistos 3.79. More of its list of changes reads in your language, its line of 3.65 on the translations no longer says that a native speaker has not yet read them, in Spanish two of its lines now say \"y Phaistos\" where they said \"e Phaistos\", and in German its line of 3.41 on getting Blender no longer reads in English.": "Je app-bibliotheek bevat Phaistos 3.79. Meer van de lijst met wijzigingen is in je taal te lezen, de regel van 3.65 over de vertalingen zegt niet meer dat een moedertaalspreker ze nog niet heeft gelezen, in het Spaans zeggen twee van de regels nu ‘y Phaistos’ waar ze ‘e Phaistos’ zeiden, en in het Duits staat de regel van 3.41 over het ophalen van Blender niet meer in het Engels.",
@@ -6550,7 +6563,1169 @@
 "The language list now offers English (UK) and English (US). In English (US), Ingenium's own words take American spelling (“color”, “center”, “organize”), a date puts the month first (“December 28, 2026”), and a few words change, such as “period” for “full stop”. On a device set to English, Ingenium still opens in English (UK) until you choose another language. What you write, a model's reply and your files keep their own spelling.": "De lijst met talen biedt nu English (UK) en English (US). In English (US) volgen de woorden van Ingenium de Amerikaanse spelling (‘color’, ‘center’, ‘organize’), begint een datum met de maand (‘December 28, 2026’) en veranderen een paar woorden, zoals ‘period’ in plaats van ‘full stop’. Op een apparaat in het Engels opent Ingenium nog steeds in English (UK) tot je een andere taal kiest. Wat je schrijft, het antwoord van een model en je bestanden houden hun eigen spelling.",
 "Your plan in Vocatio now keeps its details on your own device, and Ingenium's code carries none of them. Open your plan file once on each device to bring it in; your lean and your ticks in Goals and plan stay as they were.": "Je plan in Vocatio bewaart zijn gegevens nu op je eigen apparaat, en de code van Ingenium bevat er geen. Open je planbestand één keer op elk apparaat om het binnen te halen; je voorkeur en je vinkjes in Doelen en plan blijven zoals ze waren.",
 "Vocatio, Your counsellor, Where you could go: your plan, with the days left to its deadline, its two ways side by side, its weeks as steps that are also a goal in Goals and plan, and where each fact came from.": "Vocatio, Je adviseur, Waar je heen zou kunnen: je plan, met de dagen tot de deadline, de twee wegen naast elkaar, de weken als stappen die ook een doel zijn in Doelen en plan, en waar elk feit vandaan komt.",
-"Your app library carries Clavis 215, whose bookcase keeps its books as they were, without the candle light that followed the pointer by night, and Phaistos 3.94, whose language list offers English (UK) and English (US).": "Je app-bibliotheek bevat Clavis 215, waarvan de boekenkast zijn boeken houdt zoals ze waren, zonder het kaarslicht dat ’s nachts de aanwijzer volgde, en Phaistos 3.94, waarvan de talenlijst English (UK) en English (US) biedt."
+"Your app library carries Clavis 215, whose bookcase keeps its books as they were, without the candle light that followed the pointer by night, and Phaistos 3.94, whose language list offers English (UK) and English (US).": "Je app-bibliotheek bevat Clavis 215, waarvan de boekenkast zijn boeken houdt zoals ze waren, zonder het kaarslicht dat ’s nachts de aanwijzer volgde, en Phaistos 3.94, waarvan de talenlijst English (UK) en English (US) biedt.",
+"Português (Portuguese)": "Português (Portugees)",
+"Italiano (Italian)": "Italiano (Italiaans)",
+"Nederlands (Dutch)": "Nederlands",
+"Deutsch (German)": "Deutsch (Duits)",
+"Bring in a GitHub repository": "Een GitHub-repository binnenhalen",
+"Its README joins the folder's files and goes with every conversation in it; its text files and its issues, with their comments, are kept in the folder for you to show or use. This uses the internet, on your press only.": "De README ervan komt bij de bestanden van de map en gaat mee met elk gesprek erin; de tekstbestanden en de issues, met hun opmerkingen, worden in de map bewaard zodat je ze kunt tonen of gebruiken. Dit gebruikt internet, alleen als jij drukt.",
+"The repository's link": "De link van de repository",
+"Into the folder": "In de map",
+"A new folder, named after the repository": "Een nieuwe map, vernoemd naar de repository",
+"A public repository needs nothing more. A private one needs a token: the one Add from GitHub keeps on this device (there is one).": "Een openbare repository heeft niets meer nodig. Een privérepository heeft een token nodig: het token dat Toevoegen vanuit GitHub op dit apparaat bewaart (er is er een).",
+"A public repository needs nothing more. A private one needs a token: the one Add from GitHub keeps on this device (none yet).": "Een openbare repository heeft niets meer nodig. Een privérepository heeft een token nodig: het token dat Toevoegen vanuit GitHub op dit apparaat bewaart (nog geen).",
+"That is not a repository's link. It looks like https://github.com/owner/repository.": "Dat is geen link van een repository. Die ziet eruit als https://github.com/owner/repository.",
+"That is not a repository's link.": "Dat is geen link van een repository.",
+"A repository is already being read.": "Er wordt al een repository gelezen.",
+"The folder could not be made.": "De map kon niet worden gemaakt.",
+"GitHub did not accept the token kept on this device. Replace it in Chat, the + key, Add from GitHub.": "GitHub accepteerde het token op dit apparaat niet. Vervang het in Chat, de knop +, Toevoegen vanuit GitHub.",
+"GitHub's limit of requests without a token is reached for this hour. A token (Chat, the + key, Add from GitHub) raises the limit.": "GitHubs limiet voor verzoeken zonder token is voor dit uur bereikt. Een token (Chat, de knop +, Toevoegen vanuit GitHub) verhoogt de limiet.",
+"GitHub could not be reached. Check the connection and try again.": "GitHub was niet bereikbaar. Controleer de verbinding en probeer het opnieuw.",
+"Stopped. Nothing was changed in the folder.": "Gestopt. Er is niets veranderd in de map.",
+"GitHub answered with an error.": "GitHub antwoordde met een fout.",
+"Reading its list of files…": "De lijst met bestanden lezen…",
+"Reading its README…": "De README lezen…",
+"Reading its issues…": "De issues lezen…",
+"Reading the comments…": "De opmerkingen lezen…",
+"Take it out": "Eruit halen",
+"Bring one into this folder: its README goes with every conversation here, and its files and issues are kept here for you to show or use.": "Haal er een binnen in deze map: de README ervan gaat mee met elk gesprek hier, en de bestanden en issues worden hier bewaard zodat je ze kunt tonen of gebruiken.",
+"Open on GitHub": "Openen op GitHub",
+"Remove from this folder": "Uit deze map halen",
+"Reads the README, the files and the issues again": "Leest de README, de bestanden en de issues opnieuw",
+"The repository's parts": "De onderdelen van de repository",
+"This repository has no README.": "Deze repository heeft geen README.",
+"Find a file": "Een bestand zoeken",
+"(this file is no longer on this device: bring the repository up to date)": "(dit bestand staat niet meer op dit apparaat: werk de repository bij)",
+"This file is no longer on this device: bring the repository up to date.": "Dit bestand staat niet meer op dit apparaat: werk de repository bij.",
+"Use in a conversation": "Gebruiken in een gesprek",
+"Starts a conversation in this folder with this file": "Begint een gesprek in deze map met dit bestand",
+"No file has these letters in its name.": "Geen enkel bestand heeft deze letters in zijn naam.",
+"No text file was kept.": "Er is geen tekstbestand bewaard.",
+"Which issues": "Welke issues",
+"Every issue": "Alle issues",
+"(this issue is no longer on this device)": "(dit issue staat niet meer op dit apparaat)",
+"This issue is no longer on this device: bring the repository up to date.": "Dit issue staat niet meer op dit apparaat: werk de repository bij.",
+"Starts a conversation in this folder with this issue and its comments": "Begint een gesprek in deze map met dit issue en de opmerkingen erbij",
+"None of these.": "Geen issues van deze soort.",
+"This repository has no issues.": "Deze repository heeft geen issues.",
+"Teach me as I go": "Leg het me onderweg uit",
+"Go to anything": "Ga overal heen",
+"Go to anything (/ or Ctrl K)": "Ga overal heen (/ of Ctrl K)",
+"Map": "Kaart",
+"The whole of Fabrica, as a map (M)": "Heel Fabrica, als kaart (M)",
+"Keys": "Sneltoetsen",
+"Keys (?)": "Sneltoetsen (?)",
+"Your app": "Je app",
+"Parts of Fabrica learned": "Geleerde delen van Fabrica",
+"Next: Keep a version of your change": "Volgende stap: bewaar een versie van je wijziging",
+"Next: Test this version": "Volgende stap: test deze versie",
+"Next: Look at what the test found": "Volgende stap: bekijk wat de test vond",
+"Next: Ship it to your devices": "Volgende stap: breng hem uit naar je apparaten",
+"Next: All caught up": "Volgende stap: alles is bij",
+"Fabrica's five checks read the page, its files, its errors, its self-test and its build number, before it ships.": "De vijf controles van Fabrica lezen de pagina, de bestanden, de fouten, de zelftest en het buildnummer, voordat de app wordt uitgebracht.",
+"One of the five checks did not pass: each says what it found and how to fix it.": "Een van de vijf controles is niet geslaagd: elke controle zegt wat ze vond en hoe je het oplost.",
+"Make the app for each of your devices from this tested version.": "Maak de app voor elk van je apparaten vanuit deze geteste versie.",
+"Every change is kept, tested and shipped. Plans holds your issues and ideas when you want something next.": "Elke wijziging is bewaard, getest en uitgebracht. Plannen bewaart je issues en ideeën voor als je iets nieuws wilt.",
+"Test it": "Testen",
+"Open Test": "Testen openen",
+"Open Ship": "Uitbrengen openen",
+"Open Plans": "Plannen openen",
+"the last test found something to look at": "de laatste test vond iets om naar te kijken",
+"On GitHub: the Code tab and your uncommitted changes": "Op GitHub: het tabblad Code en je niet-vastgelegde wijzigingen",
+"On GitHub: Commits, Compare and Releases": "Op GitHub: Commits, Compare en Releases",
+"On GitHub: Branches, Issues, Pull requests, Projects and the Wiki": "Op GitHub: Branches, Issues, Pull requests, Projects en de Wiki",
+"On GitHub: Actions": "Op GitHub: Actions",
+"On GitHub: Checks, Insights and Settings": "Op GitHub: Checks, Insights en Settings",
+"✓ learned": "✓ geleerd",
+"new to you": "nieuw voor je",
+"What it is": "Wat het is",
+"Show me where": "Laat zien waar",
+"A room, a part, an issue, an app, or something to do": "Een ruimte, een onderdeel, een issue, een app, of iets om te doen",
+"Places": "Plekken",
+"Do": "Doen",
+"In this app": "In deze app",
+"Keep a version": "Een versie bewaren",
+"Make a point you can come back to": "Een punt maken om naar terug te keren",
+"Fabrica's five checks": "De vijf controles van Fabrica",
+"A new issue": "Een nieuwe issue",
+"Something to fix or add": "Iets om te repareren of toe te voegen",
+"Compare two versions": "Twee versies vergelijken",
+"Any two side by side": "Twee naar keuze, naast elkaar",
+"Run a workflow": "Een workflow uitvoeren",
+"On this computer or one of yours": "Op deze computer of een van de jouwe",
+"Add a machine": "Een machine toevoegen",
+"Pair another of your computers": "Nog een van je computers koppelen",
+"Every app kept here": "Elke app die hier bewaard is",
+"An issue": "Een issue",
+"A pull request": "Een pull request",
+"Open this app": "Deze app openen",
+"Nothing by that name": "Niets met die naam",
+"Now › Changes": "Nu › Wijzigingen",
+"Now › Files": "Nu › Bestanden",
+"Now › Code": "Nu › Code",
+"Story › History": "Geschiedenis › Geschiedenis",
+"Story › Compare": "Geschiedenis › Vergelijken",
+"Story › Releases": "Geschiedenis › Releases",
+"Plans › Ideas": "Plannen › Ideeën",
+"Plans › Issues": "Plannen › Issues",
+"Plans › Pull requests": "Plannen › Pull requests",
+"Plans › Projects": "Plannen › Projecten",
+"Plans › Wiki": "Plannen › Wiki",
+"Runs › Runs": "Uitvoeringen › Uitvoeringen",
+"Runs › Workflows": "Uitvoeringen › Workflows",
+"Runs › Machines": "Uitvoeringen › Machines",
+"Care › Checks": "Onderhoud › Controles",
+"Care › Overview": "Onderhoud › Overzicht",
+"Care › Settings": "Onderhoud › Instellingen",
+"Test and ship › Test": "Testen en uitbrengen › Testen",
+"Test and ship › Ship": "Testen en uitbrengen › Uitbrengen",
+"Test and ship › Copies": "Testen en uitbrengen › Kopieën",
+"Test and ship › Ingenium": "Testen en uitbrengen › Ingenium",
+"Plans › Issues · open": "Plannen › Issues · open",
+"Plans › Issues · closed": "Plannen › Issues · gesloten",
+"Plans › Pull requests · open": "Plannen › Pull requests · open",
+"Plans › Pull requests · merged": "Plannen › Pull requests · samengevoegd",
+"Plans › Pull requests · closed": "Plannen › Pull requests · gesloten",
+"The map of Fabrica": "De kaart van Fabrica",
+"The panel on the right": "Het paneel rechts",
+"Keys in Fabrica": "Sneltoetsen in Fabrica",
+"The map": "De kaart",
+"These keys": "Deze sneltoetsen",
+"G then N": "G en dan N",
+"G then S": "G en dan S",
+"G then P": "G en dan P",
+"G then R": "G en dan R",
+"G then C": "G en dan C",
+"The newest version": "De nieuwste versie",
+"no version kept yet": "nog geen versie bewaard",
+"no version kept yet.": "nog geen versie bewaard.",
+"an older version": "een oudere versie",
+"the newest on main": "de nieuwste op main",
+"the newest on master": "de nieuwste op master",
+"press a version": "druk op een versie",
+"1 kept here": "1 hier bewaard",
+"Kept, not tested": "Bewaard, niet getest",
+"you are here": "je bent hier",
+"Save the whole history (git bundle)": "De hele geschiedenis opslaan (git bundle)",
+"The app's logo. Press it for fun.": "Het logo van de app. Druk erop voor de lol.",
+"Press me": "Druk op mij",
+"GitHub: Your uncommitted changes (in your working copy)": "GitHub: Je niet-vastgelegde wijzigingen, uncommitted changes (in je werkkopie)",
+"GitHub: Your uncommitted changes (in your working copy) · What you changed since the version you kept last, file by file, before you keep it.": "GitHub: Je niet-vastgelegde wijzigingen, uncommitted changes (in je werkkopie) · Wat je hebt veranderd sinds de laatst bewaarde versie, bestand voor bestand, voordat je haar bewaart.",
+"Every file of the app, folder by folder, at the version shown.": "Elk bestand van de app, map voor map, in de getoonde versie.",
+"An app is a set of files; here you see them all, as they were at any version.": "Een app is een verzameling bestanden; hier zie je ze allemaal, zoals ze waren in elke versie.",
+"The Code tab: the repository's files": "Het tabblad Code: de bestanden van de repository",
+"GitHub: The Code tab: the repository's files": "GitHub: Het tabblad Code: de bestanden van de repository",
+"GitHub: The Code tab: the repository's files · Every file of the app, folder by folder, at the version shown.": "GitHub: Het tabblad Code: de bestanden van de repository · Elk bestand van de app, map voor map, in de getoonde versie.",
+"A file's text with its line numbers, who last changed each line and when, and a search.": "De tekst van een bestand met regelnummers, wie elke regel het laatst veranderde en wanneer, en een zoekfunctie.",
+"When a line misbehaves, you see the version that wrote it, and why.": "Als een regel misgaat, zie je de versie die hem schreef, en waarom.",
+"Code, and Blame": "Code, en Blame",
+"GitHub: Code, and Blame": "GitHub: Code, en Blame",
+"GitHub: Code, and Blame · A file's text with its line numbers, who last changed each line and when, and a search.": "GitHub: Code, en Blame · De tekst van een bestand met regelnummers, wie elke regel het laatst veranderde en wanneer, en een zoekfunctie.",
+"Every version you kept, newest first, each with what it changed and why.": "Elke versie die je bewaarde, de nieuwste eerst, elk met wat ze veranderde en waarom.",
+"Nothing kept is ever lost: any version can be read, compared or opened as the app was then.": "Niets wat bewaard is gaat verloren: elke versie kan worden gelezen, vergeleken of geopend zoals de app toen was.",
+"GitHub: Commits": "GitHub: Commits",
+"GitHub: Commits · Every version you kept, newest first, each with what it changed and why.": "GitHub: Commits · Elke versie die je bewaarde, de nieuwste eerst, elk met wat ze veranderde en waarom.",
+"Any two versions side by side: what was added and what was taken out.": "Twee versies naar keuze naast elkaar: wat is toegevoegd en wat is weggehaald.",
+"Before a release, you see exactly what changed since the last one.": "Voor een release zie je precies wat er sinds de vorige veranderd is.",
+"GitHub: Compare": "GitHub: Compare",
+"GitHub: Compare · Any two versions side by side: what was added and what was taken out.": "GitHub: Compare · Twee versies naar keuze naast elkaar: wat is toegevoegd en wat is weggehaald.",
+"A version named for others, with everything made from it: an app for each device, and the kits to build them.": "Een versie met een naam voor anderen, met alles wat ervan gemaakt is: een app voor elk apparaat, en de kits om ze te bouwen.",
+"A release is what you hand over: one version, ready for every device.": "Een release is wat je overdraagt: één versie, klaar voor elk apparaat.",
+"Releases, and their assets": "Releases, en hun assets (bijgevoegde bestanden)",
+"GitHub: Releases, and their assets": "GitHub: Releases, en hun assets (bijgevoegde bestanden)",
+"GitHub: Releases, and their assets · A version named for others, with everything made from it: an app for each device, and the kits to build them.": "GitHub: Releases, en hun assets (bijgevoegde bestanden) · Een versie met een naam voor anderen, met alles wat ervan gemaakt is: een app voor elk apparaat, en de kits om ze te bouwen.",
+"Work tried on the side, apart from the main line, so the main line stays sound.": "Werk dat je apart probeert, los van de hoofdlijn, zodat de hoofdlijn gezond blijft.",
+"You can try anything without risk; an idea joins the main line only when it is ready.": "Je kunt alles zonder risico proberen; een idee komt pas bij de hoofdlijn als het klaar is.",
+"GitHub: Branches": "GitHub: Branches",
+"GitHub: Branches · Work tried on the side, apart from the main line, so the main line stays sound.": "GitHub: Branches · Werk dat je apart probeert, los van de hoofdlijn, zodat de hoofdlijn gezond blijft.",
+"Things to fix or to add, each with its conversation, people, labels, milestone and date.": "Dingen om te repareren of toe te voegen, elk met een gesprek, mensen, labels, mijlpaal en datum.",
+"Every task is written down where the work is, and closed by the version that does it.": "Elke taak wordt opgeschreven waar het werk is, en gesloten door de versie die hem uitvoert.",
+"GitHub: Issues": "GitHub: Issues",
+"GitHub: Issues · Things to fix or to add, each with its conversation, people, labels, milestone and date.": "GitHub: Issues · Dingen om te repareren of toe te voegen, elk met een gesprek, mensen, labels, mijlpaal en datum.",
+"An idea asking to join the main line: its versions, its changes and its review.": "Een idee dat vraagt om bij de hoofdlijn te komen: de versies, de wijzigingen en de beoordeling.",
+"A second look before anything reaches the main line: by you, or by your own model.": "Een tweede blik voordat iets de hoofdlijn bereikt: van jou, of van je eigen model.",
+"GitHub: Pull requests": "GitHub: Pull requests",
+"GitHub: Pull requests · An idea asking to join the main line: its versions, its changes and its review.": "GitHub: Pull requests · Een idee dat vraagt om bij de hoofdlijn te komen: de versies, de wijzigingen en de beoordeling.",
+"A board of the work: to do, in progress, done.": "Een bord van het werk: te doen, bezig, klaar.",
+"You see the whole of the work at once, and what comes next.": "Je ziet al het werk in één keer, en wat er daarna komt.",
+"GitHub: Projects": "GitHub: Projects",
+"GitHub: Projects · A board of the work: to do, in progress, done.": "GitHub: Projects · Een bord van het werk: te doen, bezig, klaar.",
+"The app's notes and guides, each page with its own history.": "De notities en handleidingen van de app, elke pagina met een eigen geschiedenis.",
+"What you learn while building stays with the app.": "Wat je leert tijdens het bouwen blijft bij de app.",
+"GitHub: Wiki": "GitHub: Wiki",
+"GitHub: Wiki · The app's notes and guides, each page with its own history.": "GitHub: Wiki · De notities en handleidingen van de app, elke pagina met een eigen geschiedenis.",
+"Fabrica's checks on every version, and Safety: no secret left in the code, the parts used and their licences.": "De controles van Fabrica op elke versie, en Veiligheid: geen geheim achtergelaten in de code, de gebruikte onderdelen en hun licenties.",
+"A fault is found when it is made, not when the app is in someone's hands.": "Een fout wordt gevonden wanneer hij ontstaat, niet wanneer de app al in iemands handen is.",
+"Checks, code scanning and secret scanning": "Checks, code scanning en secret scanning",
+"GitHub: Checks, code scanning and secret scanning": "GitHub: Checks, code scanning en secret scanning",
+"GitHub: Checks, code scanning and secret scanning · Fabrica's checks on every version, and Safety: no secret left in the code, the parts used and their licences.": "GitHub: Checks, code scanning en secret scanning · De controles van Fabrica op elke versie, en Veiligheid: geen geheim achtergelaten in de code, de gebruikte onderdelen en hun licenties.",
+"The app's activity: versions kept, ideas, issues and releases over time.": "De activiteit van de app: bewaarde versies, ideeën, issues en releases door de tijd.",
+"You see how the work is going, across weeks.": "Je ziet hoe het werk gaat, week na week.",
+"GitHub: Insights": "GitHub: Insights",
+"GitHub: Insights · The app's activity: versions kept, ideas, issues and releases over time.": "GitHub: Insights · De activiteit van de app: bewaarde versies, ideeën, issues en releases door de tijd.",
+"The app's description, its labels, and the rules before the main line.": "De beschrijving van de app, de labels, en de regels voor de hoofdlijn.",
+"Rules keep the main line sound: a review, or every check passed, before anything joins it.": "Regels houden de hoofdlijn gezond: een beoordeling, of elke controle geslaagd, voordat er iets bij komt.",
+"Settings, and branch protection rules": "Settings, en de branch protection rules (regels voor branchbeveiliging)",
+"GitHub: Settings, and branch protection rules": "GitHub: Settings, en de branch protection rules (regels voor branchbeveiliging)",
+"GitHub: Settings, and branch protection rules · The app's description, its labels, and the rules before the main line.": "GitHub: Settings, en de branch protection rules (regels voor branchbeveiliging) · De beschrijving van de app, de labels, en de regels voor de hoofdlijn.",
+"Each time a workflow ran: on which machine, every job and step, its whole log, and the files it made.": "Elke keer dat een workflow liep: op welke machine, elke job en stap, het hele logboek, en de bestanden die hij maakte.",
+"Building and testing happen the same way each time, by themselves, and nothing of it is forgotten.": "Bouwen en testen gaan elke keer op dezelfde manier, vanzelf, en niets ervan wordt vergeten.",
+"Actions: workflow runs": "Actions: de workflow runs (uitvoeringen)",
+"GitHub: Actions: workflow runs": "GitHub: Actions: de workflow runs (uitvoeringen)",
+"GitHub: Actions: workflow runs · Each time a workflow ran: on which machine, every job and step, its whole log, and the files it made.": "GitHub: Actions: de workflow runs (uitvoeringen) · Elke keer dat een workflow liep: op welke machine, elke job en stap, het hele logboek, en de bestanden die hij maakte.",
+"Recipes of steps a machine follows when something happens: a new version, a release tag, a time of day, or your press.": "Recepten van stappen die een machine volgt als er iets gebeurt: een nieuwe versie, een release-tag, een tijdstip van de dag, of jouw druk op de knop.",
+"The same file runs here, on this computer, and on GitHub's machines, as written.": "Hetzelfde bestand draait hier, op deze computer, en op de machines van GitHub, zoals het geschreven is.",
+"Actions: workflows": "Actions: workflows",
+"GitHub: Actions: workflows": "GitHub: Actions: workflows",
+"GitHub: Actions: workflows · Recipes of steps a machine follows when something happens: a new version, a release tag, a time of day, or your press.": "GitHub: Actions: workflows · Recepten van stappen die een machine volgt als er iets gebeurt: een nieuwe versie, een release-tag, een tijdstip van de dag, of jouw druk op de knop.",
+"The computers that run your workflows, and the tools each one has.": "De computers die je workflows uitvoeren, en de hulpmiddelen van elk.",
+"Your own computers build and test for you, with every log kept, and no minutes counted.": "Je eigen computers bouwen en testen voor je, met elk logboek bewaard, en zonder minuten te tellen.",
+"Runners: self-hosted, and GitHub-hosted": "Runners: self-hosted (die van jou) en GitHub-hosted (die van GitHub)",
+"GitHub: Runners: self-hosted, and GitHub-hosted": "GitHub: Runners: self-hosted (die van jou) en GitHub-hosted (die van GitHub)",
+"GitHub: Runners: self-hosted, and GitHub-hosted · The computers that run your workflows, and the tools each one has.": "GitHub: Runners: self-hosted (die van jou) en GitHub-hosted (die van GitHub) · De computers die je workflows uitvoeren, en de hulpmiddelen van elk.",
+"Learning mode": "Leermodus",
+"Learning mode: on": "Leermodus: aan",
+"Learning mode: point at any key in Fabrica to see its names on GitHub and in git.": "Leermodus: wijs een willekeurige knop in Fabrica aan om de namen op GitHub en in git te zien.",
+"This room's work is in the list below it.": "Het werk van deze ruimte staat in de lijst eronder.",
+"Fabrica's words, GitHub's and git's": "De woorden van Fabrica, die van GitHub en die van git",
+"Fabrica's words are plain on purpose; this is what each is called on GitHub and in git, so you can read either.": "De woorden van Fabrica zijn met opzet eenvoudig; zo heet elk ervan op GitHub en in git, zodat je beide kunt lezen.",
+"git, and what it means": "git, en wat het betekent",
+"A version": "Een versie",
+"An idea": "Een idee",
+"The main idea": "Het hoofdidee",
+"A release": "Een release",
+"A package": "Een pakket",
+"A run": "Een uitvoering",
+"A workflow": "Een workflow",
+"A machine": "Een machine",
+"What a run made": "Wat een uitvoering maakte",
+"Put back": "Terugzetten",
+"A copy to work apart": "Een kopie om apart te werken",
+"The rules before main": "De regels voor main",
+"Safety": "Veiligheid",
+"GitHub: the Code tab and your uncommitted changes": "GitHub: het tabblad Code en je niet-vastgelegde wijzigingen",
+"GitHub: Commits, Compare and Releases": "GitHub: Commits, Compare en Releases",
+"GitHub: Branches, Issues, Pull requests, Projects and the Wiki": "GitHub: Branches, Issues, Pull requests, Projects en de Wiki",
+"GitHub: Actions": "GitHub: Actions",
+"GitHub: Checks, Insights and Settings": "GitHub: Checks, Insights en Settings",
+"GitHub: status checks · Fabrica's own, on this device": "GitHub: status checks · die van Fabrica, op dit apparaat",
+"GitHub: a release's assets · an app for each device": "GitHub: de assets van een release · een app voor elk apparaat",
+"git: clone, bundle · GitHub: download, fork": "git: clone, bundle · GitHub: download, fork",
+"GitHub: Copilot · here your own model, offline": "GitHub: Copilot · hier je eigen model, offline",
+"GitHub: Run workflow (workflow_dispatch)": "GitHub: Run workflow (workflow_dispatch)",
+"GitHub: Re-run failed jobs": "GitHub: Re-run failed jobs",
+"GitHub: Re-run all jobs": "GitHub: Re-run all jobs",
+"your own model reads the log": "je eigen model leest het logboek",
+"copies the app into Applications": "kopieert de app naar Apps",
+"opens its installer: for everyone on this PC or just for you": "opent het installatieprogramma: voor iedereen op deze pc of alleen voor jou",
+"a release's assets, made here": "de assets van een release, hier gemaakt",
+"GitHub: New workflow": "GitHub: New workflow",
+"GitHub: Cancel workflow": "GitHub: Cancel workflow",
+"GitHub: Delete workflow run": "GitHub: Delete workflow run",
+"GitHub: View workflow file": "GitHub: View workflow file",
+"GitHub: upload a release asset": "GitHub: upload a release asset (een asset uploaden)",
+"Open or closed": "Open of gesloten",
+"Search the issues": "Zoeken in de issues",
+"Search: words, label:bug, #3": "Zoeken: woorden, label:bug, #3",
+"New issue": "Nieuwe issue",
+"Show one label only": "Eén label tonen",
+"Nothing open": "Niets open",
+"Every issue is closed.": "Elke issue is gesloten.",
+"No closed issue yet.": "Nog geen gesloten issues.",
+"No open issue matches.": "Geen open issue komt overeen.",
+"No closed issue matches.": "Geen gesloten issue komt overeen.",
+"No labels yet: make some in Settings.": "Nog geen labels: maak er een paar in Instellingen.",
+"Something does not work": "Iets werkt niet",
+"Something new, or something better": "Iets nieuws, of iets beters",
+"The guide, the notes, the README": "De gids, de notities, de README",
+"Something to find out": "Iets om uit te zoeken",
+"A thought to try one day": "Een gedachte om ooit te proberen",
+"Its title": "De titel",
+"What is it, in a few words?": "Wat is het, in een paar woorden?",
+"What happened, or what you would like": "Wat er gebeurde, of wat je zou willen",
+"Its labels": "De labels",
+"Open the issue": "Issue openen",
+"A title first: what is it, in a few words?": "Eerst een titel: wat is het, in een paar woorden?",
+"A few words first.": "Eerst een paar woorden.",
+"All issues": "Alle issues",
+"‹ All issues": "‹ Alle issues",
+"Edit the title": "Titel bewerken",
+"Labels": "Labels",
+"People": "Mensen",
+"People:": "Mensen:",
+"No one": "Niemand",
+"Milestone": "Mijlpaal",
+"Milestone:": "Mijlpaal:",
+"No milestone": "Geen mijlpaal",
+"opened it": "opende dit",
+"wrote": "schreef",
+"approved these changes": "keurde deze wijzigingen goed",
+"asked for changes": "vroeg om wijzigingen",
+"No words given.": "Geen tekst.",
+"Write or preview": "Schrijven of voorbeeld",
+"A comment": "Een opmerking",
+"Write here. Markdown works: **bold**, _italic_, `code`, lists, links, tables, and #3 to point at an issue.": "Schrijf hier. Markdown werkt: **vet**, _cursief_, `code`, lijsten, links, tabellen, en #3 om naar een issue te verwijzen.",
+"Nothing to preview yet.": "Nog niets om te tonen.",
+"Reopen": "Heropenen",
+"Reopened": "Heropend",
+"Comment": "Reageren",
+"Close the issue": "Issue sluiten",
+"Close with comment": "Sluiten met opmerking",
+"Delete this issue": "Deze issue verwijderen",
+"Delete it": "Verwijderen",
+"Its words, comments and labels go. Its number is not given again.": "De tekst, opmerkingen en labels verdwijnen. Het nummer wordt niet opnieuw gegeven.",
+"Press a label to give it, or to take it away.": "Druk op een label om het toe te kennen, of om het weg te halen.",
+"Mentioned in": "Genoemd in",
+"0 comments": "0 opmerkingen",
+"1 comment": "1 opmerking",
+"Give it to": "Toewijzen aan",
+"Someone else…": "Iemand anders…",
+"Their name, as you would call them. It is kept with this repository, on this computer.": "De naam, zoals jij die zou zeggen. Die wordt bij deze repository bewaard, op deze computer.",
+"Their name": "Naam",
+"Give it to them": "Toewijzen",
+"A name, and the day it is due if it has one. Its issues and pull requests are counted as they close.": "Een naam, en de dag waarop hij afloopt als die er is. De issues en pull requests worden geteld zodra ze sluiten.",
+"Due (if it has a day)": "Afloopdatum (als die er is)",
+"The milestone's name": "De naam van de mijlpaal",
+"The day it is due": "De dag waarop hij afloopt",
+"Opened again": "Weer geopend",
+"Viewed": "Bekeken",
+"Viewed: fold this file away until it changes again": "Bekeken: dit bestand inklappen tot het weer verandert",
+"Marked as viewed: it folds away until it changes again.": "Gemarkeerd als bekeken: het klapt in tot het weer verandert.",
+"Not viewed yet.": "Nog niet bekeken.",
+"A reply": "Een antwoord",
+"Resolved: the thread folds away, kept with the pull request.": "Opgelost: de draad klapt in en blijft bij de pull request bewaard.",
+"Open again.": "Weer geopend.",
+"(as it was)": "(zoals het was)",
+"The template": "Het sjabloon",
+"Start from a template": "Beginnen met een sjabloon",
+"Its words take the place of what you wrote.": "De tekst ervan vervangt wat je schreef.",
+"Use the template": "Het sjabloon gebruiken",
+"Keep what I wrote": "Houden wat ik schreef",
+"Search the pull requests": "Zoeken in de pull requests",
+"New pull request": "Nieuwe pull request",
+"No pull requests yet": "Nog geen pull requests",
+"A pull request asks to bring one idea into another: its versions, its files changed line by line, and what you think of them, in one place. When it is right, merge it.": "Een pull request vraagt om het ene idee in het andere te brengen: de versies, de bestanden regel voor regel gewijzigd, en wat je ervan vindt, op één plek. Als het goed is, voeg je hem samen.",
+"No pull request matches.": "Geen pull request komt overeen.",
+"Every pull request is merged or closed.": "Elke pull request is samengevoegd of gesloten.",
+"None is merged or closed yet.": "Nog geen enkele is samengevoegd of gesloten.",
+"Changes asked for": "Wijzigingen gevraagd",
+"Changes asked for.": "Wijzigingen gevraagd.",
+"All pull requests": "Alle pull requests",
+"‹ All pull requests": "‹ Alle pull requests",
+"A pull request needs two ideas": "Een pull request heeft twee ideeën nodig",
+"Go to Ideas": "Naar Ideeën",
+"Looking for an idea with something to bring in…": "Op zoek naar een idee met iets om binnen te brengen…",
+"The idea to bring in": "Het idee om binnen te brengen",
+"The idea it goes into": "Het idee waar het in gaat",
+"Choose two different ideas.": "Kies twee verschillende ideeën.",
+"Looking at both ideas…": "Beide ideeën bekijken…",
+"These two ideas share no version, so one cannot be brought into the other.": "Deze twee ideeën delen geen versie, dus het ene kan niet in het andere gebracht worden.",
+"What it does, and why": "Wat hij doet, en waarom",
+"What it changes, and why. “Fixes #3” here closes issue 3 when it is merged.": "Wat hij verandert, en waarom. ‘Fixes #3’ sluit hier issue 3 zodra hij is samengevoegd.",
+"Open the pull request": "Pull request openen",
+"Parts of the pull request": "Delen van de pull request",
+"Files changed": "Gewijzigde bestanden",
+"Reading its versions…": "De versies lezen…",
+"No version to bring in.": "Geen versie om binnen te brengen.",
+"The ideas this pull request named are no longer both here, so its files cannot be shown.": "De ideeën die deze pull request noemde zijn er niet meer allebei, dus de bestanden kunnen niet getoond worden.",
+"A comment or a review": "Een opmerking of een review",
+"Comment kept.": "Opmerking bewaard.",
+"Ask for changes": "Wijzigingen vragen",
+"Say what to change first.": "Zeg eerst wat er moet veranderen.",
+"Close the pull request": "Pull request sluiten",
+"Merged": "Samengevoegd",
+"Closed": "Gesloten",
+"Open Changes": "Wijzigingen openen",
+"Stop the merge": "Het samenvoegen stoppen",
+"Another merge is under way": "Er loopt al een andere samenvoeging",
+"Finish it under Changes, or stop it, before merging this one.": "Maak die af onder Wijzigingen, of stop die, voordat je deze samenvoegt.",
+"Nothing left to bring in": "Niets meer om binnen te brengen",
+"Bring the idea back": "Het idee terugzetten",
+"The merge was stopped": "Het samenvoegen is gestopt",
+"To do": "Te doen",
+"In progress": "Bezig",
+"Nothing to do yet.": "Nog niets te doen.",
+"Nothing in progress.": "Niets bezig.",
+"Nothing done yet.": "Nog niets klaar.",
+"＋ Note": "＋ Notitie",
+"A note for the board": "Een notitie voor het bord",
+"Anything: a reminder, a step, a thought.": "Wat dan ook: een herinnering, een stap, een gedachte.",
+"a few words first": "eerst een paar woorden",
+"Add issues and pull requests": "Issues en pull requests toevoegen",
+"Add to the board": "Aan het bord toevoegen",
+"Choose what to add. Each one goes to To do, or to Done when it is closed.": "Kies wat je toevoegt. Elk gaat naar Te doen, of naar Klaar als het gesloten is.",
+"Every issue and pull request is on the board already.": "Elke issue en pull request staat al op het bord.",
+"Add 0": "0 toevoegen",
+"Take it off the board": "Van het bord halen",
+"Taken off the board.": "Van het bord gehaald.",
+"The note": "De notitie",
+"a few words first, or take the note off the board": "eerst een paar woorden, of haal de notitie van het bord",
+"Drag a card to move it, or choose it and press ← or →; Alt with ↑ or ↓ moves it up or down. A closed issue, and a pull request merged or closed, moves to Done by itself.": "Sleep een kaart om hem te verplaatsen, of kies hem en druk op ← of →; Alt met ↑ of ↓ zet hem hoger of lager. Een gesloten issue, en een samengevoegde of gesloten pull request, gaan vanzelf naar Klaar.",
+"No wiki yet": "Nog geen wiki",
+"A wiki holds the longer words about an app: how it works, what is planned, notes for later. Its pages link to each other with [[Page name]]. It starts with its Home page.": "Een wiki bevat de langere teksten over een app: hoe hij werkt, wat er gepland is, notities voor later. De pagina’s verwijzen naar elkaar met [[Paginanaam]]. Hij begint met zijn Home-pagina.",
+"Write the Home page": "De Home-pagina schrijven",
+"The wiki's pages": "De pagina’s van de wiki",
+"＋ New page": "＋ Nieuwe pagina",
+"This page is empty.": "Deze pagina is leeg.",
+"Delete this page": "Deze pagina verwijderen",
+"The page and all its revisions go. Links to it then offer to write it again.": "De pagina en al haar versies verdwijnen. Links ernaar bieden dan aan haar opnieuw te schrijven.",
+"A new page": "Een nieuwe pagina",
+"How it works, Plans, Notes…": "Hoe het werkt, Plannen, Notities…",
+"Write the page. Markdown works, and [[Another page]] links to another page of the wiki.": "Schrijf de pagina. Markdown werkt, en [[Andere pagina]] verwijst naar een andere pagina van de wiki.",
+"What changed, in a few words (kept in the page's history)": "Wat er veranderde, in een paar woorden (bewaard in de geschiedenis van de pagina)",
+"What changed?": "Wat is er veranderd?",
+"First version": "Eerste versie",
+"A name for the page first.": "Eerst een naam voor de pagina.",
+"What this revision changed": "Wat deze versie veranderde",
+"The first revision": "De eerste versie",
+"Back to the page": "Terug naar de pagina",
+"Bring this revision back": "Deze versie terugzetten",
+"That revision is the page again; the history keeps every one.": "Die versie is weer de pagina; de geschiedenis bewaart ze allemaal.",
+"Not written yet: press to write it": "Nog niet geschreven: druk om haar te schrijven",
+"The lines that changed": "De regels die veranderden",
+"Search the code": "Zoeken in de code",
+"Search the code at this version": "Zoeken in de code van deze versie",
+"Match capitals exactly": "Hoofdletters precies volgen",
+"Which idea, release or version": "Welk idee, welke release of versie",
+"Where you are in the app": "Waar je bent in de app",
+"Folders and files": "Mappen en bestanden",
+"up a folder": "map omhoog",
+"Reading the files…": "De bestanden lezen…",
+"Reading the file…": "Het bestand lezen…",
+"Reading it…": "Lezen…",
+"It could not be read.": "Het kon niet worden gelezen.",
+"Latest": "Nieuwste",
+"Download this version (zip)": "Deze versie downloaden (zip)",
+"Edit a file": "Een bestand bewerken",
+"How to look at this file": "Hoe je dit bestand bekijkt",
+"Back to the search": "Terug naar de zoekopdracht",
+"Its History": "De geschiedenis",
+"Back to the folder": "Terug naar de map",
+"It may have come later, or been taken away. Its History shows every version that held it.": "Het kwam misschien later, of is weggehaald. De geschiedenis toont elke versie waarin het stond.",
+"Edit (on the idea you work on)": "Bewerken (op het idee waaraan je werkt)",
+"You can edit the files of the idea you work on only": "Je kunt alleen de bestanden bewerken van het idee waaraan je werkt",
+"That did not work": "Dat lukte niet",
+"Find and replace…": "Zoeken en vervangen…",
+"Replace words in every file of the app, after seeing each change": "Woorden vervangen in elk bestand van de app, nadat je elke wijziging hebt gezien",
+"Show what would change": "Laten zien wat er zou veranderen",
+"Looking in every file…": "In elk bestand kijken…",
+"Replace in the chosen files": "Vervangen in de gekozen bestanden",
+"Undo the replacement": "De vervanging ongedaan maken",
+"The replacement is undone.": "De vervanging is ongedaan gemaakt.",
+"Put back this part if you do not want it; it returns to the version kept.": "Zet dit deel terug als je het niet wilt; het keert terug naar de bewaarde versie.",
+"Put this part back": "Dit deel terugzetten",
+"this copy of Fabrica cannot read changes part by part": "deze kopie van Fabrica kan wijzigingen niet deel voor deel lezen",
+"Nothing yet (the start)": "Nog niets (het begin)",
+"Before": "Ervoor",
+"⇄ Swap": "⇄ Omwisselen",
+"Swap the two sides": "De twee kanten omwisselen",
+"“The start” can only be the first side.": "‘Het begin’ kan alleen de eerste kant zijn.",
+"The same on both sides": "Aan beide kanten dezelfde",
+"Choose two different versions.": "Kies twee verschillende versies.",
+"These are the same version": "Dit is dezelfde versie",
+"Nothing differs.": "Er is geen verschil.",
+"No file differs": "Geen bestand verschilt",
+"The versions between them changed nothing that is still different.": "De versies ertussen veranderden niets dat nog verschilt.",
+"1 file changed": "1 bestand gewijzigd",
+"The versions between them": "De versies ertussen",
+"Every file changed": "Elk gewijzigd bestand",
+"Compare this version with the one before it": "Deze versie vergelijken met de vorige",
+"added": "toegevoegd",
+"taken away": "weggehaald",
+"working here": "hier werk je",
+"An idea of yours. main is not touched until you bring it in.": "Een idee van jou. main wordt niet aangeraakt tot je het binnenbrengt.",
+"Work on this": "Hieraan werken",
+"Bring it into main": "In main brengen",
+"Brought into main: no two changes crossed. Next: test it.": "In main gebracht: geen wijzigingen kruisten elkaar. Volgende stap: test het.",
+"Both versions are in some file(s): open them in Code, keep one of each, then keep this version.": "Beide versies staan in sommige bestanden: open ze in Code, houd van elk er één, en bewaar dan deze versie.",
+"Take it away": "Weghalen",
+"Ideas come after the first version": "Ideeën komen na de eerste versie",
+"Keep a first version; then any idea can branch from it, and main stays as it is until you bring the idea in.": "Bewaar een eerste versie; daarna kan elk idee ervan aftakken, en main blijft zoals hij is tot je het idee binnenbrengt.",
+"＋ New idea from here": "＋ Nieuw idee vanaf hier",
+"Open it in Code": "Openen in Code",
+"No releases yet": "Nog geen releases",
+"Keep a first version, test it, and make its packages: they are kept here with the version they came from, one row for each device.": "Bewaar een eerste versie, test die en maak de pakketten: ze worden hier bewaard bij de versie waar ze vandaan komen, één rij per apparaat.",
+"Reading the releases…": "De releases lezen…",
+"Make the missing ones": "De ontbrekende maken",
+"Mark the version kept now as a release": "De nu bewaarde versie als release markeren",
+"Mark a release": "Een release markeren",
+"A name for this version, as a release: v1, 6.0, autumn.": "Een naam voor deze versie, als release: v1, 6.0, herfst.",
+"Runs happen in Ingenium's Mac and Windows apps: this copy of Ingenium cannot start programs on this device.": "Uitvoeringen gebeuren in de Mac- en Windows-apps van Ingenium: deze kopie van Ingenium kan geen programma’s starten op dit apparaat.",
+"Runs happen in Ingenium's Mac and Windows apps: this copy of Ingenium cannot start programs on this device. Pair one of your computers under Machines, Add a machine, and this device sends its runs there. Your workflows are under Workflows, to read here.": "Uitvoeringen gebeuren in de Mac- en Windows-apps van Ingenium: deze kopie van Ingenium kan geen programma’s starten op dit apparaat. Koppel een van je computers onder Machines, Een machine toevoegen, en dit apparaat stuurt zijn uitvoeringen daarheen. Je workflows staan onder Workflows, om hier te lezen.",
+"Runs happen in Ingenium's Mac and Windows apps: this copy of Ingenium cannot start programs on this device. It sends its runs to your computers below.": "Uitvoeringen gebeuren in de Mac- en Windows-apps van Ingenium: deze kopie van Ingenium kan geen programma’s starten op dit apparaat. Het stuurt zijn uitvoeringen naar je computers hieronder.",
+"Runs happen in Ingenium's Mac and Windows apps: this copy of Ingenium cannot start programs on this device. Pair one of your computers (Add a machine, below), and this device sends its runs there.": "Uitvoeringen gebeuren in de Mac- en Windows-apps van Ingenium: deze kopie van Ingenium kan geen programma’s starten op dit apparaat. Koppel een van je computers (Een machine toevoegen, hieronder), en dit apparaat stuurt zijn uitvoeringen daarheen.",
+"Runs happen on a computer": "Uitvoeringen gebeuren op een computer",
+"No workflows yet": "Nog geen workflows",
+"Keep a first version of the app; then a workflow can run on it.": "Bewaar een eerste versie van de app; daarna kan er een workflow op draaien.",
+"This device runs no workflows itself": "Dit apparaat voert zelf geen workflows uit",
+"Not paired yet": "Nog niet gekoppeld",
+"GitHub's machines": "De machines van GitHub",
+"Only on GitHub's machines": "Alleen op de machines van GitHub",
+"In a coming release: GitHub's macOS, Windows and Linux machines, with your sign-in": "In een komende release: de macOS-, Windows- en Linux-machines van GitHub, met je aanmelding",
+"Coming next": "Binnenkort",
+"The version to check": "De versie om te controleren",
+"Run the checks": "De controles uitvoeren",
+"Run them on every version kept": "Ze uitvoeren op elke bewaarde versie",
+"No runs yet": "Nog geen uitvoeringen",
+"Rules before main": "Regels vóór main",
+"Only through a pull request": "Alleen via een pull request",
+"no version goes straight into main": "geen versie gaat rechtstreeks naar main",
+"Your review first": "Eerst jouw review",
+"main waits for an approval": "main wacht op een goedkeuring",
+"The checks pass first": "Eerst slagen de controles",
+"Fabrica's checks, on the pull request's newest version": "De controles van Fabrica, op de nieuwste versie van de pull request",
+"Kept versions stay as they are": "Bewaarde versies blijven zoals ze zijn",
+"no rewriting of main's history": "geen herschrijven van de geschiedenis van main",
+"Reading the newest versions…": "De nieuwste versies lezen…",
+"its files, the parts it uses, its large files": "zijn bestanden, de onderdelen die het gebruikt, zijn grote bestanden",
+"Read it again": "Opnieuw lezen",
+"No secrets left in the code": "Geen geheimen achtergelaten in de code",
+"A secret stays in the history even when taken out of the newest version: make a new key where the old one was made, and stop the old one there.": "Een geheim blijft in de geschiedenis, ook als het uit de nieuwste versie is gehaald: maak een nieuwe sleutel waar de oude is gemaakt, en zet de oude daar stop.",
+"an AWS access key": "een AWS-toegangssleutel",
+"a GitHub token": "een GitHub-token",
+"a Slack token": "een Slack-token",
+"a Google API key": "een Google-API-sleutel",
+"a Stripe live key": "een live-sleutel van Stripe",
+"an Anthropic key": "een Anthropic-sleutel",
+"an OpenAI key": "een OpenAI-sleutel",
+"a Hugging Face token": "een Hugging Face-token",
+"a private key": "een privésleutel",
+"a password or key in an environment file": "een wachtwoord of sleutel in een omgevingsbestand",
+"no part made by others kept in it": "er zit geen door anderen gemaakt onderdeel in",
+"no licence of its own": "geen eigen licentie",
+"no part made by others kept in it; no licence of its own": "er zit geen door anderen gemaakt onderdeel in; geen eigen licentie",
+"The parts it uses, and their licences": "De onderdelen die het gebruikt, en hun licenties",
+"Large files kept whole": "Grote bestanden heel bewaard",
+"no file over 48 MB in this version": "geen bestand boven 48 MB in deze versie",
+"It could not be read": "Het kon niet worden gelezen",
+"the drive is not connected": "de schijf is niet verbonden",
+"While you were away": "Terwijl je weg was",
+"Nothing new since you looked": "Niets nieuws sinds je keek",
+"Reading its pages, scripts and styles…": "De pagina’s, scripts en stijlen lezen…",
+"Offline and in-house": "Offline en in eigen huis",
+"It would not work fully with no connection. Keep these files inside the app instead.": "Hij zou zonder verbinding niet volledig werken. Bewaar deze bestanden liever in de app.",
+"What this version would load or call from outside itself, read on this computer.": "Wat deze versie van buiten zichzelf zou laden of aanroepen, gelezen op deze computer.",
+"Keep the notes": "De notities bewaren",
+"Draft with my model": "Opstellen met mijn model",
+"Draft them in Ask your model, Release notes, then paste them here.": "Stel ze op in Vraag je model, Releasenotities, en plak ze dan hier.",
+"No insights yet": "Nog geen inzichten",
+"Keep a first version, and what the app holds and how it grows shows here.": "Bewaar een eerste versie, dan verschijnt hier wat de app bevat en hoe hij groeit.",
+"Counting…": "Tellen…",
+"versions kept": "bewaarde versies",
+"idea": "idee",
+"ideas": "ideeën",
+"release": "release",
+"releases": "releases",
+"files now": "bestanden nu",
+"1 closed issues": "1 gesloten issue",
+"run of the checks": "uitvoering van de controles",
+"runs of the checks": "uitvoeringen van de controles",
+"Versions kept each week": "Bewaarde versies per week",
+"the last 16 weeks": "de laatste 16 weken",
+"Show as bars": "Als staven tonen",
+"Show as a table": "Als tabel tonen",
+"The week of": "De week van",
+"Contributors": "Bijdragers",
+"Languages": "Talen",
+"No text files to count.": "Geen tekstbestanden om te tellen.",
+"Lines added and taken away": "Regels toegevoegd en weggehaald",
+"Counted when you ask: each of the last 20 versions is read against the one before it.": "Geteld wanneer je erom vraagt: elk van de laatste 20 versies wordt vergeleken met de vorige.",
+"Count the lines": "De regels tellen",
+"Reading the last 20 versions, line by line…": "De laatste 20 versies regel voor regel lezen…",
+"Its description": "De beschrijving",
+"What it is, in one line": "Wat het is, in één regel",
+"Its website": "De website",
+"Where it lives on the web, if anywhere.": "Waar hij op het web staat, als dat zo is.",
+"Its topics": "De onderwerpen",
+"Words to find it by, separated by commas.": "Woorden om hem mee te vinden, gescheiden door komma’s.",
+"A website begins with https://": "Een website begint met https://",
+"A star": "Een ster",
+"A starred app stands first in Your apps.": "Een app met een ster staat bovenaan in Je apps.",
+"☆ Star": "☆ Ster",
+"★ Starred": "★ Met ster",
+"The star is taken away.": "De ster is weggehaald.",
+"Where pull requests go by default, and where a version that says “fixes #3” closes issue 3.": "Waar pull requests standaard heen gaan, en waar een versie die ‘fixes #3’ zegt issue 3 sluit.",
+"The label's name": "De naam van het label",
+"What it means": "Wat het betekent",
+"The colour of bug": "De kleur van bug",
+"What bug means": "Wat bug betekent",
+"The colour of enhancement": "De kleur van enhancement",
+"What enhancement means": "Wat enhancement betekent",
+"The colour of documentation": "De kleur van documentation",
+"What documentation means": "Wat documentation betekent",
+"The colour of question": "De kleur van question",
+"What question means": "Wat question betekent",
+"The colour of idea": "De kleur van idea",
+"What idea means": "Wat idea betekent",
+"It is taken off every issue that has it.": "Het wordt van elke issue gehaald die het heeft.",
+"＋ New label": "＋ Nieuw label",
+"A new label": "Een nieuw label",
+"Its name: urgent, design, later…": "De naam: dringend, ontwerp, later…",
+"Put back the first five": "De eerste vijf terugzetten",
+"A new app with this one's whole history: every version, idea and release, to take in another direction. This app is not touched. Changes not kept yet stay here.": "Een nieuwe app met de hele geschiedenis van deze: elke versie, elk idee en elke release, om een andere kant op te gaan. Deze app wordt niet aangeraakt. Wijzigingen die nog niet zijn bewaard, blijven hier.",
+"Keep a first version first.": "Bewaar eerst een eerste versie.",
+"The new app's name.": "De naam van de nieuwe app.",
+"Use as a template": "Als sjabloon gebruiken",
+"A new app that starts from this one's files as they are in the version kept now, with a fresh history of its own.": "Een nieuwe app die begint met de bestanden van deze zoals ze in de nu bewaarde versie staan, met een eigen, nieuwe geschiedenis.",
+"Issues and pages, in one file": "Issues en pagina’s, in één bestand",
+"The issues, pull requests, wiki, board, runs and labels of every app in Fabrica, in one file to keep, or to bring to another device. The apps themselves are saved apart, as A folder for git under Test and ship; on another device each app's notes find it by its name.": "De issues, pull requests, wiki, het bord, de uitvoeringen en labels van elke app in Fabrica, in één bestand om te bewaren of naar een ander apparaat mee te nemen. De apps zelf worden apart bewaard, als Een map voor git onder Testen en uitbrengen; op een ander apparaat vinden de notities van elke app die terug aan de naam.",
+"Save a copy": "Een kopie bewaren",
+"Bring a copy back": "Een kopie terugzetten",
+"A copy of Fabrica's issues and pages to bring back": "Een kopie van de issues en pagina’s van Fabrica om terug te zetten",
+"that is not a backup of Fabrica's issues and pages": "dat is geen back-up van de issues en pagina’s van Fabrica",
+"It holds the notes of 1 app. For each of them, what the copy holds takes the place of what is here now. Apps the copy does not name are not touched.": "Hij bevat de notities van 1 app. Voor elk ervan neemt wat de kopie bevat de plaats in van wat hier nu staat. Apps die de kopie niet noemt, worden niet aangeraakt.",
+"Bring them back": "Terugzetten",
+"To rename this app, or to remove it from Fabrica, use ⋯ beside its name above.": "Gebruik ⋯ naast de naam hierboven om deze app een andere naam te geven, of hem uit Fabrica te halen.",
+"After a first version": "Na een eerste versie",
+"After its test": "Na de test",
+"Made": "Gemaakt",
+"Signed": "Ondertekend",
+"Scrambled": "Versleuteld",
+"Chosen: made with the others you chose. Press to leave it out.": "Gekozen: gemaakt met de andere die je koos. Druk om het weg te laten.",
+"Make and save": "Maken en bewaren",
+"Make and save again": "Opnieuw maken en bewaren",
+"Choose a way": "Een manier kiezen",
+"signed with this device's key": "ondertekend met de sleutel van dit apparaat",
+"signed with this device's key and with your owner key": "ondertekend met de sleutel van dit apparaat en met je eigenaarssleutel",
+"signed with a key you brought in": "ondertekend met een sleutel die je hebt binnengebracht",
+"signed with a key you brought in and with your owner key": "ondertekend met een sleutel die je hebt binnengebracht en met je eigenaarssleutel",
+"its code scrambled": "de code versleuteld",
+"Package details": "Pakketgegevens",
+"Check a package": "Een pakket controleren",
+"📦 Download as an app…": "📦 Downloaden als app…",
+"A folder for git": "Een map voor git",
+"Its files with their whole history (.git inside), zipped: any git opens it": "De bestanden met hun hele geschiedenis (.git erin), gezipt: elke git opent het",
+"The whole history in one file": "De hele geschiedenis in één bestand",
+"A git bundle: one file to keep, or to clone anywhere": "Een git bundle: één bestand om te bewaren, of overal te klonen",
+"A zip of its files": "Een zip van de bestanden",
+"Its files as they are, in one zip": "De bestanden zoals ze zijn, in één zip",
+"GitHub, only when you choose": "GitHub, alleen als jij ervoor kiest",
+"A copy there, when you want one. Nothing leaves this device until you send it yourself.": "Een kopie daar, als je er een wilt. Niets verlaat dit apparaat tot je het zelf verstuurt.",
+"Off. Everything works without it.": "Uit. Alles werkt zonder.",
+"Testing…": "Testen…",
+"Passed": "Geslaagd",
+"Faults found": "Fouten gevonden",
+"No page found": "Geen pagina gevonden",
+"Nothing to test yet": "Nog niets om te testen",
+"Keep first, then test": "Eerst bewaren, dan testen",
+"Test it again": "Opnieuw testen",
+"Fabrica's tree of versions now asks your device for its power-saving graphics chip when it draws its diamonds and glass beads, as every other 3D drawing in Ingenium already does. They look just as before. On a computer with two graphics chips, this can let the larger chip rest, for less heat, quieter fans and a longer battery.": "De boom van versies in Fabrica vraagt je apparaat nu om zijn zuinige grafische chip wanneer hij zijn diamanten en glazen kralen tekent, zoals elke andere 3D-tekening in Ingenium al doet. Ze zien er net zo uit als voorheen. Op een computer met twee grafische chips kan de grotere chip zo rusten, voor minder warmte, stillere ventilatoren en een batterij die langer meegaat.",
+"Most of Fabrica now reads in your language. This covers its map and lessons, its glossary and the captions of its learning mode. It also covers the Plans room, with its issues, pull requests, board and wiki, and the other rooms, from Code and Compare to Releases, Runs, Checks and Settings. Where a lesson names a part of GitHub, that part keeps the name GitHub gives it.": "Het grootste deel van Fabrica is nu in je taal te lezen. Dat omvat de kaart en de lessen, de woordenlijst en de bijschriften van de leermodus. Het omvat ook de ruimte Plannen, met de issues, pull requests, het bord en de wiki, en de andere ruimtes, van Code en Vergelijken tot Releases, Uitvoeringen, Controles en Instellingen. Waar een les een deel van GitHub noemt, houdt dat deel de naam die GitHub het geeft.",
+"A folder's GitHub card and Scriba's list of languages in Settings now read in your language.": "De GitHub-kaart van een map en de talenlijst van Scriba in Instellingen zijn nu in je taal te lezen.",
+"Your app library carries Phaistos 3.95, whose Settings has a new card, Your pages, ready for the day Vesta, Memoria, Ingenia and Adamas are sold (nothing is sold yet), and Clavis 217, whose language list offers English (UK) and English (US), and whose volume cards on Home wear the aubergine of its Night panels by Night.": "Je app-bibliotheek bevat Phaistos 3.95, waarvan Instellingen een nieuwe kaart heeft, Je pagina’s, klaar voor de dag dat Vesta, Memoria, Ingenia en Adamas worden verkocht (er wordt nog niets verkocht), en Clavis 217, waarvan de talenlijst English (UK) en English (US) biedt, en waarvan de kaarten van de banden op Home ’s nachts de aubergine van zijn nachtpanelen dragen.",
+"In the browser, a site typed by its name alone now opens even when it has no secure address. The secure address is tried first. If it cannot be reached, the plain address is opened once, and the address bar marks it as not secure.": "In de browser opent een site die je alleen met zijn naam typt nu ook als hij geen beveiligd adres heeft. Eerst wordt het beveiligde adres geprobeerd. Is dat niet bereikbaar, dan wordt het gewone adres één keer geopend en markeert de adresbalk het als niet beveiligd.",
+"Tabs from last time now come back asleep, each with its name and logo. A tab's page opens only when you show it, so reopening many tabs no longer slows the browser down.": "Tabbladen van de vorige keer komen nu slapend terug, elk met zijn naam en logo. De pagina van een tabblad opent pas als je het toont, zodat veel tabbladen heropenen de browser niet meer vertraagt.",
+"The sky and the day": "De lucht en de dag",
+"Sunny": "Zonnig",
+"Windy": "Winderig",
+"Gloomy": "Somber",
+"Rainy": "Regenachtig",
+"Stormy": "Stormachtig",
+"Hot": "Heet",
+"Bright": "Helder",
+"Cosy": "Knus",
+"Your own look": "Je eigen weergave",
+"Sets Day, with full motion": "Kiest Dag, met volledige beweging",
+"Sets Day, with calm motion": "Kiest Dag, met rustige beweging",
+"Sets Night, with full motion": "Kiest Nacht, met volledige beweging",
+"Sets Night, with calm motion": "Kiest Nacht, met rustige beweging",
+"Sets full motion": "Kiest volledige beweging",
+"Sets calm motion": "Kiest rustige beweging",
+"Spring": "Lente",
+"Summer": "Zomer",
+"Autumn": "Herfst",
+"Research": "Onderzoek",
+"Reading": "Lezen",
+"Recovery": "Herstel",
+"Deadline": "Deadline",
+"The time. Press it for the sky and the day.": "De tijd. Druk erop voor de lucht en de dag.",
+"The time, and your focus timer. Press it for the sky and the day.": "De tijd en je focustimer. Druk erop voor de lucht en de dag.",
+"The time of day. Press it for the sky and the day.": "Het tijdstip van de dag. Druk erop voor de lucht en de dag.",
+"No sky": "Geen lucht",
+"No sky: Ingenium keeps the look you set in Settings": "Geen lucht: Ingenium houdt de weergave die je in Instellingen koos",
+"Remove this sky": "Deze lucht verwijderen",
+"Delete this sky": "Deze lucht wissen",
+"The sky": "De lucht",
+"Press a sky to wear it, and press it again to let it go. Its × or a right click removes it from the list.": "Druk op een lucht om hem te dragen, en druk nog eens om hem los te laten. Zijn × of een klik met rechts haalt hem uit de lijst.",
+"Restore removed skies": "Verwijderde luchten terugzetten",
+"Your own sky": "Je eigen lucht",
+"Your own sky (mist, snow…)": "Je eigen lucht (mist, sneeuw…)",
+"Name your own sky": "Geef je eigen lucht een naam",
+"Its mood": "Zijn stemming",
+"Calm slows the motion. Bright is Day. Dark is Night and calm. Cosy is Night.": "Rustig vertraagt de beweging. Helder is Dag. Donker is Nacht en rustig. Knus is Nacht.",
+"The season and the place": "Het seizoen en de plek",
+"The season": "Het seizoen",
+"Chosen by you. Auto would follow the month and the hemisphere.": "Door jou gekozen. Auto zou de maand en het halfrond volgen.",
+"Auto follows the month and the hemisphere.": "Auto volgt de maand en het halfrond.",
+"Now:": "Nu:",
+"The country": "Het land",
+"Choose…": "Kiezen…",
+"The hemisphere": "Het halfrond",
+"Northern": "Noord",
+"Southern": "Zuid",
+"The country sets the hemisphere, and the hemisphere turns the Auto season.": "Het land bepaalt het halfrond, en het halfrond bepaalt het Auto-seizoen.",
+"Keep the time in this country": "De tijd van dit land aanhouden",
+"The time zone": "De tijdzone",
+"Often chosen": "Vaak gekozen",
+"Every time zone": "Alle tijdzones",
+"The time in the top bar keeps this zone.": "De tijd in de bovenbalk volgt deze zone.",
+"The shape of today": "De vorm van de dag",
+"The line that greets you today. It lasts until midnight.": "De regel die je vandaag begroet. Hij blijft tot middernacht.",
+"Your own line for each shape of day": "Je eigen regel voor elke vorm van dag",
+"Leave a line blank to keep the original.": "Laat een regel leeg om het origineel te houden.",
+"The sky sets Day or Night and the motion": "De lucht kiest Dag of Nacht en de beweging",
+"Letting the sky go gives back the look you had. A sky never changes the motion while Motion is Minimal, and a look you choose yourself is kept.": "Een lucht loslaten geeft je vorige weergave terug. Een lucht verandert nooit de beweging zolang Beweging op Minimaal staat, en een weergave die je zelf kiest blijft.",
+"Your quiet room is ready": "Je stille kamer is klaar",
+"Questions lead the way today": "Vandaag wijzen de vragen de weg",
+"Today is for close reading and good notes": "Vandaag is voor aandachtig lezen en goede aantekeningen",
+"Today asks for a gentle pace": "Vandaag vraagt om een rustig tempo",
+"One piece of work comes first today": "Vandaag gaat één taak voor alles",
+"in clear light": "in helder licht",
+"while the wind blows": "terwijl de wind waait",
+"under grey skies": "onder een grijze lucht",
+"while the rain falls": "terwijl de regen valt",
+"while the storm passes": "terwijl de storm overtrekt",
+"in the warmth of the day": "in de warmte van de dag",
+"under the stars": "onder de sterren",
+"Winter, and the days are short. Good hours for careful, unhurried work.": "Winter, en de dagen zijn kort. Goede uren voor zorgvuldig werk zonder haast.",
+"Clear winter light today. Just right for thinking through the hardest part.": "Helder winterlicht vandaag. Precies goed om het moeilijkste deel te doordenken.",
+"A cold wind is blowing. Stay warm, and take one question at a time.": "Er waait een koude wind. Blijf warm, en neem één vraag tegelijk.",
+"Low winter cloud. Small, steady steps will add up.": "Lage winterwolken. Kleine, gestage stappen tellen op.",
+"Cold rain outside. A good day to finish what you started.": "Koude regen buiten. Een goede dag om af te maken waar je aan begon.",
+"Wild winter weather outside. In here, the work goes on quietly.": "Buiten woest winterweer. Hierbinnen gaat het werk rustig door.",
+"Warm air in the middle of winter. Step out for a moment, then return to the work.": "Zachte lucht midden in de winter. Ga even naar buiten, en keer dan terug naar het werk.",
+"Night falls early in winter. A quiet room, and time to think.": "In de winter valt de nacht vroeg. Een stille kamer, en tijd om na te denken.",
+"Spring, and the days grow longer. A fine season for new projects.": "Lente, en de dagen worden langer. Een mooi seizoen voor nieuwe projecten.",
+"Spring sunshine today. Begin with the question you have been putting off.": "Lentezon vandaag. Begin met de vraag die je steeds uitstelt.",
+"A fresh spring wind. Let the ideas come, and note them before they go.": "Een frisse lentewind. Laat de ideeën komen, en schrijf ze op voordat ze verdwijnen.",
+"Cloud over the new leaves. Even a grey day moves the work forward.": "Wolken boven het jonge blad. Zelfs een grijze dag brengt het werk verder.",
+"Rain on a spring day. Patient, careful work suits it.": "Regen op een lentedag. Geduldig, zorgvuldig werk past daarbij.",
+"Thunder in the spring air. Keep to one task while it passes.": "Onweer in de lentelucht. Houd je aan één taak tot het overtrekt.",
+"Early warmth this spring. Open a window, and make a clear plan.": "Vroege warmte deze lente. Zet een raam open, en maak een helder plan.",
+"A calm spring night. Everything is still, and the mind is clear.": "Een rustige lentenacht. Alles is stil, en het hoofd is helder.",
+"Summer, and the days are at their longest. Make room for the work that matters most.": "Zomer, en de dagen zijn op hun langst. Maak ruimte voor het werk dat het meest telt.",
+"Summer sun, high and bright. Start early, and keep the afternoon free.": "Zomerzon, hoog en fel. Begin vroeg, en houd de middag vrij.",
+"A warm breeze today. Clear the desk, and the mind will follow.": "Een warme bries vandaag. Ruim het bureau op, en je hoofd volgt vanzelf.",
+"Grey skies in summer. Cool, even light for steady work.": "Grijze luchten in de zomer. Koel, gelijkmatig licht voor gestaag werk.",
+"A summer shower. Reason enough to stay with the task a little longer.": "Een zomerse bui. Reden genoeg om nog even bij de taak te blijven.",
+"Thunder on a summer day. It will pass. Keep to the task in hand.": "Onweer op een zomerdag. Het trekt voorbij. Blijf bij de taak die voor je ligt.",
+"The full heat of summer. Slow down, and keep the work light until it cools.": "De volle hitte van de zomer. Doe het rustig aan, en houd het werk licht tot het afkoelt.",
+"A warm summer night. The day’s heat is gone, and the mind can settle.": "Een warme zomernacht. De hitte van de dag is weg, en het hoofd kan tot rust komen.",
+"Autumn, and the working year begins again. Time to plan the months ahead.": "Herfst, en het werkjaar begint opnieuw. Tijd om de komende maanden te plannen.",
+"Crisp autumn sunshine. Clear light for clear thinking.": "Frisse herfstzon. Helder licht voor helder denken.",
+"Wind through the autumn trees. Let go of what you do not need, and keep what you do.": "Wind door de herfstbomen. Laat los wat je niet nodig hebt, en houd wat je wel nodig hebt.",
+"Grey autumn skies. Tidy your notes, and plan the week ahead.": "Grijze herfstluchten. Orden je aantekeningen, en plan de komende week.",
+"Rain through the autumn day. Read, take notes, and let the ideas settle.": "Regen de hele herfstdag lang. Lees, maak aantekeningen, en laat de ideeën bezinken.",
+"An autumn gale is blowing. Close the window and settle into the work.": "Er staat een herfststorm. Doe het raam dicht en ga rustig aan het werk.",
+"A warm day in autumn. Enjoy it while it lasts, then back to the work.": "Een warme herfstdag. Geniet ervan zolang het duurt, en dan weer aan het werk.",
+"Dark comes early in autumn. Quiet hours for deep work.": "In de herfst wordt het vroeg donker. Stille uren voor diep werk.",
+"Pressing the time in the top bar now opens the sky and the day instead of Vesta, and Vesta is one key inside it. Each sky has its own colours by Day and by Night, and every key rises and leans under the pointer. A sky you wear can set Day or Night and the motion. You can add skies of your own, and choose the season, the place and the shape of today. The lines that greet you there are Ingenium's own.": "Drukken op de tijd in de bovenbalk opent nu de lucht en de dag in plaats van Vesta, en Vesta is een knop daarbinnen. Elke lucht heeft zijn eigen kleuren, overdag en ’s nachts, en elke knop komt omhoog en kantelt onder de aanwijzer. Een lucht die je draagt, kan Dag of Nacht en de beweging kiezen. Je kunt je eigen luchten toevoegen, en het seizoen, de plek en de vorm van de dag kiezen. De regels die je daar begroeten, zijn van Ingenium zelf.",
+"Your app library carries Carpe Diem 1120, whose introduction door is refined: its top bar sits on the door's frame, the shapes of the day are light blue again, and its books lift whole.": "Je app-bibliotheek bevat Carpe Diem 1120, waarvan de toegangsdeur verfijnd is: de bovenbalk rust op het kozijn van de deur, de vormen van de dag zijn weer lichtblauw en de boeken komen in hun geheel omhoog.",
+"Add-ons": "Add-ons",
+"Comes later": "Komt later",
+"With the computer app": "Met de computer-app",
+"Coming…": "Onderweg…",
+"Made by Blender's community": "Gemaakt door de gemeenschap van Blender",
+"Made by Blender’s community": "Gemaakt door de gemeenschap van Blender",
+"It comes only from extensions.blender.org, Blender's own platform; any other address is refused.": "Het komt alleen van extensions.blender.org, het eigen platform van Blender; elk ander adres wordt geweigerd.",
+"Its makers, as Blender's platform names them.": "De makers, zoals het platform van Blender ze noemt.",
+"In the Blender kept here": "In de Blender die hier bewaard wordt",
+"Where to find it": "Waar je het vindt",
+"Blender is needed first: get it, then this.": "Eerst is Blender nodig: haal het op, dan dit.",
+"It needs a newer Blender.": "Het heeft een nieuwere Blender nodig.",
+"Not added yet. It is added to the Blender kept by Opes, in its own settings.": "Nog niet toegevoegd. Het wordt toegevoegd aan de Blender die Opes bewaart, in zijn eigen instellingen.",
+"Add-ons come to this computer app in a coming build.": "Add-ons komen in een volgende versie naar deze computer-app.",
+"Add-ons are added on your Mac or PC, in the Ingenium app.": "Add-ons worden toegevoegd op je Mac of pc, in de Ingenium-app.",
+"Add-ons are added on your Mac or PC, in the Phaistos app.": "Add-ons worden toegevoegd op je Mac of pc, in de Phaistos-app.",
+"Open Ingenium on your Mac or PC to add it.": "Open Ingenium op je Mac of pc om het toe te voegen.",
+"Open Phaistos on your Mac or PC to add it.": "Open Phaistos op je Mac of pc om het toe te voegen.",
+"Get Blender first": "Eerst Blender ophalen",
+"Open Blender": "Blender openen",
+"Getting it…": "Bezig met ophalen…",
+"Your add-ons, again": "Je add-ons, opnieuw",
+"Your add-ons are being got again.": "Je add-ons worden opnieuw opgehaald.",
+"They could not be got.": "Ze konden niet worden opgehaald.",
+"It could not be got.": "Het kon niet worden opgehaald.",
+"the fingerprint did not match": "de vingerafdruk kwam niet overeen",
+"It could not be opened.": "Het kon niet worden geopend.",
+"It was not removed.": "Het is niet verwijderd.",
+"Mountains, valleys and rolling hills grown from noise, as ground you can shape: the land of a scene in a few presses.": "Bergen, dalen en heuvels gegroeid uit ruis, als grond die je kunt vormen: het land van een scène in een paar klikken.",
+"In Blender: Add, Mesh, Landscape.": "In Blender: Toevoegen, Mesh, Landscape.",
+"Trees grown from a few numbers: their trunk, branches and leaves, and the wind in them. It needs Blender 5.2 or newer.": "Bomen gegroeid uit een paar getallen: hun stam, takken en bladeren, en de wind erin. Het heeft Blender 5.2 of nieuwer nodig.",
+"In Blender: Add, Curve, Sapling Tree Gen.": "In Blender: Toevoegen, Curve, Sapling Tree Gen.",
+"Rooms, walls, doors, windows, stairs and roofs, made to measure: buildings for a scene.": "Kamers, muren, deuren, ramen, trappen en daken, op maat: gebouwen voor een scène.",
+"In Blender: Add, Mesh, Archimesh.": "In Blender: Toevoegen, Mesh, Archimesh.",
+"More shapes to begin from: gems, gears, pipes, stars, twisted forms and more.": "Meer vormen om mee te beginnen: edelstenen, tandwielen, buizen, sterren, gedraaide vormen en meer.",
+"In Blender: Add, Mesh, Extra Objects.": "In Blender: Toevoegen, Mesh, Extra Objects.",
+"The true sun of a place, a day and an hour, so a scene's Day light falls as it would there; it suits the Day and Night views.": "De echte zon van een plek, een dag en een uur, zodat het daglicht van een scène valt zoals het daar zou vallen; past bij de dag- en nachtweergaven.",
+"In Blender: the World's properties, Sun Position.": "In Blender: de eigenschappen van de Wereld, Sun Position.",
+"Tools for shaping a model by hand: rings made round, curves made smooth, two edges bridged.": "Gereedschap om een model met de hand te vormen: ringen rond gemaakt, bochten glad gemaakt, twee randen verbonden.",
+"In Blender: in Edit Mode, the right-click menu, LoopTools.": "In Blender: in Bewerkmodus, het rechtsklikmenu, LoopTools.",
+"Real ground and maps in Blender: heights of the land and streets from OpenStreetMap, credited as their licence asks.": "Echte grond en kaarten in Blender: de hoogten van het land en straten van OpenStreetMap, met de vermelding die hun licentie vraagt.",
+"In Blender: the GIS menu.": "In Blender: het GIS-menu.",
+"BlenderGIS is not on Blender's platform: it comes from its maker's own page, which Opes could not check yet. It comes in a later build, checked as the others are.": "BlenderGIS staat niet op het platform van Blender: het komt van de eigen pagina van de maker, die Opes nog niet kon controleren. Het komt in een latere versie, gecontroleerd zoals de andere.",
+"The queue": "De wachtrij",
+"Nothing waiting. The last renders are below.": "Niets wacht. De laatste renders staan hieronder.",
+"Nothing waiting. A scene from Chat or from Made in Opes waits here for its turn, one at a time.": "Niets wacht. Een scène uit Chat of uit Gemaakt in Opes wacht hier op haar beurt, één tegelijk.",
+"Hold": "Vasthouden",
+"Carry on": "Doorgaan",
+"See it": "Bekijken",
+"Building the scene": "De scène wordt gebouwd",
+"Lighting the scene": "De scène wordt belicht",
+"Keeping the picture": "Het beeld wordt bewaard",
+"Waiting its turn": "Wacht op zijn beurt",
+"Waiting for mains power": "Wacht op netstroom",
+"one render ahead of it": "één render ervoor",
+"held, it waits until you carry it on": "vastgehouden, het wacht tot je doorgaat",
+"paused, the computer is resting from it": "gepauzeerd, de computer rust even",
+"done": "klaar",
+"stopped": "gestopt",
+"at work": "bezig",
+"It could not be done.": "Het kon niet worden gedaan.",
+"The heat guard": "De hittewacht",
+"How hard Blender may work, and when.": "Hoe hard Blender mag werken, en wanneer.",
+"Processor cores": "Processorkernen",
+"The graphics chip": "De grafische chip",
+"Cycles draws with the graphics chip where it can (Metal on a Mac with Apple silicon); where it cannot, the processor draws.": "Cycles tekent met de grafische chip waar het kan (Metal op een Mac met Apple-chip); waar het niet kan, tekent de processor.",
+"The processor draws. The graphics chip is often quicker, and warmer.": "De processor tekent. De grafische chip is vaak sneller, en warmer.",
+"A new render begins": "Een nieuwe render begint",
+"At once": "Meteen",
+"On mains power": "Op netstroom",
+"A new render waits until the computer is on mains power.": "Een nieuwe render wacht tot de computer op netstroom staat.",
+"A new render begins as soon as its turn comes.": "Een nieuwe render begint zodra het zijn beurt is.",
+"Made in Opes": "Gemaakt in Opes",
+"Your works": "Je werken",
+"A temple by the water": "Een tempel aan het water",
+"Marble columns and a terracotta roof on a green rise, a golden sphere, trees and stones.": "Marmeren zuilen en een terracotta dak op een groene heuvel, een gouden bol, bomen en stenen.",
+"An observatory on a hill": "Een sterrenwacht op een heuvel",
+"A white dome with its telescope on a hill, a path of stones, the stars over it by Night.": "Een witte koepel met zijn telescoop op een heuvel, een pad van stenen, de sterren erboven 's nachts.",
+"A garden of columns": "Een tuin van zuilen",
+"Two rows of columns and an arch among trees, on stone, with lanterns that shine by Night.": "Twee rijen zuilen en een boog tussen bomen, op steen, met lantaarns die 's nachts schijnen.",
+"Hills under the sky": "Heuvels onder de hemel",
+"Rolling hills, a few trees and rocks, the open sky: a calm ground for any page.": "Glooiende heuvels, een paar bomen en rotsen, de open hemel: een rustige grond voor elke pagina.",
+"A page head, by Day and by Night": "Een paginakop, overdag en 's nachts",
+"A view all round, by Day and by Night": "Een uitzicht rondom, overdag en 's nachts",
+"A picture for a phone, by Day and by Night": "Een beeld voor een telefoon, overdag en 's nachts",
+"Ask Chat to make one": "Chat vragen er een te maken",
+"Made in Opes comes to this computer app in a coming build.": "Gemaakt in Opes komt in een volgende versie naar deze computer-app.",
+"Made in Opes keeps what Blender makes for you on your Mac or PC, in the Ingenium app.": "Gemaakt in Opes bewaart wat Blender voor je maakt op je Mac of pc, in de Ingenium-app.",
+"Made in Opes keeps what Blender makes for you on your Mac or PC, in the Phaistos app.": "Gemaakt in Opes bewaart wat Blender voor je maakt op je Mac of pc, in de Phaistos-app.",
+"Reading your works…": "Je werken worden gelezen…",
+"Nothing made yet. Choose one of the three above, or ask Chat: Blender draws it on this computer, by Day and by Night, and it is kept here.": "Nog niets gemaakt. Kies een van de drie hierboven, of vraag het Chat: Blender tekent het op deze computer, overdag en 's nachts, en het wordt hier bewaard.",
+"Blender is drawing it…": "Blender tekent het…",
+"No picture yet": "Nog geen beeld",
+"Blender draws the whole view around one place, as a picture all round (a panorama), first as a quick look, by Day and by Night.": "Blender tekent het hele uitzicht rond één plek, als een beeld rondom (een panorama), eerst als een snelle blik, overdag en 's nachts.",
+"Blender draws it upright, the shape of a phone's screen, first as a quick look, by Day and by Night.": "Blender tekent het rechtop, in de vorm van een telefoonscherm, eerst als een snelle blik, overdag en 's nachts.",
+"Blender draws it wide, the shape of a page's head, first as a quick look, by Day and by Night.": "Blender tekent het breed, in de vorm van een paginakop, eerst als een snelle blik, overdag en 's nachts.",
+"It begins": "Het begint",
+"It could not begin.": "Het kon niet beginnen.",
+"Blender draws it now, by Day and then by Night. It waits its turn in the queue.": "Blender tekent het nu, overdag en dan 's nachts. Het wacht op zijn beurt in de wachtrij.",
+"It waits in the queue for its hour.": "Het wacht in de wachtrij op zijn uur.",
+"‹ All your works": "‹ Al je werken",
+"By Day": "Overdag",
+"By Night": "'s Nachts",
+"Open in Blender": "Openen in Blender",
+"Blender opens its scene.": "Blender opent de scène.",
+"The full picture": "Het volledige beeld",
+"The full picture waits its turn in the queue.": "Het volledige beeld wacht op zijn beurt in de wachtrij.",
+"The full picture waits its turn in Opes's queue.": "Het volledige beeld wacht op zijn beurt in de wachtrij van Opes.",
+"Show in the Finder": "Tonen in de Finder",
+"Show in the Explorer": "Tonen in de Verkenner",
+"It was not saved.": "Het is niet bewaard.",
+"Removed.": "Verwijderd.",
+"Its record": "Het verslag",
+"Free software (GPL): what you make with it is yours.": "Vrije software (GPL): wat je ermee maakt, is van jou.",
+"Opes's scene script": "Het scènescript van Opes",
+"Opes’s scene script": "Het scènescript van Opes",
+"It built the scene from its recipe: no code of the model ran.": "Het bouwde de scène uit het recept: er draaide geen code van het model.",
+"By Day, a quick look": "Overdag, een snelle blik",
+"By Day, the full picture": "Overdag, het volledige beeld",
+"By Night, a quick look": "'s Nachts, een snelle blik",
+"By Night, the full picture": "'s Nachts, het volledige beeld",
+"Free for any use": "Vrij voor elk gebruik",
+"It is made only of Opes's own shapes and materials, with nothing from a library.": "Het is alleen gemaakt van de eigen vormen en materialen van Opes, met niets uit een bibliotheek.",
+"Credits are needed": "Vermeldingen zijn nodig",
+"Some of its parts ask that their makers be named.": "Sommige delen vragen dat hun makers worden genoemd.",
+"Its recipe": "Het recept",
+"Room on this computer": "Ruimte op deze computer",
+"Press to measure what Blender, its add-ons and your works take here.": "Druk om te meten wat Blender, de add-ons en je werken hier innemen.",
+"It could not be measured.": "Het kon niet worden gemeten.",
+"Blender's settings and add-ons": "De instellingen en add-ons van Blender",
+"Blender 4.5 LTS's settings and add-ons": "De instellingen en add-ons van Blender 4.5 LTS",
+"Downloads stopped part way": "Downloads halverwege gestopt",
+"It was not cleared.": "Het is niet leeggemaakt.",
+"Newer versions": "Nieuwere versies",
+"Opes looks only when you press, in its makers' own lists, and never gets anything on its own.": "Opes kijkt alleen als je drukt, in de eigen lijsten van de makers, en haalt nooit iets uit zichzelf op.",
+"Opes looks only when you press, in its makers’ own lists, and never gets anything on its own.": "Opes kijkt alleen als je drukt, in de eigen lijsten van de makers, en haalt nooit iets uit zichzelf op.",
+"Reading its makers' lists…": "De lijsten van de makers worden gelezen…",
+"Its makers' lists could not be read now.": "De lijsten van de makers konden nu niet worden gelezen.",
+"One newer version is listed.": "Er staat één nieuwere versie in de lijst.",
+"Everything kept here is the newest its makers list.": "Alles wat hier bewaard wordt, is het nieuwste dat de makers vermelden.",
+"Get the newer one": "De nieuwere ophalen",
+"Its makers list it; Opes gets a newer Blender in a coming build of the app, checked as this one was.": "De makers vermelden het; Opes haalt een nieuwere Blender in een volgende versie van de app, gecontroleerd zoals deze.",
+"Press Get the newer one: it comes from its makers' list, checked against the fingerprint that list gives.": "Druk op De nieuwere ophalen: het komt uit de lijst van de makers, gecontroleerd met de vingerafdruk die die lijst geeft.",
+"download.blender.org could not be read now": "download.blender.org kon nu niet worden gelezen",
+"extensions.blender.org could not be read now": "extensions.blender.org kon nu niet worden gelezen",
+"Made in Opes:": "Gemaakt in Opes:",
+"This picture is kept on the computer that made it, in Made in Opes.": "Dit beeld wordt bewaard op de computer die het maakte, in Gemaakt in Opes.",
+"This picture is no longer kept here: it was removed, or it was made on another computer.": "Dit beeld wordt hier niet meer bewaard: het is verwijderd, of op een andere computer gemaakt.",
+"Blender is still drawing: its pictures come here as they are done.": "Blender tekent nog: de beelden komen hier zodra ze klaar zijn.",
+"Make it larger": "Groter maken",
+"See it in Opes": "Bekijken in Opes",
+"Let the model make a 3D picture in Blender?": "Het model een 3D-beeld laten maken in Blender?",
+"Always allow it": "Altijd toestaan",
+"Allow once": "Eén keer toestaan",
+"Tools for this page": "Gereedschap voor deze pagina",
+"Tools for this page (Opes)": "Gereedschap voor deze pagina (Opes)",
+"A picture for this page's head": "Een beeld voor de kop van deze pagina",
+"By Day and by Night: choose a scene in Made in Opes, and Blender draws it.": "Overdag en 's nachts: kies een scène in Gemaakt in Opes, en Blender tekent het.",
+"Ask Chat for a 3D picture": "Chat om een 3D-beeld vragen",
+"Say what you see in your own words; the model writes its recipe, and Blender draws it.": "Zeg in je eigen woorden wat je ziet; het model schrijft het recept, en Blender tekent het.",
+"A cover for a document": "Een omslag voor een document",
+"Ask Chat for a 3D cover, drawn by Blender, for the document you are reading.": "Vraag Chat om een 3D-omslag, getekend door Blender, voor het document dat je leest.",
+"A light, a surface or a model": "Een licht, een oppervlak of een model",
+"From Poly Haven, ambientCG and Sketchfab, in Opes's Libraries.": "Van Poly Haven, ambientCG en Sketchfab, in de Bibliotheken van Opes.",
+"Blender's add-ons": "De add-ons van Blender",
+"Landscapes, trees, buildings and the true sun, added to the Blender kept by Opes.": "Landschappen, bomen, gebouwen en de echte zon, toegevoegd aan de Blender die Opes bewaart.",
+"Every work, with its Day and Night pictures and its record.": "Elk werk, met de beelden overdag en 's nachts en het verslag.",
+"Connectors on this page": "Connectoren op deze pagina",
+"Connections on this page": "Verbindingen op deze pagina",
+"No connector is on here. A connector lends the model tools from an outside service.": "Hier staat geen connector aan. Een connector leent het model gereedschap van een externe dienst.",
+"Settings, Connectors": "Instellingen, Connectoren",
+"Make a 3D picture with Opes and Blender, by Day and by Night, for this page:": "Maak een 3D-beeld met Opes en Blender, overdag en 's nachts, voor deze pagina:",
+"Make a 3D cover picture with Opes and Blender for my document, by Day and by Night:": "Maak een 3D-omslagbeeld met Opes en Blender voor mijn document, overdag en 's nachts:",
+"Make a 3D picture with Opes and Blender, by Day and by Night:": "Maak een 3D-beeld met Opes en Blender, overdag en 's nachts:",
+"Build": "Build",
+"Only read": "Alleen lezen",
+"On: only its tools that read are offered, none that change anything.": "Aan: alleen het gereedschap dat leest wordt aangeboden, niets dat iets verandert.",
+"Ask before every change": "Vragen vóór elke wijziging",
+"On: each tool that changes something asks you first, every time. Off: it does not ask, on this connector only.": "Aan: elk gereedschap dat iets verandert, vraagt het je eerst, elke keer. Uit: het vraagt niet, alleen bij deze connector.",
+"Its uses": "Het gebruik",
+"Not used yet. Each use is noted here, on this device only.": "Nog niet gebruikt. Elk gebruik wordt hier genoteerd, alleen op dit apparaat.",
+"it reported a problem": "het meldde een probleem",
+"Clear its uses": "Het gebruik wissen",
+"It only reads.": "Het leest alleen.",
+"It works on no page now.": "Het werkt nu op geen enkele pagina.",
+"Nothing waits for you here. When a model would use a tool that changes something, such as asking Blender for a 3D picture, it asks you first in its conversation: once, always, or not now.": "Hier wacht niets op je. Als een model gereedschap wil gebruiken dat iets verandert, zoals Blender om een 3D-beeld vragen, vraagt het je eerst in het gesprek: één keer, altijd, of niet nu.",
+"Nothing waits for you here. When the model would use a tool that changes something, such as asking Blender for a 3D picture, it asks you first in its conversation: once, always, or not now.": "Hier wacht niets op je. Als het model gereedschap wil gebruiken dat iets verandert, zoals Blender om een 3D-beeld vragen, vraagt het je eerst in het gesprek: één keer, altijd, of niet nu.",
+"On: in Chat and Code, a model may ask Blender for a 3D picture, and asks you first each time unless you say always. Off: it may not.": "Aan: in Chat en Code mag een model Blender om een 3D-beeld vragen, en het vraagt je eerst, elke keer, tenzij je altijd zegt. Uit: het mag niet.",
+"Opes, further: Blender's add-ons join the shelf (A.N.T. Landscape, Sapling Tree Gen, Archimesh, Extra Mesh Objects, Sun Position and LoopTools), each from Blender's own platform, checked against its makers' fingerprint and added to the Blender kept by Opes. Blender's card now shows the room it takes, clears what can be made again, and looks for newer versions only when you press.": "Opes, verder: de add-ons van Blender komen op de plank (A.N.T. Landscape, Sapling Tree Gen, Archimesh, Extra Mesh Objects, Sun Position en LoopTools), elk van het eigen platform van Blender, gecontroleerd met de vingerafdruk van de makers en toegevoegd aan de Blender die Opes bewaart. De kaart van Blender toont nu de ruimte die het inneemt, maakt leeg wat opnieuw kan worden gemaakt en zoekt alleen naar nieuwere versies als je drukt.",
+"Made in Opes: a picture for a page head, a view all round or a picture for a phone, drawn by Blender on your Mac or PC by Day and by Night, and kept with its record (what made it, and its licence). Renders wait their turn in a queue you can pause, carry on and stop, with a heat guard for the processor and the graphics chip, and quiet hours: at night, or on mains power.": "Gemaakt in Opes: een beeld voor een paginakop, een uitzicht rondom of een beeld voor een telefoon, getekend door Blender op je Mac of pc, overdag en 's nachts, en bewaard met het verslag (wat het maakte, en de licentie). Renders wachten op hun beurt in een wachtrij die je kunt pauzeren, voortzetten en stoppen, met een hittewacht voor de processor en de grafische chip, en stille uren: 's nachts, of op netstroom.",
+"In Chat, a model may now ask Blender for a 3D picture: it sends only a recipe of shapes, materials and light, never code; you are asked first, and the picture shows under its answer with keys to open it in Blender, make it larger or save a copy. A Tools key in the top bar shows what Opes can make for the page you are on. Each connector now has the pages where it works, a choice to only read, a choice to ask before every change, and a list of its uses.": "In Chat kan een model Blender nu om een 3D-beeld vragen: het stuurt alleen een recept van vormen, materialen en licht, nooit code; jou wordt eerst gevraagd, en het beeld verschijnt onder het antwoord met knoppen om het in Blender te openen, groter te maken of een kopie te bewaren. Een knop Gereedschap in de bovenbalk toont wat Opes kan maken voor de pagina waarop je bent. Elke connector heeft nu de pagina's waar hij werkt, een keuze om alleen te lezen, een keuze om vóór elke wijziging te vragen, en een lijst van het gebruik.",
+"From KDE's own server, download.kde.org, which sends each download on to one of KDE's mirrors: its size and fingerprint, written into Opes from KDE's own list, decide. On a Mac, KDE's signature is checked too.": "Van de eigen server van KDE, download.kde.org, die elke download doorgeeft aan een van de spiegels van KDE: de grootte en de vingerafdruk, in Opes geschreven uit de eigen lijst van KDE, beslissen. Op een Mac wordt ook de handtekening van KDE gecontroleerd.",
+"From Inkscape's own server, media.inkscape.org, checked against the fingerprint Inkscape lists beside each file. On a Mac, Inkscape's signature is checked too; on Windows, Windows's own installer unpacks Inkscape's signed package into Opes's folder, and nothing is installed.": "Van de eigen server van Inkscape, media.inkscape.org, gecontroleerd met de vingerafdruk die Inkscape naast elk bestand vermeldt. Op een Mac wordt ook de handtekening van Inkscape gecontroleerd; op Windows pakt het eigen installatieprogramma van Windows het ondertekende pakket van Inkscape uit in de map van Opes, en wordt er niets geïnstalleerd.",
+"FFmpeg's makers publish its source only. On a Mac, Opes gets the build signed by Martin Riedl, for Apple silicon and Intel; on Windows, the build by gyan.dev, which FFmpeg's own page names. Each is checked against its builder's fingerprint.": "De makers van FFmpeg publiceren alleen de broncode. Op een Mac haalt Opes de door Martin Riedl ondertekende versie, voor Apple silicon en Intel; op Windows die van gyan.dev, die de eigen pagina van FFmpeg noemt. Elk wordt gecontroleerd met de vingerafdruk van wie hem bouwde.",
+"From npm's own registry, run by Node.js from nodejs.org, which Opes keeps for it alone, in its folder. Node.js is checked against its makers' fingerprint list, and npm checks each package against the registry's.": "Uit het eigen register van npm, uitgevoerd door Node.js van nodejs.org, dat Opes alleen daarvoor bewaart, in de eigen map. Node.js wordt gecontroleerd met de lijst met vingerafdrukken van de makers, en npm controleert elk pakket met die van het register.",
+"Models made lighter for live pages: their meshes packed, their textures made WebP.": "Modellen lichter gemaakt voor levende pagina’s: hun meshes ingepakt, hun texturen als WebP.",
+"GIMP comes in a later build. Krita already paints and retouches photos in Opes.": "GIMP komt in een latere versie. Krita schildert en retoucheert al foto’s in Opes.",
+"Open Krita": "Krita openen",
+"Open Inkscape": "Inkscape openen",
+"Make a drawing a picture": "Een tekening een afbeelding maken",
+"Make a film in Made in Opes": "Een film maken in Gemaakt in Opes",
+"Make a model lighter": "Een model lichter maken",
+"The picture is beside the drawing.": "De afbeelding staat naast de tekening.",
+"It could not be made.": "Het kon niet worden gemaakt.",
+"Open a work that has both its pictures, then press A film from Day to Night.": "Open een werk met beide afbeeldingen en druk dan op Een film van Dag naar Nacht.",
+"It was not made lighter.": "Het is niet lichter gemaakt.",
+"Where it comes from": "Waar het vandaan komt",
+"See the film": "De film bekijken",
+"Make the film again": "De film opnieuw maken",
+"A film from Day to Night": "Een film van Dag naar Nacht",
+"FFmpeg is making the film…": "FFmpeg maakt de film…",
+"The film is made: it is beside the work's pictures.": "De film is gemaakt: hij staat naast de afbeeldingen van het werk.",
+"It was not made.": "Het is niet gemaakt.",
+"A film needs both its pictures, by Day and by Night.": "Een film heeft beide afbeeldingen nodig, overdag en ’s nachts.",
+"Open in Krita": "Openen in Krita",
+"Krita opens the picture.": "Krita opent de afbeelding.",
+"It could not be shown.": "Het kon niet worden getoond.",
+"Opes gets four more programs, each checked, as Blender is, against the fingerprint published by those who make or build it: Krita for painting and photos, Inkscape for drawings, FFmpeg for films (a film from Day to Night of any work in Made in Opes) and glTF Transform, which makes a model lighter for live pages.": "Opes krijgt vier programma’s erbij, elk gecontroleerd, zoals Blender, met de vingerafdruk die wie het maakt of bouwt publiceert: Krita om te schilderen en foto’s te retoucheren, Inkscape voor tekeningen, FFmpeg voor films (een film van Dag naar Nacht van elk werk in Gemaakt in Opes) en glTF Transform, dat een model lichter maakt voor levende pagina’s.",
+"The Quiet Screen all round: the lake of the four quiet scenes now turns the whole way round, by Day and by Night, its far shore and its woods going on behind you. From where you sit, small lights on the water lead to two other spots, by the island and by the wooded point; press one, and the boat goes there.": "Het Rustige scherm rondom: het meer van de vier rustige scènes draait nu helemaal rond, overdag en 's nachts, de verre oever en de bossen lopen achter je door. Van waar je zit, leiden kleine lichtjes op het water naar twee andere plekken, bij het eiland en bij de beboste landtong; druk op een ervan, en de boot gaat erheen.",
+"Each page's head now stands before a place of its own from the Quiet Screen, behind its instrument: Ingenia before Alexandria, Mentes before La Citadelle, Concordia before Tenochtitlan, Lector before Thebes, Vocatio before Angkor, Fabrica before the elven valley, Custodia before Babylon, the Guide before the lake and Settings before Velaris, with Memoria's stars over a Minoan town; by Day in the sun, by Night with their lights, each moving a little with the pointer.": "De kop van elke pagina staat nu voor een eigen plek uit het Rustige scherm, achter het instrument: Ingenia voor Alexandrië, Mentes voor La Citadelle, Concordia voor Tenochtitlan, Lector voor Thebe, Vocatio voor Angkor, Fabrica voor de elfenvallei, Custodia voor Babylon, de Gids voor het meer en Instellingen voor Velaris, met de sterren van Memoria boven een Minoïsche stad; overdag in de zon, 's nachts met hun lichten, elk een beetje bewegend met de aanwijzer.",
+"Each page's head now stands before a place of its own from the Quiet Screen, behind its instrument: Ingenia before Alexandria, Mentes before La Citadelle, Concordia before Tenochtitlan, Custodia before Babylon, the Guide before the lake and Settings before Velaris, with Memoria's stars over a Minoan town; by Day in the sun, by Night with their lights, each moving a little with the pointer.": "De kop van elke pagina staat nu voor een eigen plek uit het Rustige scherm, achter het instrument: Ingenia voor Alexandrië, Mentes voor La Citadelle, Concordia voor Tenochtitlan, Custodia voor Babylon, de Gids voor het meer en Instellingen voor Velaris, met de sterren van Memoria boven een Minoïsche stad; overdag in de zon, 's nachts met hun lichten, elk een beetje bewegend met de aanwijzer.",
+"The Quiet Screen's ancient cities now stand in the sun by Day, each rendered again in Blender by daylight; until now they kept the night's shadow by Day.": "De oude steden van het Rustige scherm staan nu overdag in de zon, elk opnieuw in Blender gerenderd bij daglicht; tot nu toe hielden ze overdag de schaduw van de nacht.",
+"Alexandria": "Alexandrië",
+"A Minoan town": "Een Minoïsche stad",
+"La Citadelle": "La Citadelle",
+"Tenochtitlan": "Tenochtitlan",
+"Thebes": "Thebe",
+"Angkor": "Angkor",
+"The elven valley": "De elfenvallei",
+"Babylon": "Babylon",
+"The lake": "Het meer",
+"Velaris": "Velaris",
+"While Clepsydra runs, the sky's small sign beside the time and the time's title are now written only when they change, not every second. Ingenium wakes less often at rest, for less heat and a longer battery.": "Terwijl Clepsydra loopt, worden het kleine luchtteken naast de tijd en de titel van de tijd alleen nog geschreven als ze veranderen, niet meer elke seconde. Ingenium wordt in rust minder vaak wakker, voor minder warmte en een batterij die langer meegaat.",
+"Your app library carries Phaistos 4.02. In Phaistos, pressing the time in the top bar now opens the sky and the day, and Clepsydra is one key inside it. Its Opes gains Blender's add-ons, Made in Opes and four more programs: Krita, Inkscape, FFmpeg and glTF Transform. The lake of its Quiet Screen now turns the whole way round, and its ancient cities stand in the sun by Day. Phaistos also wakes less often at rest while Clepsydra runs.": "Je app-bibliotheek bevat Phaistos 4.02. In Phaistos opent drukken op de tijd in de bovenbalk nu de lucht en de dag, en Clepsydra is een knop daarbinnen. Zijn Opes krijgt de add-ons van Blender, Gemaakt in Opes en vier programma’s erbij: Krita, Inkscape, FFmpeg en glTF Transform. Het meer van zijn rustige scherm draait nu helemaal rond, en zijn oude steden staan overdag in de zon. Phaistos wordt ook minder vaak wakker in rust terwijl Clepsydra loopt.",
+"The places behind the page heads are taken away again: they did not look right, by Day above all. They will come back only once their new design has been approved.": "De plekken achter de koppen van de pagina’s zijn weer weggehaald: ze zagen er niet goed uit, vooral overdag. Ze komen pas terug als hun nieuwe ontwerp is goedgekeurd.",
+"The Quiet Screen's sky is now a real photograph of fair-weather clouds, sharp and drifting slowly. By Night its clouds are lit by the moon, pass in front of it and hide the stars behind them. In the Quiet Screen's panel, under Sky, Day sky lets you choose the app's own sky colours or the photograph's true colours.": "De lucht van het Rustige scherm is nu een echte foto van wolken bij mooi weer, scherp en langzaam drijvend. 's Nachts worden de wolken door de maan verlicht, schuiven ze voor de maan langs en verbergen ze de sterren erachter. In het paneel van het Rustige scherm laat Lucht overdag, onder Lucht, je kiezen tussen de luchtkleuren van de app en de echte kleuren van de foto.",
+"{tier}, with {pages}": "{tier}, met {pages}",
+"{a} and {b}": "{a} en {b}",
+"This device would not keep the change.": "Dit apparaat kon de wijziging niet bewaren.",
+"Its signature does not match: it was changed, or it is not from the owner of Ingenium.": "De handtekening klopt niet: de sleutel is gewijzigd, of hij komt niet van de eigenaar van Ingenium.",
+"It ended on {d}.": "Hij is verlopen op {d}.",
+"It begins on {d}.": "Hij gaat in op {d}.",
+"This is not a key for Ingenium’s pages.": "Dit is geen sleutel voor de pagina’s van Ingenium.",
+"This file could not be read.": "Dit bestand kon niet worden gelezen.",
+"{plan}: {pages}": "{plan}: {pages}",
+"Everything, for less": "Alles, voordeliger",
+"This page on its own": "Alleen deze pagina",
+"each month, stop at any time": "per maand, op elk moment op te zeggen",
+"once, yours to keep": "eenmalig, voorgoed van jou",
+"and {n} more": "en nog {n}",
+"Part of {tiers}": "Onderdeel van {tiers}",
+"Open {page}": "{page} openen",
+"Choose how you would like to open it.": "Kies hoe je deze pagina wilt openen.",
+"Once, to keep": "Eenmalig, voorgoed",
+"Each month": "Per maand",
+"Continue with {plan}": "Doorgaan met {plan}",
+"I have a key": "Ik heb een sleutel",
+"Restore a purchase": "Een aankoop herstellen",
+"Locked out of a key or a password?": "Buitengesloten van een sleutel of wachtwoord?",
+"Custodia’s ways back stay open to everyone, with no purchase. Open them for this visit.": "De wegen terug van Custodia blijven voor iedereen open, zonder aankoop. Open ze voor dit bezoek.",
+"Everything else in Ingenium stays free and works as it does today. A key is checked on this device, with no internet needed.": "Al het andere in Ingenium blijft gratis en werkt zoals nu. Een sleutel wordt op dit apparaat gecontroleerd, zonder internet.",
+"Pay by card on the web": "Betalen met een kaart op het web",
+"A checkout opens in your browser; the owner of Ingenium then sends you your key.": "Er opent een betaalpagina in je browser; daarna stuurt de eigenaar van Ingenium je je sleutel.",
+"A key file, or its text, from the owner of Ingenium": "Een sleutelbestand, of de tekst ervan, van de eigenaar van Ingenium",
+"How would you like to pay?": "Hoe wil je betalen?",
+"{page} opens as soon as it is done, on this device.": "{page} gaat open zodra het klaar is, op dit apparaat.",
+"{pages} open as soon as it is done, on this device.": "{pages} gaan open zodra het klaar is, op dit apparaat.",
+"{what}, each month": "{what}, per maand",
+"{what}, yours to keep": "{what}, voorgoed van jou",
+"This key opens {what}": "Deze sleutel opent {what}",
+"Until {until}. Signed by the owner of Ingenium on {d}, for {name}.": "Tot {until}. Ondertekend door de eigenaar van Ingenium op {d}, voor {name}.",
+"Yours to keep. Signed by the owner of Ingenium on {d}, for {name}.": "Voorgoed van jou. Ondertekend door de eigenaar van Ingenium op {d}, voor {name}.",
+"Keys on this device": "Sleutels op dit apparaat",
+"This is the owner key of Ingenium. Write its password to keep it on this device.": "Dit is de eigenaarssleutel van Ingenium. Typ het wachtwoord ervan om hem op dit apparaat te bewaren.",
+"The password of your owner key": "Het wachtwoord van je eigenaarssleutel",
+"Keep the owner key here": "De eigenaarssleutel hier bewaren",
+"A key from the owner": "Een sleutel van de eigenaar",
+"Open pages with a key": "Pagina’s openen met een sleutel",
+"To restore, bring the same key file again: a key opens its pages on any of your devices.": "Breng om te herstellen hetzelfde sleutelbestand opnieuw: een sleutel opent zijn pagina’s op elk van je apparaten.",
+"A key is a small file signed by the owner of Ingenium. It is checked here, on this device, without the internet.": "Een sleutel is een klein bestand, ondertekend door de eigenaar van Ingenium. Hij wordt hier gecontroleerd, op dit apparaat, zonder internet.",
+"Drop the key file here, or paste its text": "Zet het sleutelbestand hier neer, of plak de tekst ervan",
+"Any file can be chosen: what is inside it decides": "Je kunt elk bestand kiezen: wat erin staat, beslist",
+"Or paste the key’s text here": "Of plak hier de tekst van de sleutel",
+"until {d}": "tot {d}",
+"for good": "voorgoed",
+"For {name}": "Voor {name}",
+"No key on this device yet.": "Nog geen sleutel op dit apparaat.",
+"This owner key is not the one that signs Ingenium.": "Deze eigenaarssleutel is niet de sleutel die Ingenium ondertekent.",
+"Your owner key is kept on this device. Selling these pages is in Settings, under Ownership.": "Je eigenaarssleutel wordt op dit apparaat bewaard. Het verkopen van deze pagina’s staat in Instellingen, onder Eigendom.",
+"That password does not open the key.": "Dat wachtwoord opent de sleutel niet.",
+"Custodia is open for this visit, for its ways back.": "Custodia is open voor dit bezoek, voor de wegen terug.",
+"Remove this key from this device?": "Deze sleutel van dit apparaat verwijderen?",
+"The pages it opens close again, unless another key opens them.": "De pagina’s die hij opent, gaan weer dicht, tenzij een andere sleutel ze opent.",
+"Open until {d}": "Open tot {d}",
+"state|Open": "Open",
+"With {tier}": "Met {tier}",
+"Every page is open": "Alle pagina’s zijn open",
+"Nothing is sold yet: every page is open for everyone.": "Er wordt nog niets verkocht: elke pagina is voor iedereen open.",
+"One page to open": "Eén pagina om te openen",
+"{n} pages to open": "{n} pagina’s om te openen",
+"{what}, until {d}": "{what}, tot {d}",
+"Change plan": "Ander pakket kiezen",
+"Your pages": "Je pagina’s",
+"Each tier brings everything in the one before it. A page can also be opened on its own.": "Elk niveau brengt alles uit het vorige. Een pagina kan ook los worden geopend.",
+"Each page": "Elke pagina",
+"No key made yet.": "Nog geen sleutel gemaakt.",
+"Only in your own copy": "Alleen in je eigen kopie",
+"Selling these pages": "Deze pagina’s verkopen",
+"This version sells the pages. Your own devices stay open while your owner key is on them.": "Deze versie verkoopt de pagina’s. Je eigen apparaten blijven open zolang je eigenaarssleutel erop staat.",
+"Nothing is sold yet: every page is open for everyone. Selling begins with a version of Ingenium that carries your prices and your ways to pay, when you say so.": "Er wordt nog niets verkocht: alle pagina’s zijn voor iedereen open. De verkoop begint met een versie van Ingenium die jouw prijzen en jouw betaalwijzen bevat, wanneer jij dat zegt.",
+"See Ingenium as a buyer": "Ingenium zien als koper",
+"Closes the paid pages on this device as a buyer would find them, until you turn it off or Ingenium starts again.": "Sluit de betaalde pagina’s op dit apparaat zoals een koper ze aantreft, tot je dit uitzet of Ingenium opnieuw start.",
+"Prices": "Prijzen",
+"Any one page, on its own": "Elke pagina, los",
+"Kept on this device, and used when you see Ingenium as a buyer. Buyers see the prices their version carries.": "Bewaard op dit apparaat en gebruikt wanneer je Ingenium als koper ziet. Kopers zien de prijzen die hun versie bevat.",
+"Ways to pay": "Betaalwijzen",
+"Keys you sign": "Sleutels die je ondertekent",
+"Made here with your owner key; checked on the buyer’s device, offline. Always on.": "Hier gemaakt met je eigenaarssleutel; gecontroleerd op het apparaat van de koper, offline. Altijd aan.",
+"The App Store, Google Play and the Amazon Appstore": "De App Store, Google Play en de Amazon Appstore",
+"Needs your developer account in each store, the pages set up there for sale, and Ingenium’s apps wired to each store. Not ready yet.": "Vereist je ontwikkelaarsaccount in elke winkel, de pagina’s daar te koop gezet, en de apps van Ingenium gekoppeld aan elke winkel. Nog niet klaar.",
+"Checkout on the web": "Afrekenen op het web",
+"Card payments through a payment service you choose; you then send the buyer a key you signed.": "Kaartbetalingen via een betaaldienst die je zelf kiest; daarna stuur je de koper een sleutel die je hebt ondertekend.",
+"Your checkout’s address": "Het adres van je betaalpagina",
+"Make a key": "Een sleutel maken",
+"make|For": "Voor",
+"make|Opens": "Opent",
+"make|Lasts": "Duur",
+"For good": "Voorgoed",
+"Until a date": "Tot een datum",
+"Sign the key": "De sleutel ondertekenen",
+"Keys you have made": "Sleutels die je hebt gemaakt",
+"Remove my owner key from this device": "Mijn eigenaarssleutel van dit apparaat verwijderen",
+"Not on this device yet": "Nog niet op dit apparaat",
+"Keys for buyers are signed with your owner key. Make it here, or bring in the one you keep.": "Sleutels voor kopers worden ondertekend met je eigenaarssleutel. Maak hem hier, of importeer de sleutel die je bewaart.",
+"Your owner key is a file that only you keep, locked with a password you choose. Ingenium never sends it anywhere. The version of Ingenium that begins selling carries its public part, so the keys you sign open the pages on your buyers’ devices.": "Je eigenaarssleutel is een bestand dat alleen jij bewaart, vergrendeld met een wachtwoord dat je zelf kiest. Ingenium stuurt het nergens heen. De versie van Ingenium die begint met verkopen bevat het openbare deel ervan, zodat de sleutels die je ondertekent de pagina’s op de apparaten van je kopers openen.",
+"Make your owner key": "Maak je eigenaarssleutel",
+"Choose a password of at least twelve characters. It locks your key file; no one can open the key without it, and no one can give it back to you.": "Kies een wachtwoord van minstens twaalf tekens. Het vergrendelt het bestand van je sleutel; niemand kan de sleutel zonder het openen, en niemand kan het je teruggeven.",
+"A password for your owner key": "Een wachtwoord voor je eigenaarssleutel",
+"Make the key": "De sleutel maken",
+"The password needs at least twelve characters.": "Het wachtwoord moet minstens twaalf tekens hebben.",
+"Your owner key is made and kept on this device. Its file is saved ({file}): keep it somewhere safe, with its password.": "Je eigenaarssleutel is gemaakt en op dit apparaat bewaard. Het bestand is opgeslagen ({file}): bewaar het op een veilige plek, met het wachtwoord.",
+"Your owner key is on this device": "Je eigenaarssleutel staat op dit apparaat",
+"Its public part ({kid}) is not yet in this version. The version of Ingenium that begins selling must carry it, so the keys you sign open the pages on your buyers’ devices.": "Het openbare deel ({kid}) staat nog niet in deze versie. De versie van Ingenium die begint met verkopen moet het bevatten, zodat de sleutels die je ondertekent de pagina’s op de apparaten van je kopers openen.",
+"Save its public part": "Het openbare deel opslaan",
+"A small file to give to whoever builds the version that sells": "Een klein bestand voor wie de versie maakt die verkoopt",
+"The public part of your owner key is saved ({file}).": "Het openbare deel van je eigenaarssleutel is opgeslagen ({file}).",
+"Your tiers": "Je niveaus",
+"The name of tier {n}": "De naam van niveau {n}",
+"What tier {n} brings": "Wat niveau {n} brengt",
+"Where each page opens": "Waar elke pagina opengaat",
+"Where {page} opens": "Waar {page} opengaat",
+"tier|Free": "Gratis",
+"Each tier brings everything in the one before it. Your tiers are kept on this device as your draft; the version that begins selling carries them.": "Elk niveau brengt alles uit het vorige. Je niveaus blijven als concept op dit apparaat; de versie die met verkopen begint, neemt ze mee.",
+"Back to the suggested tiers": "Terug naar de voorgestelde niveaus",
+"Remove your owner key from this device?": "Je eigenaarssleutel van dit apparaat verwijderen?",
+"Your key file stays wherever you keep it, and you can bring it back at any time.": "Je sleutelbestand blijft waar je het bewaart, en je kunt het op elk moment terugbrengen.",
+"Your owner key is no longer on this device.": "Je eigenaarssleutel staat niet meer op dit apparaat.",
+"Write the address of your checkout, beginning with https://.": "Typ het adres van je betaalpagina, beginnend met https://.",
+"Ingenium signs with your owner key. Its password never leaves this device.": "Ingenium ondertekent met je eigenaarssleutel. Het wachtwoord ervan verlaat dit apparaat nooit.",
+"Sign": "Ondertekenen",
+"Write the name of the person the key is for.": "Typ de naam van de persoon voor wie de sleutel is.",
+"Choose what the key opens.": "Kies wat de sleutel opent.",
+"Choose the day the key ends.": "Kies de dag waarop de sleutel afloopt.",
+"The key for {name} is signed and saved ({file}). Give that file to {name}.": "De sleutel voor {name} is ondertekend en opgeslagen ({file}). Geef dat bestand aan {name}.",
+"One step at a time, time you can see, a calm screen when you need it, and clear words.": "Eén stap tegelijk, tijd die je kunt zien, een rustig scherm wanneer je dat nodig hebt, en duidelijke woorden.",
+"What Ingenium knows about you, and what it remembers from your chats, all kept on this device.": "Wat Ingenium over je weet en wat het onthoudt uit je gesprekken, allemaal bewaard op dit apparaat.",
+"The loose slips of the studio: notes that float on the page, gathered in one panel.": "De losse briefjes van de studio: notities die op de pagina zweven, verzameld in één paneel.",
+"Give Lector one of your apps or a long document: your model reads all of it and writes a full analysis.": "Geef Lector een van je apps of een lang document: je model leest het helemaal en schrijft een volledige analyse.",
+"A folder for each of your apps: how you like to work on it, where you left off, and its conversations.": "Een map voor elk van je apps: hoe je er graag aan werkt, waar je gebleven was en de gesprekken erover.",
+"Ask two or more of your models the same question and bring their answers together.": "Stel twee of meer van je modellen dezelfde vraag en breng hun antwoorden samen.",
+"Write a page and watch it run beside your code, fully offline.": "Schrijf een pagina en zie die naast je code draaien, helemaal offline.",
+"Your workshop: a page of yours made into an app for each of your devices.": "Je werkplaats: een pagina van jou omgezet in een app voor elk van je apparaten.",
+"Your tools, such as Blender, downloaded and kept on this computer.": "Je gereedschap, zoals Blender, opgehaald en bewaard op deze computer.",
+"Your profile, the posts, programmes and grants you are weighing, and what you send.": "Je profiel, de functies, programma’s en beurzen die je overweegt, en wat je verstuurt.",
+"Every key Ingenium keeps, and its ways back, gathered and kept safe on this device.": "Elke sleutel die Ingenium bewaart, en hoe je hem terugkrijgt, bij elkaar en veilig op dit apparaat.",
+"Your study": "Je studie",
+"Your reading": "Je leeswerk",
+"Everything, to make and keep": "Alles, om te maken en te bewaren",
+"Your pages, in Settings under Ownership, are now grouped in three tiers named after the places of learning: Scriptorium, your study (Vesta, Memoria and Schedae); Bibliotheca, your reading (Lector, Ingenia and Concordia); and Museion, everything to make and keep (Adamas, Fabrica, Opes, Vocatio and Custodia). Nothing is sold: every page stays open.": "Je pagina’s, in Instellingen onder Eigendom, zijn nu gegroepeerd in drie niveaus, genoemd naar plaatsen van geleerdheid: Scriptorium, je studie (Vesta, Memoria en Schedae); Bibliotheca, je leeswerk (Lector, Ingenia en Concordia); en Museion, alles om te maken en te bewaren (Adamas, Fabrica, Opes, Vocatio en Custodia). Er wordt niets verkocht: elke pagina blijft open.",
+"Selling these pages, in Settings under Ownership, now shows in your own copy with no owner key while nothing is sold. There you name each tier, write its line, choose where each page opens (Free or a tier) and set the prices.": "Deze pagina’s verkopen, in Instellingen onder Eigendom, staat nu in je eigen exemplaar zonder eigenaarssleutel zolang er niets verkocht wordt. Daar geef je elk niveau een naam, schrijf je de regel ervan, kies je waar elke pagina opengaat (Gratis of een niveau) en stel je de prijzen in.",
+"Tabula, Abacus and Imago: the pale band that flashed at the foot of Tabula's page while you typed is gone, and their bars, panels and words now follow Night as the rest of Ingenium does, every word easy to read by Day and by Night.": "Tabula, Abacus en Imago: de lichte band die onder aan de pagina van Tabula oplichtte terwijl je typte, is weg, en hun balken, panelen en woorden volgen nu Nacht zoals de rest van Ingenium, elk woord goed leesbaar overdag en ’s nachts.",
+"Your apps in the library are brought up to their newest builds: Carpe Diem 1122 and its Public sample, The Forge 676 and its demonstration, Clavis 222 and Phaistos 4.12.": "Je apps in de bibliotheek zijn bijgewerkt naar hun nieuwste versies: Carpe Diem 1122 en het Public sample, The Forge 676 en de demonstratie, Clavis 222 en Phaistos 4.12.",
+"Ingenium Full, Gift and Demo are now made for every device: for Macs with Apple silicon and with Intel, for iPhone and iPad, and for Fire tablets, as they are for Windows.": "Ingenium Full, Gift en Demo worden nu voor elk apparaat gemaakt: voor Macs met Apple-chip en met Intel, voor iPhone en iPad, en voor Fire-tablets, zoals al voor Windows.",
+"Lector's head now stands before Ephesus, made in 3D: the Library of Celsus at the foot of Curetes Street, by Day under a real photographed sky and by Night under the moon. Its words read clearly by Day and by Night.": "De kop van Lector staat nu voor Efeze, gemaakt in 3D: de Bibliotheek van Celsus aan de voet van de Curetenstraat, overdag onder een echte gefotografeerde lucht en ’s nachts onder de maan. De woorden zijn overdag en ’s nachts goed leesbaar.",
+"Lector's instrument: seven designs in gold to choose from in the head's corner (the reading glass, the lectern, the inkwell and the quill, the cipher disc, the treasure binding, the reading dial and the scroll movement). Pressed, it says the step the reading is at.": "Het instrument van Lector: zeven ontwerpen in goud om uit te kiezen in de hoek van de kop (het leesglas, de lessenaar, de inktpot en de ganzenveer, de cijferschijf, de kostbare band, de wijzerplaat van het lezen en het rolmechaniek). Als je erop drukt, zegt het bij welke stap het lezen is.",
+"Your apps in the library are brought up to their newest builds: Inkwell 7.57, whose Tabula no longer flashes a pale band at the foot of the page while you type, and Phaistos 4.13, its Master edition, with the Author Studio on the top bar.": "Je apps in de bibliotheek zijn bijgewerkt naar hun nieuwste versies: Inkwell 7.57, waarvan Tabula geen bleke strook meer laat oplichten onder aan de pagina terwijl je typt, en Phaistos 4.13, de Master-editie, met de Author Studio in de bovenbalk.",
+"Mentes's turret now holds a ball of glass in each port that holds a model, in that model's own colour, as the old turret did: the balls turn with the turret, drift a little under your pointer and rock when you press them.": "De revolver van Mentes houdt nu een glazen bol in elke poort die een model bevat, in de eigen kleur van dat model, zoals de oude revolver deed: de bollen draaien met de revolver mee, schuiven een beetje onder je aanwijzer en wiegen als je erop drukt.",
+"In the Quiet Screen, the elven valley's middle waterfall, above the bridge and through its arch, now falls straight down its cliff, by Day and by Night; until now it ran down on a slant.": "In het Rustige scherm valt de middelste waterval van de elfenvallei, boven de brug en door haar boog, nu recht langs zijn rotswand naar beneden, overdag en 's nachts; tot nu toe liep hij schuin naar beneden.",
+"When the look turns between Day and Night while you are on another page, as Auto does at dusk and at dawn, the instruments in the page heads now come back at their full size; until now Mentes's turret could come back small and off-centre.": "Als de weergave tussen dag en nacht wisselt terwijl je op een andere pagina bent, zoals Auto bij schemering en dageraad doet, komen de instrumenten in de paginakoppen nu op hun volle grootte terug; tot nu toe kon de revolver van Mentes klein en uit het midden terugkomen.",
+"Vocatio's head now stands before Delphi, made in 3D: the Temple of Apollo on its terrace under the cliffs of Parnassus, by Day under a real photographed sky and by Night under the moon. Its compass is now gilt in a warm honey gold, its medallions in ivory and plum, and its words read on open sky.": "De kop van Vocatio staat nu voor Delphi, gemaakt in 3D: de tempel van Apollo op zijn terras onder de rotswanden van de Parnassus, overdag onder een echte gefotografeerde lucht en ’s nachts onder de maan. Het kompas is nu verguld in een warm honinggoud, de medaillons in ivoor en pruim, en de woorden staan tegen een open lucht.",
+"Vesta's head is now one whole scene, made in 3D: a round temple on its quay across a still lake, among stone pines and cypresses, by Day under a real photographed sky and by Night with the hearth's fire glowing in its door. The stones of your day's steps lie on the lake, which mirrors the temple and ripples as before; nothing fades or veils any part of the card.": "De kop van Vesta is nu één hele scène, gemaakt in 3D: een ronde tempel op zijn kade aan de overkant van een stil meer, tussen parasoldennen en cipressen, overdag onder een echte gefotografeerde lucht en ’s nachts met het vuur van de haard dat in zijn deur gloeit. De stenen van de stappen van je dag liggen op het meer, dat de tempel weerspiegelt en rimpelt zoals voorheen; niets vervaagt of versluiert enig deel van de kaart.",
+"Vesta's lake now looks like real water: dark and deep where you look down into it and a mirror of the temple toward the far shore, with each stone of your day's steps sitting in it, ripples round it. Its words read clearly by Day, on calm water, a little heavier, each letter with a crisp light edge; on a sharp screen the pool is drawn at its full sharpness.": "Het meer van Vesta ziet er nu uit als echt water: donker en diep waar je erin kijkt en een spiegel van de tempel naar de verre oever toe, met elke steen van de stappen van je dag erin, rimpels eromheen. De woorden zijn overdag goed te lezen, op kalm water, iets voller, elke letter met een fijne lichte rand; op een scherp scherm wordt de vijver op volle scherpte getekend.",
+"Vocatio's compass is now gilt in the very gold of the other instruments, and its broad chapter ring is now in the dial's pearl (by Night, its deep violet), so the gold stays on the case and the fine parts, lighter.": "Het kompas van Vocatio is nu verguld met hetzelfde goud als de andere instrumenten, en de brede gradenring is nu van het parelmoer van de wijzerplaat (’s nachts van het diepe violet), zodat het goud op de kast en de fijne delen blijft, lichter.",
+"Vocatio's head now stands on the road ahead, made in 3D: a gravel road with its wheel tracks at a crossroads, a wooden signpost pointing three ways and a milestone at its foot, low stone walls along the verges; the road runs on between cypresses, through fields and olive groves, past farmhouses, to a town of learning on its terraced hill, its domed hall, its bell tower and its tower houses inside battlemented walls. By Day its clouds stand crisp in a real photographed sky; by Night the same clouds are silvered by the moon above the town, whose windows are lit, like the road's lanterns. Nothing fades or veils any part of the card.": "De kop van Vocatio staat nu op de weg voor je, gemaakt in 3D: een grindweg met zijn wielsporen bij een kruispunt, een houten wegwijzer die drie kanten op wijst en een mijlpaal aan zijn voet, lage stenen muurtjes langs de bermen; de weg loopt verder tussen cipressen, door velden en olijfgaarden, langs boerderijen, naar een stad van kennis op haar terrasvormige heuvel, met haar koepelzaal, haar klokkentoren en haar woontorens binnen gekanteelde muren. Overdag staan de wolken scherp in een echte gefotografeerde lucht; ’s nachts kleurt de maan boven de stad dezelfde wolken zilver, en branden de ramen van de stad en de lantaarns langs de weg. Niets vervaagt of versluiert enig deel van de kaart.",
+"Vocatio's compass has no grey left: the medallions of the stages still ahead are cream, its fine lines and ticks are bronze by Day and soft gold by Night, and its ivory is warmer; the gold and the violet are as before.": "Het kompas van Vocatio heeft niets grijs meer: de medaillons van de etappes die nog komen zijn crème, de fijne lijnen en streepjes zijn overdag brons en ’s nachts zacht goud, en het ivoor is warmer; het goud en het violet blijven zoals ze waren.",
+"In the Quiet Screen, the elven valley's middle waterfall is slanted again, as it was first made, in its own place, and now has its pair beside it, slanting the same way: each pours from the cliff's own edge and widens as it falls, behind the bridge, which stays steady; two more waterfalls stand further along the cliffs. The water is the same filmed water. The valley's houses are quieter too: by Night moonlit stone, their windows lit low and amber, as lamps and candles; by Day old ivory stone.": "In het Rustige scherm loopt de middelste waterval van de elfenvallei weer schuin, zoals hij eerst gemaakt was, op zijn eigen plek, en heeft hij nu zijn tweeling naast zich, die dezelfde kant op helt: elk stort van de rand van de rotswand zelf en wordt breder terwijl hij valt, achter de brug, die stil blijft staan; nog twee watervallen staan verderop langs de rotswanden. Het water is hetzelfde gefilmde water. Ook de huizen van de vallei zijn stiller: ’s nachts maanbeschenen steen, hun ramen laag en amberkleurig verlicht, als lampen en kaarsen; overdag oude ivoorkleurige steen.",
+"Every edition of Ingenium now has the same heads and instruments as the master edition: the Guide and Settings open on heads of their own, each with its instrument; each head stands before its landscape; Mentes's turret is the gold turret, with a ball of glass in each port that holds a model; and Vesta opens on its temple across the lake.": "Elke versie van Ingenium heeft nu dezelfde koppen en instrumenten als de masterversie: de Gids en Instellingen openen op een eigen kop, elk met zijn instrument; elke kop staat voor zijn landschap; de revolver van Mentes is de gouden revolver, met een glazen bol in elke poort die een model draagt; en Vesta opent op de tempel aan de overkant van het meer.",
+"The street of Babylon, the city in 3D that you can walk through from the Quiet Screen, is now in every edition of Ingenium, as it is in the master edition.": "De straat van Babylon, de stad in 3D waar je vanuit het rustige scherm doorheen kunt lopen, staat nu in elke versie van Ingenium, zoals in de masterversie.",
+"In every language but English, the descriptions of the Guide's and Settings' instruments now read properly: an apostrophe no longer shows as a code.": "In elke taal behalve het Engels lezen de beschrijvingen van de instrumenten van de Gids en de Instellingen nu goed: een apostrof verschijnt niet langer als code.",
+"Every instrument on the head cards now stands in one and the same gold, by Day and by Night, the instruments drawn live among them. In each head card's customising panel, one row turns every instrument to silver at once, and back to gold; the choice is kept, and every head follows it.": "Elk instrument op de koppen staat nu in één en hetzelfde goud, overdag en ’s nachts, ook de instrumenten die live getekend worden. In het aanpassingspaneel van elke kop zet één rij alle instrumenten in één keer op zilver, en weer terug op goud; de keuze blijft bewaard, en elke kop volgt haar.",
+"Concordia's night sky is crisp now: its clouds come from a photograph of a real sky taken in a fraction of a second, brought to a moonlit night in the card's own violet grey, with the moon in open sky. The smeared haze is gone.": "De nachthemel van Concordia is nu scherp: de wolken komen uit een foto van een echte hemel, genomen in een fractie van een seconde, naar een maanverlichte nacht gebracht in het violetgrijs van de kaart, met de maan in open lucht. De uitgesmeerde waas is weg.",
+"Vesta's sky is crisp now, in the sky and in the lake's mirror: by Day the same real sky read from a photograph with twice the detail, so its clouds are never enlarged; by Night the same clouds, moonlit, in place of the long exposure's smeared ones. The land, the temple and the trees are as they were.": "De hemel van Vesta is nu scherp, in de lucht en in de spiegel van het meer: overdag dezelfde echte hemel, gelezen uit een foto met twee keer zoveel detail, zodat de wolken nooit vergroot worden; ’s nachts dezelfde wolken, in het maanlicht, in plaats van de uitgesmeerde van de lange belichting. Het land, de tempel en de bomen zijn zoals ze waren.",
+"Vesta's card can now hold one of four instruments, chosen in its customising panel: the pool of stones, as before; Vesta's flame, an oil lamp whose real flame comes from photographs of a real candle flame, and which leaps when pressed; or the abacus, whose bead slides across when pressed. Each lifts under the pointer, in gold or in silver as every instrument is.": "De kaart van Vesta kan nu een van vier instrumenten dragen, gekozen in het aanpassingspaneel: de vijver met stenen, zoals voorheen; de vlam van Vesta, een olielamp waarvan de echte vlam uit foto’s van een echte kaarsvlam komt, en die opspringt als je erop drukt; of het telraam, waarvan de kraal opschuift als je erop drukt. Elk komt iets omhoog onder de aanwijzer, in goud of in zilver zoals elk instrument.",
+"Vesta's fourth instrument is a real hourglass: its glass one blown double bulb, its sand rendered through the glass at every moment of its run, so it falls for about a minute, the falling stream drawn grain by grain; press it to turn it. Its sand is purple, or natural, chosen in a row of Vesta's customising panel; in gold or in silver, the silver polished and deep.": "Het vierde instrument van Vesta is een echte zandloper: het glas is één geblazen dubbele bol, het zand is op elk moment van zijn loop door het glas heen weergegeven, zodat het ongeveer een minuut loopt, het vallende straaltje korrel voor korrel getekend; druk erop om hem om te draaien. Het zand is paars, of natuurlijk, te kiezen in een rij van het aanpassingspaneel van Vesta; in goud of in zilver, het zilver gepolijst en diep."
 },
 "g": {
 "Status: {1}. The app needs its engine once before models can run.": "Status: {1}. De app heeft zijn engine één keer nodig voordat modellen kunnen draaien.",
@@ -6604,7 +7779,12 @@
 "{1} your password and your ten words. One more, kept somewhere else, makes being locked out very unlikely.": "{1} je wachtwoord en je tien woorden. Nog een, ergens anders bewaard, maakt buitengesloten raken heel onwaarschijnlijk.",
 "Used {n} facts Ingenium knows: {1}": "{n} feiten gebruikt die Ingenium kent: {1}",
 "Used {n} fact Ingenium knows: {1}": "{n} feit gebruikt dat Ingenium kent: {1}",
-"A model you made in Ollama keeps its instructions in its Modelfile. In a terminal, {1} followed by the model's name prints it. Paste it here: its instructions become a way of working, which any conversation can switch on with the + key, and a folder can carry.": "Een model dat je in Ollama maakte, bewaart zijn instructies in zijn Modelfile. In een terminal toont {1} gevolgd door de naam van het model het. Plak het hier: de instructies worden een werkwijze, die elk gesprek met de +-knop kan aanzetten en die een map kan meedragen."
+"A model you made in Ollama keeps its instructions in its Modelfile. In a terminal, {1} followed by the model's name prints it. Paste it here: its instructions become a way of working, which any conversation can switch on with the + key, and a folder can carry.": "Een model dat je in Ollama maakte, bewaart zijn instructies in zijn Modelfile. In een terminal toont {1} gevolgd door de naam van het model het. Plak het hier: de instructies worden een werkwijze, die elk gesprek met de +-knop kan aanzetten en die een map kan meedragen.",
+"GitHub calls it {1}": "GitHub noemt het {1}",
+"Point at the tree to still it; {1} to see what it changed, in the panels below.": "Wijs de boom aan om hem stil te zetten; {1} om te zien wat ze veranderde, in de panelen hieronder.",
+"{1} Made in Opes: {2}": "{1} Gemaakt in Opes: {2}",
+"It works only in {1}.": "Het werkt alleen in {1}.",
+"It works only in {1} and {2}.": "Het werkt alleen in {1} en {2}."
 },
 "p": [
 [
@@ -10186,6 +11366,1198 @@
 [
 "{n} new",
 "{n} nieuw"
+],
+[
+"GitHub's limit of requests without a token is reached for this hour; it opens again at {t}. A token (Chat, the + key, Add from GitHub) raises the limit.",
+"GitHubs limiet voor verzoeken zonder token is voor dit uur bereikt; die begint om {t} opnieuw. Een token (Chat, de knop +, Toevoegen vanuit GitHub) verhoogt de limiet."
+],
+[
+"GitHub refused to show {w} to this device.",
+"GitHub weigerde {w} aan dit apparaat te tonen."
+],
+[
+"{w} was not found on GitHub. Check the link; if it is private, add a token (Chat, the + key, Add from GitHub) and try again.",
+"{w} is niet gevonden op GitHub. Controleer de link; als die privé is, voeg dan een token toe (Chat, de knop +, Toevoegen vanuit GitHub) en probeer het opnieuw."
+],
+[
+"GitHub answered with an error ({#}).",
+"GitHub antwoordde met een fout ({#})."
+],
+[
+"Asking GitHub for {w}…",
+"{w} opvragen bij GitHub…"
+],
+[
+"Reading its files: {#1} of {#2}…",
+"De bestanden lezen: {#1} van {#2}…"
+],
+[
+"Reading its issues: {#} so far…",
+"De issues lezen: {#} tot nu toe…"
+],
+[
+"Reading the comments: {#} so far…",
+"De opmerkingen lezen: {#} tot nu toe…"
+],
+[
+"{w1} is in the folder {w2}: its README, {#1} files and {#2} issues ({#3} open).",
+"{w1} staat in de map {w2}: de README, {#1} bestanden en {#2} issues ({#3} open)."
+],
+[
+"{w} is up to date: {#1} files and {#2} issues ({#3} open).",
+"{w} is bijgewerkt: {#1} bestanden en {#2} issues ({#3} open)."
+],
+[
+"{w1} is in the folder {w2}: its README, {#1} files and {#2} issue ({#3} open).",
+"{w1} staat in de map {w2}: de README, {#1} bestanden en {#2} issue ({#3} open)."
+],
+[
+"{w} is up to date: {#1} files and {#2} issue ({#3} open).",
+"{w} is bijgewerkt: {#1} bestanden en {#2} issue ({#3} open)."
+],
+[
+"{w1} is in the folder {w2}: its README, {#1} file and {#2} issues ({#3} open).",
+"{w1} staat in de map {w2}: de README, {#1} bestand en {#2} issues ({#3} open)."
+],
+[
+"{w} is up to date: {#1} file and {#2} issues ({#3} open).",
+"{w} is bijgewerkt: {#1} bestand en {#2} issues ({#3} open)."
+],
+[
+"{w1} is in the folder {w2}: its README, {#1} file and {#2} issue ({#3} open).",
+"{w1} staat in de map {w2}: de README, {#1} bestand en {#2} issue ({#3} open)."
+],
+[
+"{w} is up to date: {#1} file and {#2} issue ({#3} open).",
+"{w} is bijgewerkt: {#1} bestand en {#2} issue ({#3} open)."
+],
+[
+"{w1} goes with your next message, in a new conversation in {w2}.",
+"{w1} gaat mee met je volgende bericht, in een nieuw gesprek in {w2}."
+],
+[
+"It could not be added: {w}",
+"Het kon niet worden toegevoegd: {w}"
+],
+[
+"{w1} was taken out of {w2}.",
+"{w1} is uit {w2} gehaald."
+],
+[
+"Take {w1} out of {w2}? Its README, files and issues kept here go; the repository on GitHub is not touched.",
+"{w1} uit {w2} halen? De README, de bestanden en de issues die hier bewaard zijn, gaan weg; de repository op GitHub blijft onaangeroerd."
+],
+[
+"GitHub repository: {w}",
+"GitHub-repository: {w}"
+],
+[
+"{w1} Branch {w2}, brought in {d}, private. Its README goes with every conversation in this folder; a file or an issue goes with a conversation when you use it.",
+"{w1} Branch {w2}, privérepository binnengehaald op {d}. De README gaat mee met elk gesprek in deze map; bestanden en issues gaan mee met een gesprek als je ze gebruikt."
+],
+[
+"{w1} Branch {w2}, brought in {d}. Its README goes with every conversation in this folder; a file or an issue goes with a conversation when you use it.",
+"{w1} Branch {w2}, repository binnengehaald op {d}. De README gaat mee met elk gesprek in deze map; bestanden en issues gaan mee met een gesprek als je ze gebruikt."
+],
+[
+"Branch {w}, brought in {d}, private. Its README goes with every conversation in this folder; a file or an issue goes with a conversation when you use it.",
+"Branch {w}, privérepository binnengehaald op {d}. De README gaat mee met elk gesprek in deze map; bestanden en issues gaan mee met een gesprek als je ze gebruikt."
+],
+[
+"Branch {w}, brought in {d}. Its README goes with every conversation in this folder; a file or an issue goes with a conversation when you use it.",
+"Branch {w}, repository binnengehaald op {d}. De README gaat mee met elk gesprek in deze map; bestanden en issues gaan mee met een gesprek als je ze gebruikt."
+],
+[
+"Files ({#})",
+"Bestanden ({#})"
+],
+[
+"Issues ({#})",
+"Issues ({#})"
+],
+[
+"Left out: {r}. GitHub gave only part of a very large file list. Only the first 5,000 issues or 10,000 comments were read.",
+"Weggelaten: {r}. GitHub gaf maar een deel van een zeer lange lijst met bestanden. Alleen de eerste 5.000 issues of 10.000 opmerkingen zijn gelezen."
+],
+[
+"Left out: {r}. GitHub gave only part of a very large file list.",
+"Weggelaten: {r}. GitHub gaf maar een deel van een zeer lange lijst met bestanden."
+],
+[
+"Left out: {r}. Only the first 5,000 issues or 10,000 comments were read.",
+"Weggelaten: {r}. Alleen de eerste 5.000 issues of 10.000 opmerkingen zijn gelezen."
+],
+[
+"Left out: {r}.",
+"Weggelaten: {r}."
+],
+[
+"{#} not text (pictures, archives and the like)",
+"{#} geen tekst (afbeeldingen, archieven en dergelijke)"
+],
+[
+"{#} over 1 MB",
+"{#} groter dan 1 MB"
+],
+[
+"{#} beyond 3,000 files or 25 MB of text",
+"{#} boven 3.000 bestanden of 25 MB tekst"
+],
+[
+"{#} GitHub did not give",
+"{#} die GitHub niet gaf"
+],
+[
+"Find a file in {w}",
+"Een bestand zoeken in {w}"
+],
+[
+"{#} more: type a few letters of a name to find them.",
+"Nog {#}: typ een paar letters van een naam om ze te vinden."
+],
+[
+"{#} comment",
+"{#} opmerking"
+],
+[
+"{#} comments",
+"{#} opmerkingen"
+],
+[
+"None of these. ({#} pull request was left out.)",
+"Geen issues van deze soort. ({#} pull request is weggelaten.)"
+],
+[
+"None of these. ({#} pull requests were left out.)",
+"Geen issues van deze soort. ({#} pull requests zijn weggelaten.)"
+],
+[
+"This repository has no issues. ({#} pull request was left out.)",
+"Deze repository heeft geen issues. ({#} pull request is weggelaten.)"
+],
+[
+"This repository has no issues. ({#} pull requests were left out.)",
+"Deze repository heeft geen issues. ({#} pull requests zijn weggelaten.)"
+],
+[
+"You agreed to these terms (Version {#}, {d1}) on {d2} at {t}. Kept on this device only.",
+"Je bent op {d2} om {t} akkoord gegaan met deze voorwaarden (Versie {#}, {d1}). Alleen op dit apparaat bewaard."
+],
+[
+"{n} file changed since the last version. Keeping it makes a point you can always come back to.",
+"{n} bestand gewijzigd sinds de laatste versie. De wijziging bewaren maakt een punt waar je altijd naar terug kunt."
+],
+[
+"{n} files changed since the last version. Keeping it makes a point you can always come back to.",
+"{n} bestanden gewijzigd sinds de laatste versie. De wijziging bewaren maakt een punt waar je altijd naar terug kunt."
+],
+[
+"{n} change not kept yet",
+"{n} wijziging nog niet bewaard"
+],
+[
+"{n} changes not kept yet",
+"{n} wijzigingen nog niet bewaard"
+],
+[
+"{n} change not kept yet.",
+"{n} wijziging nog niet bewaard."
+],
+[
+"{n} changes not kept yet.",
+"{n} wijzigingen nog niet bewaard."
+],
+[
+"{n} run failed",
+"{n} uitvoering mislukt"
+],
+[
+"{n} runs failed",
+"{n} uitvoeringen mislukt"
+],
+[
+"{n} run failed.",
+"{n} uitvoering mislukt."
+],
+[
+"{n} runs failed.",
+"{n} uitvoeringen mislukt."
+],
+[
+"{n1} open issue and {n2} open pull request",
+"{n1} open issue en {n2} open pull request"
+],
+[
+"{n1} open issue and {n2} open pull requests",
+"{n1} open issue en {n2} open pull requests"
+],
+[
+"{n1} open issues and {n2} open pull request",
+"{n1} open issues en {n2} open pull request"
+],
+[
+"{n1} open issues and {n2} open pull requests",
+"{n1} open issues en {n2} open pull requests"
+],
+[
+"A lesson: {s}",
+"Een les: {s}"
+],
+[
+"GitHub: {w} · {s}",
+"GitHub: {w} · {s}"
+],
+[
+"The tree of {w}'s versions",
+"De boom van versies van {w}"
+],
+[
+"{n} version",
+"{n} versie"
+],
+[
+"{n} versions",
+"{n} versies"
+],
+[
+"{n} version.",
+"{n} versie."
+],
+[
+"{n} versions.",
+"{n} versies."
+],
+[
+"{n} idea",
+"{n} idee"
+],
+[
+"{n} ideas",
+"{n} ideeën"
+],
+[
+"{n} idea.",
+"{n} idee."
+],
+[
+"{n} ideas.",
+"{n} ideeën."
+],
+[
+"{n} release",
+"{n} release"
+],
+[
+"{n} releases",
+"{n} releases"
+],
+[
+"{n} release.",
+"{n} release."
+],
+[
+"{n} releases.",
+"{n} releases."
+],
+[
+"{#} and more versions",
+"{#} versies en meer"
+],
+[
+"{#} and more versions.",
+"{#} versies en meer."
+],
+[
+"{n} kept here",
+"{n} hier bewaard"
+],
+[
+"{w}'s logo. Press it for fun.",
+"Het logo van {w}. Druk erop voor de lol."
+],
+[
+"{w}: press me",
+"{w}: druk op mij"
+],
+[
+"This is the room's main key: {w}.",
+"Dit is de hoofdknop van de ruimte: {w}."
+],
+[
+"{s} ✓",
+"{s} ✓"
+],
+[
+"#{#} opened Today, {t}",
+"#{#} geopend vandaag om {t}"
+],
+[
+"#{#} closed Today, {t}",
+"#{#} gesloten vandaag om {t}"
+],
+[
+"#{#} closed Today, {t} by version {w}",
+"#{#} gesloten vandaag om {t} door versie {w}"
+],
+[
+"#{#1} closed Today, {t} by pull request #{#2}",
+"#{#1} gesloten vandaag om {t} door pull request #{#2}"
+],
+[
+"You opened it Today, {t}",
+"Je opende het vandaag om {t}"
+],
+[
+"{w} opened it Today, {t}",
+"{w} opende het vandaag om {t}"
+],
+[
+"opened Today, {t}",
+"geopend vandaag om {t}"
+],
+[
+"merged Today, {t}",
+"samengevoegd vandaag om {t}"
+],
+[
+"closed Today, {t}",
+"gesloten vandaag om {t}"
+],
+[
+"#{#} · {w1} into {w2} · opened Today, {t}",
+"#{#} · {w1} naar {w2} · geopend vandaag om {t}"
+],
+[
+"#{#} · {w1} into {w2} · merged Today, {t}",
+"#{#} · {w1} naar {w2} · samengevoegd vandaag om {t}"
+],
+[
+"#{#} · {w1} into {w2} · closed Today, {t}",
+"#{#} · {w1} naar {w2} · gesloten vandaag om {t}"
+],
+[
+"Closed Today, {t} without being merged. Reopen it to merge it.",
+"Gesloten vandaag om {t} zonder samengevoegd te zijn. Heropen hem om hem samen te voegen."
+],
+[
+"#{#} opened Yesterday, {t}",
+"#{#} geopend gisteren om {t}"
+],
+[
+"#{#} closed Yesterday, {t}",
+"#{#} gesloten gisteren om {t}"
+],
+[
+"#{#} closed Yesterday, {t} by version {w}",
+"#{#} gesloten gisteren om {t} door versie {w}"
+],
+[
+"#{#1} closed Yesterday, {t} by pull request #{#2}",
+"#{#1} gesloten gisteren om {t} door pull request #{#2}"
+],
+[
+"You opened it Yesterday, {t}",
+"Je opende het gisteren om {t}"
+],
+[
+"{w} opened it Yesterday, {t}",
+"{w} opende het gisteren om {t}"
+],
+[
+"opened Yesterday, {t}",
+"geopend gisteren om {t}"
+],
+[
+"merged Yesterday, {t}",
+"samengevoegd gisteren om {t}"
+],
+[
+"closed Yesterday, {t}",
+"gesloten gisteren om {t}"
+],
+[
+"#{#} · {w1} into {w2} · opened Yesterday, {t}",
+"#{#} · {w1} naar {w2} · geopend gisteren om {t}"
+],
+[
+"#{#} · {w1} into {w2} · merged Yesterday, {t}",
+"#{#} · {w1} naar {w2} · samengevoegd gisteren om {t}"
+],
+[
+"#{#} · {w1} into {w2} · closed Yesterday, {t}",
+"#{#} · {w1} naar {w2} · gesloten gisteren om {t}"
+],
+[
+"Closed Yesterday, {t} without being merged. Reopen it to merge it.",
+"Gesloten gisteren om {t} zonder samengevoegd te zijn. Heropen hem om hem samen te voegen."
+],
+[
+"#{#} opened {d}, {t}",
+"#{#} geopend op {d} om {t}"
+],
+[
+"#{#} closed {d}, {t}",
+"#{#} gesloten op {d} om {t}"
+],
+[
+"#{#} closed {d}, {t} by version {w}",
+"#{#} gesloten op {d} om {t} door versie {w}"
+],
+[
+"#{#1} closed {d}, {t} by pull request #{#2}",
+"#{#1} gesloten op {d} om {t} door pull request #{#2}"
+],
+[
+"You opened it {d}, {t}",
+"Je opende het op {d} om {t}"
+],
+[
+"{w} opened it {d}, {t}",
+"{w} opende het op {d} om {t}"
+],
+[
+"opened {d}, {t}",
+"geopend op {d} om {t}"
+],
+[
+"merged {d}, {t}",
+"samengevoegd op {d} om {t}"
+],
+[
+"closed {d}, {t}",
+"gesloten op {d} om {t}"
+],
+[
+"#{#} · {w1} into {w2} · opened {d}, {t}",
+"#{#} · {w1} naar {w2} · geopend op {d} om {t}"
+],
+[
+"#{#} · {w1} into {w2} · merged {d}, {t}",
+"#{#} · {w1} naar {w2} · samengevoegd op {d} om {t}"
+],
+[
+"#{#} · {w1} into {w2} · closed {d}, {t}",
+"#{#} · {w1} naar {w2} · gesloten op {d} om {t}"
+],
+[
+"Closed {d}, {t} without being merged. Reopen it to merge it.",
+"Gesloten op {d} om {t} zonder samengevoegd te zijn. Heropen hem om hem samen te voegen."
+],
+[
+"Today, {t}",
+"Vandaag, {t}"
+],
+[
+"Yesterday, {t}",
+"Gisteren, {t}"
+],
+[
+"Issue {#}, open: {w}",
+"Issue {#}, open: {w}"
+],
+[
+"Issue {#}, closed: {w}",
+"Issue {#}, gesloten: {w}"
+],
+[
+"Pull request {#}, open: {w}",
+"Pull request {#}, open: {w}"
+],
+[
+"Pull request {#}, merged: {w}",
+"Pull request {#}, samengevoegd: {w}"
+],
+[
+"Pull request {#}, closed: {w}",
+"Pull request {#}, gesloten: {w}"
+],
+[
+"Issue #{#} is open.",
+"Issue #{#} is geopend."
+],
+[
+"Delete issue #{#}?",
+"Issue #{#} verwijderen?"
+],
+[
+"Issue #{#} is closed.",
+"Issue #{#} is gesloten."
+],
+[
+"Issue #{#} is closed, with your comment.",
+"Issue #{#} is gesloten, met je opmerking."
+],
+[
+"Issue #{#} is open again.",
+"Issue #{#} is weer geopend."
+],
+[
+"Issue #{#} is deleted.",
+"Issue #{#} is verwijderd."
+],
+[
+"The title of #{#}",
+"De titel van #{#}"
+],
+[
+"The labels of #{#}",
+"De labels van #{#}"
+],
+[
+"Labels given: {w}",
+"Labels toegekend: {w}"
+],
+[
+"Labels given: {w1}; taken away: {w2}",
+"Labels toegekend: {w1}; weggehaald: {w2}"
+],
+[
+"taken away: {w}",
+"weggehaald: {w}"
+],
+[
+"The title was “{w}”",
+"De titel was ‘{w}’"
+],
+[
+"{n} comments",
+"{n} opmerkingen"
+],
+[
+"There is already a milestone called “{w}”.",
+"Er is al een mijlpaal die ‘{w}’ heet."
+],
+[
+"Added to the milestone “{w}”",
+"Toegevoegd aan de mijlpaal ‘{w}’"
+],
+[
+"Taken out of the milestone “{w}”",
+"Uit de mijlpaal ‘{w}’ gehaald"
+],
+[
+"Moved from the milestone “{w1}” to “{w2}”",
+"Verplaatst van de mijlpaal ‘{w1}’ naar ‘{w2}’"
+],
+[
+"Start a new idea in Ideas, keep a version on it, and come back: it can then ask to be brought into {w}.",
+"Begin een nieuw idee in Ideeën, bewaar er een versie op en kom terug: dan kan het vragen om in {w} gebracht te worden."
+],
+[
+"Nothing to bring in: {w1} already has every version of {w2}.",
+"Niets om binnen te brengen: {w1} heeft al elke versie van {w2}."
+],
+[
+"Pull request #{#} already asks for this.",
+"Pull request #{#} vraagt hier al om."
+],
+[
+"Pull request #{#} is open.",
+"Pull request #{#} is geopend."
+],
+[
+"Its versions are in {w}.",
+"De versies zitten in {w}."
+],
+[
+"What {w1} changed since it parted from {w2} (at version {w3}). Press a file to see it line by line.",
+"Wat {w1} veranderde sinds het zich afsplitste van {w2} (bij versie {w3}). Druk op een bestand om het regel voor regel te zien."
+],
+[
+"Pull request #{#} is closed. Its idea stays in Ideas.",
+"Pull request #{#} is gesloten. Het idee blijft in Ideeën."
+],
+[
+"The idea “{w}” is no longer here.",
+"Het idee ‘{w}’ is er niet meer."
+],
+[
+"Nothing in {w} crossed these changes: they come in cleanly.",
+"Niets in {w} kruiste deze wijzigingen: ze komen er netjes in."
+],
+[
+"{w1} has every version of {w2}.",
+"{w1} heeft elke versie van {w2}."
+],
+[
+"Delete the idea “{w}”",
+"Het idee ‘{w}’ verwijderen"
+],
+[
+"You are working on “{w1}”: switch to {w2} in Ideas first.",
+"Je werkt aan ‘{w1}’: schakel eerst over naar {w2} in Ideeën."
+],
+[
+"The idea “{w1}” is deleted. Its versions stay in {w2}.",
+"Het idee ‘{w1}’ is verwijderd. De versies blijven in {w2}."
+],
+[
+"“{w}” is back in Ideas.",
+"‘{w}’ staat weer in Ideeën."
+],
+[
+"The idea “{w}” was deleted",
+"Het idee ‘{w}’ is verwijderd"
+],
+[
+"Moved to {s}.",
+"Verplaatst naar {s}."
+],
+[
+"Add {n}",
+"{n} toevoegen"
+],
+[
+"Delete the page “{w}”?",
+"De pagina ‘{w}’ verwijderen?"
+],
+[
+"Editing “{w}”",
+"‘{w}’ bewerken"
+],
+[
+"Writing “{w}”",
+"‘{w}’ schrijven"
+],
+[
+"There is a page called “{w}” already.",
+"Er is al een pagina die ‘{w}’ heet."
+],
+[
+"“{w}” is saved.",
+"De pagina ‘{w}’ is bewaard."
+],
+[
+"The history of “{w}”",
+"De geschiedenis van ‘{w}’"
+],
+[
+"{w} (working here)",
+"{w} (hier werk je)"
+],
+[
+"“{w}” is not in this version",
+"‘{w}’ staat niet in deze versie"
+],
+[
+"Editing is for the idea you are working on, {w}: choose it above, or switch to this one in Ideas.",
+"Bewerken gebeurt op het idee waaraan je werkt, {w}: kies het hierboven, of schakel over naar dit idee in Ideeën."
+],
+[
+"You can edit the files of {w} only",
+"Je kunt alleen de bestanden van {w} bewerken"
+],
+[
+"In every file of {w} as it is now. Nothing changes until you press Replace; then each change waits under Changes, where any part can be put back.",
+"In elk bestand van {w} zoals het nu is. Er verandert niets tot je op Vervangen drukt; dan wacht elke wijziging onder Wijzigingen, waar elk deel kan worden teruggezet."
+],
+[
+"Part {n} is put back as it was in the version kept. The other changes stay.",
+"Deel {n} is teruggezet zoals het in de bewaarde versie was. De andere wijzigingen blijven."
+],
+[
+"Setting the start and {w} side by side…",
+"Het begin en {w} naast elkaar zetten…"
+],
+[
+"Setting {w1} and {w2} side by side…",
+"{w1} en {w2} naast elkaar zetten…"
+],
+[
+"1 version from the start to {w}",
+"1 versie van het begin tot {w}"
+],
+[
+"{n} versions from the start to {w}",
+"{n} versies van het begin tot {w}"
+],
+[
+"1 version from {w1} to {w2}",
+"1 versie van {w1} tot {w2}"
+],
+[
+"{n} versions from {w1} to {w2}",
+"{n} versies van {w1} tot {w2}"
+],
+[
+"{n} files changed",
+"{n} bestanden gewijzigd"
+],
+[
+"Where {w} ships from. Every package is made from here.",
+"Vanwaar {w} wordt uitgebracht. Elk pakket wordt hiervandaan gemaakt."
+],
+[
+"Now working on “{w}”. Your files follow it.",
+"Je werkt nu aan ‘{w}’. Je bestanden volgen het."
+],
+[
+"main already has everything from “{w}”.",
+"main heeft al alles uit ‘{w}’."
+],
+[
+"Both versions are in {n} file(s): open them in Code, keep one of each, then keep this version.",
+"Beide versies staan in {n} bestand(en): open ze in Code, houd van elk er één, en bewaar dan deze versie."
+],
+[
+"Saved: {w1}, {w2}. Any git clones it.",
+"Bewaard: {w1}, {w2}. Elke git kan het klonen."
+],
+[
+"Saved: {w1}, {w2}.",
+"Bewaard: {w1}, {w2}."
+],
+[
+"Release {w} marked.",
+"Release {w} gemarkeerd."
+],
+[
+"What must be true before anything joins {w}. Fabrica holds to them on this computer; a program other than Fabrica that writes to the repository is not held by them.",
+"Wat waar moet zijn voordat iets bij {w} komt. Fabrica houdt zich er op deze computer aan; een ander programma dan Fabrica dat naar de repository schrijft, is er niet aan gebonden."
+],
+[
+"Rules before main: everything {w} waits for is here.",
+"Regels vóór main: alles waarop {w} wacht, staat hier."
+],
+[
+"{n} left in the code",
+"{n} achtergelaten in de code"
+],
+[
+"Fabrica could not name the licence of: {w}",
+"Fabrica kon de licentie niet noemen van: {w}"
+],
+[
+"{n} new while you were away",
+"{n} nieuw terwijl je weg was"
+],
+[
+"nothing loaded or called from outside the app, in {n} files read",
+"niets geladen of aangeroepen van buiten de app, in {n} gelezen bestanden"
+],
+[
+"Release notes for {w}",
+"Releasenotities voor {w}"
+],
+[
+"over {n}",
+"meer dan {n}"
+],
+[
+"files now · {w}",
+"bestanden nu · {w}"
+],
+[
+"{n} open",
+"{n} open"
+],
+[
+"{n} closed issues",
+"{n} gesloten issues"
+],
+[
+"{n1} merged · {n2} closed pull requests",
+"{n1} samengevoegd · {n2} gesloten pull requests"
+],
+[
+"the last 16 weeks · {n}",
+"de laatste 16 weken · {n}"
+],
+[
+"The week of {d}",
+"De week van {d}"
+],
+[
+"1 version · since {d}",
+"1 versie · sinds {d}"
+],
+[
+"{n} versions · since {d}",
+"{n} versies · sinds {d}"
+],
+[
+"Other ({w})",
+"Overig ({w})"
+],
+[
+"{w} is starred: it stands first in Your apps.",
+"{w} heeft een ster: hij staat bovenaan in Je apps."
+],
+[
+"Forked from {w}",
+"Fork van {w}"
+],
+[
+"Made from the template {w}",
+"Gemaakt van het sjabloon {w}"
+],
+[
+"{w} is the main idea.",
+"{w} is het hoofdidee."
+],
+[
+"There is a label called “{w}” already.",
+"Er is al een label dat ‘{w}’ heet."
+],
+[
+"The label “{w}” is kept.",
+"Het label ‘{w}’ is bewaard."
+],
+[
+"Remove the label “{w}”?",
+"Het label ‘{w}’ verwijderen?"
+],
+[
+"{w1} is here, with the whole history of {w2}.",
+"{w1} is er, met de hele geschiedenis van {w2}."
+],
+[
+"A new app from {w}",
+"Een nieuwe app van {w}"
+],
+[
+"{w1} is here, made from {w2}.",
+"{w1} is er, gemaakt van {w2}."
+],
+[
+"Bring back the issues and pages in “{w}”?",
+"De issues en pagina’s in ‘{w}’ terugzetten?"
+],
+[
+"It holds the notes of {n} apps. For each of them, what the copy holds takes the place of what is here now. Apps the copy does not name are not touched.",
+"Hij bevat de notities van {n} apps. Voor elk ervan neemt wat de kopie bevat de plaats in van wat hier nu staat. Apps die de kopie niet noemt, worden niet aangeraakt."
+],
+[
+"Made · {w}",
+"Gemaakt · {w}"
+],
+[
+"Make and save: {s}",
+"Maken en bewaren: {s}"
+],
+[
+"Make and save again: {s}",
+"Opnieuw maken en bewaren: {s}"
+],
+[
+"Choose a way: {s}",
+"Een manier kiezen: {s}"
+],
+[
+"Make the chosen ({n})",
+"De keuze maken ({n})"
+],
+[
+"{#} min left",
+"Nog {#} min"
+],
+[
+"break, {#} min",
+"pauze, {#} min"
+],
+[
+"On in Blender {#}",
+"Aan in Blender {#}"
+],
+[
+"Needs Blender {#}",
+"Blender {#} nodig"
+],
+[
+"{#} · GPL licence · a Blender add-on",
+"{#} · GPL-licentie · een add-on voor Blender"
+],
+[
+"{#} KB",
+"{#} kB"
+],
+[
+"Made by {w}",
+"Gemaakt door {w}"
+],
+[
+"On in Blender {#} kept by Opes, in its own settings. A Blender you installed yourself is never touched.",
+"Aan in de Blender {#} die Opes bewaart, in zijn eigen instellingen. Een Blender die je zelf hebt geïnstalleerd, wordt nooit aangeraakt."
+],
+[
+"It needs Blender {#1} or newer; the Blender kept here is {#2}.",
+"Het heeft Blender {#1} of nieuwer nodig; de Blender die hier bewaard wordt is {#2}."
+],
+[
+"Blender opens, with {w} on.",
+"Blender opent, met {w} aan."
+],
+[
+"{w} was removed.",
+"{w} is verwijderd."
+],
+[
+"It was not removed: {s}",
+"Het is niet verwijderd: {s}"
+],
+[
+"Getting {w} from extensions.blender.org…",
+"{w} wordt opgehaald van extensions.blender.org…"
+],
+[
+"It could not be got: {s}",
+"Het kon niet worden opgehaald: {s}"
+],
+[
+"{w} is on in Blender, checked against its makers' fingerprint.",
+"{w} staat aan in Blender, gecontroleerd met de vingerafdruk van de makers."
+],
+[
+"It was not added: {s}",
+"Het is niet toegevoegd: {s}"
+],
+[
+"{#} of your add-ons are not in this Blender. Press to get them back.",
+"{#} van je add-ons staan niet in deze Blender. Druk om ze terug te krijgen."
+],
+[
+"They could not be got: {s}",
+"Ze konden niet worden opgehaald: {s}"
+],
+[
+"By Day, a quick look: {s}",
+"Overdag, een snelle blik: {s}"
+],
+[
+"By Day, the full picture: {s}",
+"Overdag, het volledige beeld: {s}"
+],
+[
+"By Night, a quick look: {s}",
+"'s Nachts, een snelle blik: {s}"
+],
+[
+"By Night, the full picture: {s}",
+"'s Nachts, het volledige beeld: {s}"
+],
+[
+"Tracing the light: sample {#1} of {#2}",
+"Het licht wordt getraceerd: sample {#1} van {#2}"
+],
+[
+"Waiting for the night ({#})",
+"Wacht op de nacht ({#})"
+],
+[
+"{#} renders ahead of it",
+"{#} renders ervoor"
+],
+[
+"not drawn ({s})",
+"niet getekend ({s})"
+],
+[
+"Made by Day: {w}. It is in Made in Opes.",
+"Overdag gemaakt: {w}. Het staat in Gemaakt in Opes."
+],
+[
+"Made by Night: {w}. It is in Made in Opes.",
+"'s Nachts gemaakt: {w}. Het staat in Gemaakt in Opes."
+],
+[
+"Blender could not draw {w}: {s}",
+"Blender kon {w} niet tekenen: {s}"
+],
+[
+"It could not be done: {s}",
+"Het kon niet worden gedaan: {s}"
+],
+[
+"{#1} of {#2}",
+"{#1} van {#2}"
+],
+[
+"All {#}",
+"Alle {#}"
+],
+[
+"A new render waits for the night, from {#1} to {#2}.",
+"Een nieuwe render wacht op de nacht, van {#1} tot {#2}."
+],
+[
+"{d} · from Opes",
+"{d} · uit Opes"
+],
+[
+"{d} · from Chat",
+"{d} · uit Chat"
+],
+[
+"{d} · from a page",
+"{d} · uit een pagina"
+],
+[
+"{d} · from Opes · being drawn",
+"{d} · uit Opes · wordt getekend"
+],
+[
+"{d} · from Chat · being drawn",
+"{d} · uit Chat · wordt getekend"
+],
+[
+"Made {d} in Opes · a quick look",
+"Gemaakt op {d} in Opes · een snelle blik"
+],
+[
+"Made {d} in Opes · the full picture",
+"Gemaakt op {d} in Opes · het volledige beeld"
+],
+[
+"Made {d} from Chat · a quick look",
+"Gemaakt op {d} vanuit Chat · een snelle blik"
+],
+[
+"Made {d} from Chat · the full picture",
+"Gemaakt op {d} vanuit Chat · het volledige beeld"
+],
+[
+"Made {d} in Opes · being drawn",
+"Gemaakt op {d} in Opes · wordt getekend"
+],
+[
+"Made {d} from Chat · being drawn",
+"Gemaakt op {d} vanuit Chat · wordt getekend"
+],
+[
+"It could not begin: {s}",
+"Het kon niet beginnen: {s}"
+],
+[
+"Saved: {w}",
+"Bewaard: {w}"
+],
+[
+"It was not saved: {s}",
+"Het is niet bewaard: {s}"
+],
+[
+"{#1} × {#2} points, {#3} samples, drawn by the graphics chip in {#4} seconds",
+"{#1} × {#2} punten, {#3} samples, getekend door de grafische chip in {#4} seconden"
+],
+[
+"{#1} × {#2} points, {#3} samples, drawn by the processor in {#4} seconds",
+"{#1} × {#2} punten, {#3} samples, getekend door de processor in {#4} seconden"
+],
+[
+"{#1} shapes, {#2} lights of its own. Kept beside its pictures: {w}",
+"{#1} vormen, {#2} eigen lichten. Bewaard naast de beelden: {w}"
+],
+[
+"{#1} shapes, {#2} light of its own. Kept beside its pictures: {w}",
+"{#1} vormen, {#2} eigen licht. Bewaard naast de beelden: {w}"
+],
+[
+"{#1} shape, {#2} lights of its own. Kept beside its pictures: {w}",
+"{#1} vorm, {#2} eigen lichten. Bewaard naast de beelden: {w}"
+],
+[
+"{#1} shape, {#2} light of its own. Kept beside its pictures: {w}",
+"{#1} vorm, {#2} eigen licht. Bewaard naast de beelden: {w}"
+],
+[
+"{#1} GB in all; {#2} GB free on this computer.",
+"{#1} GB in totaal; {#2} GB vrij op deze computer."
+],
+[
+"{#1} MB in all; {#2} GB free on this computer.",
+"{#1} MB in totaal; {#2} GB vrij op deze computer."
+],
+[
+"Clear what can be made again ({#} MB)",
+"Leegmaken wat opnieuw kan worden gemaakt ({#} MB)"
+],
+[
+"Clear what can be made again ({#} GB)",
+"Leegmaken wat opnieuw kan worden gemaakt ({#} GB)"
+],
+[
+"{#} MB freed.",
+"{#} MB vrijgemaakt."
+],
+[
+"{#} GB freed.",
+"{#} GB vrijgemaakt."
+],
+[
+"It was not cleared: {s}",
+"Het is niet leeggemaakt: {s}"
+],
+[
+"{#} newer versions are listed.",
+"Er staan {#} nieuwere versies in de lijst."
+],
+[
+"(you have {#}). {s}",
+"(je hebt {#}). {s}"
+],
+[
+"“{w}”: {#1} shapes, {#2} lights. Blender draws a quick look by Day and by Night on this computer, about a minute of its work. The model sends only this recipe, never code.",
+"‘{w}’: {#1} vormen, {#2} lichten. Blender tekent een snelle blik overdag en 's nachts op deze computer, ongeveer een minuut werk. Het model stuurt alleen dit recept, nooit code."
+],
+[
+"What Opes can make for {w}: Blender draws on this computer, by Day and by Night, and nothing runs without your yes.",
+"Wat Opes kan maken voor {w}: Blender tekent op deze computer, overdag en 's nachts, en niets draait zonder jouw ja."
+],
+[
+"What Opes can make for {w}. Blender draws on your Mac or PC, in the Ingenium app.",
+"Wat Opes kan maken voor {w}. Blender tekent op je Mac of pc, in de Ingenium-app."
+],
+[
+"What Opes can make for {w}. Blender draws on your Mac or PC, in the Phaistos app.",
+"Wat Opes kan maken voor {w}. Blender tekent op je Mac of pc, in de Phaistos-app."
+],
+[
+"{w} is on in conversations.",
+"{w} staat aan in gesprekken."
+],
+[
+"{w} are on in conversations.",
+"{w} staan aan in gesprekken."
+],
+[
+"Remove {w} from this computer? Its folder goes with it.",
+"{w} van deze computer verwijderen? De map gaat mee."
+],
+[
+"{w} opens in its own window.",
+"{w} opent in een eigen venster."
+],
+[
+"{w} is not kept on this computer yet: press Get it.",
+"{w} staat nog niet op deze computer: druk op Ophalen."
+],
+[
+"{w} comes to this computer app in a coming build.",
+"{w} komt naar de computer-app in een volgende versie."
+],
+[
+"The lighter model is beside the first one: {#}% of its size.",
+"Het lichtere model staat naast het eerste: {#}% van de grootte."
+],
+[
+"Made by FFmpeg on {d}.",
+"Gemaakt door FFmpeg op {d}."
+],
+[
+"It could not be made: {s}",
+"Het kon niet worden gemaakt: {s}"
+],
+[
+"It was not made lighter: {s}",
+"Het is niet lichter gemaakt: {s}"
+],
+[
+"It was not made: {s}",
+"Het is niet gemaakt: {s}"
+],
+[
+"It could not be shown: {s}",
+"Het kon niet worden getoond: {s}"
 ]
 ]
 }

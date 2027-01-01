@@ -133,6 +133,107 @@ WORDS["de"] += [("drum", "Die Trommel mit dem Planetarium", "Die silberne Tromme
   ("hcradle", "Die Armillarschale", "Ein Horizontring in Silber und violettem Email auf vier halben Meridianen, über einem runden Sockel mit dem Stern von Ingenium in der Mitte graviert. Der Diamant schwebt darüber."),
   ("hcrown", "Die niedrige Krone", "Ein Reif aus acht facettierten Spitzen und geschliffenen Steinen auf einem gedrechselten Stiel, der Stern von Ingenium in seinen Boden graviert. Der Diamant schwebt darüber."),
   ("hhalo", "Der Sockel mit dem Halo", "Ein Sockel, in acht Facetten geschliffen wie ein Stein, oben ein Halo aus violetten Steinen um den Stern von Ingenium. Drück den Halo, um ihn zu drehen.")]
+# Lector (Ingenium 9.11, 30 December 2026). Her words: "The design of the lector page 3D instrument is basic and the colour palette reads
+# harshly against the rest of the landscape. Please redesign it and provide me with different options and looks"; then "The lector preview
+# designs seem a bit too familiar and repetitive. I want to see different designs in addition to these ones to choose from"; and of the
+# seven in a fuller gold: "The gold however, looks much improved and I approve of them, please build them into the app". So Lector's head
+# takes an instrument in place of its fan of documents, the seven designs on its chooser (the reading glass first, as in the preview),
+# each the very picture rendered for her (ing_layers.py, previews/ing_lector4.py and ing_lector3.py, in gold). A press says the step the
+# reading is at; its hint names the instrument, not the fan.
+once('    build: { head: "section.skh", spot: ".skh-obj", list: ["drum", "hcradle", "hcrown", "hhalo"], kind: "holder", grow: 1.0 }',
+     '    build: { head: "section.skh", spot: ".skh-obj", list: ["drum", "hcradle", "hcrown", "hhalo"], kind: "holder", grow: 1.0 },\n'
+     '    lector: { head: "section.skh", spot: ".skh-obj", list: ["lens", "lectern", "quill", "cipher", "binding", "rdial", "rscroll"], kind: "lector", grow: 1.0 }')
+once('H.base = function () { if (PAGES[pg].kind === "holder") return "";', 'H.base = function () { if (PAGES[pg].kind === "holder") return ""; if (PAGES[pg].kind === "lector") return lectorNow();')
+once('    if (PAGES[pg].kind === "rooms") { var bar = D.getElementById("rmBar-" + pg);', '    if (PAGES[pg].kind === "lector") lectorHead(H);\n    if (PAGES[pg].kind === "rooms") { var bar = D.getElementById("rmBar-" + pg);')
+LECTOR_JS = """  /* Lector (9.11): the step the reading is at, as its own row of steps names it; the hint names the instrument */
+  function lectorNow() { var li = [].slice.call(D.querySelectorAll("#lx7 .l-steps li[data-s]")), i = -1; if (!li.length) return "";
+    li.forEach(function (x, k) { if (i < 0 && x.classList.contains("now")) i = k; }); if (i < 0) i = 0;
+    var nm = ((li[i].querySelector("span") || li[i]).textContent || "").trim(); return t("step") + " " + (i + 1) + " " + t("of") + " " + li.length + (nm ? " \\u00b7 " + nm : ""); }
+  function lectorHint(H) { var hn = H.head.querySelector(".skh-hint"); if (hn && hn.textContent !== t("lectorHint")) hn.textContent = t("lectorHint"); }
+  function lectorHead(H) {
+    lectorHint(H); if (H.lxMo) return; var lx = D.getElementById("lx7"), pend = 0; if (!lx) return;
+    H.lxMo = new MutationObserver(function () { if (pend) return; pend = setTimeout(function () { pend = 0; if (!H.box.classList.contains("is-saying")) { var s = H.base(); if (H.say.textContent !== s) { H.say.textContent = s; wake(H); } } }, 400); });
+    H.lxMo.observe(lx, { attributes: true, attributeFilter: ["class"], subtree: true, childList: true });
+    W.addEventListener("ing-lang", function () { setTimeout(function () { lectorHint(H); if (!H.box.classList.contains("is-saying")) H.say.textContent = H.base(); }, 60); }); }
+"""
+once('  function make(pg) {\n', LECTOR_JS + '  function make(pg) {\n')
+once('  BEH._ = function () { return { tick: function () { return false; }, glows: /^$/ }; };',
+     '  BEH._ = function () { return { tick: function () { return false; }, glows: /^$/ }; };\n'
+     '  /* Lector (9.11): each design a picture in one layer; a press sounds, sways it and says the step the reading is at */\n'
+     '  function lectorBeh(H, ctx) { return { glows: /^(lens|book|arm|lamp|crest|quill|well|letter|outer|inner|heart|medallion|clasps|title|leaves|studs|scroll|seal|wheels)$/,\n'
+     '      tick: function () { return false; },\n'
+     '      press: function (o) { snd(); H.wob.v += 4; var s = lectorNow(); if (s) ctx.say(s); } }; }\n'
+     '  ["lens", "lectern", "quill", "cipher", "binding", "rdial", "rscroll"].forEach(function (k) { BEH[k] = lectorBeh; });')
+LW = {
+ "en": ("Step", "of", "Press the instrument to see where the reading stands. The key in the corner offers other instruments.", [
+   ("lens", "The reading glass", "A crystal lens in a gilt rim on a jointed arm, over an open manuscript on a gilt stand. Press it to see where the reading stands."),
+   ("lectern", "The lectern", "A turned gilt stand on three scrolled feet, an open book on its desk under a crest with Ingenium's star, an oil lamp at its side. Press it to see where the reading stands."),
+   ("quill", "The inkwell and the quill", "A cut-crystal well of violet ink in a beaded gilt stand, a white quill in it, a gilt pen and a sealed letter beside it. Press it to see where the reading stands."),
+   ("cipher", "The cipher disc", "A fixed ring of engraved capitals, an enamel ring of letters within it and a gilt index with its stone, as on Alberti's wheel of 1467. Press it to see where the reading stands."),
+   ("binding", "The treasure binding", "A codex in a jewelled gold cover: enamel plaques, cabochons, Ingenium's star in a medallion and two clasps. Press it to see where the reading stands."),
+   ("rdial", "The reading dial", "Five leaves of vellum fanned round Ingenium's star like the petals of a rose, each in a gilt frame with a jewel at its tip. Press it to see where the reading stands."),
+   ("rscroll", "The scroll movement", "A scroll wound between two gilt rollers, its seal pressed with Ingenium's star, over enamel wheels and the great wheel. Press it to see where the reading stands.")]),
+ "fr": ("\u00c9tape", "sur", "Appuyez sur l\u2019instrument pour savoir o\u00f9 en est la lecture. La touche du coin propose d\u2019autres instruments.", [
+   ("lens", "La loupe de lecture", "Une lentille de cristal dans un cercle dor\u00e9 sur un bras articul\u00e9, au-dessus d\u2019un manuscrit ouvert sur un support dor\u00e9. Appuyez dessus pour savoir o\u00f9 en est la lecture."),
+   ("lectern", "Le lutrin", "Un f\u00fbt dor\u00e9 tourn\u00e9 sur trois pieds en volute, un livre ouvert sur son pupitre sous un cimier \u00e0 l\u2019\u00e9toile d\u2019Ingenium, une lampe \u00e0 huile \u00e0 son c\u00f4t\u00e9. Appuyez dessus pour savoir o\u00f9 en est la lecture."),
+   ("quill", "L\u2019encrier et la plume", "Un encrier de cristal taill\u00e9 plein d\u2019encre violette dans un support dor\u00e9 perl\u00e9, une plume blanche dedans, un stylo dor\u00e9 et une lettre scell\u00e9e \u00e0 c\u00f4t\u00e9. Appuyez dessus pour savoir o\u00f9 en est la lecture."),
+   ("cipher", "Le disque \u00e0 chiffrer", "Un anneau fixe de capitales grav\u00e9es, un anneau d\u2019\u00e9mail \u00e0 lettres \u00e0 l\u2019int\u00e9rieur et un index dor\u00e9 avec sa pierre, comme sur la roue d\u2019Alberti de 1467. Appuyez dessus pour savoir o\u00f9 en est la lecture."),
+   ("binding", "La reliure d\u2019orf\u00e8vrerie", "Un codex dans une couverture d\u2019or orn\u00e9e de pierres : plaques d\u2019\u00e9mail, cabochons, l\u2019\u00e9toile d\u2019Ingenium dans un m\u00e9daillon et deux fermoirs. Appuyez dessus pour savoir o\u00f9 en est la lecture."),
+   ("rdial", "Le cadran de lecture", "Cinq feuilles de v\u00e9lin en \u00e9ventail autour de l\u2019\u00e9toile d\u2019Ingenium comme les p\u00e9tales d\u2019une rose, chacune dans un cadre dor\u00e9 avec une pierre \u00e0 sa pointe. Appuyez dessus pour savoir o\u00f9 en est la lecture."),
+   ("rscroll", "Le mouvement au rouleau", "Un parchemin enroul\u00e9 entre deux cylindres dor\u00e9s, son sceau frapp\u00e9 de l\u2019\u00e9toile d\u2019Ingenium, au-dessus de roues d\u2019\u00e9mail et de la grande roue. Appuyez dessus pour savoir o\u00f9 en est la lecture.")]),
+ "ht": ("Etap", "sou", "Peze enstriman an pou w konnen kote lekti a rive. Bouton nan kwen an ofri l\u00f2t enstriman.", [
+   ("lens", "Loup lekti a", "Yon lantiy kristal nan yon s\u00e8k dore sou yon bra ki pliye, anl\u00e8 yon maniskri louvri sou yon sip\u00f2 dore. Peze l pou w konnen kote lekti a rive."),
+   ("lectern", "Pipit la", "Yon pye dore tounen sou twa pye an volit, yon liv louvri sou pipit li anba yon kr\u00e8s ak zetwal Ingenium, yon lanp lwil b\u00f2 kote l. Peze l pou w konnen kote lekti a rive."),
+   ("quill", "Lankriye a ak plim nan", "Yon lankriye kristal taye plen lank vyol\u00e8t nan yon sip\u00f2 dore ak ti p\u00e8l, yon plim blan ladan l, yon plim dore ak yon l\u00e8t sele b\u00f2 kote l. Peze l pou w konnen kote lekti a rive."),
+   ("cipher", "Disk chif la", "Yon bag fiks ak gwo l\u00e8t grave, yon bag emay ak l\u00e8t anndan l ak yon endis dore ak w\u00f2ch li, tankou sou wou Alberti a nan 1467. Peze l pou w konnen kote lekti a rive."),
+   ("binding", "Kouv\u00e8ti trez\u00f2 a", "Yon liv nan yon kouv\u00e8ti l\u00f2 ak bijou: plak emay, kabochon, zetwal Ingenium nan yon medayon ak de agraf. Peze l pou w konnen kote lekti a rive."),
+   ("rdial", "Kadran lekti a", "Senk f\u00e8y velen louvri an evantay alantou zetwal Ingenium tankou petal yon w\u00f2z, chak nan yon ankadreman dore ak yon bijou nan pwent li. Peze l pou w konnen kote lekti a rive."),
+   ("rscroll", "Mouvman woulo a", "Yon woulo papye ant de silenn dore, sele l make ak zetwal Ingenium, anl\u00e8 wou emay ak gwo wou a. Peze l pou w konnen kote lekti a rive.")]),
+ "es": ("Paso", "de", "Pulsa el instrumento para saber en qu\u00e9 punto est\u00e1 la lectura. La tecla de la esquina ofrece otros instrumentos.", [
+   ("lens", "La lupa de lectura", "Una lente de cristal en un aro dorado sobre un brazo articulado, encima de un manuscrito abierto en un soporte dorado. P\u00falsala para saber en qu\u00e9 punto est\u00e1 la lectura."),
+   ("lectern", "El atril", "Un pie dorado torneado sobre tres patas en voluta, un libro abierto en su pupitre bajo una cresta con la estrella de Ingenium y una l\u00e1mpara de aceite a su lado. P\u00falsalo para saber en qu\u00e9 punto est\u00e1 la lectura."),
+   ("quill", "El tintero y la pluma", "Un tintero de cristal tallado con tinta violeta en un soporte dorado con perlas, una pluma blanca dentro, una pluma dorada y una carta sellada al lado. P\u00falsalo para saber en qu\u00e9 punto est\u00e1 la lectura."),
+   ("cipher", "El disco de cifrado", "Un anillo fijo de may\u00fasculas grabadas, un anillo de esmalte con letras dentro y un \u00edndice dorado con su piedra, como en la rueda de Alberti de 1467. P\u00falsalo para saber en qu\u00e9 punto est\u00e1 la lectura."),
+   ("binding", "La encuadernaci\u00f3n de orfebrer\u00eda", "Un c\u00f3dice en una cubierta de oro con joyas: placas de esmalte, cabujones, la estrella de Ingenium en un medall\u00f3n y dos broches. P\u00falsala para saber en qu\u00e9 punto est\u00e1 la lectura."),
+   ("rdial", "El dial de lectura", "Cinco hojas de vitela en abanico alrededor de la estrella de Ingenium como los p\u00e9talos de una rosa, cada una en un marco dorado con una joya en la punta. P\u00falsalo para saber en qu\u00e9 punto est\u00e1 la lectura."),
+   ("rscroll", "El mecanismo del rollo", "Un rollo enrollado entre dos rodillos dorados, su sello con la estrella de Ingenium, sobre ruedas de esmalte y la gran rueda. P\u00falsalo para saber en qu\u00e9 punto est\u00e1 la lectura.")]),
+ "pt": ("Passo", "de", "Toque no instrumento para saber em que ponto est\u00e1 a leitura. A tecla do canto oferece outros instrumentos.", [
+   ("lens", "A lupa de leitura", "Uma lente de cristal num aro dourado sobre um bra\u00e7o articulado, por cima de um manuscrito aberto num suporte dourado. Toque nela para saber em que ponto est\u00e1 a leitura."),
+   ("lectern", "A estante de leitura", "Um p\u00e9 dourado torneado sobre tr\u00eas p\u00e9s em voluta, um livro aberto na estante sob um bras\u00e3o com a estrela do Ingenium e uma lamparina de azeite ao lado. Toque nela para saber em que ponto est\u00e1 a leitura."),
+   ("quill", "O tinteiro e a pena", "Um tinteiro de cristal lapidado com tinta violeta num suporte dourado com p\u00e9rolas, uma pena branca dentro, uma caneta dourada e uma carta selada ao lado. Toque nele para saber em que ponto est\u00e1 a leitura."),
+   ("cipher", "O disco cifrador", "Um anel fixo de mai\u00fasculas gravadas, um anel de esmalte com letras por dentro e um \u00edndice dourado com a sua pedra, como na roda de Alberti de 1467. Toque nele para saber em que ponto est\u00e1 a leitura."),
+   ("binding", "A encaderna\u00e7\u00e3o de ourivesaria", "Um c\u00f3dice numa capa de ouro com joias: placas de esmalte, cabuch\u00f5es, a estrela do Ingenium num medalh\u00e3o e dois fechos. Toque nela para saber em que ponto est\u00e1 a leitura."),
+   ("rdial", "O mostrador de leitura", "Cinco folhas de velino em leque \u00e0 volta da estrela do Ingenium como as p\u00e9talas de uma rosa, cada uma numa moldura dourada com uma joia na ponta. Toque nele para saber em que ponto est\u00e1 a leitura."),
+   ("rscroll", "O mecanismo do rolo", "Um rolo enrolado entre dois cilindros dourados, o seu selo com a estrela do Ingenium, sobre rodas de esmalte e a grande roda. Toque nele para saber em que ponto est\u00e1 a leitura.")]),
+ "it": ("Passo", "di", "Premi lo strumento per sapere a che punto \u00e8 la lettura. Il tasto nell\u2019angolo offre altri strumenti.", [
+   ("lens", "La lente da lettura", "Una lente di cristallo in una cornice dorata su un braccio snodato, sopra un manoscritto aperto su un supporto dorato. Premila per sapere a che punto \u00e8 la lettura."),
+   ("lectern", "Il leggio", "Un fusto dorato tornito su tre piedi a voluta, un libro aperto sul leggio sotto un cimiero con la stella di Ingenium e una lucerna a olio accanto. Premilo per sapere a che punto \u00e8 la lettura."),
+   ("quill", "Il calamaio e la penna d\u2019oca", "Un calamaio di cristallo molato con inchiostro viola in un supporto dorato perlinato, una penna d\u2019oca bianca dentro, una penna dorata e una lettera sigillata accanto. Premilo per sapere a che punto \u00e8 la lettura."),
+   ("cipher", "Il disco cifrante", "Un anello fisso di maiuscole incise, un anello di smalto con lettere al suo interno e un indice dorato con la sua pietra, come nella ruota di Alberti del 1467. Premilo per sapere a che punto \u00e8 la lettura."),
+   ("binding", "La legatura di oreficeria", "Un codice in una coperta d\u2019oro con gemme: placche di smalto, cabochon, la stella di Ingenium in un medaglione e due fermagli. Premila per sapere a che punto \u00e8 la lettura."),
+   ("rdial", "Il quadrante di lettura", "Cinque fogli di pergamena a ventaglio attorno alla stella di Ingenium come i petali di una rosa, ciascuno in una cornice dorata con una gemma in punta. Premilo per sapere a che punto \u00e8 la lettura."),
+   ("rscroll", "Il meccanismo del rotolo", "Un rotolo avvolto tra due rulli dorati, il suo sigillo con la stella di Ingenium, sopra ruote di smalto e la ruota grande. Premilo per sapere a che punto \u00e8 la lettura.")]),
+ "nl": ("Stap", "van", "Druk op het instrument om te zien hoe ver het lezen is. De toets in de hoek biedt andere instrumenten.", [
+   ("lens", "Het leesglas", "Een kristallen lens in een vergulde rand aan een scharnierende arm, boven een open handschrift op een vergulde standaard. Druk erop om te zien hoe ver het lezen is."),
+   ("lectern", "De lessenaar", "Een gedraaide vergulde standaard op drie krulpoten, een open boek op het pult onder een kam met de ster van Ingenium, een olielampje ernaast. Druk erop om te zien hoe ver het lezen is."),
+   ("quill", "De inktpot en de veer", "Een inktpot van geslepen kristal met violette inkt in een vergulde standaard met parelrand, een witte veer erin, een vergulde pen en een verzegelde brief ernaast. Druk erop om te zien hoe ver het lezen is."),
+   ("cipher", "De cijferschijf", "Een vaste ring van gegraveerde hoofdletters, een emaillen ring met letters erbinnen en een vergulde wijzer met zijn steen, zoals op het wiel van Alberti uit 1467. Druk erop om te zien hoe ver het lezen is."),
+   ("binding", "De schatband", "Een codex in een gouden band met edelstenen: emaillen platen, cabochons, de ster van Ingenium in een medaillon en twee sloten. Druk erop om te zien hoe ver het lezen is."),
+   ("rdial", "De leesschijf", "Vijf bladen perkament als een waaier rond de ster van Ingenium, zoals de bloembladen van een roos, elk in een vergulde lijst met een steen aan de punt. Druk erop om te zien hoe ver het lezen is."),
+   ("rscroll", "Het rolmechanisme", "Een rol gewonden tussen twee vergulde rollen, het zegel met de ster van Ingenium, boven emaillen raderen en het grote rad. Druk erop om te zien hoe ver het lezen is.")]),
+ "de": ("Schritt", "von", "Dr\u00fcck das Instrument, um zu sehen, wie weit das Lesen ist. Die Taste in der Ecke bietet andere Instrumente.", [
+   ("lens", "Das Leseglas", "Eine Kristalllinse in einer vergoldeten Fassung an einem Gelenkarm, \u00fcber einer offenen Handschrift auf einem vergoldeten St\u00e4nder. Dr\u00fcck darauf, um zu sehen, wie weit das Lesen ist."),
+   ("lectern", "Das Lesepult", "Ein gedrechselter vergoldeter St\u00e4nder auf drei Volutenf\u00fc\u00dfen, ein offenes Buch auf seinem Pult unter einem Aufsatz mit dem Stern von Ingenium, eine \u00d6llampe daneben. Dr\u00fcck darauf, um zu sehen, wie weit das Lesen ist."),
+   ("quill", "Das Tintenfass und die Feder", "Ein Tintenfass aus geschliffenem Kristall mit violetter Tinte in einem vergoldeten St\u00e4nder mit Perlrand, eine wei\u00dfe Feder darin, daneben ein vergoldeter Stift und ein versiegelter Brief. Dr\u00fcck darauf, um zu sehen, wie weit das Lesen ist."),
+   ("cipher", "Die Chiffrierscheibe", "Ein fester Ring aus gravierten Gro\u00dfbuchstaben, darin ein Emailring mit Buchstaben und ein vergoldeter Zeiger mit seinem Stein, wie auf Albertis Scheibe von 1467. Dr\u00fcck darauf, um zu sehen, wie weit das Lesen ist."),
+   ("binding", "Der Prachteinband", "Ein Kodex in einem goldenen Einband mit Edelsteinen: Emailplatten, Cabochons, der Stern von Ingenium in einem Medaillon und zwei Schlie\u00dfen. Dr\u00fcck darauf, um zu sehen, wie weit das Lesen ist."),
+   ("rdial", "Das Lesezifferblatt", "F\u00fcnf Bl\u00e4tter Pergament f\u00e4cherf\u00f6rmig um den Stern von Ingenium wie die Bl\u00fctenbl\u00e4tter einer Rose, jedes in einem vergoldeten Rahmen mit einem Stein an der Spitze. Dr\u00fcck darauf, um zu sehen, wie weit das Lesen ist."),
+   ("rscroll", "Das Rollenwerk", "Eine Rolle zwischen zwei vergoldeten Walzen gewickelt, ihr Siegel mit dem Stern von Ingenium, \u00fcber Emailr\u00e4dern und dem gro\u00dfen Rad. Dr\u00fcck darauf, um zu sehen, wie weit das Lesen ist.")]),
+}
+for c, (st, of, hint, items) in LW.items():
+    i = s.index('    %s: { key:' % c); j = s.index('movement: [', i); k = s.index('\n', j)
+    s = s[:k] + '\n          step: "%s", of: "%s", lectorHint: "%s",' % (st, of, hint) + s[k:]
+    WORDS[c] += items
 # Adamas's list is headed with the holder, and its key names it (8.92)
 HOLDW = {"en": ("The holder", "Choose the diamond's holder"), "fr": ("Le support", "Choisir le support du diamant"), "ht": ("Sip\\u00f2 a", "Chwazi sip\\u00f2 dyaman an"),
          "es": ("El soporte", "Elegir el soporte del diamante"), "pt": ("O suporte", "Escolher o suporte do diamante"), "it": ("Il sostegno", "Scegli il sostegno del diamante"),
@@ -166,6 +267,15 @@ html body .ihx-i3.ihx-i3-build.down:not(#ihx-z){transform:scale(.99)}
 html body[data-motion="minimal"] .ihx-i3.ihx-i3-build:not(#ihx-z){transition:none}
 /* the holder's round key beside the diamond's own colours key (modules/r314.js), not over it */
 html body #page-build section.skh > .ihx-ic-corner:not(#ihx-z){right:62px;top:13px}
+/* Lector (9.11): the instrument in the place of the fan of documents, at the head's right as in the preview she approved (each design
+   fitted to about 300 pixels, clear of the Library); the fan and its seal hidden beneath it; on a phone, as the fan was, none */
+html body #page-lector section.skh.ihx-has-i3 > .skh-obj:not(#ihx-z),html body #page-lector section.skh.ihx-has-i3 > .skh-obj:not(#ihx-z) *{visibility:hidden !important;pointer-events:none !important}
+html body #page-lector section.skh.ihx-has-i3 > .skh-obj:not(#ihx-z){transform:none !important;width:300px !important;height:300px !important;right:30px !important;top:calc(50% - 150px) !important}
+@media (max-width:1180px){html body #page-lector section.skh.ihx-has-i3 > .skh-obj:not(#ihx-z){width:260px !important;height:260px !important;right:24px !important;top:calc(50% - 130px) !important}}
+@media (max-width:980px){html body #page-lector section.skh.ihx-has-i3 > .skh-obj:not(#ihx-z){width:220px !important;height:220px !important;right:18px !important;top:calc(50% - 110px) !important}}
+@media (max-width:760px){html body #page-lector section.skh > .ihx-i3:not(#ihx-z),html body #page-lector section.skh > .ihx-ic-corner:not(#ihx-z){display:none !important}}
 """
 open(c, "w", encoding="utf-8").write(css)
+# 9.18 (1 January 2027): every instrument in one gold, or every one in silver, with a key on each head (metal.py)
+subprocess.run([sys.executable, os.path.join(HERE, "metal.py"), out], check=True)
 print("port_inst_img.py: %s %d bytes, %s %d bytes" % (os.path.basename(p), len(s), os.path.basename(c), len(css)))

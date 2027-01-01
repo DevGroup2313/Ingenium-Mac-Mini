@@ -1,0 +1,70 @@
+<style id="forge-committee-css">
+/* THE FORGE'S COMMITTEE DEMO (31 December 2026): the committee's terms once, in a card that is the DEMO card's own look (its rules,
+   under names of its own, on the Forge's own colours by Day and by Night), and a line in the DEMO card naming the copy. */
+#fgCmBack{position:fixed;inset:0;z-index:2147483001;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(8,14,20,.38)}
+#fgCmCard{max-width:520px;width:100%;max-height:90vh;overflow:auto;box-sizing:border-box;background:var(--panel,#fff);color:var(--ink,#121619);
+  border:1px solid var(--fk-card-rim,rgba(23,87,122,.22));border-radius:16px;padding:20px 22px 18px;box-shadow:0 24px 60px rgba(0,0,0,.28);
+  font:400 14px/1.5 var(--cd-sans,system-ui,sans-serif)}
+#fgCmCard h2{margin:0 0 4px;font:700 17px/1.3 var(--cd-serif,Georgia,serif);color:var(--accent-deep,var(--accent,#17577A))}
+#fgCmCard p{margin:0 0 10px}
+#fgCmCard ul{margin:6px 0 10px;padding-left:20px}
+#fgCmCard li{margin:3px 0}
+#fgCmCard .fg-cm-small{font-size:12.5px;opacity:.82}
+#fgCmCard .fg-cm-row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px}
+#fgCmCard button{font:600 13px/1.2 var(--cd-sans,system-ui,sans-serif);padding:8px 15px;border-radius:999px;cursor:pointer;background:var(--accent,#17577A);
+  color:var(--fk-on-accent,#F4EFE4);border:1px solid var(--fk-primary-rim,var(--accent,#17577A))}
+#fgCmCard button:hover{transform:translateY(-2px)}
+#fgCmCard button:active{transform:translateY(1px)}
+#fgCmCard button:focus-visible{outline:2px solid var(--accent,#17577A);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){#fgCmCard button:hover,#fgCmCard button:active{transform:none}}
+</style>
+<script id="forge-committee-js">
+(function () {
+  'use strict';
+  var E = /*FORGE_COMMITTEE*/{};
+  window.FORGE_COMMITTEE = { copy: E.copy, kind: 'committee' };
+  var OK = 'forge_committee_terms_' + (E.copy || 'copy');
+  function fr() { return !!(document.body && document.body.getAttribute('data-lang') === 'fr'); }
+  function T(en, f) { return fr() ? f : en; }
+  function esc(t) { return String(t || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function accepted() { try { return !!localStorage.getItem(OK); } catch (e) { return false; } }
+  function lineText() { return T('Lent to a committee for evaluation', 'Prêtée à un comité pour évaluation') + (E.copy ? ' · ' + E.copy : ''); }
+  function card(first) {
+    var old = document.getElementById('fgCmBack'); if (old) old.remove();
+    var who = E.owner ? esc(E.owner) : '';
+    var w = document.createElement('div'); w.id = 'fgCmBack';
+    w.innerHTML = '<div id="fgCmCard" role="dialog" aria-modal="true" aria-labelledby="fgCmH"><h2 id="fgCmH">' + T('An evaluation copy of The Forge', 'Une copie d’évaluation de la Forge') + '</h2>'
+      + '<p class="fg-demo-note">' + esc(lineText()) + '</p>'
+      + (who ? '<p>' + T('The Forge is the sole original work of ', 'La Forge est l’œuvre originale de ') + who + T(', who holds every right to it. © 2026 ', ', seul titulaire de tous les droits. © 2026 ') + who + T('. All rights reserved.', '. Tous droits réservés.') + '</p>' : '')
+      + '<p>' + T('This copy may be opened and tried by the panel it is lent to, for one purpose: to assess The Forge. No other licence is granted.',
+                 'Cette copie peut être ouverte et essayée par le comité auquel elle est prêtée, dans un seul but : évaluer la Forge. Aucune autre licence n’est accordée.') + '</p>'
+      + '<ul><li>' + T('Do not copy, share, publish or pass on this copy, or any part of it.', 'Ne copiez, ne partagez, ne publiez ni ne transmettez cette copie, ni aucune de ses parties.') + '</li>'
+      + '<li>' + T('Do not change it, take it apart, study its code to reuse it, or use it to make any other work.', 'Ne la modifiez pas, ne la démontez pas, n’étudiez pas son code pour le réutiliser, et ne vous en servez pas pour créer une autre œuvre.') + '</li>'
+      + '<li>' + T('The permission ends whenever the author says so.', 'L’autorisation prend fin dès que l’auteur le dit.') + '</li></ul>'
+      + '<p class="fg-cm-small">' + T('Whatever you make here stays on this device; nothing is sent anywhere. Copies are marked, so each can be traced to the one it was lent to. The DEMO key in the corner shows this copy again.',
+                 'Ce que vous faites ici reste sur cet appareil ; rien n’est envoyé nulle part. Les copies sont marquées, si bien que chacune peut être rattachée à qui elle a été prêtée. La touche DÉMO, dans le coin, montre de nouveau cette copie.') + '</p>'
+      + '<div class="fg-cm-row"><button type="button">' + (first ? T('I understand', 'Je comprends') : T('Close', 'Fermer')) + '</button></div></div>';
+    document.body.appendChild(w);
+    var b = w.querySelector('button');
+    b.onclick = function () { if (first) { try { localStorage.setItem(OK, String(Date.now())); } catch (e) {} } w.remove(); };
+    if (!first) w.addEventListener('click', function (e) { if (e.target === w) w.remove(); });
+    try { b.focus(); } catch (e) {}
+  }
+  /* the DEMO card names the copy, and its line opens the terms again */
+  function line() {
+    var c = document.getElementById('fg-demo-card'); if (!c) return;
+    var l = document.getElementById('fgCmLine');
+    if (!l) { l = document.createElement('p'); l.id = 'fgCmLine'; l.className = 'fg-demo-note'; l.setAttribute('role', 'button'); l.setAttribute('tabindex', '0'); l.style.cursor = 'pointer';
+      l.onclick = function () { card(false); }; l.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card(false); } };
+      var h = c.querySelector('h2'); if (h && h.nextSibling) c.insertBefore(l, h.nextSibling); else c.appendChild(l); }
+    var t = lineText(); if (l.textContent !== t) l.textContent = t;
+  }
+  try { new MutationObserver(line).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
+  function doorOpen() { return !!(document.getElementById('cd-door') || document.getElementById('demo-entry')); }
+  function step() {
+    if (!document.body || !document.getElementById('fg-demo-key') || doorOpen()) return setTimeout(step, 400);
+    if (!accepted()) card(true);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(step, 600); }); else setTimeout(step, 600);
+})();
+</script>

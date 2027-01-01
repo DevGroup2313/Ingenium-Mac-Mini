@@ -73,10 +73,10 @@ for when, tag in (("day", ""), ("night", "-dark")):
                    "192": url(shield_square(192, 0.03, when=when), "PNG", "image/png", optimize=True)}
 touch = url(shield_square(180, 0.1, (255, 255, 255, 255)).convert("RGB"), "PNG", "image/png", optimize=True)
 loadseal = url(shield_square(240), "WEBP", "image/webp", quality=90, method=6)
-# 9.01: the loading page's shield by Night too (the new hall chooses it before anything is painted, when the light is Night)
+# 9.19: the loading page's shield by Night too (the new hall chooses it before anything is painted, when the light is Night)
 loadsealN = url(shield_square(240, when="night"), "WEBP", "image/webp", quality=90, method=6)
 
-# 9.01: the seals the new hall wears (build_master_demo.py, section 1, with no preview of the master seal given): the four struck
+# 9.19: the seals the new hall wears (build_master_demo.py, section 1, with no preview of the master seal given): the four struck
 # seals by Day and by Night, Clavis's astrolabe by Day and by Night, and Phaistos's Phi, from the pictures beside this script
 seals = {}
 for k in ("clavis", "clavisN", "phaistos", "cd", "cdN", "forge", "forgeN", "ingenium", "ingeniumN", "inkwell", "inkwellN"):
@@ -122,10 +122,13 @@ for mark in ("/*@@BUILD@@*/{}", '/*@@LOADSEAL@@*/""', '/*@@LOADSEALN@@*/""', "<t
     if site.count(mark) != 1:
         raise SystemExit("site.html: %r is not found once" % mark)
 # the Offline Project's own build, as its apps and site carry it (The Offline Project 2, 28 December 2026): the library names it so
-HALL_BUILD = "2"
-# v 2 (Ingenium 9.01): the new hall (December 2026: its Author Studio between its markers, Clavis's room, the night shield), its seals
+HALL_BUILD = "18"
+# v 2 (Ingenium 9.19): the new hall (December 2026: its Author Studio between its markers, Clavis's room, the night shield), its seals
 data = {"v": 2, "site": base64.b64encode(gzip.compress(site.encode("utf-8"), 9, mtime=0)).decode("ascii"),
         "icons": icons, "touch": touch, "loadseal": loadseal, "loadsealN": loadsealN, "seals": seals, "devices": devices, "tags": tags,
-        "build": HALL_BUILD}
+        "build": HALL_BUILD,
+        # 9.19: the Offline Project's own Author Studio, Ingenium's copy (studio/), laid into her own copy as its apps lay it in
+        "studio": {"css": open(os.path.join(HERE, "studio", "op_studio.css"), encoding="utf-8").read(),
+                   "js": open(os.path.join(HERE, "studio", "op_studio.js"), encoding="utf-8").read()}}
 json.dump(data, open(OUT, "w", encoding="utf-8"), separators=(",", ":"))
 print("op_make.json:", os.path.getsize(OUT), "bytes;", len(devices), "pictures;", len(site), "characters of the hall")

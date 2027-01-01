@@ -73,6 +73,19 @@
 ]
 ],
 "x": {
+"On a Mac with Apple silicon, Opes now keeps Blender 5.0, 5.1 and 5.2 beside the newest Blender, each as its own copy, got from Blender's own site and checked against its makers' fingerprint. A scene made in one of them opens in the Blender that made it, and each keeps its own folder, settings and add-ons. On your other computers, Opes offers Blender and Blender 4.5 LTS, as before.": "Su un Mac con chip Apple, Opes ora tiene Blender 5.0, 5.1 e 5.2 accanto al Blender più recente, ciascuno come copia a sé, preso dal sito di Blender e controllato con l’impronta dei suoi autori. Una scena fatta con uno di loro si apre nel Blender che l’ha fatta, e ciascuno ha la propria cartella, le proprie impostazioni e le proprie estensioni. Sugli altri tuoi computer, Opes offre Blender e Blender 4.5 LTS, come prima.",
+"A precaution for the Quiet Screen: if it opens before its place has loaded, it now takes the light of the hour as soon as the place is ready, and its panel always offers Day sky under Sky.": "Una precauzione per lo Schermo quieto: se si apre prima che il suo luogo sia caricato, ora prende la luce dell’ora appena il suo luogo è pronto, e il suo pannello offre sempre Cielo di giorno sotto Cielo.",
+"Your app library carries Phaistos 4.06. In Phaistos, the Quiet Screen's sky is now a real photograph of fair-weather clouds, and the Quiet Screen takes the light of the hour as soon as its place is ready. Babylon across the water on Home is refined, and by Night it is a sapphire city. On a Mac with Apple silicon, its Opes keeps Blender 5.0, 5.1 and 5.2 beside the newest Blender, each as its own copy.": "La tua libreria di app include Phaistos 4.06. In Phaistos, il cielo dello Schermo quieto è ora una vera fotografia di nuvole di bel tempo, e lo Schermo quieto prende la luce dell’ora appena il suo luogo è pronto. Babilonia, al di là dell’acqua nella Home, è più rifinita, e di notte è una città di zaffiro. Su un Mac con chip Apple, il suo Opes tiene Blender 5.0, 5.1 e 5.2 accanto al Blender più recente, ciascuno come copia a sé.",
+"Concordia's head now stands before the Roman Forum with the Temple of Concord, made in 3D: by Day under a real sky of fair-weather clouds, by Night under a real moonlit sky, the moon among its clouds. Its movement is now in gold, crisper, and the lines that crossed its face by Night are gone; the words stand on the sky with no shading behind them.": "La testata di Concordia ora si erge davanti al Foro Romano con il tempio della Concordia, fatto in 3D: di giorno sotto un vero cielo di nuvole di bel tempo, di notte sotto un vero cielo di luna, la luna tra le sue nuvole. Il suo movimento ora è d’oro, più nitido, e le linee che di notte attraversavano il suo quadrante sono sparite; le parole stanno sul cielo, senza alcuna ombra dietro.",
+"Web search in Chat and Code is now dependable. A follow-up question is searched together with its subject, so “When was it rebuilt?” finds the temple you asked about before. The pages found are read, so the answer itself reaches the model, not just a line about the page. If DuckDuckGo refuses or its connection drops, it is asked again on both of its pages after a short pause. Wikipedia is searched by your key words, and a note appears only when the search itself failed.": "La ricerca sul web in Chat e Code ora è affidabile. Una domanda di seguito viene cercata insieme al suo argomento, così «Quando fu ricostruito?» trova il tempio di cui avevi chiesto prima. Le pagine trovate vengono lette, così al modello arriva la risposta stessa, non solo una riga sulla pagina. Se DuckDuckGo rifiuta o la connessione cade, viene interpellato di nuovo sulle sue due pagine dopo una breve pausa. Wikipedia viene cercata con le tue parole chiave, e una nota compare solo quando la ricerca stessa non è riuscita.",
+"The Opes key in the top bar, Tools for this page, is taken away. Everything it offered is on the Opes page.": "Il tasto di Opes nella barra in alto, Strumenti per questa pagina, è stato tolto. Tutto ciò che offriva si trova nella pagina di Opes.",
+"Mentes's head now stands before Alexandria, made in 3D: the Library on its quay and the Pharos across the harbour, by Day under a real photographed sky and by Night under the moon. Its turret is now in gold.": "La testata di Mentes ora si erge davanti ad Alessandria, fatta in 3D: la Biblioteca sul suo molo e il Faro dall’altra parte del porto, di giorno sotto un vero cielo fotografato e di notte sotto la luna. La sua torretta ora è d’oro.",
+"Concordia by Night: its moon is now a crisp full moon, made from NASA's photographic map of the Moon, in place of the blurred one.": "Concordia di notte: la sua luna ora è una luna piena nitida, fatta dalla mappa fotografica della Luna della NASA, al posto di quella sfocata.",
+"Blender 5.0, kept as its own copy beside the newest Blender, so a scene made in 5.0 opens in the Blender that made it. It keeps its own folder, its own settings and its own add-ons, so no two Blenders mix.": "Blender 5.0, tenuto come copia a sé accanto al Blender più recente, così una scena fatta con la 5.0 si apre nel Blender che l’ha fatta. Ha la propria cartella, le proprie impostazioni e le proprie estensioni, così due Blender non si mescolano mai.",
+"Blender 5.1, kept as its own copy beside the newest Blender, so a scene made in 5.1 opens in the Blender that made it. It keeps its own folder, its own settings and its own add-ons, so no two Blenders mix.": "Blender 5.1, tenuto come copia a sé accanto al Blender più recente, così una scena fatta con la 5.1 si apre nel Blender che l’ha fatta. Ha la propria cartella, le proprie impostazioni e le proprie estensioni, così due Blender non si mescolano mai.",
+"Blender 5.2, kept as its own copy beside the newest Blender, so a scene made in 5.2 opens in the Blender that made it. It keeps its own folder, its own settings and its own add-ons, so no two Blenders mix.": "Blender 5.2, tenuto come copia a sé accanto al Blender più recente, così una scena fatta con la 5.2 si apre nel Blender che l’ha fatta. Ha la propria cartella, le proprie impostazioni e le proprie estensioni, così due Blender non si mescolano mai.",
+"Opes keeps this Blender on a Mac with Apple silicon only. On your other computers, Opes offers Blender and Blender 4.5 LTS.": "Opes tiene questo Blender solo su un Mac con chip Apple. Sugli altri tuoi computer, Opes offre Blender e Blender 4.5 LTS.",
+"Each of your computers keeps its own copy: open the app there and press Get it.": "Ciascuno dei tuoi computer tiene la propria copia: apri l’app su quel computer e premi Prendilo.",
 "In this list, the line of 8.71 on the translations no longer ends by saying that a native speaker has not yet read them. The language list has not said so since 8.80.": "In questo elenco, la riga della 8.71 sulle traduzioni non termina più dicendo che nessun madrelingua le ha ancora lette. L’elenco delle lingue non lo dice più dalla 8.80.",
 "More of this list now reads in your language: its lines from 7.94 back to 7.87, in French, Haitian Creole, Spanish, Portuguese, Italian, Dutch and German.": "Più parti di questo elenco si leggono ora nella tua lingua: le sue righe dalla 7.94 alla 7.87, in francese, creolo haitiano, spagnolo, portoghese, italiano, olandese e tedesco.",
 "Your app library carries Phaistos 3.79. More of its list of changes reads in your language, its line of 3.65 on the translations no longer says that a native speaker has not yet read them, in Spanish two of its lines now say \"y Phaistos\" where they said \"e Phaistos\", and in German its line of 3.41 on getting Blender no longer reads in English.": "La tua libreria di app include Phaistos 3.79. Più parti del suo elenco delle modifiche si leggono nella tua lingua, la sua riga della 3.65 sulle traduzioni non dice più che nessun madrelingua le ha ancora lette, in spagnolo due delle sue righe ora dicono «y Phaistos» dove dicevano «e Phaistos», e in tedesco la sua riga della 3.41 su come scaricare Blender non si legge più in inglese.",
@@ -6557,7 +6570,1169 @@
 "The language list now offers English (UK) and English (US). In English (US), Ingenium's own words take American spelling (“color”, “center”, “organize”), a date puts the month first (“December 28, 2026”), and a few words change, such as “period” for “full stop”. On a device set to English, Ingenium still opens in English (UK) until you choose another language. What you write, a model's reply and your files keep their own spelling.": "L’elenco delle lingue offre ora English (UK) ed English (US). In English (US) le parole di Ingenium seguono l’ortografia statunitense («color», «center», «organize»), una data inizia dal mese («December 28, 2026») e alcune parole cambiano, come «period» al posto di «full stop». Su un dispositivo in inglese, Ingenium si apre ancora in English (UK) finché non scegli un’altra lingua. Ciò che scrivi, la risposta di un modello e i tuoi file mantengono la loro ortografia.",
 "Your plan in Vocatio now keeps its details on your own device, and Ingenium's code carries none of them. Open your plan file once on each device to bring it in; your lean and your ticks in Goals and plan stay as they were.": "Il tuo piano in Vocatio ora tiene i suoi dettagli sul tuo dispositivo, e il codice di Ingenium non ne contiene nessuno. Apri il tuo file del piano una volta su ogni dispositivo per portarlo dentro; la tua preferenza e le tue spunte in Obiettivi e piano restano come erano.",
 "Vocatio, Your counsellor, Where you could go: your plan, with the days left to its deadline, its two ways side by side, its weeks as steps that are also a goal in Goals and plan, and where each fact came from.": "Vocatio, Il tuo consigliere, Dove potresti arrivare: il tuo piano, con i giorni che mancano alla scadenza, le sue due vie fianco a fianco, le sue settimane come passi che sono anche un obiettivo in Obiettivi e piano, e da dove viene ogni dato.",
-"Your app library carries Clavis 215, whose bookcase keeps its books as they were, without the candle light that followed the pointer by night, and Phaistos 3.94, whose language list offers English (UK) and English (US).": "La tua libreria di app include Clavis 215, il cui scaffale conserva i suoi libri com’erano, senza la luce di candela che seguiva il puntatore di notte, e Phaistos 3.94, il cui elenco delle lingue offre English (UK) e English (US)."
+"Your app library carries Clavis 215, whose bookcase keeps its books as they were, without the candle light that followed the pointer by night, and Phaistos 3.94, whose language list offers English (UK) and English (US).": "La tua libreria di app include Clavis 215, il cui scaffale conserva i suoi libri com’erano, senza la luce di candela che seguiva il puntatore di notte, e Phaistos 3.94, il cui elenco delle lingue offre English (UK) e English (US).",
+"Português (Portuguese)": "Português (portoghese)",
+"Italiano (Italian)": "Italiano",
+"Nederlands (Dutch)": "Nederlands (olandese)",
+"Deutsch (German)": "Deutsch (tedesco)",
+"Bring in a GitHub repository": "Porta un repository GitHub",
+"Its README joins the folder's files and goes with every conversation in it; its text files and its issues, with their comments, are kept in the folder for you to show or use. This uses the internet, on your press only.": "Il suo README si unisce ai file della cartella e accompagna ogni conversazione al suo interno; i suoi file di testo e le sue issue, con i loro commenti, sono conservati nella cartella perché tu li mostri o li usi. Questo usa internet, solo quando premi.",
+"The repository's link": "Il link del repository",
+"Into the folder": "Nella cartella",
+"A new folder, named after the repository": "Una nuova cartella, con il nome del repository",
+"A public repository needs nothing more. A private one needs a token: the one Add from GitHub keeps on this device (there is one).": "Un repository pubblico non ha bisogno di altro. Uno privato ha bisogno di un token: quello che Aggiungi da GitHub conserva su questo dispositivo (ce n’è uno).",
+"A public repository needs nothing more. A private one needs a token: the one Add from GitHub keeps on this device (none yet).": "Un repository pubblico non ha bisogno di altro. Uno privato ha bisogno di un token: quello che Aggiungi da GitHub conserva su questo dispositivo (ancora nessuno).",
+"That is not a repository's link. It looks like https://github.com/owner/repository.": "Questo non è il link di un repository. È fatto così: https://github.com/owner/repository.",
+"That is not a repository's link.": "Questo non è il link di un repository.",
+"A repository is already being read.": "Si sta già leggendo un repository.",
+"The folder could not be made.": "Non è stato possibile creare la cartella.",
+"GitHub did not accept the token kept on this device. Replace it in Chat, the + key, Add from GitHub.": "GitHub non ha accettato il token conservato su questo dispositivo. Sostituiscilo in Chat, il pulsante +, Aggiungi da GitHub.",
+"GitHub's limit of requests without a token is reached for this hour. A token (Chat, the + key, Add from GitHub) raises the limit.": "Il limite di richieste di GitHub senza token è stato raggiunto per quest’ora. Un token (Chat, il pulsante +, Aggiungi da GitHub) alza il limite.",
+"GitHub could not be reached. Check the connection and try again.": "Non è stato possibile raggiungere GitHub. Controlla la connessione e riprova.",
+"Stopped. Nothing was changed in the folder.": "Fermato. Nella cartella non è cambiato nulla.",
+"GitHub answered with an error.": "GitHub ha risposto con un errore.",
+"Reading its list of files…": "Lettura del suo elenco di file…",
+"Reading its README…": "Lettura del suo README…",
+"Reading its issues…": "Lettura delle sue issue…",
+"Reading the comments…": "Lettura dei commenti…",
+"Take it out": "Toglilo",
+"Bring one into this folder: its README goes with every conversation here, and its files and issues are kept here for you to show or use.": "Portane uno in questa cartella: il suo README accompagna ogni conversazione qui, e i suoi file e le sue issue sono conservati qui perché tu li mostri o li usi.",
+"Open on GitHub": "Apri su GitHub",
+"Remove from this folder": "Togli da questa cartella",
+"Reads the README, the files and the issues again": "Rilegge il README, i file e le issue",
+"The repository's parts": "Le parti del repository",
+"This repository has no README.": "Questo repository non ha un README.",
+"Find a file": "Trova un file",
+"(this file is no longer on this device: bring the repository up to date)": "(questo file non è più su questo dispositivo: aggiorna il repository)",
+"This file is no longer on this device: bring the repository up to date.": "Questo file non è più su questo dispositivo: aggiorna il repository.",
+"Use in a conversation": "Usa in una conversazione",
+"Starts a conversation in this folder with this file": "Avvia una conversazione in questa cartella con questo file",
+"No file has these letters in its name.": "Nessun file ha queste lettere nel nome.",
+"No text file was kept.": "Non è stato conservato nessun file di testo.",
+"Which issues": "Quali issue",
+"Every issue": "Tutte le issue",
+"(this issue is no longer on this device)": "(questa issue non è più su questo dispositivo)",
+"This issue is no longer on this device: bring the repository up to date.": "Questa issue non è più su questo dispositivo: aggiorna il repository.",
+"Starts a conversation in this folder with this issue and its comments": "Avvia una conversazione in questa cartella con questa issue e i suoi commenti",
+"None of these.": "Nessuna issue di questo tipo.",
+"This repository has no issues.": "Questo repository non ha issue.",
+"Teach me as I go": "Insegnami strada facendo",
+"Go to anything": "Vai ovunque",
+"Go to anything (/ or Ctrl K)": "Vai ovunque (/ o Ctrl K)",
+"Map": "Mappa",
+"The whole of Fabrica, as a map (M)": "Tutta Fabrica, come una mappa (M)",
+"Keys": "Scorciatoie",
+"Keys (?)": "Scorciatoie (?)",
+"Your app": "La tua app",
+"Parts of Fabrica learned": "Parti di Fabrica imparate",
+"Next: Keep a version of your change": "Poi: conserva una versione della tua modifica",
+"Next: Test this version": "Poi: prova questa versione",
+"Next: Look at what the test found": "Poi: guarda cosa ha trovato la prova",
+"Next: Ship it to your devices": "Poi: consegnala sui tuoi dispositivi",
+"Next: All caught up": "Poi: tutto in pari",
+"Fabrica's five checks read the page, its files, its errors, its self-test and its build number, before it ships.": "I cinque controlli di Fabrica leggono la pagina, i suoi file, i suoi errori, il suo autotest e il suo numero di build, prima che l’app venga consegnata.",
+"One of the five checks did not pass: each says what it found and how to fix it.": "Uno dei cinque controlli non è passato: ognuno dice cosa ha trovato e come correggerlo.",
+"Make the app for each of your devices from this tested version.": "Crea l’app per ognuno dei tuoi dispositivi da questa versione provata.",
+"Every change is kept, tested and shipped. Plans holds your issues and ideas when you want something next.": "Ogni modifica è conservata, provata e consegnata. Piani tiene le tue issue e le tue idee per quando vuoi qualcosa di nuovo.",
+"Test it": "Provala",
+"Open Test": "Apri Prova",
+"Open Ship": "Apri Consegna",
+"Open Plans": "Apri Piani",
+"the last test found something to look at": "l’ultima prova ha trovato qualcosa da guardare",
+"On GitHub: the Code tab and your uncommitted changes": "Su GitHub: la scheda Code e le tue modifiche non ancora registrate",
+"On GitHub: Commits, Compare and Releases": "Su GitHub: Commits, Compare e Releases",
+"On GitHub: Branches, Issues, Pull requests, Projects and the Wiki": "Su GitHub: Branches, Issues, Pull requests, Projects e la Wiki",
+"On GitHub: Actions": "Su GitHub: Actions",
+"On GitHub: Checks, Insights and Settings": "Su GitHub: Checks, Insights e Settings",
+"✓ learned": "✓ imparato",
+"new to you": "nuovo per te",
+"What it is": "Che cos’è",
+"Show me where": "Mostrami dove",
+"A room, a part, an issue, an app, or something to do": "Una stanza, una parte, una issue, un’app o qualcosa da fare",
+"Places": "Luoghi",
+"Do": "Fai",
+"In this app": "In questa app",
+"Keep a version": "Conserva una versione",
+"Make a point you can come back to": "Crea un punto a cui tornare",
+"Fabrica's five checks": "I cinque controlli di Fabrica",
+"A new issue": "Una nuova issue",
+"Something to fix or add": "Qualcosa da correggere o aggiungere",
+"Compare two versions": "Confronta due versioni",
+"Any two side by side": "Due qualsiasi, fianco a fianco",
+"Run a workflow": "Esegui un flusso di lavoro",
+"On this computer or one of yours": "Su questo computer o su uno dei tuoi",
+"Add a machine": "Aggiungi una macchina",
+"Pair another of your computers": "Abbina un altro dei tuoi computer",
+"Every app kept here": "Ogni app conservata qui",
+"An issue": "Una issue",
+"A pull request": "Una pull request",
+"Open this app": "Apri questa app",
+"Nothing by that name": "Niente con quel nome",
+"Now › Changes": "Ora › Modifiche",
+"Now › Files": "Ora › File",
+"Now › Code": "Ora › Codice",
+"Story › History": "Storia › Cronologia",
+"Story › Compare": "Storia › Confronta",
+"Story › Releases": "Storia › Versioni",
+"Plans › Ideas": "Piani › Idee",
+"Plans › Issues": "Piani › Issue",
+"Plans › Pull requests": "Piani › Pull request",
+"Plans › Projects": "Piani › Progetti",
+"Plans › Wiki": "Piani › Wiki",
+"Runs › Runs": "Esecuzioni › Esecuzioni",
+"Runs › Workflows": "Esecuzioni › Flussi di lavoro",
+"Runs › Machines": "Esecuzioni › Macchine",
+"Care › Checks": "Cura › Controlli",
+"Care › Overview": "Cura › Panoramica",
+"Care › Settings": "Cura › Impostazioni",
+"Test and ship › Test": "Prova e consegna › Prova",
+"Test and ship › Ship": "Prova e consegna › Consegna",
+"Test and ship › Copies": "Prova e consegna › Copie",
+"Test and ship › Ingenium": "Prova e consegna › Ingenium",
+"Plans › Issues · open": "Piani › Issue · aperta",
+"Plans › Issues · closed": "Piani › Issue · chiusa",
+"Plans › Pull requests · open": "Piani › Pull request · aperta",
+"Plans › Pull requests · merged": "Piani › Pull request · unita",
+"Plans › Pull requests · closed": "Piani › Pull request · chiusa",
+"The map of Fabrica": "La mappa di Fabrica",
+"The panel on the right": "Il pannello a destra",
+"Keys in Fabrica": "Scorciatoie in Fabrica",
+"The map": "La mappa",
+"These keys": "Queste scorciatoie",
+"G then N": "G e poi N",
+"G then S": "G e poi S",
+"G then P": "G e poi P",
+"G then R": "G e poi R",
+"G then C": "G e poi C",
+"The newest version": "La versione più recente",
+"no version kept yet": "nessuna versione conservata per ora",
+"no version kept yet.": "nessuna versione conservata per ora.",
+"an older version": "una versione più vecchia",
+"the newest on main": "la più recente su main",
+"the newest on master": "la più recente su master",
+"press a version": "premi una versione",
+"1 kept here": "1 conservata qui",
+"Kept, not tested": "Conservata, non provata",
+"you are here": "sei qui",
+"Save the whole history (git bundle)": "Salva tutta la cronologia (git bundle)",
+"The app's logo. Press it for fun.": "Il logo dell’app. Premilo per divertimento.",
+"Press me": "Premimi",
+"GitHub: Your uncommitted changes (in your working copy)": "GitHub: Le tue modifiche non registrate, uncommitted changes (nella tua copia di lavoro)",
+"GitHub: Your uncommitted changes (in your working copy) · What you changed since the version you kept last, file by file, before you keep it.": "GitHub: Le tue modifiche non registrate, uncommitted changes (nella tua copia di lavoro) · Ciò che hai cambiato dall’ultima versione conservata, file per file, prima di conservarla.",
+"Every file of the app, folder by folder, at the version shown.": "Ogni file dell’app, cartella per cartella, nella versione mostrata.",
+"An app is a set of files; here you see them all, as they were at any version.": "Un’app è un insieme di file; qui li vedi tutti, come erano in qualsiasi versione.",
+"The Code tab: the repository's files": "La scheda Code: i file del repository",
+"GitHub: The Code tab: the repository's files": "GitHub: La scheda Code: i file del repository",
+"GitHub: The Code tab: the repository's files · Every file of the app, folder by folder, at the version shown.": "GitHub: La scheda Code: i file del repository · Ogni file dell’app, cartella per cartella, nella versione mostrata.",
+"A file's text with its line numbers, who last changed each line and when, and a search.": "Il testo di un file con i numeri di riga, chi ha cambiato ogni riga per ultimo e quando, e una ricerca.",
+"When a line misbehaves, you see the version that wrote it, and why.": "Quando una riga non funziona, vedi la versione che l’ha scritta, e perché.",
+"Code, and Blame": "Code, e Blame",
+"GitHub: Code, and Blame": "GitHub: Code, e Blame",
+"GitHub: Code, and Blame · A file's text with its line numbers, who last changed each line and when, and a search.": "GitHub: Code, e Blame · Il testo di un file con i numeri di riga, chi ha cambiato ogni riga per ultimo e quando, e una ricerca.",
+"Every version you kept, newest first, each with what it changed and why.": "Ogni versione che hai conservato, la più recente per prima, ognuna con ciò che ha cambiato e perché.",
+"Nothing kept is ever lost: any version can be read, compared or opened as the app was then.": "Niente di ciò che è conservato va perso: ogni versione si può leggere, confrontare o aprire com’era l’app allora.",
+"GitHub: Commits": "GitHub: Commits",
+"GitHub: Commits · Every version you kept, newest first, each with what it changed and why.": "GitHub: Commits · Ogni versione che hai conservato, la più recente per prima, ognuna con ciò che ha cambiato e perché.",
+"Any two versions side by side: what was added and what was taken out.": "Due versioni qualsiasi, fianco a fianco: cosa è stato aggiunto e cosa è stato tolto.",
+"Before a release, you see exactly what changed since the last one.": "Prima di una versione pubblicata, vedi esattamente cosa è cambiato dall’ultima.",
+"GitHub: Compare": "GitHub: Compare",
+"GitHub: Compare · Any two versions side by side: what was added and what was taken out.": "GitHub: Compare · Due versioni qualsiasi, fianco a fianco: cosa è stato aggiunto e cosa è stato tolto.",
+"A version named for others, with everything made from it: an app for each device, and the kits to build them.": "Una versione con un nome per gli altri, con tutto ciò che se ne ricava: un’app per ogni dispositivo e i kit per costruirle.",
+"A release is what you hand over: one version, ready for every device.": "Una versione pubblicata è ciò che consegni: una versione, pronta per ogni dispositivo.",
+"Releases, and their assets": "Releases, e i loro assets (file allegati)",
+"GitHub: Releases, and their assets": "GitHub: Releases, e i loro assets (file allegati)",
+"GitHub: Releases, and their assets · A version named for others, with everything made from it: an app for each device, and the kits to build them.": "GitHub: Releases, e i loro assets (file allegati) · Una versione con un nome per gli altri, con tutto ciò che se ne ricava: un’app per ogni dispositivo e i kit per costruirle.",
+"Work tried on the side, apart from the main line, so the main line stays sound.": "Lavoro provato a parte, fuori dalla linea principale, perché la linea principale resti solida.",
+"You can try anything without risk; an idea joins the main line only when it is ready.": "Puoi provare qualsiasi cosa senza rischi; un’idea entra nella linea principale solo quando è pronta.",
+"GitHub: Branches": "GitHub: Branches",
+"GitHub: Branches · Work tried on the side, apart from the main line, so the main line stays sound.": "GitHub: Branches · Lavoro provato a parte, fuori dalla linea principale, perché la linea principale resti solida.",
+"Things to fix or to add, each with its conversation, people, labels, milestone and date.": "Cose da correggere o da aggiungere, ognuna con la sua conversazione, persone, etichette, traguardo e data.",
+"Every task is written down where the work is, and closed by the version that does it.": "Ogni compito è annotato dove si lavora, e chiuso dalla versione che lo svolge.",
+"GitHub: Issues": "GitHub: Issues",
+"GitHub: Issues · Things to fix or to add, each with its conversation, people, labels, milestone and date.": "GitHub: Issues · Cose da correggere o da aggiungere, ognuna con la sua conversazione, persone, etichette, traguardo e data.",
+"An idea asking to join the main line: its versions, its changes and its review.": "Un’idea che chiede di entrare nella linea principale: le sue versioni, le sue modifiche e la sua revisione.",
+"A second look before anything reaches the main line: by you, or by your own model.": "Un secondo sguardo prima che qualcosa arrivi alla linea principale: il tuo, o quello del tuo modello.",
+"GitHub: Pull requests": "GitHub: Pull requests",
+"GitHub: Pull requests · An idea asking to join the main line: its versions, its changes and its review.": "GitHub: Pull requests · Un’idea che chiede di entrare nella linea principale: le sue versioni, le sue modifiche e la sua revisione.",
+"A board of the work: to do, in progress, done.": "Una bacheca del lavoro: da fare, in corso, fatto.",
+"You see the whole of the work at once, and what comes next.": "Vedi tutto il lavoro in una volta, e cosa viene dopo.",
+"GitHub: Projects": "GitHub: Projects",
+"GitHub: Projects · A board of the work: to do, in progress, done.": "GitHub: Projects · Una bacheca del lavoro: da fare, in corso, fatto.",
+"The app's notes and guides, each page with its own history.": "Le note e le guide dell’app, ogni pagina con la propria cronologia.",
+"What you learn while building stays with the app.": "Ciò che impari costruendo resta con l’app.",
+"GitHub: Wiki": "GitHub: Wiki",
+"GitHub: Wiki · The app's notes and guides, each page with its own history.": "GitHub: Wiki · Le note e le guide dell’app, ogni pagina con la propria cronologia.",
+"Fabrica's checks on every version, and Safety: no secret left in the code, the parts used and their licences.": "I controlli di Fabrica su ogni versione, e la Sicurezza: nessun segreto lasciato nel codice, le parti usate e le loro licenze.",
+"A fault is found when it is made, not when the app is in someone's hands.": "Un errore si trova quando nasce, non quando l’app è già nelle mani di qualcuno.",
+"Checks, code scanning and secret scanning": "Checks, code scanning e secret scanning",
+"GitHub: Checks, code scanning and secret scanning": "GitHub: Checks, code scanning e secret scanning",
+"GitHub: Checks, code scanning and secret scanning · Fabrica's checks on every version, and Safety: no secret left in the code, the parts used and their licences.": "GitHub: Checks, code scanning e secret scanning · I controlli di Fabrica su ogni versione, e la Sicurezza: nessun segreto lasciato nel codice, le parti usate e le loro licenze.",
+"The app's activity: versions kept, ideas, issues and releases over time.": "L’attività dell’app: versioni conservate, idee, issue e versioni pubblicate nel tempo.",
+"You see how the work is going, across weeks.": "Vedi come procede il lavoro, settimana dopo settimana.",
+"GitHub: Insights": "GitHub: Insights",
+"GitHub: Insights · The app's activity: versions kept, ideas, issues and releases over time.": "GitHub: Insights · L’attività dell’app: versioni conservate, idee, issue e versioni pubblicate nel tempo.",
+"The app's description, its labels, and the rules before the main line.": "La descrizione dell’app, le sue etichette e le regole prima della linea principale.",
+"Rules keep the main line sound: a review, or every check passed, before anything joins it.": "Le regole tengono solida la linea principale: una revisione, o tutti i controlli superati, prima che qualcosa vi entri.",
+"Settings, and branch protection rules": "Settings, e le branch protection rules (regole di protezione del branch)",
+"GitHub: Settings, and branch protection rules": "GitHub: Settings, e le branch protection rules (regole di protezione del branch)",
+"GitHub: Settings, and branch protection rules · The app's description, its labels, and the rules before the main line.": "GitHub: Settings, e le branch protection rules (regole di protezione del branch) · La descrizione dell’app, le sue etichette e le regole prima della linea principale.",
+"Each time a workflow ran: on which machine, every job and step, its whole log, and the files it made.": "Ogni volta che un flusso di lavoro è stato eseguito: su quale macchina, ogni job e passaggio, il suo registro completo e i file che ha prodotto.",
+"Building and testing happen the same way each time, by themselves, and nothing of it is forgotten.": "Costruire e provare avvengono allo stesso modo ogni volta, da soli, e niente viene dimenticato.",
+"Actions: workflow runs": "Actions: i workflow runs (esecuzioni)",
+"GitHub: Actions: workflow runs": "GitHub: Actions: i workflow runs (esecuzioni)",
+"GitHub: Actions: workflow runs · Each time a workflow ran: on which machine, every job and step, its whole log, and the files it made.": "GitHub: Actions: i workflow runs (esecuzioni) · Ogni volta che un flusso di lavoro è stato eseguito: su quale macchina, ogni job e passaggio, il suo registro completo e i file che ha prodotto.",
+"Recipes of steps a machine follows when something happens: a new version, a release tag, a time of day, or your press.": "Ricette di passaggi che una macchina segue quando succede qualcosa: una nuova versione, un’etichetta di versione pubblicata, un’ora del giorno o la tua pressione.",
+"The same file runs here, on this computer, and on GitHub's machines, as written.": "Lo stesso file viene eseguito qui, su questo computer, e sulle macchine di GitHub, così come è scritto.",
+"Actions: workflows": "Actions: i workflows (flussi di lavoro)",
+"GitHub: Actions: workflows": "GitHub: Actions: i workflows (flussi di lavoro)",
+"GitHub: Actions: workflows · Recipes of steps a machine follows when something happens: a new version, a release tag, a time of day, or your press.": "GitHub: Actions: i workflows (flussi di lavoro) · Ricette di passaggi che una macchina segue quando succede qualcosa: una nuova versione, un’etichetta di versione pubblicata, un’ora del giorno o la tua pressione.",
+"The computers that run your workflows, and the tools each one has.": "I computer che eseguono i tuoi flussi di lavoro, e gli strumenti di ciascuno.",
+"Your own computers build and test for you, with every log kept, and no minutes counted.": "I tuoi computer costruiscono e provano per te, con ogni registro conservato e nessun minuto contato.",
+"Runners: self-hosted, and GitHub-hosted": "Runners: self-hosted (i tuoi) e GitHub-hosted (quelli di GitHub)",
+"GitHub: Runners: self-hosted, and GitHub-hosted": "GitHub: Runners: self-hosted (i tuoi) e GitHub-hosted (quelli di GitHub)",
+"GitHub: Runners: self-hosted, and GitHub-hosted · The computers that run your workflows, and the tools each one has.": "GitHub: Runners: self-hosted (i tuoi) e GitHub-hosted (quelli di GitHub) · I computer che eseguono i tuoi flussi di lavoro, e gli strumenti di ciascuno.",
+"Learning mode": "Modalità apprendimento",
+"Learning mode: on": "Modalità apprendimento: attiva",
+"Learning mode: point at any key in Fabrica to see its names on GitHub and in git.": "Modalità apprendimento: punta un tasto qualsiasi di Fabrica per vedere i suoi nomi su GitHub e in git.",
+"This room's work is in the list below it.": "Il lavoro di questa stanza è nell’elenco qui sotto.",
+"Fabrica's words, GitHub's and git's": "Le parole di Fabrica, quelle di GitHub e quelle di git",
+"Fabrica's words are plain on purpose; this is what each is called on GitHub and in git, so you can read either.": "Le parole di Fabrica sono semplici apposta; ecco come si chiama ciascuna su GitHub e in git, così puoi leggere l’uno o l’altro.",
+"git, and what it means": "git, e cosa significa",
+"A version": "Una versione",
+"An idea": "Un’idea",
+"The main idea": "L’idea principale",
+"A release": "Una versione pubblicata",
+"A package": "Un pacchetto",
+"A run": "Un’esecuzione",
+"A workflow": "Un flusso di lavoro",
+"A machine": "Una macchina",
+"What a run made": "Ciò che un’esecuzione ha prodotto",
+"Put back": "Rimetti",
+"A copy to work apart": "Una copia per lavorare a parte",
+"The rules before main": "Le regole prima di main",
+"Safety": "Sicurezza",
+"GitHub: the Code tab and your uncommitted changes": "GitHub: la scheda Code e le tue modifiche non registrate",
+"GitHub: Commits, Compare and Releases": "GitHub: Commits, Compare e Releases",
+"GitHub: Branches, Issues, Pull requests, Projects and the Wiki": "GitHub: Branches, Issues, Pull requests, Projects e la Wiki",
+"GitHub: Actions": "GitHub: Actions",
+"GitHub: Checks, Insights and Settings": "GitHub: Checks, Insights e Settings",
+"GitHub: status checks · Fabrica's own, on this device": "GitHub: status checks · quelli di Fabrica, su questo dispositivo",
+"GitHub: a release's assets · an app for each device": "GitHub: gli assets di una release · un’app per ogni dispositivo",
+"git: clone, bundle · GitHub: download, fork": "git: clone, bundle · GitHub: download, fork",
+"GitHub: Copilot · here your own model, offline": "GitHub: Copilot · qui, il tuo modello, offline",
+"GitHub: Run workflow (workflow_dispatch)": "GitHub: Run workflow (workflow_dispatch)",
+"GitHub: Re-run failed jobs": "GitHub: Re-run failed jobs",
+"GitHub: Re-run all jobs": "GitHub: Re-run all jobs",
+"your own model reads the log": "il tuo modello legge il registro",
+"copies the app into Applications": "copia l’app in Applicazioni",
+"opens its installer: for everyone on this PC or just for you": "apre il suo programma di installazione: per tutti su questo PC o solo per te",
+"a release's assets, made here": "gli assets di una release, fatti qui",
+"GitHub: New workflow": "GitHub: New workflow",
+"GitHub: Cancel workflow": "GitHub: Cancel workflow",
+"GitHub: Delete workflow run": "GitHub: Delete workflow run",
+"GitHub: View workflow file": "GitHub: View workflow file",
+"GitHub: upload a release asset": "GitHub: upload a release asset (caricare un asset)",
+"Open or closed": "Aperte o chiuse",
+"Search the issues": "Cerca nelle issue",
+"Search: words, label:bug, #3": "Cerca: parole, label:bug, #3",
+"New issue": "Nuova issue",
+"Show one label only": "Mostra una sola etichetta",
+"Nothing open": "Niente di aperto",
+"Every issue is closed.": "Tutte le issue sono chiuse.",
+"No closed issue yet.": "Ancora nessuna issue chiusa.",
+"No open issue matches.": "Nessuna issue aperta corrisponde.",
+"No closed issue matches.": "Nessuna issue chiusa corrisponde.",
+"No labels yet: make some in Settings.": "Ancora nessuna etichetta: creane qualcuna in Impostazioni.",
+"Something does not work": "Qualcosa non funziona",
+"Something new, or something better": "Qualcosa di nuovo, o di migliore",
+"The guide, the notes, the README": "La guida, le note, il README",
+"Something to find out": "Qualcosa da scoprire",
+"A thought to try one day": "Un pensiero da provare un giorno",
+"Its title": "Il titolo",
+"What is it, in a few words?": "Che cos’è, in poche parole?",
+"What happened, or what you would like": "Cosa è successo, o cosa vorresti",
+"Its labels": "Le etichette",
+"Open the issue": "Apri l’issue",
+"A title first: what is it, in a few words?": "Prima un titolo: che cos’è, in poche parole?",
+"A few words first.": "Prima qualche parola.",
+"All issues": "Tutte le issue",
+"‹ All issues": "‹ Tutte le issue",
+"Edit the title": "Modifica il titolo",
+"Labels": "Etichette",
+"People": "Persone",
+"People:": "Persone:",
+"No one": "Nessuno",
+"Milestone": "Traguardo",
+"Milestone:": "Traguardo:",
+"No milestone": "Nessun traguardo",
+"opened it": "l’ha aperta",
+"wrote": "ha scritto",
+"approved these changes": "ha approvato queste modifiche",
+"asked for changes": "ha chiesto modifiche",
+"No words given.": "Nessun testo.",
+"Write or preview": "Scrivi o anteprima",
+"A comment": "Un commento",
+"Write here. Markdown works: **bold**, _italic_, `code`, lists, links, tables, and #3 to point at an issue.": "Scrivi qui. Il Markdown funziona: **grassetto**, _corsivo_, `codice`, elenchi, link, tabelle, e #3 per indicare una issue.",
+"Nothing to preview yet.": "Ancora niente da mostrare in anteprima.",
+"Reopen": "Riapri",
+"Reopened": "Riaperta",
+"Comment": "Commenta",
+"Close the issue": "Chiudi l’issue",
+"Close with comment": "Chiudi con il commento",
+"Delete this issue": "Elimina questa issue",
+"Delete it": "Elimina",
+"Its words, comments and labels go. Its number is not given again.": "Spariscono il testo, i commenti e le etichette. Il suo numero non viene riassegnato.",
+"Press a label to give it, or to take it away.": "Premi un’etichetta per darla, o per toglierla.",
+"Mentioned in": "Menzionata in",
+"0 comments": "0 commenti",
+"1 comment": "1 commento",
+"Give it to": "Assegnala a",
+"Someone else…": "Qualcun altro…",
+"Their name, as you would call them. It is kept with this repository, on this computer.": "Il nome, come lo diresti. È conservato con questo repository, su questo computer.",
+"Their name": "Il nome",
+"Give it to them": "Assegna",
+"A name, and the day it is due if it has one. Its issues and pull requests are counted as they close.": "Un nome, e il giorno di scadenza se ce l’ha. Le sue issue e pull request vengono contate man mano che si chiudono.",
+"Due (if it has a day)": "Scadenza (se ce l’ha)",
+"The milestone's name": "Il nome del traguardo",
+"The day it is due": "Il giorno di scadenza",
+"Opened again": "Riaperta",
+"Viewed": "Visto",
+"Viewed: fold this file away until it changes again": "Visto: ripiega questo file finché non cambia di nuovo",
+"Marked as viewed: it folds away until it changes again.": "Segnato come visto: si ripiega finché non cambia di nuovo.",
+"Not viewed yet.": "Non ancora visto.",
+"A reply": "Una risposta",
+"Resolved: the thread folds away, kept with the pull request.": "Risolto: la discussione si ripiega, conservata con la pull request.",
+"Open again.": "Riaperto.",
+"(as it was)": "(com’era)",
+"The template": "Il modello",
+"Start from a template": "Parti da un modello",
+"Its words take the place of what you wrote.": "Il suo testo prende il posto di ciò che hai scritto.",
+"Use the template": "Usa il modello",
+"Keep what I wrote": "Tieni ciò che ho scritto",
+"Search the pull requests": "Cerca nelle pull request",
+"New pull request": "Nuova pull request",
+"No pull requests yet": "Ancora nessuna pull request",
+"A pull request asks to bring one idea into another: its versions, its files changed line by line, and what you think of them, in one place. When it is right, merge it.": "Una pull request chiede di portare un’idea in un’altra: le sue versioni, i file modificati riga per riga e cosa ne pensi, in un unico posto. Quando va bene, uniscila.",
+"No pull request matches.": "Nessuna pull request corrisponde.",
+"Every pull request is merged or closed.": "Tutte le pull request sono unite o chiuse.",
+"None is merged or closed yet.": "Nessuna è ancora unita o chiusa.",
+"Changes asked for": "Modifiche richieste",
+"Changes asked for.": "Modifiche richieste.",
+"All pull requests": "Tutte le pull request",
+"‹ All pull requests": "‹ Tutte le pull request",
+"A pull request needs two ideas": "Una pull request ha bisogno di due idee",
+"Go to Ideas": "Vai a Idee",
+"Looking for an idea with something to bring in…": "Cerco un’idea con qualcosa da portare…",
+"The idea to bring in": "L’idea da portare",
+"The idea it goes into": "L’idea in cui va",
+"Choose two different ideas.": "Scegli due idee diverse.",
+"Looking at both ideas…": "Guardo le due idee…",
+"These two ideas share no version, so one cannot be brought into the other.": "Queste due idee non hanno versioni in comune, quindi una non può essere portata nell’altra.",
+"What it does, and why": "Cosa fa, e perché",
+"What it changes, and why. “Fixes #3” here closes issue 3 when it is merged.": "Cosa cambia, e perché. «Fixes #3» qui chiude l’issue 3 quando viene unita.",
+"Open the pull request": "Apri la pull request",
+"Parts of the pull request": "Parti della pull request",
+"Files changed": "File modificati",
+"Reading its versions…": "Lettura delle sue versioni…",
+"No version to bring in.": "Nessuna versione da portare.",
+"The ideas this pull request named are no longer both here, so its files cannot be shown.": "Le idee che questa pull request nominava non sono più entrambe qui, quindi i suoi file non si possono mostrare.",
+"A comment or a review": "Un commento o una revisione",
+"Comment kept.": "Commento conservato.",
+"Ask for changes": "Chiedi modifiche",
+"Say what to change first.": "Prima di’ cosa cambiare.",
+"Close the pull request": "Chiudi la pull request",
+"Merged": "Unita",
+"Closed": "Chiuso",
+"Open Changes": "Apri Modifiche",
+"Stop the merge": "Interrompi l’unione",
+"Another merge is under way": "C’è un’altra unione in corso",
+"Finish it under Changes, or stop it, before merging this one.": "Completala in Modifiche, o interrompila, prima di unire questa.",
+"Nothing left to bring in": "Non resta niente da portare",
+"Bring the idea back": "Riporta l’idea",
+"The merge was stopped": "L’unione è stata interrotta",
+"To do": "Da fare",
+"In progress": "In corso",
+"Nothing to do yet.": "Ancora niente da fare.",
+"Nothing in progress.": "Niente in corso.",
+"Nothing done yet.": "Ancora niente di fatto.",
+"＋ Note": "＋ Nota",
+"A note for the board": "Una nota per la bacheca",
+"Anything: a reminder, a step, a thought.": "Qualsiasi cosa: un promemoria, un passo, un pensiero.",
+"a few words first": "prima qualche parola",
+"Add issues and pull requests": "Aggiungi issue e pull request",
+"Add to the board": "Aggiungi alla bacheca",
+"Choose what to add. Each one goes to To do, or to Done when it is closed.": "Scegli cosa aggiungere. Ognuno va in Da fare, o in Fatto se è chiuso.",
+"Every issue and pull request is on the board already.": "Tutte le issue e le pull request sono già sulla bacheca.",
+"Add 0": "Aggiungi 0",
+"Take it off the board": "Toglilo dalla bacheca",
+"Taken off the board.": "Tolto dalla bacheca.",
+"The note": "La nota",
+"a few words first, or take the note off the board": "prima qualche parola, o togli la nota dalla bacheca",
+"Drag a card to move it, or choose it and press ← or →; Alt with ↑ or ↓ moves it up or down. A closed issue, and a pull request merged or closed, moves to Done by itself.": "Trascina una scheda per spostarla, o sceglila e premi ← o →; Alt con ↑ o ↓ la sposta su o giù. Una issue chiusa, e una pull request unita o chiusa, passano da sole in Fatto.",
+"No wiki yet": "Ancora nessun wiki",
+"A wiki holds the longer words about an app: how it works, what is planned, notes for later. Its pages link to each other with [[Page name]]. It starts with its Home page.": "Un wiki contiene i testi più lunghi su un’app: come funziona, cosa è previsto, note per dopo. Le sue pagine si collegano tra loro con [[Nome della pagina]]. Comincia dalla sua pagina Home.",
+"Write the Home page": "Scrivi la pagina Home",
+"The wiki's pages": "Le pagine del wiki",
+"＋ New page": "＋ Nuova pagina",
+"This page is empty.": "Questa pagina è vuota.",
+"Delete this page": "Elimina questa pagina",
+"The page and all its revisions go. Links to it then offer to write it again.": "La pagina e tutte le sue revisioni spariscono. I link che vi portano offriranno allora di scriverla di nuovo.",
+"A new page": "Una nuova pagina",
+"How it works, Plans, Notes…": "Come funziona, Piani, Note…",
+"Write the page. Markdown works, and [[Another page]] links to another page of the wiki.": "Scrivi la pagina. Il Markdown funziona, e [[Un’altra pagina]] porta a un’altra pagina del wiki.",
+"What changed, in a few words (kept in the page's history)": "Cosa è cambiato, in poche parole (conservato nella cronologia della pagina)",
+"What changed?": "Cosa è cambiato?",
+"First version": "Prima versione",
+"A name for the page first.": "Prima un nome per la pagina.",
+"What this revision changed": "Cosa ha cambiato questa revisione",
+"The first revision": "La prima revisione",
+"Back to the page": "Torna alla pagina",
+"Bring this revision back": "Ripristina questa revisione",
+"That revision is the page again; the history keeps every one.": "Quella revisione è di nuovo la pagina; la cronologia le conserva tutte.",
+"Not written yet: press to write it": "Non ancora scritta: premi per scriverla",
+"The lines that changed": "Le righe che sono cambiate",
+"Search the code": "Cerca nel codice",
+"Search the code at this version": "Cerca nel codice di questa versione",
+"Match capitals exactly": "Rispetta le maiuscole",
+"Which idea, release or version": "Quale idea, versione pubblicata o versione",
+"Where you are in the app": "Dove sei nell’app",
+"Folders and files": "Cartelle e file",
+"up a folder": "cartella superiore",
+"Reading the files…": "Lettura dei file…",
+"Reading the file…": "Lettura del file…",
+"Reading it…": "Lettura…",
+"It could not be read.": "Non è stato possibile leggerlo.",
+"Latest": "Ultima",
+"Download this version (zip)": "Scarica questa versione (zip)",
+"Edit a file": "Modifica un file",
+"How to look at this file": "Come guardare questo file",
+"Back to the search": "Torna alla ricerca",
+"Its History": "La sua cronologia",
+"Back to the folder": "Torna alla cartella",
+"It may have come later, or been taken away. Its History shows every version that held it.": "Forse è arrivato dopo, o è stato tolto. La sua cronologia mostra ogni versione che lo conteneva.",
+"Edit (on the idea you work on)": "Modifica (sull’idea su cui lavori)",
+"You can edit the files of the idea you work on only": "Puoi modificare solo i file dell’idea su cui lavori",
+"That did not work": "Non ha funzionato",
+"Find and replace…": "Trova e sostituisci…",
+"Replace words in every file of the app, after seeing each change": "Sostituisci parole in ogni file dell’app, dopo aver visto ogni modifica",
+"Show what would change": "Mostra cosa cambierebbe",
+"Looking in every file…": "Cerco in ogni file…",
+"Replace in the chosen files": "Sostituisci nei file scelti",
+"Undo the replacement": "Annulla la sostituzione",
+"The replacement is undone.": "La sostituzione è stata annullata.",
+"Put back this part if you do not want it; it returns to the version kept.": "Rimetti questa parte se non la vuoi; torna alla versione conservata.",
+"Put this part back": "Rimetti questa parte",
+"this copy of Fabrica cannot read changes part by part": "questa copia di Fabrica non sa leggere le modifiche parte per parte",
+"Nothing yet (the start)": "Ancora niente (l’inizio)",
+"Before": "Prima",
+"⇄ Swap": "⇄ Scambia",
+"Swap the two sides": "Scambia i due lati",
+"“The start” can only be the first side.": "«L’inizio» può essere solo il primo lato.",
+"The same on both sides": "La stessa su entrambi i lati",
+"Choose two different versions.": "Scegli due versioni diverse.",
+"These are the same version": "Sono la stessa versione",
+"Nothing differs.": "Non c’è nessuna differenza.",
+"No file differs": "Nessun file è diverso",
+"The versions between them changed nothing that is still different.": "Le versioni tra le due non hanno cambiato nulla che sia ancora diverso.",
+"1 file changed": "1 file modificato",
+"The versions between them": "Le versioni tra le due",
+"Every file changed": "Ogni file modificato",
+"Compare this version with the one before it": "Confronta questa versione con quella precedente",
+"added": "aggiunto",
+"taken away": "tolto",
+"working here": "ci stai lavorando",
+"An idea of yours. main is not touched until you bring it in.": "Un’idea tua. main non viene toccato finché non la porti dentro.",
+"Work on this": "Lavora su questa",
+"Bring it into main": "Portala in main",
+"Brought into main: no two changes crossed. Next: test it.": "Portata in main: nessuna modifica si è incrociata. Poi: provala.",
+"Both versions are in some file(s): open them in Code, keep one of each, then keep this version.": "Entrambe le versioni sono in alcuni file: aprili in Codice, tieni una di ciascuna, poi conserva questa versione.",
+"Take it away": "Toglila",
+"Ideas come after the first version": "Le idee vengono dopo la prima versione",
+"Keep a first version; then any idea can branch from it, and main stays as it is until you bring the idea in.": "Conserva una prima versione; poi qualsiasi idea può partire da lì, e main resta com’è finché non porti dentro l’idea.",
+"＋ New idea from here": "＋ Nuova idea da qui",
+"Open it in Code": "Aprilo in Codice",
+"No releases yet": "Ancora nessuna versione pubblicata",
+"Keep a first version, test it, and make its packages: they are kept here with the version they came from, one row for each device.": "Conserva una prima versione, provala e crea i suoi pacchetti: sono conservati qui con la versione da cui provengono, una riga per dispositivo.",
+"Reading the releases…": "Lettura delle versioni pubblicate…",
+"Make the missing ones": "Crea quelli che mancano",
+"Mark the version kept now as a release": "Segna la versione conservata ora come versione pubblicata",
+"Mark a release": "Segna una versione pubblicata",
+"A name for this version, as a release: v1, 6.0, autumn.": "Un nome per questa versione, come versione pubblicata: v1, 6.0, autunno.",
+"Runs happen in Ingenium's Mac and Windows apps: this copy of Ingenium cannot start programs on this device.": "Le esecuzioni avvengono nelle app di Ingenium per Mac e Windows: questa copia di Ingenium non può avviare programmi su questo dispositivo.",
+"Runs happen in Ingenium's Mac and Windows apps: this copy of Ingenium cannot start programs on this device. Pair one of your computers under Machines, Add a machine, and this device sends its runs there. Your workflows are under Workflows, to read here.": "Le esecuzioni avvengono nelle app di Ingenium per Mac e Windows: questa copia di Ingenium non può avviare programmi su questo dispositivo. Associa uno dei tuoi computer in Macchine, Aggiungi una macchina, e questo dispositivo vi invierà le sue esecuzioni. I tuoi flussi di lavoro sono in Flussi di lavoro, da leggere qui.",
+"Runs happen in Ingenium's Mac and Windows apps: this copy of Ingenium cannot start programs on this device. It sends its runs to your computers below.": "Le esecuzioni avvengono nelle app di Ingenium per Mac e Windows: questa copia di Ingenium non può avviare programmi su questo dispositivo. Invia le sue esecuzioni ai tuoi computer qui sotto.",
+"Runs happen in Ingenium's Mac and Windows apps: this copy of Ingenium cannot start programs on this device. Pair one of your computers (Add a machine, below), and this device sends its runs there.": "Le esecuzioni avvengono nelle app di Ingenium per Mac e Windows: questa copia di Ingenium non può avviare programmi su questo dispositivo. Associa uno dei tuoi computer (Aggiungi una macchina, qui sotto), e questo dispositivo vi invierà le sue esecuzioni.",
+"Runs happen on a computer": "Le esecuzioni avvengono su un computer",
+"No workflows yet": "Ancora nessun flusso di lavoro",
+"Keep a first version of the app; then a workflow can run on it.": "Conserva una prima versione dell’app; poi un flusso di lavoro potrà eseguirsi su di essa.",
+"This device runs no workflows itself": "Questo dispositivo non esegue da sé flussi di lavoro",
+"Not paired yet": "Non ancora associato",
+"GitHub's machines": "Le macchine di GitHub",
+"Only on GitHub's machines": "Solo sulle macchine di GitHub",
+"In a coming release: GitHub's macOS, Windows and Linux machines, with your sign-in": "In una prossima versione: le macchine macOS, Windows e Linux di GitHub, con il tuo accesso",
+"Coming next": "In arrivo",
+"The version to check": "La versione da controllare",
+"Run the checks": "Esegui i controlli",
+"Run them on every version kept": "Eseguili su ogni versione conservata",
+"No runs yet": "Ancora nessuna esecuzione",
+"Rules before main": "Regole prima di main",
+"Only through a pull request": "Solo tramite una pull request",
+"no version goes straight into main": "nessuna versione entra direttamente in main",
+"Your review first": "Prima la tua revisione",
+"main waits for an approval": "main aspetta un’approvazione",
+"The checks pass first": "Prima passano i controlli",
+"Fabrica's checks, on the pull request's newest version": "I controlli di Fabrica, sulla versione più recente della pull request",
+"Kept versions stay as they are": "Le versioni conservate restano come sono",
+"no rewriting of main's history": "nessuna riscrittura della cronologia di main",
+"Reading the newest versions…": "Lettura delle versioni più recenti…",
+"its files, the parts it uses, its large files": "i suoi file, le parti che usa, i file grandi",
+"Read it again": "Rileggi",
+"No secrets left in the code": "Nessun segreto lasciato nel codice",
+"A secret stays in the history even when taken out of the newest version: make a new key where the old one was made, and stop the old one there.": "Un segreto resta nella cronologia anche quando è tolto dalla versione più recente: crea una nuova chiave dove è stata creata quella vecchia, e disattiva lì la vecchia.",
+"an AWS access key": "una chiave di accesso AWS",
+"a GitHub token": "un token GitHub",
+"a Slack token": "un token Slack",
+"a Google API key": "una chiave API di Google",
+"a Stripe live key": "una chiave Stripe di produzione",
+"an Anthropic key": "una chiave Anthropic",
+"an OpenAI key": "una chiave OpenAI",
+"a Hugging Face token": "un token Hugging Face",
+"a private key": "una chiave privata",
+"a password or key in an environment file": "una password o chiave in un file di ambiente",
+"no part made by others kept in it": "nessuna parte fatta da altri conservata al suo interno",
+"no licence of its own": "nessuna licenza propria",
+"no part made by others kept in it; no licence of its own": "nessuna parte fatta da altri conservata al suo interno; nessuna licenza propria",
+"The parts it uses, and their licences": "Le parti che usa, e le loro licenze",
+"Large files kept whole": "File grandi conservati interi",
+"no file over 48 MB in this version": "nessun file oltre 48 MB in questa versione",
+"It could not be read": "Non è stato possibile leggerlo",
+"the drive is not connected": "l’unità non è collegata",
+"While you were away": "Mentre eri via",
+"Nothing new since you looked": "Niente di nuovo da quando hai guardato",
+"Reading its pages, scripts and styles…": "Lettura delle sue pagine, script e stili…",
+"Offline and in-house": "Offline e fatto in casa",
+"It would not work fully with no connection. Keep these files inside the app instead.": "Non funzionerebbe del tutto senza connessione. Tieni invece questi file dentro l’app.",
+"What this version would load or call from outside itself, read on this computer.": "Cosa questa versione caricherebbe o chiamerebbe da fuori di sé, letto su questo computer.",
+"Keep the notes": "Conserva le note",
+"Draft with my model": "Scrivi una bozza con il mio modello",
+"Draft them in Ask your model, Release notes, then paste them here.": "Scrivile in Chiedi al tuo modello, Note di rilascio, poi incollale qui.",
+"No insights yet": "Ancora nessuna analisi",
+"Keep a first version, and what the app holds and how it grows shows here.": "Conserva una prima versione, e ciò che l’app contiene e come cresce compare qui.",
+"Counting…": "Conteggio…",
+"versions kept": "versioni conservate",
+"idea": "idea",
+"ideas": "idee",
+"release": "versione pubblicata",
+"releases": "versioni pubblicate",
+"files now": "file ora",
+"1 closed issues": "1 issue chiusa",
+"run of the checks": "esecuzione dei controlli",
+"runs of the checks": "esecuzioni dei controlli",
+"Versions kept each week": "Versioni conservate ogni settimana",
+"the last 16 weeks": "le ultime 16 settimane",
+"Show as bars": "Mostra come barre",
+"Show as a table": "Mostra come tabella",
+"The week of": "La settimana del",
+"Contributors": "Collaboratori",
+"Languages": "Linguaggi",
+"No text files to count.": "Nessun file di testo da contare.",
+"Lines added and taken away": "Righe aggiunte e tolte",
+"Counted when you ask: each of the last 20 versions is read against the one before it.": "Contato quando lo chiedi: ognuna delle ultime 20 versioni viene letta rispetto a quella precedente.",
+"Count the lines": "Conta le righe",
+"Reading the last 20 versions, line by line…": "Lettura delle ultime 20 versioni, riga per riga…",
+"Its description": "La descrizione",
+"What it is, in one line": "Che cos’è, in una riga",
+"Its website": "Il sito web",
+"Where it lives on the web, if anywhere.": "Dove si trova sul web, se c’è.",
+"Its topics": "Gli argomenti",
+"Words to find it by, separated by commas.": "Parole per trovarla, separate da virgole.",
+"A website begins with https://": "Un sito web inizia con https://",
+"A star": "Una stella",
+"A starred app stands first in Your apps.": "Un’app con la stella viene per prima in Le tue app.",
+"☆ Star": "☆ Stella",
+"★ Starred": "★ Con stella",
+"The star is taken away.": "La stella è stata tolta.",
+"Where pull requests go by default, and where a version that says “fixes #3” closes issue 3.": "Dove vanno di norma le pull request, e dove una versione che dice «fixes #3» chiude l’issue 3.",
+"The label's name": "Il nome dell’etichetta",
+"What it means": "Cosa significa",
+"The colour of bug": "Il colore di bug",
+"What bug means": "Cosa significa bug",
+"The colour of enhancement": "Il colore di enhancement",
+"What enhancement means": "Cosa significa enhancement",
+"The colour of documentation": "Il colore di documentation",
+"What documentation means": "Cosa significa documentation",
+"The colour of question": "Il colore di question",
+"What question means": "Cosa significa question",
+"The colour of idea": "Il colore di idea",
+"What idea means": "Cosa significa idea",
+"It is taken off every issue that has it.": "Viene tolta da ogni issue che ce l’ha.",
+"＋ New label": "＋ Nuova etichetta",
+"A new label": "Una nuova etichetta",
+"Its name: urgent, design, later…": "Il nome: urgente, design, dopo…",
+"Put back the first five": "Rimetti le prime cinque",
+"A new app with this one's whole history: every version, idea and release, to take in another direction. This app is not touched. Changes not kept yet stay here.": "Una nuova app con tutta la cronologia di questa: ogni versione, idea e versione pubblicata, da portare in un’altra direzione. Questa app non viene toccata. Le modifiche non ancora conservate restano qui.",
+"Keep a first version first.": "Prima conserva una prima versione.",
+"The new app's name.": "Il nome della nuova app.",
+"Use as a template": "Usa come modello",
+"A new app that starts from this one's files as they are in the version kept now, with a fresh history of its own.": "Una nuova app che parte dai file di questa come sono nella versione conservata ora, con una cronologia nuova tutta sua.",
+"Issues and pages, in one file": "Issue e pagine, in un solo file",
+"The issues, pull requests, wiki, board, runs and labels of every app in Fabrica, in one file to keep, or to bring to another device. The apps themselves are saved apart, as A folder for git under Test and ship; on another device each app's notes find it by its name.": "Le issue, pull request, wiki, bacheca, esecuzioni ed etichette di ogni app in Fabrica, in un solo file da conservare o da portare su un altro dispositivo. Le app stesse sono salvate a parte, come Una cartella per git in Prova e consegna; su un altro dispositivo le note di ogni app la ritrovano dal suo nome.",
+"Save a copy": "Salva una copia",
+"Bring a copy back": "Riporta una copia",
+"A copy of Fabrica's issues and pages to bring back": "Una copia delle issue e delle pagine di Fabrica da riportare",
+"that is not a backup of Fabrica's issues and pages": "non è un backup delle issue e delle pagine di Fabrica",
+"It holds the notes of 1 app. For each of them, what the copy holds takes the place of what is here now. Apps the copy does not name are not touched.": "Contiene le note di 1 app. Per ciascuna, ciò che la copia contiene prende il posto di ciò che c’è ora. Le app che la copia non nomina non vengono toccate.",
+"Bring them back": "Riportale",
+"To rename this app, or to remove it from Fabrica, use ⋯ beside its name above.": "Per rinominare questa app, o toglierla da Fabrica, usa ⋯ accanto al suo nome, qui sopra.",
+"After a first version": "Dopo una prima versione",
+"After its test": "Dopo la sua prova",
+"Made": "Creato",
+"Signed": "Firmato",
+"Scrambled": "Offuscato",
+"Chosen: made with the others you chose. Press to leave it out.": "Scelto: creato con gli altri che hai scelto. Premi per lasciarlo fuori.",
+"Make and save": "Crea e salva",
+"Make and save again": "Crea e salva di nuovo",
+"Choose a way": "Scegli un modo",
+"signed with this device's key": "firmato con la chiave di questo dispositivo",
+"signed with this device's key and with your owner key": "firmato con la chiave di questo dispositivo e con la tua chiave di proprietario",
+"signed with a key you brought in": "firmato con una chiave che hai portato",
+"signed with a key you brought in and with your owner key": "firmato con una chiave che hai portato e con la tua chiave di proprietario",
+"its code scrambled": "il suo codice offuscato",
+"Package details": "Dettagli del pacchetto",
+"Check a package": "Controlla un pacchetto",
+"📦 Download as an app…": "📦 Scarica come app…",
+"A folder for git": "Una cartella per git",
+"Its files with their whole history (.git inside), zipped: any git opens it": "I suoi file con tutta la cronologia (.git dentro), compressi: qualsiasi git lo apre",
+"The whole history in one file": "Tutta la cronologia in un solo file",
+"A git bundle: one file to keep, or to clone anywhere": "Un git bundle: un solo file da conservare, o da clonare ovunque",
+"A zip of its files": "Uno zip dei suoi file",
+"Its files as they are, in one zip": "I suoi file così come sono, in un solo zip",
+"GitHub, only when you choose": "GitHub, solo quando lo scegli",
+"A copy there, when you want one. Nothing leaves this device until you send it yourself.": "Una copia lì, quando ne vuoi una. Nulla lascia questo dispositivo finché non lo invii tu.",
+"Off. Everything works without it.": "Disattivato. Tutto funziona senza.",
+"Testing…": "Prova in corso…",
+"Passed": "Superata",
+"Faults found": "Difetti trovati",
+"No page found": "Nessuna pagina trovata",
+"Nothing to test yet": "Ancora niente da provare",
+"Keep first, then test": "Prima conserva, poi prova",
+"Test it again": "Provala di nuovo",
+"Fabrica's tree of versions now asks your device for its power-saving graphics chip when it draws its diamonds and glass beads, as every other 3D drawing in Ingenium already does. They look just as before. On a computer with two graphics chips, this can let the larger chip rest, for less heat, quieter fans and a longer battery.": "L’albero delle versioni di Fabrica ora chiede al tuo dispositivo il suo chip grafico a basso consumo quando disegna i suoi diamanti e le sue perle di vetro, come già fanno tutti gli altri disegni 3D di Ingenium. Hanno lo stesso aspetto di prima. Su un computer con due chip grafici, il chip più grande può così riposare, per meno calore, ventole più silenziose e una batteria che dura di più.",
+"Most of Fabrica now reads in your language. This covers its map and lessons, its glossary and the captions of its learning mode. It also covers the Plans room, with its issues, pull requests, board and wiki, and the other rooms, from Code and Compare to Releases, Runs, Checks and Settings. Where a lesson names a part of GitHub, that part keeps the name GitHub gives it.": "La maggior parte di Fabrica si legge ora nella tua lingua. Questo comprende la sua mappa e le sue lezioni, il suo glossario e le didascalie della sua modalità apprendimento. Comprende anche la stanza Piani, con le sue issue, pull request, bacheca e wiki, e le altre stanze, da Codice e Confronta a Versioni, Esecuzioni, Controlli e Impostazioni. Quando una lezione nomina una parte di GitHub, quella parte mantiene il nome che le dà GitHub.",
+"A folder's GitHub card and Scriba's list of languages in Settings now read in your language.": "La scheda GitHub di una cartella e l’elenco delle lingue di Scriba nelle Impostazioni si leggono ora nella tua lingua.",
+"Your app library carries Phaistos 3.95, whose Settings has a new card, Your pages, ready for the day Vesta, Memoria, Ingenia and Adamas are sold (nothing is sold yet), and Clavis 217, whose language list offers English (UK) and English (US), and whose volume cards on Home wear the aubergine of its Night panels by Night.": "La tua libreria di app include Phaistos 3.95, le cui Impostazioni hanno una nuova scheda, Le tue pagine, pronta per il giorno in cui Vesta, Memoria, Ingenia e Adamas saranno in vendita (per ora non si vende nulla), e Clavis 217, il cui elenco delle lingue offre English (UK) e English (US), e le cui schede dei volumi nella Home vestono di notte la melanzana dei suoi pannelli notturni.",
+"In the browser, a site typed by its name alone now opens even when it has no secure address. The secure address is tried first. If it cannot be reached, the plain address is opened once, and the address bar marks it as not secure.": "Nel browser, un sito digitato con il solo nome ora si apre anche se non ha un indirizzo sicuro. Prima si prova l’indirizzo sicuro. Se non è raggiungibile, l’indirizzo semplice viene aperto una volta e la barra degli indirizzi lo segna come non sicuro.",
+"Tabs from last time now come back asleep, each with its name and logo. A tab's page opens only when you show it, so reopening many tabs no longer slows the browser down.": "Le schede dell’ultima volta ora tornano addormentate, ciascuna con il suo nome e il suo logo. La pagina di una scheda si apre solo quando la mostri, così riaprire molte schede non rallenta più il browser.",
+"The sky and the day": "Il cielo e la giornata",
+"Sunny": "Soleggiato",
+"Windy": "Ventoso",
+"Gloomy": "Nuvoloso",
+"Rainy": "Piovoso",
+"Stormy": "Tempestoso",
+"Hot": "Caldo",
+"Bright": "Luminoso",
+"Cosy": "Accogliente",
+"Your own look": "Il tuo aspetto",
+"Sets Day, with full motion": "Imposta il Giorno, con movimento completo",
+"Sets Day, with calm motion": "Imposta il Giorno, con movimento calmo",
+"Sets Night, with full motion": "Imposta la Notte, con movimento completo",
+"Sets Night, with calm motion": "Imposta la Notte, con movimento calmo",
+"Sets full motion": "Imposta movimento completo",
+"Sets calm motion": "Imposta movimento calmo",
+"Spring": "Primavera",
+"Summer": "Estate",
+"Autumn": "Autunno",
+"Research": "Ricerca",
+"Reading": "Lettura",
+"Recovery": "Recupero",
+"Deadline": "Scadenza",
+"The time. Press it for the sky and the day.": "L’ora. Premila per il cielo e la giornata.",
+"The time, and your focus timer. Press it for the sky and the day.": "L’ora e il tuo timer di concentrazione. Premila per il cielo e la giornata.",
+"The time of day. Press it for the sky and the day.": "L’ora del giorno. Premila per il cielo e la giornata.",
+"No sky": "Nessun cielo",
+"No sky: Ingenium keeps the look you set in Settings": "Nessun cielo: Ingenium mantiene l’aspetto che hai scelto in Impostazioni",
+"Remove this sky": "Rimuovi questo cielo",
+"Delete this sky": "Elimina questo cielo",
+"The sky": "Il cielo",
+"Press a sky to wear it, and press it again to let it go. Its × or a right click removes it from the list.": "Premi un cielo per indossarlo, e premilo di nuovo per lasciarlo. La sua × o un clic destro lo toglie dall’elenco.",
+"Restore removed skies": "Ripristina i cieli rimossi",
+"Your own sky": "Il tuo cielo",
+"Your own sky (mist, snow…)": "Il tuo cielo (nebbia, neve…)",
+"Name your own sky": "Dai un nome al tuo cielo",
+"Its mood": "Il suo umore",
+"Calm slows the motion. Bright is Day. Dark is Night and calm. Cosy is Night.": "Calmo rallenta il movimento. Luminoso è il Giorno. Scuro è la Notte, con calma. Accogliente è la Notte.",
+"The season and the place": "La stagione e il luogo",
+"The season": "La stagione",
+"Chosen by you. Auto would follow the month and the hemisphere.": "Scelta da te. Auto seguirebbe il mese e l’emisfero.",
+"Auto follows the month and the hemisphere.": "Auto segue il mese e l’emisfero.",
+"Now:": "Ora:",
+"The country": "Il paese",
+"Choose…": "Scegli…",
+"The hemisphere": "L’emisfero",
+"Northern": "Nord",
+"Southern": "Sud",
+"The country sets the hemisphere, and the hemisphere turns the Auto season.": "Il paese fissa l’emisfero, e l’emisfero decide la stagione Auto.",
+"Keep the time in this country": "Usa l’ora di questo paese",
+"The time zone": "Il fuso orario",
+"Often chosen": "I più scelti",
+"Every time zone": "Tutti i fusi orari",
+"The time in the top bar keeps this zone.": "L’ora nella barra in alto segue questo fuso.",
+"The shape of today": "La forma della giornata",
+"The line that greets you today. It lasts until midnight.": "La frase che ti accoglie oggi. Dura fino a mezzanotte.",
+"Your own line for each shape of day": "La tua frase per ogni forma di giornata",
+"Leave a line blank to keep the original.": "Lascia una frase vuota per tenere l’originale.",
+"The sky sets Day or Night and the motion": "Il cielo imposta il Giorno o la Notte e il movimento",
+"Letting the sky go gives back the look you had. A sky never changes the motion while Motion is Minimal, and a look you choose yourself is kept.": "Lasciare il cielo ti restituisce l’aspetto di prima. Un cielo non cambia mai il movimento quando Movimento è su Minimo, e l’aspetto che scegli tu resta.",
+"Your quiet room is ready": "La tua stanza tranquilla è pronta",
+"Questions lead the way today": "Oggi sono le domande a indicare la strada",
+"Today is for close reading and good notes": "Oggi è il giorno della lettura attenta e degli appunti curati",
+"Today asks for a gentle pace": "Oggi chiede un ritmo gentile",
+"One piece of work comes first today": "Oggi un solo lavoro viene prima di tutto",
+"in clear light": "in una luce limpida",
+"while the wind blows": "mentre soffia il vento",
+"under grey skies": "sotto un cielo grigio",
+"while the rain falls": "mentre cade la pioggia",
+"while the storm passes": "mentre passa la tempesta",
+"in the warmth of the day": "nel tepore del giorno",
+"under the stars": "sotto le stelle",
+"Winter, and the days are short. Good hours for careful, unhurried work.": "Inverno, e le giornate sono corte. Ore buone per un lavoro attento e senza fretta.",
+"Clear winter light today. Just right for thinking through the hardest part.": "Luce limpida d’inverno oggi. Proprio quella giusta per ragionare sulla parte più difficile.",
+"A cold wind is blowing. Stay warm, and take one question at a time.": "Soffia un vento freddo. Stai al caldo, e affronta una domanda alla volta.",
+"Low winter cloud. Small, steady steps will add up.": "Nuvole basse d’inverno. I piccoli passi costanti finiscono per sommarsi.",
+"Cold rain outside. A good day to finish what you started.": "Pioggia fredda là fuori. Una buona giornata per finire ciò che hai iniziato.",
+"Wild winter weather outside. In here, the work goes on quietly.": "Fuori, il maltempo d’inverno. Qui dentro, il lavoro va avanti in silenzio.",
+"Warm air in the middle of winter. Step out for a moment, then return to the work.": "Aria mite in pieno inverno. Esci un momento, poi torna al lavoro.",
+"Night falls early in winter. A quiet room, and time to think.": "D’inverno la notte scende presto. Una stanza tranquilla, e il tempo per pensare.",
+"Spring, and the days grow longer. A fine season for new projects.": "Primavera, e le giornate si allungano. Una bella stagione per nuovi progetti.",
+"Spring sunshine today. Begin with the question you have been putting off.": "Sole di primavera oggi. Comincia dalla domanda che continui a rimandare.",
+"A fresh spring wind. Let the ideas come, and note them before they go.": "Un vento fresco di primavera. Lascia arrivare le idee, e annotale prima che svaniscano.",
+"Cloud over the new leaves. Even a grey day moves the work forward.": "Nuvole sulle foglie nuove. Anche una giornata grigia fa avanzare il lavoro.",
+"Rain on a spring day. Patient, careful work suits it.": "Pioggia in un giorno di primavera. Le si addice un lavoro paziente e attento.",
+"Thunder in the spring air. Keep to one task while it passes.": "Tuoni nell’aria di primavera. Resta su un solo compito finché passano.",
+"Early warmth this spring. Open a window, and make a clear plan.": "Un tepore precoce in questa primavera. Apri una finestra, e fai un piano chiaro.",
+"A calm spring night. Everything is still, and the mind is clear.": "Una notte di primavera tranquilla. Tutto è fermo, e la mente è limpida.",
+"Summer, and the days are at their longest. Make room for the work that matters most.": "Estate, e le giornate sono le più lunghe. Fai spazio al lavoro che conta di più.",
+"Summer sun, high and bright. Start early, and keep the afternoon free.": "Sole d’estate, alto e luminoso. Comincia presto, e tieni libero il pomeriggio.",
+"A warm breeze today. Clear the desk, and the mind will follow.": "Una brezza tiepida oggi. Sgombra la scrivania, e la mente seguirà.",
+"Grey skies in summer. Cool, even light for steady work.": "Cielo grigio d’estate. Una luce fresca e uniforme per un lavoro costante.",
+"A summer shower. Reason enough to stay with the task a little longer.": "Un acquazzone d’estate. Motivo sufficiente per restare sul compito ancora un po’.",
+"Thunder on a summer day. It will pass. Keep to the task in hand.": "Tuoni in un giorno d’estate. Passeranno. Resta sul compito che hai tra le mani.",
+"The full heat of summer. Slow down, and keep the work light until it cools.": "Il pieno caldo dell’estate. Rallenta, e tieni il lavoro leggero finché non rinfresca.",
+"A warm summer night. The day’s heat is gone, and the mind can settle.": "Una calda notte d’estate. Il caldo del giorno se n’è andato, e la mente può posarsi.",
+"Autumn, and the working year begins again. Time to plan the months ahead.": "Autunno, e l’anno di lavoro ricomincia. È il momento di pianificare i mesi a venire.",
+"Crisp autumn sunshine. Clear light for clear thinking.": "Un sole d’autunno terso. Luce limpida per pensieri limpidi.",
+"Wind through the autumn trees. Let go of what you do not need, and keep what you do.": "Vento tra gli alberi d’autunno. Lascia andare ciò che non ti serve, e tieni ciò che ti serve.",
+"Grey autumn skies. Tidy your notes, and plan the week ahead.": "Cieli grigi d’autunno. Riordina i tuoi appunti, e pianifica la settimana che viene.",
+"Rain through the autumn day. Read, take notes, and let the ideas settle.": "Pioggia per tutta la giornata d’autunno. Leggi, prendi appunti, e lascia che le idee si posino.",
+"An autumn gale is blowing. Close the window and settle into the work.": "Soffia una burrasca d’autunno. Chiudi la finestra e immergiti nel lavoro.",
+"A warm day in autumn. Enjoy it while it lasts, then back to the work.": "Una giornata calda d’autunno. Goditela finché dura, poi torna al lavoro.",
+"Dark comes early in autumn. Quiet hours for deep work.": "D’autunno fa buio presto. Ore tranquille per un lavoro profondo.",
+"Pressing the time in the top bar now opens the sky and the day instead of Vesta, and Vesta is one key inside it. Each sky has its own colours by Day and by Night, and every key rises and leans under the pointer. A sky you wear can set Day or Night and the motion. You can add skies of your own, and choose the season, the place and the shape of today. The lines that greet you there are Ingenium's own.": "Adesso, premendo l’ora nella barra in alto, si aprono il cielo e la giornata invece di Vesta, e Vesta è un pulsante al loro interno. Ogni cielo ha i suoi colori di giorno e di notte, e ogni pulsante si solleva e si inclina sotto il puntatore. Un cielo che indossi può impostare il Giorno o la Notte e il movimento. Puoi aggiungere cieli tuoi e scegliere la stagione, il luogo e la forma della giornata. Le righe che ti accolgono lì sono quelle di Ingenium.",
+"Your app library carries Carpe Diem 1120, whose introduction door is refined: its top bar sits on the door's frame, the shapes of the day are light blue again, and its books lift whole.": "La tua libreria di app include Carpe Diem 1120, la cui porta d’ingresso è più raffinata: la sua barra in alto poggia sulla cornice della porta, le forme della giornata tornano azzurre e i suoi libri si sollevano interi.",
+"Add-ons": "Estensioni",
+"Comes later": "Arriva più tardi",
+"With the computer app": "Con l’app del computer",
+"Coming…": "In arrivo…",
+"Made by Blender's community": "Fatto dalla comunità di Blender",
+"Made by Blender’s community": "Fatto dalla comunità di Blender",
+"It comes only from extensions.blender.org, Blender's own platform; any other address is refused.": "Arriva solo da extensions.blender.org, la piattaforma di Blender stesso; ogni altro indirizzo è rifiutato.",
+"Its makers, as Blender's platform names them.": "I suoi autori, come li nomina la piattaforma di Blender.",
+"In the Blender kept here": "Nel Blender tenuto qui",
+"Where to find it": "Dove trovarlo",
+"Blender is needed first: get it, then this.": "Prima serve Blender: prendilo, poi questo.",
+"It needs a newer Blender.": "Serve un Blender più recente.",
+"Not added yet. It is added to the Blender kept by Opes, in its own settings.": "Non ancora aggiunta. Si aggiunge al Blender tenuto da Opes, nelle sue impostazioni.",
+"Add-ons come to this computer app in a coming build.": "Le estensioni arrivano in questa app del computer in una prossima versione.",
+"Add-ons are added on your Mac or PC, in the Ingenium app.": "Le estensioni si aggiungono sul tuo Mac o PC, nell’app Ingenium.",
+"Add-ons are added on your Mac or PC, in the Phaistos app.": "Le estensioni si aggiungono sul tuo Mac o PC, nell’app Phaistos.",
+"Open Ingenium on your Mac or PC to add it.": "Apri Ingenium sul tuo Mac o PC per aggiungerla.",
+"Open Phaistos on your Mac or PC to add it.": "Apri Phaistos sul tuo Mac o PC per aggiungerla.",
+"Get Blender first": "Prima Blender",
+"Open Blender": "Apri Blender",
+"Getting it…": "Lo sto prendendo…",
+"Your add-ons, again": "Le tue estensioni, di nuovo",
+"Your add-ons are being got again.": "Le tue estensioni si stanno riprendendo.",
+"They could not be got.": "Non è stato possibile prenderle.",
+"It could not be got.": "Non è stato possibile prenderla.",
+"the fingerprint did not match": "l’impronta non corrispondeva",
+"It could not be opened.": "Non è stato possibile aprirlo.",
+"It was not removed.": "Non è stato rimosso.",
+"Mountains, valleys and rolling hills grown from noise, as ground you can shape: the land of a scene in a few presses.": "Montagne, valli e colline nate dal rumore, come un terreno da modellare: la terra di una scena in pochi clic.",
+"In Blender: Add, Mesh, Landscape.": "In Blender: Aggiungi, Mesh, Landscape.",
+"Trees grown from a few numbers: their trunk, branches and leaves, and the wind in them. It needs Blender 5.2 or newer.": "Alberi nati da pochi numeri: tronco, rami e foglie, e il vento tra loro. Serve Blender 5.2 o più recente.",
+"In Blender: Add, Curve, Sapling Tree Gen.": "In Blender: Aggiungi, Curva, Sapling Tree Gen.",
+"Rooms, walls, doors, windows, stairs and roofs, made to measure: buildings for a scene.": "Stanze, muri, porte, finestre, scale e tetti, su misura: edifici per una scena.",
+"In Blender: Add, Mesh, Archimesh.": "In Blender: Aggiungi, Mesh, Archimesh.",
+"More shapes to begin from: gems, gears, pipes, stars, twisted forms and more.": "Altre forme da cui partire: gemme, ingranaggi, tubi, stelle, forme ritorte e altro.",
+"In Blender: Add, Mesh, Extra Objects.": "In Blender: Aggiungi, Mesh, Extra Objects.",
+"The true sun of a place, a day and an hour, so a scene's Day light falls as it would there; it suits the Day and Night views.": "Il vero sole di un luogo, un giorno e un’ora, perché la luce di giorno di una scena cada come cadrebbe lì; si addice alle viste di giorno e di notte.",
+"In Blender: the World's properties, Sun Position.": "In Blender: le proprietà del Mondo, Sun Position.",
+"Tools for shaping a model by hand: rings made round, curves made smooth, two edges bridged.": "Strumenti per modellare a mano: anelli resi tondi, curve rese morbide, due spigoli collegati.",
+"In Blender: in Edit Mode, the right-click menu, LoopTools.": "In Blender: in modalità Modifica, il menu del clic destro, LoopTools.",
+"Real ground and maps in Blender: heights of the land and streets from OpenStreetMap, credited as their licence asks.": "Terreno reale e mappe in Blender: le altezze del suolo e le strade di OpenStreetMap, con il credito che chiede la loro licenza.",
+"In Blender: the GIS menu.": "In Blender: il menu GIS.",
+"BlenderGIS is not on Blender's platform: it comes from its maker's own page, which Opes could not check yet. It comes in a later build, checked as the others are.": "BlenderGIS non è sulla piattaforma di Blender: arriva dalla pagina del suo autore, che Opes non ha ancora potuto verificare. Arriverà in una versione successiva, verificato come gli altri.",
+"The queue": "La coda",
+"Nothing waiting. The last renders are below.": "Niente in attesa. Gli ultimi render sono qui sotto.",
+"Nothing waiting. A scene from Chat or from Made in Opes waits here for its turn, one at a time.": "Niente in attesa. Una scena da Chat o da Fatto in Opes aspetta qui il suo turno, una alla volta.",
+"Hold": "Trattieni",
+"Carry on": "Continua",
+"See it": "Vedila",
+"Building the scene": "Costruisco la scena",
+"Lighting the scene": "Illumino la scena",
+"Keeping the picture": "Tengo l’immagine",
+"Waiting its turn": "Aspetta il suo turno",
+"Waiting for mains power": "Aspetta la corrente",
+"one render ahead of it": "un render prima",
+"held, it waits until you carry it on": "trattenuto, aspetta che tu lo continui",
+"paused, the computer is resting from it": "in pausa, il computer si riposa",
+"done": "fatto",
+"stopped": "fermato",
+"at work": "al lavoro",
+"It could not be done.": "Non è stato possibile farlo.",
+"The heat guard": "Il controllo del calore",
+"How hard Blender may work, and when.": "Quanto può lavorare Blender, e quando.",
+"Processor cores": "Core del processore",
+"The graphics chip": "Il chip grafico",
+"Cycles draws with the graphics chip where it can (Metal on a Mac with Apple silicon); where it cannot, the processor draws.": "Cycles disegna con il chip grafico quando può (Metal su un Mac con chip Apple); quando non può, disegna il processore.",
+"The processor draws. The graphics chip is often quicker, and warmer.": "Disegna il processore. Il chip grafico è spesso più veloce, e più caldo.",
+"A new render begins": "Un nuovo render inizia",
+"At once": "Subito",
+"On mains power": "Alla corrente",
+"A new render waits until the computer is on mains power.": "Un nuovo render aspetta che il computer sia alla corrente.",
+"A new render begins as soon as its turn comes.": "Un nuovo render inizia appena arriva il suo turno.",
+"Made in Opes": "Fatto in Opes",
+"Your works": "Le tue opere",
+"A temple by the water": "Un tempio sull’acqua",
+"Marble columns and a terracotta roof on a green rise, a golden sphere, trees and stones.": "Colonne di marmo e un tetto di terracotta su un’altura verde, una sfera d’oro, alberi e pietre.",
+"An observatory on a hill": "Un osservatorio su una collina",
+"A white dome with its telescope on a hill, a path of stones, the stars over it by Night.": "Una cupola bianca con il suo telescopio su una collina, un sentiero di pietre, le stelle sopra di notte.",
+"A garden of columns": "Un giardino di colonne",
+"Two rows of columns and an arch among trees, on stone, with lanterns that shine by Night.": "Due file di colonne e un arco tra gli alberi, sulla pietra, con lanterne che brillano di notte.",
+"Hills under the sky": "Colline sotto il cielo",
+"Rolling hills, a few trees and rocks, the open sky: a calm ground for any page.": "Colline ondulate, qualche albero e roccia, il cielo aperto: uno sfondo calmo per ogni pagina.",
+"A page head, by Day and by Night": "Una testata di pagina, di giorno e di notte",
+"A view all round, by Day and by Night": "Una vista tutt’intorno, di giorno e di notte",
+"A picture for a phone, by Day and by Night": "Un’immagine per un telefono, di giorno e di notte",
+"Ask Chat to make one": "Chiedi a Chat di farne una",
+"Made in Opes comes to this computer app in a coming build.": "Fatto in Opes arriva in questa app del computer in una prossima versione.",
+"Made in Opes keeps what Blender makes for you on your Mac or PC, in the Ingenium app.": "Fatto in Opes tiene ciò che Blender fa per te sul tuo Mac o PC, nell’app Ingenium.",
+"Made in Opes keeps what Blender makes for you on your Mac or PC, in the Phaistos app.": "Fatto in Opes tiene ciò che Blender fa per te sul tuo Mac o PC, nell’app Phaistos.",
+"Reading your works…": "Leggo le tue opere…",
+"Nothing made yet. Choose one of the three above, or ask Chat: Blender draws it on this computer, by Day and by Night, and it is kept here.": "Ancora niente. Scegli una delle tre qui sopra, o chiedi a Chat: Blender la disegna su questo computer, di giorno e di notte, e resta qui.",
+"Blender is drawing it…": "Blender la sta disegnando…",
+"No picture yet": "Ancora nessuna immagine",
+"Blender draws the whole view around one place, as a picture all round (a panorama), first as a quick look, by Day and by Night.": "Blender disegna tutta la vista attorno a un luogo, come un’immagine tutt’intorno (un panorama), prima come anteprima veloce, di giorno e di notte.",
+"Blender draws it upright, the shape of a phone's screen, first as a quick look, by Day and by Night.": "Blender la disegna in verticale, con la forma dello schermo di un telefono, prima come anteprima veloce, di giorno e di notte.",
+"Blender draws it wide, the shape of a page's head, first as a quick look, by Day and by Night.": "Blender la disegna larga, con la forma della testata di una pagina, prima come anteprima veloce, di giorno e di notte.",
+"It begins": "Inizia",
+"It could not begin.": "Non è potuta iniziare.",
+"Blender draws it now, by Day and then by Night. It waits its turn in the queue.": "Blender la disegna ora, di giorno e poi di notte. Aspetta il suo turno in coda.",
+"It waits in the queue for its hour.": "Aspetta la sua ora in coda.",
+"‹ All your works": "‹ Tutte le tue opere",
+"By Day": "Di giorno",
+"By Night": "Di notte",
+"Open in Blender": "Apri in Blender",
+"Blender opens its scene.": "Blender apre la sua scena.",
+"The full picture": "L’immagine completa",
+"The full picture waits its turn in the queue.": "L’immagine completa aspetta il suo turno in coda.",
+"The full picture waits its turn in Opes's queue.": "L’immagine completa aspetta il suo turno nella coda di Opes.",
+"Show in the Finder": "Mostra nel Finder",
+"Show in the Explorer": "Mostra in Esplora file",
+"It was not saved.": "Non è stata salvata.",
+"Removed.": "Rimosso.",
+"Its record": "La sua scheda",
+"Free software (GPL): what you make with it is yours.": "Software libero (GPL): ciò che fai con esso è tuo.",
+"Opes's scene script": "Lo script di scena di Opes",
+"Opes’s scene script": "Lo script di scena di Opes",
+"It built the scene from its recipe: no code of the model ran.": "Ha costruito la scena dalla sua ricetta: nessun codice del modello è stato eseguito.",
+"By Day, a quick look": "Di giorno, un’anteprima veloce",
+"By Day, the full picture": "Di giorno, l’immagine completa",
+"By Night, a quick look": "Di notte, un’anteprima veloce",
+"By Night, the full picture": "Di notte, l’immagine completa",
+"Free for any use": "Libero per ogni uso",
+"It is made only of Opes's own shapes and materials, with nothing from a library.": "È fatta solo delle forme e dei materiali di Opes, senza nulla da una biblioteca.",
+"Credits are needed": "Servono i crediti",
+"Some of its parts ask that their makers be named.": "Alcune sue parti chiedono che i loro autori siano nominati.",
+"Its recipe": "La sua ricetta",
+"Room on this computer": "Lo spazio su questo computer",
+"Press to measure what Blender, its add-ons and your works take here.": "Premi per misurare quanto occupano qui Blender, le sue estensioni e le tue opere.",
+"It could not be measured.": "Non è stato possibile misurarlo.",
+"Blender's settings and add-ons": "Le impostazioni e le estensioni di Blender",
+"Blender 4.5 LTS's settings and add-ons": "Le impostazioni e le estensioni di Blender 4.5 LTS",
+"Downloads stopped part way": "Download fermati a metà",
+"It was not cleared.": "Non è stato svuotato.",
+"Newer versions": "Versioni più recenti",
+"Opes looks only when you press, in its makers' own lists, and never gets anything on its own.": "Opes guarda solo quando premi, nelle liste dei loro autori, e non prende mai nulla da solo.",
+"Opes looks only when you press, in its makers’ own lists, and never gets anything on its own.": "Opes guarda solo quando premi, nelle liste dei loro autori, e non prende mai nulla da solo.",
+"Reading its makers' lists…": "Leggo le liste dei loro autori…",
+"Its makers' lists could not be read now.": "Le liste dei loro autori non si sono potute leggere ora.",
+"One newer version is listed.": "C’è una versione più recente in elenco.",
+"Everything kept here is the newest its makers list.": "Tutto ciò che è tenuto qui è il più recente che i loro autori elencano.",
+"Get the newer one": "Prendi la più recente",
+"Its makers list it; Opes gets a newer Blender in a coming build of the app, checked as this one was.": "I suoi autori lo elencano; Opes prende un Blender più recente in una prossima versione dell’app, verificato come questo.",
+"Press Get the newer one: it comes from its makers' list, checked against the fingerprint that list gives.": "Premi Prendi la più recente: arriva dalla lista dei suoi autori, verificata con l’impronta che quella lista dà.",
+"download.blender.org could not be read now": "download.blender.org non si è potuto leggere ora",
+"extensions.blender.org could not be read now": "extensions.blender.org non si è potuto leggere ora",
+"Made in Opes:": "Fatto in Opes:",
+"This picture is kept on the computer that made it, in Made in Opes.": "Questa immagine è tenuta sul computer che l’ha fatta, in Fatto in Opes.",
+"This picture is no longer kept here: it was removed, or it was made on another computer.": "Questa immagine non è più tenuta qui: è stata rimossa, o fatta su un altro computer.",
+"Blender is still drawing: its pictures come here as they are done.": "Blender sta ancora disegnando: le sue immagini arrivano qui quando sono pronte.",
+"Make it larger": "Ingrandiscila",
+"See it in Opes": "Vedila in Opes",
+"Let the model make a 3D picture in Blender?": "Lasciare che il modello faccia un’immagine 3D in Blender?",
+"Always allow it": "Consenti sempre",
+"Allow once": "Consenti una volta",
+"Tools for this page": "Strumenti per questa pagina",
+"Tools for this page (Opes)": "Strumenti per questa pagina (Opes)",
+"A picture for this page's head": "Un’immagine per la testata di questa pagina",
+"By Day and by Night: choose a scene in Made in Opes, and Blender draws it.": "Di giorno e di notte: scegli una scena in Fatto in Opes, e Blender la disegna.",
+"Ask Chat for a 3D picture": "Chiedi a Chat un’immagine 3D",
+"Say what you see in your own words; the model writes its recipe, and Blender draws it.": "Di’ ciò che vedi con parole tue; il modello scrive la sua ricetta, e Blender la disegna.",
+"A cover for a document": "Una copertina per un documento",
+"Ask Chat for a 3D cover, drawn by Blender, for the document you are reading.": "Chiedi a Chat una copertina 3D, disegnata da Blender, per il documento che stai leggendo.",
+"A light, a surface or a model": "Una luce, una superficie o un modello",
+"From Poly Haven, ambientCG and Sketchfab, in Opes's Libraries.": "Da Poly Haven, ambientCG e Sketchfab, nelle Biblioteche di Opes.",
+"Blender's add-ons": "Le estensioni di Blender",
+"Landscapes, trees, buildings and the true sun, added to the Blender kept by Opes.": "Paesaggi, alberi, edifici e il vero sole, aggiunti al Blender tenuto da Opes.",
+"Every work, with its Day and Night pictures and its record.": "Ogni opera, con le sue immagini di giorno e di notte e la sua scheda.",
+"Connectors on this page": "Connettori su questa pagina",
+"Connections on this page": "Connessioni su questa pagina",
+"No connector is on here. A connector lends the model tools from an outside service.": "Nessun connettore è attivo qui. Un connettore presta al modello gli strumenti di un servizio esterno.",
+"Settings, Connectors": "Impostazioni, Connettori",
+"Make a 3D picture with Opes and Blender, by Day and by Night, for this page:": "Fai un’immagine 3D con Opes e Blender, di giorno e di notte, per questa pagina:",
+"Make a 3D cover picture with Opes and Blender for my document, by Day and by Night:": "Fai un’immagine di copertina 3D con Opes e Blender per il mio documento, di giorno e di notte:",
+"Make a 3D picture with Opes and Blender, by Day and by Night:": "Fai un’immagine 3D con Opes e Blender, di giorno e di notte:",
+"Build": "Build",
+"Only read": "Solo lettura",
+"On: only its tools that read are offered, none that change anything.": "Attivo: si offrono solo i suoi strumenti che leggono, nessuno che cambi qualcosa.",
+"Ask before every change": "Chiedi prima di ogni modifica",
+"On: each tool that changes something asks you first, every time. Off: it does not ask, on this connector only.": "Attivo: ogni strumento che cambia qualcosa ti chiede prima, ogni volta. Spento: non chiede, solo su questo connettore.",
+"Its uses": "I suoi usi",
+"Not used yet. Each use is noted here, on this device only.": "Non ancora usato. Ogni uso è annotato qui, solo su questo dispositivo.",
+"it reported a problem": "ha segnalato un problema",
+"Clear its uses": "Cancella i suoi usi",
+"It only reads.": "Legge soltanto.",
+"It works on no page now.": "Ora non lavora su nessuna pagina.",
+"Nothing waits for you here. When a model would use a tool that changes something, such as asking Blender for a 3D picture, it asks you first in its conversation: once, always, or not now.": "Qui non ti aspetta nulla. Quando un modello vuole usare uno strumento che cambia qualcosa, come chiedere a Blender un’immagine 3D, ti chiede prima nella sua conversazione: una volta, sempre, o non ora.",
+"Nothing waits for you here. When the model would use a tool that changes something, such as asking Blender for a 3D picture, it asks you first in its conversation: once, always, or not now.": "Qui non ti aspetta nulla. Quando il modello vuole usare uno strumento che cambia qualcosa, come chiedere a Blender un’immagine 3D, ti chiede prima nella sua conversazione: una volta, sempre, o non ora.",
+"On: in Chat and Code, a model may ask Blender for a 3D picture, and asks you first each time unless you say always. Off: it may not.": "Attivo: in Chat e Codice, un modello può chiedere a Blender un’immagine 3D, e ti chiede prima ogni volta, a meno che tu dica sempre. Spento: non può.",
+"Opes, further: Blender's add-ons join the shelf (A.N.T. Landscape, Sapling Tree Gen, Archimesh, Extra Mesh Objects, Sun Position and LoopTools), each from Blender's own platform, checked against its makers' fingerprint and added to the Blender kept by Opes. Blender's card now shows the room it takes, clears what can be made again, and looks for newer versions only when you press.": "Opes, più avanti: le estensioni di Blender entrano nello scaffale (A.N.T. Landscape, Sapling Tree Gen, Archimesh, Extra Mesh Objects, Sun Position e LoopTools), ognuna dalla piattaforma di Blender stesso, verificata con l’impronta dei suoi autori e aggiunta al Blender tenuto da Opes. La scheda di Blender ora mostra lo spazio che occupa, svuota ciò che si può rifare e cerca versioni più recenti solo quando premi.",
+"Made in Opes: a picture for a page head, a view all round or a picture for a phone, drawn by Blender on your Mac or PC by Day and by Night, and kept with its record (what made it, and its licence). Renders wait their turn in a queue you can pause, carry on and stop, with a heat guard for the processor and the graphics chip, and quiet hours: at night, or on mains power.": "Fatto in Opes: un’immagine per la testata di una pagina, una vista tutt’intorno o un’immagine per un telefono, disegnata da Blender sul tuo Mac o PC di giorno e di notte, e tenuta con la sua scheda (cosa l’ha fatta, e la sua licenza). I render aspettano il loro turno in una coda che puoi mettere in pausa, continuare e fermare, con un controllo del calore per il processore e il chip grafico, e ore quiete: di notte, o alla corrente.",
+"In Chat, a model may now ask Blender for a 3D picture: it sends only a recipe of shapes, materials and light, never code; you are asked first, and the picture shows under its answer with keys to open it in Blender, make it larger or save a copy. A Tools key in the top bar shows what Opes can make for the page you are on. Each connector now has the pages where it works, a choice to only read, a choice to ask before every change, and a list of its uses.": "In Chat, un modello può ora chiedere a Blender un’immagine 3D: invia solo una ricetta di forme, materiali e luce, mai codice; ti viene chiesto prima, e l’immagine appare sotto la sua risposta con tasti per aprirla in Blender, ingrandirla o salvarne una copia. Un tasto Strumenti nella barra in alto mostra cosa può fare Opes per la pagina in cui sei. Ogni connettore ha ora le pagine dove lavora, una scelta per leggere soltanto, una per chiedere prima di ogni modifica, e l’elenco dei suoi usi.",
+"From KDE's own server, download.kde.org, which sends each download on to one of KDE's mirrors: its size and fingerprint, written into Opes from KDE's own list, decide. On a Mac, KDE's signature is checked too.": "Dal server di KDE, download.kde.org, che affida ogni scaricamento a uno dei suoi mirror: decidono la dimensione e l’impronta, scritte in Opes dall’elenco di KDE. Su un Mac si controlla anche la firma di KDE.",
+"From Inkscape's own server, media.inkscape.org, checked against the fingerprint Inkscape lists beside each file. On a Mac, Inkscape's signature is checked too; on Windows, Windows's own installer unpacks Inkscape's signed package into Opes's folder, and nothing is installed.": "Dal server di Inkscape, media.inkscape.org, controllato con l’impronta che Inkscape pubblica accanto a ogni file. Su un Mac si controlla anche la firma di Inkscape; su Windows, il programma di installazione di Windows stesso apre il pacchetto firmato di Inkscape nella cartella di Opes, e non si installa nulla.",
+"FFmpeg's makers publish its source only. On a Mac, Opes gets the build signed by Martin Riedl, for Apple silicon and Intel; on Windows, the build by gyan.dev, which FFmpeg's own page names. Each is checked against its builder's fingerprint.": "Gli autori di FFmpeg pubblicano solo il codice sorgente. Su un Mac, Opes prende la versione firmata da Martin Riedl, per Apple silicon e Intel; su Windows, quella di gyan.dev, che la pagina stessa di FFmpeg indica. Ognuna è controllata con l’impronta di chi l’ha compilata.",
+"From npm's own registry, run by Node.js from nodejs.org, which Opes keeps for it alone, in its folder. Node.js is checked against its makers' fingerprint list, and npm checks each package against the registry's.": "Dal registro di npm, eseguito da Node.js di nodejs.org, che Opes tiene solo per lui, nella sua cartella. Node.js è controllato con l’elenco delle impronte dei suoi autori, e npm controlla ogni pacchetto con quella del registro.",
+"Models made lighter for live pages: their meshes packed, their textures made WebP.": "Modelli più leggeri per le pagine vive: le loro mesh compattate, le loro texture in WebP.",
+"GIMP comes in a later build. Krita already paints and retouches photos in Opes.": "GIMP arriverà in una versione successiva. Krita già dipinge e ritocca le foto in Opes.",
+"Open Krita": "Apri Krita",
+"Open Inkscape": "Apri Inkscape",
+"Make a drawing a picture": "Fare di un disegno un’immagine",
+"Make a film in Made in Opes": "Fai un film in Fatto in Opes",
+"Make a model lighter": "Alleggerire un modello",
+"The picture is beside the drawing.": "L’immagine è accanto al disegno.",
+"It could not be made.": "Non è stato possibile farla.",
+"Open a work that has both its pictures, then press A film from Day to Night.": "Apri un’opera che abbia entrambe le immagini, poi premi Un film dal Giorno alla Notte.",
+"It was not made lighter.": "Non è stato alleggerito.",
+"Where it comes from": "Da dove viene",
+"See the film": "Vedi il film",
+"Make the film again": "Rifai il film",
+"A film from Day to Night": "Un film dal Giorno alla Notte",
+"FFmpeg is making the film…": "FFmpeg sta facendo il film…",
+"The film is made: it is beside the work's pictures.": "Il film è fatto: è accanto alle immagini dell’opera.",
+"It was not made.": "Non è stato fatto.",
+"A film needs both its pictures, by Day and by Night.": "Un film ha bisogno di entrambe le immagini, di Giorno e di Notte.",
+"Open in Krita": "Apri in Krita",
+"Krita opens the picture.": "Krita apre l’immagine.",
+"It could not be shown.": "Non è stato possibile mostrarlo.",
+"Opes gets four more programs, each checked, as Blender is, against the fingerprint published by those who make or build it: Krita for painting and photos, Inkscape for drawings, FFmpeg for films (a film from Day to Night of any work in Made in Opes) and glTF Transform, which makes a model lighter for live pages.": "Opes riceve altri quattro programmi, ognuno controllato, come Blender, con l’impronta pubblicata da chi lo fa o lo compila: Krita per dipingere e ritoccare le foto, Inkscape per i disegni, FFmpeg per i film (un film dal Giorno alla Notte di ogni opera di Fatto in Opes) e glTF Transform, che alleggerisce un modello per le pagine vive.",
+"The Quiet Screen all round: the lake of the four quiet scenes now turns the whole way round, by Day and by Night, its far shore and its woods going on behind you. From where you sit, small lights on the water lead to two other spots, by the island and by the wooded point; press one, and the boat goes there.": "Lo Schermo quieto tutt’intorno: il lago delle quattro scene quiete ora gira per l’intero giro, di giorno e di notte, la riva lontana e i suoi boschi che continuano dietro di te. Da dove sei, piccole luci sull’acqua portano ad altri due luoghi, vicino all’isola e vicino alla punta boscosa; premine una, e la barca va lì.",
+"Each page's head now stands before a place of its own from the Quiet Screen, behind its instrument: Ingenia before Alexandria, Mentes before La Citadelle, Concordia before Tenochtitlan, Lector before Thebes, Vocatio before Angkor, Fabrica before the elven valley, Custodia before Babylon, the Guide before the lake and Settings before Velaris, with Memoria's stars over a Minoan town; by Day in the sun, by Night with their lights, each moving a little with the pointer.": "La testata di ogni pagina ora sta davanti a un luogo tutto suo dello Schermo quieto, dietro il suo strumento: Ingenia davanti ad Alessandria, Mentes davanti a La Citadelle, Concordia davanti a Tenochtitlan, Lector davanti a Tebe, Vocatio davanti ad Angkor, Fabrica davanti alla valle degli elfi, Custodia davanti a Babilonia, la Guida davanti al lago e le Impostazioni davanti a Velaris, con le stelle di Memoria su una città minoica; di giorno al sole, di notte con le loro luci, ognuno che si muove un poco con il puntatore.",
+"Each page's head now stands before a place of its own from the Quiet Screen, behind its instrument: Ingenia before Alexandria, Mentes before La Citadelle, Concordia before Tenochtitlan, Custodia before Babylon, the Guide before the lake and Settings before Velaris, with Memoria's stars over a Minoan town; by Day in the sun, by Night with their lights, each moving a little with the pointer.": "La testata di ogni pagina ora sta davanti a un luogo tutto suo dello Schermo quieto, dietro il suo strumento: Ingenia davanti ad Alessandria, Mentes davanti a La Citadelle, Concordia davanti a Tenochtitlan, Custodia davanti a Babilonia, la Guida davanti al lago e le Impostazioni davanti a Velaris, con le stelle di Memoria su una città minoica; di giorno al sole, di notte con le loro luci, ognuno che si muove un poco con il puntatore.",
+"The Quiet Screen's ancient cities now stand in the sun by Day, each rendered again in Blender by daylight; until now they kept the night's shadow by Day.": "Le città antiche dello Schermo quieto ora stanno al sole di giorno, ognuna renderizzata di nuovo in Blender con la luce del giorno; finora di giorno tenevano l’ombra della notte.",
+"Alexandria": "Alessandria",
+"A Minoan town": "Una città minoica",
+"La Citadelle": "La Citadelle",
+"Tenochtitlan": "Tenochtitlan",
+"Thebes": "Tebe",
+"Angkor": "Angkor",
+"The elven valley": "La valle degli elfi",
+"Babylon": "Babilonia",
+"The lake": "Il lago",
+"Velaris": "Velaris",
+"While Clepsydra runs, the sky's small sign beside the time and the time's title are now written only when they change, not every second. Ingenium wakes less often at rest, for less heat and a longer battery.": "Mentre Clepsydra è in funzione, il piccolo segno del cielo accanto all’ora e il titolo dell’ora si scrivono solo quando cambiano, non più ogni secondo. Ingenium si risveglia meno spesso a riposo, per meno calore e una batteria che dura di più.",
+"Your app library carries Phaistos 4.02. In Phaistos, pressing the time in the top bar now opens the sky and the day, and Clepsydra is one key inside it. Its Opes gains Blender's add-ons, Made in Opes and four more programs: Krita, Inkscape, FFmpeg and glTF Transform. The lake of its Quiet Screen now turns the whole way round, and its ancient cities stand in the sun by Day. Phaistos also wakes less often at rest while Clepsydra runs.": "La tua libreria di app include Phaistos 4.02. Adesso, in Phaistos, premendo l’ora nella barra in alto si aprono il cielo e la giornata, e Clepsydra è un pulsante al loro interno. Il suo Opes riceve le estensioni di Blender, Fatto in Opes e altri quattro programmi: Krita, Inkscape, FFmpeg e glTF Transform. Il lago del suo schermo calmo ora gira per l’intero giro, e le sue città antiche stanno al sole di giorno. Inoltre Phaistos si risveglia meno spesso a riposo mentre Clepsydra è in funzione.",
+"The places behind the page heads are taken away again: they did not look right, by Day above all. They will come back only once their new design has been approved.": "I luoghi dietro le testate delle pagine sono stati tolti di nuovo: non stavano bene, soprattutto di giorno. Torneranno solo quando il loro nuovo disegno sarà approvato.",
+"The Quiet Screen's sky is now a real photograph of fair-weather clouds, sharp and drifting slowly. By Night its clouds are lit by the moon, pass in front of it and hide the stars behind them. In the Quiet Screen's panel, under Sky, Day sky lets you choose the app's own sky colours or the photograph's true colours.": "Il cielo dello Schermo quieto è ora una vera fotografia di nuvole di bel tempo, nitide e che scorrono lente. Di notte la luna illumina le sue nuvole, che le passano davanti e nascondono le stelle dietro di loro. Nel pannello dello Schermo quieto, sotto Cielo, Cielo di giorno ti lascia scegliere i colori del cielo dell’app o i colori reali della fotografia.",
+"{tier}, with {pages}": "{tier}, con {pages}",
+"{a} and {b}": "{a} e {b}",
+"This device would not keep the change.": "Questo dispositivo non ha potuto conservare la modifica.",
+"Its signature does not match: it was changed, or it is not from the owner of Ingenium.": "La firma non corrisponde: la chiave è stata modificata, oppure non viene dal proprietario di Ingenium.",
+"It ended on {d}.": "È scaduta il {d}.",
+"It begins on {d}.": "Inizia il {d}.",
+"This is not a key for Ingenium’s pages.": "Questa non è una chiave per le pagine di Ingenium.",
+"This file could not be read.": "Non è stato possibile leggere questo file.",
+"{plan}: {pages}": "{plan}: {pages}",
+"Everything, for less": "Tutto, a meno",
+"This page on its own": "Solo questa pagina",
+"each month, stop at any time": "ogni mese, puoi smettere quando vuoi",
+"once, yours to keep": "una volta, tuo per sempre",
+"and {n} more": "e altre {n}",
+"Part of {tiers}": "Fa parte di {tiers}",
+"Open {page}": "Apri {page}",
+"Choose how you would like to open it.": "Scegli come vuoi aprirla.",
+"Once, to keep": "Una volta, per sempre",
+"Each month": "Ogni mese",
+"Continue with {plan}": "Continua con {plan}",
+"I have a key": "Ho una chiave",
+"Restore a purchase": "Ripristina un acquisto",
+"Locked out of a key or a password?": "Sei rimasto chiuso fuori da una chiave o da una password?",
+"Custodia’s ways back stay open to everyone, with no purchase. Open them for this visit.": "I modi di recupero di Custodia restano aperti a chiunque, senza acquisto. Aprili per questa visita.",
+"Everything else in Ingenium stays free and works as it does today. A key is checked on this device, with no internet needed.": "Tutto il resto di Ingenium resta gratuito e funziona come oggi. Una chiave viene verificata su questo dispositivo, senza bisogno di internet.",
+"Pay by card on the web": "Paga con carta sul web",
+"A checkout opens in your browser; the owner of Ingenium then sends you your key.": "Si apre una pagina di pagamento nel tuo browser; poi il proprietario di Ingenium ti invia la tua chiave.",
+"A key file, or its text, from the owner of Ingenium": "Un file di chiave, o il suo testo, dal proprietario di Ingenium",
+"How would you like to pay?": "Come vuoi pagare?",
+"{page} opens as soon as it is done, on this device.": "{page} si apre appena è fatto, su questo dispositivo.",
+"{pages} open as soon as it is done, on this device.": "{pages} si aprono appena è fatto, su questo dispositivo.",
+"{what}, each month": "{what}, ogni mese",
+"{what}, yours to keep": "{what}, tuo per sempre",
+"This key opens {what}": "Questa chiave apre {what}",
+"Until {until}. Signed by the owner of Ingenium on {d}, for {name}.": "Fino al {until}. Firmata dal proprietario di Ingenium il {d}, per {name}.",
+"Yours to keep. Signed by the owner of Ingenium on {d}, for {name}.": "Tua per sempre. Firmata dal proprietario di Ingenium il {d}, per {name}.",
+"Keys on this device": "Chiavi su questo dispositivo",
+"This is the owner key of Ingenium. Write its password to keep it on this device.": "Questa è la chiave di proprietario di Ingenium. Scrivi la sua password per conservarla su questo dispositivo.",
+"The password of your owner key": "La password della tua chiave di proprietario",
+"Keep the owner key here": "Conserva qui la chiave di proprietario",
+"A key from the owner": "Una chiave dal proprietario",
+"Open pages with a key": "Apri pagine con una chiave",
+"To restore, bring the same key file again: a key opens its pages on any of your devices.": "Per ripristinare, riporta lo stesso file di chiave: una chiave apre le sue pagine su qualsiasi tuo dispositivo.",
+"A key is a small file signed by the owner of Ingenium. It is checked here, on this device, without the internet.": "Una chiave è un piccolo file firmato dal proprietario di Ingenium. Viene verificata qui, su questo dispositivo, senza internet.",
+"Drop the key file here, or paste its text": "Trascina qui il file di chiave, o incolla il suo testo",
+"Any file can be chosen: what is inside it decides": "Puoi scegliere qualsiasi file: decide ciò che contiene",
+"Or paste the key’s text here": "Oppure incolla qui il testo della chiave",
+"until {d}": "fino al {d}",
+"for good": "per sempre",
+"For {name}": "Per {name}",
+"No key on this device yet.": "Ancora nessuna chiave su questo dispositivo.",
+"This owner key is not the one that signs Ingenium.": "Questa chiave di proprietario non è quella che firma Ingenium.",
+"Your owner key is kept on this device. Selling these pages is in Settings, under Ownership.": "La tua chiave di proprietario è conservata su questo dispositivo. La vendita di queste pagine è in Impostazioni, sotto Proprietà.",
+"That password does not open the key.": "Quella password non apre la chiave.",
+"Custodia is open for this visit, for its ways back.": "Custodia è aperta per questa visita, per i suoi modi di recupero.",
+"Remove this key from this device?": "Rimuovere questa chiave da questo dispositivo?",
+"The pages it opens close again, unless another key opens them.": "Le pagine che apre si richiudono, a meno che un’altra chiave non le apra.",
+"Open until {d}": "Aperta fino al {d}",
+"state|Open": "Aperta",
+"With {tier}": "Con {tier}",
+"Every page is open": "Tutte le pagine sono aperte",
+"Nothing is sold yet: every page is open for everyone.": "Non si vende ancora nulla: ogni pagina è aperta a chiunque.",
+"One page to open": "Una pagina da aprire",
+"{n} pages to open": "{n} pagine da aprire",
+"{what}, until {d}": "{what}, fino al {d}",
+"Change plan": "Cambia piano",
+"Your pages": "Le tue pagine",
+"Each tier brings everything in the one before it. A page can also be opened on its own.": "Ogni livello porta tutto ciò che è nel precedente. Una pagina si può anche aprire da sola.",
+"Each page": "Ogni pagina",
+"No key made yet.": "Ancora nessuna chiave creata.",
+"Only in your own copy": "Solo nella tua copia",
+"Selling these pages": "Vendere queste pagine",
+"This version sells the pages. Your own devices stay open while your owner key is on them.": "Questa versione vende le pagine. I tuoi dispositivi restano aperti finché la tua chiave di proprietario è su di essi.",
+"Nothing is sold yet: every page is open for everyone. Selling begins with a version of Ingenium that carries your prices and your ways to pay, when you say so.": "Non si vende ancora nulla: tutte le pagine sono aperte a chiunque. La vendita inizierà con una versione di Ingenium che porti i tuoi prezzi e i tuoi modi di pagamento, quando lo dirai tu.",
+"See Ingenium as a buyer": "Vedi Ingenium prima dell’acquisto",
+"Closes the paid pages on this device as a buyer would find them, until you turn it off or Ingenium starts again.": "Chiude le pagine a pagamento su questo dispositivo come appaiono prima dell’acquisto, finché non lo disattivi o Ingenium non riparte.",
+"Prices": "Prezzi",
+"Any one page, on its own": "Una pagina qualsiasi, da sola",
+"Kept on this device, and used when you see Ingenium as a buyer. Buyers see the prices their version carries.": "Conservati su questo dispositivo e usati quando vedi Ingenium prima dell’acquisto. Chi acquista vede i prezzi che porta la propria versione.",
+"Ways to pay": "Modi di pagamento",
+"Keys you sign": "Chiavi che firmi",
+"Made here with your owner key; checked on the buyer’s device, offline. Always on.": "Create qui con la tua chiave di proprietario; verificate sul dispositivo di chi acquista, offline. Sempre attivo.",
+"The App Store, Google Play and the Amazon Appstore": "L’App Store, Google Play e l’Amazon Appstore",
+"Needs your developer account in each store, the pages set up there for sale, and Ingenium’s apps wired to each store. Not ready yet.": "Richiede il tuo account sviluppatore in ogni store, le pagine messe in vendita lì e le app di Ingenium collegate a ogni store. Non ancora pronto.",
+"Checkout on the web": "Pagamento sul web",
+"Card payments through a payment service you choose; you then send the buyer a key you signed.": "Pagamenti con carta tramite un servizio di pagamento a tua scelta; poi invii a chi acquista una chiave firmata da te.",
+"Your checkout’s address": "L’indirizzo della tua pagina di pagamento",
+"Make a key": "Crea una chiave",
+"make|For": "Per",
+"make|Opens": "Apre",
+"make|Lasts": "Durata",
+"For good": "Per sempre",
+"Until a date": "Fino a una data",
+"Sign the key": "Firma la chiave",
+"Keys you have made": "Chiavi che hai creato",
+"Remove my owner key from this device": "Rimuovi la mia chiave di proprietario da questo dispositivo",
+"Not on this device yet": "Non ancora su questo dispositivo",
+"Keys for buyers are signed with your owner key. Make it here, or bring in the one you keep.": "Le chiavi per gli acquirenti sono firmate con la tua chiave di proprietario. Creala qui, oppure importa quella che conservi.",
+"Your owner key is a file that only you keep, locked with a password you choose. Ingenium never sends it anywhere. The version of Ingenium that begins selling carries its public part, so the keys you sign open the pages on your buyers’ devices.": "La tua chiave di proprietario è un file che conservi solo tu, protetto da una password che scegli tu. Ingenium non lo invia mai da nessuna parte. La versione di Ingenium che inizierà a vendere ne conterrà la parte pubblica, perché le chiavi che firmi aprano le pagine sui dispositivi dei tuoi acquirenti.",
+"Make your owner key": "Crea la tua chiave di proprietario",
+"Choose a password of at least twelve characters. It locks your key file; no one can open the key without it, and no one can give it back to you.": "Scegli una password di almeno dodici caratteri. Chiude il file della tua chiave; nessuno può aprire la chiave senza di essa, e nessuno può ridartela.",
+"A password for your owner key": "Una password per la tua chiave di proprietario",
+"Make the key": "Crea la chiave",
+"The password needs at least twelve characters.": "La password deve avere almeno dodici caratteri.",
+"Your owner key is made and kept on this device. Its file is saved ({file}): keep it somewhere safe, with its password.": "La tua chiave di proprietario è creata e conservata su questo dispositivo. Il suo file è salvato ({file}): conservalo in un posto sicuro, con la sua password.",
+"Your owner key is on this device": "La tua chiave di proprietario è su questo dispositivo",
+"Its public part ({kid}) is not yet in this version. The version of Ingenium that begins selling must carry it, so the keys you sign open the pages on your buyers’ devices.": "La sua parte pubblica ({kid}) non è ancora in questa versione. La versione di Ingenium che inizierà a vendere deve contenerla, perché le chiavi che firmi aprano le pagine sui dispositivi dei tuoi acquirenti.",
+"Save its public part": "Salva la sua parte pubblica",
+"A small file to give to whoever builds the version that sells": "Un piccolo file da dare a chi prepara la versione che vende",
+"The public part of your owner key is saved ({file}).": "La parte pubblica della tua chiave di proprietario è salvata ({file}).",
+"Your tiers": "I tuoi livelli",
+"The name of tier {n}": "Il nome del livello {n}",
+"What tier {n} brings": "Cosa porta il livello {n}",
+"Where each page opens": "Dove si apre ogni pagina",
+"Where {page} opens": "Dove si apre {page}",
+"tier|Free": "Gratis",
+"Each tier brings everything in the one before it. Your tiers are kept on this device as your draft; the version that begins selling carries them.": "Ogni livello porta tutto ciò che è nel precedente. I tuoi livelli restano su questo dispositivo come bozza; la versione che inizia a vendere li porta con sé.",
+"Back to the suggested tiers": "Torna ai livelli suggeriti",
+"Remove your owner key from this device?": "Rimuovere la tua chiave di proprietario da questo dispositivo?",
+"Your key file stays wherever you keep it, and you can bring it back at any time.": "Il tuo file di chiave resta dove lo conservi, e puoi riportarlo in qualsiasi momento.",
+"Your owner key is no longer on this device.": "La tua chiave di proprietario non è più su questo dispositivo.",
+"Write the address of your checkout, beginning with https://.": "Scrivi l’indirizzo della tua pagina di pagamento, che inizi con https://.",
+"Ingenium signs with your owner key. Its password never leaves this device.": "Ingenium firma con la tua chiave di proprietario. La sua password non lascia mai questo dispositivo.",
+"Sign": "Firma",
+"Write the name of the person the key is for.": "Scrivi il nome della persona a cui è destinata la chiave.",
+"Choose what the key opens.": "Scegli che cosa apre la chiave.",
+"Choose the day the key ends.": "Scegli il giorno in cui la chiave scade.",
+"The key for {name} is signed and saved ({file}). Give that file to {name}.": "La chiave per {name} è firmata e salvata ({file}). Dai quel file a {name}.",
+"One step at a time, time you can see, a calm screen when you need it, and clear words.": "Un passo alla volta, un tempo che si vede, uno schermo calmo quando serve e parole chiare.",
+"What Ingenium knows about you, and what it remembers from your chats, all kept on this device.": "Ciò che Ingenium sa di te e ciò che ricorda delle tue conversazioni, tutto conservato su questo dispositivo.",
+"The loose slips of the studio: notes that float on the page, gathered in one panel.": "I foglietti sparsi dello studio: note che fluttuano sulla pagina, raccolte in un solo pannello.",
+"Give Lector one of your apps or a long document: your model reads all of it and writes a full analysis.": "Dai a Lector una delle tue app o un documento lungo: il tuo modello lo legge per intero e ne scrive un’analisi completa.",
+"A folder for each of your apps: how you like to work on it, where you left off, and its conversations.": "Una cartella per ciascuna delle tue app: come ti piace lavorarci, dove avevi lasciato e le sue conversazioni.",
+"Ask two or more of your models the same question and bring their answers together.": "Fai la stessa domanda a due o più dei tuoi modelli e riunisci le loro risposte.",
+"Write a page and watch it run beside your code, fully offline.": "Scrivi una pagina e guardala funzionare accanto al tuo codice, del tutto offline.",
+"Your workshop: a page of yours made into an app for each of your devices.": "La tua officina: una tua pagina trasformata in un’app per ciascuno dei tuoi dispositivi.",
+"Your tools, such as Blender, downloaded and kept on this computer.": "I tuoi strumenti, come Blender, scaricati e tenuti su questo computer.",
+"Your profile, the posts, programmes and grants you are weighing, and what you send.": "Il tuo profilo, i posti, i programmi e le borse che stai valutando, e ciò che invii.",
+"Every key Ingenium keeps, and its ways back, gathered and kept safe on this device.": "Ogni chiave che Ingenium conserva, e i modi per recuperarla, raccolti e al sicuro su questo dispositivo.",
+"Your study": "Il tuo studio",
+"Your reading": "Le tue letture",
+"Everything, to make and keep": "Tutto, per creare e custodire",
+"Your pages, in Settings under Ownership, are now grouped in three tiers named after the places of learning: Scriptorium, your study (Vesta, Memoria and Schedae); Bibliotheca, your reading (Lector, Ingenia and Concordia); and Museion, everything to make and keep (Adamas, Fabrica, Opes, Vocatio and Custodia). Nothing is sold: every page stays open.": "Le tue pagine, in Impostazioni alla voce Proprietà, ora sono raggruppate in tre livelli che prendono il nome dai luoghi del sapere: Scriptorium, il tuo studio (Vesta, Memoria e Schedae); Bibliotheca, le tue letture (Lector, Ingenia e Concordia); e Museion, tutto per creare e custodire (Adamas, Fabrica, Opes, Vocatio e Custodia). Non si vende nulla: ogni pagina resta aperta.",
+"Selling these pages, in Settings under Ownership, now shows in your own copy with no owner key while nothing is sold. There you name each tier, write its line, choose where each page opens (Free or a tier) and set the prices.": "Vendere queste pagine, in Impostazioni alla voce Proprietà, ora compare nella tua copia anche senza chiave del proprietario finché non si vende nulla. Lì dai un nome a ogni livello, ne scrivi la riga, scegli dove si apre ogni pagina (Gratis o un livello) e fissi i prezzi.",
+"Tabula, Abacus and Imago: the pale band that flashed at the foot of Tabula's page while you typed is gone, and their bars, panels and words now follow Night as the rest of Ingenium does, every word easy to read by Day and by Night.": "Tabula, Abacus e Imago: la fascia chiara che lampeggiava in fondo alla pagina di Tabula mentre scrivevi è sparita, e le loro barre, i pannelli e le parole ora seguono la Notte come il resto di Ingenium, ogni parola facile da leggere di giorno e di notte.",
+"Your apps in the library are brought up to their newest builds: Carpe Diem 1122 and its Public sample, The Forge 676 and its demonstration, Clavis 222 and Phaistos 4.12.": "Le tue app nella libreria passano alle versioni più recenti: Carpe Diem 1122 e il suo Public sample, The Forge 676 e la sua dimostrazione, Clavis 222 e Phaistos 4.12.",
+"Ingenium Full, Gift and Demo are now made for every device: for Macs with Apple silicon and with Intel, for iPhone and iPad, and for Fire tablets, as they are for Windows.": "Ingenium Full, Gift e Demo ora sono fatti per ogni dispositivo: per i Mac con chip Apple e con Intel, per iPhone e iPad, e per i tablet Fire, come lo sono per Windows.",
+"Lector's head now stands before Ephesus, made in 3D: the Library of Celsus at the foot of Curetes Street, by Day under a real photographed sky and by Night under the moon. Its words read clearly by Day and by Night.": "La testata di Lector ora si erge davanti a Efeso, fatta in 3D: la Biblioteca di Celso ai piedi della via dei Cureti, di giorno sotto un vero cielo fotografato e di notte sotto la luna. Le sue parole si leggono chiaramente di giorno e di notte.",
+"Lector's instrument: seven designs in gold to choose from in the head's corner (the reading glass, the lectern, the inkwell and the quill, the cipher disc, the treasure binding, the reading dial and the scroll movement). Pressed, it says the step the reading is at.": "Lo strumento di Lector: sette modelli in oro tra cui scegliere nell’angolo della testata (la lente, il leggio, il calamaio e la penna d’oca, il disco cifrante, la legatura preziosa, il quadrante di lettura e il meccanismo del rotolo). Premuto, dice a che punto è la lettura.",
+"Your apps in the library are brought up to their newest builds: Inkwell 7.57, whose Tabula no longer flashes a pale band at the foot of the page while you type, and Phaistos 4.13, its Master edition, with the Author Studio on the top bar.": "Le tue app nella libreria passano alle versioni più recenti: Inkwell 7.57, il cui Tabula non fa più lampeggiare una fascia chiara in fondo alla pagina mentre scrivi, e Phaistos 4.13, la sua edizione Master, con l’Author Studio nella barra in alto.",
+"Mentes's turret now holds a ball of glass in each port that holds a model, in that model's own colour, as the old turret did: the balls turn with the turret, drift a little under your pointer and rock when you press them.": "La torretta di Mentes ora tiene una sfera di vetro in ogni porta che ospita un modello, nel colore proprio di quel modello, come faceva la vecchia torretta: le sfere girano con la torretta, si spostano un poco sotto il tuo puntatore e oscillano quando le premi.",
+"In the Quiet Screen, the elven valley's middle waterfall, above the bridge and through its arch, now falls straight down its cliff, by Day and by Night; until now it ran down on a slant.": "Nello Schermo quieto, la cascata di mezzo della valle degli elfi, sopra il ponte e attraverso il suo arco, ora cade dritta lungo la sua parete, di giorno e di notte; finora scendeva in diagonale.",
+"When the look turns between Day and Night while you are on another page, as Auto does at dusk and at dawn, the instruments in the page heads now come back at their full size; until now Mentes's turret could come back small and off-centre.": "Quando l’aspetto passa dal giorno alla notte, o viceversa, mentre sei su un’altra pagina, come fa Auto al crepuscolo e all’alba, gli strumenti delle testate di pagina ora tornano alla loro piena grandezza; finora la torretta di Mentes poteva tornare piccola e fuori centro.",
+"Vocatio's head now stands before Delphi, made in 3D: the Temple of Apollo on its terrace under the cliffs of Parnassus, by Day under a real photographed sky and by Night under the moon. Its compass is now gilt in a warm honey gold, its medallions in ivory and plum, and its words read on open sky.": "La testata di Vocatio ora si erge davanti a Delfi, fatta in 3D: il tempio di Apollo sulla sua terrazza sotto le rupi del Parnaso, di giorno sotto un vero cielo fotografato e di notte sotto la luna. La sua bussola ora è dorata, di un caldo oro miele, i suoi medaglioni in avorio e prugna, e le sue parole si leggono su un cielo aperto.",
+"Vesta's head is now one whole scene, made in 3D: a round temple on its quay across a still lake, among stone pines and cypresses, by Day under a real photographed sky and by Night with the hearth's fire glowing in its door. The stones of your day's steps lie on the lake, which mirrors the temple and ripples as before; nothing fades or veils any part of the card.": "La testata di Vesta ora è un’unica scena intera, fatta in 3D: un tempio rotondo sul suo molo al di là di un lago tranquillo, tra pini domestici e cipressi, di giorno sotto un vero cielo fotografato e di notte con il fuoco del focolare che brilla sulla sua porta. Le pietre dei passi della tua giornata posano sul lago, che riflette il tempio e s’increspa come prima; nulla sfuma né vela alcuna parte della scheda.",
+"Vesta's lake now looks like real water: dark and deep where you look down into it and a mirror of the temple toward the far shore, with each stone of your day's steps sitting in it, ripples round it. Its words read clearly by Day, on calm water, a little heavier, each letter with a crisp light edge; on a sharp screen the pool is drawn at its full sharpness.": "Il lago di Vesta ora sembra acqua vera: scuro e profondo dove lo sguardo vi si immerge e uno specchio del tempio verso la riva lontana, con ogni pietra dei passi della tua giornata posata nell’acqua e increspature tutt’intorno. Le sue parole si leggono chiaramente di giorno, sull’acqua calma, un po’ più marcate, ogni lettera con un sottile bordo chiaro; su uno schermo nitido la vasca è disegnata con tutta la sua nitidezza.",
+"Vocatio's compass is now gilt in the very gold of the other instruments, and its broad chapter ring is now in the dial's pearl (by Night, its deep violet), so the gold stays on the case and the fine parts, lighter.": "La bussola di Vocatio ora è dorata con lo stesso oro degli altri strumenti, e il suo ampio anello graduato ora è della madreperla del quadrante (di notte, del suo viola profondo), così l’oro resta sulla cassa e sui dettagli fini, più leggero.",
+"Vocatio's head now stands on the road ahead, made in 3D: a gravel road with its wheel tracks at a crossroads, a wooden signpost pointing three ways and a milestone at its foot, low stone walls along the verges; the road runs on between cypresses, through fields and olive groves, past farmhouses, to a town of learning on its terraced hill, its domed hall, its bell tower and its tower houses inside battlemented walls. By Day its clouds stand crisp in a real photographed sky; by Night the same clouds are silvered by the moon above the town, whose windows are lit, like the road's lanterns. Nothing fades or veils any part of the card.": "La testata di Vocatio ora sta sulla strada davanti a te, fatta in 3D: una strada di ghiaia con i solchi delle ruote a un crocevia, un cartello di legno che indica tre direzioni e una pietra miliare ai suoi piedi, muretti di pietra lungo i bordi; la strada prosegue tra i cipressi, attraverso campi e uliveti, oltre le fattorie, fino a una città del sapere sulla sua collina a terrazze, con la sua sala a cupola, il suo campanile e le sue case torri dentro mura merlate. Di giorno le sue nuvole si stagliano nitide in un vero cielo fotografato; di notte quelle stesse nuvole sono argentate dalla luna sopra la città, con le sue finestre accese, come le lanterne della strada. Nulla sfuma né vela alcuna parte della scheda.",
+"Vocatio's compass has no grey left: the medallions of the stages still ahead are cream, its fine lines and ticks are bronze by Day and soft gold by Night, and its ivory is warmer; the gold and the violet are as before.": "La bussola di Vocatio non ha più nulla di grigio: i medaglioni delle tappe ancora da venire sono color crema, le sue linee sottili e le sue tacche sono bronzo di giorno e di un oro tenue di notte, e il suo avorio è più caldo; l’oro e il viola restano come prima.",
+"In the Quiet Screen, the elven valley's middle waterfall is slanted again, as it was first made, in its own place, and now has its pair beside it, slanting the same way: each pours from the cliff's own edge and widens as it falls, behind the bridge, which stays steady; two more waterfalls stand further along the cliffs. The water is the same filmed water. The valley's houses are quieter too: by Night moonlit stone, their windows lit low and amber, as lamps and candles; by Day old ivory stone.": "Nello Schermo quieto, la cascata di mezzo della valle degli elfi torna a scendere in diagonale, come fu fatta all’inizio, al suo posto, e ora ha la sua gemella accanto, inclinata nello stesso senso: ciascuna si riversa dal bordo stesso della parete e si allarga cadendo, dietro il ponte, che resta fermo; altre due cascate stanno più in là lungo le pareti. L’acqua è la stessa acqua filmata. Anche le case della valle sono più quiete: di notte pietra sotto la luna, le finestre accese basse e ambrate, come lampade e candele; di giorno antica pietra color avorio.",
+"Every edition of Ingenium now has the same heads and instruments as the master edition: the Guide and Settings open on heads of their own, each with its instrument; each head stands before its landscape; Mentes's turret is the gold turret, with a ball of glass in each port that holds a model; and Vesta opens on its temple across the lake.": "Ogni edizione di Ingenium ha ora le stesse testate e gli stessi strumenti dell’edizione master: la Guida e le Impostazioni si aprono su una testata propria, ciascuna con il suo strumento; ogni testata sta davanti al suo paesaggio; la torretta di Mentes è la torretta dorata, con una sfera di vetro in ogni porta che ospita un modello; e Vesta si apre sul suo tempio al di là del lago.",
+"The street of Babylon, the city in 3D that you can walk through from the Quiet Screen, is now in every edition of Ingenium, as it is in the master edition.": "La strada di Babilonia, la città in 3D che puoi percorrere a piedi dallo schermo calmo, è ora in ogni edizione di Ingenium, come nell’edizione master.",
+"In every language but English, the descriptions of the Guide's and Settings' instruments now read properly: an apostrophe no longer shows as a code.": "In ogni lingua tranne l’inglese, le descrizioni degli strumenti della Guida e delle Impostazioni ora si leggono correttamente: un apostrofo non appare più come un codice.",
+"Every instrument on the head cards now stands in one and the same gold, by Day and by Night, the instruments drawn live among them. In each head card's customising panel, one row turns every instrument to silver at once, and back to gold; the choice is kept, and every head follows it.": "Ogni strumento delle intestazioni è ora in un solo e medesimo oro, di giorno e di notte, compresi gli strumenti disegnati dal vivo. Nel pannello di personalizzazione di ogni intestazione, una riga porta tutti gli strumenti all’argento in una volta sola, e di nuovo all’oro; la scelta resta, e ogni intestazione la segue.",
+"Concordia's night sky is crisp now: its clouds come from a photograph of a real sky taken in a fraction of a second, brought to a moonlit night in the card's own violet grey, with the moon in open sky. The smeared haze is gone.": "Il cielo notturno di Concordia ora è nitido: le sue nuvole vengono da una fotografia di un cielo vero scattata in una frazione di secondo, portata a una notte di luna nel grigio viola della scheda, con la luna nel cielo aperto. La foschia sbavata è sparita.",
+"Vesta's sky is crisp now, in the sky and in the lake's mirror: by Day the same real sky read from a photograph with twice the detail, so its clouds are never enlarged; by Night the same clouds, moonlit, in place of the long exposure's smeared ones. The land, the temple and the trees are as they were.": "Il cielo di Vesta ora è nitido, nel cielo e nello specchio del lago: di giorno lo stesso cielo vero letto da una fotografia con il doppio del dettaglio, così le sue nuvole non sono mai ingrandite; di notte le stesse nuvole, al chiaro di luna, al posto di quelle sbavate della lunga posa. La terra, il tempio e gli alberi sono come prima.",
+"Vesta's card can now hold one of four instruments, chosen in its customising panel: the pool of stones, as before; Vesta's flame, an oil lamp whose real flame comes from photographs of a real candle flame, and which leaps when pressed; or the abacus, whose bead slides across when pressed. Each lifts under the pointer, in gold or in silver as every instrument is.": "La scheda di Vesta ora può portare uno di quattro strumenti, scelto nel suo pannello di personalizzazione: lo stagno di pietre, come prima; la fiamma di Vesta, una lucerna a olio la cui fiamma vera viene da fotografie di una vera fiamma di candela, e che guizza quando la premi; oppure l’abaco, la cui perla scivola quando lo premi. Ognuno si solleva sotto il puntatore, in oro o in argento come tutti gli strumenti.",
+"Vesta's fourth instrument is a real hourglass: its glass one blown double bulb, its sand rendered through the glass at every moment of its run, so it falls for about a minute, the falling stream drawn grain by grain; press it to turn it. Its sand is purple, or natural, chosen in a row of Vesta's customising panel; in gold or in silver, the silver polished and deep.": "Il quarto strumento di Vesta è una vera clessidra: il suo vetro è un unico doppio bulbo soffiato, la sua sabbia è resa attraverso il vetro in ogni momento della sua corsa, così che scorre per circa un minuto, il filo che cade disegnato granello per granello; premila per capovolgerla. La sua sabbia è viola, o naturale, a scelta in una riga del pannello di personalizzazione di Vesta; in oro o in argento, l’argento lucido e profondo."
 },
 "g": {
 "Status: {1}. The app needs its engine once before models can run.": "Stato: {1}. L’app ha bisogno del suo motore una volta prima che i modelli possano funzionare.",
@@ -6611,7 +7786,12 @@
 "{1} your password and your ten words. One more, kept somewhere else, makes being locked out very unlikely.": "{1} la tua password e le tue dieci parole. Un altro, conservato altrove, rende molto improbabile restare chiusi fuori.",
 "Used {n} facts Ingenium knows: {1}": "Ha usato {n} fatti che Ingenium conosce: {1}",
 "Used {n} fact Ingenium knows: {1}": "Ha usato {n} fatto che Ingenium conosce: {1}",
-"A model you made in Ollama keeps its instructions in its Modelfile. In a terminal, {1} followed by the model's name prints it. Paste it here: its instructions become a way of working, which any conversation can switch on with the + key, and a folder can carry.": "Un modello che hai creato in Ollama conserva le sue istruzioni nel suo Modelfile. In un terminale, {1} seguito dal nome del modello lo mostra. Incollalo qui: le sue istruzioni diventano un modo di lavorare, che qualsiasi conversazione può attivare con il tasto +, e che una cartella può portare."
+"A model you made in Ollama keeps its instructions in its Modelfile. In a terminal, {1} followed by the model's name prints it. Paste it here: its instructions become a way of working, which any conversation can switch on with the + key, and a folder can carry.": "Un modello che hai creato in Ollama conserva le sue istruzioni nel suo Modelfile. In un terminale, {1} seguito dal nome del modello lo mostra. Incollalo qui: le sue istruzioni diventano un modo di lavorare, che qualsiasi conversazione può attivare con il tasto +, e che una cartella può portare.",
+"GitHub calls it {1}": "GitHub lo chiama {1}",
+"Point at the tree to still it; {1} to see what it changed, in the panels below.": "Punta l’albero per fermarlo; {1} per vedere cosa ha cambiato, nei pannelli qui sotto.",
+"{1} Made in Opes: {2}": "{1} Fatto in Opes: {2}",
+"It works only in {1}.": "Lavora solo in {1}.",
+"It works only in {1} and {2}.": "Lavora solo in {1} e {2}."
 },
 "p": [
 [
@@ -10193,6 +11373,1198 @@
 [
 "{n} new",
 "{n} nuove"
+],
+[
+"GitHub's limit of requests without a token is reached for this hour; it opens again at {t}. A token (Chat, the + key, Add from GitHub) raises the limit.",
+"Il limite di richieste di GitHub senza token è stato raggiunto per quest’ora; si azzera alle {t}. Un token (Chat, il pulsante +, Aggiungi da GitHub) alza il limite."
+],
+[
+"GitHub refused to show {w} to this device.",
+"GitHub si è rifiutato di mostrare {w} a questo dispositivo."
+],
+[
+"{w} was not found on GitHub. Check the link; if it is private, add a token (Chat, the + key, Add from GitHub) and try again.",
+"{w} non è stato trovato su GitHub. Controlla il link; se è privato, aggiungi un token (Chat, il pulsante +, Aggiungi da GitHub) e riprova."
+],
+[
+"GitHub answered with an error ({#}).",
+"GitHub ha risposto con un errore ({#})."
+],
+[
+"Asking GitHub for {w}…",
+"Richiesta di {w} a GitHub…"
+],
+[
+"Reading its files: {#1} of {#2}…",
+"Lettura dei suoi file: {#1} di {#2}…"
+],
+[
+"Reading its issues: {#} so far…",
+"Lettura delle sue issue: {#} finora…"
+],
+[
+"Reading the comments: {#} so far…",
+"Lettura dei commenti: {#} finora…"
+],
+[
+"{w1} is in the folder {w2}: its README, {#1} files and {#2} issues ({#3} open).",
+"{w1} è nella cartella {w2}: il suo README, {#1} file e {#2} issue (aperte: {#3})."
+],
+[
+"{w} is up to date: {#1} files and {#2} issues ({#3} open).",
+"{w} è aggiornato: {#1} file e {#2} issue (aperte: {#3})."
+],
+[
+"{w1} is in the folder {w2}: its README, {#1} files and {#2} issue ({#3} open).",
+"{w1} è nella cartella {w2}: il suo README, {#1} file e {#2} issue (aperta: {#3})."
+],
+[
+"{w} is up to date: {#1} files and {#2} issue ({#3} open).",
+"{w} è aggiornato: {#1} file e {#2} issue (aperta: {#3})."
+],
+[
+"{w1} is in the folder {w2}: its README, {#1} file and {#2} issues ({#3} open).",
+"{w1} è nella cartella {w2}: il suo README, {#1} file e {#2} issue (aperte: {#3})."
+],
+[
+"{w} is up to date: {#1} file and {#2} issues ({#3} open).",
+"{w} è aggiornato: {#1} file e {#2} issue (aperte: {#3})."
+],
+[
+"{w1} is in the folder {w2}: its README, {#1} file and {#2} issue ({#3} open).",
+"{w1} è nella cartella {w2}: il suo README, {#1} file e {#2} issue (aperta: {#3})."
+],
+[
+"{w} is up to date: {#1} file and {#2} issue ({#3} open).",
+"{w} è aggiornato: {#1} file e {#2} issue (aperta: {#3})."
+],
+[
+"{w1} goes with your next message, in a new conversation in {w2}.",
+"{w1} accompagna il tuo prossimo messaggio, in una nuova conversazione in {w2}."
+],
+[
+"It could not be added: {w}",
+"Non è stato possibile aggiungerlo: {w}"
+],
+[
+"{w1} was taken out of {w2}.",
+"{w1} è stato tolto da {w2}."
+],
+[
+"Take {w1} out of {w2}? Its README, files and issues kept here go; the repository on GitHub is not touched.",
+"Togliere {w1} da {w2}? Il suo README, i file e le issue conservati qui se ne vanno; il repository su GitHub non viene toccato."
+],
+[
+"GitHub repository: {w}",
+"Repository GitHub: {w}"
+],
+[
+"{w1} Branch {w2}, brought in {d}, private. Its README goes with every conversation in this folder; a file or an issue goes with a conversation when you use it.",
+"{w1} Branch {w2}, repository privato importato il {d}. Il suo README accompagna ogni conversazione di questa cartella; i file e le issue accompagnano una conversazione quando li usi."
+],
+[
+"{w1} Branch {w2}, brought in {d}. Its README goes with every conversation in this folder; a file or an issue goes with a conversation when you use it.",
+"{w1} Branch {w2}, repository importato il {d}. Il suo README accompagna ogni conversazione di questa cartella; i file e le issue accompagnano una conversazione quando li usi."
+],
+[
+"Branch {w}, brought in {d}, private. Its README goes with every conversation in this folder; a file or an issue goes with a conversation when you use it.",
+"Branch {w}, repository privato importato il {d}. Il suo README accompagna ogni conversazione di questa cartella; i file e le issue accompagnano una conversazione quando li usi."
+],
+[
+"Branch {w}, brought in {d}. Its README goes with every conversation in this folder; a file or an issue goes with a conversation when you use it.",
+"Branch {w}, repository importato il {d}. Il suo README accompagna ogni conversazione di questa cartella; i file e le issue accompagnano una conversazione quando li usi."
+],
+[
+"Files ({#})",
+"File ({#})"
+],
+[
+"Issues ({#})",
+"Issue ({#})"
+],
+[
+"Left out: {r}. GitHub gave only part of a very large file list. Only the first 5,000 issues or 10,000 comments were read.",
+"Lasciato fuori: {r}. GitHub ha dato solo una parte di un elenco di file molto lungo. Sono state lette solo le prime 5.000 issue o i primi 10.000 commenti."
+],
+[
+"Left out: {r}. GitHub gave only part of a very large file list.",
+"Lasciato fuori: {r}. GitHub ha dato solo una parte di un elenco di file molto lungo."
+],
+[
+"Left out: {r}. Only the first 5,000 issues or 10,000 comments were read.",
+"Lasciato fuori: {r}. Sono state lette solo le prime 5.000 issue o i primi 10.000 commenti."
+],
+[
+"Left out: {r}.",
+"Lasciato fuori: {r}."
+],
+[
+"{#} not text (pictures, archives and the like)",
+"{#} non di testo (immagini, archivi e simili)"
+],
+[
+"{#} over 1 MB",
+"{#} oltre 1 MB"
+],
+[
+"{#} beyond 3,000 files or 25 MB of text",
+"{#} oltre 3.000 file o 25 MB di testo"
+],
+[
+"{#} GitHub did not give",
+"{#} che GitHub non ha dato"
+],
+[
+"Find a file in {w}",
+"Trova un file in {w}"
+],
+[
+"{#} more: type a few letters of a name to find them.",
+"Altri {#}: scrivi alcune lettere di un nome per trovarli."
+],
+[
+"{#} comment",
+"{#} commento"
+],
+[
+"{#} comments",
+"{#} commenti"
+],
+[
+"None of these. ({#} pull request was left out.)",
+"Nessuna issue di questo tipo. ({#} pull request è stata lasciata fuori.)"
+],
+[
+"None of these. ({#} pull requests were left out.)",
+"Nessuna issue di questo tipo. ({#} pull request sono state lasciate fuori.)"
+],
+[
+"This repository has no issues. ({#} pull request was left out.)",
+"Questo repository non ha issue. ({#} pull request è stata lasciata fuori.)"
+],
+[
+"This repository has no issues. ({#} pull requests were left out.)",
+"Questo repository non ha issue. ({#} pull request sono state lasciate fuori.)"
+],
+[
+"You agreed to these terms (Version {#}, {d1}) on {d2} at {t}. Kept on this device only.",
+"Hai accettato queste condizioni (Versione {#}, {d1}) il {d2} alle {t}. Conservato solo su questo dispositivo."
+],
+[
+"{n} file changed since the last version. Keeping it makes a point you can always come back to.",
+"{n} file modificato dall’ultima versione. Conservare la modifica crea un punto a cui puoi sempre tornare."
+],
+[
+"{n} files changed since the last version. Keeping it makes a point you can always come back to.",
+"{n} file modificati dall’ultima versione. Conservare la modifica crea un punto a cui puoi sempre tornare."
+],
+[
+"{n} change not kept yet",
+"{n} modifica non ancora conservata"
+],
+[
+"{n} changes not kept yet",
+"{n} modifiche non ancora conservate"
+],
+[
+"{n} change not kept yet.",
+"{n} modifica non ancora conservata."
+],
+[
+"{n} changes not kept yet.",
+"{n} modifiche non ancora conservate."
+],
+[
+"{n} run failed",
+"{n} esecuzione non riuscita"
+],
+[
+"{n} runs failed",
+"{n} esecuzioni non riuscite"
+],
+[
+"{n} run failed.",
+"{n} esecuzione non riuscita."
+],
+[
+"{n} runs failed.",
+"{n} esecuzioni non riuscite."
+],
+[
+"{n1} open issue and {n2} open pull request",
+"{n1} issue aperta e {n2} pull request aperta"
+],
+[
+"{n1} open issue and {n2} open pull requests",
+"{n1} issue aperta e {n2} pull request aperte"
+],
+[
+"{n1} open issues and {n2} open pull request",
+"{n1} issue aperte e {n2} pull request aperta"
+],
+[
+"{n1} open issues and {n2} open pull requests",
+"{n1} issue aperte e {n2} pull request aperte"
+],
+[
+"A lesson: {s}",
+"Una lezione: {s}"
+],
+[
+"GitHub: {w} · {s}",
+"GitHub: {w} · {s}"
+],
+[
+"The tree of {w}'s versions",
+"L’albero delle versioni di {w}"
+],
+[
+"{n} version",
+"{n} versione"
+],
+[
+"{n} versions",
+"{n} versioni"
+],
+[
+"{n} version.",
+"{n} versione."
+],
+[
+"{n} versions.",
+"{n} versioni."
+],
+[
+"{n} idea",
+"{n} idea"
+],
+[
+"{n} ideas",
+"{n} idee"
+],
+[
+"{n} idea.",
+"{n} idea."
+],
+[
+"{n} ideas.",
+"{n} idee."
+],
+[
+"{n} release",
+"{n} versione pubblicata"
+],
+[
+"{n} releases",
+"{n} versioni pubblicate"
+],
+[
+"{n} release.",
+"{n} versione pubblicata."
+],
+[
+"{n} releases.",
+"{n} versioni pubblicate."
+],
+[
+"{#} and more versions",
+"{#} versioni o più"
+],
+[
+"{#} and more versions.",
+"{#} versioni o più."
+],
+[
+"{n} kept here",
+"{n} conservate qui"
+],
+[
+"{w}'s logo. Press it for fun.",
+"Il logo di {w}. Premilo per divertimento."
+],
+[
+"{w}: press me",
+"{w}: premimi"
+],
+[
+"This is the room's main key: {w}.",
+"Questo è il tasto principale della stanza: {w}."
+],
+[
+"{s} ✓",
+"{s} ✓"
+],
+[
+"#{#} opened Today, {t}",
+"#{#} aperta oggi, {t}"
+],
+[
+"#{#} closed Today, {t}",
+"#{#} chiusa oggi, {t}"
+],
+[
+"#{#} closed Today, {t} by version {w}",
+"#{#} chiusa oggi, {t} dalla versione {w}"
+],
+[
+"#{#1} closed Today, {t} by pull request #{#2}",
+"#{#1} chiusa oggi, {t} dalla pull request #{#2}"
+],
+[
+"You opened it Today, {t}",
+"L’hai aperta oggi, {t}"
+],
+[
+"{w} opened it Today, {t}",
+"{w} l’ha aperta oggi, {t}"
+],
+[
+"opened Today, {t}",
+"aperta oggi, {t}"
+],
+[
+"merged Today, {t}",
+"unita oggi, {t}"
+],
+[
+"closed Today, {t}",
+"chiusa oggi, {t}"
+],
+[
+"#{#} · {w1} into {w2} · opened Today, {t}",
+"#{#} · {w1} in {w2} · aperta oggi, {t}"
+],
+[
+"#{#} · {w1} into {w2} · merged Today, {t}",
+"#{#} · {w1} in {w2} · unita oggi, {t}"
+],
+[
+"#{#} · {w1} into {w2} · closed Today, {t}",
+"#{#} · {w1} in {w2} · chiusa oggi, {t}"
+],
+[
+"Closed Today, {t} without being merged. Reopen it to merge it.",
+"Chiusa oggi, {t} senza essere unita. Riaprila per unirla."
+],
+[
+"#{#} opened Yesterday, {t}",
+"#{#} aperta ieri, {t}"
+],
+[
+"#{#} closed Yesterday, {t}",
+"#{#} chiusa ieri, {t}"
+],
+[
+"#{#} closed Yesterday, {t} by version {w}",
+"#{#} chiusa ieri, {t} dalla versione {w}"
+],
+[
+"#{#1} closed Yesterday, {t} by pull request #{#2}",
+"#{#1} chiusa ieri, {t} dalla pull request #{#2}"
+],
+[
+"You opened it Yesterday, {t}",
+"L’hai aperta ieri, {t}"
+],
+[
+"{w} opened it Yesterday, {t}",
+"{w} l’ha aperta ieri, {t}"
+],
+[
+"opened Yesterday, {t}",
+"aperta ieri, {t}"
+],
+[
+"merged Yesterday, {t}",
+"unita ieri, {t}"
+],
+[
+"closed Yesterday, {t}",
+"chiusa ieri, {t}"
+],
+[
+"#{#} · {w1} into {w2} · opened Yesterday, {t}",
+"#{#} · {w1} in {w2} · aperta ieri, {t}"
+],
+[
+"#{#} · {w1} into {w2} · merged Yesterday, {t}",
+"#{#} · {w1} in {w2} · unita ieri, {t}"
+],
+[
+"#{#} · {w1} into {w2} · closed Yesterday, {t}",
+"#{#} · {w1} in {w2} · chiusa ieri, {t}"
+],
+[
+"Closed Yesterday, {t} without being merged. Reopen it to merge it.",
+"Chiusa ieri, {t} senza essere unita. Riaprila per unirla."
+],
+[
+"#{#} opened {d}, {t}",
+"#{#} aperta il {d}, {t}"
+],
+[
+"#{#} closed {d}, {t}",
+"#{#} chiusa il {d}, {t}"
+],
+[
+"#{#} closed {d}, {t} by version {w}",
+"#{#} chiusa il {d}, {t} dalla versione {w}"
+],
+[
+"#{#1} closed {d}, {t} by pull request #{#2}",
+"#{#1} chiusa il {d}, {t} dalla pull request #{#2}"
+],
+[
+"You opened it {d}, {t}",
+"L’hai aperta il {d}, {t}"
+],
+[
+"{w} opened it {d}, {t}",
+"{w} l’ha aperta il {d}, {t}"
+],
+[
+"opened {d}, {t}",
+"aperta il {d}, {t}"
+],
+[
+"merged {d}, {t}",
+"unita il {d}, {t}"
+],
+[
+"closed {d}, {t}",
+"chiusa il {d}, {t}"
+],
+[
+"#{#} · {w1} into {w2} · opened {d}, {t}",
+"#{#} · {w1} in {w2} · aperta il {d}, {t}"
+],
+[
+"#{#} · {w1} into {w2} · merged {d}, {t}",
+"#{#} · {w1} in {w2} · unita il {d}, {t}"
+],
+[
+"#{#} · {w1} into {w2} · closed {d}, {t}",
+"#{#} · {w1} in {w2} · chiusa il {d}, {t}"
+],
+[
+"Closed {d}, {t} without being merged. Reopen it to merge it.",
+"Chiusa il {d}, {t} senza essere unita. Riaprila per unirla."
+],
+[
+"Today, {t}",
+"Oggi, {t}"
+],
+[
+"Yesterday, {t}",
+"Ieri, {t}"
+],
+[
+"Issue {#}, open: {w}",
+"Issue {#}, aperta: {w}"
+],
+[
+"Issue {#}, closed: {w}",
+"Issue {#}, chiusa: {w}"
+],
+[
+"Pull request {#}, open: {w}",
+"Pull request {#}, aperta: {w}"
+],
+[
+"Pull request {#}, merged: {w}",
+"Pull request {#}, unita: {w}"
+],
+[
+"Pull request {#}, closed: {w}",
+"Pull request {#}, chiusa: {w}"
+],
+[
+"Issue #{#} is open.",
+"L’issue #{#} è aperta."
+],
+[
+"Delete issue #{#}?",
+"Eliminare l’issue #{#}?"
+],
+[
+"Issue #{#} is closed.",
+"L’issue #{#} è chiusa."
+],
+[
+"Issue #{#} is closed, with your comment.",
+"L’issue #{#} è chiusa, con il tuo commento."
+],
+[
+"Issue #{#} is open again.",
+"L’issue #{#} è di nuovo aperta."
+],
+[
+"Issue #{#} is deleted.",
+"L’issue #{#} è stata eliminata."
+],
+[
+"The title of #{#}",
+"Il titolo della #{#}"
+],
+[
+"The labels of #{#}",
+"Le etichette della #{#}"
+],
+[
+"Labels given: {w}",
+"Etichette date: {w}"
+],
+[
+"Labels given: {w1}; taken away: {w2}",
+"Etichette date: {w1}; tolte: {w2}"
+],
+[
+"taken away: {w}",
+"tolte: {w}"
+],
+[
+"The title was “{w}”",
+"Il titolo era «{w}»"
+],
+[
+"{n} comments",
+"{n} commenti"
+],
+[
+"There is already a milestone called “{w}”.",
+"C’è già un traguardo chiamato «{w}»."
+],
+[
+"Added to the milestone “{w}”",
+"Aggiunta al traguardo «{w}»"
+],
+[
+"Taken out of the milestone “{w}”",
+"Tolta dal traguardo «{w}»"
+],
+[
+"Moved from the milestone “{w1}” to “{w2}”",
+"Spostata dal traguardo «{w1}» a «{w2}»"
+],
+[
+"Start a new idea in Ideas, keep a version on it, and come back: it can then ask to be brought into {w}.",
+"Avvia una nuova idea in Idee, conservaci una versione e torna: potrà allora chiedere di essere portata in {w}."
+],
+[
+"Nothing to bring in: {w1} already has every version of {w2}.",
+"Niente da portare: {w1} ha già tutte le versioni di {w2}."
+],
+[
+"Pull request #{#} already asks for this.",
+"La pull request #{#} lo chiede già."
+],
+[
+"Pull request #{#} is open.",
+"La pull request #{#} è aperta."
+],
+[
+"Its versions are in {w}.",
+"Le sue versioni sono in {w}."
+],
+[
+"What {w1} changed since it parted from {w2} (at version {w3}). Press a file to see it line by line.",
+"Cosa ha cambiato {w1} da quando si è separata da {w2} (alla versione {w3}). Premi un file per vederlo riga per riga."
+],
+[
+"Pull request #{#} is closed. Its idea stays in Ideas.",
+"La pull request #{#} è chiusa. La sua idea resta in Idee."
+],
+[
+"The idea “{w}” is no longer here.",
+"L’idea «{w}» non è più qui."
+],
+[
+"Nothing in {w} crossed these changes: they come in cleanly.",
+"Niente in {w} ha incrociato queste modifiche: entrano senza problemi."
+],
+[
+"{w1} has every version of {w2}.",
+"{w1} ha tutte le versioni di {w2}."
+],
+[
+"Delete the idea “{w}”",
+"Elimina l’idea «{w}»"
+],
+[
+"You are working on “{w1}”: switch to {w2} in Ideas first.",
+"Stai lavorando su «{w1}»: passa prima a {w2} in Idee."
+],
+[
+"The idea “{w1}” is deleted. Its versions stay in {w2}.",
+"L’idea «{w1}» è stata eliminata. Le sue versioni restano in {w2}."
+],
+[
+"“{w}” is back in Ideas.",
+"«{w}» è di nuovo in Idee."
+],
+[
+"The idea “{w}” was deleted",
+"L’idea «{w}» è stata eliminata"
+],
+[
+"Moved to {s}.",
+"Spostato in {s}."
+],
+[
+"Add {n}",
+"Aggiungi {n}"
+],
+[
+"Delete the page “{w}”?",
+"Eliminare la pagina «{w}»?"
+],
+[
+"Editing “{w}”",
+"Modifica di «{w}»"
+],
+[
+"Writing “{w}”",
+"Scrittura di «{w}»"
+],
+[
+"There is a page called “{w}” already.",
+"C’è già una pagina chiamata «{w}»."
+],
+[
+"“{w}” is saved.",
+"La pagina «{w}» è stata salvata."
+],
+[
+"The history of “{w}”",
+"La cronologia di «{w}»"
+],
+[
+"{w} (working here)",
+"{w} (ci stai lavorando)"
+],
+[
+"“{w}” is not in this version",
+"«{w}» non è in questa versione"
+],
+[
+"Editing is for the idea you are working on, {w}: choose it above, or switch to this one in Ideas.",
+"Si modifica l’idea su cui lavori, {w}: sceglila qui sopra, o passa a questa in Idee."
+],
+[
+"You can edit the files of {w} only",
+"Puoi modificare solo i file di {w}"
+],
+[
+"In every file of {w} as it is now. Nothing changes until you press Replace; then each change waits under Changes, where any part can be put back.",
+"In ogni file di {w} com’è ora. Non cambia nulla finché non premi Sostituisci; poi ogni modifica aspetta in Modifiche, dove qualsiasi parte si può rimettere."
+],
+[
+"Part {n} is put back as it was in the version kept. The other changes stay.",
+"La parte {n} torna com’era nella versione conservata. Le altre modifiche restano."
+],
+[
+"Setting the start and {w} side by side…",
+"Affianco l’inizio e {w}…"
+],
+[
+"Setting {w1} and {w2} side by side…",
+"Affianco {w1} e {w2}…"
+],
+[
+"1 version from the start to {w}",
+"1 versione dall’inizio a {w}"
+],
+[
+"{n} versions from the start to {w}",
+"{n} versioni dall’inizio a {w}"
+],
+[
+"1 version from {w1} to {w2}",
+"1 versione da {w1} a {w2}"
+],
+[
+"{n} versions from {w1} to {w2}",
+"{n} versioni da {w1} a {w2}"
+],
+[
+"{n} files changed",
+"{n} file modificati"
+],
+[
+"Where {w} ships from. Every package is made from here.",
+"Da dove viene consegnata {w}. Ogni pacchetto è creato da qui."
+],
+[
+"Now working on “{w}”. Your files follow it.",
+"Ora lavori su «{w}». I tuoi file la seguono."
+],
+[
+"main already has everything from “{w}”.",
+"main ha già tutto di «{w}»."
+],
+[
+"Both versions are in {n} file(s): open them in Code, keep one of each, then keep this version.",
+"Entrambe le versioni sono in {n} file: aprili in Codice, tieni una di ciascuna, poi conserva questa versione."
+],
+[
+"Saved: {w1}, {w2}. Any git clones it.",
+"Salvato: {w1}, {w2}. Qualsiasi git può clonarlo."
+],
+[
+"Saved: {w1}, {w2}.",
+"Salvato: {w1}, {w2}."
+],
+[
+"Release {w} marked.",
+"Versione pubblicata {w} segnata."
+],
+[
+"What must be true before anything joins {w}. Fabrica holds to them on this computer; a program other than Fabrica that writes to the repository is not held by them.",
+"Ciò che deve essere vero prima che qualcosa si unisca a {w}. Fabrica le rispetta su questo computer; un programma diverso da Fabrica che scrive nel repository non vi è vincolato."
+],
+[
+"Rules before main: everything {w} waits for is here.",
+"Regole prima di main: tutto ciò che {w} aspetta è qui."
+],
+[
+"{n} left in the code",
+"{n} lasciati nel codice"
+],
+[
+"Fabrica could not name the licence of: {w}",
+"Fabrica non ha potuto indicare la licenza di: {w}"
+],
+[
+"{n} new while you were away",
+"{n} novità mentre eri via"
+],
+[
+"nothing loaded or called from outside the app, in {n} files read",
+"niente caricato o chiamato da fuori dell’app, in {n} file letti"
+],
+[
+"Release notes for {w}",
+"Note di rilascio per {w}"
+],
+[
+"over {n}",
+"oltre {n}"
+],
+[
+"files now · {w}",
+"file ora · {w}"
+],
+[
+"{n} open",
+"{n} aperte"
+],
+[
+"{n} closed issues",
+"{n} issue chiuse"
+],
+[
+"{n1} merged · {n2} closed pull requests",
+"{n1} unite · {n2} pull request chiuse"
+],
+[
+"the last 16 weeks · {n}",
+"le ultime 16 settimane · {n}"
+],
+[
+"The week of {d}",
+"La settimana del {d}"
+],
+[
+"1 version · since {d}",
+"1 versione · dal {d}"
+],
+[
+"{n} versions · since {d}",
+"{n} versioni · dal {d}"
+],
+[
+"Other ({w})",
+"Altro ({w})"
+],
+[
+"{w} is starred: it stands first in Your apps.",
+"{w} ha la stella: viene per prima in Le tue app."
+],
+[
+"Forked from {w}",
+"Fork di {w}"
+],
+[
+"Made from the template {w}",
+"Creata dal modello {w}"
+],
+[
+"{w} is the main idea.",
+"{w} è l’idea principale."
+],
+[
+"There is a label called “{w}” already.",
+"C’è già un’etichetta chiamata «{w}»."
+],
+[
+"The label “{w}” is kept.",
+"L’etichetta «{w}» è conservata."
+],
+[
+"Remove the label “{w}”?",
+"Togliere l’etichetta «{w}»?"
+],
+[
+"{w1} is here, with the whole history of {w2}.",
+"{w1} è qui, con tutta la cronologia di {w2}."
+],
+[
+"A new app from {w}",
+"Una nuova app da {w}"
+],
+[
+"{w1} is here, made from {w2}.",
+"{w1} è qui, creata da {w2}."
+],
+[
+"Bring back the issues and pages in “{w}”?",
+"Riportare le issue e le pagine di «{w}»?"
+],
+[
+"It holds the notes of {n} apps. For each of them, what the copy holds takes the place of what is here now. Apps the copy does not name are not touched.",
+"Contiene le note di {n} app. Per ciascuna, ciò che la copia contiene prende il posto di ciò che c’è ora. Le app che la copia non nomina non vengono toccate."
+],
+[
+"Made · {w}",
+"Creato · {w}"
+],
+[
+"Make and save: {s}",
+"Crea e salva: {s}"
+],
+[
+"Make and save again: {s}",
+"Crea e salva di nuovo: {s}"
+],
+[
+"Choose a way: {s}",
+"Scegli un modo: {s}"
+],
+[
+"Make the chosen ({n})",
+"Crea la selezione ({n})"
+],
+[
+"{#} min left",
+"{#} min rimasti"
+],
+[
+"break, {#} min",
+"pausa, {#} min"
+],
+[
+"On in Blender {#}",
+"Attiva in Blender {#}"
+],
+[
+"Needs Blender {#}",
+"Serve Blender {#}"
+],
+[
+"{#} · GPL licence · a Blender add-on",
+"{#} · licenza GPL · un’estensione di Blender"
+],
+[
+"{#} KB",
+"{#} KB"
+],
+[
+"Made by {w}",
+"Fatto da {w}"
+],
+[
+"On in Blender {#} kept by Opes, in its own settings. A Blender you installed yourself is never touched.",
+"Attiva nel Blender {#} tenuto da Opes, nelle sue impostazioni. Un Blender che hai installato tu non viene mai toccato."
+],
+[
+"It needs Blender {#1} or newer; the Blender kept here is {#2}.",
+"Serve Blender {#1} o più recente; il Blender tenuto qui è {#2}."
+],
+[
+"Blender opens, with {w} on.",
+"Blender si apre, con {w} attiva."
+],
+[
+"{w} was removed.",
+"{w} è stato rimosso."
+],
+[
+"It was not removed: {s}",
+"Non è stato rimosso: {s}"
+],
+[
+"Getting {w} from extensions.blender.org…",
+"Prendo {w} da extensions.blender.org…"
+],
+[
+"It could not be got: {s}",
+"Non è stato possibile prenderla: {s}"
+],
+[
+"{w} is on in Blender, checked against its makers' fingerprint.",
+"{w} è attiva in Blender, verificata con l’impronta dei suoi autori."
+],
+[
+"It was not added: {s}",
+"Non è stata aggiunta: {s}"
+],
+[
+"{#} of your add-ons are not in this Blender. Press to get them back.",
+"{#} delle tue estensioni non sono in questo Blender. Premi per riaverle."
+],
+[
+"They could not be got: {s}",
+"Non è stato possibile prenderle: {s}"
+],
+[
+"By Day, a quick look: {s}",
+"Di giorno, un’anteprima veloce: {s}"
+],
+[
+"By Day, the full picture: {s}",
+"Di giorno, l’immagine completa: {s}"
+],
+[
+"By Night, a quick look: {s}",
+"Di notte, un’anteprima veloce: {s}"
+],
+[
+"By Night, the full picture: {s}",
+"Di notte, l’immagine completa: {s}"
+],
+[
+"Tracing the light: sample {#1} of {#2}",
+"Traccio la luce: campione {#1} di {#2}"
+],
+[
+"Waiting for the night ({#})",
+"Aspetta la notte ({#})"
+],
+[
+"{#} renders ahead of it",
+"{#} render prima"
+],
+[
+"not drawn ({s})",
+"non disegnata ({s})"
+],
+[
+"Made by Day: {w}. It is in Made in Opes.",
+"Fatta di giorno: {w}. È in Fatto in Opes."
+],
+[
+"Made by Night: {w}. It is in Made in Opes.",
+"Fatta di notte: {w}. È in Fatto in Opes."
+],
+[
+"Blender could not draw {w}: {s}",
+"Blender non ha potuto disegnare {w}: {s}"
+],
+[
+"It could not be done: {s}",
+"Non è stato possibile farlo: {s}"
+],
+[
+"{#1} of {#2}",
+"{#1} di {#2}"
+],
+[
+"All {#}",
+"Tutti i {#}"
+],
+[
+"A new render waits for the night, from {#1} to {#2}.",
+"Un nuovo render aspetta la notte, dalle {#1} alle {#2}."
+],
+[
+"{d} · from Opes",
+"{d} · da Opes"
+],
+[
+"{d} · from Chat",
+"{d} · da Chat"
+],
+[
+"{d} · from a page",
+"{d} · da una pagina"
+],
+[
+"{d} · from Opes · being drawn",
+"{d} · da Opes · in disegno"
+],
+[
+"{d} · from Chat · being drawn",
+"{d} · da Chat · in disegno"
+],
+[
+"Made {d} in Opes · a quick look",
+"Fatta il {d} in Opes · un’anteprima veloce"
+],
+[
+"Made {d} in Opes · the full picture",
+"Fatta il {d} in Opes · l’immagine completa"
+],
+[
+"Made {d} from Chat · a quick look",
+"Fatta il {d} da Chat · un’anteprima veloce"
+],
+[
+"Made {d} from Chat · the full picture",
+"Fatta il {d} da Chat · l’immagine completa"
+],
+[
+"Made {d} in Opes · being drawn",
+"Fatta il {d} in Opes · in disegno"
+],
+[
+"Made {d} from Chat · being drawn",
+"Fatta il {d} da Chat · in disegno"
+],
+[
+"It could not begin: {s}",
+"Non è potuta iniziare: {s}"
+],
+[
+"Saved: {w}",
+"Salvata: {w}"
+],
+[
+"It was not saved: {s}",
+"Non è stata salvata: {s}"
+],
+[
+"{#1} × {#2} points, {#3} samples, drawn by the graphics chip in {#4} seconds",
+"{#1} × {#2} punti, {#3} campioni, disegnata dal chip grafico in {#4} secondi"
+],
+[
+"{#1} × {#2} points, {#3} samples, drawn by the processor in {#4} seconds",
+"{#1} × {#2} punti, {#3} campioni, disegnata dal processore in {#4} secondi"
+],
+[
+"{#1} shapes, {#2} lights of its own. Kept beside its pictures: {w}",
+"{#1} forme, {#2} luci proprie. Tenuta accanto alle sue immagini: {w}"
+],
+[
+"{#1} shapes, {#2} light of its own. Kept beside its pictures: {w}",
+"{#1} forme, {#2} luce propria. Tenuta accanto alle sue immagini: {w}"
+],
+[
+"{#1} shape, {#2} lights of its own. Kept beside its pictures: {w}",
+"{#1} forma, {#2} luci proprie. Tenuta accanto alle sue immagini: {w}"
+],
+[
+"{#1} shape, {#2} light of its own. Kept beside its pictures: {w}",
+"{#1} forma, {#2} luce propria. Tenuta accanto alle sue immagini: {w}"
+],
+[
+"{#1} GB in all; {#2} GB free on this computer.",
+"{#1} GB in tutto; {#2} GB liberi su questo computer."
+],
+[
+"{#1} MB in all; {#2} GB free on this computer.",
+"{#1} MB in tutto; {#2} GB liberi su questo computer."
+],
+[
+"Clear what can be made again ({#} MB)",
+"Svuota ciò che si può rifare ({#} MB)"
+],
+[
+"Clear what can be made again ({#} GB)",
+"Svuota ciò che si può rifare ({#} GB)"
+],
+[
+"{#} MB freed.",
+"{#} MB liberati."
+],
+[
+"{#} GB freed.",
+"{#} GB liberati."
+],
+[
+"It was not cleared: {s}",
+"Non è stato svuotato: {s}"
+],
+[
+"{#} newer versions are listed.",
+"Ci sono {#} versioni più recenti in elenco."
+],
+[
+"(you have {#}). {s}",
+"(hai {#}). {s}"
+],
+[
+"“{w}”: {#1} shapes, {#2} lights. Blender draws a quick look by Day and by Night on this computer, about a minute of its work. The model sends only this recipe, never code.",
+"«{w}»: {#1} forme, {#2} luci. Blender disegna un’anteprima veloce di giorno e di notte su questo computer, circa un minuto di lavoro. Il modello invia solo questa ricetta, mai codice."
+],
+[
+"What Opes can make for {w}: Blender draws on this computer, by Day and by Night, and nothing runs without your yes.",
+"Ciò che Opes può fare per {w}: Blender disegna su questo computer, di giorno e di notte, e nulla parte senza il tuo sì."
+],
+[
+"What Opes can make for {w}. Blender draws on your Mac or PC, in the Ingenium app.",
+"Ciò che Opes può fare per {w}. Blender disegna sul tuo Mac o PC, nell’app Ingenium."
+],
+[
+"What Opes can make for {w}. Blender draws on your Mac or PC, in the Phaistos app.",
+"Ciò che Opes può fare per {w}. Blender disegna sul tuo Mac o PC, nell’app Phaistos."
+],
+[
+"{w} is on in conversations.",
+"{w} è attivo nelle conversazioni."
+],
+[
+"{w} are on in conversations.",
+"{w} sono attivi nelle conversazioni."
+],
+[
+"Remove {w} from this computer? Its folder goes with it.",
+"Togliere {w} da questo computer? La sua cartella se ne va con lui."
+],
+[
+"{w} opens in its own window.",
+"{w} si apre nella sua finestra."
+],
+[
+"{w} is not kept on this computer yet: press Get it.",
+"{w} non è ancora su questo computer: premi Prendilo."
+],
+[
+"{w} comes to this computer app in a coming build.",
+"{w} arriva nell’app del computer in una prossima versione."
+],
+[
+"The lighter model is beside the first one: {#}% of its size.",
+"Il modello più leggero è accanto al primo: {#}% della sua dimensione."
+],
+[
+"Made by FFmpeg on {d}.",
+"Fatto da FFmpeg il {d}."
+],
+[
+"It could not be made: {s}",
+"Non è stato possibile farla: {s}"
+],
+[
+"It was not made lighter: {s}",
+"Non è stato alleggerito: {s}"
+],
+[
+"It was not made: {s}",
+"Non è stato fatto: {s}"
+],
+[
+"It could not be shown: {s}",
+"Non è stato possibile mostrarlo: {s}"
 ]
 ]
 }

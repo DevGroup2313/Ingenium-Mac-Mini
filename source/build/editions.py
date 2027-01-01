@@ -77,10 +77,13 @@ def skip_modules(ed):
         out |= {"r381.js"}  # 7.83: the full edition's check and error list for Troubleshoot (its own room in Settings)
     out |= {"r353.js"}  # 7.62: the Author Studio raised, the master's alone, as the studio is
     out |= {"r458.js"}  # 8.93: The page, the Author Studio's room for the page itself, the master's alone, as the studio is
-    out |= {"r459.js"}  # 8.94 (made as 8.92's r458): the Guide's and Settings's heads and the instruments she approved (their pictures, 11 MB, beside the page), the master's alone
+    # 9.17 (1 January 2027): r459 is no longer left out. 8.94 kept the Guide's and Settings's heads, the heads' landscapes and the instruments
+    # she approved (their pictures, 11 MB) to the master edition alone, and every other edition kept its earlier instruments. Her words:
+    # "The Full and Gift editions seems to be missing key features and updates. This is not acceptable, I WAS VERY CLEAR ABOUT WANTING FULL
+    # PARITY ACROSS THE BUILDS AND EDITIONS. FIX IT NOW." Every edition now carries them (their pictures beside the page, carried.py).
     out |= {"r246.js"}  # 6.48: the Offline Project made from her apps in Fabrica, the master's alone (it gathers her four apps)
     out |= {"r268.js"}  # 6.77: the demonstrations the master edition carries for it (her apps' demos), the master's alone
-    out |= {"r462.js"}  # 9.01: the Offline Project among her apps on every page, made fresh, the master's alone (it gathers her apps)
+    out |= {"r480.js"}  # 9.19: the Offline Project among her apps on every page, made fresh, the master's alone (it gathers her apps)
     out |= {"r420.js"}  # 8.11: every edition of her apps made in Fabrica, from the recipes the master edition alone carries
     out |= {"r275.js"}  # 6.82: puts back the copy of itself an app carried inside the page leaves out; only the master carries the apps
     out |= {"r258.js"}  # 6.65: her build library on the Folders page, the master's alone (it names her apps; modules/r208.js calls it only where it is)
@@ -90,6 +93,9 @@ def skip_modules(ed):
     out |= {"r387.js"}  # 7.86: what her apps are, in her words (it names her apps), the master's alone
     out |= {"r345.js"}  # 7.55: the record of Ingenium's security, profiles and design, put into Ingenium's folder, the master's alone (her ways and her apps' plans)
     out |= {"r423.js"}  # 8.18: Cambridge winter nights, her own recording (nature/), the master's alone
+    if ed in ("gift", "demo"):
+        out |= {"r469.js"}  # 9.12: Ingenium's paid pages and their tiers: the master edition (Selling these pages) and the full edition
+        # (Your pages) carry them; a gift is never sold, and the demo sells nothing (her approval, 31 December 2026: "Approve Ingenium tiers")
     if ed != "full":
         out |= {"r430.js"}  # 8.24: Clavis in the browser: the master's, and the full edition's at her word ("feel free to add Clavis to Ingenium's full edition")
     if has_fabrica(ed) and carries_desk(ed):
@@ -102,7 +108,10 @@ def skip_modules(ed):
     if not has_lector(ed):
         out |= {"r107.js", "r108.js", "r148.js"}  # Lector, as approved; how it reads; how it writes
         out |= {"r188.js"}  # 6.8.3: the Career Studio, which writes with Lector ("Please keep the Lector page and the new Career Studio page off the demo and its tour")
-        out |= {"r283.js", "r290.js"}  # 6.93: the counsellor, and the heads of the Career Studio and Lector, where those pages are
+        out |= {"r283.js"}  # 6.93: the counsellor, where the Career Studio is
+        # 9.17: r290, the heads of the Career Studio and Lector, is also the heads' own kit (IngStudios.kit.hero) that Vesta's head and the
+        # Guide's and Settings's heads are made with: every edition carries it now (it shapes only the pages that are there)
+        out |= {"r470.js"}  # 9.14: Vocatio's head (its two pictures; since 9.16 the road ahead), where the Career Studio is
         out |= {"r293.js"}  # 6.94: the Career Studio's compass, turned on (held), where that page is
         out |= {"r382.js"}  # 7.83: Vocatio's submission pack and its dates in Vesta, where the Career Studio is
     if not has_fabrica(ed):

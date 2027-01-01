@@ -64,13 +64,29 @@ def _grain(nt, b, period=0.010, strength=0.05, distortion=2.0, kind="rings", tan
         try: nt.links.new(tg.outputs["Tangent"], b.inputs["Tangent"])
         except Exception: pass
     return w
+GOLD = os.environ.get("ING_METAL", "") == "gold"
+GOLD2 = GOLD and os.environ.get("ING_GOLD2", "1") == "1"   # (30 December 2026) the richer gold, by default; ING_GOLD2=0 for the gold of 9.10   # (29 December 2026) Concordia's movement in warm gold, at her word: "the silver of the engine
+#                                                      clashes with the Roman forum's colour palette"; every other instrument keeps its silver
 def silver(look, polish=False):
-    if look == "night": rgb, r = ((0.42, 0.41, 0.47) if polish else (0.30, 0.29, 0.34)), (0.18 if polish else 0.30)
+    if GOLD:
+        # gold by Day, a deep antique gold by Night (as the silver became gunmetal), the same satin grain and the same roughness
+        if look == "night": rgb, r = ((0.60, 0.45, 0.24) if polish else (0.44, 0.32, 0.17)), (0.18 if polish else 0.30)
+        else: rgb, r = ((1.0, 0.79, 0.44) if polish else (0.93, 0.71, 0.39)), (0.16 if polish else 0.28)
+        if GOLD2:
+            # (30 December 2026) a richer gold, at her word of Lector's: "the gold does look a bit pale and faded": warmer and fuller by Day,
+            # and by Night a warm deep gold in place of the greyish antique one, so it never reads as champagne
+            if os.environ.get("ING_GOLD2V", "3") == "3":
+                if look == "night": rgb = (0.84, 0.52, 0.17) if polish else (0.64, 0.38, 0.11)
+                else: rgb = (1.0, 0.62, 0.21) if polish else (0.90, 0.53, 0.16)
+            elif look == "night": rgb = (0.80, 0.54, 0.21) if polish else (0.62, 0.41, 0.15)
+            else: rgb = (1.0, 0.70, 0.29) if polish else (0.92, 0.61, 0.24)
+    elif look == "night": rgb, r = ((0.42, 0.41, 0.47) if polish else (0.30, 0.29, 0.34)), (0.18 if polish else 0.30)
     else: rgb, r = ((0.95, 0.95, 0.97) if polish else (0.86, 0.86, 0.90)), (0.16 if polish else 0.28)
     if V2: r = (0.27 if polish else 0.40) + (0.02 if look == "night" else 0.0)
+    if GOLD: r = (0.19 if polish else 0.28) + (0.02 if look == "night" else 0.0)     # (her word of the gold: "crisp, refined and sharpened")
     m, nt, b = C._bsdf("silver%s_%s" % ("p" if polish else "", look)); C._set(b, "Base Color", (*rgb, 1)); C._set(b, "Metallic", 1.0); C._set(b, "Roughness", r)
     if V2:
-        g = float(os.environ.get("ING_GRAIN", "1")); C._set(b, "Anisotropic", 0.45 if polish else 0.6); _grain(nt, b, 0.011 if polish else 0.014, (0.07 if polish else 0.13) * g, 1.2); return m
+        g = float(os.environ.get("ING_GRAIN", "1")) * (1.35 if GOLD else 1.0); C._set(b, "Anisotropic", 0.45 if polish else 0.6); _grain(nt, b, 0.011 if polish else 0.014, (0.07 if polish else 0.13) * g, 1.2); return m
     C._set(b, "Anisotropic", 0.35); _bump(nt, b, 900, 0.03); return m
 def steel(look):
     """(v2) a darker satin steel beside the bright silver, so that the parts stand apart: grey steel by Day, near black by Night"""
@@ -87,7 +103,7 @@ def face(look, turned=True):
     m, nt, b = C._bsdf("face_" + look + ("" if turned else "_paper"))
     if V2:
         # (v2) the pearl a shade deeper, so that it never washes out; turned with a fine guilloche of waved rings (paper stays plain)
-        if look == "day": C._set(b, "Base Color", (0.88, 0.87, 0.93, 1)); C._set(b, "Roughness", 0.40); C._set(b, "Sheen Weight", 0.4); C._set(b, "Coat Weight", 0.15)
+        if look == "day": C._set(b, "Base Color", ((0.93, 0.79, 0.56, 1) if GOLD else (0.88, 0.87, 0.93, 1))); C._set(b, "Roughness", 0.40); C._set(b, "Sheen Weight", 0.4); C._set(b, "Coat Weight", 0.15)
         else: C._set(b, "Base Color", (0.075, 0.04, 0.17, 1)); C._set(b, "Roughness", 0.40); C._set(b, "Coat Weight", 0.2)
         if turned: _grain(nt, b, 0.016, 0.10, 3.5, tangent=False)
         else: _bump(nt, b, 260, 0.02)
@@ -210,6 +226,7 @@ def faint(look):
     """an engraved line: grey silver by Day, a faint lilac by Night (never a bright ring)"""
     m, nt, b = C._bsdf("faint_" + look); C._set(b, "Base Color", ((0.55, 0.54, 0.60, 1) if look == "day" else (0.30, 0.24, 0.46, 1))); C._set(b, "Metallic", 0.6); C._set(b, "Roughness", 0.4)
     if V2 and look == "day": C._set(b, "Base Color", (0.36, 0.35, 0.42, 1))
+    if GOLD and look == "day": C._set(b, "Base Color", (0.44, 0.32, 0.17, 1))     # (the gold movement: lines of warm bronze on its champagne floor)
     return m
 def engine_rings(name, r0, r1, n, z, look, width=0.0025, skip=None):
     """fine engraved circles across a face, as the compass's dial has; none across the openings listed in skip ((radius, half width))"""

@@ -37,11 +37,11 @@ var W = {
   clv.variants = (BUILD.apps && BUILD.apps.clavis) || [];
   APPS.push(clv); BYSLUG.clavis = clv; BYK.clavis = clv;
 })();
-/* 9.01: the language the hall opens in: the one chosen here before, else this device's own (English (US) on an American device), else
+/* 9.19: the language the hall opens in: the one chosen here before, else this device's own (English (US) on an American device), else
    English (UK), the hall's own */
 (function () { var saved = store.get("lang", ""); if (saved && LANG_ORDER.indexOf(saved) >= 0) { lang = saved; return; }
   var n = String(navigator.language || "").toLowerCase(), two = n.slice(0, 2); lang = n === "en-us" ? "en-US" : (two !== "en" && LANG_ORDER.indexOf(two) >= 0 ? two : "en"); })();
-/* 9.01: each app's words in every language (APP_TR, lang/*.json); English (US) from English, and a name kept as it is */
+/* 9.19: each app's words in every language (APP_TR, lang/*.json); English (US) from English, and a name kept as it is */
 (function () { var F = ["name", "line", "about", "tries", "runs"];
   APPS.forEach(function (a) { var T = APP_TR[a.k] || {};
     F.forEach(function (f) { var o = a[f]; if (!o || typeof o !== "object") return;
@@ -106,7 +106,7 @@ function paintStage(rise) {
 function paintSeals() { var nt = night();
   [].forEach.call(hall.querySelectorAll(".sk"), function (h) { var k = h.getAttribute("data-k"); if ((TRIO && k === "inkwell") || HIDDEN_APPS[k]) { h.innerHTML = ""; return; }
     h.innerHTML = sealKey(k, nt, +h.getAttribute("data-size") || 72, h.getAttribute("data-go")); }); }
-/* 9.01: a device's caption in the language of the page (only the Fire tablet's two ways of standing need words) */
+/* 9.19: a device's caption in the language of the page (only the Fire tablet's two ways of standing need words) */
 function capOf(d) { return d[0] === "fire_hd10_upright" ? "Fire HD 10, " + t("fireUp") : d[0] === "fire_hd10_sideways" ? "Fire HD 10, " + t("fireSide") : d[1]; }
 function paintShelf() {
   var s = $("shelf"), box = $("devices"); if (!s) return; s.innerHTML = "";
@@ -134,7 +134,10 @@ var HALL = window.__opHall = {
   surfaces: SURF, painted: PAINTED,
   /* called after the surfaces are put back as built and the changes laid over them */
   repaint: function () { paintWords(); paintHallArt(false); observeSections(); if (window.__opAfterRender) window.__opAfterRender(); },
-  go: function (h) { go(h); }, night: night, lang: function () { return lang; }, t: t, store: store, build: BUILD, knock: knock, toast: null
+  go: function (h) { go(h); }, night: night, lang: function () { return lang; },
+  /* 9.19: every language of the hall, and each one's own name, for the Author Studio's choice of the language it writes in */
+  langs: function () { return langs(); }, native: function (l) { return NATIVE[l] || l; },
+  t: t, store: store, build: BUILD, knock: knock, toast: null
 };
 
 /* ---- the seals: still at rest; under the pointer they pop out, and they sink when pressed (her signature, 27 December 2026) ---- */
@@ -272,12 +275,12 @@ function paintWords() {
   $("builds").textContent = BUILD.line || "";
   paintSwitch(); if (cur) paintRoom();
 }
-function setLang(l) { lang = langOk(l); store.set("lang", lang); LAYER.render(); if (window.__opAfterWords) window.__opAfterWords(); }  /* 9.01: the blocks too */
+function setLang(l) { lang = langOk(l); store.set("lang", lang); LAYER.render(); if (window.__opAfterWords) window.__opAfterWords(); }  /* 9.19: the blocks too */
 /* the language key and its own list (the owner's words, 27 December 2026: "The language button needs its own drop down list panel
    because it will grow and right now its a little confusing how it works with the whole top bar"): the key names the language the
    page is in, with a small arrow; pressed, it opens its own list beneath it, one line for each language the page has words in (so
    the list grows as languages are added), each in its own name, the one in use ticked. Every line lifts under the pointer. */
-var NATIVE = LANG_NATIVE;  /* 9.01: English (UK) and English (US), then the languages of her apps, each in its own words */
+var NATIVE = LANG_NATIVE;  /* 9.19: English (UK) and English (US), then the languages of her apps, each in its own words */
 var GLOBE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9s1.3-6.3 3.9-9z"/></svg>';
 var CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
 var TICK = '<svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
@@ -414,14 +417,14 @@ var LAYER = window.__opLayer = (function () {
     return css;
   }
   function paintLook() { var st = document.getElementById("op-look"); if (!st) { st = document.createElement("style"); st.id = "op-look"; document.head.appendChild(st); } st.textContent = lookCss(); }
-  /* 9.01: the blocks of the page in its language (TR, lang/*.json), laid over the page as built, before the author's changes; English (US)
+  /* 9.19: the blocks of the page in its language (TR, lang/*.json), laid over the page as built, before the author's changes; English (US)
      is the English with American spelling, its references and names kept */
   function laySpeech() { var T = TR[lang], us = lang === "en-US"; if (!T && !us) return;
     Object.keys(SURF).forEach(function (k) { var top = SURF[k]; if (!top) return;
       $$("[data-t]", top).forEach(function (el) { var key = el.getAttribute("data-t");
         if (us) { if (!KEEP_T[key]) { var h = el.innerHTML, u = usSpell(h); if (u !== h) el.innerHTML = u; } return; }
         var v = T[key]; if (typeof v === "string") el.innerHTML = v; }); }); }
-  /* an edit of a block's words belongs to the language it was made in (an edit from before 9.01 is English); English (UK) and (US) share theirs;
+  /* an edit of a block's words belongs to the language it was made in (an edit from before 9.19 is English); English (UK) and (US) share theirs;
      an English edit still shows in another language where that language has no words of its own for the block */
   function ownLang(op) { var L0 = langFam(op.lang || "en"), L1 = langFam(lang); if (L0 === L1) return true; if (L0 !== "en") return false;
     var el = find(op.el), key = el && el.getAttribute("data-t"); return !(key && TR[lang] && TR[lang][key] !== undefined); }
