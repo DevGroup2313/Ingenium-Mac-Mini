@@ -83,6 +83,17 @@ html body[data-theme="night"] .ihx-ic-panel:not(#ihx-z):not(#ihx-y){background:l
 .ihx-ic-title{font:600 20px/1.2 var(--px-serif,"Cormorant Garamond",Georgia,serif);letter-spacing:.005em}
 .ihx-ic-hint{font:400 12px/1.45 var(--px-sans,"Inter",system-ui,sans-serif);opacity:.78;margin-top:-4px}
 .ihx-ic-list{display:flex;flex-direction:column;gap:7px;margin-top:2px}
+/* 9.18: every instrument in gold or in silver, the first row of the customising panel (her words: "folded into the existing customising panel") */
+.ihx-ic-metal{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:6px;margin:2px 0 2px;padding:8px 10px;border-radius:14px;border:1px solid rgba(184,141,62,.35);background:rgba(255,255,255,.7);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 1px 2px rgba(18,38,66,.08)}
+html body[data-theme="night"] .ihx-ic-metal{background:rgba(20,36,64,.75);border-color:rgba(232,196,121,.28);box-shadow:0 1px 0 rgba(255,255,255,.05) inset}
+.ihx-ic-metal b{font:600 12.5px/1.25 var(--px-sans,"Inter",system-ui,sans-serif)}
+html body .ihx-ic-mt:not(#ihx-z){-webkit-appearance:none;appearance:none;border:1px solid rgba(110,80,180,.22);border-radius:999px;padding:6px 13px;cursor:pointer;font:600 12px/1 var(--px-sans,"Inter",system-ui,sans-serif);color:inherit;background:transparent;transition:transform .2s ease,box-shadow .2s ease}
+html body .ihx-ic-mt:not(#ihx-z):hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(18,38,66,.14)}
+html body .ihx-ic-mt:not(#ihx-z):active{transform:translateY(.5px) scale(.97)}
+html body .ihx-ic-mt.is-now.ihx-ic-mt-gold:not(#ihx-z){background:linear-gradient(180deg,#e9c06a,#b98425);border-color:transparent;color:#2a1a04;box-shadow:0 0 0 1.5px rgba(201,164,86,.45)}
+html body .ihx-ic-mt.is-now.ihx-ic-mt-silver:not(#ihx-z){background:linear-gradient(180deg,#f3f4f8,#b9bcc8);border-color:transparent;color:#22202c;box-shadow:0 0 0 1.5px rgba(150,150,170,.5)}
+html body .ihx-ic-mt:focus-visible{outline:2px solid #8f6ad0;outline-offset:2px}
+html body[data-motion="minimal"] .ihx-ic-mt:not(#ihx-z){transition:none}
 html body .ihx-ic-opt:not(#ihx-z){-webkit-appearance:none;appearance:none;text-align:left;display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:10px 12px;border-radius:14px;cursor:pointer;font:inherit;color:inherit;
   border:1px solid rgba(184,141,62,.35);background:rgba(255,255,255,.7);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 1px 2px rgba(18,38,66,.08);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
 html body[data-theme="night"] .ihx-ic-opt:not(#ihx-z){background:rgba(20,36,64,.75);border-color:rgba(232,196,121,.28);box-shadow:0 1px 0 rgba(255,255,255,.05) inset}
@@ -256,7 +267,7 @@ html body[data-motion="minimal"] .ihx-mt-ck .ihx-mt-coin.ihx-mt-flip:not(#ihx-z)
     en: { key: "Choose this header's instrument", title: "The instrument", hint: "Press one to set it here. It is kept on this device.", now: "shown now", close: "Close",
           turret: ["The turret", "Five chambers round Ingenium's star. Drag it round and let it spin; press a chamber."],
           movement: ["The movement", "A gear for each model, turning with the blend. Press a gear."],
-          mtGold: "Instruments in gold: press for silver", mtSilver: "Instruments in silver: press for gold", inGold: "In gold", inSilver: "In silver",
+          mtGold: "Instruments in gold: press for silver", mtSilver: "Instruments in silver: press for gold", inGold: "In gold", inSilver: "In silver", finish: "Every instrument in", gold: "Gold", silver: "Silver", ckey: "Customise this card", ctitle: "This card", chint: "Its instrument in gold or in silver: every instrument of the app follows, so they always match.",
           cloches: ["Crystal minds", "Five violet stones, one for each model kept, each under its own glass bell round a column with Ingenium's star. Press a bell to lift it."],
           bookwheel: ["The bookwheel", "A reading wheel with five lecterns, an open book for each model kept, kept level as the wheel turns. Press a book, or turn the wheel."],
           valves: ["The valves", "Five glass valves, one for each model kept, glowing lilac on a silver chassis. Press a valve to light it."],
@@ -289,7 +300,7 @@ html body[data-motion="minimal"] .ihx-mt-ck .ihx-mt-coin.ihx-mt-flip:not(#ihx-z)
     fr: { key: "Choisir l\u2019instrument de cet en-t\u00eate", title: "L\u2019instrument", hint: "Appuyez sur l\u2019un d\u2019eux pour le mettre ici. Il est gard\u00e9 sur cet appareil.", now: "affich\u00e9", close: "Fermer",
           turret: ["La tourelle", "Cinq chambres autour de l\u2019\u00e9toile d\u2019Ingenium. Faites-la tourner\u00a0; appuyez sur une chambre."],
           movement: ["Le mouvement", "Un engrenage par mod\u00e8le, qui tourne avec le m\u00e9lange. Appuyez sur un engrenage."],
-          mtGold: "Instruments en or\u00a0: appuyez pour l\u2019argent", mtSilver: "Instruments en argent\u00a0: appuyez pour l\u2019or", inGold: "En or", inSilver: "En argent",
+          mtGold: "Instruments en or\u00a0: appuyez pour l\u2019argent", mtSilver: "Instruments en argent\u00a0: appuyez pour l\u2019or", inGold: "En or", inSilver: "En argent", finish: "Tous les instruments en", gold: "Or", silver: "Argent", ckey: "Personnaliser cette carte", ctitle: "Cette carte", chint: "Son instrument en or ou en argent : tous les instruments de l’app suivent, ils sont toujours assortis.",
           cloches: ["Esprits de cristal", "Cinq pierres violettes, une pour chaque modèle gardé, chacune sous sa cloche de verre autour d’une colonne à l’étoile d’Ingenium. Appuyez sur une cloche pour la soulever."],
           bookwheel: ["La roue à livres", "Une roue de lecture à cinq pupitres, un livre ouvert pour chaque modèle gardé, toujours à plat quand la roue tourne. Appuyez sur un livre, ou faites tourner la roue."],
           valves: ["Les lampes", "Cinq lampes de verre, une pour chaque modèle gardé, qui luisent lilas sur un châssis d’argent. Appuyez sur une lampe pour l’allumer."],
@@ -322,7 +333,7 @@ html body[data-motion="minimal"] .ihx-mt-ck .ihx-mt-coin.ihx-mt-flip:not(#ihx-z)
     ht: { key: "Chwazi enstriman t\u00e8t paj sa a", title: "Enstriman an", hint: "Peze youn pou mete l isit la. Li rete sou apar\u00e8y sa a.", now: "sa k la kounye a", close: "F\u00e8men",
           turret: ["Touy\u00e8l la", "Senk chanm otou zetwal Ingenium. Fe l vire; peze yon chanm."],
           movement: ["Mouvman an", "Yon angrenaj pou chak mod\u00e8l, ki vire ak melanj lan. Peze yon angrenaj."],
-          mtGold: "Enstriman yo an l\u00f2: peze pou ajan", mtSilver: "Enstriman yo an ajan: peze pou l\u00f2", inGold: "An l\u00f2", inSilver: "An ajan",
+          mtGold: "Enstriman yo an l\u00f2: peze pou ajan", mtSilver: "Enstriman yo an ajan: peze pou l\u00f2", inGold: "An l\u00f2", inSilver: "An ajan", finish: "Tout enstriman yo an", gold: "Lò", silver: "Ajan", ckey: "Chwazi pou kat sa a", ctitle: "Kat sa a", chint: "Enstriman li an lò oswa an ajan: tout enstriman app la swiv, yo toujou mache ansanm.",
           cloches: ["Lespri kristal", "Senk wòch vyolèt, youn pou chak modèl ou kenbe, chak anba pwòp klòch vè pa l alantou yon kolòn ak zetwal Ingenium. Peze yon klòch pou leve l."],
           bookwheel: ["Wou liv la", "Yon wou lekti ak senk pipit, yon liv louvri pou chak modèl ou kenbe, toujou plat pandan wou a ap vire. Peze yon liv, oswa vire wou a."],
           valves: ["Lanp yo", "Senk lanp vè, youn pou chak modèl ou kenbe, ki klere lila sou yon chasi ajan. Peze yon lanp pou limen l."],
@@ -355,7 +366,7 @@ html body[data-motion="minimal"] .ihx-mt-ck .ihx-mt-coin.ihx-mt-flip:not(#ihx-z)
     es: { key: "Elegir el instrumento de esta cabecera", title: "El instrumento", hint: "Pulsa uno para ponerlo aqu\u00ed. Se guarda en este dispositivo.", now: "a la vista", close: "Cerrar",
           turret: ["La torreta", "Cinco c\u00e1maras alrededor de la estrella de Ingenium. Hazla girar; pulsa una c\u00e1mara."],
           movement: ["El mecanismo", "Un engranaje por modelo, que gira con la mezcla. Pulsa un engranaje."],
-          mtGold: "Instrumentos en oro: pulsa para plata", mtSilver: "Instrumentos en plata: pulsa para oro", inGold: "En oro", inSilver: "En plata",
+          mtGold: "Instrumentos en oro: pulsa para plata", mtSilver: "Instrumentos en plata: pulsa para oro", inGold: "En oro", inSilver: "En plata", finish: "Todos los instrumentos en", gold: "Oro", silver: "Plata", ckey: "Personalizar esta tarjeta", ctitle: "Esta tarjeta", chint: "Su instrumento en oro o en plata: todos los instrumentos de la app lo siguen, siempre a juego.",
           cloches: ["Mentes de cristal", "Cinco piedras violetas, una por cada modelo guardado, cada una bajo su campana de vidrio alrededor de una columna con la estrella de Ingenium. Pulsa una campana para alzarla."],
           bookwheel: ["La rueda de libros", "Una rueda de lectura con cinco atriles, un libro abierto por cada modelo guardado, siempre horizontal al girar la rueda. Pulsa un libro, o gira la rueda."],
           valves: ["Las válvulas", "Cinco válvulas de vidrio, una por cada modelo guardado, que brillan lila sobre un chasis de plata. Pulsa una válvula para encenderla."],
@@ -388,7 +399,7 @@ html body[data-motion="minimal"] .ihx-mt-ck .ihx-mt-coin.ihx-mt-flip:not(#ihx-z)
     pt: { key: "Escolher o instrumento deste cabe\u00e7alho", title: "O instrumento", hint: "Toque em um para coloc\u00e1-lo aqui. Ele fica guardado neste dispositivo.", now: "em exibi\u00e7\u00e3o", close: "Fechar",
           turret: ["A torre", "Cinco c\u00e2maras em torno da estrela do Ingenium. Gire-a; toque em uma c\u00e2mara."],
           movement: ["O mecanismo", "Uma engrenagem para cada modelo, girando com a mistura. Toque em uma engrenagem."],
-          mtGold: "Instrumentos em ouro: toque para prata", mtSilver: "Instrumentos em prata: toque para ouro", inGold: "Em ouro", inSilver: "Em prata",
+          mtGold: "Instrumentos em ouro: toque para prata", mtSilver: "Instrumentos em prata: toque para ouro", inGold: "Em ouro", inSilver: "Em prata", finish: "Todos os instrumentos em", gold: "Ouro", silver: "Prata", ckey: "Personalizar este cartão", ctitle: "Este cartão", chint: "Seu instrumento em ouro ou em prata: todos os instrumentos do app acompanham, sempre combinando.",
           cloches: ["Mentes de cristal", "Cinco pedras violeta, uma para cada modelo guardado, cada uma sob sua campana de vidro em volta de uma coluna com a estrela do Ingenium. Toque numa campana para erguê-la."],
           bookwheel: ["A roda de livros", "Uma roda de leitura com cinco estantes, um livro aberto para cada modelo guardado, sempre na horizontal quando a roda gira. Toque num livro, ou gire a roda."],
           valves: ["As válvulas", "Cinco válvulas de vidro, uma para cada modelo guardado, que brilham lilás num chassi de prata. Toque numa válvula para acendê-la."],
@@ -421,7 +432,7 @@ html body[data-motion="minimal"] .ihx-mt-ck .ihx-mt-coin.ihx-mt-flip:not(#ihx-z)
     it: { key: "Scegli lo strumento di questa intestazione", title: "Lo strumento", hint: "Premine uno per metterlo qui. Resta su questo dispositivo.", now: "in vista", close: "Chiudi",
           turret: ["La torretta", "Cinque camere attorno alla stella di Ingenium. Falla girare; premi una camera."],
           movement: ["Il movimento", "Un ingranaggio per ogni modello, che gira con la miscela. Premi un ingranaggio."],
-          mtGold: "Strumenti in oro: premi per l\u2019argento", mtSilver: "Strumenti in argento: premi per l\u2019oro", inGold: "In oro", inSilver: "In argento",
+          mtGold: "Strumenti in oro: premi per l\u2019argento", mtSilver: "Strumenti in argento: premi per l\u2019oro", inGold: "In oro", inSilver: "In argento", finish: "Tutti gli strumenti in", gold: "Oro", silver: "Argento", ckey: "Personalizza questa scheda", ctitle: "Questa scheda", chint: "Il suo strumento in oro o in argento: tutti gli strumenti dell’app seguono, sempre in armonia.",
           cloches: ["Menti di cristallo", "Cinque pietre viola, una per ogni modello tenuto, ciascuna sotto la sua campana di vetro attorno a una colonna con la stella di Ingenium. Premi una campana per sollevarla."],
           bookwheel: ["La ruota dei libri", "Una ruota da lettura con cinque leggii, un libro aperto per ogni modello tenuto, sempre in piano mentre la ruota gira. Premi un libro, o gira la ruota."],
           valves: ["Le valvole", "Cinque valvole di vetro, una per ogni modello tenuto, che brillano lilla su un telaio d’argento. Premi una valvola per accenderla."],
@@ -454,7 +465,7 @@ html body[data-motion="minimal"] .ihx-mt-ck .ihx-mt-coin.ihx-mt-flip:not(#ihx-z)
     nl: { key: "Kies het instrument van deze kop", title: "Het instrument", hint: "Druk op een om het hier te zetten. Het blijft op dit apparaat bewaard.", now: "nu te zien", close: "Sluiten",
           turret: ["De revolver", "Vijf kamers rond de ster van Ingenium. Laat hem draaien; druk op een kamer."],
           movement: ["Het uurwerk", "Een tandwiel voor elk model, dat met de mix meedraait. Druk op een tandwiel."],
-          mtGold: "Instrumenten in goud: druk voor zilver", mtSilver: "Instrumenten in zilver: druk voor goud", inGold: "In goud", inSilver: "In zilver",
+          mtGold: "Instrumenten in goud: druk voor zilver", mtSilver: "Instrumenten in zilver: druk voor goud", inGold: "In goud", inSilver: "In zilver", finish: "Alle instrumenten in", gold: "Goud", silver: "Zilver", ckey: "Deze kaart aanpassen", ctitle: "Deze kaart", chint: "Het instrument in goud of in zilver: elk instrument van de app volgt, zodat ze altijd passen.",
           cloches: ["Kristallen geesten", "Vijf violette stenen, één voor elk bewaard model, elk onder een eigen glazen stolp rond een zuil met de ster van Ingenium. Druk op een stolp om hem op te tillen."],
           bookwheel: ["Het boekenrad", "Een leesrad met vijf lessenaars, een open boek voor elk bewaard model, steeds vlak terwijl het rad draait. Druk op een boek, of draai het rad."],
           valves: ["De buizen", "Vijf glazen buizen, één voor elk bewaard model, die lila gloeien op een zilveren chassis. Druk op een buis om haar te laten gloeien."],
@@ -487,7 +498,7 @@ html body[data-motion="minimal"] .ihx-mt-ck .ihx-mt-coin.ihx-mt-flip:not(#ihx-z)
     de: { key: "Das Instrument dieses Kopfes w\u00e4hlen", title: "Das Instrument", hint: "Dr\u00fcck eines, um es hierher zu setzen. Es bleibt auf diesem Ger\u00e4t.", now: "jetzt zu sehen", close: "Schlie\u00dfen",
           turret: ["Der Revolver", "F\u00fcnf Kammern um den Stern von Ingenium. Lass ihn drehen; dr\u00fcck eine Kammer."],
           movement: ["Das Uhrwerk", "Ein Zahnrad f\u00fcr jedes Modell, das sich mit der Mischung dreht. Dr\u00fcck ein Zahnrad."],
-          mtGold: "Instrumente in Gold: dr\u00fcck f\u00fcr Silber", mtSilver: "Instrumente in Silber: dr\u00fcck f\u00fcr Gold", inGold: "In Gold", inSilver: "In Silber",
+          mtGold: "Instrumente in Gold: dr\u00fcck f\u00fcr Silber", mtSilver: "Instrumente in Silber: dr\u00fcck f\u00fcr Gold", inGold: "In Gold", inSilver: "In Silber", finish: "Alle Instrumente in", gold: "Gold", silver: "Silber", ckey: "Diese Karte anpassen", ctitle: "Diese Karte", chint: "Das Instrument in Gold oder Silber: jedes Instrument der App folgt, sodass sie immer zusammenpassen.",
           cloches: ["Kristallgeister", "Fünf violette Steine, einer für jedes behaltene Modell, jeder unter seiner eigenen Glasglocke um eine Säule mit dem Stern von Ingenium. Drück eine Glocke, um sie zu heben."],
           bookwheel: ["Das Bücherrad", "Ein Leserad mit fünf Pulten, ein offenes Buch für jedes behaltene Modell, stets waagerecht, während das Rad sich dreht. Drück ein Buch, oder dreh das Rad."],
           valves: ["Die Röhren", "Fünf Glasröhren, eine für jedes behaltene Modell, die auf einem silbernen Chassis lila glühen. Drück eine Röhre, um sie glühen zu lassen."],
@@ -1085,7 +1096,7 @@ html body[data-motion="minimal"] .ihx-mt-ck .ihx-mt-coin.ihx-mt-flip:not(#ihx-z)
     var key = mk("button", "ihx-ic-ck"); key.type = "button"; key.innerHTML = GLYPH; key.setAttribute("aria-expanded", "false"); key.setAttribute("aria-haspopup", "true");
     var panel = mk("div", "ihx-ic-panel"); panel.hidden = true; panel.setAttribute("role", "dialog");
     if (well) well.insertBefore(key, well.firstChild); else { corner = mk("div", "ihx-ic-corner"); well = mk("div", "ihx-ic-well"); well.appendChild(key); corner.appendChild(well); H.head.appendChild(corner); }
-    H.head.appendChild(panel); H.key = key; H.panel = panel; H.mkey = metalKey(well, H);
+    H.head.appendChild(panel); H.key = key; H.panel = panel;
     /* 3.87: the key joins the city's own in the corner's well whenever that well comes after it (the city is drawn once its pictures are in) */
     function adopt() { var w = H.head.querySelector(".ihx-cv-corner .ihx-cv-well"); if (w && key.parentNode !== w) { var oc = key.closest(".ihx-ic-corner"); w.insertBefore(key, w.firstChild); if (H.mkey) w.insertBefore(H.mkey, key.nextSibling); if (oc) oc.remove(); } }
     try { new MutationObserver(adopt).observe(H.head, { childList: true }); } catch (e) {} adopt();
@@ -1103,6 +1114,7 @@ html body[data-motion="minimal"] .ihx-mt-ck .ihx-mt-coin.ihx-mt-flip:not(#ihx-z)
     if (!H.panel) return; var key = lang() + "|" + chosen(H.pg) + "|" + metal(); var kw = PAGES[H.pg].kind === "holder" ? "holdKey" : "key"; H.key.setAttribute("aria-label", t(kw)); H.key.title = t(kw);
     if (H.panel.__k === key) return; H.panel.__k = key; H.panel.innerHTML = ""; H.panel.setAttribute("aria-label", t(kw));
     H.panel.appendChild(mk("div", "ihx-ic-title", t(PAGES[H.pg].kind === "holder" ? "holdTitle" : "title"))); H.panel.appendChild(mk("div", "ihx-ic-hint", t("hint")));
+    H.panel.appendChild(metalRow());
     var list = mk("div", "ihx-ic-list"); H.panel.appendChild(list);
     PAGES[H.pg].list.forEach(function (id) { var w = tw(id), b = mk("button", "ihx-ic-opt" + (id === chosen(H.pg) ? " is-now" : "")); b.type = "button";
       b.appendChild(mk("b", null, w[0])); b.appendChild(mk("span", null, w[1])); if (id === chosen(H.pg)) { b.setAttribute("aria-current", "true"); b.appendChild(mk("em", null, t("now"))); }
@@ -1119,10 +1131,41 @@ html body[data-motion="minimal"] .ihx-mt-ck .ihx-mt-coin.ihx-mt-flip:not(#ihx-z)
     return b; }
   /* the heads whose instrument is drawn live, not by this engine: the key alone in a corner of its own */
   var MCORN = [["career", "section.skh"], ["instrumenta", "section.skh.oa-head"], ["fabrica", "section.skh"]];
-  function metalCorners() { MCORN.forEach(function (x) { var page = D.getElementById("page-" + x[0]), head = page && page.querySelector(x[1]); if (!head || head.querySelector(".ihx-mt-ck")) return;
+  /* 9.18: the row of the metal, the same in every panel; a press turns every instrument of the app */
+  function metalRow() { var row = mk("div", "ihx-ic-metal"); row.setAttribute("role", "group"); row.setAttribute("aria-label", t("finish")); row.appendChild(mk("b", null, t("finish")));
+    ["gold", "silver"].forEach(function (m) { var on = metal() === m, b = mk("button", "ihx-ic-mt ihx-ic-mt-" + m + (on ? " is-now" : ""), t(m)); b.type = "button"; b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.addEventListener("click", function (e) { e.stopPropagation(); if (metal() !== m) { snd(); setMetal(m); } }); row.appendChild(b); });
+    return row; }
+  /* the heads whose instrument is drawn live, not by this engine (and Vesta's): the same round key and panel as every head's; a page may add
+     its own choices to the panel (window.IngHeadOpts[page] = { list(), chosen(), choose(id), title(), hint() }) */
+  MCORN.push(["focus", "section.skh"]);
+  var CPANELS = [];
+  function copen(C, v) { C.panel.hidden = !v; C.key.setAttribute("aria-expanded", v ? "true" : "false"); C.key.classList.toggle("is-on", !!v);
+    if (v) { var c = C.key.getBoundingClientRect(), P = C.head.getBoundingClientRect(); C.panel.style.top = Math.round(c.bottom - P.top + 8) + "px"; C.panel.__k = ""; paintCustom(C);
+      C.panel.classList.remove("ihx-ic-unfold"); void C.panel.offsetWidth; C.panel.classList.add("ihx-ic-unfold"); var f = C.panel.querySelector("button.is-now") || C.panel.querySelector("button"); if (f) setTimeout(function () { f.focus(); }, 30); } }
+  function paintCustom(C) { var O = (W.IngHeadOpts || {})[C.pg], k = lang() + "|" + metal() + "|" + (O && O.chosen ? O.chosen() : ""); C.key.setAttribute("aria-label", t("ckey")); C.key.title = t("ckey");
+    if (C.panel.__k === k) return; C.panel.__k = k; C.panel.innerHTML = ""; C.panel.setAttribute("aria-label", t("ckey"));
+    C.panel.appendChild(mk("div", "ihx-ic-title", O && O.title ? O.title() : t("ctitle"))); C.panel.appendChild(mk("div", "ihx-ic-hint", O && O.hint ? O.hint() : t("chint")));
+    C.panel.appendChild(metalRow());
+    if (O && O.list) { var list = mk("div", "ihx-ic-list"); C.panel.appendChild(list);
+      O.list().forEach(function (it) { var now = it.id === O.chosen(), b = mk("button", "ihx-ic-opt" + (now ? " is-now" : "")); b.type = "button";
+        b.appendChild(mk("b", null, it.name)); b.appendChild(mk("span", null, it.desc)); if (now) { b.setAttribute("aria-current", "true"); b.appendChild(mk("em", null, t("now"))); }
+        b.addEventListener("click", function (e) { e.stopPropagation(); if (it.id !== O.chosen()) { O.choose(it.id); snd(); } C.panel.__k = ""; paintCustom(C); }); list.appendChild(b); }); } }
+  function customCorner(x) { var page = D.getElementById("page-" + x[0]), head = page && page.querySelector(x[1]); if (!head || head.querySelector(":scope > .ihx-cu-corner")) return;
+    var corner = mk("div", "ihx-ic-corner ihx-mt-corner ihx-cu-corner ihx-mt-at-" + x[0]), well = mk("div", "ihx-ic-well"), key = mk("button", "ihx-ic-ck ihx-cu-ck"), panel = mk("div", "ihx-ic-panel ihx-cu-panel");
+    key.type = "button"; key.innerHTML = GLYPH; key.setAttribute("aria-expanded", "false"); key.setAttribute("aria-haspopup", "true"); panel.hidden = true; panel.setAttribute("role", "dialog");
+    well.appendChild(key); corner.appendChild(well); head.appendChild(corner); head.appendChild(panel);
+    var C = { pg: x[0], head: head, key: key, panel: panel }; CPANELS.push(C); paintCustom(C);
+    key.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); copen(C, panel.hidden); });
+    D.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { copen(C, false); key.focus(); } });
+    D.addEventListener("pointerdown", function (e) { if (!panel.hidden && !panel.contains(e.target) && e.target !== key && !key.contains(e.target)) copen(C, false); }, true); }
+  function repaintCustom() { CPANELS.forEach(function (C) { C.panel.__k = ""; if (!C.panel.hidden) paintCustom(C); else paintCustom(C); }); }
+  W.IngHeadPanels = { repaint: repaintCustom, open: function (pg, v) { CPANELS.forEach(function (C) { if (C.pg === pg) copen(C, v !== false); }); } };
+  function metalCorners() { MCORN.forEach(customCorner); }
+  function metalCornersOld() { MCORN.forEach(function (x) { var page = D.getElementById("page-" + x[0]), head = page && page.querySelector(x[1]); if (!head || head.querySelector(".ihx-mt-ck")) return;
       var corner = mk("div", "ihx-ic-corner ihx-mt-corner ihx-mt-at-" + x[0]), well = mk("div", "ihx-ic-well"); corner.appendChild(well); head.appendChild(corner); metalKey(well, null); }); }
-  W.addEventListener("ing-metal", function () { MKEYS.forEach(paintMetalKey); Object.keys(HEADS).forEach(function (pg) { var H = HEADS[pg], was = H.mt; build(H); if (H.panel) { H.panel.__k = ""; paintPicker(H); } if (H.mt !== was) fadeIn(H); wake(H); }); });
-  W.addEventListener("ing-lang", function () { MKEYS.forEach(paintMetalKey); });
+  W.addEventListener("ing-metal", function () { MKEYS.forEach(paintMetalKey); repaintCustom(); Object.keys(HEADS).forEach(function (pg) { var H = HEADS[pg], was = H.mt; build(H); if (H.panel) { H.panel.__k = ""; paintPicker(H); } if (H.mt !== was) fadeIn(H); wake(H); }); });
+  W.addEventListener("ing-lang", function () { MKEYS.forEach(paintMetalKey); repaintCustom(); });
 
   /* ---------- making a head's instrument, when its page is first shown ---------- */
   /* Lector (9.11): the step the reading is at, as its own row of steps names it; the hint names the instrument */

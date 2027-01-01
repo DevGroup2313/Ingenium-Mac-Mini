@@ -95,23 +95,30 @@ function metalShift(goldShot, silverShot) {
     await p.evaluate((pg) => { try { go(pg); } catch (e) {} window.scrollTo(0, 0); }, pg);
     await wake(); await p.waitForTimeout(2500);
     const t0 = Date.now();
-    try { await p.waitForFunction((pg) => [...document.querySelectorAll('#page-' + pg + ' .ihx-mt-ck')].some((k) => k.offsetParent !== null), pg, { timeout: 12000, polling: 250 }); } catch (e) {}
+    try { await p.waitForFunction((pg) => [...document.querySelectorAll('#page-' + pg + ' .ihx-ic-ck')].some((k) => k.offsetParent !== null), pg, { timeout: 12000, polling: 250 }); } catch (e) {}
     const waited = Date.now() - t0;
     await wake(); await p.waitForTimeout(3000);
     const r = await p.evaluate((pg) => {
       const sec = document.getElementById('page-' + pg); if (!sec || sec.offsetParent === null) return { shown: false };
-      const keys = [...sec.querySelectorAll('.ihx-mt-ck')].filter((k) => k.offsetParent !== null), k = keys[0] || null;
+      const keys = [...sec.querySelectorAll('.ihx-ic-ck')].filter((k) => k.offsetParent !== null), k = keys[0] || null;
       const head = k && (k.closest('section.skh') || k.closest('.ihx-head') || k.closest('[class*="-head"]'));
       const kb = k && k.getBoundingClientRect(), hb = head && head.getBoundingClientRect();
       const over = [];
       if (k) for (const e of head.querySelectorAll('button, a, .ihx-ic-ck, h1, h2')) { if (e === k || e.contains(k) || k.contains(e)) continue; const r = e.getBoundingClientRect(); if (r.width && r.height && r.left < kb.right && r.right > kb.left && r.top < kb.bottom && r.bottom > kb.top) over.push(String(e.className || e.tagName).slice(0, 40)); }
-      return { shown: true, keys: keys.length, metal: k && k.getAttribute('data-metal'), label: k && k.getAttribute('aria-label'), over,
+      const pan = k && (k.closest('section.skh, .ihx-head, [class*="-head"]') || sec).querySelector('.ihx-ic-panel'), now = pan && pan.querySelector('.ihx-ic-metal .ihx-ic-mt.is-now');
+      return { shown: true, keys: keys.length, metal: document.documentElement.getAttribute('data-ing-metal'), row: now ? (now.classList.contains('ihx-ic-mt-gold') ? 'gold' : 'silver') : null, label: k && k.getAttribute('aria-label'), over,
         key: kb && [kb.x, kb.y, kb.right, kb.bottom], head: hb && [Math.max(0, hb.x), Math.max(0, hb.y), Math.min(1440, hb.right), Math.min(900, hb.bottom, hb.y + 520)] };
     }, pg);
     r.waited = waited; return r;
   };
   const press = async (pg) => { await p.evaluate((pg) => { try { go(pg); } catch (e) {} window.scrollTo(0, 0); }, pg); await wake(); await p.waitForTimeout(1500);
-    await p.locator('#page-' + pg + ' .ihx-mt-ck:visible').first().click({ timeout: 15000 }); await p.waitForTimeout(2500); };
+    await p.locator('#page-' + pg + ' .ihx-ic-ck:visible').first().click({ timeout: 15000 }); await p.waitForTimeout(700);
+    await p.locator('#page-' + pg + ' .ihx-ic-panel:visible .ihx-ic-metal .ihx-ic-mt:not(.is-now)').first().click({ timeout: 15000 }); await p.waitForTimeout(1200);
+    await p.keyboard.press('Escape'); await p.waitForTimeout(1300); };
+  const rowOf = async (pg) => { await p.locator('#page-' + pg + ' .ihx-ic-ck:visible').first().click({ timeout: 15000 }); await p.waitForTimeout(600);
+    const r = await p.evaluate((pg) => { const pan = [...document.querySelectorAll('#page-' + pg + ' .ihx-ic-panel')].find((x) => !x.hidden), now = pan && pan.querySelector('.ihx-ic-metal .ihx-ic-mt.is-now'), lab = pan && pan.querySelector('.ihx-ic-metal b');
+      return { metal: now ? (now.classList.contains('ihx-ic-mt-gold') ? 'gold' : 'silver') : null, words: lab ? lab.textContent + ' | ' + [...pan.querySelectorAll('.ihx-ic-metal .ihx-ic-mt')].map((b) => b.textContent).join(' | ') : null, first: pan ? [...pan.children].map((c) => c.className).slice(0, 3).join(' / ') : null }; }, pg);
+    await p.keyboard.press('Escape'); await p.waitForTimeout(500); return r; };
   const shot = async (pg, r, tag) => {
     if (!r || !r.head) return null;
     const clip = { x: r.head[0], y: r.head[1], width: r.head[2] - r.head[0], height: r.head[3] - r.head[1] };
@@ -122,21 +129,24 @@ function metalShift(goldShot, silverShot) {
   const seen = {};
   for (const pg of heads) {
     const r = await look(pg); seen[pg] = { gold: r, goldShot: await shot(pg, r, 'day_gold') };
-    ok(r.shown && r.keys === 1 && r.metal === 'gold' && r.waited < 3000, pg + ': the head is there, with its one key, in gold', r);
+    ok(r.shown && r.keys === 1 && r.metal === 'gold' && r.waited < 3000, pg + ': the head is there, with its one customising key, in gold', r);
+    const rw = await rowOf(pg);
+    ok(rw.metal === 'gold' && /ihx-ic-metal/.test(rw.first || ''), pg + ': the Gold and Silver choice is in the card\'s customising panel (her words: "folded into the existing customising panel"), Gold marked', rw);
     ok(r.shown && r.over.length === 0, pg + ': the key overlaps nothing', r.over);
   }
   // Home's orrery stays as she asked, without gold: no key there
   await p.evaluate(() => { try { go('home'); } catch (e) {} }); await p.waitForTimeout(2500);
-  ok(await p.evaluate(() => document.querySelectorAll('#page-home .ihx-mt-ck').length) === 0, 'Home: no metal key (its orrery is not gold, by her wish)');
+  ok(await p.evaluate(() => document.querySelectorAll('#page-home .ihx-mt-ck, #page-home .ihx-ic-metal, #page-home .ihx-cu-ck').length) === 0, 'Home: no metal choice (its orrery is not gold, by her wish)');
+  ok(await p.evaluate(() => document.querySelectorAll('.ihx-mt-ck').length) === 0, 'no separate coin key anywhere: the choice lives in the panels');
   // one press: every instrument and every key to silver, kept
   const first = heads[0];
   await press(first);
   const st = await p.evaluate(() => ({ veil: document.querySelectorAll('.tg-veil').length, html: document.documentElement.getAttribute('data-ing-metal'), state: (window.state || {}).ingMetal, stored: localStorage.getItem('ing-metal'),
-    keys: [...new Set([...document.querySelectorAll('.ihx-mt-ck')].map((k) => k.getAttribute('data-metal')))], api: window.IngMetal ? IngMetal.get() : null }));
-  ok(st.html === 'silver' && st.api === 'silver' && st.stored === 'silver' && st.state === 'silver' && st.keys.join() === 'silver', 'one press turns every instrument and every key to silver, kept with the app\'s choices and on this device', st);
+    rows: [...new Set([...document.querySelectorAll('.ihx-ic-metal .ihx-ic-mt.is-now')].map((b) => b.classList.contains('ihx-ic-mt-gold') ? 'gold' : 'silver'))], api: window.IngMetal ? IngMetal.get() : null }));
+  ok(st.html === 'silver' && st.api === 'silver' && st.stored === 'silver' && st.state === 'silver' && st.rows.join() === 'silver', 'one press in a panel turns every instrument and every panel to silver, kept with the app\'s choices and on this device', st);
   for (const pg of heads) {
     const r = await look(pg); const s = await shot(pg, r, 'day_silver');
-    ok(r.metal === 'silver' && r.label !== seen[pg].gold.label, pg + ': by Day, in silver, the key saying so', [r.metal, r.label]);
+    const rw2 = await rowOf(pg); ok(r.metal === 'silver' && rw2.metal === 'silver', pg + ': by Day, in silver, its panel saying so', [r.metal, rw2.metal]);
     const m = metalShift(seen[pg].goldShot, s);
     ok(m && m.more >= 0.006, pg + ': by Day the instrument itself is gold in gold and silver in silver', m);
     seen[pg].silverShot = s;
@@ -145,8 +155,8 @@ function metalShift(goldShot, silverShot) {
   for (const pg of heads) { const r = await look(pg); seen[pg].nightSilver = await shot(pg, r, 'night_silver'); ok(r.metal === 'silver', pg + ': by Night, still silver', r.metal); }
   const last = heads[heads.length - 1];
   await press(last);
-  ok(await p.evaluate(() => document.documentElement.getAttribute('data-ing-metal') === 'gold' && [...document.querySelectorAll('.ihx-mt-ck')].every((k) => k.getAttribute('data-metal') === 'gold')),
-    'a press on another head\'s key brings the gold back to every instrument and key');
+  ok(await p.evaluate(() => document.documentElement.getAttribute('data-ing-metal') === 'gold' && [...document.querySelectorAll('.ihx-ic-metal .ihx-ic-mt.is-now')].every((b) => b.classList.contains('ihx-ic-mt-gold'))),
+    'a press in another head\'s panel brings the gold back to every instrument and panel');
   for (const pg of heads) {
     const r = await look(pg); const g = await shot(pg, r, 'night_gold');
     const m = metalShift(g, seen[pg].nightSilver);
@@ -155,16 +165,17 @@ function metalShift(goldShot, silverShot) {
   // the key's words in each language: its own, never a code
   const words = {};
   for (const L of LANGS) {
-    words[L] = await p.evaluate((L) => new Promise((res) => { try { if (window.IngLang && IngLang.set) IngLang.set(L); } catch (e) {} setTimeout(() => { const k = document.querySelector('.ihx-mt-ck'); res(k ? k.getAttribute('aria-label') : null); }, 900); }), L);
+    await p.evaluate((L) => { try { if (window.IngLang && IngLang.set) IngLang.set(L); } catch (e) {} }, L); await p.waitForTimeout(900);
+    words[L] = (await rowOf(last)).words;
   }
-  const bad = LANGS.filter((L) => !words[L] || /\\u[0-9a-f]{4}|\bmt(Gold|Silver)\b/i.test(words[L]) || (L !== 'en' && words[L] === words.en));
-  ok(bad.length === 0, 'the key says what it does in each of the eight languages', bad.map((L) => L + ': ' + words[L]));
+  const bad = LANGS.filter((L) => !words[L] || /\\u[0-9a-f]{4}|\b(finish|gold|silver)\b \|/.test(words[L]) || (L !== 'en' && words[L] === words.en));
+  ok(bad.length === 0, 'the panel\'s row says what it does in each of the eight languages', bad.map((L) => L + ': ' + words[L]));
   await p.evaluate(() => { try { if (window.IngLang && IngLang.set) IngLang.set('en'); } catch (e) {} });
   // silver chosen, then the app opened again: silver kept
   await press(first);
   await open();
   await p.evaluate((pg) => { try { go(pg); } catch (e) {} }, first); await p.waitForTimeout(5000);
-  ok(await p.evaluate(() => document.documentElement.getAttribute('data-ing-metal') === 'silver' && [...document.querySelectorAll('.ihx-mt-ck')].every((k) => k.getAttribute('data-metal') === 'silver')),
+  ok(await p.evaluate(() => document.documentElement.getAttribute('data-ing-metal') === 'silver') && (await rowOf(first)).metal === 'silver',
     'the choice is kept when the app opens again');
   ok(errs.length === 0, 'no page error', errs.slice(0, 5));
   await b.close();

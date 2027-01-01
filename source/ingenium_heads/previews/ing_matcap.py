@@ -6,7 +6,9 @@ rendered in Blender (this folder: ing_common.py's gold, the richer gold she appr
 the compass is painted in the page, point by point. So a sphere in that very gold is rendered here, by Day and by Night, from the eye the
 dial instruments are seen from (ing_turret.py: 14 degrees up, 14 to the left), and the compass reads each of its polished points from it by
 the way that point faces (modules/r290.js, vcSilver): its gold is theirs.
-    blender -b -P ing_matcap.py -- OUT [SIZE]     (writes OUT/matcap_gold_day.png and OUT/matcap_gold_night.png)"""
+    blender -b -P ing_matcap.py -- OUT [SIZE]     (writes OUT/matcap_gold_day.png and OUT/matcap_gold_night.png)
+    ING_METAL= blender -b -P ing_matcap.py -- OUT [SIZE]     (9.18: the silver, OUT/matcap_silver_day.png and _night.png, for the Silver
+    choice: every instrument of the app in silver, the compass, Fabrica's tree and Custodia's dial with them)"""
 import math, os, sys
 os.environ.setdefault("ING_METAL", "gold")
 os.environ.setdefault("ING_GRAIN", "0")
@@ -29,5 +31,5 @@ for look in ("day", "night"):
     I.lights(s, look)
     # seen straight on and flat (orthographic), the sphere filling the frame: each pixel is one way of facing
     cam = C.camera(s, dist=7.0, el=14.0, az=-14.0, lens=80, ortho=2.0)
-    I.render(s, os.path.join(out, "matcap_gold_%s.png" % look), look, size, int(os.environ.get("ING_SAMPLES", "96")))
+    I.render(s, os.path.join(out, "matcap_%s_%s.png" % ("gold" if I.GOLD else "silver", look)), look, size, int(os.environ.get("ING_SAMPLES", "96")))
     print("MATCAP", look)

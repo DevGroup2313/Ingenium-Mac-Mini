@@ -287,11 +287,14 @@ def world_photo(path, az, de, strength):
 if PHOTO:
     world = world_photo(os.environ.get("PHOTOHDR", PHOTO), envf("PHOTOAZ", "290"), 0.0, envf("PHOTOSTR", "1.0"))
 elif not NIGHT:     # the sky the picture is set under: Kloofendal's fair-weather clouds (Poly Haven, CC0)
-    world = world_photo(os.path.join(SKIES, "kloofendal_48d_partly_cloudy_puresky.jpg"), envf("DAYAZ", "150"), 0.0, envf("SKYSTR", "0.9"))
+    # 9.18 (1 January 2027): DAYPHOTO names the sky (her words, "The Vesta page has the weird blurry clouds that I dislike": the 8K photograph
+    # is read about 1.7 times enlarged across the card; kloofendal_16k.jpg, the same sky at 16K, is not enlarged)
+    world = world_photo(os.environ.get("DAYPHOTO", os.path.join(SKIES, "kloofendal_48d_partly_cloudy_puresky.jpg")), envf("DAYAZ", "150"), 0.0, envf("SKYSTR", "0.9"))
 else:             # and by Night the Solitude moonlit sky (Poly Haven, CC0), turned round as the other heads turn it, and read higher (as the
     #               other heads read it: solitude_night_sky.jpg, made by vesta_sky.py) so that only its sky stands above the horizon; its moon is
     #               behind the eye, lighting the temple, so no blurred moon is ever seen
-    world = world_photo(os.path.join(SKIES, "solitude_night_sky.jpg"), envf("NIGHTAZ", "297"), envf("NIGHTDE", "0"), envf("NIGHTSKY", "0.22"))
+    # 9.18: NIGHTPHOTO names the night sky (vesta_night_sky16.py: crisp moonlit clouds in place of the long exposure's smeared ones)
+    world = world_photo(os.environ.get("NIGHTPHOTO", os.path.join(SKIES, "solitude_night_sky.jpg")), envf("NIGHTAZ", "297"), envf("NIGHTDE", "0"), envf("NIGHTSKY", "0.22"))
 sun = bpy.data.lights.new("sun", "SUN"); so = bpy.data.objects.new("sun", sun); COLL.objects.link(so)
 TH_, EL = math.radians(envf("SUNTURN", "212" if not NIGHT else "252")), math.radians(envf("SUNEL", "23" if not NIGHT else "27"))
 sv = Vector((math.sin(TH_) * math.cos(EL), math.cos(TH_) * math.cos(EL), math.sin(EL)))

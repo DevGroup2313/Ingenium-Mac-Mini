@@ -201,16 +201,17 @@ var Stones=(function(){
        two minutes with no touch, or while she types; under the pointer and in a flourish 60, as before; asleep between frames */
     if(lastDraw){if(ts-lastDraw>gap*1.9)slowN++;else slowN=Math.max(0,slowN-1);if(slowN>12&&q>0.7&&!W.__keepQ){q=Math.max(0.7,q*0.85);slowN=0;size();}}lastDraw=ts;
     /* the step in hand sends out a ring every seven seconds, Home's clock */
-    if(!st&&t-lastRing>7){lastRing=t;ring(Math.max(0,Math.min(cnt-1,cur)),0.013,t);}
+    /* 9.18: another of Vesta's instruments chosen (modules/r472.js): every stone under the water, none to press, no ring */
+    if(!st&&t-lastRing>7&&!W.__ingVestaOff){lastRing=t;ring(Math.max(0,Math.min(cnt-1,cur)),0.013,t);}
     var a=[],b=[],r=[];for(var i=0;i<N;i++){lift[i]+=((i===overI?0.016:0)-lift[i])*0.18;dip[i]*=0.88;var hp=t-hop[i],hl=hp>0&&hp<0.45?0.05*Math.sin(Math.PI*hp/0.45):0;var bob=st?0:Math.sin(t*2*Math.PI/7+i*0.9)*0.004;
-      a.push(S[i][0],S[i][1],S[i][2],S[i][3]);b.push(i<cnt?S[i][4]*REST+lift[i]-dip[i]+bob+hl:-9,S[i][4],S[i][5],0);}
+      a.push(S[i][0],S[i][1],S[i][2],S[i][3]);b.push(i<cnt&&!W.__ingVestaOff?S[i][4]*REST+lift[i]-dip[i]+bob+hl:-9,S[i][4],S[i][5],0);}
     for(var j=0;j<6;j++){var R=rips[j];if(R)r.push(R[0],R[1],R[2],R[3]);else r.push(0,0,-99,0);}
     gl.viewport(0,0,cv.width,cv.height);gl.uniform1f(U.uT,st?2.0:t);gl.uniform1f(U.uN,night()?1:0);bindPic(night());gl.uniform1f(U.uCur,cur);gl.uniform1f(U.uOver,overI);
     gl.uniform4fv(U.uS,new Float32Array(a));gl.uniform4fv(U.uS2,new Float32Array(b));gl.uniform4fv(U.uRp,new Float32Array(r));gl.uniform4fv(U.uSw,new Float32Array(SW));gl.uniform4fv(U.uGl,new Float32Array(GL));gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
     if(!st||overI>=0||dip.some(function(x){return x>0.002;}))later(gap);}
   function later(gap){var wl=gap*0.85-(performance.now()-lastDraw);if(gap>=40&&wl>4){raf=-1;TMO=setTimeout(function(){TMO=0;raf=0;DUE=true;kick();},wl);}else raf=requestAnimationFrame(frame);}  /* the frame its own timer asks for is drawn: the browser may stamp it a little before the time is up */
   function kick(){if(raf===-1){clearTimeout(TMO);TMO=0;raf=0;}if(!raf)raf=requestAnimationFrame(frame);}
-  function hit(p){for(var i=0;i<cnt;i++){var my=S[i][4]*(REST+0.3),c=proj([S[i][0],my,S[i][1]]),e=proj([S[i][0]+S[i][2],my,S[i][1]]),rw=Math.abs(e[0]-c[0])*1.05+6,rh=rw*0.52;
+  function hit(p){for(var i=0;i<(W.__ingVestaOff?0:cnt);i++){var my=S[i][4]*(REST+0.3),c=proj([S[i][0],my,S[i][1]]),e=proj([S[i][0]+S[i][2],my,S[i][1]]),rw=Math.abs(e[0]-c[0])*1.05+6,rh=rw*0.52;
       var u=(p.x-c[0])/rw,vv=(p.y-c[1])/rh;if(u*u+vv*vv<1)return i;}return -1;}
   function mount(el){host=el;cv=D.createElement("canvas");cv.className="fc-cv";host.appendChild(cv);if(W.matchMedia&&matchMedia("(pointer: coarse)").matches)q=0.75;measure();size();ok=init();if(!ok){host.setAttribute("data-nogl","1");return;}
     W.addEventListener("resize",function(){if(measure()){size();kick();}});
@@ -221,7 +222,7 @@ var Stones=(function(){
     try{new IntersectionObserver(function(es){var e=es[es.length-1];var hh=e.boundingClientRect.height,sn=e.isIntersecting&&!(hh>0&&e.intersectionRect.height<hh*0.3);vis=sn;if(vis)kick();},{threshold:[0,0.1,0.2,0.3,0.4,0.5,1],rootMargin:"-48px 0px 0px 0px"}).observe(host);}catch(e){}/* 7.27: the scene draws while three tenths of it are in view below the top bar (modules/r310.js) */
     D.addEventListener("visibilitychange",function(){shown=!D.hidden;if(shown)kick();});kick();}
   return {mount:mount,theme:kick,kick:kick,resize:function(){if(measure()){size();}kick();},q:function(){return q;},
-    setSteps:function(n,c){n=Math.max(1,Math.min(N,n|0));if(n===cnt&&c===cur)return;cnt=n;cur=c;kick();},state:function(){return {cnt:cnt,cur:cur,w:W0,h:H0,q:q,ok:ok};}};})();
+    setSteps:function(n,c){n=Math.max(1,Math.min(N,n|0));if(n===cnt&&c===cur)return;cnt=n;cur=c;kick();},wake:function(){kick();},state:function(){return {cnt:cnt,cur:cur,w:W0,h:H0,q:q,ok:ok};}};})();
 
 
 
@@ -266,7 +267,7 @@ var og=W.go;if(typeof og==="function")W.go=function(p){var r=og.apply(this,argum
 function first(){try{var p=$("page-focus");if(p&&p.classList.contains("active"))on();}catch(e){}}
 if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",function(){setTimeout(first,0);});else setTimeout(first,0);
 try{new MutationObserver(function(){if(MOUNTED)Stones.kick();}).observe(D.body,{attributes:true,attributeFilter:["data-theme","data-motion"]});}catch(e){}
-W.IngStones={on:on,paint:paint,state:function(){var s=MOUNTED?Stones.state():null;return {head:!!(HD&&HD.el.isConnected),mounted:MOUNTED,stones:s,label:tag?[tag.querySelector("b").textContent,tag.querySelector("small").textContent]:null};},kick:function(){Stones.kick();}};
+W.IngStones={on:on,paint:paint,wake:function(){try{if(MOUNTED)Stones.kick();}catch(e){}},state:function(){var s=MOUNTED?Stones.state():null;return {head:!!(HD&&HD.el.isConnected),mounted:MOUNTED,stones:s,label:tag?[tag.querySelector("b").textContent,tag.querySelector("small").textContent]:null};},kick:function(){Stones.kick();}};
 try{window.__ingParts["p291"]="running";}catch(_){}
 })();
 </script>
