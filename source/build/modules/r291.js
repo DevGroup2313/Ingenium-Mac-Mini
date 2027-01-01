@@ -138,11 +138,16 @@ var Stones=(function(){
   "  vec2 pq=pUV(rd);vec3 PC=uPic>0.5?untm(texture2D(tP,pq).rgb):vec3(0.0);float PL=uPic>0.5?texture2D(tM,pq).r:0.0;",
   "  if(ts<tw){vec3 p=ro+rd*ts;col=shadeStone(p,n,pl,id,rd,1.0);float dist=ts;col=mix(col,mistC(),mist(p)*mix(0.03,0.16,smoothstep(1.0,5.0,dist)));col=mix(col,fogC(),(1.0-uPic)*(1.0-exp(-max(0.0,dist-5.0)*0.10)));}",
   "  else if(tw<1e8&&PL<0.995){vec3 p=ro+rd*tw;float e=0.012;float hx=wh(p.xz+vec2(e,0.0))-wh(p.xz-vec2(e,0.0)),hz=wh(p.xz+vec2(0.0,e))-wh(p.xz-vec2(0.0,e));",
+  "    float cz=mix(0.25,1.0,smoothstep(-0.46,-0.27,dot(rd,uCM[0])/max(dot(rd,-uCM[2]),1e-3)));hx*=cz;hz*=cz;   /* 9.15: calm behind the words */",
   "    vec3 wn=normalize(vec3(-hx/(2.0*e),1.0,-hz/(2.0*e)));vec3 r=reflect(rd,wn);",
   "    vec3 n2,pl2;float id2;float t2=hitStones(p+wn*0.002,r,n2,pl2,id2);vec3 rc=t2<1e8?shadeStone(p+r*t2,n2,pl2,id2,r,0.9):(uPic>0.5?untm(texture2D(tP,pUV(reflect(reflect(rd,normalize(mix(vec3(0.0,1.0,0.0),wn,0.32))),vec3(0.0,1.0,0.0)))).rgb):sky(r));float uw=(1.0-uPic)*uN*(1.0-smoothstep(0.30,0.50,v.x))*(1.0-smoothstep(0.50,0.72,v.y));rc*=1.0-0.5*uw;",
   "    float F=0.02+0.98*pow(1.0-max(dot(-rd,wn),0.0),5.0);vec3 deep=mix(vec3(0.50,0.48,0.76),vec3(0.03,0.025,0.08),uN);",
   "    float ao=1.0;for(int i=0;i<5;i++){if(uS2[i].x<-1.0)continue;float yk=uS2[i].x/uS2[i].y;float wl=sqrt(max(0.05,1.0-yk*yk));float rr=length((p.xz-uS[i].xy)/vec2(uS[i].z,uS[i].w));ao*=mix(0.5,1.0,smoothstep(wl,wl+0.5,rr));}",
   "    col=mix(deep*ao,rc,clamp(F*2.4+mix(mix(0.42,0.12,uN),mix(0.70,0.58,uN),uPic),0.0,1.0))*mix(1.0,ao,0.5);",
+  "    if(uPic>0.5){vec3 dp=mix(vec3(0.030,0.056,0.068),vec3(0.008,0.010,0.022),uN);vec3 tr=refract(rd,wn,0.75);float t3=1e9,id3=-1.0;vec3 n3=vec3(0.0,1.0,0.0),pl3=vec3(0.0);",
+  "      for(int i=0;i<5;i++){vec3 nn,pp;float t=hitS(p,tr,uS[i],uS2[i],nn,pp);if(t<t3){t3=t;n3=nn;pl3=pp;id3=float(i);}}",
+  "      vec3 bd=t3<1e8?mix(shadeStone(p+tr*t3,n3,pl3,id3,tr,0.4)*vec3(0.50,0.66,0.70),dp,1.0-exp(-t3*10.0)):dp;   /* 9.15: a real lake, its stones sitting in it */",
+  "      float cn=smoothstep(0.80,0.88,v.x)*(1.0-smoothstep(0.12,0.22,v.y));float wr=clamp(F*1.35+0.04+(1.0-cz)*0.26+0.24*cn,0.0,1.0);col=mix(bd*mix(1.0,ao,0.6),rc,wr);}",
   "    vec3 L=normalize(vec3(-0.5,0.35,-0.8));col+=pow(max(dot(r,L),0.0),140.0)*mix(vec3(1.0),vec3(0.85,0.78,1.0),uN)*1.4*(1.0-0.8*uw);",
   "    {float age=uT-uGl.z;if(age>0.0&&age<3.0){vec2 d=p.xz-uGl.xy;float rr=length(d);float g=exp(-pow((rr-0.3-age*0.85)/0.05,2.0))*exp(-age*0.9)*(0.55+0.45*sin(atan(d.y,d.x)*18.0+age*3.0));col+=mix(vec3(1.0,0.98,0.95),vec3(0.86,0.78,1.0),uN)*g*0.55;}}",
   "    float dist=tw;col=mix(col,mistC(),mist(p)*mix(0.03,0.16,smoothstep(1.0,5.0,dist))*(1.0-0.6*uPic));float fog=(1.0-uPic)*(1.0-exp(-max(0.0,dist-3.0)*0.085));col=mix(col,fogC(),fog);col=mix(col,PC,PL);",
@@ -164,7 +169,7 @@ var Stones=(function(){
      changes */
   function measure(){if(!host)return false;var w=Math.max(200,host.clientWidth||520),h=Math.max(160,host.clientHeight||424);if(w===W0&&h===H0)return false;W0=w;H0=h;var Z=Math.max(1,Math.min(1.55,(W0/H0)/2.6));TAN=Math.tan(FOV/2)/Z;var tg=[TG[0],TG[1]-0.42*(Z-1),TG[2]];CF=nrm(sub(tg,CP));CR=nrm(crs(CF,[0,1,0]));CU=crs(CR,CF);W.__ingVestaZoom=Z;var vw=W.innerWidth||1440,L0=vw<=980?350:(vw<=1180?400:440);if((!(W.matchMedia&&matchMedia("(max-width:760px)").matches))&&!(host.closest&&host.closest(".skh-narrow"))&&W0>L0+200){var cx=L0+0.62*(W0-L0),s0=(cx-W0/2)/(W0/2);OX=-s0*(W0/H0)*TAN;}else OX=-0.24*(W0/H0)*TAN;
     if(gl){gl.uniform1f(U.uAsp,W0/H0);gl.uniform1f(U.uOx,OX);gl.uniform1f(U.uTan,TAN);gl.uniformMatrix3fv(U.uCM,false,new Float32Array([CR[0],CR[1],CR[2],CU[0],CU[1],CU[2],-CF[0],-CF[1],-CF[2]]));}return true;}
-  function size(){var d=Math.min(Math.min(2,Math.max(1,W.devicePixelRatio||1)),Math.sqrt(900000/(W0*H0)))*q;var w=Math.round(W0*d),h=Math.round(H0*d);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}}
+  function size(){var d=Math.min(Math.min(2,Math.max(1,W.devicePixelRatio||1)),Math.sqrt(2200000/(W0*H0)))*q;var w=Math.round(W0*d),h=Math.round(H0*d);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}}
   function proj(P){var vv=sub(P,CP),z=dot(vv,CF);var x=(dot(vv,CR)/z-OX)/TAN/(W0/H0),y=dot(vv,CU)/z/TAN;return [(x+1)/2*W0,(1-(y+1)/2)*H0,z];}
   function night(){return D.body.getAttribute("data-theme")==="night";}
   function still(){return D.body.getAttribute("data-motion")==="minimal"||(W.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);}

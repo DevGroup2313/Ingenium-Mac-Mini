@@ -1,4 +1,4 @@
-"""make_r471.py DAY.png NIGHT.png LAND.png OUT.js : Vesta's head, a round temple across its lake (Ingenium 9.14, 31 December 2026).
+"""make_r471.py DAY.png NIGHT.png LAND.png OUT.js : Vesta's head, a round temple across its lake (Ingenium 9.14; its words in 9.15).
 
 Her words (31 December 2026): "The Vesta page is far too plain and must also be included"; then "Give Vesta one"; of the kinds offered,
 both ("a dream place on Vesta's pool's far shore" and "a scene of its own, for example the round Temple of Vesta by its water"); and of
@@ -10,7 +10,8 @@ So Vesta's head is one whole scene, clear across the card, as Concordia's, Mente
 manner of the Temple of Vesta at Tivoli on its quay across a still lake, its steps going down into the water, stone pines and cypresses
 round it, wooded hills and far mountains in the haze; by Day under a real photographed sky of fair-weather clouds (Poly Haven, CC0), by
 Night under a real photographed moonlit sky (Poly Haven, CC0), the moon behind the eye, the hearth's fire glowing in the temple's door and
-torches on the quay. The lake is the pool's own live water (modules/r291.js, patch_r291.py): it mirrors the temple, the trees and the sky,
+torches on the quay. (9.15: a photographed lake round the temple was tried, vesta.py PHOTO, and set aside at her word: "Vesta's
+landscape and stones are getting progressively worse!"; this scene is kept as she had it.) The lake is the pool's own live water (modules/r291.js, patch_r291.py): it mirrors the temple, the trees and the sky,
 rippling as before, and the day's steps are its stones, as before. No veil, no fade and no shading anywhere: the words are read through a
 halo round their letters, as on Lector's card (the darkest ink with a white halo by Day, a light ink with a dark halo by Night).
 
@@ -21,7 +22,7 @@ from PIL import Image
 
 day, night, land, out = sys.argv[1:5]
 RECT = [-1.25, 0.60, -0.32, 0.29]          # the frame: across from X0 to X1, up from Y0 to Y1 (vesta.py PX0, PX1, PY0, PY1)
-def data(p, fmt, q=80):
+def data(p, fmt, q=int(__import__("os").environ.get("WEBPQ", "80"))):   # WEBPQ: the pictures' quality (80; a preview may ask less)
     im = Image.open(p)
     im = im.convert("L") if fmt == "PNG" else im.convert("RGB")
     if im.size != (3134, 1033): sys.exit("make_r471.py: %s is %dx%d, not 3134x1033" % (p, im.size[0], im.size[1]))
@@ -40,14 +41,23 @@ EYE = [".skh-eyebrow", ".skh-eyebrow *"]
 # her words (31 December 2026): "The text on the 3D header card looks hard to read on Day mode and the text looks really intense and harsh
 # in an unpleasant way": so by Day the halo is soft and light (it was seven white layers), and the words keep their usual weight
 HALO_D = "0 0 1px rgba(255,255,255,.85),0 0 3px rgba(255,255,255,.6),0 0 8px rgba(255,255,255,.42),0 0 16px rgba(255,255,255,.26)"
+# 9.15, her words (31 December 2026): "the text on the card are still ineligible on Day mode. I want this finally fixed properly at the
+# root". The root is twofold. Behind the words the pool's water now lies calm (patch_r291_vesta.py). And the words themselves: the small
+# lines (the lede, the line under the keys, the hint at the foot, the step's tag) were thin on a moving picture; they are a step heavier,
+# and each letter has a crisp light edge (two tight layers) under a gentle glow, so every stroke parts from the picture behind it, without
+# the wide, intense glow she disliked (seven layers before 9.14) and without any veil behind the words
+HALO_D = "0 0 1px rgba(255,255,255,.95),0 0 2px rgba(255,255,255,.8),0 0 6px rgba(255,255,255,.5),0 0 14px rgba(255,255,255,.3)"
+WEIGHTS = [((".skh-lede", ".skh-lede *", ".skh-says", ".skh-says *"), 500), ((".skh-hint", ".skh-hint *"), 600), ((".fc-label small",), 600)]
 HALO_N = "0 0 1px rgb(10,6,22),0 0 2px rgb(10,6,22),0 0 4px rgb(10,6,22),0 0 8px rgba(10,6,22,.95),0 0 14px rgba(10,6,22,.85),0 0 22px rgba(10,6,22,.55)"
-head = "/* ============ R471 · VESTA BEFORE A ROUND TEMPLE ACROSS ITS LAKE (Ingenium 9.14, 31 December 2026) ============\n" + \
+head = "/* ============ R471 · VESTA BEFORE A ROUND TEMPLE ACROSS ITS LAKE (Ingenium 9.14; its words heavier, a crisp light edge, 9.15) ============\n" + \
     "\n".join("   " + l for l in __doc__.split("\n")[2:14]) + "\n*/\n"
 css = (head
        + D + "::before," + D + "::after{background:none !important;box-shadow:none !important}\n"
        + sel(D, WORDS) + "{text-shadow:" + HALO_D + " !important}\n"
        + sel(D, INK) + "{color:rgb(30,22,44) !important}\n"
        + sel(D, EYE) + "{color:rgb(48,38,64) !important}\n"
+       + "".join(sel(D, list(ps)) + "{font-weight:%d !important}\n" % wt for ps, wt in WEIGHTS)
+       + "".join(sel(N, list(ps)) + "{font-weight:%d !important}\n" % wt for ps, wt in WEIGHTS)
        + sel(N, WORDS) + "{text-shadow:" + HALO_N + " !important}\n"
        + sel(N, [".skh-title", ".skh-title *"]) + "{color:rgb(244,238,252) !important}\n"
        + sel(N, [w for w in INK if "title" not in w]) + "{color:rgb(228,220,242) !important}\n"
