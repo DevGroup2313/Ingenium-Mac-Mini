@@ -60,7 +60,12 @@ const CONCORDIA = tails('r465.js', '#page-blend#page-blend \\.bx-head\\.ihx-has-
       const i3 = getComputedStyle(g('.ihx-i3-models'));
       return { bg: cs.backgroundImage, over, halo: [c('h1.page-title', 'textShadow'), c('.lede', 'textShadow'), c('.tr-eyebrow span', 'textShadow')],
         how: c('.tr-how', 'color'), howHalo: c('.tr-how', 'textShadow'), brow: c('.tr-eyebrow span', 'color'), say: c('.ihx-i3-say', 'color'),
-        tr: i3.translate, sc: i3.scale, turretSize: window.ING_INST_IMG && window.ING_INST_IMG.turret ? window.ING_INST_IMG.turret[document.body.getAttribute('data-theme') === 'night' ? 'night' : 'day'].size : -1 };
+        tr: i3.translate, sc: i3.scale, turretSize: (() => { const k = document.body.getAttribute('data-theme') === 'night' ? 'night' : 'day';
+          if (window.ING_INST_IMG && window.ING_INST_IMG.turret) return window.ING_INST_IMG.turret[k].size;
+          // 9.18: the gold pictures in the page's own block (whole in a whole page; in the repositories' form, in the file beside it)
+          const el = document.getElementById('ing-scene-instruments'), tx = el ? (el.textContent || '').trim() : '';
+          if (tx.charAt(0) === '{') { try { return JSON.parse(tx).turret[k].size; } catch (e) { return 'unread: ' + e.message; } }
+          return -1; })() };
     });
     const W = WANT[th]; seen[th] = r.bg.slice(-90);
     ok(/data:image\/webp/.test(r.bg) && MENTES[th] && r.bg.includes(MENTES[th]), th + ': Mentes shows Alexandria\'s own picture for this look', r.bg.slice(0, 60));
