@@ -45,3 +45,24 @@ and by Night (KEY=1) the sky's share of each edge pixel is read from its brightn
     python3 vesta_compose.py v4c_day.png v4_day_mist.png v4_day_lake.png v4cday day 0.6640   (and the Night)
     WEBPQ=80 python3 make_r471.py v4cday.png v4cnight.png v4cday_land.png ../../../build/modules/r471.js
 Live preview 35 (`vesta_card_live.py`). The land outline and every other part of the module are as they were.
+
+## The hourglass (1 January 2027, Ingenium 9.18)
+
+Her words: "The sand from the hourglass and the hourglass 3D instrument itself looks fake and not realistic at all"; then "I want you to make
+the sand inside of the hourglass purple, and make it the default look but keep the natural sand colour look as an alternate option for me to
+choose from. The hourglass only looks good in gold, it looks too pale and faded in silver"; and of live previews 37 and 37b: "I approve of the
+Vesta hourglass previews, please build them all into the app".
+
+- `hourglass_real.py` (Blender, Cycles; the instruments' kit `../../previews/ing_common.py`): the glass one smooth blown double bulb (a
+  Catmull-Rom profile turned and given a wall), turned collars, three straight turned posts (none before the neck), the plates with the rope
+  edge and the violet band, Ingenium's star engraved in the top. The sand's shape at each moment is worked out from its volume: in the top
+  bulb a funnel opens over the neck while the level falls; in the bottom bulb a cone grows at sand's angle of rest (about 32 degrees).
+  Two modes: `base` (the whole instrument, the glass empty) and `states N` (the glass and sand only, the frame hidden and the front posts
+  held out, first `empty` and then N moments, with `meta_states.json`).
+    `ING_METAL=gold blender -b -P hourglass_real.py -- r/base_gold_day day 900 128 base` (and `night`)
+    `HGSILVER=rich HGSK=0.78 HGSR=0.10 HGCARDS=1.4 blender -b -P hourglass_real.py -- r/base_silverR_day day 900 128 base`: the silver
+    polished and deeper, mirroring dark cards (seen in the metal, never by the camera), so it is no longer pale
+    `SAND=purple PURPLEV=3 ING_METAL=gold blender -b -P hourglass_real.py -- r/day_purple day 900 128 states 24` (and `night`), and
+    without `SAND` for the natural sand (`r/day`, `r/night`)
+- `make_r472.py ... r` then lays them into `modules/r472.js` (16 of the 24 moments of each sand, by Day and by Night; the sand alone is
+  taken where a moment differs from the empty glass). `patch_r459_extra.py` gives the customising panel a page's own row, for the sand.
