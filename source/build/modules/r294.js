@@ -166,15 +166,22 @@ function vcEnv(x,y,z,nt,o){var up=-y,r,g,b,a,f;
   var fs=vcS(.55,.72,x)*(1-vcS(.25,.5,Math.abs(y+.1)));r+=fs*(nt?.55:.6);g+=fs*(nt?.53:.6);b+=fs*(nt?.68:.64);
   o[0]=r<0?0:r;o[1]=g<0?0:g;o[2]=b<0?0:b;}
 function vcTone(v){return v<.8?(v<0?0:v):.8+.2*(1-Math.exp(-(v-.8)*5));}
+/* 9.18 (1 January 2027): the metal chosen on any head (instruments/metal.py): the tree's silver as it was; in gold, the gold the pictures have at the
+   same brightness, by Day and by Night (IngMetal.goldOf) */
+function fbGold(){if(!W.IngMetal||!IngMetal.goldOf)return false;try{if(W.IngMetal&&IngMetal.get)return IngMetal.get()==="gold";}catch(e){}var m=null;try{m=(W.state&&W.state.ingMetal)||localStorage.getItem("ing-metal");}catch(e){}return m!=="silver";}
+function fbGild(o,nt){if(!fbGold())return;var c=IngMetal.goldOf(o[0]*255,o[1]*255,o[2]*255,nt);o[0]=c[0]/255;o[1]=c[1]/255;o[2]=c[2]/255;}
+var FBGH={};function gh(h,nt){if(!fbGold())return h;var k=(nt?"n":"d")+h;if(FBGH[k])return FBGH[k];var o=[parseInt(h.slice(1,3),16)/255,parseInt(h.slice(3,5),16)/255,parseInt(h.slice(5,7),16)/255];fbGild(o,nt);return FBGH[k]=hex(o);}
+function fbMk(){return fbGold()?"g":"s";}
 function vcSilver(nx,ny,nz,nt,o){var l=Math.sqrt(nx*nx+ny*ny+nz*nz);nx/=l;ny/=l;nz/=l;var d=2*nz;vcEnv(d*nx,d*ny,d*nz-1,nt,o);
   o[0]=vcTone(o[0]*.965);o[1]=vcTone(o[1]*.96);o[2]=vcTone(o[2]*.975);}
+function vcMetal(nx,ny,nz,nt,o){vcSilver(nx,ny,nz,nt,o);fbGild(o,nt);}
 function vcEnamel(nx,ny,nz,base,nt,o){var l=Math.sqrt(nx*nx+ny*ny+nz*nz);nx/=l;ny/=l;nz/=l;var dl=nx*VCL[0]+ny*VCL[1]+nz*VCL[2],df=.62+.5*(dl<0?0:dl),d=2*nz;
   vcEnv(d*nx,d*ny,d*nz-1,nt,o);var fr=.035+.5*Math.pow(1-nz,5),k=vcWin(d*nx,d*ny,d*nz-1);
   o[0]=vcTone(base[0]*df+o[0]*fr+k*.42);o[1]=vcTone(base[1]*df+o[1]*fr+k*.42);o[2]=vcTone(base[2]*df+o[2]*fr+k*.46);}
   /* ---------- silver, shaded across a rod: the colours across its width for a rod lying along a screen direction ---------- */
-  var RAMP={};function ramp(ang,nt){var b=Math.round(((ang%Math.PI)+Math.PI)%Math.PI/Math.PI*720)%720,key=(nt?"n":"d")+b;if(RAMP[key])return RAMP[key];
+  var RAMP={};function ramp(ang,nt){var b=Math.round(((ang%Math.PI)+Math.PI)%Math.PI/Math.PI*720)%720,key=(nt?"n":"d")+fbMk()+b;if(RAMP[key])return RAMP[key];
     var a=b/720*Math.PI,nx=-Math.sin(a),ny=Math.cos(a),o=[0,0,0],out=[];for(var i=0;i<=8;i++){var th=(i/8*2-1)*1.36;vcSilver(Math.sin(th)*nx,Math.sin(th)*ny,Math.cos(th),nt,o);
-      var e=1-0.32*Math.pow(Math.abs(i/8*2-1),3),lf=nt?0.07:0;out.push(hex([o[0]*e+lf,o[1]*e+lf,o[2]*e+lf*1.3]));}return RAMP[key]=out;}
+      var e=1-0.32*Math.pow(Math.abs(i/8*2-1),3),lf=nt?0.07:0;var q=[o[0]*e+lf,o[1]*e+lf,o[2]*e+lf*1.3];fbGild(q,nt);out.push(hex(q));}return RAMP[key]=out;}
   function tube(g,q,w,P,kind){if(q.length<2)return;var k=0;q.forEach(function(p){k+=p.k;});k/=q.length;var ww=w*k,nt=night();
     g.lineCap="round";g.lineJoin="round";g.beginPath();g.moveTo(q[0].x,q[0].y);for(var i=1;i<q.length;i++)g.lineTo(q[i].x,q[i].y);
     g.strokeStyle=nt?"rgba(4,2,12,.55)":"rgba(46,23,100,.30)";g.lineWidth=ww+1.4;g.stroke();
@@ -183,7 +190,7 @@ function vcEnamel(nx,ny,nz,base,nt,o){var l=Math.sqrt(nx*nx+ny*ny+nz*nz);nx/=l;n
       var r=ramp(an,nt),gr=g.createLinearGradient(A.x-gx*hw,A.y-gy*hw,A.x+gx*hw,A.y+gy*hw);for(var s=0;s<r.length;s++)gr.addColorStop(s/(r.length-1),r[s]);
       g.fillStyle=gr;g.beginPath();g.moveTo(A.x-nx*hw-ox,A.y-ny*hw-oy);g.lineTo(B.x-nx*hw+ox,B.y-ny*hw+oy);g.lineTo(B.x+nx*hw+ox,B.y+ny*hw+oy);g.lineTo(A.x+nx*hw-ox,A.y+ny*hw-oy);g.closePath();g.fill();
       if(j<q.length-2){g.beginPath();g.arc(B.x,B.y,hw*0.98,0,TAU);g.fill();}}
-    if(kind!=="trunk"){var e=q[q.length-1];var cap=g.createRadialGradient(e.x-ww*0.18,e.y-ww*0.2,0,e.x,e.y,ww*0.55);cap.addColorStop(0,nt?"#e8e2f6":"#ffffff");cap.addColorStop(1,nt?"#5a5470":"#a8a2bd");g.fillStyle=cap;g.beginPath();g.arc(e.x,e.y,ww*0.5,0,TAU);g.fill();}}
+    if(kind!=="trunk"){var e=q[q.length-1];var cap=g.createRadialGradient(e.x-ww*0.18,e.y-ww*0.2,0,e.x,e.y,ww*0.55);cap.addColorStop(0,gh(nt?"#e8e2f6":"#ffffff",nt));cap.addColorStop(1,gh(nt?"#5a5470":"#a8a2bd",nt));g.fillStyle=cap;g.beginPath();g.arc(e.x,e.y,ww*0.5,0,TAU);g.fill();}}
   /* ---------- glass beads, painted once for each size and kind ---------- */
   var SPR={};function glass(kind,nt){if(kind==="arch")return nt?[.80,.76,.90]:[.93,.91,.97];if(kind==="branch")return nt?[.62,.48,.92]:[.70,.56,.95];if(kind==="wait")return nt?[.70,.62,.90]:[.80,.74,.95];return nt?[.44,.27,.80]:[.47,.29,.82];}
   function sprite(R,kind,nt,head){var key=kind+(head?"h":"")+(nt?"n":"d")+Math.round(R*2);if(SPR[key])return SPR[key];var d=dpr(),pad=3,S=Math.ceil((R+pad)*2*d),c=D.createElement("canvas");c.width=c.height=S;
@@ -245,10 +252,10 @@ function vcEnamel(nx,ny,nz,base,nt,o){var l=Math.sqrt(nx*nx+ny*ny+nz*nz);nx/=l;n
     g.shadowColor="transparent";g.fillStyle=nt?"#8e6be0":"#7a50c6";g.beginPath();g.arc(0,0,s2*0.16,0,TAU);g.fill();g.restore();}
   /* ---------- a release's collar: a silver ring round the trunk ---------- */
   function collar(g,cx,cy,rx,ry,from,to,w){var nt=night();g.lineCap="butt";
-    [[w+2,nt?"rgba(4,2,12,.6)":"rgba(46,23,100,.35)",0],[w,nt?"#4e4766":"#9a93b3",0.6],[w*0.62,nt?"#9d96b5":"#e6e2ef",-0.5],[Math.max(0.8,w*0.22),nt?"#f2eefb":"#ffffff",-w*0.28]].forEach(function(L){
+    [[w+2,nt?"rgba(4,2,12,.6)":"rgba(46,23,100,.35)",0],[w,gh(nt?"#4e4766":"#9a93b3",nt),0.6],[w*0.62,gh(nt?"#9d96b5":"#e6e2ef",nt),-0.5],[Math.max(0.8,w*0.22),gh(nt?"#f2eefb":"#ffffff",nt),-w*0.28]].forEach(function(L){
       g.strokeStyle=L[1];g.lineWidth=L[0];g.beginPath();g.ellipse(cx,cy+L[2],rx,ry,0,from,to);g.stroke();});}
   /* ---------- the plinth and the foot, painted once ---------- */
-  var PL={};function plinthImg(nt){var key=nt?"n":"d";if(PL[key])return PL[key];var d=dpr(),Wd=460,Hd=460,c=D.createElement("canvas");c.width=Wd*d;c.height=Hd*d;
+  var PL={};function plinthImg(nt){var key=(nt?"n":"d")+fbMk();if(PL[key])return PL[key];var d=dpr(),Wd=460,Hd=460,c=D.createElement("canvas");c.width=Wd*d;c.height=Hd*d;
     var x=c.getContext("2d"),im=x.createImageData(Wd*d,Hd*d),px=im.data,o=[0,0,0],cx=CX,cy=BASEY+6,rx=136,ry=rx*Math.sin(PITCH)+4,side=22;
     for(var j=0;j<Hd*d;j++)for(var i=0;i<Wd*d;i++){var X=(i+.5)/d,Y=(j+.5)/d,u=(X-cx)/rx,v=(Y-cy)/ry,r=Math.sqrt(u*u+v*v),hit=false;
         if(r<=1){var ph=Math.atan2(v,u),tl;var rr=r;
@@ -257,19 +264,19 @@ function vcEnamel(nx,ny,nz,base,nt,o){var l=Math.sqrt(nx*nx+ny*ny+nz*nz);nx/=l;n
           if(rr>0.80&&rr<0.92){/* the violet enamel band, with its engraved scale */var base=nt?[.40,.27,.70]:[.45,.30,.78];vcEnamel(sx*0.4,sy*0.4+0.2,sz,base,nt,o);
             var q=(ph+Math.PI)/TAU*72,qi=Math.round(q),dq=Math.abs(q-qi)*TAU/72*rr*rx;if(dq<0.55&&rr>(qi%9===0?0.815:0.84)&&rr<0.905){o[0]=o[0]*0.5+0.42;o[1]=o[1]*0.5+0.4;o[2]=o[2]*0.5+0.46;}
             if(Math.abs(rr-0.80)<0.006||Math.abs(rr-0.92)<0.006){o[0]*=0.7;o[1]*=0.7;o[2]*=0.75;}}
-          else{vcSilver(sx,sy,sz,nt,o);if(rr<0.32){var b=1+0.05*(1-rr/0.32);o[0]*=b;o[1]*=b;o[2]*=b;}}
+          else{vcMetal(sx,sy,sz,nt,o);if(rr<0.32){var b=1+0.05*(1-rr/0.32);o[0]*=b;o[1]*=b;o[2]*=b;}}
           var sc=Math.exp(-(u*u+v*v*0.6)/0.05);o[0]*=1-0.35*sc;o[1]*=1-0.35*sc;o[2]*=1-0.32*sc;hit=true;}
         else{var uu=u;if(Math.abs(uu)<=1){var yTop=cy+Math.sqrt(1-uu*uu)*ry;if(Y>yTop&&Y<=yTop+side){var ph2=Math.asin(uu),hh=(Y-yTop)/side;
-            var a2=ph2;if(hh<0.34){var q2=ph2*rx/2.4;q2-=Math.floor(q2);a2=ph2+(2*q2-1)*0.22;}vcSilver(Math.sin(a2),0.12,Math.cos(a2),nt,o);
+            var a2=ph2;if(hh<0.34){var q2=ph2*rx/2.4;q2-=Math.floor(q2);a2=ph2+(2*q2-1)*0.22;}vcMetal(Math.sin(a2),0.12,Math.cos(a2),nt,o);
             var dk=hh<0.34?0.86+0.14*Math.sin(Math.PI*((ph2*rx/2.4)%1)):1;var ft=vcS(0.75,1,hh);o[0]*=dk*(1-0.35*ft);o[1]*=dk*(1-0.35*ft);o[2]*=dk*(1-0.3*ft);hit=true;}}}
         if(!hit)continue;var p=(j*Wd*d+i)*4;px[p]=Math.round(o[0]*255);px[p+1]=Math.round(o[1]*255);px[p+2]=Math.round(o[2]*255);px[p+3]=255;}
     x.putImageData(im,0,0);return PL[key]=c;}
-  var FT={};function footImg(nt){var key=nt?"n":"d";if(FT[key])return FT[key];var d=dpr(),S=80,c=D.createElement("canvas");c.width=c.height=S*d;var x=c.getContext("2d"),im=x.createImageData(S*d,S*d),px=im.data,o=[0,0,0];
+  var FT={};function footImg(nt){var key=(nt?"n":"d")+fbMk();if(FT[key])return FT[key];var d=dpr(),S=80,c=D.createElement("canvas");c.width=c.height=S*d;var x=c.getContext("2d"),im=x.createImageData(S*d,S*d),px=im.data,o=[0,0,0];
     var rx=30,ry=rx*Math.sin(PITCH)+2,h=13,cx=40,cy=52;
     for(var j=0;j<S*d;j++)for(var i=0;i<S*d;i++){var X=(i+.5)/d,Y=(j+.5)/d,u=(X-cx)/(rx*0.7),v=(Y-(cy-h))/(ry*0.7),hit=false;
-      if(u*u+v*v<=1){var r=Math.sqrt(u*u+v*v),ph=Math.atan2(v,u),tl=0.12+0.55*r*r;vcSilver(Math.cos(ph)*tl,Math.sin(ph)*tl*0.5-0.35,0.9,nt,o);hit=true;}
-      else{var t=(Y-(cy-h))/h;if(t>=0&&t<=1){var w=rx*(0.7+0.3*t),uu=(X-cx)/w;if(Math.abs(uu)<=1){var a=Math.asin(uu);vcSilver(Math.sin(a),-0.12,Math.cos(a),nt,o);var rb=0.92+0.08*Math.sin(t*Math.PI*3);o[0]*=rb;o[1]*=rb;o[2]*=rb;hit=true;}}
-        if(!hit){var u2=(X-cx)/rx,v2=(Y-cy)/ry;if(u2*u2+v2*v2<=1&&Y>cy){var a3=Math.asin(Math.max(-1,Math.min(1,u2)));vcSilver(Math.sin(a3),0.05,Math.cos(a3),nt,o);o[0]*=0.86;o[1]*=0.86;o[2]*=0.88;hit=true;}}}
+      if(u*u+v*v<=1){var r=Math.sqrt(u*u+v*v),ph=Math.atan2(v,u),tl=0.12+0.55*r*r;vcMetal(Math.cos(ph)*tl,Math.sin(ph)*tl*0.5-0.35,0.9,nt,o);hit=true;}
+      else{var t=(Y-(cy-h))/h;if(t>=0&&t<=1){var w=rx*(0.7+0.3*t),uu=(X-cx)/w;if(Math.abs(uu)<=1){var a=Math.asin(uu);vcMetal(Math.sin(a),-0.12,Math.cos(a),nt,o);var rb=0.92+0.08*Math.sin(t*Math.PI*3);o[0]*=rb;o[1]*=rb;o[2]*=rb;hit=true;}}
+        if(!hit){var u2=(X-cx)/rx,v2=(Y-cy)/ry;if(u2*u2+v2*v2<=1&&Y>cy){var a3=Math.asin(Math.max(-1,Math.min(1,u2)));vcMetal(Math.sin(a3),0.05,Math.cos(a3),nt,o);o[0]*=0.86;o[1]*=0.86;o[2]*=0.88;hit=true;}}}
       if(!hit)continue;var p=(j*S*d+i)*4;px[p]=Math.round(o[0]*255);px[p+1]=Math.round(o[1]*255);px[p+2]=Math.round(o[2]*255);px[p+3]=255;}
     x.putImageData(im,0,0);return FT[key]=c;}
   /* ---------- diamonds: Build's own round brilliant, rendered small by the graphics chip in eight steps of its turn, once ---------- */
@@ -327,7 +334,7 @@ function vcEnamel(nx,ny,nz,base,nt,o){var l=Math.sqrt(nx*nx+ny*ny+nz*nz);nx/=l;n
     size=sz;y=yy;var fr=gemFrames(night());if(!fr){GH.push([x,yy,sz,phase]);return;}GH.push([x,yy,sz,phase]);var gu=(((ANG*2.2+phase)%(Math.PI/4)+Math.PI/4)%(Math.PI/4))/(Math.PI/32),k=Math.floor(gu)%8,gf=gu-Math.floor(gu),ga=g.globalAlpha;
     g.drawImage(fr[k],x-size,y-size*0.95,size*2,size*2);g.globalAlpha=ga*gf;g.drawImage(fr[(k+1)%8],x-size,y-size*0.95,size*2,size*2);g.globalAlpha=ga;GEMS.push([x,y,size,phase]);}
   /* ---------- a silver setting round a bead: a fine bezel and four claws ---------- */
-  function setting(g,x,y,R){var nt=night(),gr=g.createLinearGradient(x-R,y-R,x+R,y+R);gr.addColorStop(0,nt?"#f2eefb":"#ffffff");gr.addColorStop(0.5,nt?"#8c86a6":"#c9c4d8");gr.addColorStop(1,nt?"#3c3652":"#7d7695");
+  function setting(g,x,y,R){var nt=night(),gr=g.createLinearGradient(x-R,y-R,x+R,y+R);gr.addColorStop(0,gh(nt?"#f2eefb":"#ffffff",nt));gr.addColorStop(0.5,gh(nt?"#8c86a6":"#c9c4d8",nt));gr.addColorStop(1,gh(nt?"#3c3652":"#7d7695",nt));
     g.strokeStyle=gr;g.lineWidth=Math.max(0.8,R*0.075);g.beginPath();g.arc(x,y,R*1.04,0,TAU);g.stroke();g.fillStyle=gr;for(var i=0;i<4;i++){var a=i*Math.PI/2+Math.PI/4;g.beginPath();g.arc(x+Math.cos(a)*R*1.02,y+Math.sin(a)*R*1.02,Math.max(0.8,R*0.09),0,TAU);g.fill();}}
   /* ---------- beads of real glass: drawn by the graphics chip once for each kind, then only placed ---------- */
   var GLS={};function glassSprite(kind,nt,head){var key=kind+(head?"h":"")+(nt?"n":"d");if(GLS[key]!==undefined)return GLS[key];GLS[key]=null;
@@ -490,6 +497,7 @@ var og=W.go;if(typeof og==="function")W.go=function(p){var r=og.apply(this,argum
 /* 7.06: it listens after every paint of Fabrica's (modules/r112.js, window.fbAfterPaint), the presses inside Fabrica included; before, it
    wrapped only the exported paint, which a press on an app's card in Your apps never calls, so the header kept saying no app was chosen */
 (W.fbAfterPaint=W.fbAfterPaint||[]).push(function(){if(HD&&page&&page.offsetParent)refresh();});
+try{W.addEventListener("ing-metal",function(){SIG="";refresh();draw();kick();});}catch(e){}
 try{new MutationObserver(function(){SIG="";refresh();draw();kick();}).observe(D.body,{attributes:true,attributeFilter:["data-theme","data-motion"]});}catch(e){}
 /* the sheets now stand in the window, so a press begun inside one and let go outside it would land on its backdrop and close it: a press
    that begins inside a sheet never closes it; one that begins on the backdrop still does, as before */
