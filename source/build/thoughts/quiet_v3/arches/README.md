@@ -31,3 +31,14 @@ December; a fresh render lines up with the apps' picture to the point), only in 
 | `variants_compose.py VARIANT NIGHT DAY NOW SPEC OUT` | exports a version with the released valley's own settings (`land_export.py`, vale.json's "made"), matches it colour by colour to the apps' picture on what both show alike round the openings, and sets it in only inside the openings and, for the lamps' light, in the lower storeys and on the rock below |
 | `valley_arches21.py OUT NAME=LANDS ...` | the live preview: the whole valley and both arcades close up, a switch between the versions and the apps' own (the last given), by Day and by Night; `shot21.js` opens it headless with every switch |
 | `final_21.sh` | the last steps, in order |
+
+## Preview 21 answered; the valley fixed where it is (preview 22)
+
+Her words of preview 21: "None, I want you to fix and refine the way it is currently in the apps and why did you remove all of the
+waterfalls? I wanted them FIXED, not removed." (No fall was removed from any app: previews 20 and 21 only left the side falls out.)
+
+| File | What it does |
+| --- | --- |
+| `arch_variants.py refined OUT` | the arches as in the apps, fixed: the lamps under them gone, and the scanned rock behind them rising to the galleries' floors (land_hidden's limit behind the arches, 15.5 m on the left and 11.5 m on the right, raised to 24.6 and 19.0 m), so the bare face of the ledge, flat as a wall, no longer shows |
+| `sides_fix.py LANDS SIDES OUT` | the four side falls fixed in their places: the middle pair's filmed water (Yosemite's Upper Fall, its frames, flow and colours), broader; the one that began half way down bare rock begins at the rim; the two that faded out in mid air run on down (to where something 20 m or more nearer than the rock would hide them, or to a ledge, in their spray); the two that ended behind roofs and trees keep their feet; the rock each runs over is wet. SIDES: the valley's own scene rendered round the four falls (`LAND_WINDOWS` fa, fb, fc, fd) for its distances |
+| `valley_fix22.py NEW NOW OUT` | the live preview: the whole valley and six close-ups (each side fall, each arcade), fixed against the apps' own, every fall playing; `shot22.js` tests it |

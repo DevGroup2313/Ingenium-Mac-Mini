@@ -12,6 +12,8 @@ pieces (elven_kit's walls, lancets and lamps, the galleries' own stone), in the 
   shade    a roofed room behind the tall arches, as behind the small arches over them: raised over the rock on a solid base of the gallery's
            own stone (so no rock stands in the room), its stone wall a little way back with a tall lancet in each bay (a few lit by Night),
            and porch lamps as the small arches have (they light the room's floor and wall, never rock)
+  refined  the arches as they are in the apps, fixed: the lamps under them gone, and the scanned rock behind them rising to the gallery's floor,
+           so the bare face of the ledge (flat as a wall, with low rocks set against it) no longer shows
   walled   each tall arch closed with the gallery's own stone, its face on the columns' own line: the arches stay as relief, nothing shows
            through, and no rock stands before it
 
@@ -24,7 +26,7 @@ import sys
 HERE = '/home/user/Carpe-Diem-Gift/source/quiet_screen_v3/blender'
 sys.path.insert(0, HERE)
 VAR, OUT = sys.argv[1], sys.argv[2]
-assert VAR in ('rock', 'shade', 'walled'), VAR
+assert VAR in ('rock', 'shade', 'walled', 'refined'), VAR
 import elven_kit as E
 import land_real as LR
 
@@ -42,7 +44,7 @@ def gallery(H, pts, zf, foot, h=4.6, depth=4.2, bid=None, stone=None, r=0.20, up
     k = count[0]
     count[0] += 1
     GALS.append((list(pts), zf, foot, list(nrm)))
-    if VAR == 'rock':
+    if VAR in ('rock', 'refined'):
         return nrm
     B = H.B
     col = B.cur.get('col')
@@ -128,6 +130,12 @@ src = open(os.path.join(HERE, 'land_hidden.py'), encoding='utf-8').read()
 a = "for (x, y, z) in UNDER:\n"
 assert src.count(a) == 1
 src = src.replace(a, "for (x, y, z) in []:                       # arch_variants: no lamp under the arches (they lit bare rock)\n")
+if VAR == 'refined':
+    # behind the galleries' arches the scanned rock stopped low (15.5 m on the left, 11.5 m on the right), so above it the bare face of the ledge
+    # showed, flat as a wall; the rock now rises to just under each gallery's floor, one natural face of rock behind the columns
+    a2 = "            z1 = min(z1, 15.5 if p[0] < 0 else 11.5)\n"
+    assert src.count(a2) == 1
+    src = src.replace(a2, "            z1 = min(z1, 24.6 if p[0] < 0 else 19.0)          # arch_variants refined: the rock up to the galleries' floors\n")
 os.environ.setdefault('LAND_WINDOWS', 'left:-26.0,-12.2,-0.6,6.6;right:9.3,19.1,-0.6,5.6')
 sys.argv = [os.path.join(HERE, 'land_hidden.py'), OUT, os.environ.get('ARCH_MODE', 'final')]
 NS.update(__name__='__main__', __file__=os.path.join(HERE, 'land_hidden.py'))
