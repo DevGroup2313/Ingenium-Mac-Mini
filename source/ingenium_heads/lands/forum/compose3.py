@@ -20,7 +20,9 @@ nx = ((xs + 0.5) / W * 2 - 1) * math.tan(FOV / 2)
 ny = (1 - (ys + 0.5) / H * 2) * math.tan(FOV / 2) * H / W
 cp, sp = math.cos(PITCH), math.sin(PITCH)
 dx = nx; dy = cp - ny * sp; dz = sp + ny * cp
-az = np.degrees(np.arctan2(dx, dy)); el = np.maximum(np.degrees(np.arctan2(dz, np.sqrt(dx * dx + dy * dy))), 0.4)
+# 9.16: SKYK draws the sky wider than the land, its clouds smaller and crisp (see compose2.py); 1 (the default) as before
+SKYK = float(__import__("os").environ.get("SKYK", "1.0"))
+az = np.degrees(np.arctan2(dx, dy)) * SKYK; el = np.maximum(np.degrees(np.arctan2(dz, np.sqrt(dx * dx + dy * dy))) * SKYK, 0.4)
 
 def sample(path, AZ, up, dE):
     """the photograph seen through the camera: only the band in view is read, enlarged with a sharp filter, then sampled"""

@@ -1,4 +1,4 @@
-"""make_r470.py DAY.jpg|png NIGHT.jpg|png OUT.js : Vocatio's head on the road ahead (Ingenium 9.15, 31 December 2026).
+"""make_r470.py DAY.jpg|png NIGHT.jpg|png OUT.js : Vocatio's head on the road ahead (Ingenium 9.16, 1 January 2027).
 
 Made from ../delphi/make_r470.py (Ingenium 9.14), its words' colours, halos and the compass's place kept; the pictures and this note are the road's.
 The 9.14 note follows.
@@ -32,8 +32,9 @@ EYE = [".skh-eyebrow", ".skh-eyebrow *"]
 HALO_D = "0 0 1px rgba(255,255,255,.85),0 0 3px rgba(255,255,255,.6),0 0 8px rgba(255,255,255,.42),0 0 16px rgba(255,255,255,.26)"
 HALO_N = "0 0 1px rgb(10,6,22),0 0 2px rgb(10,6,22),0 0 4px rgb(10,6,22),0 0 8px rgba(10,6,22,.95),0 0 14px rgba(10,6,22,.85),0 0 22px rgba(10,6,22,.55)"
 
-head = """/* ============ R470 · VOCATIO: THE ROAD AHEAD, A CROSSROADS AND A TOWN OF LEARNING (Ingenium 9.15, 31 December 2026) ============
-   Her words (31 December 2026), of Vocatio's head before Delphi: "the landscape background looks lackluster and very basic. It does
+head = """/* ============ R470 · VOCATIO: THE ROAD AHEAD, A CROSSROADS AND A TOWN OF LEARNING (Ingenium 9.16, 1 January 2027) ============
+   Her approval of its live preview (1 January 2027): "I do approve of the Vocatio landscape and instrument and want that built into
+   the app." Her words (31 December 2026), of Vocatio's head before Delphi: "the landscape background looks lackluster and very basic. It does
    not really match the page or the theme of the Vocatio page and its meaning and function in the app. It all looks like a very poor
    match. Please redesign the 3D landscape for the Vocation page." Vocatio is the compass of your path, so its head shows a path, a
    choice and where it leads (Blender, Cycles; source/ingenium_heads/lands/vocatio/road.py): you stand on a gravel road at a
