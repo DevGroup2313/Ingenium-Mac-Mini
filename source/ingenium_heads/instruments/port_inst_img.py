@@ -276,4 +276,6 @@ html body #page-lector section.skh.ihx-has-i3 > .skh-obj:not(#ihx-z){transform:n
 @media (max-width:760px){html body #page-lector section.skh > .ihx-i3:not(#ihx-z),html body #page-lector section.skh > .ihx-ic-corner:not(#ihx-z){display:none !important}}
 """
 open(c, "w", encoding="utf-8").write(css)
+# 9.18 (1 January 2027): every instrument in one gold, or every one in silver, with a key on each head (metal.py)
+subprocess.run([sys.executable, os.path.join(HERE, "metal.py"), out], check=True)
 print("port_inst_img.py: %s %d bytes, %s %d bytes" % (os.path.basename(p), len(s), os.path.basename(c), len(css)))
