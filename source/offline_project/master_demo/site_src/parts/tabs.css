@@ -1,0 +1,27 @@
+/* THE OFFLINE PROJECT  |  Copyright (c) 2026 Yannie D. Forest. All rights reserved.  NO LICENCE IS GRANTED. See LICENCE.txt.
+   ============ THE HALL'S PARTS AS TABS, IN ITS OWN DESIGN (30 December 2026) ============
+   Her words (30 December 2026): "I also don't like how the Offline Project is just a long page that I have to tediously continously
+   scroll through with no end"; and of a side bar tried in its place: "I want the previous design restored please but fix the long page
+   scrolling and give them tabs or different structure and layout that avoids that." So the design is the hall's own, unchanged: its
+   top bar, its words and its cards. Only the names in the top bar (the question, the argument, the study, the instruments, the
+   principles, the demonstrations, and now the references) become tabs: each opens its part alone, marked as the bar always marked the
+   part being read, and each part ends with the way to the one before and the one after. On narrower screens, where the bar hid its
+   names, they stand on a second row of the same bar. The hall's colours serve, so each look, Day and Night, is the hall's own. */
+html.op-tabs #hall > section{display:none}
+html.op-tabs #hall > section.opt-on{display:block}
+html.op-tabs #hall > section.opt-on.band{padding-top:56px}
+.opt-turn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;max-width:1160px;margin:0 auto;padding:0 32px 56px;box-sizing:border-box}
+.opt-turn .key .k{font:600 11px/1 var(--fc),Georgia,serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.opt-turn .key .k.l{margin-right:9px}
+.opt-turn .key .k.r{margin-left:9px}
+.opt-turn .nx{margin-left:auto}
+/* the bar widens to hold its seven tabs and its keys in one row; where they would not fit, the tabs take a second row */
+html.op-tabs .bar-in{max-width:1440px}
+html.op-tabs .bar .minikeys{margin-left:auto !important}
+@media (max-width:1400px){
+  html.op-tabs .bar-in{flex-wrap:wrap}
+  html.op-tabs .bar .nav{display:flex !important;order:3;flex:1 0 100%;margin:4px -6px 0;padding:0 0 6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  html.op-tabs .bar .nav::-webkit-scrollbar{display:none}
+  html.op-tabs .bar .nav a{flex:0 0 auto}
+}
+@media (max-width:640px){.opt-turn{padding:0 20px 44px}.opt-turn .key{max-width:100%}}
