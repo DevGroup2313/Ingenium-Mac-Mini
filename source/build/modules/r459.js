@@ -1143,14 +1143,16 @@ html body[data-motion="minimal"] .ihx-mt-ck .ihx-mt-coin.ihx-mt-flip:not(#ihx-z)
   function copen(C, v) { C.panel.hidden = !v; C.key.setAttribute("aria-expanded", v ? "true" : "false"); C.key.classList.toggle("is-on", !!v);
     if (v) { var c = C.key.getBoundingClientRect(), P = C.head.getBoundingClientRect(); C.panel.style.top = Math.round(c.bottom - P.top + 8) + "px"; C.panel.__k = ""; paintCustom(C);
       C.panel.classList.remove("ihx-ic-unfold"); void C.panel.offsetWidth; C.panel.classList.add("ihx-ic-unfold"); var f = C.panel.querySelector("button.is-now") || C.panel.querySelector("button"); if (f) setTimeout(function () { f.focus(); }, 30); } }
-  function paintCustom(C) { var O = (W.IngHeadOpts || {})[C.pg], k = lang() + "|" + metal() + "|" + (O && O.chosen ? O.chosen() : ""); C.key.setAttribute("aria-label", t("ckey")); C.key.title = t("ckey");
+  function paintCustom(C) { var O = (W.IngHeadOpts || {})[C.pg], k = lang() + "|" + metal() + "|" + (O && O.chosen ? O.chosen() : "") + "|" + (O && O.extraKey ? O.extraKey() : ""); C.key.setAttribute("aria-label", t("ckey")); C.key.title = t("ckey");
     if (C.panel.__k === k) return; C.panel.__k = k; C.panel.innerHTML = ""; C.panel.setAttribute("aria-label", t("ckey"));
     C.panel.appendChild(mk("div", "ihx-ic-title", O && O.title ? O.title() : t("ctitle"))); C.panel.appendChild(mk("div", "ihx-ic-hint", O && O.hint ? O.hint() : t("chint")));
     C.panel.appendChild(metalRow());
     if (O && O.list) { var list = mk("div", "ihx-ic-list"); C.panel.appendChild(list);
       O.list().forEach(function (it) { var now = it.id === O.chosen(), b = mk("button", "ihx-ic-opt" + (now ? " is-now" : "")); b.type = "button";
         b.appendChild(mk("b", null, it.name)); b.appendChild(mk("span", null, it.desc)); if (now) { b.setAttribute("aria-current", "true"); b.appendChild(mk("em", null, t("now"))); }
-        b.addEventListener("click", function (e) { e.stopPropagation(); if (it.id !== O.chosen()) { O.choose(it.id); snd(); } C.panel.__k = ""; paintCustom(C); }); list.appendChild(b); }); } }
+        b.addEventListener("click", function (e) { e.stopPropagation(); if (it.id !== O.chosen()) { O.choose(it.id); snd(); } C.panel.__k = ""; paintCustom(C); }); list.appendChild(b); }); }
+    /* 9.18: a page's own row under its choices (Vesta's hourglass: its sand, purple or natural) */
+    if (O && O.extra) { try { var ex = O.extra(function () { snd(); C.panel.__k = ""; paintCustom(C); }); if (ex) C.panel.appendChild(ex); } catch (e) {} } }
   function customCorner(x) { var page = D.getElementById("page-" + x[0]), head = page && page.querySelector(x[1]); if (!head || head.querySelector(":scope > .ihx-cu-corner")) return;
     var corner = mk("div", "ihx-ic-corner ihx-mt-corner ihx-cu-corner ihx-mt-at-" + x[0]), well = mk("div", "ihx-ic-well"), key = mk("button", "ihx-ic-ck ihx-cu-ck"), panel = mk("div", "ihx-ic-panel ihx-cu-panel");
     key.type = "button"; key.innerHTML = GLYPH; key.setAttribute("aria-expanded", "false"); key.setAttribute("aria-haspopup", "true"); panel.hidden = true; panel.setAttribute("role", "dialog");

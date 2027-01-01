@@ -1,6 +1,7 @@
 // t_918_panels.js URL OUT : Ingenium 9.18. The Gold and Silver choice folded into every head's customising panel (her words: "the
 // Gold/Silver toggle needs to be folded into the existing customising panel"); the same key and panel on the heads that had none (Vocatio,
-// Opes, Fabrica, Vesta); Vesta's instruments (the pool, the lamp with a real flame, the abacus), each answering the pointer and a press
+// Opes, Fabrica, Vesta); Vesta's instruments (the pool, the lamp with a real flame, the abacus, the hourglass with its purple or natural
+// sand), each answering the pointer and a press
 // (her words: "I want all of the 3D instruments to be interactive and clickable everywhere and animated and responsive to clicks and
 // hovers"); Concordia's crisp night. Every head is pressed and hovered, and must answer; no page error.
 const pw = require('playwright'), fs = require('fs'), path = require('path');
@@ -41,7 +42,7 @@ let pass = 0, fail = 0; const ok = (c, m, d) => { if (c) { pass++; console.log('
   // 3. Vesta: the pool, the lamp, the abacus
   if (have.includes('focus')) {
     await go('focus'); const pv = await openPanel('focus');
-    ok(pv && pv.opts.length === 3 && pv.opts[0][1] === true && pv.kids[2] === 'ihx-ic-metal', 'Vesta\'s panel: the metal\'s row, then the pool (chosen), the lamp and the abacus', pv);
+    ok(pv && pv.opts.length === 4 && pv.opts[0][1] === true && pv.kids[2] === 'ihx-ic-metal', 'Vesta\'s panel: the metal\'s row, then the pool (chosen), the lamp, the abacus and the hourglass', pv);
     await p.locator('#page-focus .ihx-ic-panel:visible .ihx-ic-opt').nth(1).click(); await p.waitForTimeout(2500); await close();
     let s = await p.evaluate(() => window.IngVestaInst && IngVestaInst.state());
     ok(s && s.chosen === 'lamp' && s.on && s.off, 'the lamp chosen: it stands on the card, the stones under the water', s);
@@ -66,7 +67,33 @@ let pass = 0, fail = 0; const ok = (c, m, d) => { if (c) { pass++; console.log('
     await openPanel('focus'); await p.locator('#page-focus .ihx-ic-panel:visible .ihx-ic-mt-silver').click(); await p.waitForTimeout(1500); await close();
     await p.screenshot({ path: path.join(OUT, 'vesta_abacus_night_silver.png'), clip: bx2 });
     ok(await d(path.join(OUT, 'vesta_abacus_night.png'), path.join(OUT, 'vesta_abacus_night_silver.png')) > 0.01, 'the abacus turns silver with every instrument');
-    await openPanel('focus'); await p.locator('#page-focus .ihx-ic-panel:visible .ihx-ic-mt-gold').click(); await p.waitForTimeout(800); await p.locator('#page-focus .ihx-ic-panel:visible .ihx-ic-opt').nth(0).click(); await p.waitForTimeout(1500); await close();
+    await openPanel('focus'); await p.locator('#page-focus .ihx-ic-panel:visible .ihx-ic-mt-gold').click(); await p.waitForTimeout(800); await close();
+    await p.evaluate(() => { try { state.theme = 'day'; applyTheme(); } catch (e) {} });
+    // the hourglass (9.18): purple sand first, a row of its own for the sand, a press turns it, in gold and in silver
+    await openPanel('focus'); ok(await p.locator('#page-focus .ihx-ic-panel:visible .vx-sand-row').count() === 0, 'no sand row while the abacus is chosen');
+    await p.locator('#page-focus .ihx-ic-panel:visible .ihx-ic-opt').nth(3).click(); await p.waitForTimeout(1500);
+    const row = await p.evaluate(() => { const r = document.querySelector('#page-focus .ihx-ic-panel:not([hidden]) .vx-sand-row'); return r ? { kids: r.children.length, now: [...r.querySelectorAll('.is-now')].map((x) => x.className) } : null; });
+    ok(row && row.kids === 3 && row.now.length === 1 && /vx-sand-purple/.test(row.now[0]), 'the hourglass chosen: the sand row under the choices, Purple marked', row);
+    await close(); s = await p.evaluate(() => IngVestaInst.state()); ok(s.chosen === 'hourglass' && s.on && s.off && IngVestaInst.sand() === 'purple', 'the hourglass stands on the card, its sand purple', s);
+    const bx3 = await p.locator('#page-focus .vx-inst').boundingBox(); await p.mouse.move(10, 10); await p.waitForTimeout(3000);
+    await p.screenshot({ path: path.join(OUT, 'vesta_hg_a.png'), clip: bx3 }); await p.waitForTimeout(4000); await p.screenshot({ path: path.join(OUT, 'vesta_hg_b.png'), clip: bx3 });
+    ok(await d(path.join(OUT, 'vesta_hg_a.png'), path.join(OUT, 'vesta_hg_b.png')) > 0.0005, 'the sand runs while nothing is pressed');
+    const purple = await p.evaluate(() => { const c = document.querySelector('#page-focus .vx-inst'), g = c.getContext('2d'), d = g.getImageData(0, 0, c.width, c.height).data; let n = 0, v = 0;
+      for (let i = 0; i < d.length; i += 16) { if (d[i + 3] > 200) { n++; if (d[i + 2] > d[i] + 40 && d[i + 2] > d[i + 1] + 50) v++; } } return v / Math.max(1, n); });
+    ok(purple > 0.02, 'the sand is drawn in violet', purple);
+    await p.mouse.click(bx3.x + bx3.width * 0.5, bx3.y + bx3.height * 0.5); await p.waitForTimeout(300);
+    ok(await p.evaluate(() => IngVestaInst.hourglass().turning === true), 'a press turns the hourglass');
+    await openPanel('focus'); await p.locator('#page-focus .ihx-ic-panel:visible .vx-sand-natural').click(); await p.waitForTimeout(2600); await close();
+    const nat = await p.evaluate(() => { const c = document.querySelector('#page-focus .vx-inst'), g = c.getContext('2d'), d = g.getImageData(0, 0, c.width, c.height).data; let n = 0, v = 0;
+      for (let i = 0; i < d.length; i += 16) { if (d[i + 3] > 200) { n++; if (d[i + 2] > d[i] + 40 && d[i + 2] > d[i + 1] + 50) v++; } } return v / Math.max(1, n); });
+    ok(await p.evaluate(() => IngVestaInst.sand() === 'natural') && nat < purple * 0.5, 'Natural in the sand row: the sand drawn in its natural colour, and kept', { purple, nat });
+    await p.screenshot({ path: path.join(OUT, 'vesta_hg_natural.png'), clip: bx3 });
+    await openPanel('focus'); await p.locator('#page-focus .ihx-ic-panel:visible .ihx-ic-mt-silver').click(); await p.waitForTimeout(1500); await close();
+    await p.screenshot({ path: path.join(OUT, 'vesta_hg_silver.png'), clip: bx3 });
+    ok(await d(path.join(OUT, 'vesta_hg_natural.png'), path.join(OUT, 'vesta_hg_silver.png')) > 0.01, 'the hourglass turns silver with every instrument');
+    await openPanel('focus'); await p.locator('#page-focus .ihx-ic-panel:visible .ihx-ic-mt-gold').click(); await p.waitForTimeout(600);
+    await p.locator('#page-focus .ihx-ic-panel:visible .vx-sand-purple').click(); await p.waitForTimeout(600);
+    await p.locator('#page-focus .ihx-ic-panel:visible .ihx-ic-opt').nth(0).click(); await p.waitForTimeout(1500); await close();
     s = await p.evaluate(() => IngVestaInst.state()); ok(s.chosen === 'pool' && !s.on && !s.off, 'the pool chosen again: the stones back, the instrument gone', s);
     await p.evaluate(() => { try { state.theme = 'day'; applyTheme(); } catch (e) {} });
   }
