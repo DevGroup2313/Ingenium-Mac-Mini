@@ -122,7 +122,7 @@ for mark in ("/*@@BUILD@@*/{}", '/*@@LOADSEAL@@*/""', '/*@@LOADSEALN@@*/""', "<t
     if site.count(mark) != 1:
         raise SystemExit("site.html: %r is not found once" % mark)
 # the Offline Project's own build, as its apps and site carry it (The Offline Project 2, 28 December 2026): the library names it so
-HALL_BUILD = "18"
+HALL_BUILD = "19"
 # v 2 (Ingenium 9.19): the new hall (December 2026: its Author Studio between its markers, Clavis's room, the night shield), its seals
 data = {"v": 2, "site": base64.b64encode(gzip.compress(site.encode("utf-8"), 9, mtime=0)).decode("ascii"),
         "icons": icons, "touch": touch, "loadseal": loadseal, "loadsealN": loadsealN, "seals": seals, "devices": devices, "tags": tags,
