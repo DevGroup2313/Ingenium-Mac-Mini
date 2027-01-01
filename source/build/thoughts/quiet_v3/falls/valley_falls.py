@@ -86,7 +86,12 @@ nB, thB, twB = FB.shape
 # each row moved back). Then each frame is drawn again: row q of the new frame (0 its lip, 1 its foot) shows row q ** P of the film, so the
 # film's narrow top is seen in the first part, above the bridge, widening there as it falls; and its first rows wider about the water's
 # own line (WIDEN at the lip, back to the film's own width three tenths of the way down), as a stream arriving over the brink
-P, WIDEN, WIDEN_TO, TOPIN = 0.8, 0.6, 0.3, 0.0
+P, WIDEN_TO = 0.8, 0.3
+# 1 January 2027: the lip widened less (it was 0.6): a strong widening bent the water's straight strands into arcs near the top
+WIDEN = float(os.environ.get("WIDEN", "0.15"))
+# 1 January 2027: her words of the pair poured from the skyline: "This shit looks clipped and pixalated". The water no longer begins
+# whole at its first row: it comes in over its first TOPIN of the fall, as a sheet of water thickens over a lip
+TOPIN = float(os.environ.get("TOPIN", "0.05"))
 cols = np.arange(twM, dtype=np.float32)
 rowsF = np.arange(thM, dtype=np.float32)
 bx0, by0 = col(cm["r"][0]), row(cm["r"][1])                                     # the film's first place in the land's picture
@@ -152,7 +157,7 @@ FMr = np.stack([ndi.map_coordinates(FMf[k], [YY, XX], order=1, mode="constant", 
 # the brink. Her words (31 December 2026), of the pair pouring from the cliff's edge: "they look really fake like they are just coming out of
 # nowhere ... I like the way the water looks and move but the top looks bad". Water at a lip is a dense ribbon before it breaks into spray:
 # over the fall's first part (LIP_T of its height) its core is made denser, toward whole at the lip; its soft edges are left as they are
-LIP, LIP_T = float(os.environ.get("LIP", "0.3")), float(os.environ.get("LIP_T", "0.12"))
+LIP, LIP_T = float(os.environ.get("LIP", "0.12")), float(os.environ.get("LIP_T", "0.08"))   # 1 January 2027: no dense white block at the lip
 if LIP > 0:
     wl = LIP * np.clip(1.0 - q / LIP_T, 0.0, 1.0) ** 1.5
     a_ = FMr / 255.0
@@ -163,6 +168,38 @@ dq0 = (1.0 - Q0) * P * (0.02 ** (P - 1.0))
 v_m = [round(cm["v"][0] * (1.0 + WIDEN), 3), round(cm["v"][1] / min(dq0, 4.0), 3), round(cm["v"][2], 3), round(cm["v"][3] / P, 3)]
 LIP_X = float(cy[2] / twM)                                                       # where the water leaves its lip, across the frame
 print("valley_falls.py: the middle fall's frames drawn again (rows ** %.2f, its lip %.0f%% wider), its flow %s (it was %s); its lip at %.2f across" % (P, WIDEN * 100, v_m, cm["v"], LIP_X))
+thMs = thM
+if os.environ.get("ARR", "side") == "orig":
+    # 1 January 2027, her words of the pair drawn from the film's middle: "This shit looks clipped and pixalated". The first film was cut
+    # where the bridge, the rocks and the plants stood before it in its first place (from its first cut row down), and those parts were
+    # filled by blending rows: drawn anywhere else they show as arcs and smears. So the nearer fall keeps its first place and size exactly
+    # ("the curved or sideway waterfalls from the original design"), where all that was filled stays hidden behind what hid it; only its
+    # clean top, the film above its first cut, is drawn longer, up to the notch in the skyline above it, its lip a little broader; its pair
+    # is the same water at the same height, narrower and set back, beside it, so the bridge hides the pair's filled part too
+    az0o, el0o, w0o, h0o = cm["r"]
+    top0 = row(el0o); bpx = h0o * PY / thM
+    rh = int(np.nonzero(hole0.any(1))[0].min())
+    skyr = ndi.uniform_filter1d(np.where(land_cov.any(0), land_cov.argmax(0), H_).astype(np.float32), 5)
+    xl1 = col(az0o) + float(centre[2] / twM) * w0o * PX
+    T = float(skyr[int(round(xl1))]) - float(os.environ.get("RAISE_O", "0.1")) * PY
+    split_band = top0 + rh * bpx; bottom = top0 + thM * bpx
+    thN = int(round((bottom - T) / bpx))
+    jj = np.arange(thN, dtype=np.float32); yb = T + (jj + 0.5) * bpx
+    yfo = np.where(yb >= split_band, (yb - top0) / bpx - 0.5, rh * np.clip((yb - T) / (split_band - T), 0.0, 1.0) ** 0.95 - 0.5)
+    yfo = np.clip(yfo, 0, thM - 1)
+    qo = (jj + 0.5) / thN
+    WO = float(os.environ.get("WIDEN_O", "0.4"))
+    s_wo = 1.0 + WO * np.clip(1.0 - qo / 0.25, 0.0, 1.0) ** 2
+    cyo = np.interp(yfo, rowsF, centre)
+    XXo = cyo[:, None] + (cols[None, :] - cyo[:, None]) / s_wo[:, None]; YYo = np.repeat(yfo[:, None], twM, axis=1)
+    topo = np.clip(qo / TOPIN, 0.0, 1.0) ** 0.7 if TOPIN > 0 else np.ones_like(qo)
+    FMr = np.stack([ndi.map_coordinates(FMf[k], [YYo, XXo], order=1, mode="constant", cval=0.0) * topo[:, None] for k in range(nM)])
+    thMs = thN
+    v_m = [round(cm["v"][0], 3), round(cm["v"][1] * thM / thN, 3), round(cm["v"][2], 3), round(cm["v"][3] * thM / thN, 3)]
+    LIP_X = float(cyo[2] / twM)
+    ORIG_R = [round(float(az0o), 4), round(float(EL0 - T / PY), 4), round(float(w0o), 4), round(float(thN * bpx / PY), 4)]
+    print("valley_falls.py: orig: the first fall in its first place, its clean top (film rows 0 to %d) drawn from row %.0f to %.0f, %d rows"
+          " in all (it had %d); its lip at %.2f across, its flow %s" % (rh, T, split_band, thN, thM, LIP_X, v_m))
 
 # --- film B's foot: the hole cut for what stood before it at its first place, filled from the water just above it, row by row downward
 mx = FB.max(0)
@@ -186,7 +223,7 @@ midA, midB = water_mid(FA), water_mid(FB)
 
 # --- the sheet: the middle's film (drawn again), film A, film B, film B filled
 perM, perA, perB = cm["t"][4], cr["t"][4], cl["t"][4]
-rowsM = int(np.ceil(nM / perM)) * thM
+rowsM = int(np.ceil(nM / perM)) * thMs
 rowsA = int(np.ceil(nA / perA)) * thA
 rowsB = int(np.ceil(nB / perB)) * thB
 S2 = np.zeros((rowsM + rowsA + 2 * rowsB, sheet.shape[1]), np.float32)
@@ -197,11 +234,11 @@ def place(F, y0, per, tw, th):
         S2[y0 + (k // per) * th:y0 + (k // per) * th + th, (k % per) * tw:(k % per) * tw + tw] = F[k]
 
 
-place(FMr, 0, perM, twM, thM)
+place(FMr, 0, perM, twM, thMs)
 place(FA, rowsM, perA, twA, thA)
 place(FB, rowsM + rowsA, perB, twB, thB)
 place(FBf, rowsM + rowsA + rowsB, perB, twB, thB)
-tM = [0, 0, twM, thM, perM]
+tM = [0, 0, twM, thMs, perM]
 tA = [0, rowsM, twA, thA, perA]
 tBf = [0, rowsM + rowsA + rowsB, twB, thB, perB]
 if S2.shape[0] > 4096:
@@ -240,7 +277,15 @@ near = {"r": [round(float(a1 - LIP_X * wM), 4), round(float(cliff_top(a1) + RAIS
         "v": v_m, "day": cm["day"], "night": cm["night"], "fade": 0.10}
 w2, h2 = wM * S2_, hM * S2_
 back_tone = lambda l: [[round(x * 0.9, 4) for x in l[0]], [round(x * 0.9, 4) for x in l[1]]]
-if ARR == "cross":
+if ARR == "orig":
+    near = {"r": ORIG_R, "t": tM, "n": nM, "fps": cm["fps"], "v": v_m, "day": cm["day"], "night": cm["night"], "fade": 0.10}
+    PW, PDX = float(os.environ.get("PAIRW", "0.78")), float(os.environ.get("PAIRDX", "56"))
+    w2o = ORIG_R[2] * PW
+    lipn = col(ORIG_R[0]) + LIP_X * ORIG_R[2] * PX
+    lip1 = lipn; lip2 = notch(lipn - PDX, 10); a2 = az_of(lip2)
+    back = {"r": [round(float(a2 - LIP_X * w2o), 4), ORIG_R[1], round(w2o, 4), ORIG_R[3]], "t": tM, "n": nM, "fps": cm["fps"], "v": v_m,
+            "day": back_tone(cm["day"]), "night": back_tone(cm["night"]), "fade": 0.14}
+elif ARR == "cross":
     # the second, turned round, from a point of the skyline to the right; its place chosen so the two water lines cross a third of the way
     # from the nearer one's lip to the bridge's deck, and snapped to the lowest point of the skyline close by
     x0n, t1 = near["r"][0], near["r"][1]
@@ -333,6 +378,21 @@ for c in cuts[:2]:
     blue[y0:y1, x0:x1] = np.maximum(blue[y0:y1, x0:x1], (front | band).astype(np.float32))
     # (no band along the ridge: it cut the tops flat below the skyline, and she saw it. The skyline itself is each fall's brink; what
     # stands in front of the cliff, a tree or a rock, is in "front" above)
+# 1 January 2027: each fall's top, where the skyline crosses its window, is no longer cut hard by the land's edge (the mask's land is a
+# hard line, and her words were "clipped and pixalated"): below the skyline the water comes in softly over FEATHER points, column by
+# column, so it pours over the rock's own line
+FEATHER = float(os.environ.get("FEATHER", "7"))
+sky_first = np.where(land_cov.any(0), land_cov.argmax(0), H_)
+for c in cuts:
+    x0, x1 = max(0, int(col(c["r"][0])) - 2), min(W_, int(np.ceil(col(c["r"][0] + c["r"][2]))) + 2)
+    y0, y1 = max(0, int(row(c["r"][1])) - 2), min(H_, int(np.ceil(row(c["r"][1] - c["r"][3]))) + 2)
+    for x in range(x0, x1):
+        sr = int(sky_first[x])
+        if not (y0 <= sr < y1):
+            continue
+        ys_ = np.arange(sr, min(H_, sr + int(FEATHER) + 2))
+        t = np.clip((ys_ - sr + 0.5) / FEATHER, 0.0, 1.0)
+        blue[ys_, x] = np.maximum(blue[ys_, x], 1.0 - t * t * (3.0 - 2.0 * t))
 blue = np.asarray(Image.fromarray((blue * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.7))).astype(np.float32) / 255.0
 mask[..., 2] = np.clip(blue * 255 + 0.5, 0, 255).astype(np.uint8)
 print("valley_falls.py: the mask's blue marks %d points in front of the middle pair (%d of them the railing's band)" % (int((blue > 0.5).sum()), int(rail_gaps.sum())))
