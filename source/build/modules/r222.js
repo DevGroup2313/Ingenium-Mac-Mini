@@ -281,6 +281,8 @@ function help(){var P=W.IngHelp&&IngHelp.pages;if(!P||typeof P!=="object")return
 
 /* ================= 5. the Guide: what is new, Folders, the Career Studio, the models ================= */
 var NEW=[
+  ["9.18", "Fabrica's card can now hold one of four instruments, chosen in its customising panel: the tree of your versions, as before; the loom, whose shuttle runs across the warp when pressed and lights the newest row; the hand press, whose bar is pulled when pressed, bringing the platen down over a sheet printed with Ingenium's star; or the tower of floors, whose crane lets the newest floor down and draws it up again. Each lifts and leans under the pointer, in gold or in silver as every instrument is, and the card's hint speaks of the one chosen.", "fabrica"],
+  ["9.18", "Your apps in the library are brought up to their newest builds: Carpe Diem 1123 and its Public sample, The Forge 678 and its demonstration, Inkwell 7.58, Lakay 45 and Phaistos 4.14.","master"],
   ["9.18", "Every instrument on the head cards now stands in one and the same gold, by Day and by Night, the instruments drawn live among them. In each head card's customising panel, one row turns every instrument to silver at once, and back to gold; the choice is kept, and every head follows it.", "models"],
   ["9.18", "In every language but English, the descriptions of the Guide's and Settings' instruments now read properly: an apostrophe no longer shows as a code.", "guide"],
   ["9.18", "Concordia's night sky is crisp now: its clouds come from a photograph of a real sky taken in a fraction of a second, brought to a moonlit night in the card's own violet grey, with the moon in open sky. The smeared haze is gone."],

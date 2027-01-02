@@ -170,17 +170,26 @@ function vcTone(v){return v<.8?(v<0?0:v):.8+.2*(1-Math.exp(-(v-.8)*5));}
    same brightness, by Day and by Night (IngMetal.goldOf) */
 function fbGold(){if(!W.IngMetal||!IngMetal.goldOf)return false;try{if(W.IngMetal&&IngMetal.get)return IngMetal.get()==="gold";}catch(e){}var m=null;try{m=(W.state&&W.state.ingMetal)||localStorage.getItem("ing-metal");}catch(e){}return m!=="silver";}
 function fbGild(o,nt){if(!fbGold())return;var c=IngMetal.goldOf(o[0]*255,o[1]*255,o[2]*255,nt);o[0]=c[0]/255;o[1]=c[1]/255;o[2]=c[2]/255;}
-var FBGH={};function gh(h,nt){if(!fbGold())return h;var k=(nt?"n":"d")+h;if(FBGH[k])return FBGH[k];var o=[parseInt(h.slice(1,3),16)/255,parseInt(h.slice(3,5),16)/255,parseInt(h.slice(5,7),16)/255];fbGild(o,nt);return FBGH[k]=hex(o);}
+var FBGH={};function gh(h,nt){if(!fbGold())return fbRichHex(h);var k=(nt?"n":"d")+h;if(FBGH[k])return FBGH[k];var o=[parseInt(h.slice(1,3),16)/255,parseInt(h.slice(3,5),16)/255,parseInt(h.slice(5,7),16)/255];fbGild(o,nt);return FBGH[k]=hex(o);}
 function fbMk(){return fbGold()?"g":"s";}
 function vcSilver(nx,ny,nz,nt,o){var l=Math.sqrt(nx*nx+ny*ny+nz*nz);nx/=l;ny/=l;nz/=l;var d=2*nz;vcEnv(d*nx,d*ny,d*nz-1,nt,o);
   o[0]=vcTone(o[0]*.965);o[1]=vcTone(o[1]*.96);o[2]=vcTone(o[2]*.975);}
-function vcMetal(nx,ny,nz,nt,o){vcSilver(nx,ny,nz,nt,o);fbGild(o,nt);}
+/* 9.18 (1 January 2027): the tree's silver polished and deeper, as Fabrica's loom, hand press and tower of floors, at her word: "the
+   silver ones look too pale and faded" (the recipe she approved for Vesta's hourglass for the same words: a shade deeper and sharper, and a
+   room with dark walls mirrored in it, so that each rod, collar and setting shows a dark band beside its bright edge). Only while silver
+   is chosen: the gold is made from the silver as it was (fbGild), and the glass beads keep the room they mirrored (vcSilver). */
+function vcSilverM(nx,ny,nz,nt,o){if(fbGold()){vcSilver(nx,ny,nz,nt,o);return;}
+  var l=Math.sqrt(nx*nx+ny*ny+nz*nz);nx/=l;ny/=l;nz/=l;var d=2*nz,x=d*nx,y=d*ny,z=d*nz-1,ax=Math.abs(x);vcEnv(x,y,z,nt,o);
+  var k=Math.max(vcS(.42,.7,ax)*(1-vcS(.45,.75,Math.abs(y)))*(1-vcS(.35,.75,z))*.94,vcS(.8,.93,-y)*(1-vcS(.3,.55,ax))*.55);
+  o[0]=vcTone((o[0]+(.012-o[0])*k)*.965*.8);o[1]=vcTone((o[1]+(.011-o[1])*k)*.96*.8);o[2]=vcTone((o[2]+(.016-o[2])*k)*.975*.808);}
+var FBRH={};function fbRichHex(h){if(FBRH[h])return FBRH[h];var f=function(i){var v=parseInt(h.slice(i,i+2),16)/255;return v*(.78+.08*v);};return FBRH[h]=hex([f(1),f(3),f(5)]);}
+function vcMetal(nx,ny,nz,nt,o){vcSilverM(nx,ny,nz,nt,o);fbGild(o,nt);}
 function vcEnamel(nx,ny,nz,base,nt,o){var l=Math.sqrt(nx*nx+ny*ny+nz*nz);nx/=l;ny/=l;nz/=l;var dl=nx*VCL[0]+ny*VCL[1]+nz*VCL[2],df=.62+.5*(dl<0?0:dl),d=2*nz;
   vcEnv(d*nx,d*ny,d*nz-1,nt,o);var fr=.035+.5*Math.pow(1-nz,5),k=vcWin(d*nx,d*ny,d*nz-1);
   o[0]=vcTone(base[0]*df+o[0]*fr+k*.42);o[1]=vcTone(base[1]*df+o[1]*fr+k*.42);o[2]=vcTone(base[2]*df+o[2]*fr+k*.46);}
   /* ---------- silver, shaded across a rod: the colours across its width for a rod lying along a screen direction ---------- */
   var RAMP={};function ramp(ang,nt){var b=Math.round(((ang%Math.PI)+Math.PI)%Math.PI/Math.PI*720)%720,key=(nt?"n":"d")+fbMk()+b;if(RAMP[key])return RAMP[key];
-    var a=b/720*Math.PI,nx=-Math.sin(a),ny=Math.cos(a),o=[0,0,0],out=[];for(var i=0;i<=8;i++){var th=(i/8*2-1)*1.36;vcSilver(Math.sin(th)*nx,Math.sin(th)*ny,Math.cos(th),nt,o);
+    var a=b/720*Math.PI,nx=-Math.sin(a),ny=Math.cos(a),o=[0,0,0],out=[];for(var i=0;i<=8;i++){var th=(i/8*2-1)*1.36;vcSilverM(Math.sin(th)*nx,Math.sin(th)*ny,Math.cos(th),nt,o);
       var e=1-0.32*Math.pow(Math.abs(i/8*2-1),3),lf=nt?0.07:0;var q=[o[0]*e+lf,o[1]*e+lf,o[2]*e+lf*1.3];fbGild(q,nt);out.push(hex(q));}return RAMP[key]=out;}
   function tube(g,q,w,P,kind){if(q.length<2)return;var k=0;q.forEach(function(p){k+=p.k;});k/=q.length;var ww=w*k,nt=night();
     g.lineCap="round";g.lineJoin="round";g.beginPath();g.moveTo(q[0].x,q[0].y);for(var i=1;i<q.length;i++)g.lineTo(q[i].x,q[i].y);
@@ -413,7 +422,8 @@ function vcEnamel(nx,ny,nz,base,nt,o){var l=Math.sqrt(nx*nx+ny*ny+nz*nz);nx/=l;n
 /* ---------- motion: a slow turn, stilled under the pointer, turned by a drag ---------- */
 /* 7.17 (her words, 16 November 2026: "Ingenium is still overheating and lagging and still move a bit too slowly on my devices"): whether it is shown is kept by the browser (IntersectionObserver) instead of being read from the layout every frame, which made the page lay itself out again 30 to 60 times a second while nothing moved but this */
 var PSEEN=true,PIO=0;function pageSeen(){if(!PIO&&page){PIO=-1;if(W.IntersectionObserver){try{new IntersectionObserver(function(es){PSEEN=es[es.length-1].isIntersecting;if(PSEEN)kick();}).observe(page);PIO=1;}catch(e){PIO=-1;}}}return PIO===1?PSEEN:!!(page&&page.offsetParent);}
-function loop(t){RAF=0;if(!page||!pageSeen()||D.hidden||!HD||HD.el.classList.contains("is-away"))return;if(W.IngStill&&IngStill.on()){IngStill.wake(kick);return;}  /* 7.40: at rest, still (modules/r324.js) */
+function loop(t){RAF=0;if(W.__ingFabOff)return;  /* 9.18: another of Fabrica's instruments is chosen (modules/r473.js) */
+if(!page||!pageSeen()||D.hidden||!HD||HD.el.classList.contains("is-away"))return;if(W.IngStill&&IngStill.on()){IngStill.wake(kick);return;}  /* 7.40: at rest, still (modules/r324.js) */
   var gp=(!!DN||!!HOVER||performance.now()-Math.max(PR.t,FL2.t,KB.t)<2300||performance.now()-KN.t<1600)?30:(W.IngPace&&(IngPace.idle()||IngPace.typing())?100:50);
   /* 7.27 (modules/r310.js): at rest 20 frames a second (30 before), 10 while Ingenium is not the window in use, after two minutes with no
      touch, or while she types; under the pointer, in a drag, a press or a knock 30, as before; asleep between frames */
@@ -505,6 +515,7 @@ try{new MutationObserver(function(){SIG="";refresh();draw();kick();}).observe(D.
   D.addEventListener("pointerdown",function(e){var t=e.target;inSheet=!!(t&&t.closest&&t.closest("#page-fabrica.sk-on #fb .f-sheet"));},true);
   D.addEventListener("click",function(e){var t=e.target;if(inSheet&&t&&t.classList&&t.classList.contains("f-sheet-wrap")&&t.closest("#page-fabrica.sk-on")){e.stopPropagation();}inSheet=false;},true);})();
 W.IngTree={gems:function(){return {n:GH.length,adamas:!!(AST.img&&AST.fw),src:AST.src?AST.src.slice(0,24):"",hover:HG,spin:!!GSPIN,at:GH.map(function(G){return [Math.round(G[0]),Math.round(G[1]),Math.round(G[2]*10)/10];})};},on:on,refresh:function(){SIG="";refresh();},state:function(){return {tree:TREE?{trunk:TREE.trunk.length,arches:TREE.arches.length,branches:TREE.branches.length,tags:TREE.tags.length,waiting:TREE.waiting}:null,angle:ANG,beads:BEADS.length,head:!!(HD&&HD.el.isConnected),pressed:PR.b?{ago:Math.round(performance.now()-PR.t),head:!!PR.b.head,kind:PR.b.kind||""}:null,knocked:Math.round(performance.now()-KN.t),knockedPart:KN.k||"",turn:TV};},draw:draw};
+W.IngFabTree={wake:function(){kick();}};  /* 9.18: woken by modules/r473.js when the tree is chosen again */
 try{window.__ingParts["p294"]="running";}catch(_){}
 })();
 </script>
