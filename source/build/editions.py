@@ -736,7 +736,7 @@ def _no_phaistos_nexus(ed):
          'try{if(window.LIB_NAMES&&LIB_NAMES.nexus&&!LNAMES.nexus){LNAMES.nexus=LIB_NAMES.nexus;LORDER.push("nexus");}}catch(e){}  /* 8.36: and Nexus */\n', "",
          "Home's Lector without Phaistos and Nexus", 1),
         ('/* 8.36: and Phaistos and Nexus.' + H + ' */\n'
-         'var BEYOND=(typeof ING_EDITION!=="string"||ING_EDITION==="master")?["lakay","clavis","phaistos","nexus"]:[];\n',
+         'var BEYOND=(typeof ING_EDITION!=="string"||ING_EDITION==="master")?["lakay","clavis","phaistos","nexus","op"]:[];  /* 9.19: and the Offline Project, among her apps on every page (modules/r480.js) */\n',  # 9.19: and "op", the master's alone (r480.js), left out with them
          'var BEYOND=(typeof ING_EDITION!=="string"||ING_EDITION==="master")?["lakay","clavis"]:[];\n',
          "the library's list without Phaistos and Nexus", 1),
         ('var ORDER=["cd","forge","ingenium","inkwell","lakay","clavis","phaistos","nexus"];  /* 8.36: Clavis, Phaistos and Nexus after Lakay */',
