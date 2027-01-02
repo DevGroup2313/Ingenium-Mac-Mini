@@ -2539,6 +2539,17 @@ def _modtext(m):
         # every edition carries them (9.17, her word of full parity across the editions; until 9.16 the master edition alone did, and the
         # other editions' heads kept their earlier instruments): beside the page in the repositories, carried.py, as the master's are
         t = t.replace("/*ING_INST_IMG*/", _ij, 1)
+        # 9.18 (1 January 2027): and beside them the same instruments in silver (instruments/ing_inst_img_silver.json), for the key on each
+        # head that turns every instrument from the one gold to silver and back (instruments/metal.py). Her words: "All of the instruments
+        # need to match and have the same gold colour and be changeable from gold to silver on the 3D header card."
+        _sp2 = os.path.join(HERE, "instruments", "ing_inst_img_silver.json")
+        if not os.path.exists(_sp2) or t.count("/*ING_INST_IMG_SILVER*/") != 1:
+            sys.exit(os.path.basename(m) + ": the instruments' pictures in silver (instruments/ing_inst_img_silver.json), or their one place, are not there")
+        _sj = open(_sp2, encoding="utf-8").read()
+        if "</" in _sj:
+            sys.exit("instruments/ing_inst_img_silver.json: it holds a closing tag")
+        t = t.replace("/*ING_INST_IMG_SILVER*/", _sj, 1)
+        _ij = _sj = None
     if os.path.basename(m) == "r164.js":  # R164: the shared code editor (codeedit/, the Forge carries the same)
         t = open(os.path.join(HERE, "thoughts", "code_editor_core.html"), encoding="utf-8").read().rstrip("\n") + "\n" + t
     if os.path.basename(m) == "r163.js":  # R163: the shared opener of a window kept apart (the Forge carries the same)

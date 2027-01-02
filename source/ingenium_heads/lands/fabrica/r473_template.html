@@ -1,0 +1,147 @@
+<style id="r473-css">
+/* ============ R473 · FABRICA'S INSTRUMENTS: THE LOOM, THE HAND PRESS AND THE TOWER OF FLOORS, BESIDE THE TREE (Ingenium 9.18, 1 January 2027) ============
+   Her words (1 January 2027): "I approve of all the previews for Fabrica's 3D instruments, I want you to build the loom, the hand press, and
+   the tower of floors into the app in addition to the Fabrica tree." And: "I want all of the 3D instruments to be interactive and clickable
+   everywhere and animated and responsive to clicks and hovers." Fabrica's customising panel (modules/r459.js, IngHeadOpts) lists the tree of
+   your versions (the first choice, as before), the loom, the hand press and the tower of floors. Each is the approved render
+   (source/ingenium_heads/previews/fabrica_layers.py) in layers. Pressed, the loom's shuttle runs across the warp and back, its thread and its
+   shadow with it, and the newest row lights; the press's bar is pulled toward the person, the platen goes down over the sheet and
+   Ingenium's star on it lights; the tower's crane lets the newest floor down on its cable and draws it up, and each floor's stone lights in
+   turn, from the foot. Each sways a little as every instrument does, leans toward the pointer, lifts under it, and presses in when pressed;
+   each rests when the app rests; with Motion set to minimal (or a system that asks for less motion) nothing moves and only the lights
+   answer. In the one gold or in silver, as every instrument of the app (IngMetal), with its own look by Day and by Night. While one of them
+   is chosen the tree is hidden and stops drawing (modules/r294.js, window.__ingFabOff). Source: source/ingenium_heads/lands/fabrica. */
+#page-fabrica.sk-on .fx-inst{position:absolute;left:48px;top:0;width:423.2px;height:423.2px;z-index:3;display:none;cursor:pointer;touch-action:manipulation;outline:0;
+  -webkit-tap-highlight-color:transparent;perspective:1100px}
+#page-fabrica.sk-on .fx-inst.fx-on{display:block}
+#page-fabrica.sk-on .fx-sway{position:absolute;inset:0;transform-style:preserve-3d;animation:fxSway 18s ease-in-out infinite}
+#page-fabrica.sk-on .fx-tilt{position:absolute;inset:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),translate .35s cubic-bezier(.2,.9,.25,1.1),scale .18s ease,filter .35s ease}
+#page-fabrica.sk-on .fx-inst:hover .fx-tilt{translate:0 -3px;filter:drop-shadow(0 10px 14px rgba(40,22,68,.22))}
+body[data-theme="night"] #page-fabrica.sk-on .fx-inst:hover .fx-tilt{filter:drop-shadow(0 10px 16px rgba(0,0,0,.45))}
+#page-fabrica.sk-on .fx-inst.fx-press .fx-tilt{scale:.985}
+#page-fabrica.sk-on .fx-cv{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+#page-fabrica.sk-on .fx-inst:focus-visible{outline:2px solid #8f6ad0;outline-offset:4px;border-radius:14px}
+html[data-fab-inst="loom"] #page-fabrica .fbt-stage,html[data-fab-inst="press"] #page-fabrica .fbt-stage,html[data-fab-inst="tower"] #page-fabrica .fbt-stage,
+html[data-fab-inst="loom"] #page-fabrica .fbt-label,html[data-fab-inst="press"] #page-fabrica .fbt-label,html[data-fab-inst="tower"] #page-fabrica .fbt-label{visibility:hidden}
+/* the card's hint line: the tree's own while the tree stands there, the chosen instrument's words while another does */
+#page-fabrica .skh-hint.fx-hint{display:none}
+html[data-fab-inst="loom"] #page-fabrica .skh-hint.fx-hint,html[data-fab-inst="press"] #page-fabrica .skh-hint.fx-hint,html[data-fab-inst="tower"] #page-fabrica .skh-hint.fx-hint{display:block}
+html[data-fab-inst="loom"] #page-fabrica .skh-hint:not(.fx-hint),html[data-fab-inst="press"] #page-fabrica .skh-hint:not(.fx-hint),html[data-fab-inst="tower"] #page-fabrica .skh-hint:not(.fx-hint){display:none}
+#page-fabrica .skh.is-away .fx-sway{animation-play-state:paused}
+body[data-motion="minimal"] #page-fabrica .fx-sway{animation:none}
+body[data-motion="minimal"] #page-fabrica .fx-tilt{transition:none}
+@media (prefers-reduced-motion:reduce){#page-fabrica .fx-sway{animation:none}#page-fabrica .fx-tilt{transition:none}}
+@keyframes fxSway{0%,100%{transform:rotateY(-1.6deg) rotateX(.8deg)}50%{transform:rotateY(1.6deg) rotateX(-.8deg)}}
+</style>
+<script>
+(function r473(){"use strict";if(window.__r473)return;window.__r473=1;
+var D=document,W=window,DATA=__DATA__,WORDS=DATA.words,M=DATA.meta,KEEP="ing-fabrica-inst",IDS=["tree","loom","press","tower"],DUR={loom:2.95,press:1.6,tower:2.3};
+function lang(){var l="en";try{l=(W.IngLang&&IngLang.lang&&IngLang.lang())||"en";}catch(e){}return String(l);}
+function say(o){var l=lang();return o[l]||o[l.slice(0,2).toLowerCase()]||o.en;}
+function night(){try{return D.body.getAttribute("data-theme")==="night";}catch(e){return false;}}
+function metal(){try{if(W.IngMetal&&IngMetal.get)return IngMetal.get()==="silver"?"silver":"gold";}catch(e){}return D.documentElement.getAttribute("data-ing-metal")==="silver"?"silver":"gold";}
+function still(){var m="calm";try{m=D.body.getAttribute("data-motion")||"calm";}catch(e){}try{if(W.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return true;}catch(e){}return m==="minimal";}
+function resting(){try{return !!(W.IngStill&&IngStill.on&&IngStill.on());}catch(e){return false;}}
+function snd(){try{if(W.IngSound&&IngSound.play)IngSound.play("keys");}catch(e){}}
+function chosen(){var v=null;try{if(W.state&&W.state.fabricaInst)v=W.state.fabricaInst;}catch(e){}if(!v){try{v=localStorage.getItem(KEEP);}catch(e){}}return IDS.indexOf(v)>0?v:"tree";}
+function choose(id){id=IDS.indexOf(id)>0?id:"tree";try{localStorage.setItem(KEEP,id);}catch(e){}try{if(W.state){W.state.fabricaInst=id;if(typeof W.saveState==="function")W.saveState();}}catch(e){}PL=null;apply();}
+W.IngHeadOpts=W.IngHeadOpts||{};
+W.IngHeadOpts.fabrica={title:function(){return say(WORDS.title);},hint:function(){return say(WORDS.hint);},chosen:chosen,choose:choose,
+  list:function(){return IDS.map(function(id){var w=say(WORDS[id]);return {id:id,name:w[0],desc:w[1]};});}};
+/* ---------- the pictures, each read the first time it is wanted ---------- */
+var IM={};function pic(L){if(!L)return null;var k=L.src,i=IM[k];if(!i){i=new Image();i.onload=function(){kick();};i.src=k;IM[k]=i;}return i.complete&&i.naturalWidth?i:null;}
+function put(g,L,dx,dy,a){var i=pic(L);if(!i)return false;if(a==null)a=1;if(a<=0)return true;g.globalAlpha=Math.min(1,a);g.drawImage(i,L.x+(dx||0),L.y+(dy||0),L.w,L.h);g.globalAlpha=1;return true;}
+function set_(id){var m=DATA.img[metal()]||DATA.img.gold;return m[night()?"night":"day"][id];}
+function preload(){var id=chosen();if(id==="tree")return;var S=set_(id);pic(S.base);pic(S.part);pic(S.shade);pic(S.lp);pic(S.screw);pic(S.head);pic(S.hshade);if(S.bars)S.bars.forEach(pic);}
+/* every layer of the look at rest is read (the pull's other steps may come later): never a picture drawn in part */
+function ready(S){var L=[S.base,S.part,S.shade,S.lp,S.screw,S.head,S.hshade,S.bars&&S.bars[0]],ok=true;for(var i=0;i<L.length;i++)if(L[i]&&!pic(L[i]))ok=false;return ok;}
+function ease(u){u=Math.max(0,Math.min(1,u));return u*u*(3-2*u);}
+function bell(t,a,d){if(t<0)return 0;if(t<a)return ease(t/a);return Math.max(0,1-ease((t-a)/d));}
+function lerp(a,b,u){return [a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u];}
+/* ---------- light: the metal's own warm or cool light, and the violet of Ingenium's star ---------- */
+function glowCol(){var nt=night();return metal()==="gold"?(nt?"255,204,128":"255,222,160"):(nt?"214,204,255":"236,232,255");}
+function starCol(){return night()?"176,146,255":"190,164,255";}
+function glow(g,x,y,r,a,rgb){if(a<=0.003||r<=0)return;var gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,"rgba("+rgb+","+a.toFixed(3)+")");gr.addColorStop(.45,"rgba("+rgb+","+(a*.35).toFixed(3)+")");
+  gr.addColorStop(1,"rgba("+rgb+",0)");g.globalCompositeOperation="lighter";g.fillStyle=gr;g.fillRect(x-r,y-r,2*r,2*r);g.globalCompositeOperation="source-over";}
+function veil(g,L,dx,dy){var i=pic(L);if(!i)return;g.globalCompositeOperation="source-atop";g.drawImage(i,L.x+(dx||0),L.y+(dy||0),L.w,L.h);g.globalCompositeOperation="source-over";}
+function line(g,a,b,w,col,glowing,al){if(al<=0.003)return;g.save();g.lineCap="round";g.strokeStyle=col;
+  if(glowing){g.globalAlpha=al*(night()?0.32:0.16);g.lineWidth=w*3.2;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();}
+  g.globalAlpha=al;g.lineWidth=w;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();g.restore();}
+/* the thread or the cable: its rendered picture while still (the approved look), the live line while it moves */
+function cord(g,S,a,b,w,glowing,p){var u=Math.min(1,p*8);if(u<1)put(g,S.lp,0,0,1-u);line(g,a,b,w,S.line,glowing,u);}
+var OC=null;
+function blend(g,A,B,w,k){/* two steps of the pull, mixed exactly (their light added, as the eye sees a quick movement) */
+  if(!A)return;if(!B||A===B||w<0.002){put(g,A);return;}if(w>0.998){put(g,B);return;}var ia=pic(A),ib=pic(B);if(!ia||!ib){put(g,ia?A:B);return;}
+  var x0=Math.min(A.x,B.x),y0=Math.min(A.y,B.y),x1=Math.max(A.x+A.w,B.x+B.w),y1=Math.max(A.y+A.h,B.y+B.h),cw=Math.ceil((x1-x0)*k)+2,ch=Math.ceil((y1-y0)*k)+2;
+  if(!OC)OC=D.createElement("canvas");if(OC.width<cw)OC.width=cw;if(OC.height<ch)OC.height=ch;var o=OC.getContext("2d");
+  o.setTransform(1,0,0,1,0,0);o.globalCompositeOperation="source-over";o.globalAlpha=1;o.clearRect(0,0,OC.width,OC.height);o.setTransform(k,0,0,k,-x0*k,-y0*k);o.imageSmoothingQuality="high";
+  o.globalAlpha=1-w;o.drawImage(ia,A.x,A.y,A.w,A.h);o.globalCompositeOperation="lighter";o.globalAlpha=w;o.drawImage(ib,B.x,B.y,B.w,B.h);o.globalAlpha=1;o.globalCompositeOperation="source-over";
+  g.drawImage(OC,0,0,cw,ch,x0,y0,cw/k,ch/k);}
+/* ---------- the loom: the shuttle runs across the warp and back, its thread from the cloth, and the newest row lights ---------- */
+function loom(g,S,t,calm){var m=M.loom,p=0,row=0,star=0,nt=night();
+  if(t!=null){star=bell(t,.18,.6);if(!calm){p=t<.95?ease(t/.95):t<1.15?1:t<2.1?1-ease((t-1.15)/.95):0;row=bell(t-2.0,.2,.75);}else row=bell(t-.2,.2,.75);}
+  var dx=(m.to[0]-m.at[0])*p,dy=(m.to[1]-m.at[1])*p;LP=p;
+  put(g,S.base);if(S.shade)veil(g,S.shade,dx,dy);cord(g,S,m.fell,lerp(m.tip,m.tip_to,p),m.line_w,true,p);put(g,S.part,dx,dy);
+  if(row>0.003){var a=m.row[0],b=m.row[1],h=m.row[2],n=Math.max(8,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/(h*1.6))),gc=glowCol();
+    for(var k=0;k<=n;k++){var q=lerp(a,b,k/n);glow(g,q[0],q[1],h*3.2,row*(nt?.30:.18),gc);}}
+  glow(g,m.star[0],m.star[1],m.star[2]*2.0,Math.max(star,HV*.35)*(nt?.55:.32),starCol());}
+/* ---------- the tower: the crane lets the newest floor down and draws it up; each floor's stone lights in turn, from the foot ---------- */
+function tower(g,S,t,calm){var m=M.tower,p=0,star=0,nt=night(),gc=glowCol();
+  if(t!=null){star=bell(t,.18,.6);if(!calm)p=t<.9?ease(t/.9):t<1.15?1:t<2.15?1-ease((t-1.15)/1.0):0;}
+  var dx=(m.to[0]-m.at[0])*p,dy=(m.to[1]-m.at[1])*p;LP=p;
+  put(g,S.base);if(S.shade)veil(g,S.shade,dx,dy);cord(g,S,m.hook,lerp(m.end,m.end_to,p),m.line_w,false,p);put(g,S.part,dx,dy);
+  m.lamps.forEach(function(L,k){var a=Math.max(t!=null?bell(t-(.2+.13*k),.15,.6):0,HV*.25);if(a>0.003)glow(g,L[0],L[1],L[2]*4.5,a*(nt?.6:.38),gc);});
+  glow(g,m.star[0],m.star[1],m.star[2]*2.0,Math.max(star,HV*.35)*(nt?.55:.32),starCol());}
+/* ---------- the hand press: the bar pulled toward the person, the screw and the platen going down, the sheet's star lit at the bottom ---------- */
+function pressOne(g,S,t,calm,k){var m=M.press,n=S.bars.length,f=0,star=0,nt=night(),ok=true;
+  for(var i=0;i<n;i++)if(!pic(S.bars[i]))ok=false;
+  if(t!=null){if(!calm&&ok)f=t<.55?(t/.55)*(n-1):t<.75?n-1:t<1.55?(n-1)*(1-(t-.75)/.8):0;star=calm?bell(t,.2,.7):bell(t-.45,.15,.7);}
+  LP=f/(n-1);var e=ease(f/(n-1)),dx=(m.to[0]-m.at[0])*e,dy=(m.to[1]-m.at[1])*e,i0=Math.floor(f),w=f-i0,i1=Math.min(n-1,i0+1);
+  put(g,S.base);put(g,S.screw,dx,dy);if(S.hshade)veil(g,S.hshade,0,0);blend(g,S.bars[i0],S.bars[i1],w,k);put(g,S.head);
+  glow(g,m.star[0],m.star[1],m.star[2]*1.6,Math.max(star,HV*.35)*(nt?.55:.32),starCol());}
+/* ---------- the canvas in the tree's place ---------- */
+var wrap=null,tiltEl=null,cv=null,FH=null,raf=0,vis=true,last=0,PL=null,HOV=false,HV=0,LP=0,DRAWN=0;
+function shown(){var pg=D.getElementById("page-fabrica");return !!(wrap&&wrap.classList.contains("fx-on")&&pg&&pg.offsetParent!==null&&!D.hidden&&vis);}
+function draw(){if(!cv)return;var id=chosen();if(id==="tree")return;var S=set_(id);if(!ready(S)){preload();return;}   /* (the picture shown stays until the new one is read) */
+  var cw=cv.clientWidth;if(!cw)return;var dp=Math.min(2,W.devicePixelRatio||1),Z=Math.max(2,Math.round(cw*dp));if(cv.width!==Z){cv.width=Z;cv.height=Z;}
+  var v=DATA.view[id],k=Z/v[2],g=cv.getContext("2d");g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation="source-over";g.globalAlpha=1;g.clearRect(0,0,Z,Z);
+  g.setTransform(k,0,0,k,-v[0]*k,-v[1]*k);g.imageSmoothingEnabled=true;g.imageSmoothingQuality="high";
+  DRAWN++;var calm=still(),t=PL&&PL.id===id?PL.t:null;if(id==="loom")loom(g,S,t,calm);else if(id==="tower")tower(g,S,t,calm);else pressOne(g,S,t,calm,k);}
+function frame(ts){raf=0;if(!shown()){last=0;return;}var dt=last?Math.min(0.05,(ts-last)/1000):0;last=ts;var busy=false;
+  if(PL){if(resting())PL=null;else{PL.t+=dt;if(PL.t>DUR[PL.id])PL=null;else busy=true;}}
+  var hg=HOV&&!resting()?1:0;if(Math.abs(HV-hg)>0.004){HV+=(hg-HV)*Math.min(1,dt*7+0.02);busy=true;}else HV=hg;
+  draw();if(busy)raf=requestAnimationFrame(frame);else last=0;}
+function kick(){if(!raf)raf=requestAnimationFrame(frame);}
+function press(){var id=chosen();if(id==="tree"||!wrap)return;wrap.classList.add("fx-press");setTimeout(function(){if(wrap)wrap.classList.remove("fx-press");},180);snd();
+  if(!PL||PL.id!==id||PL.t>DUR[id]*0.8)PL={id:id,t:0};last=0;kick();}
+function label(){if(!wrap)return;placeHint();var id=chosen();if(id==="tree")return;var w=say(WORDS[id]);wrap.setAttribute("aria-label",w[0]+". "+w[1]);wrap.title=w[0];if(FH&&FH.textContent!==w[1])FH.textContent=w[1];}
+function placeHint(){var pg=D.getElementById("page-fabrica"),th=pg&&pg.querySelector(".skh-hint:not(.fx-hint)");if(!th||!th.parentNode)return;
+  if(!FH){FH=D.createElement("p");FH.className="skh-hint fx-hint";FH.setAttribute("aria-live","polite");}
+  if(FH.parentNode!==th.parentNode||th.nextSibling!==FH)th.parentNode.insertBefore(FH,th.nextSibling);}
+function mount(){var pg=D.getElementById("page-fabrica"),host=pg&&pg.querySelector(".skh-obj");if(!host)return false;if(wrap&&wrap.isConnected&&wrap.parentNode===host)return true;
+  wrap=D.createElement("div");wrap.className="fx-inst";wrap.tabIndex=0;wrap.setAttribute("role","button");
+  var sw=D.createElement("div");sw.className="fx-sway";tiltEl=D.createElement("div");tiltEl.className="fx-tilt";cv=D.createElement("canvas");cv.className="fx-cv";
+  tiltEl.appendChild(cv);sw.appendChild(tiltEl);wrap.appendChild(sw);host.appendChild(wrap);
+  wrap.addEventListener("pointerenter",function(){HOV=true;preload();kick();});
+  wrap.addEventListener("pointermove",function(e){if(still())return;var r=wrap.getBoundingClientRect();if(!r.width)return;var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    tiltEl.style.transform="rotateY("+(x*6).toFixed(2)+"deg) rotateX("+(-y*4).toFixed(2)+"deg)";});
+  wrap.addEventListener("pointerleave",function(){HOV=false;tiltEl.style.transform="";kick();});
+  wrap.addEventListener("click",function(e){e.stopPropagation();press();});
+  wrap.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();press();}});
+  try{new IntersectionObserver(function(es){vis=es[es.length-1].isIntersecting;if(vis)kick();}).observe(wrap);}catch(e){}
+  apply();return true;}
+function apply(){var id=chosen(),off=id!=="tree";D.documentElement.setAttribute("data-fab-inst",id);W.__ingFabOff=off;
+  if(wrap){wrap.classList.toggle("fx-on",off);label();}
+  if(!off){try{if(W.IngFabTree&&IngFabTree.wake)IngFabTree.wake();}catch(e){}}else preload();
+  try{if(W.IngHeadPanels&&IngHeadPanels.repaint)IngHeadPanels.repaint();}catch(e){}kick();}
+function later(){[0,400,1200,2500].forEach(function(ms){setTimeout(function(){if(mount()){label();kick();}},ms);});}
+D.addEventListener("visibilitychange",kick);W.addEventListener("resize",kick);W.addEventListener("ing-metal",function(){preload();kick();});W.addEventListener("ing-lang",label);
+try{new MutationObserver(function(){preload();kick();}).observe(D.body,{attributes:true,attributeFilter:["data-theme","data-motion"]});}catch(e){}
+var og=W.go;if(typeof og==="function")W.go=function(p){var r=og.apply(this,arguments);try{if(p==="fabrica")later();}catch(e){}return r;};
+D.documentElement.setAttribute("data-fab-inst",chosen());W.__ingFabOff=chosen()!=="tree";
+if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",later);else later();
+W.IngFabricaInst={press:function(){press();},state:function(){return {chosen:chosen(),mounted:!!(wrap&&wrap.isConnected),on:!!(wrap&&wrap.classList.contains("fx-on")),off:!!W.__ingFabOff,
+  metal:metal(),playing:PL?PL.id:null,t:PL?PL.t:null,hv:HV,pos:LP,drawn:DRAWN,view:chosen()==="tree"?null:DATA.view[chosen()]};}};
+try{window.__ingParts=window.__ingParts||{};window.__ingParts["p473"]="running";}catch(_){}
+})();
+</script>

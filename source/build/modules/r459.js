@@ -13,8 +13,13 @@
    instrument is the picture itself. Its parts answer the pointer and a press (the rooms open, the wheels turn, the knobs click, the
    toggles flip), it leans toward the pointer with its layers a little apart, sways slowly, sinks with a sound when pressed, and follows
    Day and Night at once. With Minimal motion it rests. The pictures are in the block ing-scene-instruments, which Ingenium's build fills
-   in the master edition and carried.py keeps beside the page in the repositories (about 12 MB, which would otherwise take the page near
-   GitHub's limit for one file), read the first time an instrument is wanted (ingFill), its length and fingerprint checked. */
+   and carried.py keeps beside the page in the repositories (about 12 MB, which would otherwise take the page near GitHub's limit for one
+   file), read the first time an instrument is wanted (ingFill), its length and fingerprint checked.
+   9.18 (1 January 2027). Her words: "All of the instruments need to match and have the same gold colour and be changeable from gold to
+   silver on the 3D header card." So every picture is rendered twice, in the fuller gold she approved for Lector's instruments and in the
+   silver of 27 December, the gold in ing-scene-instruments and the silver in ing-scene-instruments-silver; a small coin in each head's
+   corner well turns every instrument, those drawn live too, to the other metal. And since 9.17 these heads are in every edition and profile:
+   her words, "I WAS VERY CLEAR ABOUT WANTING FULL PARITY ACROSS THE BUILDS AND EDITIONS." */
 /* INGENIUM · THE HEADS' CITIES: the city's layer inside each head, and the Guide's and Settings's new heads (in preparation) */
 .ihx-head{isolation:isolate}
 .ihx-head>.ihx-pool{position:absolute;inset:0;z-index:0;border-radius:inherit;overflow:hidden;pointer-events:none;background-size:cover;background-position:center 46%;background-repeat:no-repeat}
@@ -78,6 +83,17 @@ html body[data-theme="night"] .ihx-ic-panel:not(#ihx-z):not(#ihx-y){background:l
 .ihx-ic-title{font:600 20px/1.2 var(--px-serif,"Cormorant Garamond",Georgia,serif);letter-spacing:.005em}
 .ihx-ic-hint{font:400 12px/1.45 var(--px-sans,"Inter",system-ui,sans-serif);opacity:.78;margin-top:-4px}
 .ihx-ic-list{display:flex;flex-direction:column;gap:7px;margin-top:2px}
+/* 9.18: every instrument in gold or in silver, the first row of the customising panel (her words: "folded into the existing customising panel") */
+.ihx-ic-metal{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:6px;margin:2px 0 2px;padding:8px 10px;border-radius:14px;border:1px solid rgba(184,141,62,.35);background:rgba(255,255,255,.7);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 1px 2px rgba(18,38,66,.08)}
+html body[data-theme="night"] .ihx-ic-metal{background:rgba(20,36,64,.75);border-color:rgba(232,196,121,.28);box-shadow:0 1px 0 rgba(255,255,255,.05) inset}
+.ihx-ic-metal b{font:600 12.5px/1.25 var(--px-sans,"Inter",system-ui,sans-serif)}
+html body .ihx-ic-mt:not(#ihx-z){-webkit-appearance:none;appearance:none;border:1px solid rgba(110,80,180,.22);border-radius:999px;padding:6px 13px;cursor:pointer;font:600 12px/1 var(--px-sans,"Inter",system-ui,sans-serif);color:inherit;background:transparent;transition:transform .2s ease,box-shadow .2s ease}
+html body .ihx-ic-mt:not(#ihx-z):hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(18,38,66,.14)}
+html body .ihx-ic-mt:not(#ihx-z):active{transform:translateY(.5px) scale(.97)}
+html body .ihx-ic-mt.is-now.ihx-ic-mt-gold:not(#ihx-z){background:linear-gradient(180deg,#e9c06a,#b98425);border-color:transparent;color:#2a1a04;box-shadow:0 0 0 1.5px rgba(201,164,86,.45)}
+html body .ihx-ic-mt.is-now.ihx-ic-mt-silver:not(#ihx-z){background:linear-gradient(180deg,#f3f4f8,#b9bcc8);border-color:transparent;color:#22202c;box-shadow:0 0 0 1.5px rgba(150,150,170,.5)}
+html body .ihx-ic-mt:focus-visible{outline:2px solid #8f6ad0;outline-offset:2px}
+html body[data-motion="minimal"] .ihx-ic-mt:not(#ihx-z){transition:none}
 html body .ihx-ic-opt:not(#ihx-z){-webkit-appearance:none;appearance:none;text-align:left;display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:10px 12px;border-radius:14px;cursor:pointer;font:inherit;color:inherit;
   border:1px solid rgba(184,141,62,.35);background:rgba(255,255,255,.7);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 1px 2px rgba(18,38,66,.08);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
 html body[data-theme="night"] .ihx-ic-opt:not(#ihx-z){background:rgba(20,36,64,.75);border-color:rgba(232,196,121,.28);box-shadow:0 1px 0 rgba(255,255,255,.05) inset}
@@ -127,6 +143,32 @@ html body #page-lector section.skh.ihx-has-i3 > .skh-obj:not(#ihx-z){transform:n
 @media (max-width:1180px){html body #page-lector section.skh.ihx-has-i3 > .skh-obj:not(#ihx-z){width:260px !important;height:260px !important;right:24px !important;top:calc(50% - 130px) !important}}
 @media (max-width:980px){html body #page-lector section.skh.ihx-has-i3 > .skh-obj:not(#ihx-z){width:220px !important;height:220px !important;right:18px !important;top:calc(50% - 110px) !important}}
 @media (max-width:760px){html body #page-lector section.skh > .ihx-i3:not(#ihx-z),html body #page-lector section.skh > .ihx-ic-corner:not(#ihx-z){display:none !important}}
+
+/* 9.18 (1 January 2027): the metal's key, a small coin beside the instruments' key, gold or silver as every instrument is; raised a
+   little under the pointer, pressed in on a press, turned once like a coin when it changes (never at rest, never with Minimal motion) */
+html body .ihx-mt-ck:not(#ihx-z){-webkit-appearance:none;appearance:none;width:30px;height:28px;margin:0;padding:0;border:0;border-radius:999px;display:grid;place-items:center;cursor:pointer;background:transparent;perspective:140px;transition:transform .25s ease}
+html body .ihx-mt-ck:not(#ihx-z):hover{transform:translateY(-1px)}
+html body .ihx-mt-ck:not(#ihx-z):active{transform:translateY(.5px) scale(.96)}
+html body .ihx-mt-ck:focus-visible{outline:2px solid #8f6ad0;outline-offset:3px}
+html body .ihx-mt-ck .ihx-mt-coin:not(#ihx-z){display:block;position:relative;width:15px;height:15px;border-radius:50%;
+  background:radial-gradient(circle at 34% 30%,#fffaf0 0%,#ecd6b0 22%,#c9a16a 55%,#a07840 85%,#7d5a2c 100%);
+  box-shadow:inset 0 0 0 .75px rgba(255,246,222,.55),inset 0 -1px 1.5px rgba(70,44,12,.35),0 1px 1.6px rgba(46,23,100,.3)}
+html body .ihx-mt-ck .ihx-mt-coin:not(#ihx-z)::after{content:"";position:absolute;inset:3.2px;border-radius:50%;border:1px solid rgba(255,244,214,.5)}
+html body[data-theme="night"] .ihx-mt-ck .ihx-mt-coin:not(#ihx-z){background:radial-gradient(circle at 34% 30%,#fff8ec 0%,#e4cfb3 20%,#bb9972 52%,#8f6b40 84%,#5f4322 100%);
+  box-shadow:inset 0 0 0 .75px rgba(255,240,210,.35),inset 0 -1px 1.5px rgba(30,16,4,.45),0 1px 1.8px rgba(0,0,0,.45)}
+html body[data-theme="night"] .ihx-mt-ck .ihx-mt-coin:not(#ihx-z)::after{border-color:rgba(255,236,200,.38)}
+html body .ihx-mt-ck[data-metal="silver"] .ihx-mt-coin:not(#ihx-z){background:radial-gradient(circle at 34% 30%,#ffffff 0%,#eceaf2 22%,#c4c1cf 55%,#9a96a8 85%,#77738a 100%);
+  box-shadow:inset 0 0 0 .75px rgba(255,255,255,.6),inset 0 -1px 1.5px rgba(40,36,70,.3),0 1px 1.6px rgba(46,23,100,.3)}
+html body .ihx-mt-ck[data-metal="silver"] .ihx-mt-coin:not(#ihx-z)::after{border-color:rgba(255,255,255,.55)}
+html body[data-theme="night"] .ihx-mt-ck[data-metal="silver"] .ihx-mt-coin:not(#ihx-z){background:radial-gradient(circle at 34% 30%,#f6f4fb 0%,#cfcbdc 20%,#9d99b0 52%,#6f6b85 84%,#4d4960 100%);
+  box-shadow:inset 0 0 0 .75px rgba(255,255,255,.32),inset 0 -1px 1.5px rgba(8,6,20,.45),0 1px 1.8px rgba(0,0,0,.45)}
+html body[data-theme="night"] .ihx-mt-ck[data-metal="silver"] .ihx-mt-coin:not(#ihx-z)::after{border-color:rgba(240,236,255,.36)}
+html body .ihx-mt-ck .ihx-mt-coin.ihx-mt-flip:not(#ihx-z){animation:ihxMtFlip .46s cubic-bezier(.3,.7,.3,1)}
+@keyframes ihxMtFlip{0%{transform:rotateY(0)}50%{transform:rotateY(90deg) scale(.92)}100%{transform:rotateY(0)}}
+html body .ihx-i3-stage.ihx-mt-in{animation:ihxMtIn .38s ease}
+@keyframes ihxMtIn{from{opacity:.15}to{opacity:1}}
+html body[data-motion="minimal"] .ihx-mt-ck .ihx-mt-coin.ihx-mt-flip:not(#ihx-z),html body[data-motion="minimal"] .ihx-i3-stage.ihx-mt-in{animation:none}
+@media (prefers-reduced-motion:reduce){html body .ihx-mt-ck .ihx-mt-coin.ihx-mt-flip:not(#ihx-z),html body .ihx-i3-stage.ihx-mt-in{animation:none}}
 
 </style>
 <script>
@@ -225,6 +267,7 @@ html body #page-lector section.skh.ihx-has-i3 > .skh-obj:not(#ihx-z){transform:n
     en: { key: "Choose this header's instrument", title: "The instrument", hint: "Press one to set it here. It is kept on this device.", now: "shown now", close: "Close",
           turret: ["The turret", "Five chambers round Ingenium's star. Drag it round and let it spin; press a chamber."],
           movement: ["The movement", "A gear for each model, turning with the blend. Press a gear."],
+          mtGold: "Instruments in gold: press for silver", mtSilver: "Instruments in silver: press for gold", inGold: "In gold", inSilver: "In silver", finish: "Every instrument in", gold: "Gold", silver: "Silver", ckey: "Customise this card", ctitle: "This card", chint: "Its instrument in gold or in silver: every instrument of the app follows, so they always match.",
           cloches: ["Crystal minds", "Five violet stones, one for each model kept, each under its own glass bell round a column with Ingenium's star. Press a bell to lift it."],
           bookwheel: ["The bookwheel", "A reading wheel with five lecterns, an open book for each model kept, kept level as the wheel turns. Press a book, or turn the wheel."],
           valves: ["The valves", "Five glass valves, one for each model kept, glowing lilac on a silver chassis. Press a valve to light it."],
@@ -257,6 +300,7 @@ html body #page-lector section.skh.ihx-has-i3 > .skh-obj:not(#ihx-z){transform:n
     fr: { key: "Choisir l\u2019instrument de cet en-t\u00eate", title: "L\u2019instrument", hint: "Appuyez sur l\u2019un d\u2019eux pour le mettre ici. Il est gard\u00e9 sur cet appareil.", now: "affich\u00e9", close: "Fermer",
           turret: ["La tourelle", "Cinq chambres autour de l\u2019\u00e9toile d\u2019Ingenium. Faites-la tourner\u00a0; appuyez sur une chambre."],
           movement: ["Le mouvement", "Un engrenage par mod\u00e8le, qui tourne avec le m\u00e9lange. Appuyez sur un engrenage."],
+          mtGold: "Instruments en or\u00a0: appuyez pour l\u2019argent", mtSilver: "Instruments en argent\u00a0: appuyez pour l\u2019or", inGold: "En or", inSilver: "En argent", finish: "Tous les instruments en", gold: "Or", silver: "Argent", ckey: "Personnaliser cette carte", ctitle: "Cette carte", chint: "Son instrument en or ou en argent : tous les instruments de l’app suivent, ils sont toujours assortis.",
           cloches: ["Esprits de cristal", "Cinq pierres violettes, une pour chaque modèle gardé, chacune sous sa cloche de verre autour d’une colonne à l’étoile d’Ingenium. Appuyez sur une cloche pour la soulever."],
           bookwheel: ["La roue à livres", "Une roue de lecture à cinq pupitres, un livre ouvert pour chaque modèle gardé, toujours à plat quand la roue tourne. Appuyez sur un livre, ou faites tourner la roue."],
           valves: ["Les lampes", "Cinq lampes de verre, une pour chaque modèle gardé, qui luisent lilas sur un châssis d’argent. Appuyez sur une lampe pour l’allumer."],
@@ -276,9 +320,9 @@ html body #page-lector section.skh.ihx-has-i3 > .skh-obj:not(#ihx-z){transform:n
           rscroll: ["Le mouvement au rouleau", "Un parchemin enroulé entre deux cylindres dorés, son sceau frappé de l’étoile d’Ingenium, au-dessus de roues d’émail et de la grande roue. Appuyez dessus pour savoir où en est la lecture."],
           holdTitle: "Le support", holdKey: "Choisir le support du diamant",
           step: "Étape", of: "sur", lectorHint: "Appuyez sur l’instrument pour savoir où en est la lecture. La touche du coin propose d’autres instruments.",
-          starchart: ["Carte du ciel", "Une roue d\\u2019\\u00e9toiles tournant dans son anneau d\\u2019argent, les salles du Guide nomm\\u00e9es tout autour. Appuyez sur le nom d\\u2019une salle\\u00a0; faites tourner le ciel."],
-          globe: ["Globe c\\u00e9leste", "Un globe d\\u2019\\u00e9toiles dans ses anneaux, les salles nomm\\u00e9es sur l\\u2019horizon. Appuyez sur le nom d\\u2019une salle\\u00a0; faites-le tourner."],
-          watch: ["Mouvement de montre", "Un mouvement vu par son fond de cristal, les salles grav\\u00e9es tout autour. Appuyez sur le nom d\\u2019une salle, une roue ou le balancier."],
+          starchart: ["Carte du ciel", "Une roue d\u2019\u00e9toiles tournant dans son anneau d\u2019argent, les salles du Guide nomm\u00e9es tout autour. Appuyez sur le nom d\u2019une salle\u00a0; faites tourner le ciel."],
+          globe: ["Globe c\u00e9leste", "Un globe d\u2019\u00e9toiles dans ses anneaux, les salles nomm\u00e9es sur l\u2019horizon. Appuyez sur le nom d\u2019une salle\u00a0; faites-le tourner."],
+          watch: ["Mouvement de montre", "Un mouvement vu par son fond de cristal, les salles grav\u00e9es tout autour. Appuyez sur le nom d\u2019une salle, une roue ou le balancier."],
           orrery: ["Plan\u00e9taire", "Une plan\u00e8te par salle, autour de l\u2019\u00e9toile d\u2019Ingenium. Appuyez sur une plan\u00e8te\u00a0; faites-les tourner."],
           sextant: ["Sextant", "Son bras montre la salle ouverte, avec un plot sur l\u2019arc pour chaque salle. Appuyez sur un plot ou faites glisser le bras."],
           book: ["Livre-guide", "Ses pages tournent vers la salle ouverte. Appuyez sur la page de droite pour la salle suivante, sur celle de gauche pour la pr\u00e9c\u00e9dente."],
@@ -289,6 +333,7 @@ html body #page-lector section.skh.ihx-has-i3 > .skh-obj:not(#ihx-z){transform:n
     ht: { key: "Chwazi enstriman t\u00e8t paj sa a", title: "Enstriman an", hint: "Peze youn pou mete l isit la. Li rete sou apar\u00e8y sa a.", now: "sa k la kounye a", close: "F\u00e8men",
           turret: ["Touy\u00e8l la", "Senk chanm otou zetwal Ingenium. Fe l vire; peze yon chanm."],
           movement: ["Mouvman an", "Yon angrenaj pou chak mod\u00e8l, ki vire ak melanj lan. Peze yon angrenaj."],
+          mtGold: "Enstriman yo an l\u00f2: peze pou ajan", mtSilver: "Enstriman yo an ajan: peze pou l\u00f2", inGold: "An l\u00f2", inSilver: "An ajan", finish: "Tout enstriman yo an", gold: "Lò", silver: "Ajan", ckey: "Chwazi pou kat sa a", ctitle: "Kat sa a", chint: "Enstriman li an lò oswa an ajan: tout enstriman app la swiv, yo toujou mache ansanm.",
           cloches: ["Lespri kristal", "Senk wòch vyolèt, youn pou chak modèl ou kenbe, chak anba pwòp klòch vè pa l alantou yon kolòn ak zetwal Ingenium. Peze yon klòch pou leve l."],
           bookwheel: ["Wou liv la", "Yon wou lekti ak senk pipit, yon liv louvri pou chak modèl ou kenbe, toujou plat pandan wou a ap vire. Peze yon liv, oswa vire wou a."],
           valves: ["Lanp yo", "Senk lanp vè, youn pou chak modèl ou kenbe, ki klere lila sou yon chasi ajan. Peze yon lanp pou limen l."],
@@ -308,9 +353,9 @@ html body #page-lector section.skh.ihx-has-i3 > .skh-obj:not(#ihx-z){transform:n
           rscroll: ["Mouvman woulo a", "Yon woulo papye ant de silenn dore, sele l make ak zetwal Ingenium, anlè wou emay ak gwo wou a. Peze l pou w konnen kote lekti a rive."],
           holdTitle: "Sip\u00f2 a", holdKey: "Chwazi sip\u00f2 dyaman an",
           step: "Etap", of: "sou", lectorHint: "Peze enstriman an pou w konnen kote lekti a rive. Bouton nan kwen an ofri lòt enstriman.",
-          starchart: ["Kat zetwal", "Yon wou zetwal k ap vire nan bag ajan li, sal Gid la ekri tout otou. Peze non yon sal; rale pou f\\u00e8 syel la vire."],
-          globe: ["Gl\\u00f2b syel", "Yon gl\\u00f2b zetwal nan bag li yo, sal yo ekri sou orizon an. Peze non yon sal; rale pou f\\u00e8 l vire."],
-          watch: ["Mekanis m\\u00f2nt", "Yon mekanis ou w\\u00e8 atrav\\u00e8 do kristal li, sal yo grave tout otou. Peze non yon sal, yon wou oswa balansye a."],
+          starchart: ["Kat zetwal", "Yon wou zetwal k ap vire nan bag ajan li, sal Gid la ekri tout otou. Peze non yon sal; rale pou f\u00e8 syel la vire."],
+          globe: ["Gl\u00f2b syel", "Yon gl\u00f2b zetwal nan bag li yo, sal yo ekri sou orizon an. Peze non yon sal; rale pou f\u00e8 l vire."],
+          watch: ["Mekanis m\u00f2nt", "Yon mekanis ou w\u00e8 atrav\u00e8 do kristal li, sal yo grave tout otou. Peze non yon sal, yon wou oswa balansye a."],
           orrery: ["Planetary\u00f2m", "Yon plan\u00e8t pou chak sal, otou zetwal Ingenium. Peze yon plan\u00e8t; rale pou f\u00e8 yo vire."],
           sextant: ["Sekstan", "Bra li montre sal ki louvri a, ak yon pwen sou ak la pou chak sal. Peze yon pwen oswa rale bra a."],
           book: ["Liv gid", "Paj li yo vire sou sal ki louvri a. Peze paj adwat la pou sal ki vin apre a, paj agoch la pou sa ki te anvan an."],
@@ -321,6 +366,7 @@ html body #page-lector section.skh.ihx-has-i3 > .skh-obj:not(#ihx-z){transform:n
     es: { key: "Elegir el instrumento de esta cabecera", title: "El instrumento", hint: "Pulsa uno para ponerlo aqu\u00ed. Se guarda en este dispositivo.", now: "a la vista", close: "Cerrar",
           turret: ["La torreta", "Cinco c\u00e1maras alrededor de la estrella de Ingenium. Hazla girar; pulsa una c\u00e1mara."],
           movement: ["El mecanismo", "Un engranaje por modelo, que gira con la mezcla. Pulsa un engranaje."],
+          mtGold: "Instrumentos en oro: pulsa para plata", mtSilver: "Instrumentos en plata: pulsa para oro", inGold: "En oro", inSilver: "En plata", finish: "Todos los instrumentos en", gold: "Oro", silver: "Plata", ckey: "Personalizar esta tarjeta", ctitle: "Esta tarjeta", chint: "Su instrumento en oro o en plata: todos los instrumentos de la app lo siguen, siempre a juego.",
           cloches: ["Mentes de cristal", "Cinco piedras violetas, una por cada modelo guardado, cada una bajo su campana de vidrio alrededor de una columna con la estrella de Ingenium. Pulsa una campana para alzarla."],
           bookwheel: ["La rueda de libros", "Una rueda de lectura con cinco atriles, un libro abierto por cada modelo guardado, siempre horizontal al girar la rueda. Pulsa un libro, o gira la rueda."],
           valves: ["Las válvulas", "Cinco válvulas de vidrio, una por cada modelo guardado, que brillan lila sobre un chasis de plata. Pulsa una válvula para encenderla."],
@@ -340,8 +386,8 @@ html body #page-lector section.skh.ihx-has-i3 > .skh-obj:not(#ihx-z){transform:n
           rscroll: ["El mecanismo del rollo", "Un rollo enrollado entre dos rodillos dorados, su sello con la estrella de Ingenium, sobre ruedas de esmalte y la gran rueda. Púlsalo para saber en qué punto está la lectura."],
           holdTitle: "El soporte", holdKey: "Elegir el soporte del diamante",
           step: "Paso", of: "de", lectorHint: "Pulsa el instrumento para saber en qué punto está la lectura. La tecla de la esquina ofrece otros instrumentos.",
-          starchart: ["Carta celeste", "Una rueda de estrellas que gira en su anillo de plata, con las salas de la Gu\\u00eda nombradas alrededor. Pulsa el nombre de una sala; arrastra para girar el cielo."],
-          globe: ["Globo celeste", "Un globo de estrellas en sus anillos, con las salas nombradas en el horizonte. Pulsa el nombre de una sala; arr\\u00e1stralo para girarlo."],
+          starchart: ["Carta celeste", "Una rueda de estrellas que gira en su anillo de plata, con las salas de la Gu\u00eda nombradas alrededor. Pulsa el nombre de una sala; arrastra para girar el cielo."],
+          globe: ["Globo celeste", "Un globo de estrellas en sus anillos, con las salas nombradas en el horizonte. Pulsa el nombre de una sala; arr\u00e1stralo para girarlo."],
           watch: ["Mecanismo de reloj", "Un mecanismo visto por su fondo de cristal, con las salas grabadas alrededor. Pulsa el nombre de una sala, una rueda o el volante."],
           orrery: ["Planetario", "Un planeta por sala, alrededor de la estrella de Ingenium. Pulsa un planeta; arr\u00e1stralos para que giren."],
           sextant: ["Sextante", "Su brazo se\u00f1ala la sala abierta, con un bot\u00f3n en el arco por cada sala. Pulsa un bot\u00f3n o arrastra el brazo."],
@@ -353,6 +399,7 @@ html body #page-lector section.skh.ihx-has-i3 > .skh-obj:not(#ihx-z){transform:n
     pt: { key: "Escolher o instrumento deste cabe\u00e7alho", title: "O instrumento", hint: "Toque em um para coloc\u00e1-lo aqui. Ele fica guardado neste dispositivo.", now: "em exibi\u00e7\u00e3o", close: "Fechar",
           turret: ["A torre", "Cinco c\u00e2maras em torno da estrela do Ingenium. Gire-a; toque em uma c\u00e2mara."],
           movement: ["O mecanismo", "Uma engrenagem para cada modelo, girando com a mistura. Toque em uma engrenagem."],
+          mtGold: "Instrumentos em ouro: toque para prata", mtSilver: "Instrumentos em prata: toque para ouro", inGold: "Em ouro", inSilver: "Em prata", finish: "Todos os instrumentos em", gold: "Ouro", silver: "Prata", ckey: "Personalizar este cartão", ctitle: "Este cartão", chint: "Seu instrumento em ouro ou em prata: todos os instrumentos do app acompanham, sempre combinando.",
           cloches: ["Mentes de cristal", "Cinco pedras violeta, uma para cada modelo guardado, cada uma sob sua campana de vidro em volta de uma coluna com a estrela do Ingenium. Toque numa campana para erguê-la."],
           bookwheel: ["A roda de livros", "Uma roda de leitura com cinco estantes, um livro aberto para cada modelo guardado, sempre na horizontal quando a roda gira. Toque num livro, ou gire a roda."],
           valves: ["As válvulas", "Cinco válvulas de vidro, uma para cada modelo guardado, que brilham lilás num chassi de prata. Toque numa válvula para acendê-la."],
@@ -372,9 +419,9 @@ html body #page-lector section.skh.ihx-has-i3 > .skh-obj:not(#ihx-z){transform:n
           rscroll: ["O mecanismo do rolo", "Um rolo enrolado entre dois cilindros dourados, o seu selo com a estrela do Ingenium, sobre rodas de esmalte e a grande roda. Toque nele para saber em que ponto está a leitura."],
           holdTitle: "O suporte", holdKey: "Escolher o suporte do diamante",
           step: "Passo", of: "de", lectorHint: "Toque no instrumento para saber em que ponto está a leitura. A tecla do canto oferece outros instrumentos.",
-          starchart: ["Carta celeste", "Uma roda de estrelas girando em seu anel de prata, com as salas do Guia nomeadas ao redor. Toque no nome de uma sala; arraste para girar o c\\u00e9u."],
-          globe: ["Globo celeste", "Um globo de estrelas em seus an\\u00e9is, com as salas nomeadas no horizonte. Toque no nome de uma sala; arraste para gir\\u00e1-lo."],
-          watch: ["Mecanismo de rel\\u00f3gio", "Um mecanismo visto pelo fundo de cristal, com as salas gravadas ao redor. Toque no nome de uma sala, numa roda ou no balan\\u00e7o."],
+          starchart: ["Carta celeste", "Uma roda de estrelas girando em seu anel de prata, com as salas do Guia nomeadas ao redor. Toque no nome de uma sala; arraste para girar o c\u00e9u."],
+          globe: ["Globo celeste", "Um globo de estrelas em seus an\u00e9is, com as salas nomeadas no horizonte. Toque no nome de uma sala; arraste para gir\u00e1-lo."],
+          watch: ["Mecanismo de rel\u00f3gio", "Um mecanismo visto pelo fundo de cristal, com as salas gravadas ao redor. Toque no nome de uma sala, numa roda ou no balan\u00e7o."],
           orrery: ["Planet\u00e1rio", "Um planeta para cada sala, em torno da estrela do Ingenium. Toque em um planeta; arraste para faz\u00ea-los girar."],
           sextant: ["Sextante", "Seu bra\u00e7o aponta a sala aberta, com um pino no arco para cada sala. Toque em um pino ou arraste o bra\u00e7o."],
           book: ["Livro-guia", "Suas p\u00e1ginas viram para a sala aberta. Toque na p\u00e1gina da direita para a pr\u00f3xima sala, na da esquerda para a anterior."],
@@ -385,6 +432,7 @@ html body #page-lector section.skh.ihx-has-i3 > .skh-obj:not(#ihx-z){transform:n
     it: { key: "Scegli lo strumento di questa intestazione", title: "Lo strumento", hint: "Premine uno per metterlo qui. Resta su questo dispositivo.", now: "in vista", close: "Chiudi",
           turret: ["La torretta", "Cinque camere attorno alla stella di Ingenium. Falla girare; premi una camera."],
           movement: ["Il movimento", "Un ingranaggio per ogni modello, che gira con la miscela. Premi un ingranaggio."],
+          mtGold: "Strumenti in oro: premi per l\u2019argento", mtSilver: "Strumenti in argento: premi per l\u2019oro", inGold: "In oro", inSilver: "In argento", finish: "Tutti gli strumenti in", gold: "Oro", silver: "Argento", ckey: "Personalizza questa scheda", ctitle: "Questa scheda", chint: "Il suo strumento in oro o in argento: tutti gli strumenti dell’app seguono, sempre in armonia.",
           cloches: ["Menti di cristallo", "Cinque pietre viola, una per ogni modello tenuto, ciascuna sotto la sua campana di vetro attorno a una colonna con la stella di Ingenium. Premi una campana per sollevarla."],
           bookwheel: ["La ruota dei libri", "Una ruota da lettura con cinque leggii, un libro aperto per ogni modello tenuto, sempre in piano mentre la ruota gira. Premi un libro, o gira la ruota."],
           valves: ["Le valvole", "Cinque valvole di vetro, una per ogni modello tenuto, che brillano lilla su un telaio d’argento. Premi una valvola per accenderla."],
@@ -404,9 +452,9 @@ html body #page-lector section.skh.ihx-has-i3 > .skh-obj:not(#ihx-z){transform:n
           rscroll: ["Il meccanismo del rotolo", "Un rotolo avvolto tra due rulli dorati, il suo sigillo con la stella di Ingenium, sopra ruote di smalto e la ruota grande. Premilo per sapere a che punto è la lettura."],
           holdTitle: "Il sostegno", holdKey: "Scegli il sostegno del diamante",
           step: "Passo", of: "di", lectorHint: "Premi lo strumento per sapere a che punto è la lettura. Il tasto nell’angolo offre altri strumenti.",
-          starchart: ["Carta celeste", "Una ruota di stelle che gira nel suo anello d\\u2019argento, con le sale della Guida nominate attorno. Premi il nome di una sala; trascina per girare il cielo."],
-          globe: ["Globo celeste", "Un globo di stelle nei suoi anelli, con le sale nominate sull\\u2019orizzonte. Premi il nome di una sala; trascinalo per farlo girare."],
-          watch: ["Movimento d\\u2019orologio", "Un movimento visto dal fondello di cristallo, con le sale incise attorno. Premi il nome di una sala, una ruota o il bilanciere."],
+          starchart: ["Carta celeste", "Una ruota di stelle che gira nel suo anello d\u2019argento, con le sale della Guida nominate attorno. Premi il nome di una sala; trascina per girare il cielo."],
+          globe: ["Globo celeste", "Un globo di stelle nei suoi anelli, con le sale nominate sull\u2019orizzonte. Premi il nome di una sala; trascinalo per farlo girare."],
+          watch: ["Movimento d\u2019orologio", "Un movimento visto dal fondello di cristallo, con le sale incise attorno. Premi il nome di una sala, una ruota o il bilanciere."],
           orrery: ["Planetario", "Un pianeta per ogni sala, attorno alla stella di Ingenium. Premi un pianeta; trascinali per farli girare."],
           sextant: ["Sestante", "Il suo braccio indica la sala aperta, con un perno sull\u2019arco per ogni sala. Premi un perno o trascina il braccio."],
           book: ["Libro guida", "Le sue pagine girano verso la sala aperta. Premi la pagina destra per la sala seguente, la sinistra per la precedente."],
@@ -417,6 +465,7 @@ html body #page-lector section.skh.ihx-has-i3 > .skh-obj:not(#ihx-z){transform:n
     nl: { key: "Kies het instrument van deze kop", title: "Het instrument", hint: "Druk op een om het hier te zetten. Het blijft op dit apparaat bewaard.", now: "nu te zien", close: "Sluiten",
           turret: ["De revolver", "Vijf kamers rond de ster van Ingenium. Laat hem draaien; druk op een kamer."],
           movement: ["Het uurwerk", "Een tandwiel voor elk model, dat met de mix meedraait. Druk op een tandwiel."],
+          mtGold: "Instrumenten in goud: druk voor zilver", mtSilver: "Instrumenten in zilver: druk voor goud", inGold: "In goud", inSilver: "In zilver", finish: "Alle instrumenten in", gold: "Goud", silver: "Zilver", ckey: "Deze kaart aanpassen", ctitle: "Deze kaart", chint: "Het instrument in goud of in zilver: elk instrument van de app volgt, zodat ze altijd passen.",
           cloches: ["Kristallen geesten", "Vijf violette stenen, één voor elk bewaard model, elk onder een eigen glazen stolp rond een zuil met de ster van Ingenium. Druk op een stolp om hem op te tillen."],
           bookwheel: ["Het boekenrad", "Een leesrad met vijf lessenaars, een open boek voor elk bewaard model, steeds vlak terwijl het rad draait. Druk op een boek, of draai het rad."],
           valves: ["De buizen", "Vijf glazen buizen, één voor elk bewaard model, die lila gloeien op een zilveren chassis. Druk op een buis om haar te laten gloeien."],
@@ -449,6 +498,7 @@ html body #page-lector section.skh.ihx-has-i3 > .skh-obj:not(#ihx-z){transform:n
     de: { key: "Das Instrument dieses Kopfes w\u00e4hlen", title: "Das Instrument", hint: "Dr\u00fcck eines, um es hierher zu setzen. Es bleibt auf diesem Ger\u00e4t.", now: "jetzt zu sehen", close: "Schlie\u00dfen",
           turret: ["Der Revolver", "F\u00fcnf Kammern um den Stern von Ingenium. Lass ihn drehen; dr\u00fcck eine Kammer."],
           movement: ["Das Uhrwerk", "Ein Zahnrad f\u00fcr jedes Modell, das sich mit der Mischung dreht. Dr\u00fcck ein Zahnrad."],
+          mtGold: "Instrumente in Gold: dr\u00fcck f\u00fcr Silber", mtSilver: "Instrumente in Silber: dr\u00fcck f\u00fcr Gold", inGold: "In Gold", inSilver: "In Silber", finish: "Alle Instrumente in", gold: "Gold", silver: "Silber", ckey: "Diese Karte anpassen", ctitle: "Diese Karte", chint: "Das Instrument in Gold oder Silber: jedes Instrument der App folgt, sodass sie immer zusammenpassen.",
           cloches: ["Kristallgeister", "Fünf violette Steine, einer für jedes behaltene Modell, jeder unter seiner eigenen Glasglocke um eine Säule mit dem Stern von Ingenium. Drück eine Glocke, um sie zu heben."],
           bookwheel: ["Das Bücherrad", "Ein Leserad mit fünf Pulten, ein offenes Buch für jedes behaltene Modell, stets waagerecht, während das Rad sich dreht. Drück ein Buch, oder dreh das Rad."],
           valves: ["Die Röhren", "Fünf Glasröhren, eine für jedes behaltene Modell, die auf einem silbernen Chassis lila glühen. Drück eine Röhre, um sie glühen zu lassen."],
@@ -468,9 +518,9 @@ html body #page-lector section.skh.ihx-has-i3 > .skh-obj:not(#ihx-z){transform:n
           rscroll: ["Das Rollenwerk", "Eine Rolle zwischen zwei vergoldeten Walzen gewickelt, ihr Siegel mit dem Stern von Ingenium, über Emailrädern und dem großen Rad. Drück darauf, um zu sehen, wie weit das Lesen ist."],
           holdTitle: "Der Halter", holdKey: "Den Halter des Diamanten w\u00e4hlen",
           step: "Schritt", of: "von", lectorHint: "Drück das Instrument, um zu sehen, wie weit das Lesen ist. Die Taste in der Ecke bietet andere Instrumente.",
-          starchart: ["Sternkarte", "Eine Sternscheibe, die sich in ihrem Silberring dreht, die R\\u00e4ume der Anleitung ringsum genannt. Dr\\u00fcck den Namen eines Raums; zieh, um den Himmel zu drehen."],
-          globe: ["Himmelsglobus", "Ein Sternglobus in seinen Ringen, die R\\u00e4ume am Horizont genannt. Dr\\u00fcck den Namen eines Raums; zieh, um ihn zu drehen."],
-          watch: ["Uhrwerk", "Ein Uhrwerk, durch seinen Kristallboden gesehen, die R\\u00e4ume ringsum graviert. Dr\\u00fcck den Namen eines Raums, ein Rad oder die Unruh."],
+          starchart: ["Sternkarte", "Eine Sternscheibe, die sich in ihrem Silberring dreht, die R\u00e4ume der Anleitung ringsum genannt. Dr\u00fcck den Namen eines Raums; zieh, um den Himmel zu drehen."],
+          globe: ["Himmelsglobus", "Ein Sternglobus in seinen Ringen, die R\u00e4ume am Horizont genannt. Dr\u00fcck den Namen eines Raums; zieh, um ihn zu drehen."],
+          watch: ["Uhrwerk", "Ein Uhrwerk, durch seinen Kristallboden gesehen, die R\u00e4ume ringsum graviert. Dr\u00fcck den Namen eines Raums, ein Rad oder die Unruh."],
           orrery: ["Planetarium", "Ein Planet f\u00fcr jeden Raum, um den Stern von Ingenium. Dr\u00fcck einen Planeten; zieh, damit sie kreisen."],
           sextant: ["Sextant", "Sein Arm zeigt auf den offenen Raum, mit einem Knopf auf dem Bogen f\u00fcr jeden Raum. Dr\u00fcck einen Knopf oder zieh den Arm."],
           book: ["Reisef\u00fchrer", "Seine Seiten bl\u00e4ttern zum offenen Raum. Dr\u00fcck die rechte Seite f\u00fcr den n\u00e4chsten Raum, die linke f\u00fcr den vorigen."],
@@ -520,16 +570,46 @@ html body #page-lector section.skh.ihx-has-i3 > .skh-obj:not(#ihx-z){transform:n
      homography, H R H^-1), so that at rest the instrument is the picture itself and in motion its wheels, dials and knobs turn as they
      would. Around them: a lean toward the pointer with the layers a little apart (popped-out depth), a slow sway, a sink and a sound on a
      press, a lilac light on what the pointer rests on, a sheen that follows the lean, and the open room lit. */
-  var IMG = null;
-  var IMGWAIT = null;
-  function imgs() {   /* the pictures: given whole (a trial), or in the page's own block, kept beside the page and fetched once (ingFill) */
-    if (IMG) return IMG; if (W.ING_INST_IMG) { IMG = W.ING_INST_IMG; return IMG; }
-    var el = D.getElementById("ing-scene-instruments"); if (!el) return null;
-    var txt = (el.textContent || "").trim(); if (txt.length > 16 && txt.charAt(0) === "{") { try { IMG = JSON.parse(txt); } catch (e) { IMG = null; } return IMG; }
-    if (!IMGWAIT && typeof W.ingFill === "function" && el.getAttribute("data-defer")) {
-      IMGWAIT = W.ingFill("ing-scene-instruments").then(function () { var s2 = (el.textContent || "").trim(); if (s2.charAt(0) === "{") { try { IMG = JSON.parse(s2); } catch (e) {} } if (IMG) makeAll(); }, function () {}); }
+  /* ---------- the metal (9.18, 1 January 2027): every instrument in one gold, or every one in silver ----------
+     Her words: "All of the instruments need to match and have the same gold colour and be changeable from gold to silver on the 3D
+     header card." One choice for every head: kept with the app's choices and on this device; told to the heads drawn live (Adamas's
+     drum, Vocatio's compass, Opes's astrolabe, Fabrica's tree) by the event "ing-metal" and the attribute data-ing-metal. */
+  var MKEEP = "ing-metal";
+  function metal() { var m = null; try { if (W.state && W.state.ingMetal) m = W.state.ingMetal; } catch (e) {} if (!m) { try { m = localStorage.getItem(MKEEP); } catch (e) {} }
+    return m === "silver" ? "silver" : "gold"; }
+  function other(m) { return m === "gold" ? "silver" : "gold"; }
+  function tellMetal(m) { try { D.documentElement.setAttribute("data-ing-metal", m); } catch (e) {} try { W.dispatchEvent(new CustomEvent("ing-metal", { detail: { metal: m } })); } catch (e) {} }
+  function setMetal(m) { m = m === "silver" ? "silver" : "gold"; try { localStorage.setItem(MKEEP, m); } catch (e) {}
+    try { if (W.state) { W.state.ingMetal = m; if (typeof W.saveState === "function") W.saveState(); } } catch (e) {} tellMetal(m); }
+  function checkMetal() { var m = metal(); if (D.documentElement.getAttribute("data-ing-metal") !== m) tellMetal(m); }   /* (the app's choices may come after this script) */
+  try { D.documentElement.setAttribute("data-ing-metal", metal()); } catch (e) {}
+  /* the gold of the same brightness, by Day and by Night (metal.py: measured from the two recipes' spheres) */
+  var GRAMP = {"d":[[0,0,0],[8,6,3],[15,11,6],[23,17,9],[31,22,12],[39,28,15],[46,33,18],[54,39,21],[62,44,23],[69,50,26],[77,55,29],[85,61,32],[92,66,35],[98,70,36],[104,75,38],[111,80,40],[117,84,43],[125,91,47],[136,100,54],[148,111,62],[159,122,72],[166,129,80],[170,133,83],[177,141,91],[185,150,102],[192,158,112],[199,167,124],[208,179,141],[220,195,163],[229,207,179],[233,212,186],[241,225,205],[254,250,241]],"n":[[0,0,0],[13,7,3],[24,13,6],[31,18,9],[38,23,11],[44,28,14],[52,34,17],[63,41,21],[75,51,27],[88,61,34],[96,67,37],[102,71,39],[109,76,42],[119,84,48],[129,93,56],[141,104,66],[153,116,77],[166,129,92],[178,140,105],[182,146,110],[187,153,114],[190,157,116],[191,159,118],[193,160,119],[195,162,121],[196,164,122],[207,178,140],[217,191,160],[228,206,179],[239,222,201],[249,237,221],[254,248,237],[255,255,252]]};
+  function goldOf(r, g, b, nt) { var R = GRAMP[nt ? "n" : "d"], L = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255, x = Math.max(0, Math.min(1, L)) * (R.length - 1), i = Math.min(R.length - 2, Math.floor(x)), f = x - i, A = R[i], B = R[i + 1];
+    return [A[0] + (B[0] - A[0]) * f, A[1] + (B[1] - A[1]) * f, A[2] + (B[2] - A[2]) * f]; }
+  var MCC = {};
+  function mc(s, H) { if (!H || H.mt !== "gold") return s; var k = (H.nt ? "n" : "d") + s; if (MCC[k]) return MCC[k];
+    var m = /rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*(?:,\s*([\d.]+)\s*)?\)/.exec(s); if (!m) return s; var c = goldOf(+m[1], +m[2], +m[3], H.nt);
+    return (MCC[k] = "rgba(" + Math.round(c[0]) + "," + Math.round(c[1]) + "," + Math.round(c[2]) + "," + (m[4] != null ? m[4] : "1") + ")"); }
+  W.IngMetal = { get: metal, set: setMetal, toggle: function () { setMetal(other(metal())); }, goldOf: goldOf };
+  /* the two sets of pictures: given whole (a trial), or in the page's own blocks, kept beside the page and fetched once (ingFill), each only
+     when its metal is chosen; until then, the set already here */
+  var SETS = { gold: null, silver: null }, SWAIT = {}, SBLK = { gold: "ing-scene-instruments", silver: "ing-scene-instruments-silver" };
+  function setOf(m) {
+    if (SETS[m]) return SETS[m]; var given = m === "silver" ? W.ING_INST_IMG_SILVER : W.ING_INST_IMG; if (given) { SETS[m] = given; return given; }
+    var el = D.getElementById(SBLK[m]); if (!el) return null;
+    var txt = (el.textContent || "").trim(); if (txt.length > 16 && txt.charAt(0) === "{") { try { SETS[m] = JSON.parse(txt); } catch (e) { SETS[m] = null; } return SETS[m]; }
+    if (!SWAIT[m] && typeof W.ingFill === "function" && el.getAttribute("data-defer")) {
+      SWAIT[m] = W.ingFill(SBLK[m]).then(function () { var s2 = (el.textContent || "").trim(); if (s2.charAt(0) === "{") { try { SETS[m] = JSON.parse(s2); } catch (e) {} }
+        if (SETS[m] && makeAll()) Object.keys(HEADS).forEach(function (pg) { var H = HEADS[pg], was = H.mt; build(H); if (H.mt !== was) fadeIn(H); wake(H); }); }, function () {}); }
     return null; }
-  function lookOf(id, nt) { var a = imgs() && imgs()[id]; return a ? (a[nt ? "night" : "day"] || a.day || null) : null; }
+  function setNow() { var m = metal(); if (setOf(m)) return m; return SETS[other(m)] ? other(m) : m; }
+  function imgs() { return SETS[setNow()] || null; }
+  function lookOf(id, nt) { var S = imgs(), a = S && S[id]; return a ? (a[nt ? "night" : "day"] || a.day || null) : null; }
+  /* the descriptions that name a metal, in the metal chosen */
+  var TM = {"en":{"gold":{"valves":"Five glass valves, one for each model kept, glowing lilac on a gilt chassis. Press a valve to light it.","forks":"Two gilt forks a fifth apart on a sounding box, one for each model joined. Press a fork, or the mallet.","drum":"The gilt drum with the compass's orrery open in its seat and Ingenium's engine at its heart. Each part answers a press.","hcradle":"A horizon ring in gold and violet enamel on four half meridians, over a round base with Ingenium's star engraved at its heart. The diamond floats above it.","starchart":"A star wheel turning in its gilt ring, the Guide's rooms named round the rim. Press a room's name; drag to turn the sky."},"silver":{"lens":"A crystal lens in a silver rim on a jointed arm, over an open manuscript on a silver stand. Press it to see where the reading stands.","lectern":"A turned silver stand on three scrolled feet, an open book on its desk under a crest with Ingenium's star, an oil lamp at its side. Press it to see where the reading stands.","quill":"A cut-crystal well of violet ink in a beaded silver stand, a white quill in it, a silver pen and a sealed letter beside it. Press it to see where the reading stands.","cipher":"A fixed ring of engraved capitals, an enamel ring of letters within it and a silver index with its stone, as on Alberti's wheel of 1467. Press it to see where the reading stands.","binding":"A codex in a jewelled silver cover: enamel plaques, cabochons, Ingenium's star in a medallion and two clasps. Press it to see where the reading stands.","rdial":"Five leaves of vellum fanned round Ingenium's star like the petals of a rose, each in a silver frame with a jewel at its tip. Press it to see where the reading stands.","rscroll":"A scroll wound between two silver rollers, its seal pressed with Ingenium's star, over enamel wheels and the great wheel. Press it to see where the reading stands."}},"fr":{"gold":{"valves":"Cinq lampes de verre, une pour chaque mod\u00e8le gard\u00e9, qui luisent lilas sur un ch\u00e2ssis dor\u00e9. Appuyez sur une lampe pour l\u2019allumer.","forks":"Deux diapasons dor\u00e9s \u00e0 la quinte sur une caisse de r\u00e9sonance, un pour chaque mod\u00e8le r\u00e9uni. Appuyez sur un diapason, ou sur le maillet.","drum":"Le tambour dor\u00e9, le plan\u00e9taire de la boussole ouvert dans son si\u00e8ge et le moteur d\u2019Ingenium en son c\u0153ur. Chaque partie r\u00e9pond \u00e0 une pression.","hcradle":"Un anneau d\u2019horizon en or et \u00e9mail violet sur quatre demi-m\u00e9ridiens, au-dessus d\u2019un socle rond o\u00f9 l\u2019\u00e9toile d\u2019Ingenium est grav\u00e9e. Le diamant flotte au-dessus.","starchart":"Une roue d\u2019\u00e9toiles tournant dans son anneau dor\u00e9, les salles du Guide nomm\u00e9es tout autour. Appuyez sur le nom d\u2019une salle\u00a0; faites tourner le ciel."},"silver":{"lens":"Une lentille de cristal dans un cercle d\u2019argent sur un bras articul\u00e9, au-dessus d\u2019un manuscrit ouvert sur un support d\u2019argent. Appuyez dessus pour savoir o\u00f9 en est la lecture.","lectern":"Un f\u00fbt d\u2019argent tourn\u00e9 sur trois pieds en volute, un livre ouvert sur son pupitre sous un cimier \u00e0 l\u2019\u00e9toile d\u2019Ingenium, une lampe \u00e0 huile \u00e0 son c\u00f4t\u00e9. Appuyez dessus pour savoir o\u00f9 en est la lecture.","quill":"Un encrier de cristal taill\u00e9 plein d\u2019encre violette dans un support d\u2019argent perl\u00e9, une plume blanche dedans, un stylo d\u2019argent et une lettre scell\u00e9e \u00e0 c\u00f4t\u00e9. Appuyez dessus pour savoir o\u00f9 en est la lecture.","cipher":"Un anneau fixe de capitales grav\u00e9es, un anneau d\u2019\u00e9mail \u00e0 lettres \u00e0 l\u2019int\u00e9rieur et un index d\u2019argent avec sa pierre, comme sur la roue d\u2019Alberti de 1467. Appuyez dessus pour savoir o\u00f9 en est la lecture.","binding":"Un codex dans une couverture d\u2019argent orn\u00e9e de pierres : plaques d\u2019\u00e9mail, cabochons, l\u2019\u00e9toile d\u2019Ingenium dans un m\u00e9daillon et deux fermoirs. Appuyez dessus pour savoir o\u00f9 en est la lecture.","rdial":"Cinq feuilles de v\u00e9lin en \u00e9ventail autour de l\u2019\u00e9toile d\u2019Ingenium comme les p\u00e9tales d\u2019une rose, chacune dans un cadre d\u2019argent avec une pierre \u00e0 sa pointe. Appuyez dessus pour savoir o\u00f9 en est la lecture.","rscroll":"Un parchemin enroul\u00e9 entre deux cylindres d\u2019argent, son sceau frapp\u00e9 de l\u2019\u00e9toile d\u2019Ingenium, au-dessus de roues d\u2019\u00e9mail et de la grande roue. Appuyez dessus pour savoir o\u00f9 en est la lecture."}},"ht":{"gold":{"valves":"Senk lanp v\u00e8, youn pou chak mod\u00e8l ou kenbe, ki klere lila sou yon chasi dore. Peze yon lanp pou limen l.","forks":"De dyapazon dore a yon kent sou yon b\u00f2t rezonans, youn pou chak mod\u00e8l ki mete ansanm. Peze yon dyapazon, oswa may\u00e8t la.","drum":"Tanbou dore a, planetary\u00f2m bous\u00f2l la louvri nan sy\u00e8j li ak mot\u00e8 Ingenium nan k\u00e8 l. Chak pati reponn yon peze.","hcradle":"Yon bag orizon an l\u00f2 ak emay vyol\u00e8t sou kat demi meridyen, anl\u00e8 yon baz won ak zetwal Ingenium grave nan k\u00e8 l. Dyaman an flote anl\u00e8 l.","starchart":"Yon wou zetwal k ap vire nan bag dore li, sal Gid la ekri tout otou. Peze non yon sal; rale pou f\u00e8 syel la vire."},"silver":{"lens":"Yon lantiy kristal nan yon s\u00e8k ajan sou yon bra ki pliye, anl\u00e8 yon maniskri louvri sou yon sip\u00f2 ajan. Peze l pou w konnen kote lekti a rive.","lectern":"Yon pye ajan tounen sou twa pye an volit, yon liv louvri sou pipit li anba yon kr\u00e8s ak zetwal Ingenium, yon lanp lwil b\u00f2 kote l. Peze l pou w konnen kote lekti a rive.","quill":"Yon lankriye kristal taye plen lank vyol\u00e8t nan yon sip\u00f2 ajan ak ti p\u00e8l, yon plim blan ladan l, yon plim ajan ak yon l\u00e8t sele b\u00f2 kote l. Peze l pou w konnen kote lekti a rive.","cipher":"Yon bag fiks ak gwo l\u00e8t grave, yon bag emay ak l\u00e8t anndan l ak yon endis ajan ak w\u00f2ch li, tankou sou wou Alberti a nan 1467. Peze l pou w konnen kote lekti a rive.","binding":"Yon liv nan yon kouv\u00e8ti ajan ak bijou: plak emay, kabochon, zetwal Ingenium nan yon medayon ak de agraf. Peze l pou w konnen kote lekti a rive.","rdial":"Senk f\u00e8y velen louvri an evantay alantou zetwal Ingenium tankou petal yon w\u00f2z, chak nan yon ankadreman ajan ak yon bijou nan pwent li. Peze l pou w konnen kote lekti a rive.","rscroll":"Yon woulo papye ant de silenn ajan, sele l make ak zetwal Ingenium, anl\u00e8 wou emay ak gwo wou a. Peze l pou w konnen kote lekti a rive."}},"es":{"gold":{"valves":"Cinco v\u00e1lvulas de vidrio, una por cada modelo guardado, que brillan lila sobre un chasis dorado. Pulsa una v\u00e1lvula para encenderla.","forks":"Dos diapasones dorados a una quinta sobre una caja de resonancia, uno por cada modelo unido. Pulsa un diapas\u00f3n, o el mazo.","drum":"El tambor dorado con el planetario de la br\u00fajula abierto en su asiento y el motor de Ingenium en su centro. Cada parte responde a una pulsaci\u00f3n.","hcradle":"Un anillo de horizonte en oro y esmalte violeta sobre cuatro medios meridianos, sobre una base redonda con la estrella de Ingenium grabada en su centro. El diamante flota encima.","starchart":"Una rueda de estrellas que gira en su anillo dorado, con las salas de la Gu\u00eda nombradas alrededor. Pulsa el nombre de una sala; arrastra para girar el cielo."},"silver":{"lens":"Una lente de cristal en un aro de plata sobre un brazo articulado, encima de un manuscrito abierto en un soporte de plata. P\u00falsala para saber en qu\u00e9 punto est\u00e1 la lectura.","lectern":"Un pie de plata torneado sobre tres patas en voluta, un libro abierto en su pupitre bajo una cresta con la estrella de Ingenium y una l\u00e1mpara de aceite a su lado. P\u00falsalo para saber en qu\u00e9 punto est\u00e1 la lectura.","quill":"Un tintero de cristal tallado con tinta violeta en un soporte de plata con perlas, una pluma blanca dentro, una pluma de plata y una carta sellada al lado. P\u00falsalo para saber en qu\u00e9 punto est\u00e1 la lectura.","cipher":"Un anillo fijo de may\u00fasculas grabadas, un anillo de esmalte con letras dentro y un \u00edndice de plata con su piedra, como en la rueda de Alberti de 1467. P\u00falsalo para saber en qu\u00e9 punto est\u00e1 la lectura.","binding":"Un c\u00f3dice en una cubierta de plata con joyas: placas de esmalte, cabujones, la estrella de Ingenium en un medall\u00f3n y dos broches. P\u00falsala para saber en qu\u00e9 punto est\u00e1 la lectura.","rdial":"Cinco hojas de vitela en abanico alrededor de la estrella de Ingenium como los p\u00e9talos de una rosa, cada una en un marco de plata con una joya en la punta. P\u00falsalo para saber en qu\u00e9 punto est\u00e1 la lectura.","rscroll":"Un rollo enrollado entre dos rodillos de plata, su sello con la estrella de Ingenium, sobre ruedas de esmalte y la gran rueda. P\u00falsalo para saber en qu\u00e9 punto est\u00e1 la lectura."}},"pt":{"gold":{"valves":"Cinco v\u00e1lvulas de vidro, uma para cada modelo guardado, que brilham lil\u00e1s num chassi dourado. Toque numa v\u00e1lvula para acend\u00ea-la.","forks":"Dois diapas\u00f5es dourados a uma quinta numa caixa de resson\u00e2ncia, um para cada modelo unido. Toque num diapas\u00e3o, ou no martelo.","drum":"O tambor dourado com o planet\u00e1rio da b\u00fassola aberto no seu assento e o motor do Ingenium no centro. Cada parte responde a um toque.","hcradle":"Um anel de horizonte em ouro e esmalte violeta sobre quatro meios meridianos, sobre uma base redonda com a estrela do Ingenium gravada no centro. O diamante flutua acima.","starchart":"Uma roda de estrelas girando em seu anel dourado, com as salas do Guia nomeadas ao redor. Toque no nome de uma sala; arraste para girar o c\u00e9u."},"silver":{"lens":"Uma lente de cristal num aro de prata sobre um bra\u00e7o articulado, por cima de um manuscrito aberto num suporte de prata. Toque nela para saber em que ponto est\u00e1 a leitura.","lectern":"Um p\u00e9 de prata torneado sobre tr\u00eas p\u00e9s em voluta, um livro aberto na estante sob um bras\u00e3o com a estrela do Ingenium e uma lamparina de azeite ao lado. Toque nela para saber em que ponto est\u00e1 a leitura.","quill":"Um tinteiro de cristal lapidado com tinta violeta num suporte de prata com p\u00e9rolas, uma pena branca dentro, uma caneta de prata e uma carta selada ao lado. Toque nele para saber em que ponto est\u00e1 a leitura.","cipher":"Um anel fixo de mai\u00fasculas gravadas, um anel de esmalte com letras por dentro e um \u00edndice de prata com a sua pedra, como na roda de Alberti de 1467. Toque nele para saber em que ponto est\u00e1 a leitura.","binding":"Um c\u00f3dice numa capa de prata com joias: placas de esmalte, cabuch\u00f5es, a estrela do Ingenium num medalh\u00e3o e dois fechos. Toque nela para saber em que ponto est\u00e1 a leitura.","rdial":"Cinco folhas de velino em leque \u00e0 volta da estrela do Ingenium como as p\u00e9talas de uma rosa, cada uma numa moldura de prata com uma joia na ponta. Toque nele para saber em que ponto est\u00e1 a leitura.","rscroll":"Um rolo enrolado entre dois cilindros de prata, o seu selo com a estrela do Ingenium, sobre rodas de esmalte e a grande roda. Toque nele para saber em que ponto est\u00e1 a leitura."}},"it":{"gold":{"valves":"Cinque valvole di vetro, una per ogni modello tenuto, che brillano lilla su un telaio dorato. Premi una valvola per accenderla.","forks":"Due diapason dorati a una quinta su una cassa armonica, uno per ogni modello unito. Premi un diapason, o il martelletto.","drum":"Il tamburo dorato con il planetario della bussola aperto nella sua sede e il motore di Ingenium al centro. Ogni parte risponde a una pressione.","hcradle":"Un anello d\u2019orizzonte in oro e smalto viola su quattro mezzi meridiani, sopra una base rotonda con la stella di Ingenium incisa al centro. Il diamante fluttua sopra.","starchart":"Una ruota di stelle che gira nel suo anello dorato, con le sale della Guida nominate attorno. Premi il nome di una sala; trascina per girare il cielo."},"silver":{"lens":"Una lente di cristallo in una cornice d\u2019argento su un braccio snodato, sopra un manoscritto aperto su un supporto d\u2019argento. Premila per sapere a che punto \u00e8 la lettura.","lectern":"Un fusto d\u2019argento tornito su tre piedi a voluta, un libro aperto sul leggio sotto un cimiero con la stella di Ingenium e una lucerna a olio accanto. Premilo per sapere a che punto \u00e8 la lettura.","quill":"Un calamaio di cristallo molato con inchiostro viola in un supporto d\u2019argento perlinato, una penna d\u2019oca bianca dentro, una penna d\u2019argento e una lettera sigillata accanto. Premilo per sapere a che punto \u00e8 la lettura.","cipher":"Un anello fisso di maiuscole incise, un anello di smalto con lettere al suo interno e un indice d\u2019argento con la sua pietra, come nella ruota di Alberti del 1467. Premilo per sapere a che punto \u00e8 la lettura.","binding":"Un codice in una coperta d\u2019argento con gemme: placche di smalto, cabochon, la stella di Ingenium in un medaglione e due fermagli. Premila per sapere a che punto \u00e8 la lettura.","rdial":"Cinque fogli di pergamena a ventaglio attorno alla stella di Ingenium come i petali di una rosa, ciascuno in una cornice d\u2019argento con una gemma in punta. Premilo per sapere a che punto \u00e8 la lettura.","rscroll":"Un rotolo avvolto tra due rulli d\u2019argento, il suo sigillo con la stella di Ingenium, sopra ruote di smalto e la ruota grande. Premilo per sapere a che punto \u00e8 la lettura."}},"nl":{"gold":{"valves":"Vijf glazen buizen, \u00e9\u00e9n voor elk bewaard model, die lila gloeien op een verguld chassis. Druk op een buis om haar te laten gloeien.","forks":"Twee vergulde stemvorken een kwint uit elkaar op een klankkast, \u00e9\u00e9n voor elk samengevoegd model. Druk op een stemvork, of op de hamer.","drum":"De vergulde trommel met het planetarium van het kompas open in zijn zitting en de motor van Ingenium in het hart. Elk deel antwoordt op een druk.","hcradle":"Een horizonring in goud en violet email op vier halve meridianen, boven een ronde voet met de ster van Ingenium in het hart gegraveerd. De diamant zweeft erboven.","starchart":"Een sterrenschijf die draait in zijn vergulde ring, met de zalen van de Gids rondom genoemd. Druk op de naam van een zaal; sleep om de hemel te draaien."},"silver":{"lens":"Een kristallen lens in een zilveren rand aan een scharnierende arm, boven een open handschrift op een zilveren standaard. Druk erop om te zien hoe ver het lezen is.","lectern":"Een gedraaide zilveren standaard op drie krulpoten, een open boek op het pult onder een kam met de ster van Ingenium, een olielampje ernaast. Druk erop om te zien hoe ver het lezen is.","quill":"Een inktpot van geslepen kristal met violette inkt in een zilveren standaard met parelrand, een witte veer erin, een zilveren pen en een verzegelde brief ernaast. Druk erop om te zien hoe ver het lezen is.","cipher":"Een vaste ring van gegraveerde hoofdletters, een emaillen ring met letters erbinnen en een zilveren wijzer met zijn steen, zoals op het wiel van Alberti uit 1467. Druk erop om te zien hoe ver het lezen is.","binding":"Een codex in een zilveren band met edelstenen: emaillen platen, cabochons, de ster van Ingenium in een medaillon en twee sloten. Druk erop om te zien hoe ver het lezen is.","rdial":"Vijf bladen perkament als een waaier rond de ster van Ingenium, zoals de bloembladen van een roos, elk in een zilveren lijst met een steen aan de punt. Druk erop om te zien hoe ver het lezen is.","rscroll":"Een rol gewonden tussen twee zilveren rollen, het zegel met de ster van Ingenium, boven emaillen raderen en het grote rad. Druk erop om te zien hoe ver het lezen is."}},"de":{"gold":{"valves":"F\u00fcnf Glasr\u00f6hren, eine f\u00fcr jedes behaltene Modell, die auf einem vergoldeten Chassis lila gl\u00fchen. Dr\u00fcck eine R\u00f6hre, um sie gl\u00fchen zu lassen.","forks":"Zwei vergoldete Stimmgabeln eine Quinte auseinander auf einem Resonanzkasten, eine f\u00fcr jedes vereinte Modell. Dr\u00fcck eine Gabel, oder den Schl\u00e4gel.","drum":"Die vergoldete Trommel mit dem Planetarium des Kompasses offen in ihrem Sitz und dem Motor von Ingenium im Herzen. Jeder Teil antwortet auf einen Druck.","hcradle":"Ein Horizontring in Gold und violettem Email auf vier halben Meridianen, \u00fcber einem runden Sockel mit dem Stern von Ingenium in der Mitte graviert. Der Diamant schwebt dar\u00fcber.","starchart":"Eine Sternscheibe, die sich in ihrem Goldring dreht, die R\u00e4ume der Anleitung ringsum genannt. Dr\u00fcck den Namen eines Raums; zieh, um den Himmel zu drehen."},"silver":{"lens":"Eine Kristalllinse in einer silbernen Fassung an einem Gelenkarm, \u00fcber einer offenen Handschrift auf einem silbernen St\u00e4nder. Dr\u00fcck darauf, um zu sehen, wie weit das Lesen ist.","lectern":"Ein gedrechselter silberner St\u00e4nder auf drei Volutenf\u00fc\u00dfen, ein offenes Buch auf seinem Pult unter einem Aufsatz mit dem Stern von Ingenium, eine \u00d6llampe daneben. Dr\u00fcck darauf, um zu sehen, wie weit das Lesen ist.","quill":"Ein Tintenfass aus geschliffenem Kristall mit violetter Tinte in einem silbernen St\u00e4nder mit Perlrand, eine wei\u00dfe Feder darin, daneben ein silberner Stift und ein versiegelter Brief. Dr\u00fcck darauf, um zu sehen, wie weit das Lesen ist.","cipher":"Ein fester Ring aus gravierten Gro\u00dfbuchstaben, darin ein Emailring mit Buchstaben und ein silberner Zeiger mit seinem Stein, wie auf Albertis Scheibe von 1467. Dr\u00fcck darauf, um zu sehen, wie weit das Lesen ist.","binding":"Ein Kodex in einem silbernen Einband mit Edelsteinen: Emailplatten, Cabochons, der Stern von Ingenium in einem Medaillon und zwei Schlie\u00dfen. Dr\u00fcck darauf, um zu sehen, wie weit das Lesen ist.","rdial":"F\u00fcnf Bl\u00e4tter Pergament f\u00e4cherf\u00f6rmig um den Stern von Ingenium wie die Bl\u00fctenbl\u00e4tter einer Rose, jedes in einem silbernen Rahmen mit einem Stein an der Spitze. Dr\u00fcck darauf, um zu sehen, wie weit das Lesen ist.","rscroll":"Eine Rolle zwischen zwei silbernen Walzen gewickelt, ihr Siegel mit dem Stern von Ingenium, \u00fcber Emailr\u00e4dern und dem gro\u00dfen Rad. Dr\u00fcck darauf, um zu sehen, wie weit das Lesen ist."}}};
+  function tw(id) { var w = t(id), L = TM[lang()] || TM.en, m = metal(), alt = L && L[m] && L[m][id]; return alt ? [w[0], alt] : w; }
+  function fadeIn(H) { if (!H || !H.stage || still()) return; H.stage.classList.remove("ihx-mt-in"); void H.stage.offsetWidth; H.stage.classList.add("ihx-mt-in"); }
   function cross(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
   function norm(a) { var l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; }
   function pr(P, p) { var w = P[2][0] * p[0] + P[2][1] * p[1] + P[2][2] * p[2] + P[2][3];
@@ -584,8 +664,8 @@ html body #page-lector section.skh.ihx-has-i3 > .skh-obj:not(#ihx-z){transform:n
     for (var i = H.L.length - 1; i >= 0; i--) { var Ly = H.L[i]; if (!Ly.idm) continue; var q = Ly.idm.info[H.A.parts.indexOf(part) + 1]; if (q) return { Ly: Ly, q: q }; } return null; }
   function sayRoom2(ctx, i) { var n = roomNames(ctx.pg); ctx.say(t("room") + " " + (i + 1) + " \u00b7 " + (n[i] || "")); }
   function build(H) {
-    var id = chosen(H.pg), nt = night(); if (H.inst && H.id === id && H.nt === nt) return;
-    H.id = id; H.nt = nt; var A = lookOf(id, nt); H.A = A; H.ready = false; H.inst = null; var gen = (H.gen = (H.gen || 0) + 1);
+    var id = chosen(H.pg), nt = night(), mt = setNow(); if (H.inst && H.id === id && H.nt === nt && H.mt === mt) return;
+    H.id = id; H.nt = nt; H.mt = mt; var A = lookOf(id, nt); H.A = A; H.ready = false; H.inst = null; var gen = (H.gen = (H.gen || 0) + 1);
     H.lampIm = H.lampEl = H.fxEl = null; H.lampOn = H.lampFlick = null;   /* (nothing of the instrument shown before: its lamps, its paint) */
     H.stage.textContent = ""; H.box.setAttribute("data-instrument", id); paintPicker(H);
     var ctx = { pg: H.pg, night: nt, say: function (s) { H.say.textContent = s || ""; H.box.classList.add("is-saying"); clearTimeout(H.sayT); H.sayT = setTimeout(function () { H.box.classList.remove("is-saying"); }, 4200); } };
@@ -678,7 +758,7 @@ html body #page-lector section.skh.ihx-has-i3 > .skh-obj:not(#ihx-z){transform:n
     Ly.orbits.forEach(function (o) { var c = orbPt(o), p = pr(P, c), p0 = pr(P, o.centre), q0 = pr(P, o.axis_point);
       if (Ly.upright) { place(H, o.el, T3(p[0] - p0[0], p[1] - p0[1]), o.box, Ly.depth + 0.4, null); return; }   /* (the bookwheel's books: before the wheel, as rendered) */
       var s0 = ap3(H.F, q0[0], q0[1]), s1 = ap3(H.F, p[0], p[1]), gr = g.createLinearGradient(s0[0], s0[1], s1[0], s1[1]);
-      gr.addColorStop(0, H.nt ? "rgba(150,146,170,.9)" : "rgba(236,234,244,.95)"); gr.addColorStop(1, H.nt ? "rgba(96,92,114,.9)" : "rgba(176,172,190,.95)");
+      gr.addColorStop(0, mc(H.nt ? "rgba(150,146,170,.9)" : "rgba(236,234,244,.95)", H)); gr.addColorStop(1, mc(H.nt ? "rgba(96,92,114,.9)" : "rgba(176,172,190,.95)", H));
       g.strokeStyle = gr; g.lineWidth = Math.max(1, 0.014 * 380 * H.k * 1.0); g.lineCap = "round"; g.beginPath(); g.moveTo(s0[0], s0[1]); g.lineTo(s1[0], s1[1]); g.stroke();
       place(H, o.el, T3(p[0] - p0[0], p[1] - p0[1]), o.box, 0.3, null); o.el.style.zIndex = p[2] < sunW ? "6" : "3"; });
   }
@@ -692,11 +772,11 @@ html body #page-lector section.skh.ihx-has-i3 > .skh-obj:not(#ihx-z){transform:n
     function face(p) { var R = Math.hypot(p[0] - ce[0], p[1] - ce[1], p[2] - ce[2]) || 1, f = pr(P, p)[2]; return (cw - f) / R; }   /* >0: on the near side */
     g.lineCap = "round"; g.lineJoin = "round";
     Ly.lines.forEach(function (L0) { var pts = L0.map(rot); for (var i = 0; i + 1 < pts.length; i++) { var f = Math.min(face(pts[i]), face(pts[i + 1])); if (f <= 0.02) continue; var p1 = pr(P, pts[i]), p2 = pr(P, pts[i + 1]);
-      g.globalAlpha = Math.min(1, f / 0.25); g.strokeStyle = H.nt ? "rgba(178,172,200,1)" : "rgba(244,243,250,1)"; g.lineWidth = 2.2; g.beginPath(); g.moveTo(p1[0], p1[1]); g.lineTo(p2[0], p2[1]); g.stroke(); } });
+      g.globalAlpha = Math.min(1, f / 0.25); g.strokeStyle = mc(H.nt ? "rgba(178,172,200,1)" : "rgba(244,243,250,1)", H); g.lineWidth = 2.2; g.beginPath(); g.moveTo(p1[0], p1[1]); g.lineTo(p2[0], p2[1]); g.stroke(); } });
     Ly.stars.forEach(function (s) { var p = rot(s), f = face(p); if (f <= 0.02) return; var q = pr(P, p), r = Math.max(1.4, s[3] * 380 * 1.1); g.globalAlpha = Math.min(1, f / 0.25);
       var gr = g.createRadialGradient(q[0] - r * 0.3, q[1] - r * 0.3, 0, q[0], q[1], r * (H.nt && s[4] ? 2.4 : 1));
       if (H.nt && s[4]) { gr.addColorStop(0, "rgba(246,240,255,1)"); gr.addColorStop(0.35, "rgba(200,176,255,.9)"); gr.addColorStop(1, "rgba(150,110,255,0)"); }
-      else { gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(0.6, H.nt ? "rgba(150,146,170,1)" : "rgba(214,211,226,1)"); gr.addColorStop(1, H.nt ? "rgba(70,66,86,.9)" : "rgba(128,124,146,.95)"); }
+      else { gr.addColorStop(0, mc("rgba(255,255,255,1)", H)); gr.addColorStop(0.6, mc(H.nt ? "rgba(150,146,170,1)" : "rgba(214,211,226,1)", H)); gr.addColorStop(1, mc(H.nt ? "rgba(70,66,86,.9)" : "rgba(128,124,146,.95)", H)); }
       g.fillStyle = gr; g.beginPath(); g.arc(q[0], q[1], r * (H.nt && s[4] ? 2.4 : 1), 0, 6.2832); g.fill(); });
     g.globalAlpha = 1;
   }
@@ -1018,7 +1098,7 @@ html body #page-lector section.skh.ihx-has-i3 > .skh-obj:not(#ihx-z){transform:n
     if (well) well.insertBefore(key, well.firstChild); else { corner = mk("div", "ihx-ic-corner"); well = mk("div", "ihx-ic-well"); well.appendChild(key); corner.appendChild(well); H.head.appendChild(corner); }
     H.head.appendChild(panel); H.key = key; H.panel = panel;
     /* 3.87: the key joins the city's own in the corner's well whenever that well comes after it (the city is drawn once its pictures are in) */
-    function adopt() { var w = H.head.querySelector(".ihx-cv-corner .ihx-cv-well"); if (w && key.parentNode !== w) { var oc = key.closest(".ihx-ic-corner"); w.insertBefore(key, w.firstChild); if (oc) oc.remove(); } }
+    function adopt() { var w = H.head.querySelector(".ihx-cv-corner .ihx-cv-well"); if (w && key.parentNode !== w) { var oc = key.closest(".ihx-ic-corner"); w.insertBefore(key, w.firstChild); if (H.mkey) w.insertBefore(H.mkey, key.nextSibling); if (oc) oc.remove(); } }
     try { new MutationObserver(adopt).observe(H.head, { childList: true }); } catch (e) {} adopt();
     key.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); open(H, panel.hidden); });
     D.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { open(H, false); key.focus(); } });
@@ -1031,14 +1111,63 @@ html body #page-lector section.skh.ihx-has-i3 > .skh-obj:not(#ihx-z){transform:n
       H.panel.classList.remove("ihx-ic-unfold"); void H.panel.offsetWidth; H.panel.classList.add("ihx-ic-unfold"); var f = H.panel.querySelector("button.is-now") || H.panel.querySelector("button"); if (f) setTimeout(function () { f.focus(); }, 30); }
   }
   function paintPicker(H) {
-    if (!H.panel) return; var key = lang() + "|" + chosen(H.pg); var kw = PAGES[H.pg].kind === "holder" ? "holdKey" : "key"; H.key.setAttribute("aria-label", t(kw)); H.key.title = t(kw);
+    if (!H.panel) return; var key = lang() + "|" + chosen(H.pg) + "|" + metal(); var kw = PAGES[H.pg].kind === "holder" ? "holdKey" : "key"; H.key.setAttribute("aria-label", t(kw)); H.key.title = t(kw);
     if (H.panel.__k === key) return; H.panel.__k = key; H.panel.innerHTML = ""; H.panel.setAttribute("aria-label", t(kw));
     H.panel.appendChild(mk("div", "ihx-ic-title", t(PAGES[H.pg].kind === "holder" ? "holdTitle" : "title"))); H.panel.appendChild(mk("div", "ihx-ic-hint", t("hint")));
+    H.panel.appendChild(metalRow());
     var list = mk("div", "ihx-ic-list"); H.panel.appendChild(list);
-    PAGES[H.pg].list.forEach(function (id) { var w = t(id), b = mk("button", "ihx-ic-opt" + (id === chosen(H.pg) ? " is-now" : "")); b.type = "button";
+    PAGES[H.pg].list.forEach(function (id) { var w = tw(id), b = mk("button", "ihx-ic-opt" + (id === chosen(H.pg) ? " is-now" : "")); b.type = "button";
       b.appendChild(mk("b", null, w[0])); b.appendChild(mk("span", null, w[1])); if (id === chosen(H.pg)) { b.setAttribute("aria-current", "true"); b.appendChild(mk("em", null, t("now"))); }
       b.addEventListener("click", function () { choose(H.pg, id); build(H); H.panel.__k = ""; paintPicker(H); wake(H); snd(); }); list.appendChild(b); });
   }
+
+  /* ---------- the metal's key: a small coin, gold or silver as the instruments are; a press turns every instrument to the other metal ---------- */
+  var MKEYS = [];
+  function paintMetalKey(b) { var m = metal(), w = t(m === "gold" ? "mtGold" : "mtSilver"); if (b.getAttribute("data-metal") !== m) b.setAttribute("data-metal", m);
+    if (b.getAttribute("aria-label") !== w) { b.setAttribute("aria-label", w); b.title = w; } }
+  function metalKey(well, H) { var b = mk("button", "ihx-mt-ck"), c = mk("span", "ihx-mt-coin"); b.type = "button"; c.setAttribute("aria-hidden", "true"); b.appendChild(c); well.appendChild(b); paintMetalKey(b); MKEYS.push(b);
+    b.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); var m = other(metal()); c.classList.remove("ihx-mt-flip"); void c.offsetWidth; c.classList.add("ihx-mt-flip"); snd(); setMetal(m);
+      if (H && H.ctx) H.ctx.say(t(m === "gold" ? "inGold" : "inSilver")); });
+    return b; }
+  /* the heads whose instrument is drawn live, not by this engine: the key alone in a corner of its own */
+  var MCORN = [["career", "section.skh"], ["instrumenta", "section.skh.oa-head"], ["fabrica", "section.skh"]];
+  /* 9.18: the row of the metal, the same in every panel; a press turns every instrument of the app */
+  function metalRow() { var row = mk("div", "ihx-ic-metal"); row.setAttribute("role", "group"); row.setAttribute("aria-label", t("finish")); row.appendChild(mk("b", null, t("finish")));
+    ["gold", "silver"].forEach(function (m) { var on = metal() === m, b = mk("button", "ihx-ic-mt ihx-ic-mt-" + m + (on ? " is-now" : ""), t(m)); b.type = "button"; b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.addEventListener("click", function (e) { e.stopPropagation(); if (metal() !== m) { snd(); setMetal(m); } }); row.appendChild(b); });
+    return row; }
+  /* the heads whose instrument is drawn live, not by this engine (and Vesta's): the same round key and panel as every head's; a page may add
+     its own choices to the panel (window.IngHeadOpts[page] = { list(), chosen(), choose(id), title(), hint() }) */
+  MCORN.push(["focus", "section.skh"]);
+  var CPANELS = [];
+  function copen(C, v) { C.panel.hidden = !v; C.key.setAttribute("aria-expanded", v ? "true" : "false"); C.key.classList.toggle("is-on", !!v);
+    if (v) { var c = C.key.getBoundingClientRect(), P = C.head.getBoundingClientRect(); C.panel.style.top = Math.round(c.bottom - P.top + 8) + "px"; C.panel.__k = ""; paintCustom(C);
+      C.panel.classList.remove("ihx-ic-unfold"); void C.panel.offsetWidth; C.panel.classList.add("ihx-ic-unfold"); var f = C.panel.querySelector("button.is-now") || C.panel.querySelector("button"); if (f) setTimeout(function () { f.focus(); }, 30); } }
+  function paintCustom(C) { var O = (W.IngHeadOpts || {})[C.pg], k = lang() + "|" + metal() + "|" + (O && O.chosen ? O.chosen() : "") + "|" + (O && O.extraKey ? O.extraKey() : ""); C.key.setAttribute("aria-label", t("ckey")); C.key.title = t("ckey");
+    if (C.panel.__k === k) return; C.panel.__k = k; C.panel.innerHTML = ""; C.panel.setAttribute("aria-label", t("ckey"));
+    C.panel.appendChild(mk("div", "ihx-ic-title", O && O.title ? O.title() : t("ctitle"))); C.panel.appendChild(mk("div", "ihx-ic-hint", O && O.hint ? O.hint() : t("chint")));
+    C.panel.appendChild(metalRow());
+    if (O && O.list) { var list = mk("div", "ihx-ic-list"); C.panel.appendChild(list);
+      O.list().forEach(function (it) { var now = it.id === O.chosen(), b = mk("button", "ihx-ic-opt" + (now ? " is-now" : "")); b.type = "button";
+        b.appendChild(mk("b", null, it.name)); b.appendChild(mk("span", null, it.desc)); if (now) { b.setAttribute("aria-current", "true"); b.appendChild(mk("em", null, t("now"))); }
+        b.addEventListener("click", function (e) { e.stopPropagation(); if (it.id !== O.chosen()) { O.choose(it.id); snd(); } C.panel.__k = ""; paintCustom(C); }); list.appendChild(b); }); }
+    /* 9.18: a page's own row under its choices (Vesta's hourglass: its sand, purple or natural) */
+    if (O && O.extra) { try { var ex = O.extra(function () { snd(); C.panel.__k = ""; paintCustom(C); }); if (ex) C.panel.appendChild(ex); } catch (e) {} } }
+  function customCorner(x) { var page = D.getElementById("page-" + x[0]), head = page && page.querySelector(x[1]); if (!head || head.querySelector(":scope > .ihx-cu-corner")) return;
+    var corner = mk("div", "ihx-ic-corner ihx-mt-corner ihx-cu-corner ihx-mt-at-" + x[0]), well = mk("div", "ihx-ic-well"), key = mk("button", "ihx-ic-ck ihx-cu-ck"), panel = mk("div", "ihx-ic-panel ihx-cu-panel");
+    key.type = "button"; key.innerHTML = GLYPH; key.setAttribute("aria-expanded", "false"); key.setAttribute("aria-haspopup", "true"); panel.hidden = true; panel.setAttribute("role", "dialog");
+    well.appendChild(key); corner.appendChild(well); head.appendChild(corner); head.appendChild(panel);
+    var C = { pg: x[0], head: head, key: key, panel: panel }; CPANELS.push(C); paintCustom(C);
+    key.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); copen(C, panel.hidden); });
+    D.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { copen(C, false); key.focus(); } });
+    D.addEventListener("pointerdown", function (e) { if (!panel.hidden && !panel.contains(e.target) && e.target !== key && !key.contains(e.target)) copen(C, false); }, true); }
+  function repaintCustom() { CPANELS.forEach(function (C) { C.panel.__k = ""; if (!C.panel.hidden) paintCustom(C); else paintCustom(C); }); }
+  W.IngHeadPanels = { repaint: repaintCustom, open: function (pg, v) { CPANELS.forEach(function (C) { if (C.pg === pg) copen(C, v !== false); }); } };
+  function metalCorners() { MCORN.forEach(customCorner); }
+  function metalCornersOld() { MCORN.forEach(function (x) { var page = D.getElementById("page-" + x[0]), head = page && page.querySelector(x[1]); if (!head || head.querySelector(".ihx-mt-ck")) return;
+      var corner = mk("div", "ihx-ic-corner ihx-mt-corner ihx-mt-at-" + x[0]), well = mk("div", "ihx-ic-well"); corner.appendChild(well); head.appendChild(corner); metalKey(well, null); }); }
+  W.addEventListener("ing-metal", function () { MKEYS.forEach(paintMetalKey); repaintCustom(); Object.keys(HEADS).forEach(function (pg) { var H = HEADS[pg], was = H.mt; build(H); if (H.panel) { H.panel.__k = ""; paintPicker(H); } if (H.mt !== was) fadeIn(H); wake(H); }); });
+  W.addEventListener("ing-lang", function () { MKEYS.forEach(paintMetalKey); repaintCustom(); });
 
   /* ---------- making a head's instrument, when its page is first shown ---------- */
   /* Lector (9.11): the step the reading is at, as its own row of steps names it; the hint names the instrument */
@@ -1064,7 +1193,7 @@ html body #page-lector section.skh.ihx-has-i3 > .skh-obj:not(#ihx-z){transform:n
     return H;
   }
   var GLREADY = false;
-  function makeAll() { if (!imgs()) return false; Object.keys(PAGES).forEach(function (pg) { try { var H = make(pg); if (H) { seat(H); if (H.seen) { ACTIVE = H; wake(H); } } } catch (e) { try { console.warn("Ingenium: the instrument of " + pg, e && e.message || e); } catch (x) {} } }); return true; }
+  function makeAll() { checkMetal(); metalCorners(); if (!imgs()) return false; Object.keys(PAGES).forEach(function (pg) { try { var H = make(pg); if (H) { seat(H); if (H.seen) { ACTIVE = H; wake(H); } } } catch (e) { try { console.warn("Ingenium: the instrument of " + pg, e && e.message || e); } catch (x) {} } }); return true; }
   var og = W.go;
   if (typeof og === "function" && !og.__ingI3) { var g2 = function () { var r = og.apply(this, arguments); setTimeout(makeAll, 80); return r; }; g2.__ingI3 = 1; W.go = g2; try { go = g2; } catch (e) {} }
   (function wait(n) { if (makeAll()) return; if (n < 120) setTimeout(function () { wait(n + 1); }, 500); })(0);
@@ -1077,8 +1206,9 @@ html body #page-lector section.skh.ihx-has-i3 > .skh-obj:not(#ihx-z){transform:n
     press: function (e) { var H = HEADS.build; if (!H || !H.ready || !H.inst) return false; var h = hitAt(H, e), o = h ? h.part : null; if (!o) return false;
       pop(H, h); if (H.inst.press) H.inst.press(o, h); INTER = Date.now(); wake(H); return true; },
     on: function () { var H = HEADS.build; return !!(H && H.A && H.ready); } };
-  W.IngInst3D = { hold: HOLDAPI, make: makeAll, heads: function () { return HEADS; }, chosen: chosen, choose: function (pg, id) { choose(pg, id); if (HEADS[pg]) { build(HEADS[pg]); wake(HEADS[pg]); } }, list: function (pg) { return PAGES[pg].list.slice(); } };
+  W.IngInst3D = { hold: HOLDAPI, make: makeAll, metal: metal, setMetal: setMetal, heads: function () { return HEADS; }, chosen: chosen, choose: function (pg, id) { choose(pg, id); if (HEADS[pg]) { build(HEADS[pg]); wake(HEADS[pg]); } }, list: function (pg) { return PAGES[pg].list.slice(); } };
 })(window);
 
 </script>
 <script type="text/plain" id="ing-scene-instruments">/*ING_INST_IMG*/</script>
+<script type="text/plain" id="ing-scene-instruments-silver">/*ING_INST_IMG_SILVER*/</script>

@@ -49,11 +49,15 @@ mx, mn = day.max(2), day.min(2); sat = (mx - mn) / (mx + 1e-4)
 cloud = np.clip((E("CSAT", "0.34") - sat) / 0.2, 0, 1) * np.clip((lum - 0.32) / 0.34, 0, 1)
 cloud = ndi.gaussian_filter(cloud, 0.7)
 vv = (ys / H)[..., None]
-top, hor = np.array([0.016, 0.024, 0.066]), np.array([0.050, 0.060, 0.118])
+V3 = lambda k, d: np.array([float(x) for x in os.environ.get(k, d).split(",")], np.float32)
+# the night's open sky, at the top and at the horizon (SKYTOP, SKYHOR; Vocatio's deep blue by default). Concordia keeps the colours
+# of its own night, a moonlit violet grey, and only its clouds are made anew (her words, 1 January 2027: "The clouds are just a smeared
+# haze on the Concordia page night sky")
+top, hor = V3("SKYTOP", "0.016,0.024,0.066"), V3("SKYHOR", "0.050,0.060,0.118")
 bg = top + (hor - top) * np.clip(vv / 0.62, 0, 1) ** 1.4
 # the clouds by the moon's light: their own shading kept, silver, thick parts darker
 shade = np.clip(lum, 0, 1) ** E("CGAM", "1.25")
-cl = shade[..., None] * E("CLOUDK", "0.34") * np.array([0.66, 0.72, 0.90]) + bg * 0.55
+cl = shade[..., None] * E("CLOUDK", "0.34") * V3("CLOUDTINT", "0.66,0.72,0.90") + bg * E("CLOUDBG", "0.55")
 sky = bg * (1 - cloud[..., None]) + cl * cloud[..., None]
 # the stars: a real clear night's, read higher in its sky where they are many, kept only as points, only where the sky is open
 st = sample(starp, AZ + 40.0 + az0 * SKYK, np.maximum(el0 * SKYK, 0.4) + E("STAREL", "34"))

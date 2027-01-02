@@ -741,12 +741,22 @@ except TypeError as e:
 SC.view_settings.exposure = envf("EXPO", "-0.2" if not NIGHT else "0.5")
 SC.render.image_settings.file_format = "PNG"; SC.render.image_settings.color_mode = "RGBA"; SC.render.image_settings.color_depth = "16"
 SC.render.filepath = OUT
-vl = SC.view_layers[0]; vl.use_pass_mist = True
-SC.use_nodes = True; ct = SC.node_tree; ct.nodes.clear()
-rl = ct.nodes.new("CompositorNodeRLayers"); comp = ct.nodes.new("CompositorNodeComposite"); ct.links.new(rl.outputs["Image"], comp.inputs[0])
-fo = ct.nodes.new("CompositorNodeOutputFile"); fo.base_path = os.path.dirname(os.path.abspath(OUT))
-fo.format.file_format = "PNG"; fo.format.color_mode = "BW"; fo.format.color_depth = "16"
-fo.file_slots[0].path = os.path.splitext(os.path.basename(OUT))[0] + "_mist"
-ct.links.new(rl.outputs["Mist"], fo.inputs[0])
 tick("render start"); bpy.ops.render.render(write_still=True); tick("rendered")
 print("RENDERED", OUT)
+# the mist (1 January 2027: Blender 5 has no Scene.node_tree, so the compositor's mist output is gone): linear from MISTSTART over
+# MISTDEPTH, drawn by a second, quick render, every surface given its distance as grey light, as ../vocatio/road.py does; written as
+# <out>_mist0001.png, the name compose3.py and compose_dfn.py were given before
+mm = bpy.data.materials.new("mistgrey"); mm.use_nodes = True; nt = mm.node_tree; nt.nodes.clear()
+mo = nt.nodes.new("ShaderNodeOutputMaterial"); em = nt.nodes.new("ShaderNodeEmission"); cd = nt.nodes.new("ShaderNodeCameraData")
+mr = nt.nodes.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = world.mist_settings.start
+mr.inputs["From Max"].default_value = world.mist_settings.start + world.mist_settings.depth
+nt.links.new(cd.outputs["View Distance"], mr.inputs["Value"]); nt.links.new(mr.outputs["Result"], em.inputs["Color"]); nt.links.new(em.outputs[0], mo.inputs["Surface"])
+SC.view_layers[0].material_override = mm
+for o in [o for o in SC.objects if o.type == "LIGHT"]:
+    o.hide_render = True
+SC.world = None; SC.render.film_transparent = True
+cy.samples = 4; cy.use_denoising = False; SC.view_settings.view_transform = "Standard"; SC.view_settings.look = "None"; SC.view_settings.exposure = 0.0
+SC.render.image_settings.color_mode = "BW"
+SC.render.filepath = os.path.splitext(OUT)[0] + "_mist0001.png"
+bpy.ops.render.render(write_still=True); tick("mist")
+print("MIST", SC.render.filepath)

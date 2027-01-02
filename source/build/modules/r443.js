@@ -127,6 +127,9 @@ ENG = (function (W) {
   };
   /* the metals: Royal is the tripod's own gold (measured to the owl's and the Carved Phi's), the others as Display names them */
   var METAL = { royal: [0.72, 0.625, 0.43], champagne: [0.735, 0.665, 0.52], antique: [0.655, 0.525, 0.315], silver: [0.70, 0.69, 0.665] };
+  /* 9.18 (1 January 2027): the metal chosen on any head (instruments/metal.py): in Ingenium the astrolabe takes the pictures' gold, by Day and by
+     Night, or their silver (measured against Lector's instruments in the gold she approved) */
+  var ING_METAL = { gold: { day: [0.74, 0.60, 0.30], night: [0.71, 0.63, 0.43] }, silver: { day: [0.675, 0.68, 0.71], night: [0.66, 0.665, 0.705] } };
   function lookOf(o) { var k = o.app === "ing" ? "ing" : (o.pal === "blush" ? "blush" : "sky"); return LOOK[k][o.night ? "night" : "day"]; }
 
   /* ================= the world the gold mirrors ================= */
@@ -778,7 +781,7 @@ ENG = (function (W) {
     /* --- a look --- */
     function setLook(o) {
       for (var k in (o || {})) look[k] = o[k];
-      var L = lookOf(look), env = envFor(), G = METAL[look.app === "ing" ? "royal" : (look.metal || "royal")] || METAL.royal, gc = new THREE.Color(G[0], G[1], G[2]);
+      var L = lookOf(look), env = envFor(), G = look.app === "ing" ? ING_METAL[look.ingMetal === "silver" ? "silver" : "gold"][look.night ? "night" : "day"] : (METAL[look.metal || "royal"] || METAL.royal), gc = new THREE.Color(G[0], G[1], G[2]);
       allEnv.forEach(function (m) { m.envMap = env; m.needsUpdate = true; });
       gold.color.copy(gc); goldSoft.color.copy(gc).multiplyScalar(0.96); goldDeep.color.setRGB(G[0] * 0.8, G[1] * 0.78, G[2] * 0.74); sunM.color.copy(gc);
       allMask.forEach(function (m) { m.userData.u.cGold.value.copy(gc); m.userData.u.kAmt.value = look.night ? 0.26 : 0.6; });
@@ -993,6 +996,7 @@ function mk(t, c) { var e = D.createElement(t); if (c) e.className = c; return e
 function snd(role) { try { if (W.IngSound && W.IngSound.play) W.IngSound.play(role); } catch (e) {} }
 function night() { return D.body.getAttribute("data-theme") === "night"; }
 function pal() { return D.documentElement.getAttribute("data-phx-pal") === "blush" ? "blush" : "sky"; }
+function ingMetal() { var m = D.documentElement.getAttribute("data-ing-metal"); if (!m) { try { m = W.IngMetal && IngMetal.get ? IngMetal.get() : null; } catch (e) { m = null; } } return m === "silver" ? "silver" : "gold"; }
 function metal() { var m = D.documentElement.getAttribute("data-phx-metal"); return /^(royal|champagne|antique|silver)$/.test(m || "") ? m : "royal"; }
 function motionNow() { var m = "full"; try { m = D.body.getAttribute("data-motion") || "full";
   if (W.matchMedia && W.matchMedia("(prefers-reduced-motion: reduce)").matches) m = "minimal"; } catch (e) {} return m; }
@@ -1019,7 +1023,7 @@ function head(HD, o) {
   var api = null, pace = null, running = false, raf = 0, lastDraw = 0, wakeUntil = 0, onScreen = true, off = { x: 0, y: 0 }, labI = -1, IMG = null, MOT = motionNow(), framed = "";
   var io = null, ro = null, mo = null, mq = null;
   function shown() { try { return o.shown ? !!o.shown() : true; } catch (e) { return true; } }
-  function lookNow() { return { app: isPhx ? "phx" : "ing", pal: pal(), night: night(), metal: metal() }; }
+  function lookNow() { return { app: isPhx ? "phx" : "ing", pal: pal(), night: night(), metal: metal(), ingMetal: ingMetal() }; }
   function kindOf(id) { return id === "ffmpeg" ? (isPhx ? (pal() === "blush" ? "Rose quartz" : "Aquamarine") : "Amethyst") : (KIND[id] || ""); }
   function infoOf(id) { var f = null; try { f = o.info ? o.info(id) : null; } catch (e) { f = null; } return f || { name: id, status: "" }; }
   function now() { return performance.now() / 1000; }
@@ -1145,7 +1149,7 @@ function head(HD, o) {
   D.addEventListener("visibilitychange", vis2);
   function relook() { MOT = motionNow(); if (!api) return; api.setLook(lookNow()); api.motion(MOT); if (labI >= 0) showLabel(labI); if (!running && shown()) draw(false); }
   try { mo = new MutationObserver(relook); mo.observe(D.body, { attributes: true, attributeFilter: ["data-theme", "data-motion"] });
-    mo.observe(D.documentElement, { attributes: true, attributeFilter: ["data-phx-pal", "data-phx-metal"] }); } catch (e) {}
+    mo.observe(D.documentElement, { attributes: true, attributeFilter: ["data-phx-pal", "data-phx-metal", "data-ing-metal"] }); } catch (e) {}
   try { mq = W.matchMedia("(prefers-reduced-motion: reduce)"); if (mq.addEventListener) mq.addEventListener("change", relook); } catch (e) { mq = null; }
   try { if (W.IntersectionObserver) { io = new IntersectionObserver(function (es) { es.forEach(function (e) { onScreen = e.isIntersecting; if (!onScreen) pause(); else wake(); }); }, { threshold: 0.02 }); io.observe(host); } } catch (e) {}
   try { if (W.ResizeObserver) { ro = new ResizeObserver(function () { layout(); if (!running && shown()) draw(false); }); ro.observe(host); } } catch (e) {}

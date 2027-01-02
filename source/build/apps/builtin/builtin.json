@@ -2,42 +2,42 @@
  "cd": {
   "key": "cd",
   "title": "Carpe Diem",
-  "version": "1122",
-  "build": "528171122",
-  "date": "2026-12-30",
-  "size": 86833969,
-  "sha256": "160658a7edb581fe9dd9ca5f385e4f56c648be1926ef07a97c5da1d9ad7c27cb",
+  "version": "1123",
+  "build": "528171123",
+  "date": "2027-01-01",
+  "size": 87800297,
+  "sha256": "02417f9763a548083aeaf122aad6d24c0dfb5b5e67ef51e2fbf8c90204615c26",
   "name": "carpe_diem.html"
  },
  "forge": {
   "key": "forge",
   "title": "The Forge",
-  "version": "676",
-  "build": "9t08",
-  "date": "2026-12-30",
-  "size": 32374120,
-  "sha256": "7aaf2f2fc7b8fbde73aa0138da4043e704ff10155a0d5e5029f97afcfcb50f16",
-  "name": "the_forge_676_lean.html"
+  "version": "678",
+  "build": "9t10",
+  "date": "2027-01-01",
+  "size": 32869964,
+  "sha256": "250825c328bb1cc819dbd3e626c00fddc795299ec2fb528a9951bf108bd736c6",
+  "name": "the_forge_678_lean.html"
  },
  "inkwell": {
   "key": "inkwell",
   "title": "Inkwell",
-  "version": "7.57",
+  "version": "7.58",
   "build": "",
-  "date": "2026-12-31",
-  "size": 4380458,
-  "sha256": "1c5b6829e5db499446dab03d663f25da1153004d93e74610d1f187b11db84c2b",
-  "name": "Inkwell_757.html"
+  "date": "2027-01-01",
+  "size": 4380455,
+  "sha256": "17d426f86d6d97c60966f4f0079036f6e232bfda6ee7cca67dcd78775d89a158",
+  "name": "Inkwell_758.html"
  },
  "lakay": {
   "key": "lakay",
   "title": "Lakay",
-  "version": "44",
+  "version": "45",
   "build": "",
-  "date": "2026-12-27",
+  "date": "2027-01-01",
   "color": "#5f67cc",
-  "size": 3945261,
-  "sha256": "ef1bb2adbfe1ac446c8f7fde2a6431f02e0d9bdd8abc77c5fccec6e9cd284fb5",
+  "size": 4051430,
+  "sha256": "bb4c03f19e7c68fa97a8837aca90c14e40ebef4f17b80a833fb5521ca5486b3e",
   "name": "Lakay.html"
  },
  "clavis": {
@@ -54,12 +54,12 @@
  "phaistos": {
   "key": "phaistos",
   "title": "Phaistos",
-  "version": "4.13",
+  "version": "4.14",
   "build": "",
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "color": "#a8843e",
-  "size": 189527175,
-  "sha256": "064f9c712e95f5ae45609357ee09311e0e79e2477f12d455f946090ab6da3361",
+  "size": 189028499,
+  "sha256": "ac316b21f69aeef1c11f309e4dac7f5f7b704d9f542d56ba446615d276b7ee6d",
   "name": "phaistos.html"
  },
  "nexus": {
