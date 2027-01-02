@@ -30,8 +30,8 @@ BUILD = os.path.normpath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, BUILD)
 import demo_recipe, storage_shim  # noqa: E402
 
-FORGE_DEMO = os.path.normpath(os.path.join(BUILD, "..", "offline_project", "forge_demo", "forge_demo_678.py"))  # 9.18: The Forge 678, its recipe 656's run on it (9.12: 676; 8.98: 674; 8.92: 671; 8.89: 669; 8.67: 666; 8.64: 665; 8.63: 664; 8.58: 662; 8.46: 661; 8.36: 659)
-STAMP, PASS, DATE = "9t10", "678", "2027-01-01"
+FORGE_DEMO = os.path.normpath(os.path.join(BUILD, "..", "offline_project", "forge_demo", "forge_demo_679.py"))  # 9.19: The Forge 679, its recipe 656's run on it, Clavis's key hidden; 9.18: The Forge 678, its recipe 656's run on it (9.12: 676; 8.98: 674; 8.92: 671; 8.89: 669; 8.67: 666; 8.64: 665; 8.63: 664; 8.58: 662; 8.46: 661; 8.36: 659)
+STAMP, PASS, DATE = "9t11", "679", "2027-01-02"
 
 
 def owner_sign_personal(t):

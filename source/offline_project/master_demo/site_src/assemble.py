@@ -45,7 +45,8 @@ room = room.replace("  var started = Date.now(), app = cur, seq = loadSeq;", "  
 script = open(P + "script.js", encoding="utf-8").read()
 author_js = open(P + "author.js", encoding="utf-8").read() if os.path.exists(P + "author.js") else ""
 for k, v in [("/*@@APPS@@*/", apps), ("/*@@APPS-WITHOUT@@*/", without), ("/*@@HELPERS@@*/", helpers), ("/*@@CREST@@*/", crest),
-             ("/*@@ROOM-LOADING@@*/", room), ("/*@@AUTHOR-JS@@*/", "/*@@AUTHOR-START@@*/\n" + author_js + "\n/*@@AUTHOR-END@@*/")]:
+             ("/*@@ROOM-LOADING@@*/", room), ("/*@@AUTHOR-JS@@*/", "/*@@AUTHOR-START@@*/\n" + author_js + "\n/*@@AUTHOR-END@@*/"),
+             ("/*@@LANG@@*/", open(P + "lang.js", encoding="utf-8").read().rstrip("\n"))]:  # 9.19: every language (lang_tool.py build writes lang.js)
     if script.count(k) != 1:
         raise SystemExit("script.js: %s is not there exactly once" % k)
     script = script.replace(k, v)
@@ -77,6 +78,12 @@ head = """<meta charset="utf-8">
 body = (open(P + "body_top.html", encoding="utf-8").read().rstrip("\n") + "\n" + open(P + "hall.html", encoding="utf-8").read().rstrip("\n") + "\n" +
         open(P + "body_bottom.html", encoding="utf-8").read().rstrip("\n"))
 page = head + css.rstrip("\n") + "\n</style>\n\n" + body + "\n<script>\n" + script.rstrip("\n") + "\n</script>\n"
+# 9.19: the hall's parts as tabs (her approval of 30 December 2026), carried by the hall itself (the packer of her apps lays them in only
+# for a hall without them, id="opt-js")
+tabs_css, tabs_js = open(P + "tabs.css", encoding="utf-8").read(), open(P + "tabs.js", encoding="utf-8").read()
+if "</style" in tabs_css or "</script" in tabs_js:
+    raise SystemExit("the tabs hold a closing tag")
+page += '<style id="opt-css">\n' + tabs_css.rstrip("\n") + '\n</style>\n<script id="opt-js">\n' + tabs_js.rstrip("\n") + "\n</script>\n"
 
 for k, n in [("/*@@BUILD@@*/{}", 1), ('/*@@LOADSEAL@@*/""', 1), ('/*@@LOADSEALN@@*/""', 1), ("<title>The Offline Project</title>", 1), ('<div id="app">', 1)]:
     if page.count(k) != n:

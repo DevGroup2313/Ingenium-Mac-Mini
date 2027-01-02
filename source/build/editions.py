@@ -83,6 +83,7 @@ def skip_modules(ed):
     # PARITY ACROSS THE BUILDS AND EDITIONS. FIX IT NOW." Every edition now carries them (their pictures beside the page, carried.py).
     out |= {"r246.js"}  # 6.48: the Offline Project made from her apps in Fabrica, the master's alone (it gathers her four apps)
     out |= {"r268.js"}  # 6.77: the demonstrations the master edition carries for it (her apps' demos), the master's alone
+    out |= {"r480.js"}  # 9.19: the Offline Project among her apps on every page, made fresh, the master's alone (it gathers her apps)
     out |= {"r420.js"}  # 8.11: every edition of her apps made in Fabrica, from the recipes the master edition alone carries
     out |= {"r275.js"}  # 6.82: puts back the copy of itself an app carried inside the page leaves out; only the master carries the apps
     out |= {"r258.js"}  # 6.65: her build library on the Folders page, the master's alone (it names her apps; modules/r208.js calls it only where it is)
@@ -735,7 +736,7 @@ def _no_phaistos_nexus(ed):
          'try{if(window.LIB_NAMES&&LIB_NAMES.nexus&&!LNAMES.nexus){LNAMES.nexus=LIB_NAMES.nexus;LORDER.push("nexus");}}catch(e){}  /* 8.36: and Nexus */\n', "",
          "Home's Lector without Phaistos and Nexus", 1),
         ('/* 8.36: and Phaistos and Nexus.' + H + ' */\n'
-         'var BEYOND=(typeof ING_EDITION!=="string"||ING_EDITION==="master")?["lakay","clavis","phaistos","nexus"]:[];\n',
+         'var BEYOND=(typeof ING_EDITION!=="string"||ING_EDITION==="master")?["lakay","clavis","phaistos","nexus","op"]:[];  /* 9.19: and the Offline Project, among her apps on every page (modules/r480.js) */\n',  # 9.19: and "op", the master's alone (r480.js), left out with them
          'var BEYOND=(typeof ING_EDITION!=="string"||ING_EDITION==="master")?["lakay","clavis"]:[];\n',
          "the library's list without Phaistos and Nexus", 1),
         ('var ORDER=["cd","forge","ingenium","inkwell","lakay","clavis","phaistos","nexus"];  /* 8.36: Clavis, Phaistos and Nexus after Lakay */',

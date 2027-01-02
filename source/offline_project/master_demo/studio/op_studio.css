@@ -1,0 +1,127 @@
+/* THE OFFLINE PROJECT  |  Copyright (c) 2026 Yannie D. Forest. All rights reserved.  NO LICENCE IS GRANTED. See LICENCE.txt.
+   ============ THE OFFLINE PROJECT'S OWN AUTHOR STUDIO, ITS LOOK (30 December 2026) ============
+   Her words (30 December 2026): "the app on GitHub is entirely missing its Author Studio and the top bar only shows the language
+   toggle and the Day/Night theme button and nothing else. Please fix this issue as it is a priority. I need to be able to work and
+   customise and edit the Offline Project." The studio is the Offline Project's own (no other app's is loaded or called). It stands
+   docked at the right with the page live beside it, in the hall's own colours, so it has the hall's Day look and its Night look and
+   follows the light at once: paper and cards, raised keys that lift under the pointer and sink when pressed, no purple shading on
+   what is chosen or pointed at (her words of 27 December 2026), and nothing that moves by itself or makes a sound. */
+/* the studio stands below the top bar, which stays whole (Author, the language and the light), and the page narrows beside it */
+html.op-authoring #main,html.op-authoring #foot{margin-right:min(440px,42vw)}
+#authorKey[aria-pressed="true"]{transform:translateY(-2px);box-shadow:0 2px 0 var(--key-lip),var(--key-drop-hi),var(--key-in);border-color:var(--gilt)}
+#authorKey[aria-pressed="true"] svg{color:var(--gold)}
+.ops{position:fixed;z-index:60;top:var(--ops-top,63px);right:0;bottom:0;width:min(440px,42vw);display:flex;flex-direction:column;background:var(--paper-2,var(--paper));
+  color:var(--ink-2);border-left:1px solid var(--hair-2);box-shadow:-12px 0 28px -18px rgba(40,22,68,.28);font:400 15px/1.5 var(--sans);
+  transition:background-color .35s ease,color .35s ease}
+:root[data-theme="night"] .ops,:root[data-theme="dark"] .ops{box-shadow:-14px 0 30px -16px rgba(0,0,0,.7)}
+.ops[hidden]{display:none !important}
+.ops-head{flex:0 0 auto;padding:16px 18px 12px;border-bottom:1px solid var(--hair)}
+.ops-title{display:flex;align-items:center;gap:10px;margin:0 0 4px}
+.ops-title h2{margin:0;font:600 27px/1.1 var(--fd),Georgia,serif;color:var(--ink-1);flex:1 1 auto}
+.ops-state{font-size:13px;color:var(--ink-3);min-height:19px}
+.ops-state b{color:var(--ink-1);font-weight:600}
+.ops-state.warn{color:var(--ink-1)}
+.ops-ver{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 0}
+.ops-ver label{font-size:13px;color:var(--ink-3)}
+.ops select,.ops input[type="text"],.ops input[type="url"],.ops textarea{-webkit-appearance:none;appearance:none;box-sizing:border-box;max-width:100%;
+  padding:7px 11px;border-radius:10px;border:1px solid var(--hair-2);background:var(--card);color:var(--ink-1);font:400 14.5px/1.45 var(--sans);
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.06)}
+.ops select{padding-right:28px;background-image:linear-gradient(45deg,transparent 50%,var(--ink-3) 50%),linear-gradient(135deg,var(--ink-3) 50%,transparent 50%);
+  background-position:calc(100% - 15px) 52%,calc(100% - 10px) 52%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.ops textarea{width:100%;min-height:74px;resize:vertical}
+.ops input[type="text"],.ops input[type="url"]{width:100%}
+.ops select:focus,.ops input:focus,.ops textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.ops-ver select{flex:1 1 180px}
+.ops .key.sm{min-height:30px;padding:4px 12px;font-size:12.5px}
+.ops-tabs{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:6px;padding:10px 18px;border-bottom:1px solid var(--hair)}
+.ops-tabs .key[aria-selected="true"]{transform:translateY(-2px);border-color:var(--gilt);color:var(--ink-1);box-shadow:0 2px 0 var(--key-lip),var(--key-drop-hi),var(--key-in)}
+.ops-body{flex:1 1 auto;overflow:auto;padding:14px 18px 28px;-webkit-overflow-scrolling:touch}
+.ops-foot{flex:0 0 auto;padding:10px 18px 12px;border-top:1px solid var(--hair);font-size:12.5px;color:var(--ink-3)}
+.ops h3{margin:18px 0 8px;font:600 19px/1.25 var(--fd),Georgia,serif;color:var(--ink-1)}
+.ops h3:first-child{margin-top:2px}
+.ops h4{margin:14px 0 6px;font:600 11px/1.4 var(--fc),Georgia,serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.ops p{margin:0 0 10px}
+.ops .hint{font-size:13px;color:var(--ink-3)}
+.ops-card{margin:0 0 12px;padding:14px 14px 12px;border-radius:14px;background:var(--card);border:1px solid var(--hair);
+  box-shadow:var(--hi),0 2px 0 var(--edge-card),var(--drop)}
+.ops-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 0}
+.ops-row .key{margin:0}
+.ops-field{margin:0 0 10px}
+.ops-field > span{display:block;margin:0 0 4px;font-size:13px;color:var(--ink-3)}
+.ops-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ops-pair input[type="color"]{width:100%;height:34px;padding:2px;border-radius:10px;border:1px solid var(--hair-2);background:var(--card)}
+.ops-quote{margin:6px 0 0;padding:8px 10px;border-radius:10px;background:var(--well,var(--paper));border:1px solid var(--hair);color:var(--ink-2);
+  font-size:13.5px;max-height:120px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+.ops-kind{font:600 11px/1.4 var(--fc),Georgia,serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.ops-list{list-style:none;margin:0;padding:0}
+.ops-list li{display:flex;align-items:flex-start;gap:8px;padding:8px 0;border-bottom:1px solid var(--hair)}
+.ops-list li:last-child{border-bottom:0}
+.ops-list .what{flex:1 1 auto;min-width:0;font-size:13.5px;color:var(--ink-2)}
+.ops-list .what b{color:var(--ink-1);font-weight:600}
+.ops-list .what small{display:block;color:var(--ink-3);font-size:12px}
+.ops-list .gone{color:var(--ink-1);font-style:italic}
+.ops-check{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-1)}
+.ops-check input{width:18px;height:18px;accent-color:var(--accent)}
+.ops-app{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--hair)}
+.ops-app:last-child{border-bottom:0}
+.ops-app .nm{flex:1 1 auto;color:var(--ink-1);font-weight:600}
+.ops-ask{margin:10px 0 0;padding:10px 12px;border-radius:12px;border:1px solid var(--gilt);background:var(--card);color:var(--ink-1)}
+.ops-lang{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px}  /* 1 January 2027: nine languages, on as many rows as they need */
+.ops-lang .key[aria-pressed="true"]{border-color:var(--gilt);transform:translateY(-2px)}
+.ops details{margin:0 0 10px;border-radius:14px;background:var(--card);border:1px solid var(--hair);box-shadow:var(--hi),0 2px 0 var(--edge-card),var(--drop)}
+.ops details > summary{cursor:pointer;list-style:none;padding:12px 14px;color:var(--ink-1);font:600 17px/1.3 var(--fd),Georgia,serif}
+.ops details > summary::-webkit-details-marker{display:none}
+.ops details > summary::after{content:"+";float:right;color:var(--gold);font:600 18px/1 var(--sans)}
+.ops details[open] > summary::after{content:"\2013"}
+.ops details > .in{padding:0 14px 12px}
+.ops-search{margin:0 0 10px}
+.ops-word{margin:0 0 12px}
+.ops-word code{display:block;margin:0 0 4px;font:500 11.5px/1.3 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-3)}
+/* a part this version leaves out: hidden from readers; while the author edits, shown faded so that it can be brought back */
+html.op-authoring .op-hid,html.op-authoring .op-hid-app{opacity:.36;filter:grayscale(.5)}
+/* the part pointed at and the part chosen on the page: a fine frame laid over it, never a shading */
+#opsHover,#opsSel{position:fixed;z-index:55;pointer-events:none;border-radius:6px;display:none}
+#opsHover{outline:2px dashed var(--accent);outline-offset:2px}
+#opsSel{outline:2px solid var(--gold);outline-offset:3px;box-shadow:0 0 0 6px rgba(220,187,112,.18)}
+html.ops-picking #main,html.ops-picking #foot,html.ops-picking .bar .brand,html.ops-picking .bar .nav{cursor:crosshair}
+html.ops-picking #main *,html.ops-picking #foot *{cursor:crosshair !important}
+/* a part being rewritten on the page itself */
+[data-op][contenteditable="true"]{outline:2px solid var(--gold) !important;outline-offset:4px;border-radius:4px;cursor:text !important}
+#opsInline{position:fixed;z-index:61;display:none;gap:6px;padding:6px;border-radius:999px;background:var(--card);border:1px solid var(--hair-2);
+  box-shadow:var(--hi),0 2px 0 var(--edge-card),var(--drop-hi)}
+#opsInline .key{min-height:28px;padding:3px 11px;font-size:12.5px;margin:0}
+#opsInline .key b,#opsInline .key i{font-family:var(--fd),Georgia,serif;font-size:15px}
+@media (max-width:860px){
+  html.op-authoring #main,html.op-authoring #foot{margin-right:0}
+  html.op-authoring body{padding-bottom:58vh}
+  .ops{top:auto;left:0;width:auto;height:56vh;border-left:0;border-top:1px solid var(--hair-2);border-radius:18px 18px 0 0}
+}
+@media (prefers-reduced-motion:reduce){.ops,.ops *{transition:none !important}}
+
+/* 1 January 2027: the chosen key stands out at a glance (her words of 29 December 2026, of two keys in Clavis: "These two buttons look
+   the same when one is selected"): the chosen tab and the chosen language sit on a wash of the hall's gold, their names in bold, lifted;
+   by Day a warm gold on the paper, by Night a pale gold on the dark */
+.ops-lang .key[aria-pressed="true"],.ops-tabs .key[aria-selected="true"]{background:linear-gradient(180deg,rgba(176,134,52,.16),rgba(176,134,52,.30));border-color:rgba(156,116,41,.7);color:var(--ink-1);font-weight:700}
+:root[data-theme="night"] .ops-lang .key[aria-pressed="true"],:root[data-theme="dark"] .ops-lang .key[aria-pressed="true"],:root[data-theme="night"] .ops-tabs .key[aria-selected="true"],:root[data-theme="dark"] .ops-tabs .key[aria-selected="true"]{background:linear-gradient(180deg,rgba(220,187,112,.30),rgba(220,187,112,.16));border-color:rgba(220,187,112,.75);color:#f7efdc}
+/* 1 January 2027: safekeeping. Undo and Redo always in the head; where her changes go, said under them; comparing two versions, a bar at the
+   foot of the window that turns the page from one to the other; by Day on the paper, by Night on the dark */
+.ops-undo{margin:8px 0 4px}
+.ops-note{margin:4px 0 0;font:500 12.5px/1.45 var(--ft,Georgia,serif);color:var(--ink-2)}
+#opsCmp{position:fixed;z-index:2147483000;left:50%;bottom:18px;transform:translateX(-50%);display:flex;flex-wrap:wrap;align-items:center;gap:8px;max-width:calc(100vw - 32px);
+  padding:10px 14px;border-radius:16px;background:var(--card,#fffdf8);color:var(--ink-1);border:1px solid rgba(156,116,41,.55);box-shadow:0 12px 30px -14px rgba(40,22,68,.45)}
+#opsCmp b{font:600 13px/1.3 var(--ft,Georgia,serif);margin-right:4px}
+#opsCmp .key[aria-pressed="true"]{background:linear-gradient(180deg,rgba(176,134,52,.16),rgba(176,134,52,.30));border-color:rgba(156,116,41,.7);font-weight:700}
+:root[data-theme="night"] #opsCmp,:root[data-theme="dark"] #opsCmp{background:#1f1b29;color:#f3eefb;border-color:rgba(220,187,112,.55);box-shadow:0 12px 30px -12px rgba(0,0,0,.7)}
+:root[data-theme="night"] #opsCmp .key[aria-pressed="true"],:root[data-theme="dark"] #opsCmp .key[aria-pressed="true"]{background:linear-gradient(180deg,rgba(220,187,112,.30),rgba(220,187,112,.16));border-color:rgba(220,187,112,.75);color:#f7efdc}
+
+/* 1 January 2027: the editing rules, Strict or Flexible, where an edition leaves the choice open: as the language keys are, the chosen one on
+   a wash of gold, by Day and by Night */
+.ops-mode{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 4px}
+.ops-mode .hint{margin-right:2px}
+.ops-mode .key[aria-pressed="true"]{transform:translateY(-2px);background:linear-gradient(180deg,rgba(176,134,52,.16),rgba(176,134,52,.30));border-color:rgba(156,116,41,.7);color:var(--ink-1);font-weight:700}
+:root[data-theme="night"] .ops-mode .key[aria-pressed="true"],:root[data-theme="dark"] .ops-mode .key[aria-pressed="true"]{background:linear-gradient(180deg,rgba(220,187,112,.30),rgba(220,187,112,.16));border-color:rgba(220,187,112,.75);color:#f7efdc}
+
+/* 1 January 2027: the Author key keeps its word at every width. On a phone the hall hides the small keys' words (.key.sm .word, under 640 px);
+   the Author key is never left a bare pen. Her words (1 January 2027): "You hid the Author Studio in your last build and it was really hard to
+   find ... please make sure that this does not happen again." */
+@media (max-width:640px){#authorKey .word{display:inline}#authorKey svg{margin-right:6px}}

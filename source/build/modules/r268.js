@@ -114,7 +114,9 @@ function edition(k){k=k||"demo";if(!ED_SLOTS[k])return fail("Ingenium has no "+k
       bytes=null;if(at!==rec.size)throw new Error(what+" did not come back whole (its size differs).");
       return sha(out).then(function(h){if(h!==rec.sha256)throw new Error(what+" did not come back whole (its fingerprint differs).");
         /* the page must be the edition it is named for, and carry nothing of hers: no app library, no owner's hand, no master edition */
-        if(!has(out,'var ING_EDITION="'+k+'"')||has(out,'id="ing-builtin-')||has(out,'id="ing-tail:ing-builtin-')||has(out,"sg-owner-hand"))throw new Error(what+": this page is not that edition.");
+        /* 9.19: an app library is a block (<script type="text/plain" id="ing-builtin-...">); every edition's own code names the id in a
+           line of r120 (letGo), which the looser test took for one, so no edition could be made again from its recipe */
+        if(!has(out,'var ING_EDITION="'+k+'"')||has(out,'<script type="text/plain" id="ing-builtin-')||has(out,'id="ing-tail:ing-builtin-')||has(out,"sg-owner-hand"))throw new Error(what+": this page is not that edition.");
         return {key:"ingenium",u8:out,version:rec.version,edition:k,sha256:rec.sha256,size:rec.size,what:"Ingenium "+rec.version+" · "+k+" edition"};});});});});}
 
 /* ---------- 3. The Forge's demonstration, made by her recipe ---------- */
@@ -160,7 +162,7 @@ function forge(set,say){set=String(set||"4");say=say||function(){};
 function check(k,u8){if(typeof u8==="string")u8=enc.encode(u8);
   if(k==="cd"){if(!/^window\.CD_BUILD=\{[^}]*edition:"(Public sample|Committee demo)"/.test(around(u8,"window.CD_BUILD={",300))||has(u8,'id="section-forge"')||ownerSign(u8))return "Carpe Diem: this page is not one of its demonstrations (the Public sample or the Committee demo).";return "";}
   if(k==="forge"){if(!/^window\.CD_BUILD=\{[^}]*edition:"Demo"/.test(around(u8,"window.CD_BUILD={",300))||!has(u8,"window.FORGE_DEMO = true")||ownerSign(u8)||has(u8,'id: "sg-owner-hand"'))return "The Forge: this page is not its demonstration.";return "";}
-  if(k==="ingenium"){if(!has(u8,'var ING_EDITION="demo"')||has(u8,'id="ing-builtin-')||has(u8,'id="ing-tail:ing-builtin-')||has(u8,"sg-owner-hand"))return "Ingenium: this page is not its demo edition.";return "";}
+  if(k==="ingenium"){if(!has(u8,'var ING_EDITION="demo"')||has(u8,'<script type="text/plain" id="ing-builtin-')||has(u8,'id="ing-tail:ing-builtin-')||has(u8,"sg-owner-hand"))return "Ingenium: this page is not its demo edition.";return "";}
   if(k==="inkwell"){var h=text(u8.subarray(0,4000));if(!/<!-- BUILD='[\d.]+'/.test(h.slice(0,2000))||h.indexOf("Inkwell")<0)return "Inkwell: this page is not Inkwell's.";return "";}
   return "This copy does not know that app.";}
 /* the page of one room, checked */

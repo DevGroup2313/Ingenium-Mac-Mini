@@ -12,12 +12,12 @@
  "forge": {
   "key": "forge",
   "title": "The Forge",
-  "version": "678",
-  "build": "9t10",
-  "date": "2027-01-01",
-  "size": 32869964,
-  "sha256": "250825c328bb1cc819dbd3e626c00fddc795299ec2fb528a9951bf108bd736c6",
-  "name": "the_forge_678_lean.html"
+  "version": "679",
+  "build": "9t11",
+  "date": "2027-01-02",
+  "size": 33097624,
+  "sha256": "25b78ff1b7edad316d74f27adc75c7bc980fd7895a2f80e95d327cd6ac358fc0",
+  "name": "the_forge_679_lean.html"
  },
  "inkwell": {
   "key": "inkwell",

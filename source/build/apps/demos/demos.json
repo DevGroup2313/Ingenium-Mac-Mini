@@ -23,20 +23,20 @@
  "forge": {
   "key": "forge",
   "title": "The Forge",
-  "version": "678",
-  "build": "9t10",
-  "date": "2027-01-01",
+  "version": "679",
+  "build": "9t11",
+  "date": "2027-01-02",
   "edition": "Demo",
   "base": {
-   "size": 32869964,
-   "sha256": "250825c328bb1cc819dbd3e626c00fddc795299ec2fb528a9951bf108bd736c6"
+   "size": 33097624,
+   "sha256": "25b78ff1b7edad316d74f27adc75c7bc980fd7895a2f80e95d327cd6ac358fc0"
   },
-  "size": 348222,
-  "sha256": "8ea651033f100cf341b0c73390b1aa9d1a006bc3975ea899bd24d6be9c31cfdd",
+  "size": 354511,
+  "sha256": "edf4b1914bdd4162b7917cb02f4cdd94b9a4d7c81ef41c6be5fcd711b5b99449",
   "pages": {
    "4": {
-    "size": 32651122,
-    "sha256": "73ced74936213c27c12624f9ea075d9f6e229d7bc7c62ac7f481f37337011adf",
+    "size": 32878313,
+    "sha256": "e08671d04cc1243d797c0c226cde81c45279f075dc246608c13e37f6185d4a51",
     "carry": [
      "ingenium",
      "cd",
@@ -45,8 +45,8 @@
     ]
    },
    "3": {
-    "size": 32648183,
-    "sha256": "7026081ee095138f64a4d8e6a0433bd110e53c9432b33a38907cc28c7c94f7fb",
+    "size": 32875391,
+    "sha256": "6db94e306604bb85021a076d44f3b17617ba2ffa527508af5ae3011a50cba51e",
     "carry": [
      "ingenium",
      "cd",
@@ -54,8 +54,8 @@
     ]
    },
    "2": {
-    "size": 32644890,
-    "sha256": "5d3a96c087b55cdd24c63c0f8b4389bdfaa2ff7f45883f3542de472a2ebbe5af",
+    "size": 32872098,
+    "sha256": "b80a78b3c8de134941a9a982d07ed6dd4f437765c98ecf5f5e6ff15c5c7d3a45",
     "carry": [
      "cd",
      "forge"
