@@ -1,4 +1,4 @@
-Ingenium 9.18 (1 January 2027): the other editions
+Ingenium 9.19 (2 January 2027): the other editions
 ==================================================
 
 Each page is the whole app, with its largest parts kept in files beside it (carried-*.txt: Clavis in the
@@ -26,9 +26,9 @@ ingenium_demo.html   Home, Chat, Code, Folders, Memoria, Focus, Models, Blend, B
 Every edition keeps the copyright line and the licence (LICENCE.txt).
 
 Fingerprints (SHA-256). A copy whose fingerprint differs is not the owner's release:
-  02d17d5a74744470d86210cfb9d30b69286c3ceeaf71d17661b4055f2ee9571a  ingenium_full.html (81285565 bytes)
-  feef79005598514505203615bbb7685d181e67d9ae7db447d2addcc530c27430  ingenium_gift.html (73955809 bytes)
-  f30110ce51a4f6170347a901a9807195e7b7c6aedc660424eb53c380a3bc3fdb  ingenium_demo.html (73955809 bytes)
+  fce16bf0a2ab3e898a78566b5db8569cec604b450eb092322fc29820b2209865  ingenium_full.html (81286838 bytes)
+  ef9679d33b8a4271071d3f6be5879a20cf337cd5eac9ad7bb1567fee056a87a3  ingenium_gift.html (73957082 bytes)
+  91ddd9faee67b6ac509c69f3bbf49df6e8471975b8a8ba590f4e15de63c8244c  ingenium_demo.html (73957082 bytes)
   3ff72c3af4a5891e97e76fda54d4dceacd21cb23db87220f3b4b6c36f80a95be  carried-ing-scene-babylon.txt (26514704 bytes)
   10625d8903e439ca89fef04818877d4e6aa46b82853c2f65b87e17c369341061  carried-ing-scene-citadelle.txt (1322381 bytes)
   e645bf8009e3b6cb04cfa5fcda04a42c8ab8484c24b6222b08816e5e5f24ff08  carried-ing-scene-instruments-silver.txt (11641978 bytes)
@@ -37,6 +37,6 @@ Fingerprints (SHA-256). A copy whose fingerprint differs is not the owner's rele
   695fdc0d30f3ec981afd3fbfe568625a8045047316661f4a6c84002fb5d57cf7  carried-wb-clavis-page.txt (26119116 bytes)
 
 Each page whole, once the files beside it are back in their places (tools/get_editions.py does so):
-  4814529553565ea58436d7aaaff8910c91c8024322091783f6f82c13ec523a9d  whole:ingenium_full.html (135331342 bytes)
-  57070258683a1fd6f1e288e6ddeec5dee89bf8c0f118fdb15f64a8a1206ebc10  whole:ingenium_gift.html (101882685 bytes)
-  c911204f77b6db2c608c09854e9288a9d83966e9becb0898c90518fe2b29c3c1  whole:ingenium_demo.html (101882685 bytes)
+  e522c88f5480da2923adc7b74d500eadcc71ba865d59de742738af90feb35062  whole:ingenium_full.html (135332615 bytes)
+  56bffb2f3b6c1189b9a816c4364904a9dcb80a108b980959b65a12c6d7de761d  whole:ingenium_gift.html (101883958 bytes)
+  1e8a028678d5083c5af367002797ce3fafc51e5d3b1e6b4f1aea345aa7ea936a  whole:ingenium_demo.html (101883958 bytes)
