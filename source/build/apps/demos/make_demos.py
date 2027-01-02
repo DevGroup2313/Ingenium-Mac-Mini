@@ -30,13 +30,13 @@ BUILD = os.path.normpath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, BUILD)
 import demo_recipe, storage_shim  # noqa: E402
 
-FORGE_DEMO = os.path.normpath(os.path.join(BUILD, "..", "offline_project", "forge_demo", "forge_demo_676.py"))  # 9.12: The Forge 676, its recipe 656's run on it (8.98: 674; 8.92: 671; 8.89: 669; 8.67: 666; 8.64: 665; 8.63: 664; 8.58: 662; 8.46: 661; 8.36: 659)
-STAMP, PASS, DATE = "9t08", "676", "2026-12-30"
+FORGE_DEMO = os.path.normpath(os.path.join(BUILD, "..", "offline_project", "forge_demo", "forge_demo_678.py"))  # 9.18: The Forge 678, its recipe 656's run on it (9.12: 676; 8.98: 674; 8.92: 671; 8.89: 669; 8.67: 666; 8.64: 665; 8.63: 664; 8.58: 662; 8.46: 661; 8.36: 659)
+STAMP, PASS, DATE = "9t10", "678", "2027-01-01"
 
 
 def owner_sign_personal(t):
     """9.12: Carpe Diem's cd-owner-sign is, since 1121, a style block alone (no picture, no address, no name): such a block carries
-    nothing of hers. Any other form of it still refuses the page, as the Forge's recipe (forge_demo_676.py) and modules/r268.js judge it."""
+    nothing of hers. Any other form of it still refuses the page, as the Forge's recipe (forge_demo_678.py) and modules/r268.js judge it."""
     for g in re.finditer(r'<(\w+)[^>]*\bid="cd-owner-sign"[^>]*>', t):
         tag = g.group(1).lower(); body = t[g.end():t.find("</" + tag, g.end())]
         if tag != "style" or "data:" in body or "url(" in body or re.search(r"[A-Za-z0-9+/]{200,}", body):

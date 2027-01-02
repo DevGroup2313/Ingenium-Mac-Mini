@@ -143,7 +143,7 @@ function apply(){var off=chosen()!=="pool";W.__ingVestaOff=off;if(cv){cv.classLi
   try{if(W.IngHeadPanels&&IngHeadPanels.repaint)IngHeadPanels.repaint();}catch(e){}kick();}
 D.addEventListener("visibilitychange",kick);W.addEventListener("ing-metal",kick);W.addEventListener("ing-lang",function(){label();});
 try{new MutationObserver(function(){kick();}).observe(D.body,{attributes:true,attributeFilter:["data-theme","data-motion"]});}catch(e){}
-var og=W.go;if(typeof og==="function")W.go=function(p){var r=og.apply(this,arguments);try{if(p==="focus")setTimeout(function(){mount();kick();},0);}catch(e){}return r;};
+var vestaGoWas=W.go;if(typeof vestaGoWas==="function")W.go=function(p){var r=vestaGoWas.apply(this,arguments);try{if(p==="focus")setTimeout(function(){mount();kick();},0);}catch(e){}return r;};
 W.__ingVestaOff=chosen()!=="pool";
 if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",function(){setTimeout(mount,0);});else setTimeout(mount,0);
 W.IngVestaInst={chosen:chosen,choose:choose,sand:sandc,setSand:setSand,hourglass:function(){return HG?{turning:HS.turnAt>0,t0:HS.t0,T:T}:null;},mount:mount,press:function(){if(cv)press();},state:function(){return {chosen:chosen(),mounted:!!(cv&&cv.isConnected),on:!!(cv&&cv.classList.contains("vx-on")),off:!!W.__ingVestaOff,metal:metal(),flame:!!(FG&&FG.ok),T:T};}};

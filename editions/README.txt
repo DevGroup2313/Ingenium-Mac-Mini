@@ -1,4 +1,4 @@
-Ingenium 9.17 (1 January 2027): the other editions
+Ingenium 9.18 (1 January 2027): the other editions
 ==================================================
 
 Each page is the whole app, with its largest parts kept in files beside it (carried-*.txt: Clavis in the
@@ -26,16 +26,17 @@ ingenium_demo.html   Home, Chat, Code, Folders, Memoria, Focus, Models, Blend, B
 Every edition keeps the copyright line and the licence (LICENCE.txt).
 
 Fingerprints (SHA-256). A copy whose fingerprint differs is not the owner's release:
-  d0f8e4831b36883616272eea689a4f9392279d43cebdacf94d78f75271d4a5e0  ingenium_full.html (76253848 bytes)
-  a8a7556d3bbf011c4abb411078456418836454bae0ed9f2679337fdaa84e87b1  ingenium_gift.html (71273831 bytes)
-  967a74856d52938f6735910d0d312f4c9c9e0141a6f913b219fbd69a24fbbc48  ingenium_demo.html (71273831 bytes)
+  02d17d5a74744470d86210cfb9d30b69286c3ceeaf71d17661b4055f2ee9571a  ingenium_full.html (81285565 bytes)
+  feef79005598514505203615bbb7685d181e67d9ae7db447d2addcc530c27430  ingenium_gift.html (73955809 bytes)
+  f30110ce51a4f6170347a901a9807195e7b7c6aedc660424eb53c380a3bc3fdb  ingenium_demo.html (73955809 bytes)
   3ff72c3af4a5891e97e76fda54d4dceacd21cb23db87220f3b4b6c36f80a95be  carried-ing-scene-babylon.txt (26514704 bytes)
   10625d8903e439ca89fef04818877d4e6aa46b82853c2f65b87e17c369341061  carried-ing-scene-citadelle.txt (1322381 bytes)
-  4a38d013f4a11b9bf5c0220dd00beaad6cb0fff8509cef2668686617c7a6e6c0  carried-ing-scene-instruments.txt (12114962 bytes)
+  e645bf8009e3b6cb04cfa5fcda04a42c8ab8484c24b6222b08816e5e5f24ff08  carried-ing-scene-instruments-silver.txt (11641978 bytes)
+  4e1992e06894276b17040cb7ff990d862c1a47e73bae3bdf9175e949091f44ac  carried-ing-scene-instruments.txt (13556838 bytes)
   647b08ddbe8d0bb3b281dd91af71c44ecb7106101c30b5492dce0af6e509de3d  carried-ing-scene-qsc-flowers.txt (1406779 bytes)
   695fdc0d30f3ec981afd3fbfe568625a8045047316661f4a6c84002fb5d57cf7  carried-wb-clavis-page.txt (26119116 bytes)
 
 Each page whole, once the files beside it are back in their places (tools/get_editions.py does so):
-  35db5c3c0d6d279b09936ac646ced2bae146198af584e4812456f8c5a7016582  whole:ingenium_full.html (117216014 bytes)
-  92102b5f1ef0f92573a7a9d2d99ee150d3f48d35677120d65773e8c650775cad  whole:ingenium_gift.html (86117096 bytes)
-  300235980c723af5b5685800a72d00eed14d75328f5ec2f23f8d7ee0dd8f5162  whole:ingenium_demo.html (86117096 bytes)
+  4814529553565ea58436d7aaaff8910c91c8024322091783f6f82c13ec523a9d  whole:ingenium_full.html (135331342 bytes)
+  57070258683a1fd6f1e288e6ddeec5dee89bf8c0f118fdb15f64a8a1206ebc10  whole:ingenium_gift.html (101882685 bytes)
+  c911204f77b6db2c608c09854e9288a9d83966e9becb0898c90518fe2b29c3c1  whole:ingenium_demo.html (101882685 bytes)
